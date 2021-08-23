@@ -1,4 +1,4 @@
-// LINT_TAG B293ED464CA40982A73CECFFA1994C68737CDD4BBB0C3269CA887B8A0EF9F276
+// LINT_TAG 19C0633DC9B060C92299DBAAEA653148B0EC8FBE4D49E640F8A3EC0FFE31A944
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -131,10 +131,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
 
                 List<ChType> chTypeList = chTypeDAO.getChTypeList(new ArrayList<>(chTypes), businessUnitList, "A");
                 // TODO:: Export NC TYPE
-                mapNotifcationTempltAndExport(resultantMigrationDTO, exportTracker, chTypeList, businessUnitList);
-                mapManufacturerAndExport(resultantMigrationDTO, exportTracker, chTypeList, businessUnitList);
-                mapEventLocationAndExport(resultantMigrationDTO, exportTracker, chTypeList, businessUnitList);
-                mapChSourceCodeAndExport(resultantMigrationDTO, exportTracker, chTypeList, businessUnitList);
+                mapAndExportChildData(resultantMigrationDTO, exportTracker, chTypeList, businessUnitList);
 
                 Map<String, List<ChTypeCaTypeRel>> caTypeRelMap = getCaTypeRelMap(resultantMigrationDTO, exportTracker, newChTypesList, businessUnitList);
                 Map<String, List<ChTypeToCause>> causeRelMap = getCauseRelMap(resultantMigrationDTO, exportTracker, newChTypesList, businessUnitList);
@@ -187,46 +184,25 @@ public class ChTypeMigrationService extends BaseMigrationService {
         }
     }
 
-    private void mapNotifcationTempltAndExport(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                               List<ChType> chTypes, List<String> businessUnitList) {
+    private void mapAndExportChildData(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                                          List<ChType> chTypes, List<String> businessUnitList) {
+
         Set<String> templates = new HashSet<>();
+        Set<String> manufacturers = new HashSet<>();
+        Set<String> eventLocations = new HashSet<>();
+        Set<String> sourceCodes = new HashSet<>();
         for (ChType chType : chTypes) {
             templates.add(chType.getChTypeExt().getNotiTempltReassigned());
             templates.add(chType.getChTypeExt().getNotiTempltEscalation());
             templates.add(chType.getChTypeExt().getNotiTempltWarnUser());
+            manufacturers.add(chType.getDfltManufactureSite());
+            eventLocations.add(chType.getDfltEventLocation());
+            sourceCodes.add(chType.getDfltSourceCode());
         }
         notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templates, "CH", businessUnitList);
-    }
-
-    private void mapManufacturerAndExport(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                               List<ChType> chTypes, List<String> businessUnitList) {
-        gManufacturerMigrationService.exportBatch(
-                resultantMigrationDTO,
-                exportTracker,
-                "CH",
-                chTypes.stream().map(ChType::getDfltManufactureSite).collect(Collectors.toSet()),
-                businessUnitList
-        );
-    }
-
-    private void mapEventLocationAndExport(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                           List<ChType> chTypes, List<String> businessUnitList) {
-        chEventLocationMigrationService.exportBatch(
-                resultantMigrationDTO,
-                exportTracker,
-                chTypes.stream().map(ChType::getDfltEventLocation).collect(Collectors.toSet()),
-                businessUnitList
-        );
-    }
-
-    private void mapChSourceCodeAndExport(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                           List<ChType> chTypes, List<String> businessUnitList) {
-        chSourceMigrationService.exportBatch(
-                resultantMigrationDTO,
-                exportTracker,
-                chTypes.stream().map(ChType::getDfltSourceCode).collect(Collectors.toSet()),
-                businessUnitList
-        );
+        gManufacturerMigrationService.exportBatch(resultantMigrationDTO, exportTracker, "CH", manufacturers, businessUnitList);
+        chEventLocationMigrationService.exportBatch(resultantMigrationDTO, exportTracker, eventLocations, businessUnitList);
+        chSourceMigrationService.exportBatch(resultantMigrationDTO, exportTracker, sourceCodes, businessUnitList);
     }
 
     private Map<String, List<ChTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
