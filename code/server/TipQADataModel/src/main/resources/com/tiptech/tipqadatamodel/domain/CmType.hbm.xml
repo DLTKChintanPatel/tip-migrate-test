@@ -11,7 +11,7 @@
         </id>
         <property name="type" type="string">
             <column name="TYPE" length="4" not-null="true">
-                <comment>CM Type: A user-defined two position alpha character field defined by the using site to distinguish between different types of actions documented within
+                <comment>CM Type: A user-defined four position alpha character field defined by the using site to distinguish between different types of actions documented within
                     the CM Module.</comment>
             </column>
         </property>
