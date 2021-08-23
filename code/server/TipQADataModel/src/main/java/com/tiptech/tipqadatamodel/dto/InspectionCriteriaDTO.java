@@ -1,4 +1,4 @@
-// LINT_TAG 74B9B567003D86E2AE9B44D5252760C1C24777C04F3B80E683540D408740EBA2
+// LINT_TAG E48154429BB8007726D23D2D25D72EC861891B18E49411FF82A04112211F110F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -102,6 +102,11 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private BigDecimal bilateralTolerance;
     private BigDecimal positiveTolerance;
     private String units2;
+    private BigDecimal kCriterion;
+    private BigDecimal fCriterion;
+    private BigDecimal kQualityIndex;
+    private BigDecimal fValue;
+    private String critIs100PctRequired;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -784,6 +789,46 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setUnits2(String units2) {
         this.units2 = units2;
+    }
+
+    public BigDecimal getkCriterion() {
+        return kCriterion;
+    }
+
+    public void setkCriterion(BigDecimal kCriterion) {
+        this.kCriterion = kCriterion;
+    }
+
+    public BigDecimal getfCriterion() {
+        return fCriterion;
+    }
+
+    public void setfCriterion(BigDecimal fCriterion) {
+        this.fCriterion = fCriterion;
+    }
+
+    public BigDecimal getkQualityIndex() {
+        return kQualityIndex;
+    }
+
+    public void setkQualityIndex(BigDecimal kQualityIndex) {
+        this.kQualityIndex = kQualityIndex;
+    }
+
+    public BigDecimal getfValue() {
+        return fValue;
+    }
+
+    public void setfValue(BigDecimal fValue) {
+        this.fValue = fValue;
+    }
+
+    public String getCritIs100PctRequired() {
+        return critIs100PctRequired;
+    }
+
+    public void setCritIs100PctRequired(String critIs100PctRequired) {
+        this.critIs100PctRequired = critIs100PctRequired;
     }
 
     @Override

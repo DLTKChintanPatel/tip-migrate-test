@@ -10903,3 +10903,13 @@ PRINT_CURRENTLY_SELECTED_FME_RECORD = Print Currently Selected FME Record
 PRINT_LIST_OF_ALL_FME_RECORDS_IN_CURRENT_QUERY = Print List of all FME Records in Current Query
 PRINT_ALL_FME_RECORDS_IN_CURRENT_QUERY = Print all FME Records in Current Query
 PRINT_SELECTED_FME_RECORDS = Print selected FME Records
+LIMIT_USER_TO_EDIT_OF_ROUTING_INSPECTION_STEPS_ONLY = Limit user to Edit of Routing Inspection Steps Only
+NO_DATA = No Data
+FME_REVISION = FME Revision
+FME_TYPE_REVISION = FME Type Revision
+K_OR_F_FAILURE_1916 = Warning. 100 percent inspection override now in effect due to a MIL-STD-1916 STD Deviation K Quality Index and/or F Values do not meet the requirement. Cannot complete the Inspection for following Criteria Code(s) (%1%) at this time
+FAILED_CRITERIA_1916 = Warning. 100 percent inspection override now in effect due to a MIL-STD-1916 Failed Variable entry. Cannot complete the Inspection for following Criteria Code(s) (%1%) at this time
+FAILED_CRITERIA_UNDONE_1916 = Note: 100 percent inspection override is no longer in effect and the Fail Quantity has been reset to 0 for a MIL-STD-1916 Failed Variable Criteria Code(s) (%1%)
+MANAGE_ROWS_FAILED_CRITERIA_1916 = Criteria Code (%1%) requires 100% inspection. Do you wish to add remaining rows to Measurement grid
+PREVENT_COMPLETION_1916 = Criteria Code(s) (%1%) require 100% inspection and the Pass / Fail Total Quantity is less than the Inspection Quantity
+

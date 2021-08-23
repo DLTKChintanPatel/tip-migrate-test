@@ -1,7 +1,9 @@
-// LINT_TAG 3D59A846088EBD5C0A2E4DB260CB670B80F21514B449AF48504497240800A77C
+// LINT_TAG 853CB551DA0E37F97E8D6ACFCB785953C6508B1F543BE0414404FAC86FEA2F2E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
+import java.util.List;
 
 public class GetRouteOperationStepsForMassUpdateRequestDTO extends BaseRequestDTO {
 
@@ -13,6 +15,7 @@ public class GetRouteOperationStepsForMassUpdateRequestDTO extends BaseRequestDT
     private long planRevision;
     private String mrpRouteRev;
     private String alternate;
+    private List<String> launchExternalTypeList;
 
     public long getPlanNumber() {
         return planNumber;
@@ -82,4 +85,11 @@ public class GetRouteOperationStepsForMassUpdateRequestDTO extends BaseRequestDT
         this.alternate = alternate;
     }
 
+    public List<String> getLaunchExternalTypeList() {
+        return launchExternalTypeList;
+    }
+
+    public void setLaunchExternalTypeList(List<String> launchExternalTypeList) {
+        this.launchExternalTypeList = launchExternalTypeList;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 834584985AFF9BDB0EF23C4B15B6DDEE50CB4DCA1486CD624CB0FA1DC8A132D6
+// LINT_TAG 1BE44A55A3F1A12BE889E3F4EB8245BA3B936BA81CB726B3A797D84FFFC9E238
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -243,6 +243,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         FmeListResultDTO fmeData = new FmeListResultDTO();
 
         copyProperties(fmeRecord, fmeData);
+        fmeData.setFmeInspector(fmeRecord.getFmeInspector() + " " + getLoginIdFullName(fmeRecord.getFmeInspector()));
         fmeData.setWhoModified(fmeRecord.getWhoModified() + "  " + getLoginIdFullName(fmeRecord.getWhoModified()));
         fmeData.setFmeWhoResp(fmeRecord.getFmeWhoResp() + "  " + getLoginIdFullName(fmeRecord.getFmeWhoResp()));
 
