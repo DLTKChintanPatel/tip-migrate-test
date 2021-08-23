@@ -1,4 +1,4 @@
-// LINT_TAG 3DD12D32DD09A570DABE0BE59F3BF5D40476F443233DA92172783114BC158C2C
+// LINT_TAG 812D48FDB73BE452C7A6F46DB07242EEC15E3D1B993CA64F311C3DF3245E44CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -120,12 +120,23 @@ public class FmeTypeService {
             if (!isNull(existingRecord)) {
                 response.setMessage("DUPLICATE_FME_TYPE");
                 return response;
+            } else {
+                List<String> justThisBU = new ArrayList<>();
+                justThisBU.add(request.getFmeType().getBusinessUnit());
+                List<FmeTypeHist> oldRecords = fmeTypeDAO.getFmeTypeHistList(request.getFmeType().getType(), justThisBU);
+                if (!oldRecords.isEmpty()) {
+                    if (!oldRecords.get(0).getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+                        response.setMessage("FME_TYPE_ALREADY_EXISTS_IN_ANOTHER_BU");
+                    } else {
+                        response.setMessage("FME_TYPE_ALREADY_EXISTS_IN_HISTORY");
+                    }
+                    return response;
+                }
             }
         } else if (!isNull(existingRecord)) {
             BeanUtils.copyProperties(existingRecord, fmeType);
         } else {
-            response.setMessage("FME_TYPE_NOT_FOUND");
-            return response;
+            request.setIsNew(true);
         }
         BeanUtils.copyProperties(request.getFmeType(), fmeType);
         Date now = dateUtils.getCurrentDBDate();

@@ -10913,3 +10913,6 @@ MANAGE_ROWS_FAILED_CRITERIA_1916 = Criteria Code (%1%) requires 100% inspection.
 PREVENT_COMPLETION_1916 = Criteria Code(s) (%1%) require 100% inspection and the Pass / Fail Total Quantity is less than the Inspection Quantity
 RE_EVAL_RPN = Re-Eval RPN
 DUPLICATE_FME_TYPE = A duplicate FME Type already exists. Please re-enter.
+FME_TYPE_ALREADY_EXISTS_IN_HISTORY = This FME Type already exists in the history record. Do you wish to use the history data?
+FME_TYPE_ALREADY_EXISTS_IN_ANOTHER_BU = This FME Type already exists in a parent or child Business Unit.
+
