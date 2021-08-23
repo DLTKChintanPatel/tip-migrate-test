@@ -1,4 +1,4 @@
-// LINT_TAG E1D4568509488574C8B6B6264A946BF72E17FB3940D6D2FEC5A95AA33134AE7E
+// LINT_TAG D57C718CE69188DD59A135F40C16FAB5595D65511020CB07B4E6DA77609618C7
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -81,6 +81,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             self.domain.templateNameDataEdited = false;
             self.domain.disabledNavigationBar = false;
             self.domain.addNewTemplate = false;
+            self.screenIsReadOnlyforBU = self.domain.screenIsViewOnly || !self.domain.selectedTemplateName || self.domain.selectedTemplateName.businessUnit != self.userData.businessUnit;
         });
 
         $scope.$on('DELETE_NEW_TEMPLATE', function (event, arg) {

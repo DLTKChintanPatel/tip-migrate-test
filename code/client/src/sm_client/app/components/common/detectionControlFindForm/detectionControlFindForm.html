@@ -32,7 +32,10 @@
                             <label for="DetectionControl">{{vm.vari[0].DETECTION_CONTROL}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.detectionControl"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm" list="detectionControlMRUList" ng-model="vm.findForm.detectionControl"  name="none" autocomplete="off"/>
+                            <datalist id="detectionControlMRUList">
+                                <option ng-repeat="detectionControlMRUData in vm.detectionControlMRUValues" value="{{detectionControlMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 6437435CA688BB78299903DC3CEC26B7B5576DC08C5D5EF7E2EB636084336155
+// LINT_TAG 951DB70007938BC39A0B0AC51ED52D3027FDB6964369A54867B9D94D15FA97EF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -74,6 +74,7 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     getListGridColumns(lang) {
+        let self = this;
         let columns = [
             {
                 "alignment": 'center', //can edit
@@ -120,6 +121,7 @@ class WOOpStepRelController extends WorkInstructionController {
                     } else if (options.data.operationStatus == "S") {
                         container.addClass('tip-yellow-background');
                     }
+                    self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     if (options.data.operationStatus  && options.data.operationStatus == "W") {
                         if (options.data.launchExternalType == "P") {
                             container[0].innerText = lang.PARENT_OPERATION;
@@ -252,7 +254,7 @@ class WOOpStepRelController extends WorkInstructionController {
             {
                 "alignment":    'center',
                 "dataField":    'fromHost',
-                "caption":      lang.FROM_HOS,
+                "caption":      lang.FROM_HOST,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -306,7 +308,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
+                "alignment": 'center',  //can edit
                 "dataField": 'alternateGrp',
                 "caption":   lang.ALTERNATE_GROUP,
                 "dataType":  'number'
@@ -396,7 +398,6 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     addStepRelation() {
-        var self = this;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
         this.opNewRecord = true;
@@ -406,7 +407,7 @@ class WOOpStepRelController extends WorkInstructionController {
             //routeNumber: self.domain.routingData.routeCode.routeNumber,
             "altOperation":           "N",
             "operationStatus":        "W",
-            "launchExternalType":     "N",
+            "launchExternalType":     !this.domain.alwEditRouteInspStepOnly ? "N" : "I",
             //routingSequenceId: self.domain.routingData.routeCode.routingSequenceId,
             "opControlInspection":    'F',
             "opControlManufacturing": 'F',
@@ -712,7 +713,7 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     woGetListGridConfigs() {
-        var self = this;
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -724,8 +725,10 @@ class WOOpStepRelController extends WorkInstructionController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
@@ -752,7 +755,8 @@ class WOOpStepRelController extends WorkInstructionController {
                     self.domain.canEditCurrentOperationStep = true;
                     self.stepOrderAttachSettings.isViewOnly = (self.domain.workInstructions.selectedOperationStep
                         && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || !self.domain.canEditCurrentOperationStep))
-                        || self.domain.workInstructions.header.approvalStatus !== 'NEW';
+                        || self.domain.workInstructions.header.approvalStatus !== 'NEW'
+                        || !self.canEditOpStep(self, self.domain.workInstructions.selectedOperationStep);
 
                     if (!self.objectIsEmpty(self.opStepListGridData)) {
                         self.operationNotes = self.opStepListGridData[self.selectedStepIndex].text;
@@ -790,7 +794,7 @@ class WOOpStepRelController extends WorkInstructionController {
             e.data.stepOrderSub = 1;
             //e.data.routingNumber = this.domain.routingData.routeCode.routingNumber;
             e.data.altOperation = "N";
-            e.data.launchExternalType = "N";
+            e.data.launchExternalType = !self.domain.alwEditRouteInspStepOnly ? "N" : "I";
             //e.data.routingSequenceId = this.domain.routingData.routeCode.routingSequenceId;
             e.data.opControlInspection = 'F';
             e.data.opControlManufacturing = 'F';
@@ -806,32 +810,9 @@ class WOOpStepRelController extends WorkInstructionController {
                 e.cancel = true;
             }
         };
-        const editableColumns = [
-            "stepOrder",
-            "stepOrderDesc",
-            "stepOrderSub",
-            "operationStatus",
-            "launchExternalType",
-            "opControlOsp",
-            "deptCode",
-            "workCenter",
-            "reworkStep",
-            "reworkType",
-            "operationHours",
-            "altOperation",
-            "priorityOverrideType",
-        ];
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.operationStatus == 'C') {
-                if (e.column && editableColumns.includes(e.column.dataField)) {
-                    e.component.columnOption(e.column.dataField, "allowEditing", false);
-                }
-            } else {
-                if (e.column && editableColumns.includes(e.column.dataField)) {
-                    e.component.columnOption(e.column.dataField, "allowEditing", true);
-                }
-            }
+            $log.info('onCellClick', e);
             if (self.opRecordedEdited == false) {
                 self.newRec = self.opStepListGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes(self.newRec);
@@ -843,14 +824,22 @@ class WOOpStepRelController extends WorkInstructionController {
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'launchExternalType') {
+                    let dropDownList = dropDownList = [
+                        { "key": 'N', "value": 'N' },
+                        { "key": 'I', "value": 'I' },
+                        { "key": 'S', "value": 'S' }
+                    ];
+                    if (self.domain.alwEditRouteInspStepOnly) {
+                        dropDownList.shift();
+                    }
                     col.lookup = {
-                        "dataSource": [
-                            { "key": 'N', "value": 'N' },
-                            { "key": 'I', "value": 'I' },
-                            { "key": 'S', "value": 'S' },
-                        ],
+                        "dataSource":  dropDownList,
                         "valueExpr":   'key',
                         "displayExpr": 'value'
+                    };
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.launchExternalType);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
                 if (col.dataField === 'altOperation') {
@@ -864,13 +853,8 @@ class WOOpStepRelController extends WorkInstructionController {
                     };
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.altOperation);
-                        if (self.domain.workInstructions.selectedWo.planNumber !== 0) {
-                            if (options.data.alternateGrp) {
-                                container.addClass('readonly');
-                            } else {
-                                container.removeClass('readonly');
-                            }
-                        }
+                        let additionalCondition = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if (col.dataField === 'operationCode') {
@@ -892,6 +876,7 @@ class WOOpStepRelController extends WorkInstructionController {
                         } else {
                             container.append(`${""} `);
                         }
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.rowIndex})"></i>`)(self.scope));
                         }
@@ -904,6 +889,7 @@ class WOOpStepRelController extends WorkInstructionController {
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
+                                "readOnly":       !self.canEditOpStep(self, options.data),
                                 "onValueChanged": (e) => {
                                     if (!self.opRecordedEdited) {
                                         self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -929,6 +915,7 @@ class WOOpStepRelController extends WorkInstructionController {
                         } else {
                             container.append(`${""} `);
                         }
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.scope));
                         }
@@ -941,6 +928,7 @@ class WOOpStepRelController extends WorkInstructionController {
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
+                                "readOnly":       !self.canEditOpStep(self, options.data),
                                 "onValueChanged": (e) => {
                                     if (!self.opRecordedEdited) {
                                         self.selectedStepCopy = angular.copy(self.selectedStep);
@@ -962,36 +950,59 @@ class WOOpStepRelController extends WorkInstructionController {
                 if (col.dataField === 'stepOrder') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.stepOrder);
-                        if (self.domain.workInstructions.selectedWo.planNumber !== 0) {
-                            if (options.data.alternateGrp) {
-                                container.addClass('readonly');
-                            } else {
-                                container.removeClass('readonly');
-                            }
-                        }
+                        let additionalCondition = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if (col.dataField === 'stepOrderSub') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.stepOrderSub);
-                        if (self.domain.workInstructions.selectedWo.planNumber !== 0) {
-                            if (options.data.alternateGrp) {
-                                container.addClass('readonly');
-                            } else {
-                                container.removeClass('readonly');
-                            }
-                        }
+                        let additionalCondition = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if (col.dataField === 'alternateGrp') {
                     col.cellTemplate = (container, options) => {
                         container.append(options.data.alternateGrp);
-                        if ((self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.altOperation !== 'Y')
-                         || self.domain.workInstructions.selectedWo.planNumber === 0) {
-                            container.addClass('readonly');
-                        } else {
-                            container.removeClass('readonly');
-                        }
+                        let additionalCondition = (self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.altOperation !== 'Y')
+                            || self.domain.workInstructions.selectedWo.planNumber === 0;
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
+                    };
+                }
+                if (col.dataField === 'opControlOsp') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.opControlOsp);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
+                    };
+                }
+                if (col.dataField === 'reworkStep') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.reworkStep);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
+                    };
+                }
+                if (col.dataField === 'reworkType') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.reworkType);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
+                    };
+                }
+                if (col.dataField === 'operationHours') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.operationHours);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
+                    };
+                }
+                if (col.dataField === 'priorityOverrideType') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.priorityOverrideType);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
+                    };
+                }
+                if (col.dataField === 'stepOrderDesc') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.stepOrderDesc);
+                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     };
                 }
             });
@@ -1014,20 +1025,52 @@ class WOOpStepRelController extends WorkInstructionController {
                     self.opRecordedEdited = true;
                 };
                 if (e.row) {
-                    if (self.domain.workInstructions.selectedWo.planNumber !== 0) {
-                        if (e.dataField == "altOperation") {
-                            e.editorOptions.readOnly = !!e.row.data.alternateGrp;
-                        } else if ( e.dataField == 'stepOrder' ) {
-                            e.editorOptions.readOnly = !!e.row.data.alternateGrp;
-                        } else if ( e.dataField == 'stepOrderSub' ) {
-                            e.editorOptions.readOnly = !!e.row.data.alternateGrp;
-                        } else if ( e.dataField == 'alternateGrp' ) {
-                            e.editorOptions.readOnly = e.row.data.altOperation !== 'Y';
-                        }
-                    } else {
-                        if ( e.dataField == 'alternateGrp' ) {
-                            e.editorOptions.readOnly = true;
-                        }
+                    if (e.dataField == 'stepOrder') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data)
+                        || (self.domain.workInstructions.selectedWo.planNumber !== 0 && !!e.row.data.alternateGrp);
+                    } else if (e.dataField == 'stepOrderDesc') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'stepOrderSub') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data)
+                        || (self.domain.workInstructions.selectedWo.planNumber !== 0 && !!e.row.data.alternateGrp);
+                    } else if (e.dataField == 'operationStatus') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'launchExternalType') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'opControlOsp') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'deptCode') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'workCenter') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'reworkStep') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'reworkType') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'operationHours') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'altOperation') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data)
+                        || (self.domain.workInstructions.selectedWo.planNumber !== 0 && !!e.row.data.alternateGrp);
+                    } else if (e.dataField == 'priorityOverrideType') {
+                        e.editorOptions.readOnly = e.row.data.operationStatus == 'C'
+                        || !self.canEditOpStep(self, e.row.data);
+                    } else if (e.dataField == 'alternateGrp') {
+                        e.editorOptions.readOnly = !self.canEditOpStep(self, e.row.data)
+                        || self.domain.workInstructions.selectedWo.planNumber === 0
+                        || (self.domain.workInstructions.selectedWo.planNumber !== 0 && !!e.row.data.alternateGrp);
                     }
                 }
             }
@@ -1036,10 +1079,18 @@ class WOOpStepRelController extends WorkInstructionController {
         return gridConfig;
     }
 
+    checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition) {
+        if (!self.canEditOpStep(self, options.data) || additionalCondition) {
+            container.addClass('readonly');
+        } else {
+            container.removeClass('readonly');
+        }
+    }
+
     openOperationFindForm(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.isOperationStepReadOnly(this.gridKey)) {
+        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1050,6 +1101,9 @@ class WOOpStepRelController extends WorkInstructionController {
         let params = {
         };
         params.appliesTo = [ 'APPLIES_TO_MFG' ];
+        if (this.domain.alwEditRouteInspStepOnly) {
+            params.launchExternalTypeList = this.domain.allowedOpMethods;
+        }
         openOperationFindForm(this, params, false);
     }
 
@@ -1212,7 +1266,7 @@ class WOOpStepRelController extends WorkInstructionController {
     workCenterFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.isOperationStepReadOnly(this.gridKey)) {
+        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1240,7 +1294,7 @@ class WOOpStepRelController extends WorkInstructionController {
     openDepartmentFind(index) {
         let datagrid = getGridInstance(this.workOrderStepGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (this.isOperationStepReadOnly(this.gridKey)) {
+        if (this.isOperationStepReadOnly(this.gridKey) || !this.canEditOpStep(this, this.gridKey)) {
             return;
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1306,6 +1360,10 @@ class WOOpStepRelController extends WorkInstructionController {
             "mrpRouteRev":       routeData.mrpRouteRev,
             "rStatus":           "A"
         };
+
+        if (this.domain.alwEditRouteInspStepOnly) {
+            params.launchExternalTypeList = this.domain.allowedOpMethods;
+        }
         return this.dataService.getRoutingData(params)
             .then(data => {
                 $log.info('routingList: ', data);
@@ -1324,13 +1382,18 @@ class WOOpStepRelController extends WorkInstructionController {
             "businessUnit": this.userData.businessUnit
         };
 
+        if (this.domain.alwEditRouteInspStepOnly) {
+            params.launchExternalTypeList = this.domain.allowedOpMethods;
+        }
+
         return this.dataService.getGWorkOrderOperationStepList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                let woOpStepList = data.data.woOpStepList;
                 let woOpStepData = {
-                    "operationSteps": data.data.woOpStepList
+                    "operationSteps": woOpStepList
                 };
                 return woOpStepData;
             }
@@ -1348,6 +1411,7 @@ class WOOpStepRelController extends WorkInstructionController {
 
         this.messageDialogBoxService.show("SELECT_COPY_OP_STEP_REL_TO_WO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
                 if (this.copyStepsOption === 'routing') {
                     angular.element("#routeCodeQuery").modal('show');
                     openRouteCodeFindForm(this, false, false);
@@ -1732,7 +1796,7 @@ class WOOpStepRelController extends WorkInstructionController {
 
     initStepOrderAttachSettings() {
         this.stepOrderAttachSettings = {
-            "isViewOnly":          this.domain.workInstructions.header.approvalStatus !== 'NEW',
+            "isViewOnly":          (this.domain.workInstructions.header.approvalStatus !== 'NEW' || !this.canEditOpStep(this, this.domain.workInstructions.selectedOperationStep)),
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1838,6 +1902,10 @@ class WOOpStepRelController extends WorkInstructionController {
                 }
             }
         }
+    }
+
+    canEditOpStep(self, data) {
+        return !self.domain.alwEditRouteInspStepOnly || self.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
     }
 }
 

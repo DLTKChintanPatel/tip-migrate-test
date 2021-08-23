@@ -1,4 +1,4 @@
-// LINT_TAG D836B6B0ED3D33192C76CCE7F6B4386B578501AE511011FFE38A9FAA190A5E6F
+// LINT_TAG EDFB74610BCF19A90B1471D88196440F0BFEA6C409DCA4AAFB93AF09EF403D56
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -870,7 +870,7 @@ class SpecificCriteriaController extends ComponentController {
             "mode":               'multiple',
             "showCheckBoxesMode": 'none'
         };
-        gridConfig.height = 350;
+        gridConfig.height = window.innerHeight - 205;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -892,7 +892,7 @@ class SpecificCriteriaController extends ComponentController {
     getNewSpecCritWizListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0], this.showError );
-        gridConfig.height = 350;
+        gridConfig.height = 400;
         gridConfig.stateStoring = initGridStateStoring( this, this.newSpecCritGridContainer, this.newSpecCritGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false );
@@ -904,7 +904,7 @@ class SpecificCriteriaController extends ComponentController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.stateStoring = initGridStateStoring( this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName );
-        gridConfig.height = 350;
+        gridConfig.height = 400;
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false );
         };
