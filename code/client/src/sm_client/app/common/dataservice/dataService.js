@@ -1,4 +1,4 @@
-// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
+// LINT_TAG F82F64058A00AC554EA7791A053BB67B1448EF240DA8069BD22CE5FD86A15B6A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10453,6 +10453,10 @@ class DataService {
 
     updateActionHistory(params) {
         return this.doPut('nc/updateActionHistory', params);
+    }
+
+    saveOrUpdateChangeManagementModule(params) {
+        return this.doPut('saveOrUpdateChangeManagementModule', params);
     }
 
     static factory($q, $http, restService) {
