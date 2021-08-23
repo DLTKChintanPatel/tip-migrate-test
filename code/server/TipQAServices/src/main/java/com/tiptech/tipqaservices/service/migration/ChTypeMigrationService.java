@@ -1,4 +1,4 @@
-// LINT_TAG 237F469BE3F1AD03269E0F945000F0D1D8D73F165AE9FF09CB803BEA00F6C92
+// LINT_TAG B293ED464CA40982A73CECFFA1994C68737CDD4BBB0C3269CA887B8A0EF9F276
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -190,10 +190,10 @@ public class ChTypeMigrationService extends BaseMigrationService {
     private void mapNotifcationTempltAndExport(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                                List<ChType> chTypes, List<String> businessUnitList) {
         Set<String> templates = new HashSet<>();
-        for (ChType amType : chTypes) {
-            templates.add(amType.getChTypeExt().getNotiTempltReassigned());
-            templates.add(amType.getChTypeExt().getNotiTempltEscalation());
-            templates.add(amType.getChTypeExt().getNotiTempltWarnUser());
+        for (ChType chType : chTypes) {
+            templates.add(chType.getChTypeExt().getNotiTempltReassigned());
+            templates.add(chType.getChTypeExt().getNotiTempltEscalation());
+            templates.add(chType.getChTypeExt().getNotiTempltWarnUser());
         }
         notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templates, "CH", businessUnitList);
     }
