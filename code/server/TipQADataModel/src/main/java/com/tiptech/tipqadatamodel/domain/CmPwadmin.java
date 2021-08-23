@@ -1,4 +1,4 @@
-// LINT_TAG F617A0967F2A31F396F7A91A9A8EAD9B07659FC4FB08501B93A941B65C0E039B
+// LINT_TAG 7057C287B43898BD5B59E53C86B6468DCECB8F56958130F92FF5FEB51C51A42D
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
@@ -21,7 +21,7 @@ public class CmPwadmin extends DomainBase implements Pwadmin {
     private String allowSubscribeOwnLogin;
     private String allowSubscribeAllLogin;
 
-    public CmPwadmin(long cmPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String allowCaDocumentCreation, String allowApprGroupAdd, String apprOverride, String alwReassign, String alwReverseRevisionOther, String alwReverseRevisionClose, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin) {
+    public void update(long cmPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String allowCaDocumentCreation, String allowApprGroupAdd, String apprOverride, String alwReassign, String alwReverseRevisionOther, String alwReverseRevisionClose, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin) {
         this.cmPwadminPk = cmPwadminPk;
         this.securityGroup = securityGroup;
         this.businessUnit = businessUnit;

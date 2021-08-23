@@ -1,4 +1,4 @@
-// LINT_TAG 7161223B7440770669CB283C6AC3C82C829E98F451BFC78930CFEDBD60511D74
+// LINT_TAG 62971CFFC63E2B9B26EA47AB7ACC51F5D4669C6E3CBCE473D955C5A91647B7AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private long viewonlyseats;
     private long customerseats;
     private long supplierseats;
+    private boolean cm;
 
 
     public boolean isViewonlylicense() {
@@ -457,6 +458,14 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setApq(boolean apq) {
         this.apq = apq;
+    }
+
+    public boolean isCm() {
+        return cm;
+    }
+
+    public void setCm(boolean cm) {
+        this.cm = cm;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG BFBB05044E72AF2879E753E0DBFB25232667810673BAC08909057EBB4BB4810E
+// LINT_TAG 85BA68B31268CE399D3B83B2C4137243D8056BD6F76B363387569F0D13ECFAA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,6 +178,9 @@ public class TipQALicense {
 
     @JsonProperty("viewonlyseats")
     public long viewonlyseats;
+
+    @JsonProperty("CM")
+    public boolean cm;
 
     public TipQALicense() {
     }
