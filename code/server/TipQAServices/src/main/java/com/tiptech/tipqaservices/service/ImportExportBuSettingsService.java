@@ -1,4 +1,4 @@
-// LINT_TAG 9B4871D1310FA3344D5A07BEF070BC25731257D2B9A655FC1E81E47DC0D61B4E
+// LINT_TAG C70B887372014EF01642C6C8B34E4B67C0D81CA7F0CB4D33FAE0F5896C6B0DB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,7 @@ import com.tiptech.tipqaservices.dto.migration.ImportConfiguration;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.IpTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.MigrationAttachmentDTO;
+import com.tiptech.tipqaservices.dto.migration.NcTypeMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.RecordMapForImport;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
@@ -119,6 +120,7 @@ import com.tiptech.tipqaservices.service.migration.GSamplePlanMigrationService;
 import com.tiptech.tipqaservices.service.migration.GtToolFamilyMigrationService;
 import com.tiptech.tipqaservices.service.migration.GtTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.IpTypeMigrationService;
+import com.tiptech.tipqaservices.service.migration.NcTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.NotificationTemplateMigrationService;
 import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -209,6 +211,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private ChTypeMigrationService chTypeMigrationService;
+
+    @Autowired
+    private NcTypeMigrationService ncTypeMigrationService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -363,6 +368,11 @@ public class ImportExportBuSettingsService {
                 new HashSet<>(exportTracker.getRequestParams().getChTypeList()),
                 businessUnitList
         );
+        ncTypeMigrationService.exportBatch(migrationDTO,
+                exportTracker,
+                new HashSet<>(exportTracker.getRequestParams().getNcTypeList()),
+                businessUnitList
+        );
         // TODO: export types
     }
 
@@ -374,6 +384,7 @@ public class ImportExportBuSettingsService {
         caTypeMigrationService.importBatch(importTracker, migrationDTO);
         amTypeMigrationService.importBatch(importTracker, migrationDTO);
         chTypeMigrationService.importBatch(importTracker, migrationDTO);
+        ncTypeMigrationService.importBatch(importTracker, migrationDTO);
         // TODO: import types
     }
 
@@ -519,6 +530,7 @@ public class ImportExportBuSettingsService {
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getChTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.ChType.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getgManufacturerList(), MigrationEnums.BU_MIGRATION_OBJECTS.GManufacturer.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getCountryCodeList(), MigrationEnums.BU_MIGRATION_OBJECTS.GCountryCode.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getNcTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.NcType.getFileName());
     }
 
     private <T> void setMigrationObjectListForImport(ResultantMigrationDTO migrationDTO,
@@ -600,6 +612,7 @@ public class ImportExportBuSettingsService {
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ChType, ChTypeMigrationDTO.class, ResultantMigrationDTO::setChTypeList, RecordMapForImport::setChTypeMap, ChTypeMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GManufacturer, GManufacturerMigrationDTO.class, ResultantMigrationDTO::setgManufacturerList, RecordMapForImport::setManufacturerMap, GManufacturerMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GCountryCode, GCountryCode.class, ResultantMigrationDTO::setCountryCodeList, RecordMapForImport::setCountryCodeMap, GCountryCode::getCountryCode);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.NcType, NcTypeMigrationDTO.class, ResultantMigrationDTO::setNcTypeList, RecordMapForImport::setNcTypeMap, NcTypeMigrationService::getKey);
     }
 
 }

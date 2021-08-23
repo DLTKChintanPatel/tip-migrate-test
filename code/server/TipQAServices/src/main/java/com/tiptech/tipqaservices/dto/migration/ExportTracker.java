@@ -1,4 +1,4 @@
-// LINT_TAG 643752F6163F1027562AA0593F8C2936D8A2BDC2339B0BF61A6FDC4C26ACF45
+// LINT_TAG 89D40EB498A408C6732065DD0CF07D996550DF304E5E916E11AD955C931D155F
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -72,6 +72,7 @@ public class ExportTracker {
     private Set<String> chTypeSet = new HashSet<>();
     private Set<String> manufacturerSet = new HashSet<>();
     private Set<String> countryCodeSet = new HashSet<>();
+    private Set<String> ncTypeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -597,5 +598,13 @@ public class ExportTracker {
 
     public void setCountryCodeSet(Set<String> countryCodeSet) {
         this.countryCodeSet = countryCodeSet;
+    }
+
+    public Set<String> getNcTypeSet() {
+        return ncTypeSet;
+    }
+
+    public void setNcTypeSet(Set<String> ncTypeSet) {
+        this.ncTypeSet = ncTypeSet;
     }
 }

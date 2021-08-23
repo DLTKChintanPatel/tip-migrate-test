@@ -1,4 +1,4 @@
-// LINT_TAG 9DCF7CF59267F24778776EED6E1A8C752F96A3764C63FA3B209F44EF25370FF5
+// LINT_TAG 1EA4B182E502F67FFA1FF1DB8DD95D0D34F8C0A8049690672128042E3236A2E7
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
@@ -57,21 +57,23 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
         if (!newTemplates.isEmpty()) {
             try {
                 List<NcTaskPlanTemplateUpper> upperList = nonconformanceGeneralDAO.getNcTaskPlanTemplateUpperList(new ArrayList<>(newTemplates), businessUnitList);
-                List<Long> ulsnList = upperList.stream().map(NcTaskPlanTemplateUpper::getTemplateUlsn).collect(Collectors.toList());
-                List<NcTaskPlanTemplateLower> lowerList = nonconformanceGeneralDAO.getNcTaskPlanTemplateLowerListByUlsn(ulsnList, businessUnitList);
-                Map<Long, List<NcTaskPlanTemplateLower>> ulsnToLowerMap = ListUtils.groupList(lowerList, NcTaskPlanTemplateLower::getTemplateUlsn);
-                exportTaskCodes(resultantMigrationDTO, exportTracker, lowerList, businessUnitList);
-                exportTracker.getNcTaskPlanTemplateSet().addAll(newTemplates);
+                if (!upperList.isEmpty()) {
+                    List<Long> ulsnList = upperList.stream().map(NcTaskPlanTemplateUpper::getTemplateUlsn).collect(Collectors.toList());
+                    List<NcTaskPlanTemplateLower> lowerList = nonconformanceGeneralDAO.getNcTaskPlanTemplateLowerListByUlsn(ulsnList, businessUnitList);
+                    Map<Long, List<NcTaskPlanTemplateLower>> ulsnToLowerMap = ListUtils.groupList(lowerList, NcTaskPlanTemplateLower::getTemplateUlsn);
+                    exportTaskCodes(resultantMigrationDTO, exportTracker, lowerList, businessUnitList);
+                    exportTracker.getNcTaskPlanTemplateSet().addAll(newTemplates);
 
-                for (NcTaskPlanTemplateUpper upper : upperList) {
-                    upper.setLowerList(ulsnToLowerMap.getOrDefault(upper.getTemplateUlsn(), new ArrayList<>()));
-                    for (NcTaskPlanTemplateLower lower : upper.getLowerList()) {
-                        lower.setTaskPlanMtsnText(memoService.getMemoTextHtml(lower.getTaskPlanMtsn(), "NC", "A", lower.getBusinessUnit()));
-                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, lower.getAttachGrpTaskPlan(), "NC", lower.getBusinessUnit());
+                    for (NcTaskPlanTemplateUpper upper : upperList) {
+                        upper.setLowerList(ulsnToLowerMap.getOrDefault(upper.getTemplateUlsn(), new ArrayList<>()));
+                        for (NcTaskPlanTemplateLower lower : upper.getLowerList()) {
+                            lower.setTaskPlanMtsnText(memoService.getMemoTextHtml(lower.getTaskPlanMtsn(), "NC", "A", lower.getBusinessUnit()));
+                            attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, lower.getAttachGrpTaskPlan(), "NC", lower.getBusinessUnit());
+                        }
+                        resultantMigrationDTO.getNcTaskPlanTemplateUpperList().add(upper);
+                        newTemplates.remove(upper.getTemplateName());
+                        exportTracker.logExportSuccess(recordType, upper.getTemplateName());
                     }
-                    resultantMigrationDTO.getNcTaskPlanTemplateUpperList().add(upper);
-                    newTemplates.remove(upper.getTemplateName());
-                    exportTracker.logExportSuccess(recordType, upper.getTemplateName());
                 }
                 for (String templateName : newTemplates) {
                     exportTracker.logExportFailure(recordType, templateName, null);

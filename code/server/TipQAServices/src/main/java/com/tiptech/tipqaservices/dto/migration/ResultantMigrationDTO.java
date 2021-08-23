@@ -1,4 +1,4 @@
-// LINT_TAG A284A1DDF6B933D76319B06C8843732698FECFF8AB3262022D48E3EC28AAE22E
+// LINT_TAG 18AC8DA78722A266B614FF1E6413E24028456547EA1D60831E106929FA6ED9D
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -115,6 +115,7 @@ public class ResultantMigrationDTO {
     private List<ChTypeMigrationDTO> chTypeList = new ArrayList<>();
     private List<GCountryCode> countryCodeList = new ArrayList<>();
     private List<GManufacturerMigrationDTO> gManufacturerList = new ArrayList<>();
+    private List<NcTypeMigrationDTO> ncTypeList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -602,5 +603,13 @@ public class ResultantMigrationDTO {
 
     public void setgManufacturerList(List<GManufacturerMigrationDTO> gManufacturerList) {
         this.gManufacturerList = gManufacturerList;
+    }
+
+    public List<NcTypeMigrationDTO> getNcTypeList() {
+        return ncTypeList;
+    }
+
+    public void setNcTypeList(List<NcTypeMigrationDTO> ncTypeList) {
+        this.ncTypeList = ncTypeList;
     }
 }

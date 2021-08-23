@@ -1,4 +1,4 @@
-// LINT_TAG FAA127AC183BA1A9D9A23C2FB5BB5089CA3E1C0F0DE1B3ACFE0A45ACEB4282BA
+// LINT_TAG E4921284E74C5B3DCEF43C53B85F2F4EE2861510169BB15B12E2F0385CA3510F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -213,7 +213,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private void mapStandardTextsAndExport(ResultantMigrationDTO resultantMigrationDTO,
-                                           ExportTracker exportTracker, List<CaType> caTypeList, List<String> businessUnitList) {
+                                           ExportTracker exportTracker, List<CaType> caTypeList, List<String> businessUnitList) throws SQLException {
         Set<String> standardTexts = new HashSet<>();
         for (CaType caType : caTypeList) {
             standardTexts.add(caType.getCaTypeExt().getDiscrepancyDesc());
@@ -305,7 +305,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeStdLnRel>> getStandardTextRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                       ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                    ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) throws SQLException {
         List<CaTypeStdLnRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeStdLnRel.class);
         if (!relations.isEmpty()) {
             Set<String> standardTexts = relations.stream().map(CaTypeStdLnRel::getMessagenum).collect(Collectors.toSet());
@@ -466,7 +466,6 @@ public class CaTypeMigrationService extends BaseMigrationService {
             ext.setFollowUpDesc(validateImportedRecord(importTracker.getRecordMapForImport().getStandardTextMap(), ext.getFollowUpDesc(), ext.getFollowUpDesc()));
         }
         caTypeDAO.updateSaveCaTypeRecord(caType, caType.getCaTypePk() == 0);
-        importTracker.logSaveSuccessful(recordType, caType.getType(), operationType);
     }
 
     private String validateNotificationTemplate(String template, ImportTracker tracker) {

@@ -1,4 +1,4 @@
-// LINT_TAG 648614C7E04D5AA4C6303BF7B032CE80B54504E21FB5BACD5A3C0BC9E85BC431
+// LINT_TAG CEF02BD6BFF53CC2054093DCD115CEEC38C6696A4B7A935F741D6B0943B895DE
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -110,6 +110,7 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<ChTypeMigrationDTO>> chTypeMap = new HashMap<>();
     private Map<String, RecordAndStatus<GCountryCode>> countryCodeMap = new HashMap<>();
     private Map<String, RecordAndStatus<GManufacturerMigrationDTO>> manufacturerMap = new HashMap<>();
+    private Map<String, RecordAndStatus<NcTypeMigrationDTO>> ncTypeMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -572,5 +573,13 @@ public class RecordMapForImport {
 
     public void setManufacturerMap(Map<String, RecordAndStatus<GManufacturerMigrationDTO>> manufacturerMap) {
         this.manufacturerMap = manufacturerMap;
+    }
+
+    public Map<String, RecordAndStatus<NcTypeMigrationDTO>> getNcTypeMap() {
+        return ncTypeMap;
+    }
+
+    public void setNcTypeMap(Map<String, RecordAndStatus<NcTypeMigrationDTO>> ncTypeMap) {
+        this.ncTypeMap = ncTypeMap;
     }
 }
