@@ -1,4 +1,4 @@
-// LINT_TAG E0D8F7472A9F70219CD1749E5457DA9047302104565C5A1AF5FAEC6E99DAB79A
+// LINT_TAG 2B75F3FA043780FAC1021D62417F9332A1BB370BF520F9E39C65DB35A9958B4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1704,8 +1704,8 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Work Order"), sanitizeString(caRecord.getWorkOrder()));
         text = text.replace(generateKeyForFields("PO Number"), sanitizeString(caRecord.getCaPo()));
         text = text.replace(generateKeyForFields("Project"), sanitizeString(caRecord.getCaProject()));
-        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskCode));
-        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskDescription));
+        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectCode()));
+        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectLongDesc()));
 
         if (!forSubject) {
             // Extra fields to support default Notifications
