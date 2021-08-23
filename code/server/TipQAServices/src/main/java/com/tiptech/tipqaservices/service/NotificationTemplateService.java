@@ -1,4 +1,4 @@
-// LINT_TAG 8C8362B62B4ACA6EFA4885821DFC861145C6D05F052072468004C6123BDC5F5F
+// LINT_TAG 2B75F3FA043780FAC1021D62417F9332A1BB370BF520F9E39C65DB35A9958B4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1720,9 +1720,17 @@ public class NotificationTemplateService {
             String memoText = memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn() ),caTaskPlan.getBusinessUnit()).getText();
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(memoText));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(String.valueOf(caTaskPlan.getTaskSequence())));
+            text = text.replace(generateKeyForFields("Task Assigned To"),
+                    sanitizeString(caTaskPlan.getAssignTo()));
+            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+                    getLoginIdDetailsString(caTaskPlan.getAssignTo()));
         } else {
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(""));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(""));
+            text = text.replace(generateKeyForFields("Task Assigned To"),
+                    sanitizeString(""));
+            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+                    getLoginIdDetailsString(""));
         }
 
 
