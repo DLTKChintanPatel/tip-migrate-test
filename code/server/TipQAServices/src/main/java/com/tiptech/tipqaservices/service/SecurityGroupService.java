@@ -1,4 +1,4 @@
-// LINT_TAG CFB4F01C65ED3F51116DFF2D4A9B07EBF58C4234129FD89BB793C21F2306BB13
+// LINT_TAG 156FED3B5AA6D1B6363B0C727165E553C2CEC212201AC5623B87548CCAA23577
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChType;
+import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.FmePwadmin;
@@ -273,9 +274,9 @@ public class SecurityGroupService {
         return response;
     }
     
-    public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin, 
-            NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin, 
-            SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, ApqPwadmin apqPwadmin, FmePwadmin fmePwadmin, String securityGroup, String businessUnit) {
+    public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin,
+                                   NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin,
+                                   SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, ApqPwadmin apqPwadmin, FmePwadmin fmePwadmin, CmPwadmin cmPwadmin, String securityGroup, String businessUnit) {
         acPwadmin.update(0, securityGroup, businessUnit, 1, "F", "F", "F", "F", "F", "F");
         chPwadmin.update(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
         ipPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F", "F","F");
@@ -292,6 +293,7 @@ public class SecurityGroupService {
         //        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
         apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F");
         fmePwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "T", "T");
+        cmPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T" );
 
         //setExtension Table properties
         NcPwadminExt ncPwadminExt = new NcPwadminExt();
@@ -317,7 +319,8 @@ public class SecurityGroupService {
         DmPwadmin dmPwadmin = new DmPwadmin();
         ApqPwadmin apqPwadmin = new ApqPwadmin();
         FmePwadmin fmePwadmin = new FmePwadmin();
-        this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, securityGroup, businessUnit);
+        CmPwadmin cmPwadmin = new CmPwadmin();
+        this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, cmPwadmin, securityGroup, businessUnit);
         securityDao.saveOrUpdate(caPwadmin);
         securityDao.saveOrUpdate(acPwadmin);
         securityDao.saveOrUpdate(chPwadmin);

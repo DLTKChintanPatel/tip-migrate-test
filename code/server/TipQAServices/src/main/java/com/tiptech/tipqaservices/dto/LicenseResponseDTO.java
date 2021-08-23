@@ -1,4 +1,4 @@
-// LINT_TAG 7161223B7440770669CB283C6AC3C82C829E98F451BFC78930CFEDBD60511D74
+// LINT_TAG F13219C3158D667F04C99D7CEB4FF095B6644A7F7AB000C1E6D549E0ED356BC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -69,6 +68,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private long viewonlyseats;
     private long customerseats;
     private long supplierseats;
+    private boolean cm;
 
 
     public boolean isViewonlylicense() {
@@ -457,6 +457,14 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setApq(boolean apq) {
         this.apq = apq;
+    }
+
+    public boolean isCm() {
+        return cm;
+    }
+
+    public void setCm(boolean cm) {
+        this.cm = cm;
     }
 
 }

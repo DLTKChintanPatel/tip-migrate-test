@@ -1,4 +1,4 @@
-// LINT_TAG ED291FD119296F9DA81E4E32F9A285C4336269C9926FDA6E25FBC6BEA5136EE1
+// LINT_TAG C45746FC8DAAF56C455BA5BE1046B5333A4EBF816ECAC3F6697E75BC31341771
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -535,6 +535,7 @@ public class BusinessUnitDAO extends BaseDAO {
                 acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
                 acIdsBum.setRskAccess(acIdsBumExt.getRskAccess());
                 acIdsBum.setFmeAccess(acIdsBumExt.getFmeAccess());
+                acIdsBum.setCmAccess(acIdsBumExt.getCmAccess());
             }
         }
         this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
@@ -571,6 +572,7 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setApqAccess("T");
         acIdsBum.setRskAccess("T");
         acIdsBum.setFmeAccess("T");
+        acIdsBum.setCmAccess("T");
     }
      
     @Transactional

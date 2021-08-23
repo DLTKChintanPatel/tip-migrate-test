@@ -10913,3 +10913,15 @@ FAILED_CRITERIA_UNDONE_1916 = Note: 100 percent inspection override is no longer
 MANAGE_ROWS_FAILED_CRITERIA_1916 = Criteria Code (%1%) requires 100% inspection. Do you wish to add remaining rows to Measurement grid
 PREVENT_COMPLETION_1916 = Criteria Code(s) (%1%) require 100% inspection and the Pass / Fail Total Quantity is less than the Inspection Quantity
 
+CHANGE_MANAGEMENT = Change Management
+CHANGE_CLASSIFICATION = Change Classification
+CHANGE_DISPOSITION = Change Disposition
+CHANGE_PRIORITY = Change Priority
+VOID_CM = Void CM
+CM_PROCESS_REPORT_TYPE = CM Process Report Type
+CM_TYPE = CM Type
+CM_MODULE = CM
+CHANGE_MANAGEMENT_MODULE_SETUP = Change Management Module Setup
+GENERAL_CM_SETUP = General CM Setup
+ALLOW_CREATION_OF_CM_DOCUMENTS=Allow Creation of CM Documents
+CM_ACTION_PRIVILEGE_AFTER_DATA_IS_PROCESSED = CM Action Privilege After Data is Processed
