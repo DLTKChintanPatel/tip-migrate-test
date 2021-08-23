@@ -1,4 +1,4 @@
-// LINT_TAG 62971CFFC63E2B9B26EA47AB7ACC51F5D4669C6E3CBCE473D955C5A91647B7AF
+// LINT_TAG F13219C3158D667F04C99D7CEB4FF095B6644A7F7AB000C1E6D549E0ED356BC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
