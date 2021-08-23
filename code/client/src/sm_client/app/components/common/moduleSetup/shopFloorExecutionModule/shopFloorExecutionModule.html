@@ -132,6 +132,12 @@
                                     {{ vm.vari[0].ALLOW_USER_TO_CHANGE_THE_APPROVAL_TYPE_ON_A_MANUFACTURING_PLAN_OR_WORK_INSTRUCTION_RECORD }}
                                 </label>
                             </div>
+                            <div class="row equal-margin">
+                                <label>
+                                    <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.shopFloorExecution.alwEditRouteInspStepOnly"></div>
+                                    {{ vm.vari[0].LIMIT_USER_TO_EDIT_OF_ROUTING_INSPECTION_STEPS_ONLY }}
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </fieldset>

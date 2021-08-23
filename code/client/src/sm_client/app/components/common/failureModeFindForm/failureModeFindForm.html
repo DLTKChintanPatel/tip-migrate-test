@@ -32,7 +32,10 @@
                             <label for="FailureMode">{{vm.vari[0].FAILURE_MODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.failureMode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm" list="failureModeMRUList" ng-model="vm.findForm.failureMode"  name="none" autocomplete="off"/>
+                            <datalist id="failureModeMRUList">
+                                <option ng-repeat="failureModeMRUData in vm.failureModeMRUValues" value="{{failureModeMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                 </div>

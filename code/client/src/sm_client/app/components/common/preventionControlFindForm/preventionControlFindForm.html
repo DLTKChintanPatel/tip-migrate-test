@@ -32,7 +32,10 @@
                             <label for="PreventionControl">{{vm.vari[0].PREVENTION_CONTROL}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.preventionControl"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm" list="preventionControlMRUList" ng-model="vm.findForm.preventionControl"  name="none" autocomplete="off"/>
+                            <datalist id="preventionControlMRUList">
+                                <option ng-repeat="preventionControlMRUData in vm.preventionControlMRUValues" value="{{preventionControlMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                 </div>
