@@ -1,4 +1,4 @@
-// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
+// LINT_TAG C513C3286E776932F141CD5FFBC955D8F6E97BA332BAE3EF34740C7FC2C2345C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10453,6 +10453,23 @@ class DataService {
 
     updateActionHistory(params) {
         return this.doPut('nc/updateActionHistory', params);
+    }
+
+    // CM Type API calls
+    getCmTypeList(params) {
+        return this.doPut('cm/getCmTypeList', params);
+    }
+
+    getCmTypeHistList(params) {
+        return this.doPut('cm/getCmTypeHistList', params);
+    }
+
+    saveOrUpdateCmType(params) {
+        return this.doPut('cm/saveOrUpdateCmType', params);
+    }
+
+    deleteCmType(params) {
+        return this.doPut('cm/deleteCmType', params);
     }
 
     static factory($q, $http, restService) {
