@@ -10912,3 +10912,4 @@ FAILED_CRITERIA_UNDONE_1916 = Note: 100 percent inspection override is no longer
 MANAGE_ROWS_FAILED_CRITERIA_1916 = Criteria Code (%1%) requires 100% inspection. Do you wish to add remaining rows to Measurement grid
 PREVENT_COMPLETION_1916 = Criteria Code(s) (%1%) require 100% inspection and the Pass / Fail Total Quantity is less than the Inspection Quantity
 RE_EVAL_RPN = Re-Eval RPN
+DUPLICATE_FME_TYPE = A duplicate FME Type already exists. Please re-enter.
