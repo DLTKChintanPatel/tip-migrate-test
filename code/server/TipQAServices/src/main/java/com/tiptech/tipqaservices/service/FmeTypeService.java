@@ -1,4 +1,4 @@
-// LINT_TAG 812D48FDB73BE452C7A6F46DB07242EEC15E3D1B993CA64F311C3DF3245E44CE
+// LINT_TAG C44436EFE4940D3FEF01552FAC7B4AFABB037D6B3164201D48868F555B4BFBD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
@@ -27,6 +28,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeRequestDTO;
@@ -152,8 +154,16 @@ public class FmeTypeService {
         return response;
     }
 
-    public BaseDTO deleteFmeType(FmeTypeRequestDTO request) {
+    public BaseDTO deleteFmeType(FmeTypeDeleteRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        if (!request.isOverride()) {
+            List<String> businessUnits = businessUnitService.getAllChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            List<FmeRecord> fmeRecords = fmeTypeDAO.getNonVdNonClsFmeRecordsForFmeType(request.getType(), businessUnits);
+            if (fmeRecords.size() > 0) {
+                response.setMessage("NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE");
+                return response;
+            }
+        }
         FmeType fmeType = fmeTypeDAO.getFmeType(request.getType(), request.getBusinessUnit());
         if (isNull(fmeType)) {
             response.setMessage("FME_TYPE_NOT_FOUND");
