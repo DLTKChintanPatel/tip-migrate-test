@@ -1,4 +1,4 @@
-// LINT_TAG 12219431799F791C7F2CCC3A6C0917216E65D8848D31C7CF98C280CDD123E1E8
+// LINT_TAG 9020DE8D6A0DD1291F73305975642B2CB7474991D627A217F39400D689EE1A8B
 'use strict';
 import {
     cloneDeep,
@@ -361,7 +361,9 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
                 { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
                 { 'displayKey': 'CA/PA Description', 'displayValue': 'Corrective Action / Preventive Action Description' },
-                { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' }
+                { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' },
+                { 'displayKey': 'Task Assigned To', 'displayValue': 'Task Assigned To' },
+                { 'displayKey': 'Task Assigned to Details', 'displayValue': 'Task Assigned to Details' }
 
             ];
         }
