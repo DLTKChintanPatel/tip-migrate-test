@@ -1,4 +1,4 @@
-// LINT_TAG 1FDDA2D0171DA052EBEA9360CDBC42F7046827406661691BF86479C0228D7B7
+// LINT_TAG 9CBDD88E3D7CE369651FF611702B7B2FA5C7A65F32317B91D89F83F38CCF732C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,8 @@ public class OperationCodeQueryRequestDTO {
     private String filterOpcodeFindForm;
     private String allowProcessPreReleaseTcm;
     private String allowGrpOpCompletion;
+    //filter based on sfe params
+    private List<String> launchExternalTypeList;
 
     public long getGOperationPk() {
         return GOperationPk;
@@ -354,5 +356,13 @@ public class OperationCodeQueryRequestDTO {
 
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
+    }
+
+    public List<String> getLaunchExternalTypeList() {
+        return launchExternalTypeList;
+    }
+
+    public void setLaunchExternalTypeList(List<String> launchExternalTypeList) {
+        this.launchExternalTypeList = launchExternalTypeList;
     }
 }

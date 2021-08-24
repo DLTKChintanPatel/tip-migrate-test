@@ -1,4 +1,4 @@
-// LINT_TAG B3472B2E674077E311BF52E821109A69416E234F2CD6FE47A34DB810B740C42A
+// LINT_TAG 25107AA04F26CFB38A7A1F82F5378F6C75CC93A8B0531EE35B203E1A12C4D0E9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GStandardDeviation;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
@@ -4170,5 +4171,17 @@ public class InspectionDAO extends BaseDAO {
             PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
             session.save(ipResultHist);
         }
+    }
+
+    public GStandardDeviation getStandardDeviation(String letter, String inspectLevel, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GStandardDeviation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("sampleCode", letter));
+        cr.add(Restrictions.eq("inspectionLevel", inspectLevel));
+        GStandardDeviation response = (GStandardDeviation)cr.uniqueResult();
+
+        return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7F2242B88C6E32C346D06568F59B0EF0641692866A85666198CBEF74C46B83E6
+// LINT_TAG 4C38BE2DA34D7CCE722460A38B5941D1FA638546734F4FB913BAA6E37AB3B33E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -40,6 +40,7 @@ public class NclineCls  extends DomainBase {
      //Not in DB
      private String clsCommentsText;
      private BigDecimal lineQty;
+     private String isLetterUpdating;
 
     public NclineCls() {
     }
@@ -232,9 +233,14 @@ public class NclineCls  extends DomainBase {
     public void setLineQty(BigDecimal lineQty) {
         this.lineQty = lineQty;
     }
-    
-    
 
+    public String getIsLetterUpdating() {
+        return isLetterUpdating;
+    }
+
+    public void setIsLetterUpdating(String isLetterUpdating) {
+        this.isLetterUpdating = isLetterUpdating;
+    }
 }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 79E2F7734A3AFA2293CB9C435AEA9DAF1C7F7A15D13AA478F722E53EDAFDE24F
+// LINT_TAG 606920DFD7E81F83CFB03EE4003A9677A55582BC89D3E0B8C6693B3DA4B08F94
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1720,12 +1720,19 @@ public class NotificationTemplateService {
             String memoText = memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn() ),caTaskPlan.getBusinessUnit()).getText();
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(memoText));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(String.valueOf(caTaskPlan.getTaskSequence())));
+            text = text.replace(generateKeyForFields("Task Assigned To"),
+                    sanitizeString(caTaskPlan.getAssignTo()));
+            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+                    getLoginIdDetailsString(caTaskPlan.getAssignTo()));
         } else {
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(""));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(""));
+            text = text.replace(generateKeyForFields("Task Assigned To"),
+                    sanitizeString(""));
+            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+                    sanitizeString(""));
         }
-
-
+        
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("CORRECT.CA_WHO_RESP"), sanitizeString(caRecord.getCaWhoResp()));
@@ -4702,7 +4709,6 @@ public class NotificationTemplateService {
 
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(fmeRecord.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "FME Summary"), sanitizeString(fmeRecord.getFmeSummary()));
-        text = text.replace(generateKeyForFields(forSubject, "DATE_MODIFIED"), getDateString(fmeRecord.getDateModified()));
 
 
         if (!forSubject) {

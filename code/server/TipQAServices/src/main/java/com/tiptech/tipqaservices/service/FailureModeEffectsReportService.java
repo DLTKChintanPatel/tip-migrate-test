@@ -1,4 +1,4 @@
-// LINT_TAG 834584985AFF9BDB0EF23C4B15B6DDEE50CB4DCA1486CD624CB0FA1DC8A132D6
+// LINT_TAG EB246C79689C08664FD3ACFA7E5EFC8E09B33C3B917D1C4B9AE43313CE366802
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -129,7 +129,8 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
     public FmeProcessReportListResponseDTO getFmeProcessReportList(BaseRequestDTO request) {
         FmeProcessReportListResponseDTO response = new FmeProcessReportListResponseDTO();
-        List<FmeProcessReport> fmeProcessReportList = fmeProcessReportDAO.getFmeProcessReportTypeRecordsList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<FmeProcessReport> fmeProcessReportList = fmeProcessReportDAO.getFmeProcessReportTypeRecordsList(businessUnits);
         response.setFmeProcessReportList(fmeProcessReportList);
         return response;
     }
@@ -243,6 +244,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         FmeListResultDTO fmeData = new FmeListResultDTO();
 
         copyProperties(fmeRecord, fmeData);
+        fmeData.setFmeInspector(fmeRecord.getFmeInspector() + " " + getLoginIdFullName(fmeRecord.getFmeInspector()));
         fmeData.setWhoModified(fmeRecord.getWhoModified() + "  " + getLoginIdFullName(fmeRecord.getWhoModified()));
         fmeData.setFmeWhoResp(fmeRecord.getFmeWhoResp() + "  " + getLoginIdFullName(fmeRecord.getFmeWhoResp()));
 
@@ -278,7 +280,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         ArrayList<FmeClosureReportDTO> fmeClosureData = new ArrayList<>();
         ArrayList<FmeAging> fmeHistoryData = new ArrayList<>();
 
-        FmeProcessReport fmeProcessReport = failureModeEffectsDAO.getFmeProcessReportRecordData(request.getReportType(), request.getBusinessUnit());
+        FmeProcessReport fmeProcessReport = failureModeEffectsDAO.getFmeProcessReportRecordData(request.getReportType(), request.getReportBusinessUnit());
         fillHeaderContents(headerContents, fmeRecord);
 
         //FME Identification Data

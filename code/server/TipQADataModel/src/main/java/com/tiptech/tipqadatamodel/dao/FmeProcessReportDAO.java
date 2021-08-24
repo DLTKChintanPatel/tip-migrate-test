@@ -1,4 +1,4 @@
-// LINT_TAG F109A337B49E382B1CC34383327BE8A7F741B7F33DD6AFD9AA9DA9CB8830D5F4
+// LINT_TAG F6B97301EC897C886E597F6D1F4171EE0B085FE59436AC097ADD4F222400C4A9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
@@ -13,9 +13,9 @@ import java.util.List;
 @Transactional
 public class FmeProcessReportDAO extends BaseDAO{
     
-    public List<FmeProcessReport> getFmeProcessReportTypeRecordsList(String businessUnit) {
+    public List<FmeProcessReport> getFmeProcessReportTypeRecordsList(List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         return queryList(FmeProcessReport.class, conditions);
     }
 
