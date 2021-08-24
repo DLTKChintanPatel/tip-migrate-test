@@ -502,14 +502,14 @@ class GridController {
                     }
                 }
             },
-            "customizeColumns": ( columns ) => {
-                columns.sort( function ( column1, column2 ) {
-                    return column1.visibleIndex - column2.visibleIndex;
-                } );
-                for ( let i = 0; i < columns.length; i++ ) {
-                    columns[i].index = columns[i].visibleIndex;
-                }
-            },
+            // "customizeColumns": ( columns ) => {
+            //     columns.sort( function ( column1, column2 ) {
+            //         return column1.visibleIndex - column2.visibleIndex;
+            //     } );
+            //     for ( let i = 0; i < columns.length; i++ ) {
+            //         columns[i].index = columns[i].visibleIndex;
+            //     }
+            // },
             "onRowScroll": (e) => {
                 console.info( 'onRowScroll super' );
                 var scrollable = e.component.getView('rowsView')._scrollable;
@@ -596,10 +596,10 @@ class GridController {
             }
         } );
         // DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {
-        //     extenders: {
-        //         controllers: {
-        //             columns: {
-        //                 getChooserColumns: function() {
+        //     "extenders": {
+        //         "controllers": {
+        //             "columns": {
+        //                 "getChooserColumns": function() {
         //                     var result = this._columns;
         //                     result.sort(function(column1, column2) {
         //                         return column1.visibleIndex - column2.visibleIndex;
@@ -609,7 +609,7 @@ class GridController {
         //             }
         //         }
         //     }
-        //  });
+        // });
         return this.gridDefaultConfig;
     }
 

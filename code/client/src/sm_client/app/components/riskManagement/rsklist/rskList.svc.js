@@ -271,16 +271,16 @@ class rskListService {
                 "caption":   lang.SALES_ORDER_NUMBER
             },
             {
-                "alignment":    'center',
-                "dataField":    'scheduleStatus',
-                "dataType":     'string',
-                "caption":      lang.SCHEDULE_STATUS,
-                "cellTemplate": (container, options) => {
-                    if (options.data.scheduleStatus) {
-                        container.addClass(self.setBackgroundColorForScheduleStatus(options.data.scheduleStatus));
-                        container.append(options.data.scheduleStatus);
-                    }
-                }
+                "alignment": 'center',
+                "dataField": 'scheduleStatus',
+                "dataType":  'string',
+                "caption":   lang.SCHEDULE_STATUS,
+                // "cellTemplate": (container, options) => {
+                //     if (options.data.scheduleStatus) {
+                //         container.addClass(self.setBackgroundColorForScheduleStatus(options.data.scheduleStatus));
+                //         container.append(options.data.scheduleStatus);
+                //     }
+                // }
             },
             {
                 "alignment": 'center',
