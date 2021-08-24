@@ -1,4 +1,4 @@
-// LINT_TAG EDB97DD59C39BF38A857673D67B5B52DB7C76F54BF43AF7653772B71FDC4DCFB
+// LINT_TAG 7ADB577AA6D105786A014BC3344EF422B70E332EEF53D01606BD6E961D8E64F1
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -388,11 +388,19 @@ public class NcTypeMigrationService extends BaseMigrationService {
         ncType.setDfltDispMngDispCode(validateImportedRecord(importTracker.getRecordMapForImport().getDispCodesMap(), ncType.getDfltDispMngDispCode(), ncType.getDfltDispMngDispCode()));
         ncType.setForceCcPre(validateImportedRecord(importTracker.getRecordMapForImport().getDispCodesMap(), ncType.getForceCcPre(), ncType.getForceCcPre()));
         ncType.setForceProcessPre(validateImportedRecord(importTracker.getRecordMapForImport().getProcessCodesMap(), ncType.getForceProcessPre(), ncType.getForceProcessPre()));
+
         ncType.setDfltSupvr(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltSupvr(), importTracker));
         ncType.setDfltApprGrpWca(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWca(), importTracker));
         ncType.setDfltApprGrpWpd(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWpd(), importTracker));
         ncType.setDfltApprGrpWd(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWd(), importTracker));
         ncType.setDfltApprGrpWcl(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWcl(), importTracker));
+
+        ncType.setDfltSupvrCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltSupvrCc(), importTracker));
+        ncType.setDfltApprGrpWcaCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWcaCc(), importTracker));
+        ncType.setDfltApprGrpWpdCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWpdCc(), importTracker));
+        ncType.setDfltApprGrpWdCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWdCc(), importTracker));
+        ncType.setDfltApprGrpWclCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWclCc(), importTracker));
+
         ncType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, ncType.getAttachmentGrp(), "NC", srcBusinessUnit, ncType.getBusinessUnit()));
         ncType.setCommentsMtsn(memoService.saveMemoHtml("NC", ncType.getBusinessUnit(), ncTypeMigrationDTO.getNcTypeCommentText(), 0L));
 
@@ -400,12 +408,14 @@ public class NcTypeMigrationService extends BaseMigrationService {
         ext.setNcType(ncType);
         ext.setNcTypePk(ncType.getNcTypePk());
         ext.setBusinessUnit(ncType.getBusinessUnit());
+
         ext.setNotiTempltEscalation(validateNotificationTemplate(ext.getNotiTempltEscalation(), importTracker));
         ext.setNotiTempltReassigned(validateNotificationTemplate(ext.getNotiTempltReassigned(), importTracker));
         ext.setNotiTempltWarnUser(validateNotificationTemplate(ext.getNotiTempltWarnUser(), importTracker));
         ext.setNotiTempltApproved(validateNotificationTemplate(ext.getNotiTempltApproved(), importTracker));
         ext.setNotiTempltAssigned(validateNotificationTemplate(ext.getNotiTempltAssigned(), importTracker));
         ext.setNotiTempltTaskCompleted(validateNotificationTemplate(ext.getNotiTempltTaskCompleted(), importTracker));
+
         ext.setDiscrepancyDesc(validateImportedRecord(importTracker.getRecordMapForImport().getStandardTextMap(), ext.getDiscrepancyDesc(), ext.getDiscrepancyDesc()));
         ext.setDispositionDesc(validateImportedRecord(importTracker.getRecordMapForImport().getStandardTextMap(), ext.getDispositionDesc(), ext.getDispositionDesc()));
 
