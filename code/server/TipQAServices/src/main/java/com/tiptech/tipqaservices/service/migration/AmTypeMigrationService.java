@@ -1,4 +1,4 @@
-// LINT_TAG F35BA234CE6328A426607BE4C47B25F6FA31B0F0FFF5F43CC2A7AFF53B5D11BB
+// LINT_TAG 8D63F00132D43FAA24DC8202662CE2CE1C4108E0A76631AE1DED8041CE000489
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
@@ -76,7 +76,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> amTypes, List<String> businessUnitList) throws SQLException {
-        Set<String> newAmTypes = amTypes.stream().filter(type -> !exportTracker.getAmTypeSet().contains(type)).collect(Collectors.toSet());
+        Set<String> newAmTypes = amTypes.stream().filter(type -> !exportTracker.getAmTypeSet().contains(type) && !isNull(type)).collect(Collectors.toSet());
         if (!newAmTypes.isEmpty()) {
             try {
                 List<String> newAmTypesList = new ArrayList<>(newAmTypes);

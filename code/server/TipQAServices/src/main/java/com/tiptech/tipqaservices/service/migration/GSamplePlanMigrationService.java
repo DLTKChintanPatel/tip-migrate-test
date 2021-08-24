@@ -1,4 +1,4 @@
-// LINT_TAG 87BB6EF15079AB4E436276C81DB2015B092701597D3B0745F0EAF5A1636C8118
+// LINT_TAG 78F8FA879FB36FA2CE8C3BEF57CED11E08E71F11323E9D832CA5F9C113039972
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
@@ -52,7 +52,7 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> samplePlanList, List<String> businessUnitList) {
-        samplePlanList = samplePlanList.stream().filter(samplePlan -> !exportTracker.getgSamplePlanSet().contains(samplePlan)).collect(Collectors.toSet());
+        samplePlanList = samplePlanList.stream().filter(samplePlan -> !exportTracker.getgSamplePlanSet().contains(samplePlan) && !isNull(samplePlan)).collect(Collectors.toSet());
         if (!samplePlanList.isEmpty()) {
             try {
                 // GSamplePlan

@@ -1,4 +1,4 @@
-// LINT_TAG D8D2F9E2B3BE41ECFFCDDFE89A478C03648EB59AFB6AFB8C7947CD581EDDEDDA
+// LINT_TAG B8A3618A96F0A83BD678DD1CD79C4E5E96BA11C83A5E9388082689A5D65E11A7
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
@@ -68,7 +68,7 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> skillLevels, List<String> businessUnitList) throws SQLException {
-        Set<String> newSkillLevels = skillLevels.stream().filter(x -> !exportTracker.getSkillLevelSet().contains(x)).collect(Collectors.toSet());
+        Set<String> newSkillLevels = skillLevels.stream().filter(x -> !exportTracker.getSkillLevelSet().contains(x) && !isNull(x)).collect(Collectors.toSet());
         if (!newSkillLevels.isEmpty()) {
             try {
                 exportTracker.getSkillLevelSet().addAll(newSkillLevels);

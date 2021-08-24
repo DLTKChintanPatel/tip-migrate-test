@@ -1,4 +1,4 @@
-// LINT_TAG 85708E64AE3A8AA580F2F4227A830CFC2C561FC9C6C1EAE89C8D0CCE2E8FE541
+// LINT_TAG 64DC911C8EF1C2B459D76BF7271DF57E9DABB4F6217B85C3216004F5976C070E
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -51,7 +51,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getCaTaskPlanTemplateSet().contains(template)).collect(Collectors.toSet());
+        Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getCaTaskPlanTemplateSet().contains(template) && !isNull(template)).collect(Collectors.toSet());
         if (!filteredTemplateNames.isEmpty()) {
             try {
                 List<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperList = correctiveActionDAO.getCaTaskPlanTemplateUpperList(new ArrayList<>(filteredTemplateNames), businessUnitList);

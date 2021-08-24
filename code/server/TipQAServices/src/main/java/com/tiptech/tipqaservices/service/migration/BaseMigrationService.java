@@ -1,4 +1,4 @@
-// LINT_TAG 9F98150F9B6DD4C4416FBAC0E5D170AC1DC36A571D4165A30DE554F68963111
+// LINT_TAG A62A744A6214AD854C5282609A246F294E6E604AF6321194DDD93219E441CF08
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -21,14 +21,14 @@ public class BaseMigrationService {
         if(value == null) {
             return null;
         }
-        RecordAndStatus status = map.getOrDefault(key, new RecordAndStatus<>(null, MigrationEnums.MigrationStatus.FAIL));
+        RecordAndStatus<T> status = map.getOrDefault(key, new RecordAndStatus<>(null, MigrationEnums.MigrationStatus.FAIL));
         return status.getStatus() == MigrationEnums.MigrationStatus.PASS ? value: null;
     }
     protected <T> boolean importedRecordPassed(Map<String, RecordAndStatus<T>> map, String key) {
         if (key == null) {
             return false;
         } else {
-            RecordAndStatus status = map.getOrDefault(key, new RecordAndStatus<>(null, MigrationEnums.MigrationStatus.FAIL));
+            RecordAndStatus<T> status = map.getOrDefault(key, new RecordAndStatus<>(null, MigrationEnums.MigrationStatus.FAIL));
             return status.getStatus() != MigrationEnums.MigrationStatus.FAIL;
         }
     }

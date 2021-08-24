@@ -1,4 +1,4 @@
-// LINT_TAG 385D32E27755EE5F97D5A303105335B1BBC32838C201F0F28EC46E87A4E0DA07
+// LINT_TAG 32CCEDE8132F672C84D25646F9EA0E3F00E2B6D6CBE1CC4BA51C6F2A361A666C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -51,7 +51,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, String moduleType, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getDmTaskPlanTemplateSet().contains(template)).collect(Collectors.toSet());
+        Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getDmTaskPlanTemplateSet().contains(template) && !isNull(template)).collect(Collectors.toSet());
         if (!filteredTemplateNames.isEmpty()) {
             try {
                 List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(new ArrayList<>(filteredTemplateNames), businessUnitList);

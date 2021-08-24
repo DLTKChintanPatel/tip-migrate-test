@@ -1,4 +1,4 @@
-// LINT_TAG 17D7AA04CCB56D8F848AE43C20A79853E9A10DBC8B32C6BB319B75F8F845DC49
+// LINT_TAG 5F287577198907E99A55A20D944105B3F9FA758783B850827268C0182E58CC88
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
@@ -46,7 +46,7 @@ public class GManufacturerMigrationService extends BaseMigrationService {
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType,
                             Set<String> manufacturers, List<String> businessUnitList) {
 
-        Set<String> newManufacturers = manufacturers.stream().filter(x -> !exportTracker.getManufacturerSet().contains(x)).collect(Collectors.toSet());
+        Set<String> newManufacturers = manufacturers.stream().filter(x -> !exportTracker.getManufacturerSet().contains(x) && !isNull(x)).collect(Collectors.toSet());
         if (!newManufacturers.isEmpty()) {
             try {
                 Set<String> countryCodeSet = new HashSet<>();

@@ -1,4 +1,4 @@
-// LINT_TAG 372B6F005AFD0152EB9A429A04580411AE4CB64CCA307138A2F66993B4A48105
+// LINT_TAG A33E939A97F3FF324F9AF78F54B43C2ED54EBDE6AD718FB02D329C02BC1BD721
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -126,7 +126,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> chTypes, List<String> businessUnitList) throws SQLException {
 
-        Set<String> newChTypes = chTypes.stream().filter(type -> !exportTracker.getChTypeSet().contains(type)).collect(Collectors.toSet());
+        Set<String> newChTypes = chTypes.stream().filter(type -> !exportTracker.getChTypeSet().contains(type) && !isNull(type)).collect(Collectors.toSet());
         if (!newChTypes.isEmpty()) {
             try {
                 List<String> newChTypesList = new ArrayList<>(newChTypes);

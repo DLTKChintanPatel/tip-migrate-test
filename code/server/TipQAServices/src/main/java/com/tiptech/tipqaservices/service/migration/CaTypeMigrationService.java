@@ -1,4 +1,4 @@
-// LINT_TAG 11ABFC6482537D5918544BF9A107F0757401BA16E5D9927168DEA29082C8CDCB
+// LINT_TAG 4AF0002B516BFA3D93EF4CEBCD2EF678E34BE849485283687A2E93FE41A0A2E8
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -117,7 +117,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> caTypes, List<String> businessUnitList) throws SQLException {
-        Set<String> newCaTypes = caTypes.stream().filter(type -> !exportTracker.getCaTypeSet().contains(type)).collect(Collectors.toSet());
+        Set<String> newCaTypes = caTypes.stream().filter(type -> !exportTracker.getCaTypeSet().contains(type) && !isNull(type)).collect(Collectors.toSet());
         if (!newCaTypes.isEmpty()) {
             try {
                 List<String> newCaTypeList = new ArrayList<>(newCaTypes);

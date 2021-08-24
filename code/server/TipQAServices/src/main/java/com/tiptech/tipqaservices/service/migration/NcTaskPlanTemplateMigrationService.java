@@ -1,4 +1,4 @@
-// LINT_TAG 1EA4B182E502F67FFA1FF1DB8DD95D0D34F8C0A8049690672128042E3236A2E7
+// LINT_TAG 367F002156E5A4808B0CD553C979E2E48BA81A537E61C13BF927C616049F0756
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
@@ -53,7 +53,7 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
     AttachmentMigrationService attachmentMigrationService;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, List<String> businessUnitList) throws SQLException {
-        Set<String> newTemplates = templateNames.stream().filter(template -> !exportTracker.getNcTaskPlanTemplateSet().contains(template)).collect(Collectors.toSet());
+        Set<String> newTemplates = templateNames.stream().filter(template -> !exportTracker.getNcTaskPlanTemplateSet().contains(template) && !isNull(template)).collect(Collectors.toSet());
         if (!newTemplates.isEmpty()) {
             try {
                 List<NcTaskPlanTemplateUpper> upperList = nonconformanceGeneralDAO.getNcTaskPlanTemplateUpperList(new ArrayList<>(newTemplates), businessUnitList);

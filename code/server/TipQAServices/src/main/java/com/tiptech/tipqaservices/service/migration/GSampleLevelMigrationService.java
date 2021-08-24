@@ -1,4 +1,4 @@
-// LINT_TAG B3413540CAE08A74C9BFD02D2DDFFE48F754B2BB54D63A3E2DB017E778987A8C
+// LINT_TAG 79371B22B7CCA4DD8D226B831F343D78054D28332132B6922CC84300C4CB496F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
@@ -48,7 +48,7 @@ public class GSampleLevelMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> sampleLevelList, List<String> businessUnitList) {
-        sampleLevelList = sampleLevelList.stream().filter(sampleLevel -> !exportTracker.getgSampleLevelSet().contains(sampleLevel)).collect(Collectors.toSet());
+        sampleLevelList = sampleLevelList.stream().filter(sampleLevel -> !exportTracker.getgSampleLevelSet().contains(sampleLevel) && !isNull(sampleLevel)).collect(Collectors.toSet());
         if (!sampleLevelList.isEmpty()) {
             try {
                 List<GSampleLevels> gSampleLevelObjList = gSampleLevelsDAO.getGSampleLevelList(new ArrayList<>(sampleLevelList), businessUnitList);

@@ -1,4 +1,4 @@
-// LINT_TAG 2F96C74399B6D8457FCEF4EA86E7A5168BA4B314ECFB650CD47E70249D1EC01B
+// LINT_TAG A307236D8374DD15CA8CC2518ACF583D561847D0B4AF6DA39741BDA15DA7DAA0
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -88,7 +88,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
     ApqTypeDAO apqTypeDAO;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> apqTypes, List<String> businessUnitList) throws SQLException {
-        Set<String> newApqTypes = apqTypes.stream().filter(apqType -> !exportTracker.getApqTypeSet().contains(apqType)).collect(Collectors.toSet());
+        Set<String> newApqTypes = apqTypes.stream().filter(apqType -> !exportTracker.getApqTypeSet().contains(apqType) && !isNull(apqType)).collect(Collectors.toSet());
         if (!newApqTypes.isEmpty()) {
             try {
                 List<String> newApqTypeList = new ArrayList<>(newApqTypes);
