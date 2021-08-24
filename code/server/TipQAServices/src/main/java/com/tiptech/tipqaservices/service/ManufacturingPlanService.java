@@ -1,4 +1,4 @@
-// LINT_TAG 354B3663F929AAA63C5DDE4FBF0F64618069DF0BFD2E1EBC553640E7B776BFE7
+// LINT_TAG 6966AE3C638396536C4878CFB874642E87A1A6773EB13F1A569AE5DBD5964FDD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -136,7 +136,6 @@ import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
-import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -152,9 +151,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
@@ -3566,20 +3569,27 @@ public class ManufacturingPlanService {
                 + "manufacturingPlanReport" + File.separator + "ManufacturingPlanReport.jasper";
         List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
         List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
-        ReportResponseDTO responsePdf = this.fillManufacturingPlanReport(compiledReportFilePath, request, attachmentList);
-        if (attachmentList.size() > 0) {
+        AttachmentManager attachMgr = new AttachmentManager();
+        ReportResponseDTO responsePdf = this.fillManufacturingPlanReport(compiledReportFilePath, request, attachmentList, attachMgr);
+        if (request.isIncludeAttachments() && (attachmentList.size() > 0 || attachMgr.size() > 0)) {
             ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
             reportToWrite.setReportResponse(responsePdf);
-            reportToWrite.setAttachmentList(attachmentList);
+            if (attachmentList.size() > 0) {
+                reportToWrite.setAttachmentList(attachmentList);
+            }
+            else if (attachMgr.size() > 0) {
+                reportToWrite.setAttachmentResponseList(attachMgr.getAttachmentList());
+                reportToWrite.setAttachResponseListAvailable(true);
+            }
             reportToWriteList.add(reportToWrite);
-            response = reportService.generateZipReport(reportToWriteList, "ManufacturingPlanReport", request.getBusinessUnit());
+            response = reportService.generateZipReport(reportToWriteList, "ManufacturingPlanReport", request.getBusinessUnit(), false);
         } else {
             response = responsePdf;
         }
         return response;
     }
     
-    public ReportResponseDTO fillManufacturingPlanReport(String compiledReportFilePath, GetManufacturingPlanReportRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws JRException, Throwable {
+    public ReportResponseDTO fillManufacturingPlanReport(String compiledReportFilePath, GetManufacturingPlanReportRequestDTO request, List <AttachmentRequestDTO> attachmentList, AttachmentManager attachMgr) throws JRException, Throwable {
         List<String> businessUnits = new ArrayList<>(1);
         businessUnits.add(request.getBusinessUnit());
         ReportResponseDTO response = new ReportResponseDTO();
@@ -3602,7 +3612,7 @@ public class ManufacturingPlanService {
         parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList, false));
         parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
         parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
-        parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits));
+        parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachMgr));
         parameters.put("planComments", planComments.toString());
         parameters.put("changeComments", changeComments.toString());
 
@@ -3618,6 +3628,13 @@ public class ManufacturingPlanService {
         parameters.put("printSumPlanApprovals", request.getPrintSumPlanApprovals());
         // summary plan approvals: for each unique approval group, get the latest transacted plan approval row
         parameters.put("summaryPlanApprovalData", fillSummaryPlanApprovalForMfgPlanReport(planApproval, request.getPrintSumPlanApprovals()));
+        byte dearr[] = userInfo.getReportHeaderImage();
+        if (dearr != null && request.isIncludeGraphicImage() ) {
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+        parameters.put("showGraphicHeader", request.isIncludeGraphicImage() ? "T": "F");
        
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -4019,7 +4036,7 @@ public class ManufacturingPlanService {
         }
     }
     
-    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) throws Exception {
+    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) throws SQLException {
         JRBeanCollectionDataSource response = null;
         if(!request.getPrintSpecificInsDetail()) {
             return null;
@@ -4031,9 +4048,9 @@ public class ManufacturingPlanService {
         Collections.sort(specificInstructionList, SnSpecInstructions.snSpecInstrucComparatorByStepSubStep);
 
         if (!request.getIsWasReport()) {
-            specificInstructionData = populateSpecificInstructionDTO(specificInstructionList, null, false);
+            specificInstructionData = populateSpecificInstructionDTO(specificInstructionList, null, false, attachMgr, request.isIncludeAttachments());
         } else if(request.getPlanRevision() > 1){
-            specificInstructionData = getSpecificInstructionDTOForIsWasReport(request, specificInstructionList, businessUnits);
+            specificInstructionData = getSpecificInstructionDTOForIsWasReport(request, specificInstructionList, businessUnits, attachMgr);
         }
         //specificInstructionData.get(2).getSpecInstructionEditorDTO().get(3).setText("");
         if(!isNull(request.getSelectedRouteOpSteps()) && !request.getSelectedRouteOpSteps().isEmpty()){
@@ -4046,14 +4063,14 @@ public class ManufacturingPlanService {
     }
 
     private List<SnSpecInstructionsReportDTO> getSpecificInstructionDTOForIsWasReport(GetManufacturingPlanReportRequestDTO request,
-                                                                                      List<SnSpecInstructions> currentSpecificInstructionList, List<String> businessUnits) throws SQLException {
+                                                                                      List<SnSpecInstructions> currentSpecificInstructionList, List<String> businessUnits, AttachmentManager attachMgr) throws SQLException {
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
         List<SnSpecInstructions> previousSpecificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision() - 1, businessUnits, true, snSetup.getSubstWorkOrder());
         List<SnSpecInstructions> currentSpecificInstructionWithFirstRevision = manufacturingPlanDAO.getSpecificInstructionWithFirstRevisionForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         List<SnSpecInstructionsReportDTO> specificInstructionList = new ArrayList<>();
         List<SnSpecInstructions> deletedSpecificInstruction = getDeleteSpecificInstructionList(currentSpecificInstructionList, currentSpecificInstructionWithFirstRevision, businessUnits);
-        specificInstructionList.addAll(populateSpecificInstructionDTO(deletedSpecificInstruction, "WAS", true));
-        specificInstructionList.addAll(getEditedSpecificInstructionList(currentSpecificInstructionList, previousSpecificInstructionList, businessUnits));
+        specificInstructionList.addAll(populateSpecificInstructionDTO(deletedSpecificInstruction, "WAS", true, attachMgr, request.isIncludeAttachments()));
+        specificInstructionList.addAll(getEditedSpecificInstructionList(currentSpecificInstructionList, previousSpecificInstructionList, businessUnits, attachMgr, request.isIncludeAttachments()));
         sortSpecificInstruction(specificInstructionList);
         return specificInstructionList;
     }
@@ -4070,7 +4087,7 @@ public class ManufacturingPlanService {
     }
 
 
-    private List<SnSpecInstructionsReportDTO> getEditedSpecificInstructionList(List<SnSpecInstructions> currentSpecificInstructionList, List<SnSpecInstructions> previousSpecificInstructionList, List<String> businessUnits) throws SQLException {
+    private List<SnSpecInstructionsReportDTO> getEditedSpecificInstructionList(List<SnSpecInstructions> currentSpecificInstructionList, List<SnSpecInstructions> previousSpecificInstructionList, List<String> businessUnits, AttachmentManager attachMgr, boolean isIncludeAttachments) throws SQLException {
         Map<String, Boolean> previousSpecificInstructionMap = populateSpecificInstructionMapFromList(previousSpecificInstructionList);
         List<SnSpecInstructions> editedSnSpecInstructionList = new ArrayList<>();
         List<SnSpecInstructions> prevPlanRevSnSpecInstructionThatWasEdited = new ArrayList<>();
@@ -4097,8 +4114,8 @@ public class ManufacturingPlanService {
         }
 
         List<SnSpecInstructionsReportDTO> mergedEditedAndPrevPlanRevInstructions = new ArrayList<>();
-        mergedEditedAndPrevPlanRevInstructions.addAll(populateSpecificInstructionDTO(editedSnSpecInstructionList, "IS", false));
-        mergedEditedAndPrevPlanRevInstructions.addAll(populateSpecificInstructionDTO(prevPlanRevSnSpecInstructionThatWasEdited, "WAS", false));
+        mergedEditedAndPrevPlanRevInstructions.addAll(populateSpecificInstructionDTO(editedSnSpecInstructionList, "IS", false, attachMgr, isIncludeAttachments));
+        mergedEditedAndPrevPlanRevInstructions.addAll(populateSpecificInstructionDTO(prevPlanRevSnSpecInstructionThatWasEdited, "WAS", false, attachMgr, isIncludeAttachments));
         return mergedEditedAndPrevPlanRevInstructions;
     }
 
@@ -4150,7 +4167,7 @@ public class ManufacturingPlanService {
         return map;
     }
 
-    private List<SnSpecInstructionsReportDTO> populateSpecificInstructionDTO(List<SnSpecInstructions> specificInstructionList, String isWasValue, boolean isDeleted) throws SQLException {
+    private List<SnSpecInstructionsReportDTO> populateSpecificInstructionDTO(List<SnSpecInstructions> specificInstructionList, String isWasValue, boolean isDeleted, AttachmentManager attachMgr, boolean isInsertAttachment) throws SQLException {
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
         for(SnSpecInstructions specInstructions : specificInstructionList){
             SnSpecInstructionsReportDTO specInstructionsReportDTO = new SnSpecInstructionsReportDTO();
@@ -4171,6 +4188,20 @@ public class ManufacturingPlanService {
             specInstructionsReportDTO.setSpecInstructionEditorDTO(specificInstructionEditorDTOList);
             specInstructionsReportDTO.setDeleted(isDeleted);
             specInstructionsReportDTO.setIsWas(isWasValue);
+            List<String> attachNames = new ArrayList<>();
+            if ( isInsertAttachment && specInstructions.getAttachmentGrpViewable() > 0) {
+                List<String> list = reportService.getAttachmentList(attachMgr,
+                        new AttachmentRequestDTO("SN", "A", specInstructions.getAttachmentGrpViewable(), specInstructions.getBusinessUnit()),
+                        true );
+                attachNames.addAll(list);
+            }
+            if ( isInsertAttachment && specInstructions.getAttachmentGrp() > 0) {
+                List<String> list = reportService.getAttachmentList(attachMgr,
+                        new AttachmentRequestDTO("SN", "A", specInstructions.getAttachmentGrp(), specInstructions.getBusinessUnit()),
+                        true );
+                attachNames.addAll(list);
+            }
+            specInstructionsReportDTO.setAttachNames(attachNames);
             specificInstructionData.add(specInstructionsReportDTO);
         }
         return specificInstructionData;

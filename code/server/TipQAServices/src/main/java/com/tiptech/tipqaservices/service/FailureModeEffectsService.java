@@ -1,4 +1,4 @@
-// LINT_TAG F6D3076D23BC09028566A73128B96CC2A72C00E384BC87C79068F8CC762AE0E4
+// LINT_TAG 7BD9839B62981655C9030F51989055FAEBCCA61E1B01AF4FA9E3BEAD3AA6C266
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -474,7 +474,17 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private boolean shouldUpdateEscalationFields(FmeRecord previousFmeRecord, FmeRecord updatedFmeRecord) {
-        return previousFmeRecord == null || dateEqual(previousFmeRecord.getDueDate(), updatedFmeRecord.getDueDate());
+        boolean shouldUpdateEscalation = false;
+        if (!isNull(previousFmeRecord)) {
+            if (!isNull(updatedFmeRecord)) {
+                shouldUpdateEscalation |= !isNull(previousFmeRecord.getDueDate())
+                        || !dateEqual(previousFmeRecord.getDueDate(), updatedFmeRecord.getDueDate());
+            }
+            shouldUpdateEscalation = shouldUpdateEscalation || !isNull(updatedFmeRecord.getNextEscDate());
+        } else {
+            shouldUpdateEscalation = !isNull(updatedFmeRecord.getDueDate()) && !isNullorEmpty(updatedFmeRecord.getFmeWhoResp());
+        }
+        return shouldUpdateEscalation;
     }
 
     private void updateActionHistory(Session session,FmeRecord fmeRecord, String businessUnit, String loginId,
@@ -833,7 +843,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
     public FmeListForEscResponseDTO getFmeListForEscFme(FmeListEscalationRequestDTO request) {
         FmeListForEscResponseDTO response = new FmeListForEscResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         if(request.getSelectedFMEType() == null || request.getSelectedFMEType().isEmpty()) {
             List<FmeType> types = fmeEscalationDAO.getFmeTypeListForBU(buList);
             List<String> typeList = new ArrayList<>();

@@ -1,4 +1,4 @@
-// LINT_TAG B389B0CA7DD605A977B861BACB6936DFC08251421EB3FFF27DB4F06E66431740
+// LINT_TAG 5BBB6C7A687DB46F12BEF93A7D95675AC912641B474E4B0C385AB21C7BDA7E46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.jdbc.TooManyRowsAffectedException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -84,7 +85,12 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
                         "Saved work order Route Header: " + stgWorkOrderRouteHeader.getWorkOrder(), logs);
             }
             response = true;
-        } 
+        }
+        catch (TooManyRowsAffectedException e) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved Work order: " + stgWorkOrderRouteHeader.getWorkOrder()+ "; Exception: " + " Too many rows containing same constraints", logs);
+            logger.error("StgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader", e);
+        }
         catch (Exception e) {
             stgWorkOrderRouteHeader.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

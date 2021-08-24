@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
-"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
 <!-- Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.AmCustomData" table="AM_CUSTOM_DATA" optimistic-lock="version">

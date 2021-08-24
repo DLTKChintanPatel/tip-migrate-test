@@ -1,4 +1,4 @@
-// LINT_TAG C655C75CDABC4CE5C53A992C24E3C9DE541571AF1B7E597D646DB20F628F3031
+// LINT_TAG 9A11E7FDB5AC55BBFC9F402938F81BD4762CA6E9269F68274EA899F87D03541F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -115,6 +115,7 @@ public class ReceivingInspectionRecordDTO {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateApproved;
+    private String rStatus;
 
     public String getApprovedBy() {
         return approvedBy;
@@ -878,4 +879,8 @@ public class ReceivingInspectionRecordDTO {
     public void setModelNumber(String modelNumber) {
         this.modelNumber = modelNumber;
     }
+
+    public String getrStatus() { return rStatus; }
+
+    public void setrStatus(String rStatus) { this.rStatus = rStatus; }
 }

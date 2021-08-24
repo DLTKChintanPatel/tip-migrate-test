@@ -1,4 +1,4 @@
-// LINT_TAG 4B05F64572C93F4B97B7A227AA5FA7F09281976068C8FFADDD8AD0865231C4E1
+// LINT_TAG 81B6E153918CEA1533AB27933AE1F9B339FBC70EF55AEADC7B92025321E68603
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskCodeDAO;
@@ -31,16 +31,16 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
     final String ImportExportKeyForList = "gTaskCodeList";
 
     @Autowired
-    private GTaskCodeDAO gTaskCodeDAO;
+    GTaskCodeDAO gTaskCodeDAO;
 
     @Autowired
-    private MemoService memoService;
+    MemoService memoService;
 
     @Autowired
-    private DateUtils dateUtils;
+    DateUtils dateUtils;
 
     @Autowired
-    private UserInfo userInfo;
+    UserInfo userInfo;
 
     @Autowired
     AttachmentMigrationService attachmentMigrationService;
@@ -121,7 +121,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gTaskCode.getTaskCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
                 } else {
                     importTracker.logDuplicate(recordType, gTaskCode.getTaskCode());

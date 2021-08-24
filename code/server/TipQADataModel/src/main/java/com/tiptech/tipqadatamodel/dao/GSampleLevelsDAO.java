@@ -1,4 +1,4 @@
-// LINT_TAG F7F7F80F12DF53FE8326736B9A78649C0295BAB9FE6D49BBE22571D99278A19D
+// LINT_TAG CDC9B726EDFCACDDABF147E4F6F6E2004CC9CF6E6B6BAA27F0997207A3388137
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,29 +6,35 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GSampleLetters;
+import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
 import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
  * @author Dhaivat
  */
 @Repository(value = "GSampleLevelsDAO")
+@Transactional
 public class GSampleLevelsDAO extends BaseDAO{
     
     @Autowired
@@ -141,12 +147,39 @@ public class GSampleLevelsDAO extends BaseDAO{
     }
 
     public List<GSampleLevelsExt> getGSampleLevelExtListByPkList(List<Long> sampleLevelPkList, List<String> businessUnitList) {
-        List<GSampleLevelsExt> gSampleLevelExtResponseList = new ArrayList<>();
-        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "GSampleLevelsPk", sampleLevelPkList));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
-        gSampleLevelExtResponseList = queryList(GSampleLevelsExt.class, conditions);
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSampleLevelsExt.class);
+        ca.add(Restrictions.in("GSampleLevelsPk", sampleLevelPkList));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        return ca.list();
+    }
 
-        return gSampleLevelExtResponseList;
+    public List<GSampleLetters> getGSampleLettersList(List<String> inspectionLevels, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "inspectionLevel", inspectionLevels));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GSampleLetters.class, conditions);
+    }
+
+    public List<GSampleLettersExt> getGSampleLettersExtListByPkList(List<Long> pkList, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSampleLettersExt.class);
+        ca.add(Restrictions.in("GSampleLettersPk", pkList));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        return ca.list();
+    }
+
+    public void deleteSampleLettersByInspectionLevel(String inspectionLevel, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" DELETE FROM G_SAMPLE_LETTERS \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	INSPECTION_LEVEL = :inspectionLevel \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("inspectionLevel", inspectionLevel);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
     }
 }

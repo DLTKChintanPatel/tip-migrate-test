@@ -1,4 +1,4 @@
-// LINT_TAG 7317C783063DA78FE08B88FA4B7EFA5DB58B40DCECECE06D8F1A45FB833EC64E
+// LINT_TAG 103656092FA41A1B209F63B9B4D9DF28BD4E298852D8BE76693EB2C012116198
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.StandardDispDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -20,6 +18,9 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository(value = "StandardDispDAO")
 @Transactional
@@ -150,5 +151,12 @@ public class StandardDispDAO extends BaseDAO {
         cr.add(Restrictions.ilike("shortDesc", shortDesc));
         GStandardDisp gStandardDispList = (GStandardDisp) cr.uniqueResult();  
         return gStandardDispList;
+    }
+
+    public List<GStandardDisp> getGStandardDispList(List<String> shortDescList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "shortDesc", shortDescList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GStandardDisp.class, conditions);
     }
 }

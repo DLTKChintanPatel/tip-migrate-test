@@ -1,4 +1,4 @@
-// LINT_TAG FBB493DAF99677E5119D3732A12A3C4BE2AD337963C73CA864E44BDAAD3118D9
+// LINT_TAG 8F4D95C40EBD334001335C6DCE7A6A75263AC68EF53EEA90B65366E6F456E5BC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GStandardDeviation;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
@@ -141,9 +142,6 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
-import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
-import com.tiptech.tipqaservices.dto.GProcessCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.IpFirstPassYieldReportDTO;
 import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
@@ -153,6 +151,8 @@ import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
+import com.tiptech.tipqaservices.dto.GProcessCodeByOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.GProcessCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
@@ -186,6 +186,7 @@ import com.tiptech.tipqaservices.dto.IpCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
+import com.tiptech.tipqaservices.dto.IpFirstPassYieldReportDTO;
 import com.tiptech.tipqaservices.dto.IpModifyKeyDataRequestDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpNumCustDataCalcHistDTO;
@@ -204,6 +205,7 @@ import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.MilStdCriteriaDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
@@ -276,6 +278,7 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -2310,6 +2313,11 @@ public class InspectionService {
                     inspectionCriteriaDTO.setConfigurationReportable(ipCriteria.getConfigurationReportable());
                     inspectionCriteriaDTO.setMachineDataTestName(ipCriteria.getMachineDataTestName());
                     inspectionCriteriaDTO.setGdtPrimary(ipCriteria.getGdtPrimary());
+                    inspectionCriteriaDTO.setGdtDescription(ipCriteria.getGdtDescription());
+                    inspectionCriteriaDTO.setPositiveTolerance(ipCriteria.getPositiveTolerance());
+                    inspectionCriteriaDTO.setNegativeTolerance(ipCriteria.getNegativeTolerance());
+                    inspectionCriteriaDTO.setBilateralTolerance(ipCriteria.getBilateralTolerance());
+                    inspectionCriteriaDTO.setUnits2(ipCriteria.getUnits2());
                 }
                 
             } else {  //Common Criteria. 
@@ -2346,6 +2354,12 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCommCrit.getMachineDataRetrievalMethod());
                     inspectionCriteriaDTO.setReferenceLocation(ipCommCrit.getReferenceLocation());
                     inspectionCriteriaDTO.setMachineDataTestName(ipCommCrit.getMachineDataTestName());
+                    inspectionCriteriaDTO.setGdtPrimary(ipCommCrit.getGdtPrimary());
+                    inspectionCriteriaDTO.setGdtDescription(ipCommCrit.getGdtDescription());
+                    inspectionCriteriaDTO.setPositiveTolerance(ipCommCrit.getPositiveTolerance());
+                    inspectionCriteriaDTO.setNegativeTolerance(ipCommCrit.getNegativeTolerance());
+                    inspectionCriteriaDTO.setBilateralTolerance(ipCommCrit.getBilateralTolerance());
+                    inspectionCriteriaDTO.setUnits2(ipCommCrit.getUnits2());
                 }
             }
             
@@ -2883,6 +2897,18 @@ public class InspectionService {
         BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
         inspectionCriteriaDTO.setSampleSize(sampleSize);
         
+        if ("1916".equals(inspectionCriteriaDTO.getPlanCode())  && "V".equals(inspectionCriteriaDTO.getMeasurementType())) {
+            GStandardDeviation standardDeviation = this.getStandardDeviation(inspectLevel, businessUnit,new BigDecimal(lotQty));
+            if (standardDeviation != null ) {
+                if (inspectionCriteriaDTO.getSpecMin() != null || inspectionCriteriaDTO.getSpecMax() != null) {
+                    inspectionCriteriaDTO.setkCriterion(standardDeviation.getKvalue());
+                }
+                if (inspectionCriteriaDTO.getSpecMin() != null && inspectionCriteriaDTO.getSpecMax() != null) {
+                    inspectionCriteriaDTO.setfCriterion(standardDeviation.getFvalue());
+                }
+            }
+        }
+        
 //        inspectionCriteriaDTO.setSampleSize( CalculationHelper.calculateSamplingValues( ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), lotQty.longValue() ).longValue() );
         inspectionCriteriaDTO.setInstructionsMTSN( ipCriteria.getInstMtsn() );
         inspectionCriteriaDTO.setResultMtsn( 0L );
@@ -2932,6 +2958,18 @@ public class InspectionService {
             BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
             inspectionCriteriaDTO.setSampleSize(sampleSize);
             
+            if ("1916".equals(inspectionCriteriaDTO.getPlanCode())  && "V".equals(inspectionCriteriaDTO.getMeasurementType())) {
+                GStandardDeviation standardDeviation = this.getStandardDeviation(inspectLevel, businessUnit,new BigDecimal(lotQty));
+                if (standardDeviation != null ) {
+                    if (inspectionCriteriaDTO.getSpecMin() != null || inspectionCriteriaDTO.getSpecMax() != null) {
+                        inspectionCriteriaDTO.setkCriterion(standardDeviation.getKvalue());
+                    }
+                    if (inspectionCriteriaDTO.getSpecMin() != null && inspectionCriteriaDTO.getSpecMax() != null) {
+                        inspectionCriteriaDTO.setfCriterion(standardDeviation.getFvalue());
+                    }
+                }
+            }
+            
             inspectionCriteriaDTO.setInstructionsMTSN( ipCommCritIntfc.getInstMtsn() );
             inspectionCriteriaDTO.setResultMtsn( 0L );
             inspectionCriteriaDTO.setResultAttachmentGrp( 0L );
@@ -2979,6 +3017,18 @@ public class InspectionService {
             
             BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
             inspectionCriteriaDTO.setSampleSize(sampleSize);
+            
+            if ("1916".equals(inspectionCriteriaDTO.getPlanCode())  && "V".equals(inspectionCriteriaDTO.getMeasurementType())) {
+                GStandardDeviation standardDeviation = this.getStandardDeviation(inspectLevel, businessUnit,new BigDecimal(lotQty));
+                if (standardDeviation != null ) {
+                    if (inspectionCriteriaDTO.getSpecMin() != null || inspectionCriteriaDTO.getSpecMax() != null) {
+                        inspectionCriteriaDTO.setkCriterion(standardDeviation.getKvalue());
+                    }
+                    if (inspectionCriteriaDTO.getSpecMin() != null && inspectionCriteriaDTO.getSpecMax() != null) {
+                        inspectionCriteriaDTO.setfCriterion(standardDeviation.getFvalue());
+                    }
+                }
+            }
             
 //            inspectionCriteriaDTO.setSampleSize( CalculationHelper.calculateSamplingValues( ipCriteriaIntfc.getPlanCode(), ipCriteriaIntfc.getPercentQty(), lotQty.longValue() ).longValue() );
             
@@ -3437,10 +3487,14 @@ public class InspectionService {
         }
         
         if ( req.isIsCriteriaRowSaving() ) {
+            List<Long> milStdCritieriaPKList = new ArrayList();
+            List<MilStdCriteriaDTO> milStdCriteriaList = new ArrayList();
             for ( InspectionSaveCritDTO inspectionSaveCritDTO : req.getIpCrit() ) {
+                Boolean preExistingFailure = false;
                 IpResult ipResult = new IpResult();
                 if ( !inspectionSaveCritDTO.isIsNewCriteriaRow() ) {
                     ipResult = inspectionDAO.getIpResultByPk(inspectionSaveCritDTO.getPk());
+                    preExistingFailure = ipResult.getFailQty().compareTo(BigDecimal.ZERO) > 0;
                 }
                 
                 if ( inspectionSaveCritDTO.isIsTextRevised() && !inspectionSaveCritDTO.isIsBlankInstRevised() ) {
@@ -3497,6 +3551,21 @@ public class InspectionService {
                 inspectionDAO.saveIpResult( ipResult );
                 copyProperties(ipResult, inspectionSaveCritDTO);
                 inspectionSaveCritDTO.setPk(ipResult.getIpResultPk());
+                
+                if ("1916".equals(ipResult.getPlanCode()) && "V".equals(inspectionSaveCritDTO.getMeasurementType())) {
+                    BigDecimal passFailTotal = ipResult.getPassQty().add(ipResult.getFailQty());
+                    if (ipResult.getSampleSize().compareTo(passFailTotal) <= 0 &&
+                            !(milStdCritieriaPKList.size() > 0 && milStdCritieriaPKList.contains(ipResult.getIpResultPk()))) {
+                        milStdCritieriaPKList.add(ipResult.getIpResultPk());
+                        MilStdCriteriaDTO milStdCriteria = new MilStdCriteriaDTO();
+                        milStdCriteria.setCriteriaPk(ipResult.getIpResultPk());
+                        milStdCriteria.setSpecMax(inspectionSaveCritDTO.getSpecMax());
+                        milStdCriteria.setSpecMin(inspectionSaveCritDTO.getSpecMin());
+                        milStdCriteria.setToleranceType(inspectionSaveCritDTO.getToleranceType());
+                        milStdCriteria.setPreExistingFailure(preExistingFailure);
+                        milStdCriteriaList.add(milStdCriteria);
+                    }
+                }
                 
                 if(inspectionSaveCritDTO.isHasBeenOverridden()) {
                     long overrideMtsn = memosDAO.updateMemo("IP", inspectionSaveCritDTO.getOverrideComments(), req.getBusinessUnit(), 0);
@@ -3564,6 +3633,98 @@ public class InspectionService {
                     ipRecord.setCurrentOperation( inspectionSaveCritDTO.getCritCode() );
                     ipRecord.setCurrentOperDesc( inspectionSaveCritDTO.getCritDesc() );
                     inspectionDAO.saveIpRecord( ipRecord );
+                }
+            }
+
+            //calculate MilStd 1916 variables
+            if (milStdCriteriaList.size() > 0) {
+                List<String> criterionFailedCritList = new ArrayList();
+                List<String> failedCritList = new ArrayList();
+                List<String> passedCritList = new ArrayList();
+
+                for (MilStdCriteriaDTO criteriaDTO : milStdCriteriaList) {
+                    IpResult milStdIpResult = inspectionDAO.getIpResultByPk(criteriaDTO.getCriteriaPk());
+                    List<IpNumResult> milStdNumResultList = inspectionDAO.getIpNumResultByCrit( milStdIpResult.getIpsn(), milStdIpResult.getBusinessUnit(), milStdIpResult.getCritCode(), milStdIpResult.getCritSn(), milStdIpResult.getCritType() );
+                    int numMeasurements = 0;
+                    BigDecimal sumMeasures = BigDecimal.ZERO;
+                    for ( IpNumResult inr : milStdNumResultList ) {
+                        if (inr.getMeasure() != null) {
+                            numMeasurements++;
+                            sumMeasures = sumMeasures.add(inr.getMeasure());
+                        }
+                    }
+                    BigDecimal fXBar = sumMeasures.divide(new BigDecimal(numMeasurements),6, RoundingMode.HALF_UP);
+                    BigDecimal sumSquares = BigDecimal.ZERO;
+                    for ( IpNumResult inr : milStdNumResultList ) {
+                        if (inr.getMeasure() != null) {
+                            sumSquares = sumSquares.add(inr.getMeasure().subtract(fXBar).multiply(inr.getMeasure().subtract(fXBar)));
+                        }
+                    }
+                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numMeasurements),6, RoundingMode.HALF_UP));
+                    BigDecimal sampleMean = sumMeasures.divide(milStdIpResult.getSampleSize(),6, RoundingMode.HALF_UP);
+                    BigDecimal specMin = criteriaDTO.getSpecMin();
+                    BigDecimal specMax = criteriaDTO.getSpecMax();
+                    BigDecimal kQualityIndex = BigDecimal.ZERO;
+                    BigDecimal fValue = BigDecimal.ZERO;
+                    Boolean fValueFailed = false;
+                    Boolean kQualityFailed = false;
+
+                    if (stdDev.compareTo(BigDecimal.ZERO) > 0) {
+                        String toleranceType = criteriaDTO.getToleranceType();
+                        BigDecimal minQualityIndex = sampleMean.subtract(specMin).divide(stdDev,6, RoundingMode.HALF_UP);
+                        BigDecimal maxQualityIndex = specMax.subtract(sampleMean).divide(stdDev,6, RoundingMode.HALF_UP);
+                        switch ( toleranceType ) {
+                            case "N":
+                                kQualityIndex = minQualityIndex;
+                                break;
+                            case "X":
+                                kQualityIndex = maxQualityIndex;
+                                break;
+                            case "M":
+                            case "B":
+                            case "U":
+                                kQualityIndex = minQualityIndex.min(maxQualityIndex);
+                                fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
+                                fValueFailed = milStdIpResult.getfCriterion().compareTo(fValue) < 0;
+                                break;
+                            default:
+                                break;
+                        }
+                        kQualityFailed = milStdIpResult.getkCriterion().compareTo(kQualityIndex) > 0;
+                    }
+                    milStdIpResult.setStddev(stdDev);
+                    milStdIpResult.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
+                    milStdIpResult.setfValue(fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO);
+                    Boolean fullInspReq = milStdIpResult.getFailQty().compareTo(BigDecimal.ZERO) > 0 || kQualityFailed || fValueFailed;
+                    milStdIpResult.setCritIs100PctRequired(fullInspReq ? "T" : "F");
+                    inspectionDAO.saveIpResult( milStdIpResult );
+
+                    if (kQualityFailed || fValueFailed) {
+                        criterionFailedCritList.add(milStdIpResult.getCritCode());
+                    }
+
+                    if (milStdIpResult.getFailQty().compareTo(BigDecimal.ZERO) > 0) {
+                        failedCritList.add(milStdIpResult.getCritCode());
+                    }
+
+                    if (!fullInspReq && criteriaDTO.getPreExistingFailure()) {
+                        passedCritList.add(milStdIpResult.getCritCode());
+                    }
+
+                    for ( InspectionSaveCritDTO inspectionSaveCritDTO : req.getIpCrit() ) {
+                        if (inspectionSaveCritDTO.getPk() == criteriaDTO.getCriteriaPk()) {
+                            copyProperties(milStdIpResult, inspectionSaveCritDTO);
+                        }
+                    }
+                }
+                if (criterionFailedCritList.size() > 0) {
+                    req.setCriterionFailedCritList(criterionFailedCritList);
+                }
+                if (failedCritList.size() > 0) {
+                    req.setFailedCritList(failedCritList);
+                }
+                if (passedCritList.size() > 0) {
+                    req.setPassedCritList(passedCritList);
                 }
             }
 
@@ -3696,6 +3857,20 @@ public class InspectionService {
         String inspectLevel = this.getInspectionLevel(session, crit.getPlanCode(), currentLevel, req.getBusinessUnit(), crit.getInspectionLevel());
         BigDecimal sampleSize = this.getSampleSizeByCalulation(session, crit.getPlanCode(), currentLevel, inspectLevel, crit.getAql(), req.getBusinessUnit(), crit.getPercentQty(), crit.getMeasurementType(), ipRec.getLotQty());
         
+        BigDecimal kCriterion = BigDecimal.ZERO;
+        BigDecimal fCriterion = BigDecimal.ZERO;
+        if ("1916".equals(crit.getPlanCode())  && "V".equals(crit.getMeasurementType())) {
+            GStandardDeviation standardDeviation = this.getStandardDeviation(inspectLevel, req.getBusinessUnit(), ipRec.getLotQty());
+            if (standardDeviation != null ) {
+                if (crit.getSpecMin() != null || crit.getSpecMax() != null) {
+                    kCriterion = standardDeviation.getKvalue();
+                }
+                if (crit.getSpecMin() != null && crit.getSpecMax() != null) {
+                    fCriterion = standardDeviation.getFvalue();
+                }
+            }
+        }
+
         List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
         
         for(IpResult result : ipResultList) {
@@ -3729,6 +3904,14 @@ public class InspectionService {
             ipResult.setInstAttachmentGrp(0L);
         }
 
+        if (!kCriterion.equals(BigDecimal.ZERO)) {
+            ipResult.setkCriterion(kCriterion);
+        }
+
+        if (!fCriterion.equals(BigDecimal.ZERO)) {
+            ipResult.setfCriterion(fCriterion);
+        }
+
         inspectionDAO.saveIpResult( session, ipResult );
         
         List<String> serials = new ArrayList();
@@ -3747,6 +3930,8 @@ public class InspectionService {
         dto.setInstructionsMTSN(crit.getInstMtsn());
         dto.setCritType( ipResult.getCritType() );
         dto.setOriginatingBusinessUnit(ipResult.getOriginatingBusinessUnit());
+        dto.setfCriterion(ipResult.getfCriterion());
+        dto.setkCriterion(ipResult.getkCriterion());
         
         dto.setSampleSize(sampleSize);
         
@@ -4136,52 +4321,50 @@ public class InspectionService {
                 ipListData.add(ipRecord);
             }
         }
-        List<Long> ipsnList = new ArrayList<>();
-        for ( IPInspectRecord ipListData1 : ipListData ) {
-            ipsnList.add( ipListData1.getIpsn() );
-        }
         
-        if ( ipsnList.size() > 0 ) {
-            List<IpTransact> transactData = inspectionDAO.getIpTransactionData( businessUnits, ipsnList );
-            
-            GWorkOrders workOrder = workOrderDAO.getGWorkOrder( ipListData.get( 0 ).getWorkOrder(), ipListData.get( 0 ).getBusinessUnit() );
+        List<IpTransact> transactData = new ArrayList<>();
+
+        if (!ipListData.isEmpty()) {
+
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(ipListData.get(0).getWorkOrder(), ipListData.get(0).getBusinessUnit());
             long lotQty = 0;
-            for ( IPInspectRecord ipListData1 : ipListData ) {
+            for (IPInspectRecord ipListData1 : ipListData) {
                 if (!"T".equals(ipListData1.getReinspect())) {
+                    transactData.addAll(inspectionDAO.getIpTransactionData(businessUnits, Arrays.asList(new Long[]{ipListData1.getIpsn()})));
                     lotQty = lotQty + ipListData1.getLotQty().longValue();
                 }
             }
-            
-            System.out.println( workOrder.getOrderQty().longValue() );
-            if ( ( workOrder.getOrderQty().longValue() ) < ( lotQty + ipRec.getLotQty().longValue() ) && !"T".equals(ipRec.getReinspect()) ) {
-                warning.setDuplicateWarning( "NO_REMAINING_QTY_TO_INSPECT" );
+
+            System.out.println(workOrder.getOrderQty().longValue());
+            if ((workOrder.getOrderQty().longValue()) < (lotQty + ipRec.getLotQty().longValue()) && !"T".equals(ipRec.getReinspect())) {
+                warning.setDuplicateWarning("NO_REMAINING_QTY_TO_INSPECT");
                 //warning.setReinspectionWarnData();
             }
-            
+
             List<String> overlap = new ArrayList<>();
-            
-            for ( SerialDTO serialList1 : serialList ) {
-                for ( IpTransact transactData1 : transactData ) {
-                    if ( !isNullorEmpty(serialList1.getSerialNum()) && serialList1.getSerialNum().equals(transactData1.getSerialNum()) ) {
-                        overlap.add( serialList1.getSerialNum() );
+
+            for (SerialDTO serialList1 : serialList) {
+                for (IpTransact transactData1 : transactData) {
+                    if (!isNullorEmpty(serialList1.getSerialNum()) && serialList1.getSerialNum().equals(transactData1.getSerialNum())) {
+                        overlap.add(serialList1.getSerialNum());
                     }
                 }
             }
 
             //Can not have mixed inspections
-            if ( ipRec.getReinspect().equals( "T" ) && overlap.size() != serialList.size() ) {
-                warning.setDuplicateWarning( "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION" );
-                warning.setReinspectionWarnData( overlap );
+            if (ipRec.getReinspect().equals("T") && overlap.size() != serialList.size()) {
+                warning.setDuplicateWarning("SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION");
+                warning.setReinspectionWarnData(overlap);
             }
 
             //Can not inspect already inspected tracable elements
-            if ( ipRec.getReinspect().equals( "F" ) && overlap.size() > 0 ) {
-                warning.setDuplicateWarning( "IP_DUPLICATE_NON_REINSPECT" );
-                warning.setReinspectionWarnData( overlap );
+            if (ipRec.getReinspect().equals("F") && overlap.size() > 0) {
+                warning.setDuplicateWarning("IP_DUPLICATE_NON_REINSPECT");
+                warning.setReinspectionWarnData(overlap);
             }
-            
+
         }
-        
+
         return warning;
     }
     
@@ -5490,6 +5673,15 @@ public class InspectionService {
         return response;
     }
     
+    public  GStandardDeviation getStandardDeviation(String inspectLevel, String businessUnit, BigDecimal lotQty) {
+        GStandardDeviation response = new GStandardDeviation();
+        String letter = receivingInspectionService.getSampleLetter(null, businessUnit, inspectLevel, lotQty);
+        if (letter != null) {
+            response = inspectionDAO.getStandardDeviation(letter, inspectLevel, businessUnit);
+        }
+        return response;
+    }
+    
     //Sample Size calculation
     public  BigDecimal getSampleSizeByCalulation(Session session, String planCode, String currentLevel, String inspectLevel, BigDecimal aql, String businessUnit, Long percentQty, String measurementType, BigDecimal lotQty) {
         BigDecimal sampleSize = BigDecimal.ZERO;
@@ -6118,6 +6310,19 @@ public class InspectionService {
                         specificCriteriaData.getAql(), request.getBusinessUnit(), specificCriteriaData.getPercentQty(), 
                         specificCriteriaData.getMeasurementType(), ipRecord.getLotQty());
                 ipCriteriaData.setSampleSize(sampleSize);
+
+                if ("1916".equals(specificCriteriaData.getPlanCode())  && "V".equals(specificCriteriaData.getMeasurementType())) {
+                    GStandardDeviation standardDeviation = this.getStandardDeviation(inspectLevel, request.getBusinessUnit(), ipRecord.getLotQty());
+                    if (standardDeviation != null ) {
+                        if (specificCriteriaData.getSpecMin() != null || specificCriteriaData.getSpecMax() != null) {
+                            ipCriteriaData.setkCriterion(standardDeviation.getKvalue());
+                        }
+                        if (specificCriteriaData.getSpecMin() != null && specificCriteriaData.getSpecMax() != null) {
+                            ipCriteriaData.setfCriterion(standardDeviation.getFvalue());
+                        }
+                    }
+                }
+
                 ipCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
                 ipCriteriaData.setCritType("S");
                 ipCriteriaData.setCritSN(critSn);

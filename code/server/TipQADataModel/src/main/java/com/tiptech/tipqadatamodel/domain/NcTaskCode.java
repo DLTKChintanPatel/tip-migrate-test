@@ -1,4 +1,4 @@
-// LINT_TAG 4D0DCCC7A9CF761F15197A47E495AEF1575638E5F1AE43B6519DB8886070462E
+// LINT_TAG C02E503B065C1905C48F9CE0A5AB8ADF35E996A53B116BC4876BE5AE84B64324
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,6 +33,9 @@ public class NcTaskCode  extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String revisedBy;
+
+    // Non-DB fields
+    private String taskPlanMtsnText;
 
     public NcTaskCode() {
     }
@@ -145,5 +148,13 @@ public class NcTaskCode  extends DomainBase {
 
     public String getRevisedBy() {
         return revisedBy;
+    }
+
+    public String getTaskPlanMtsnText() {
+        return taskPlanMtsnText;
+    }
+
+    public void setTaskPlanMtsnText(String taskPlanMtsnText) {
+        this.taskPlanMtsnText = taskPlanMtsnText;
     }
 }

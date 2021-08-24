@@ -1,4 +1,4 @@
-// LINT_TAG BA80515CD41DDD8F343C4548C0309CF463B93A188DD0B994EB0A833FBC774749
+// LINT_TAG 2943A45B30228697016BF46B8AE7DF4B3C3A554D3EB3EEC4F22539F8848207D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,7 +161,7 @@ public class BusinessUnitService {
         }
         return businessUnitList;
     }
-    
+
     public List<String> getBusinessUnitList(Session session, String childBusinessUnit){
         
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
@@ -240,7 +240,36 @@ public class BusinessUnitService {
         }
         return businessUnitList;
     }
-    
+
+    /* If current BU is MBU and Security Group Param "Allow user to Query Local Business Unit data from the Master Business Unit" being enabled then return MBU as well as all CBU or only MBU. If current BU is CBU then return CBU and its MBU*/
+    @Transactional
+    public List<String> getAllChildrenOrParentBusinessUnits(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAllChildrenOrParentBusinessUnits(session, businessUnit);
+    }
+
+    public List<String> getAllChildrenOrParentBusinessUnits(Session session, String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
+        List<String> businessUnitList = new ArrayList<>();
+
+        if (gBusinessUnit != null) {
+            if (gBusinessUnit.getParentBu() != null) {
+                if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                    List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                    for (GBusinessUnit bu : childBusinessUnits) {
+                        businessUnitList.add(bu.getBusinessUnit());
+                    }
+                } else {
+                    businessUnitList.add(gBusinessUnit.getBusinessUnit());
+                    businessUnitList.add(gBusinessUnit.getParentBu());
+                }
+            } else {
+                businessUnitList.add(gBusinessUnit.getBusinessUnit());
+            }
+        }
+        return businessUnitList;
+    }
+
     // returns list with this businessunit and parent if it has one or
     // if master bu, then children that the user has.
     public List<String> getExtendedBusinessUnitList( String businessUnit ) {
@@ -1017,8 +1046,8 @@ public class BusinessUnitService {
         ipSetup.setSampMthdDflt("%");
         ipSetup.setDfltFirstarticle("T");
         ipSetup.setDfltLotByLot("T");
-        ipSetup.setDfltRework("T");
-        ipSetup.setDfltEngineering("T");
+        ipSetup.setDfltRework("F");
+        ipSetup.setDfltEngineering("F");
         ipSetup.setZ14StopSampling("T");
         ipSetup.setZ14NumStopSamp(10);
         ipSetup.setZ14InitSampLvl("Z14N");

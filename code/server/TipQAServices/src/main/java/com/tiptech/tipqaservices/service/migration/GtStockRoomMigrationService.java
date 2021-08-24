@@ -1,4 +1,4 @@
-// LINT_TAG 20624A977C12BBC9F480C2DE0C30B8493E977C2AA03E98C92290C67B5DD95FDC
+// LINT_TAG DAD0723691F42DD10C833F3E17D9B1E00CA35BB56583B8AA80012DD82B41F732
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
@@ -31,15 +31,14 @@ public class GtStockRoomMigrationService extends BaseMigrationService {
     @Autowired
     private UserInfo userInfo;
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> stockRooms, List<String> businessUnitList) {
-        boolean success = true;
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> stockRooms, List<String> businessUnitList) {
         Set<String> filteredStockRooms = stockRooms.stream().filter(stockRoom -> !exportTracker.getStockRoomSet().contains(stockRoom)).collect(Collectors.toSet());
         if (!filteredStockRooms.isEmpty()) {
             try {
                 List<GtStockRoom> gtStockRoomList = gtStockRoomDAO.getGtStockRoomList(new ArrayList<>(filteredStockRooms), businessUnitList, null);
                 for (GtStockRoom gtStockRoom : gtStockRoomList) {
                     resultantMigrationDTO.getGtStockRoomList().add(gtStockRoom);
-                    exportTracker.getGtToolFamilySet().add(gtStockRoom.getStockRoom());
+                    exportTracker.getStockRoomSet().add(gtStockRoom.getStockRoom());
                     filteredStockRooms.remove(gtStockRoom.getStockRoom());
                     exportTracker.logExportSuccess(recordType, gtStockRoom.getStockRoom() + ", GT");
                 }
@@ -48,10 +47,9 @@ public class GtStockRoomMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(GT)", String.join(", ", filteredStockRooms), ex);
-                success = false;
+                throw ex;
             }
         }
-        return success;
     }
 
     private Map<String, GtStockRoom> getExistingStockRoomMap(List<GtStockRoom> stockRoomToExportList, List<String> businessUnitList) {

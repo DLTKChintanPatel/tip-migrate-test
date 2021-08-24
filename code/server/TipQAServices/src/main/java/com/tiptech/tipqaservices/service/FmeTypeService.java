@@ -1,4 +1,4 @@
-// LINT_TAG 297F609B85AE7280D72B318A238688D7B69075F6C14569D03DF13209F42D0525
+// LINT_TAG C44436EFE4940D3FEF01552FAC7B4AFABB037D6B3164201D48868F555B4BFBD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
@@ -27,6 +28,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeRequestDTO;
@@ -120,12 +122,23 @@ public class FmeTypeService {
             if (!isNull(existingRecord)) {
                 response.setMessage("DUPLICATE_FME_TYPE");
                 return response;
+            } else {
+                List<String> justThisBU = new ArrayList<>();
+                justThisBU.add(request.getFmeType().getBusinessUnit());
+                List<FmeTypeHist> oldRecords = fmeTypeDAO.getFmeTypeHistList(request.getFmeType().getType(), justThisBU);
+                if (!oldRecords.isEmpty()) {
+                    if (!oldRecords.get(0).getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+                        response.setMessage("FME_TYPE_ALREADY_EXISTS_IN_ANOTHER_BU");
+                    } else {
+                        response.setMessage("FME_TYPE_ALREADY_EXISTS_IN_HISTORY");
+                    }
+                    return response;
+                }
             }
         } else if (!isNull(existingRecord)) {
             BeanUtils.copyProperties(existingRecord, fmeType);
         } else {
-            response.setMessage("FME_TYPE_NOT_FOUND");
-            return response;
+            request.setIsNew(true);
         }
         BeanUtils.copyProperties(request.getFmeType(), fmeType);
         Date now = dateUtils.getCurrentDBDate();
@@ -141,8 +154,16 @@ public class FmeTypeService {
         return response;
     }
 
-    public BaseDTO deleteFmeType(FmeTypeRequestDTO request) {
+    public BaseDTO deleteFmeType(FmeTypeDeleteRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        if (!request.isOverride()) {
+            List<String> businessUnits = businessUnitService.getAllChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            List<FmeRecord> fmeRecords = fmeTypeDAO.getNonVdNonClsFmeRecordsForFmeType(request.getType(), businessUnits);
+            if (fmeRecords.size() > 0) {
+                response.setMessage("NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE");
+                return response;
+            }
+        }
         FmeType fmeType = fmeTypeDAO.getFmeType(request.getType(), request.getBusinessUnit());
         if (isNull(fmeType)) {
             response.setMessage("FME_TYPE_NOT_FOUND");

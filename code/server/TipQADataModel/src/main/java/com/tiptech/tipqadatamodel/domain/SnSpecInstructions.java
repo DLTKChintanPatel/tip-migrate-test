@@ -1,4 +1,4 @@
-// LINT_TAG D761431C16E77C910ABC0B689793D6C4654315E768A879B1B34751D1CF33C17
+// LINT_TAG C05A5FCEA4DF310B948D815DFD5017977023E01E078815233EEC2EFC0B99A1F6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -53,6 +53,7 @@ public class SnSpecInstructions extends DomainBase {
     //Non DB fields
     private String planningApprovalType;
     private long goperationPk;
+    private String launchExternalType;
 
     public SnSpecInstructions() {
     }
@@ -331,6 +332,14 @@ public class SnSpecInstructions extends DomainBase {
 
     public void setGoperationPk(long goperationPk) {
         this.goperationPk = goperationPk;
+    }
+
+    public String getLaunchExternalType() {
+        return launchExternalType;
+    }
+
+    public void setLaunchExternalType(String launchExternalType) {
+        this.launchExternalType = launchExternalType;
     }
 
     public static Comparator<SnSpecInstructions> snSpecInstrucComparatorByStepSubStep = (snSpecInstructions1, snSpecInstructions2) ->

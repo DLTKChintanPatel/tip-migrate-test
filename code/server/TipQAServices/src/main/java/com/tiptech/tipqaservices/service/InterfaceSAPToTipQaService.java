@@ -1,4 +1,4 @@
-// LINT_TAG FF8277FA8A3CF360FEE15AF7DEE47A3564A4C747F2CC44270BA823977D481384
+// LINT_TAG 12570D00963E44B9750A13696ABD522ED862F7F782BF26DF494B1D06EB2E94F0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -254,6 +254,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         itemMaster.setFactoryCode(itemMasterObject.get("Werks").asText());
         itemMaster.setPartRevision(itemMasterObject.get("Revlv").asText());
         itemMaster.setTraceBySerialNumber("X".equalsIgnoreCase(itemMasterObject.get("Sernp").asText()) ? "T" : "F");
+        itemMaster.setHazmatControlled("X".equalsIgnoreCase(itemMasterObject.get("Stoff").asText()) ? "T" : "F");
         itemMaster.setTraceByLotCode("X".equalsIgnoreCase(itemMasterObject.get("Xchpf").asText()) ? "T" : "F");
         String itemMakeBuyValue = itemMasterObject.get("Bsekz").asText();
         itemMaster.setItemMake("E".equals(itemMakeBuyValue) || "X".equals(itemMakeBuyValue) ? "T" : "F");
@@ -281,6 +282,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         personnel.setMiddleInitial(personnelObject.get("Inits").asText());
         personnel.setLastname(personnelObject.get("Nachn").asText());
         personnel.setPhone(personnelObject.get("Telnr").asText());
+        personnel.setPhoneExtension(personnelObject.get("TelExtn").asText());
         personnel.setEmail(personnelObject.get("UsridLong").asText());
         personnel.setLoginidAlias(personnelObject.get("Usrid").asText());
         personnel.setTmAcRecord(isNullorEmpty(personnel.getLoginidAlias()) ? "T" : "B");
@@ -294,6 +296,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         personnel.setWorkShift(personnelObject.get("WorkshiftDesc").asText());
         personnel.setTmSupervisor(personnelObject.get("Spernr").asText());
         personnel.setPersonnelId(personnelObject.get("Pernr").asText());
+        personnel.setPersonnelTitle(personnelObject.get("PositionDesc").asText());
+
+        //personnel.setAcSupervisor(personnelObject.get("Spernr").asText()); SAP login id is 12 chars
         return personnel;
     }
 
@@ -953,6 +958,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPoLineItem.setPartNumber(poLineObject.get("Ematn").asText());
         stgPoLineItem.setPartRevision(poLineObject.get("Revlv").asText());
         stgPoLineItem.setSupplier(poLineObject.get("Emlif").asText());
+        stgPoLineItem.setSiteCode(poLineObject.get("City").asText());
         stgPoLineItem.setContractHeader(poLineObject.get("Konnr").asText());
         stgPoLineItem.setContractLineItem(poLineObject.get("Ktpnr").asLong());
         stgPoLineItem.setScheduleDate(parseDateFromJSON(poLineObject.get("Eindt").asText()));
@@ -2133,7 +2139,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                         Date hostRecordDate = parseDateFromJSON(workOrderObject.get("Aedat").asText(), interfaceTimeZoneId);
                         StgBomUpper previouslyProcessedBomUpper = null;
                         for(JsonNode hostWoBOM : hostWorkOrderBOMList) {
-                            StgBomUpper stgBomUpper = populateWOBomUpperFromJSON(hostWoBOM, logDTO.getAgentInfo());
+                            StgBomUpper stgBomUpper = populateWOBomUpperFromJSON(workOrderObject, logDTO.getAgentInfo());
                             stgBomUpper.setHostOrganization(plantCode);
                             stgBomUpper.setHostLastImportDate(hostLastImportDate);
                             stgBomUpper.setHostLastModifiedDate(hostRecordDate);
@@ -2221,10 +2227,15 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgRepairOrder.setCustomerNumber(hostRepairOrder.get("Kunnr").asText());
         stgRepairOrder.setSerialNumber(hostRepairOrder.get("Sernr").asText());
         stgRepairOrder.setProblemDescription(hostRepairOrder.get("Ktext").asText());
-        stgRepairOrder.setDateCreated(parseDateFromJSON(hostRepairOrder.get("Erdat").asText(), interfaceTimneZoneId));
+        stgRepairOrder.setDateCreated(parseDateFromJSON(hostRepairOrder.get("Erdat").asText()));
         stgRepairOrder.setQuantity(getJsonNodeAsBigDecimal(hostRepairOrder.get("Gamng")));
-        stgRepairOrder.setWorkOrder(hostRepairOrder.get("Refnr").asText());
+        stgRepairOrder.setWorkOrder(hostRepairOrder.get("Refnr").asText().trim());
         stgRepairOrder.setHostLastModifiedDate(new Date(hostRepairOrder.get("hostLastModifiedDate").asLong()));
+
+        /**
+         *  stgRepairOrder.setRequestType(hostRepairOrder.get("XYZ").asText().trim());
+         *  stgRepairOrder.setServiceRequestNumber(hostRepairOrder.get("ZYX").asText().trim());
+         */
         return stgRepairOrder;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BF0E5F6011B28DC707830BFD55F9426B0F4F86A82F986BC9E5BDD35C3885FF54
+// LINT_TAG 53F36490B21EC802793E5ADF6DB80473E85C6B3F69867B1EA2A3174264D2D235
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -14,6 +14,7 @@ public class SnSpecInstructionsReportDTO extends SnSpecInstructions {
     private boolean deleted;
     private List<SpecificInstructionEditorDTO> specInstructionEditorDTO;
     private String operationDesc;
+    private List<String> attachNames;
 
     public String getSpecInstText() {
         return specInstText;
@@ -61,5 +62,13 @@ public class SnSpecInstructionsReportDTO extends SnSpecInstructions {
 
     public void setOperationDesc(String operationDesc) {
         this.operationDesc = operationDesc;
+    }
+
+    public List<String> getAttachNames() {
+        return attachNames;
+    }
+
+    public void setAttachNames(List<String> attachNames) {
+        this.attachNames = attachNames;
     }
 }

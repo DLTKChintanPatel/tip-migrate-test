@@ -1,4 +1,4 @@
-// LINT_TAG 26B79F83B7A2C54360989AF7732DEBA1040F800B6DA0428C06FE8BCD5D3BBBF5
+// LINT_TAG 3FAA8425BC858F6AE5F46D642EF1BDAE27409DCBFB13DFBC1EA94FE7F0B38D90
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -69,6 +69,7 @@ public class Ncline  extends DomainBase {
      private Boolean wcaCommentsEdited;
      private long attachGrpCause;
      private long attachGrpCa;
+     private String isLetterUpdating;
 
     public Ncline() {
     }
@@ -465,6 +466,14 @@ public class Ncline  extends DomainBase {
 
     public void setSplitFromNcnumber(String splitFromNcnumber) {
         this.splitFromNcnumber = splitFromNcnumber;
+    }
+
+    public String getIsLetterUpdating() {
+        return isLetterUpdating;
+    }
+
+    public void setIsLetterUpdating(String isLetterUpdating) {
+        this.isLetterUpdating = isLetterUpdating;
     }
 }
 
