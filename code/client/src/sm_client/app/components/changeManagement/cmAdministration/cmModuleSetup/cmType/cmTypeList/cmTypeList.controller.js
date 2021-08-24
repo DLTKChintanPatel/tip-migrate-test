@@ -1,4 +1,4 @@
-// LINT_TAG 2A264B81CBE2F44B0750BC1E04C1D953A2357FA89539FB0BB5FFD2CF51F2B7E2
+// LINT_TAG 8EF34814A30A6545140E06F0FC75EEED426A70D7A93B17B02B7BD8046E9CB5FC
 'use strict';
 
 import CmTypeController from '../cmType.controller';
@@ -27,6 +27,11 @@ class CmTypeListController extends CmTypeController {
         this.scope.$on('CM_SHOW_HISTORY_CHANGED', (event, arg) => {
             self.initGridResources();
         });
+
+        this.scope.$on('CM_TYPE_RECORD_DELETED', function () {
+            self.initGridResources();
+            self.changeSelectedRow();
+        });
     }
 
     initGridResources() {
@@ -34,7 +39,6 @@ class CmTypeListController extends CmTypeController {
         this.sortOptions = null;
         this.filter = null;
         this.domain.createMapSource();
-        getGridInstance(this.cmTypeListGridContainer).refresh();
     }
 
     loadData() {
@@ -95,7 +99,13 @@ class CmTypeListController extends CmTypeController {
                     if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
                         self.domain.currentSelectedRecord = self.domain.cmTypeGridResults[0];
                     }
-                    self.domain.currentRecordIndex = self.domain.cmTypeGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentRecordIndex = self.domain.cmTypeGridResults.findIndex(row => {
+                        return (
+                            row.type == self.domain.currentSelectedRecord.type &&
+                            row.typeRev == self.domain.currentSelectedRecord.typeRev &&
+                            row.businessUnit == self.domain.currentSelectedRecord.businessUnit
+                        );
+                    });
                     if (self.domain.currentRecordIndex >= 0) {
                         self.setRecord(self.domain.currentSelectedRecord);
                     }
@@ -109,10 +119,10 @@ class CmTypeListController extends CmTypeController {
                 if (isFilterOrSortChanged) {
                     self.filter = newFilter;
                     self.sortOptions = newSortOptions;
-                    self.mapSource.filter(self.filter ? self.filter : null);
-                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.mapSource.filter(self.filter ? self.filter : null);
+                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                    self.mapSource.load().done((items) => {
+                    self.domain.mapSource.load().done((items) => {
                         $log.info('My filtered datasource', items);
                         self.domain.cmTypeGridResults = items;
                         self.setRecordAfterSortOrFilterChanged();
@@ -127,7 +137,9 @@ class CmTypeListController extends CmTypeController {
                 if (gridDoubleClick(e)) {
                     this.navigateToActivationTab();
                 } else {
-                    self.domain.currentRecordIndex = self.domain.cmTypeGridResults.indexOf(e.data);
+                    self.domain.currentRecordIndex = self.domain.cmTypeGridResults.findIndex(row => {
+                        return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit;
+                    });
                     self.setRecord(e.data);
                 }
             }
@@ -159,7 +171,13 @@ class CmTypeListController extends CmTypeController {
     }
 
     setRecordAfterSortOrFilterChanged() {
-        this.domain.currentRecordIndex = this.domain.cmTypeGridResults.indexOf(this.domain.currentSelectedRecord);
+        this.domain.currentRecordIndex = this.domain.cmTypeGridResults.findIndex(row => {
+            return (
+                row.type == this.domain.currentSelectedRecord.type &&
+                row.typeRev == this.domain.currentSelectedRecord.typeRev &&
+                row.businessUnit == this.domain.currentSelectedRecord.businessUnit
+            );
+        });
         if (this.domain.currentRecordIndex == -1) {
             if (this.domain.cmTypeGridResults.length > 0) {
                 this.domain.currentRecordIndex = 0;

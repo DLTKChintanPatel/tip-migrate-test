@@ -1,4 +1,4 @@
-// LINT_TAG 22BF849003564181CBEEA47835CE315A2A39250B8C106EBE872FEADAE4046DDA
+// LINT_TAG E133B76263D169C819E87E613E0CA092E37658BC262CCA3D6BDDFE2ACEBC8833
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6081,8 +6081,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmType1135'),
                                         "name":       lang.CM_TYPE,
-                                        "url":        "app.apqtype.apqtypelist",
-                                        "parentName": "app.apqtype",
+                                        "url":        "app.cmtype.cmtypelist",
+                                        "parentName": "app.cmtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmType1135 ? this.userData.menuAccessMap.CMfrmCmType1135.accessType : "N"
                                     },
                                     {

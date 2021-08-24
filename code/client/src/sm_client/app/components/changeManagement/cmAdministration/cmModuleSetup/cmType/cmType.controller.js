@@ -1,7 +1,6 @@
-// LINT_TAG 7D1698D94FAA1F92F4E6EC13459DB6C86738A771150EAE1E488047C4ABEBC4D4
+// LINT_TAG D0CB1F0EC6EFF3C4B8A817E3B6B4DAFE8E8B5753BC9A2C488DC3152D76E43F09
 'use strict';
 
-import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
 
 class CmTypeController extends ComponentController {
@@ -19,23 +18,31 @@ class CmTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
 
-        this.domain.allAttachmentBarSettings = [];
-        this.hasSavedAttachmentBars = false;
         this.useHistory = null;
 
         this.setScreenReadOnly();
+
+        this.scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            let doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     setScreenReadOnly() {
-        // if (this.userData.menuAccessMap.APQfrmApqType1080 && this.userData.menuAccessMap.APQfrmApqType1080.accessType == 'E' &&
-        //     this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
-        //     this.domain.isScreenReadOnly = this.domain.showHistory;
-        //     // this.domain.savedIsScreenReadOnly = false;
-        // } else {
-        //     this.domain.isScreenReadOnly = true;
-        //     // this.domain.savedIsScreenReadOnly = true;
-        // }
-        this.domain.isScreenReadOnly = false;
+        if (this.userData.menuAccessMap.CMfrmCmType1135 && this.userData.menuAccessMap.CMfrmCmType1135.accessType == 'E' &&
+            this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
+            this.domain.isScreenReadOnly = this.domain.showHistory;
+        } else {
+            this.domain.isScreenReadOnly = true;
+        }
     }
 
     setRecord(record) {
@@ -115,26 +122,20 @@ class CmTypeController extends ComponentController {
     }
 
     removeFromGrid() {
-        if (this.domain.cmTypeGridData.length > 0) {
-            let index = this.domain.cmTypeGridData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
-            if (index != -1) {
-                this.domain.cmTypeGridData.splice(index, 1);
-                index = this.domain.cmTypeGridOriginalData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
-                this.domain.cmTypeGridOriginalData.splice(index, 1);
-                index = this.domain.cmTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
-                this.domain.cmTypeGridResults.splice(index, 1);
-                this.domain.createMapSource();
-                if (this.domain.cmTypeGridResults.length > 0) {
-                    if (this.domain.cmTypeGridResults.length == index) {
-                        index--;
-                    }
-                    this.domain.currentRecordIndex = index;
-                    this.setRecord(this.domain.cmTypeGridResults[this.domain.currentRecordIndex]);
-                } else {
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                }
+        let index = this.domain.cmTypeGridData.findIndex(row => row.type == this.domain.currentSelectedRecord.type && row.businessUnit == this.domain.currentSelectedRecord.businessUnit);
+        if (index != -1) {
+            this.domain.cmTypeGridData.splice(index, 1);
+        }
+        if (this.domain.cmTypeGridResults.length > 0) {
+            this.domain.cmTypeGridResults.splice(this.domain.currentRecordIndex, 1);
+            if (this.domain.currentRecordIndex > 0) {
+                this.domain.currentRecordIndex--;
             }
+            this.domain.currentSelectedRecord = angular.copy(this.domain.cmTypeGridResults[this.domain.currentRecordIndex]);
+            this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+
+            this.domain.clearFlags();
+            this.scope.$broadcast('CM_TYPE_RECORD_DELETED');
         }
     }
 
@@ -186,9 +187,8 @@ class CmTypeController extends ComponentController {
     }
 
     cancelChanges() {
-        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
-        this.scope.$broadcast("CANCEL_CM_TYPE_CHANGES");
+        this.setRecord(this.domain.currentSelectedRecordOriginalData);
     }
 
     toggleHistory() {
@@ -215,8 +215,9 @@ class CmTypeController extends ComponentController {
                             return row;
                         });
                         this.domain.cmTypeGridData = angular.copy(uiPreparedData);
-                        this.domain.currentRecordIndex = -1;
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.cmTypeGridResults = angular.copy(uiPreparedData);
+                        this.domain.currentRecordIndex = 0;
+                        this.domain.currentSelectedRecord = this.domain.cmTypeGridResults[0];
                         this.domain.isScreenReadOnly = true;
                         this.scope.$broadcast('CM_SHOW_HISTORY_CHANGED');
                     }
@@ -261,24 +262,7 @@ class CmTypeController extends ComponentController {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_CM_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
-        if (params.cmType.scheduleAutomation == "A" && this.isNullOrEmpty(params.cmType.nextRunDate)) {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SET_A_TIME_OF_DAY_TO_RUN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                if (!this.state.current.name.includes('cmtypeactivation')) {
-                    this.domain.timeOfDayWarn = true;
-                    this.state.go('app.cmtype.cmtypeactivation');
-                } else {
-                    this.doFocus("nextRunDate");
-                }
-            });
-            return false;
-        }
         return true;
-    }
-
-    doFocus(focusId) {
-        if (focusId) {
-            $('#' + focusId).focus();
-        }
     }
 
     prepareDataForUI(record) {
@@ -292,6 +276,41 @@ class CmTypeController extends ComponentController {
         if (record) {
             this.domain.booleanFields.forEach(field => record[field] = (record[field] == 'T' || record[field] == true) ? "T" : "F");
         }
+    }
+
+    checkShouldPreventStateChange() {
+        // TODO: Change the function accrodingly after integration of other tabs. APQ Type can be followed.
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let relationTabList = [];
+        let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation' ];
+        if (relationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.relationDataEdited;
+        } else if (cmTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            let allowedState = [ 'app.cmtype.cmtypeactivation' ];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup(eventType, event) {
+        let doLogout = true;
+        switch (eventType) {
+            case "stateChange": {
+                super.cleanup();
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                if (!super.getGoingToState().includes("app.cmtype")) {
+                    this.domain.cmTypeGridData = [];
+                }
+                doLogout = false;
+            }
+                break;
+        }
+        return doLogout;
     }
 }
 
