@@ -1,4 +1,4 @@
-// LINT_TAG A095AA46AA28F96CD8F26D6693BD426F71ADDAC612F18C06F4BFE4539D0EA983
+// LINT_TAG 657A5271DB7896A183BC6ED6C125199E46896F77DD0A0680601D66038AFA9F69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -502,14 +502,14 @@ class GridController {
                     }
                 }
             },
-            // "customizeColumns": ( columns ) => {
-            //     columns.sort( function ( column1, column2 ) {
-            //         return column1.visibleIndex - column2.visibleIndex;
-            //     } );
-            //     for ( let i = 0; i < columns.length; i++ ) {
-            //         columns[i].index = columns[i].visibleIndex;
-            //     }
-            // },
+            "customizeColumns": ( columns ) => {
+                columns.sort( function ( column1, column2 ) {
+                    return column1.visibleIndex - column2.visibleIndex;
+                } );
+                for ( let i = 0; i < columns.length; i++ ) {
+                    columns[i].index = columns[i].visibleIndex;
+                }
+            },
             "onRowScroll": (e) => {
                 console.info( 'onRowScroll super' );
                 var scrollable = e.component.getView('rowsView')._scrollable;
