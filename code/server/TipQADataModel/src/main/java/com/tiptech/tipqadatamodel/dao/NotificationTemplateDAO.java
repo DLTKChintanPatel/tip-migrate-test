@@ -1,14 +1,7 @@
-// LINT_TAG E19C573DAE3026E148CF3883FB7BD89A8AE3FEB0F394E5A7D130E745274FCACC
+// LINT_TAG D786FADEF8B6B512289EB566D1446893A844C74A99020A3BCAA7AF6E79AA7EAD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.HibernateException;
@@ -18,6 +11,12 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Repository(value = "NotificationTemplateDAO")
 @Transactional
@@ -395,6 +394,11 @@ public class NotificationTemplateDAO extends BaseDAO {
         insertDefaultNotificationTemplate(session, businessUnit, "APQ", "Task Plan", "'<p>Advanced Product Quality APQ Document &lt;APQ Number&gt; at Status &lt;APQ Status&gt; in Business Unit &lt;Business Unit&gt;  &lt;Task Code&gt; was assigned to &lt;APQ Who Resp&gt; (&lt;APQ Who Resp Details&gt;) on &lt;Date Modified&gt; by &lt;<span style=\"font-size: 12px;\">Who Modified&gt;</span> ( &lt;<span style=\"font-size: 12px;\">Who Modified Details</span>&gt; ) on &lt;Date Modified&gt;</p><p><br></p><p>Task Description: &lt;Task Description&gt;</p><p>Task Date Due: &lt;Task Due Date&gt;</p><p><br></p><p>&lt;Record Link&gt;</p><p><br></p>'");
         insertDefaultNotificationTemplate(session, businessUnit, "APQ", "Warn User", "'TIPQA Alert - APQ Escalation - Warn User', 'SMTP_USERNAME', '<p><span style=\"font-size: 12px;\">Advanced Product Quality APQ Document &lt;APQ Number&gt; at Status &lt;APQ Status&gt; in Business Unit &lt;Business Unit&gt; assigned to &lt;APQ Who Resp&gt; (&lt;APQ Who Resp Details&gt;) on &lt;DATE_MODIFIED&gt; by &lt;Who Modified&gt; ( &lt;Who Modified Details&gt; ) on &lt;Date Modified&gt; with action that is coming due.</span></p><p><br></p><p><span style=\"font-size: 12px;\">Summary: &lt;APQ Summary&gt;</span></p><p><span style=\"font-size: 12px;\">Date Action Due &lt;Date Due&gt;</span></p><p><br></p><p><span style=\"font-size: 12px;\">&lt;Record Link&gt;</span></p>'");
         insertDefaultNotificationTemplate(session, businessUnit, "APQ", "Reassignment", "'TIPQA Alert - APQ Assignment', 'SMTP_USERNAME', '<p><span style=\"font-size: 12px;\">Advanced Product Quality APQ Document &lt;APQ Number&gt; at Status &lt;APQ Status&gt; in Business Unit </span>&lt;Business Unit&gt;<span style=\"font-size: 12px;\"> was assigned to </span>&lt;APQ Who Resp&gt; (&lt;APQ Who Resp Details&gt;) <span style=\"font-size: 12px;\"> on </span>&lt;Date Modified&gt; by &lt;Who Modified&gt; ( &lt;Who Modified Details&gt; ) on &lt;Date Modified&gt;.</p><p><br></p><p><span style=\"font-size: 12px;\">Summary: &lt;APQ Summary&gt;</span></p><p><br></p><p><span style=\"font-size: 12px;\">&lt;Record Link&gt;</span></p>'");
+        insertDefaultNotificationTemplate(session, businessUnit, "FME", "Warn User", "'<p><span style=\"font-size: 12px;\">Failure Mode &amp; Effects FME Document &lt;FME Number&gt; at Status &lt;FME Status&gt; in Business Unit &lt;Business Unit&gt; assigned to &lt;FME Who Resp&gt; (&lt;FME Who Resp Details&gt;) on &lt;DATE_MODIFIED&gt; by &lt;Who Modified&gt; ( &lt;Who Modified Details&gt; ) on &lt;Date Modified&gt; with action that is coming due.</span></p><p><br></p><p><span style=\"font-size: 12px;\">Summary: &lt;FME Summary&gt;</span></p><p><span style=\"font-size: 12px;\">Date Action Due &lt;Date Due&gt;</span></p><p><br></p><p><span style=\"font-size: 12px;\">&lt;Record Link&gt;</span></p>'");
+        insertDefaultNotificationTemplate(session, businessUnit, "FME", "Task Plan", "'<p>Failure Mode &amp; Effects FME Document &lt;FME Number&gt; at Status &lt;FME Status&gt; in Business Unit &lt;Business Unit&gt;<A0> &lt;Task Item&gt; was assigned to &lt;Task Assigned To&gt; (&lt;Task Assigned To Details&gt;) on &lt;Date Modified&gt; by &lt;<span style=\"font-size: 12px;\">Who Modified&gt;</span> ( &lt;<span style=\"font-size: 12px;\">Who Modified Details</span>&gt; ) on &lt;Date Modified&gt;</p><p><br></p><p>Task Date Due: &lt;Task Due Date&gt;</p><p><br></p><p>&lt;Record Link&gt;</p><p><br></p>'");
+        insertDefaultNotificationTemplate(session, businessUnit, "FME", "Escalation", "'<p><span style=\"font-size: 12px;\">Failure Mode &amp; Effects FME Document &lt;FME Number&gt; at Status &lt;FME Status&gt; in Business Unit &lt;Business Unit&gt; assigned to </span>&lt;FME Who Resp&gt; (&lt;FME Who Resp Details&gt;)<span style=\"font-size: 12px;\"> on &lt;Date Modified&gt; by </span>&lt;Who Modified&gt; (&lt;Who Modified Details&gt;)<span style=\"font-size: 12px;\"> on &lt;Date Modified&gt; with action that is coming due.</span></p><p><br></p><p><span style=\"font-size: 12px;\">Summary: </span></p><p><span style=\"font-size: 12px;\">Date Action Due &lt;Date Due&gt;</span></p><p><br></p><p><span style=\"font-size: 12px;\">&lt;Record Link&gt;</span></p>'");
+        insertDefaultNotificationTemplate(session, businessUnit, "FME", "Reassignment", "'<p><span style=\"font-size: 12px;\">Failure Mode &amp; Effects FME Document &lt;FME Number&gt; at Status &lt;FME Status&gt; in Business Unit </span>&lt;Business Unit&gt;<span style=\"font-size: 12px;\"> was assigned to </span>&lt;FME Who Resp&gt; (&lt;FME Who Resp Details&gt;) <span style=\"font-size: 12px;\"> on </span>&lt;Date Modified&gt; by &lt;Who Modified&gt; ( &lt;Who Modified Details&gt; ) on &lt;Date Modified&gt;.</p><p><br></p><p><span style=\"font-size: 12px;\">Summary: &lt;FME Summary&gt;</span></p><p><br></p><p><span style=\"font-size: 12px;\">&lt;Record Link&gt;</span></p>'");
+
     }
 
     private String getDefaultGtProgramNotificationTemplate() {

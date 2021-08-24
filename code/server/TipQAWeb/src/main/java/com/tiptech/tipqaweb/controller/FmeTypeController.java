@@ -1,4 +1,4 @@
-// LINT_TAG 6C33E73ADE02E3CEB47441119D971318DEF826261639470E5BD58C4201DBDFDA
+// LINT_TAG 1FAC9029AA7ABF54BC6C8BFB847293F176BF5B683336C51D7E814EA5DDCEF79B
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     // LINT_TAG 5835A98D137E328A96A0529151DEEAD3F504864CD411D761B1816D5A90935EB6
 package com.tiptech.tipqaweb.controller;
 
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeRequestDTO;
@@ -106,7 +107,7 @@ public class FmeTypeController {
     }
 
     @RequestMapping(value = "fme/deleteFmeType", method = RequestMethod.PUT)
-    public BaseDTO deleteFmeType(@RequestBody FmeTypeRequestDTO request) {
+    public BaseDTO deleteFmeType(@RequestBody FmeTypeDeleteRequestDTO request) {
         BaseDTO response = null;
         try {
             if (request != null && request.validate()) {

@@ -1,4 +1,4 @@
-// LINT_TAG 4F97FFAD059102598F9CA5347CCB401AD5085FD6F1A53288A4219163D20DD6
+// LINT_TAG 94C78CB9B81C33E3BE5B06951BB19AFCD602082555CAD91033B89D8D8F1DA3EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1254,7 +1254,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         columns += " CLAUSE_TEXT, ";
         columns += " PO_LINE_TYPE, ";
         columns += " HOST_ORGANIZATION, ";
-        columns += " WHSE_ID ";
+        columns += " WHSE_ID, ";
+        columns += " RELEASE_NUM ";
 
         return columns;
     }
