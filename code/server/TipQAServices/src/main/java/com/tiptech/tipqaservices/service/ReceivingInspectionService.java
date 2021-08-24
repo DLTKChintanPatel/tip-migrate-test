@@ -1,4 +1,4 @@
-// LINT_TAG D49D7029CA682839A29E7AEE5E73598C39B5D95951EBC753E9622017FF3CDAEC
+// LINT_TAG E2BC27AC4D9DCA71B4E48B58D88DEF94425E4FD8BDD4805F8492F43C15914D7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5344,7 +5344,8 @@ public class ReceivingInspectionService {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
         RiResult riResult = null;
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -5373,6 +5374,10 @@ public class ReceivingInspectionService {
                 tx.rollback();
             }
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
         copyProperties(riResult, dto);
@@ -5430,7 +5435,8 @@ public class ReceivingInspectionService {
         RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, riResult.getCritCode(), riResult.getCritSn(), "X", "A", null);
 
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession()
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -5446,6 +5452,10 @@ public class ReceivingInspectionService {
                 tx.rollback();
             }
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
 
         RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
@@ -5589,7 +5599,8 @@ public class ReceivingInspectionService {
         if(req.isDeleteCriteria()) {
             // remove entire criteria and all num
             Transaction tx = null;
-            try(Session session = sessionFactory.openSession()) {
+            Session session = sessionFactory.openSession();
+            try {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
                 if(!"X".equals(critType)) {
@@ -5606,6 +5617,10 @@ public class ReceivingInspectionService {
                     tx.rollback();
                 }
                 throw (e);
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
             }
         } else {
             // just remove a ri_num_result entry

@@ -1,4 +1,4 @@
-// LINT_TAG 75FE79573F9A02A1A5E2F437D2BE7C49ED3FDC4498DEDEBBEB6FB5A0A242B6EB
+// LINT_TAG 6C26637DBF10C8F8B4ADF407E6AF6FE632B74702506A8E44C34B2123392B3762
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2823,7 +2823,8 @@ public class ShopFloorDAO extends BaseDAO {
     public void saveOrUpdateSfeWorkOrderGroupsList(List <SfeWorkOrderGroups> sfeWorkOrderGroupsList, boolean isNew,
                                                    List<SfeBatchRecordsDTO> batchRecordsDtos, List<OpTimeLapseBatchRel> timeLapseRelToSave) throws  Exception {
             Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for (SfeWorkOrderGroups sfeWorkOrderGroup : sfeWorkOrderGroupsList) {
@@ -2863,6 +2864,10 @@ public class ShopFloorDAO extends BaseDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 71E62260376136EF798475613ED49177B11CE504846DAE64840BBCB6025EE870
+// LINT_TAG 5D30688E6155C60C61FE39C4DE2FAA33388FF7D2857A5908917851080A4EF273
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -143,7 +143,8 @@ public class GApprovalGroupsDAO extends BaseDAO{
     
     public boolean saveGAppGroups(GApprGroups group, boolean isNew) throws Throwable {
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(isNew) {
@@ -158,6 +159,10 @@ public class GApprovalGroupsDAO extends BaseDAO{
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

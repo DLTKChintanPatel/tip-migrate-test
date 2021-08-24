@@ -1,4 +1,4 @@
-// LINT_TAG 4703A985BE13A6C4EA588F524AB962042A617B33716733B6E8987F1169224E66
+// LINT_TAG 7155F5F4340F9A059AC53C18CD05A20719BD8E2268C748E547D82A6BDCEFA64E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2246,7 +2246,8 @@ public class ShopFloorService {
         int ssize = slist.size();
 
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             // get gCustomerParts
@@ -2336,6 +2337,10 @@ public class ShopFloorService {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG FF21216AAE035B4970113F5326FA0DCBE159377ACE1EE901678DB071ACB1A701
+// LINT_TAG CDC1C49851580726630BB2054C25E41A6023228E7740AD03541F3AB13F1AD8CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -338,7 +338,8 @@ public class NotificationTemplateService {
                                               String successMessage, TEmailOptions emailOptions) {
         Boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -347,6 +348,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -599,7 +604,8 @@ public class NotificationTemplateService {
                                          String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -609,6 +615,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1047,7 +1057,8 @@ public class NotificationTemplateService {
                                          List<String> toIds, String subject, boolean escalation) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1056,6 +1067,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1066,7 +1081,8 @@ public class NotificationTemplateService {
                                          boolean isProcessing, CaTaskPlan caTaskPlan, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1075,6 +1091,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1084,13 +1104,18 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId, forApprovalRow);
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -2236,7 +2261,8 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -2245,6 +2271,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -3034,7 +3064,8 @@ public class NotificationTemplateService {
                                          List<String> ccLoginIdList, String customerNumber) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(ccLoginIdList == null) {
@@ -3047,6 +3078,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
