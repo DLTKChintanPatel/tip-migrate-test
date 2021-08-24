@@ -1,4 +1,4 @@
-// LINT_TAG C47B54B861B874A431551E8AD6D0D882630CD8AFED3BF965C035DC34B2163EF5
+// LINT_TAG D57F444A63A03258342E4612BA50793BDFE0597EEDC41A14674A1B12CA2995E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3414,14 +3414,14 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     firstRecordDataCapture(groupManagementInfo, isFromSfeInstruction) {
-        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0) {
+        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch) {
             this.domain.currentSelectedBatchIndex = 0;
             this.setRecordDataCapture(groupManagementInfo, isFromSfeInstruction);
         }
     }
 
     lastRecordDataCapture(groupManagementInfo, isFromSfeInstruction) {
-        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1)) {
+        if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch) {
             this.domain.currentSelectedBatchIndex = this.domain.batchList.length - 1;
             this.setRecordDataCapture(groupManagementInfo, isFromSfeInstruction);
         }
@@ -3473,11 +3473,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allowPrevDataCapture () {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0);
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch);
     }
 
     allowNextDataCapture () {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1));
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch);
     }
 
     loadShopRecordToolsData(openShopDataModal, groupManagementInfo) {
@@ -8606,7 +8606,7 @@ class ShopFloorExecutionController extends ComponentController {
                             if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
                                 rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                             }
-                            if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
+                            if (result.wecoResult.xbar14ConsAlt === 'T' || result.wecoResult.range14ConsAlt === 'T') {
                                 rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                             }
                             if (result.wecoResult.xbar8ConsNotInZoneC === 'T' || result.wecoResult.range8ConsNotInZoneC === 'T') {
@@ -8617,31 +8617,33 @@ class ShopFloorExecutionController extends ComponentController {
                             }
                             let rulesViolatedMessage;
                             if (rulesViolated.length > 0) {
-                                let rulesViolatedText = rulesViolated[0].join(', ');
+                                let rulesViolatedText = rulesViolated.join(', ');
                                 if (this.spcSetup.sendShopViolationEmail === 'T' && this.spcSetup.shopEmailRecipient) {
                                     let params_ = {
                                         "loginid":      this.spcSetup.shopEmailRecipient,
                                         "businessUnit": this.userData.businessUnit
                                     };
-                                    this.loginIdQueryService.getLoginIdQueryResult(params_).then(data_ => {
+                                    this.dataService.getLoginIdQueryResult(params_).then(result => result.data).then(data_ => {
                                         if (data_.message) {
                                             reject(data_.message);
                                             return;
                                         } else {
                                             if (data_.loginIdList && data_.loginIdList.length > 0) {
-                                                self.domain.loginIdGridData = data_.loginIdList;
+                                                let item = data_.loginIdList.find(item => item.businessUnit == this.userData.businessUnit);
                                                 let name = '';
-                                                if (data_.firstname) {
-                                                    if (data_.lastname) {
-                                                        name = `${data_.firstname} ${data_.lastname}`;
-                                                    } else {
-                                                        name = data_.firstname;
+                                                if (item) {
+                                                    if (item.firstname) {
+                                                        if (item.lastname) {
+                                                            name = `${item.firstname} ${item.lastname}`;
+                                                        } else {
+                                                            name = item.firstname;
+                                                        }
+                                                    } else if (item.lastname) {
+                                                        name = item.lastname;
                                                     }
-                                                } else if (data_.lastname) {
-                                                    name = data_.lastname;
                                                 }
                                                 if (name) {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
+                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER_AND_NAME
                                                         .replace('%1%', rulesViolatedText)
                                                         .replace('%2%', this.spcSetup.shopEmailRecipient)
                                                         .replace('%3%', name);
@@ -8651,14 +8653,17 @@ class ShopFloorExecutionController extends ComponentController {
                                             } else {
                                                 rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                             }
+                                            this.domain.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                                resolve([]);
+                                            });
                                         }
                                     });
                                 } else {
                                     rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
+                                    this.domain.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                        resolve([]);
+                                    });
                                 }
-                                this.domain.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    resolve([]);
-                                });
                             } else {
                                 resolve([]);
                             }
@@ -8723,7 +8728,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     if (data1.wecoResult.xbar6ConsTrend === 'T' || data1.wecoResult.range6ConsTrend === 'T') {
                                         rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                                     }
-                                    if (data1.wecoResult.xbar6ConsTrend === 'T' || data1.wecoResult.range6ConsTrend === 'T') {
+                                    if (data1.wecoResult.xbar14ConsAlt === 'T' || data1.wecoResult.range14ConsAlt === 'T') {
                                         rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                                     }
                                     if (data1.wecoResult.xbar8ConsNotInZoneC === 'T' || data1.wecoResult.range8ConsNotInZoneC === 'T') {
@@ -8734,29 +8739,31 @@ class ShopFloorExecutionController extends ComponentController {
                                     }
                                     let rulesViolatedMessage;
                                     if (rulesViolated.length > 0) {
-                                        let rulesViolatedText = rulesViolated[0].join(', ');
+                                        let rulesViolatedText = rulesViolated.join(', ');
                                         if (this.spcSetup.sendShopViolationEmail === 'T' && this.spcSetup.shopEmailRecipient) {
                                             let params_ = {
                                                 "loginid":      this.spcSetup.shopEmailRecipient,
                                                 "businessUnit": this.userData.businessUnit
                                             };
-                                            this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
+                                            this.dataService.getLoginIdQueryResult(params_).then(result => result.data).then(data_ => {
                                                 if (data_.message) {
                                                     this.warningMessage = data_.message;
                                                     this.openWarningModel();
                                                     return;
                                                 } else {
                                                     if (data_.loginIdList && data_.loginIdList.length > 0) {
-                                                        // self.domain.loginIdGridData = data_.loginIdList;
+                                                        let item = data_.loginIdList.find(item => item.businessUnit == this.userData.businessUnit);
                                                         let name = '';
-                                                        if (data_.firstname) {
-                                                            if (data_.lastname) {
-                                                                name = `${data_.firstname} ${data_.lastname}`;
-                                                            } else {
-                                                                name = data_.firstname;
+                                                        if (item) {
+                                                            if (item.firstname) {
+                                                                if (item.lastname) {
+                                                                    name = `${item.firstname} ${item.lastname}`;
+                                                                } else {
+                                                                    name = item.firstname;
+                                                                }
+                                                            } else if (item.lastname) {
+                                                                name = item.lastname;
                                                             }
-                                                        } else if (data_.lastname) {
-                                                            name = data_.lastname;
                                                         }
                                                         if (name) {
                                                             rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
@@ -8769,13 +8776,15 @@ class ShopFloorExecutionController extends ComponentController {
                                                     } else {
                                                         rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                                     }
+                                                    this.warningMessage = rulesViolatedMessage;
+                                                    this.openWarningModel();
                                                 }
                                             });
                                         } else {
                                             rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
+                                            this.warningMessage = rulesViolatedMessage;
+                                            this.openWarningModel();
                                         }
-                                        this.warningMessage = rulesViolatedMessage;
-                                        this.openWarningModel();
                                     }
                                 } else {
                                     this.warningMessage = this.vari[0].SPC_NO_CRITERIA;

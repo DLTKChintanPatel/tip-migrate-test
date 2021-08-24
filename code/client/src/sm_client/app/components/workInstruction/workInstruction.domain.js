@@ -1,4 +1,4 @@
-// LINT_TAG 46C629FBB3CEECC17892A1644414C2C8B55823B1AB46E68758582D8B8093D80F
+// LINT_TAG 21D592E8E1BF16BCDF40EA089C161B9AC0DAE8C0A8778D673C7B407BFF7159EB
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -88,6 +88,8 @@ class WorkInstructionDomain {
         this.moduleSetupCanEdit = false;
         this.canEditCurrentOperationStep = true;
         this.ipSetup = {};
+        this.alwEditRouteInspStepOnly = false;
+        this.allowedOpMethods = [ "I", "S" ];
 
         this.specificInstructionAttachmentBarSettings = [];
     }

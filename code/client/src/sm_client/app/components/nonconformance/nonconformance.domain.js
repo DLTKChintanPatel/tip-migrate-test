@@ -1,4 +1,4 @@
-// LINT_TAG 731342CB5B52929786F54DA58FD07D738E4BAF85BA8745FA6C54BBD74E636900
+// LINT_TAG 83285511F04C351F616F183CCF9291F5B319AB0493F1A2FDCF41A83C06F8A62F
 'use strict';
 import $log from 'hlog';
 
@@ -46,6 +46,7 @@ class NonconformanceDomain {
         this.dispositionNeedsToBeSaved = false;
         this.childNcNotSaved = false;
         this.findFormLoaded = {};
+        this.updateTcModalRecord = {};
     }
 
     dumpToLog () {
@@ -78,6 +79,7 @@ class NonconformanceDomain {
         this.childNcNotSaved = false;
         this.allAttachmentBarSettings = [];
         this.clearMemoText();
+        this.updateTcModalRecord = {};
     }
 
     setPwadmin ( pwadmin ) {
@@ -254,6 +256,24 @@ class NonconformanceDomain {
 
     setReassignEnabled ( reassignEnabled ) {
         this.reassignEnabled = reassignEnabled;
+    }
+
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
+    }
+
+    isTabDisabled (tabName) {
+        let flg = false;
+        if ("ncCauseCorrectiveAction" == tabName) {
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateNca == "F";
+        } else if ("ncDisposition" == tabName) {
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateDis == "F";
+        } else if ("ncApprovals" == tabName) {
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateApp == "F";
+        } else if ("ncClosure" == tabName) {
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateCls == "F";
+        }
+        return flg;
     }
 
     static factory () {

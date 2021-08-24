@@ -1,4 +1,4 @@
-// LINT_TAG 24739325AF827E1525643546A1136371FE4B544357A0CF84E2D117946799E9F8
+// LINT_TAG DB1EA8307E482BA2D327D7B56B3225494E0E9113A7DE14806107F590E5AE49BA
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -384,7 +384,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.classCodeChanged();
             this.skillLevelChanged();
             //this.enableDisableFrequencyFields();
-            this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
@@ -469,36 +468,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
     convertStringToBoolean(property) {
         return property == "T" ? true : false;
-    }
-
-    enableDisableMeasurmentReq(updateMeasurement = false) {
-        if (this.critRecord.measurementType == "A") {
-            this.minimumDecimalDisable = true;
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.critRecord.allowAttributeSpecs = "F";
-            //this.critRecord.minimumDecimalPrecision = "F";
-            if (updateMeasurement) {
-                this.critRecord.measurementReq = "F";
-            }
-            // this.critRecord.allowAttributeSpecs = "F"
-            this.emptyCharecteristicFields();
-        } else {
-            this.minimumDecimalDisable = false;
-            this.toleranceControlDisable = false;
-            //this.critRecord.minimumDecimalPrecision = "F";
-            this.measurementReqDisable = false;
-            if (updateMeasurement) {
-                this.critRecord.measurementReq = "F";
-            }
-            this.critRecord.allowAttributeSpecs = "F";
-            this.emptyCharecteristicFields();
-            // if (!this.dataLoading) {
-            //     this.critRecord.measurementReq == "F";
-            // }
-        }
-        // this.defaultPreloadDataCaptureInfo();
-        // this.dataChanged();
     }
 
     changeMeasurementReq() {
@@ -808,7 +777,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.critRecord.instText = "";
         this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
-        this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo(this.critRecord);

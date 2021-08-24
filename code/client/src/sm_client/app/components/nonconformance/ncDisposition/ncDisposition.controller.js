@@ -1,6 +1,7 @@
-// LINT_TAG 8E16A1A366CD7C7B4B32A641677D6AA8ACF2973D1D5DA9AB692C5FD5C313E646
+// LINT_TAG 756F220379C22087EC6134E6717D58BE3CD0F122F66BCDA6164C3102EB14D757
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import NonconformanceController from '../nonconformance.controller';
 import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
@@ -1309,7 +1310,8 @@ class ncDispositionController extends NonconformanceController {
                     this.processToNextNcStatus();
                 });
             } else {
-                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
+                let docRevision = this.getDocRevision(this.ncLineItem, this.ncData.nclinesD);
+                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
                     this.processToNextNcStatus();
                 });
             }
@@ -1651,6 +1653,10 @@ class ncDispositionController extends NonconformanceController {
             let ncLineList = angular.copy(this.ncData.nclinesD);
             for (var i = 0; i < ncLineList.length; i++) {
                 ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+
+                if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
+                    ncLineList[i].isLetterUpdating = "T";
+                }
             }
             let params = {
                 "ncLineDList":       ncLineList,
@@ -1686,7 +1692,10 @@ class ncDispositionController extends NonconformanceController {
                         this.openPopup67();
                     }
 
-                    this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
+                    this.setCustomElementsReadOnlyLogic(!data.ncLineDList || data.ncLineDList.length == 0);
+                    let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineDList);
+
+                    this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
                         this.ncData.nclinesD = data.ncLineDList;
                         this.resetMemoTextFlags();
                         super.ncDataWasSaved();
@@ -1764,7 +1773,8 @@ class ncDispositionController extends NonconformanceController {
                         resolve();
                     }
                 });
-                Promise.all( [ promise, promise1 ] ).then(() => {
+                let promise2 = (!cleanup) ? this.saveConfigFromNcDisposition() : this.$q.resolve([]);
+                Promise.all( [ promise, promise1, promise2 ] ).then(() => {
                     let ncLineList = angular.copy(this.ncData.nclinesD);
                     for (var i = 0; i < ncLineList.length; i++) {
                         ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -2929,8 +2939,10 @@ class ncDispositionController extends NonconformanceController {
     }
 
     navigateToChildNc() {
-        if (this.ncLineItem.childDocNcsn) {
+        if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
             this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
+        } else if (this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
         }
     }
 
@@ -3461,7 +3473,7 @@ class ncDispositionController extends NonconformanceController {
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements();
+        let loadCustomElementPromise = this.loadCustomElements(!this.ncData.nclinesD || this.ncData.nclinesD.length == 0);
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             console.log(`LOADED CUSTOM ELEMENTS`);
             let ncType = this.ncType.typeCode;
@@ -4476,7 +4488,8 @@ class ncDispositionController extends NonconformanceController {
             }
         });
         return this.saveExistingNCData(this.ncData, cleanup).then(() => {
-            return this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+            let docRevision = this.getDocRevision(this.ncLineItem, this.ncData.nclinesD);
+            return this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision);
         });
     }
 
@@ -5003,8 +5016,8 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         // this.saveData(false, false);
                         let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
-                        if ((!super.getGoingToState().includes("app.nonconformance")
-                                || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        if (((!super.getGoingToState().includes("app.nonconformance") && !super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance"))
+                                || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenclist"))
                             && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;
@@ -6172,6 +6185,27 @@ class ncDispositionController extends NonconformanceController {
         } else {
             this.getCollapsiblePanelState(this.messageDialogBoxService, '#subAssayCollapse', this.enums.NC_DISPOSITION_SUBASSY_PANEL);
         }
+    }
+
+    isEligibleToInitUpdateConfigFromDisposition(ncType, ncLineItem) {
+        let dispCodeList = lodash.get(ncLineItem, 'dispositions', []);
+        return this.isEligibleToInitUpdateTC(ncLineItem, dispCodeList) && lodash.get(ncType, 'allowConfigUpdateWd', null) == 'T';
+    }
+
+    saveConfigFromNcDisposition() {
+        this.domain.updateConfigFromModalPromise = this.$q.defer();
+        let ncType = this.ncType;
+        let ncLineItem = this.ncLineItem;
+        if (this.isEligibleToInitUpdateConfigFromDisposition(ncType, ncLineItem)) {
+            let serialList = this.ncSerialMasterListBasedOnLetterForAssign.map(item => item.sn);
+            let ncPartNumber = lodash.get(this, 'domain.ncData.ncPn');
+            let subAssyPartNum = lodash.get(ncLineItem, 'dispPn');
+            let subAssySerialNum = lodash.get(ncLineItem, 'dispPnSn');
+            this.initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNum, subAssySerialNum);
+        } else {
+            this.domain.updateConfigFromModalPromise.resolve([]);
+        }
+        return this.domain.updateConfigFromModalPromise.promise;
     }
 }
 

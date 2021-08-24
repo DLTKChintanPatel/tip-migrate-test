@@ -1,4 +1,4 @@
-// LINT_TAG 9C1A6D783574FF1F7E59674C9D5CD8122A7EB77B263F21D5688AAE2953D97DFA
+// LINT_TAG B07DBBAAEC1094A0E583C66DFAFFA2D1E6CD238A0FAD08426C5619FD6E6C6554
 /**
  * Base controller class
  */
@@ -39,6 +39,7 @@ class ComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.auditTrailModule = "";
+        this.auditCustomElementListByAuditIndex = [];
         this.selectedGridColumnsWithOriginalOrder = null;
         //Added to clear domain on business Unit change
         if (domain) {
@@ -137,6 +138,10 @@ class ComponentController {
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
+        };
+
+        this.moduleAuditTablesMapper = {
+            "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
         };
 
         this.initModal();
@@ -1522,12 +1527,14 @@ class ComponentController {
             this.initAuditTrailGridData();
             this.initAuditTrailMemoAttach();
             this.currentResultRemarkMemoText = "";
+            this.auditCustomElementListByAuditIndex = [];
             setTimeout(() => {
                 for (let i = 0; i < this.allAuditTrails.length; i++) {
                     let gridInstanceTmp = getGridInstance(this.auditTrailGridContainers[i]);
                     if (gridInstanceTmp !== undefined) {
                         getGridInstance(this.auditTrailGridContainers[i]).updateDimensions();
                     }
+                    this.auditCustomElementListByAuditIndex.push([]);
                 }
                 MYSCOPE.get(this).$apply();
             }, 0);
@@ -1673,6 +1680,7 @@ class ComponentController {
             $log.info('onSelectionChanged', e);
             this.loadAuditGridMemoAttach(e);
             this.loadAuditResultRemark(e.selectedRowsData[0]);
+            this.loadAuditDataSegments(e);
         };
 
         return gridConfig;
@@ -1691,6 +1699,28 @@ class ComponentController {
                     self.loadMemoText(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
                     self.setupAttachment(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
                 }
+            }
+        }
+    }
+
+    loadAuditDataSegments(e) {
+        let table = e.model.vm.gridcontainer.slice(14);
+
+        if (this.isNullOrUndefined(this.moduleAuditTablesMapper[this.auditTrailModule]) || !this.moduleAuditTablesMapper[this.auditTrailModule].includes(table)) {
+            return;
+        }
+
+        let selectedAuditRecord = e.selectedRowsData[0];
+
+        for (let i = 0; i < this.allAuditTrails.length; i++) {
+            if (this.allAuditTrails[i].tableName == table) {
+                let param = {
+                    "auditTrailIndex":     i,
+                    "tableName":           table,
+                    "selectedAuditRecord": selectedAuditRecord,
+                };
+                MYSCOPE.get(this).$broadcast('LOAD_DATA_SEGMENT_FOR_AUDIT_REV', param);
+                break;
             }
         }
     }
@@ -2550,6 +2580,24 @@ class ComponentController {
         });
     }
 
+    // Get SFE PwAdmin Data
+    getSfePwadmin(messageDialogBoxService) {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+        };
+        return this.dataService.getSFEPwAdmin(params)
+            .then(result => result.data)
+            .then(data => {
+                $log.info('get sfepwadmin: ', data);
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                return data;
+            });
+    }
+
     //Creates a general topic name for record lock subscription
     createRecordLockSubscriptionTopic(moduleName, uniqueIdentifier, busienssUnit) {
         return moduleName + uniqueIdentifier + busienssUnit;
@@ -2795,6 +2843,46 @@ class ComponentController {
             this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
         } else {
             this.dataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
+        }
+    }
+
+    commonLogoutEventListener() {
+        $log.info("tip:logout");
+        this.removeOrAddListeners(false);
+        let doLogout = this.cleanup("tip:logout");
+        if (angular.isUndefined(doLogout)) {
+            doLogout = true;
+        }
+        if (doLogout) {
+            this.logout(true);
+        } else {
+            this.springlogout();
+        }
+    }
+
+    /**
+     *
+     * @param {EventListener | Function} listener the callback that will be called on logout, if null/undefined then this.commonLogoutEventListener will be called
+     *
+     */
+    addLogoutEventListener(listener) {
+        MYSCOPE.get(this).$on('tip:logout', () => {
+            if (listener) {
+                listener();
+            } else {
+                this.commonLogoutEventListener();
+            }
+        });
+    }
+
+    fillUpFromToDatesIfNull(record, fromField, toField) {
+        if (this.isNullOrEmpty(record[toField])) {
+            record[toField] = new Date();
+            record[toField] = !this.isNullOrEmpty(record[fromField]) && record[fromField] > record[toField] ? record[fromField] : record[toField];
+        }
+        if (this.isNullOrEmpty(record[fromField])) {
+            record[fromField] = new Date();
+            record[fromField] = !this.isNullOrEmpty(record[toField]) && record[toField] < record[fromField] ? record[toField] : record[fromField];
         }
     }
 }

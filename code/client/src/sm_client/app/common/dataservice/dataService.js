@@ -1,4 +1,4 @@
-// LINT_TAG E303389D0FC78B76BAFC596FE8898D9CC1C6175CCBF2C5E7B026CD847BEE42D3
+// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5065,6 +5065,10 @@ class DataService {
         return this.doPut('nc/dataCapture/getSavedData', params);
     }
 
+    getSavedCustomElementAuditDataForNc(params) {
+        return this.doPut('nc/dataCapture/getSavedAuditData', params);
+    }
+
     saveCustomElementDataForNc(params) {
         return this.doPut('nc/dataCapture/saveData', params);
     }
@@ -6165,8 +6169,8 @@ class DataService {
         return this.doPut("ri/getRiIdentRecord", params);
     }
 
-    deleteRiRecord(params) {
-        return this.doPut("ri/deleteRiRecord", params);
+    deleteOrReactivateRiRecord(params) {
+        return this.doPut("ri/deleteOrReactivateRiRecord", params);
     }
 
     saveRITransactList(params) {
@@ -10401,7 +10405,7 @@ class DataService {
     }
 
     getCharManagementBubbles(params) {
-        return this.doPut('getCharManagementBubbles', params);
+        return this.doPut('getCharManagementBubbles', params, true);
     }
 
     completeCharManagement(params) {
@@ -10441,6 +10445,18 @@ class DataService {
 
     importBuSettings(file, overwriteSettings, businessUnit) {
         return this.uploadFileMultipart('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
+    }
+
+    getUpperLevelListForUpdateFromNc(params) {
+        return this.doPut("tc/getUpperLevelListForUpdateFromNc", params);
+    }
+
+    updateTraceableConfigurationFromNc(params) {
+        return this.doPut("tc/updateConfigurationFromNc", params);
+    }
+
+    updateActionHistory(params) {
+        return this.doPut('nc/updateActionHistory', params);
     }
 
     static factory($q, $http, restService) {

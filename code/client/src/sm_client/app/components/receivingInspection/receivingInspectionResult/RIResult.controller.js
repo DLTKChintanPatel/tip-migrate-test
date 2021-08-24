@@ -1,4 +1,4 @@
-// LINT_TAG EA20383F7B864B7BE22F66FE29C97DB88FE3A506EE86124F00764AB658C78079
+// LINT_TAG 3A7E9DC1BD5D52DB7E5C594FAB2B812530FA436B3441AFE7D73C9C1B202DB096
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -425,6 +425,9 @@ class RIResultController extends ReceivingInspectionController {
             this.showWarningMessages(message);
             return;
         }
+        if (!this.performMilStd1916Validation()) {
+            return;
+        }
         let params = {
             "businessUnit": this.userData.businessUnit,
             "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
@@ -710,7 +713,7 @@ class RIResultController extends ReceivingInspectionController {
                             if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
                                 rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                             }
-                            if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
+                            if (result.wecoResult.xbar14ConsAlt === 'T' || result.wecoResult.range14ConsAlt === 'T') {
                                 rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                             }
                             if (result.wecoResult.xbar8ConsNotInZoneC === 'T' || result.wecoResult.range8ConsNotInZoneC === 'T') {
@@ -721,47 +724,53 @@ class RIResultController extends ReceivingInspectionController {
                             }
                             let rulesViolatedMessage;
                             if (rulesViolated.length > 0) {
-                                let rulesViolatedText = rulesViolated[0].join(', ');
-                                if (this.spcSetup.sendShopViolationEmail === 'T' && this.spcSetup.shopEmailRecipient) {
+                                let rulesViolatedText = rulesViolated.join(', ');
+                                if (this.spcSetup.sendRiViolationEmail === 'T' && this.spcSetup.riEmailRecipient) {
                                     let params_ = {
-                                        "loginid":      this.spcSetup.shopEmailRecipient,
+                                        "loginid":      this.spcSetup.riEmailRecipient,
                                         "businessUnit": this.userData.businessUnit
                                     };
-                                    this.loginIdQueryService.getLoginIdQueryResult(params_).then(data_ => {
+                                    this.dataService.getLoginIdQueryResult(params_).then(result => result.data).then(data_ => {
                                         if (data_.message) {
                                             reject(data_.message);
                                             return;
                                         } else {
                                             if (data_.loginIdList && data_.loginIdList.length > 0) {
+                                                let item = data_.loginIdList.find(item => item.businessUnit == this.userData.businessUnit);
                                                 let name = '';
-                                                if (data_.firstname) {
-                                                    if (data_.lastname) {
-                                                        name = `${data_.firstname} ${data_.lastname}`;
-                                                    } else {
-                                                        name = data_.firstname;
+                                                if (item) {
+                                                    if (item.firstname) {
+                                                        if (item.lastname) {
+                                                            name = `${item.firstname} ${item.lastname}`;
+                                                        } else {
+                                                            name = item.firstname;
+                                                        }
+                                                    } else if (item.lastname) {
+                                                        name = item.lastname;
                                                     }
-                                                } else if (data_.lastname) {
-                                                    name = data_.lastname;
                                                 }
                                                 if (name) {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
+                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER_AND_NAME
                                                         .replace('%1%', rulesViolatedText)
-                                                        .replace('%2%', this.spcSetup.shopEmailRecipient)
+                                                        .replace('%2%', this.spcSetup.riEmailRecipient)
                                                         .replace('%3%', name);
                                                 } else {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
+                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.riEmailRecipient);
                                                 }
                                             } else {
-                                                rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
+                                                rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.riEmailRecipient);
                                             }
+                                            this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                                resolve([]);
+                                            });
                                         }
                                     });
                                 } else {
                                     rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
+                                    this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                        resolve([]);
+                                    });
                                 }
-                                this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    resolve([]);
-                                });
                             } else {
                                 resolve([]);
                             }
@@ -1846,6 +1855,25 @@ class RIResultController extends ReceivingInspectionController {
                 angular.element('#warningMessRiIdent').modal('show');
             }
         });
+    }
+
+    performMilStd1916Validation() {
+        let isValid = true;
+        let specificCriteriaList = this.riCriteriaRecordList;
+        let failedcriteriaCodes = [];
+
+        for (var i = 0; i < specificCriteriaList.length; i++) {
+            if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V" && specificCriteriaList[i].critIs100PctRequired == "T" && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.domain.riIdentRec.riRecord.lotQty) {
+                failedcriteriaCodes = specificCriteriaList[i].critCode;
+            }
+        }
+        if (failedcriteriaCodes.length > 0) {
+            isValid = false;
+            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } 
+
+        return isValid;
     }
 }
 

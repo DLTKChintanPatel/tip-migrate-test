@@ -1,4 +1,4 @@
-// LINT_TAG A2E25D61E1F7ACA26796FB6725EF96BA2CD99EF4EBEEC727B9AC9DC35C9C0355
+// LINT_TAG 12FB959A603BBC204014771B0A08A77BA3FE5777D98161C4BD5A8799EC2A83D7
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -101,12 +101,12 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                     angular.element("#riMasterRelationSamplingWarningMess").modal("show");
                 } else {
                     this.riMasterRelationSamplingList = data.riSmapleLevelList ? data.riSmapleLevelList : [];
-                    this.orignalGridData = [];
-                    this.orignalGridData = angular.copy(this.riMasterRelationSamplingList);
+                    this.originalGridData = [];
+                    this.originalGridData = angular.copy(this.riMasterRelationSamplingList);
                 }
             });
         } else {
-            this.orignalGridData = [];
+            this.originalGridData = [];
         }
     }
 
@@ -339,7 +339,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
     }
 
     cancelChange() {
-        this.riMasterRelationSamplingList = angular.copy(this.orignalGridData);
+        this.riMasterRelationSamplingList = angular.copy(this.originalGridData);
         getGridInstance(this.riMasterRelationSamplingListGridContainer).refresh();
         this.isGridDataModified = false;
         this.domain.dataChanged = false;
@@ -398,6 +398,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                                 this.riMasterRelationSamplingList.splice(this.selectedRelationIndex, 1);
                                 this.selectedRelationIndex = this.selectedRelationIndex > 0 ? this.selectedRelationIndex - 1 : 0;
                                 this.newRecIndex = 0;
+                                this.originalGridData = angular.copy(this.riMasterRelationSamplingList);
                                 // this.domain.dataChanged = false;
                                 // this.domain.deleteDisable = false;
                                 // this.domain.createNewDisable = false;
@@ -429,8 +430,8 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         }
         if (!error) {
             for (let i = 0;i < this.riMasterRelationSamplingList.length && !error;i++) {
-                for (let j = 0;j < this.orignalGridData.length && this.riMasterRelationSamplingList[i].riMasterPk == 0 && !error;j++) {
-                    if ( this.orignalGridData[j].planCode == this.riMasterRelationSamplingList[i].planCode) {
+                for (let j = 0;j < this.originalGridData.length && this.riMasterRelationSamplingList[i].riMasterPk == 0 && !error;j++) {
+                    if ( this.originalGridData[j].planCode == this.riMasterRelationSamplingList[i].planCode) {
                         this.warningMessage = this.vari[0].DUPLICATE_PLAN_CODE_EXIST;
                         angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
                         error = true;

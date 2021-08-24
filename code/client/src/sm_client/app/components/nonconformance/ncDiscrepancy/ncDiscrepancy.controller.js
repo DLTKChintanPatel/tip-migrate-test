@@ -1,4 +1,4 @@
-// LINT_TAG 4348F22C1AC414D61F11114EC361300CC63F56BDE0EB4814D7D467D34A326E4B
+// LINT_TAG B432BBFF8170E2D0D0216F7929E61B71155A4E66320185EF58FC0075B096A00A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1751,13 +1751,14 @@ class ncDiscrepancyController extends NonconformanceController {
         let self = this;
 
         if ( this.ncRecord.ncsn && this.ncData.nclines.length > 0 ) {
-            let promise;
+            let promise1;
             if (!cleanup && doValidateBOM) {
-                promise = this.validateBOM();
+                promise1 = this.validateBOM();
             } else {
-                promise = this.$q.resolve([]);
+                promise1 = this.$q.resolve([]);
             }
-            promise.then(() => {
+            let promise2 = (!cleanup) ? this.saveConfigFromNcDiscrepancy() : this.$q.resolve([]);
+            Promise.all([ promise1, promise2 ]).then(() => {
                 let ncLineList = angular.copy(this.ncData.nclines);
                 for (let i = 0; i < ncLineList.length; i++) {
                     ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -1765,6 +1766,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     // ncLineList[i].ncInvestigation = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncInvestigation);
                     if (ncLineList[i].ncDesc) {
                         ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
+                    }
+                    if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
+                        ncLineList[i].isLetterUpdating = "T";
                     }
                 }
                 let params = {
@@ -1795,7 +1799,9 @@ class ncDiscrepancyController extends NonconformanceController {
                                 if (data.ncLineC) {
                                     this.ncData.nclinesCaCo = data.ncLineC;
                                 }
-                                self.saveCustomElementsData(self.ncLineItem.ncLetter).then(() => {
+                                let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineList);
+
+                                self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
                                     self.ncData.nclines = data.ncLineList;
                                     self.ncLineItem = self.getNCLine(self.scope.currentNumber);
                                     self.resetMemoTextFlags();
@@ -3335,7 +3341,9 @@ class ncDiscrepancyController extends NonconformanceController {
 
             quantity = this.roundDecimal(quantity);
             this.ncLineItem.lineQty = quantity;
-            this.ncLineItem.defectQty = quantity;
+            if (!this.ncLineItem.defectQty) {    //If defect quantity is populated, then don't update programetically. Let user update it.
+                this.ncLineItem.defectQty = quantity;
+            }
             // this.updateViews();
         }
     }
@@ -5021,6 +5029,27 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.getCollapsiblePanelState(this.messageDialogBoxService, '#subAssayCollapse', this.enums.NC_DISCREPANCY_SUBASSY_PANEL);
         }
+    }
+
+    isEligibleToInitUpdateConfigFromDiscrepancy(ncType, ncLineItem) {
+        let dispCodeList = lodash.get(ncLineItem, 'ncPreDispCodes', []);
+        return this.isEligibleToInitUpdateTC(ncLineItem, dispCodeList) && lodash.get(ncType, 'allowConfigUpdateNew', null) == 'T';
+    }
+
+    saveConfigFromNcDiscrepancy() {
+        this.domain.updateConfigFromModalPromise = this.$q.defer();
+        let ncType = this.ncType;
+        let ncLineItem = this.ncLineItem;
+        if (this.isEligibleToInitUpdateConfigFromDiscrepancy(ncType, ncLineItem)) {
+            let serialList = this.ncSerialMasterListBasedOnLetterForAssign.map(item => item.sn);
+            let ncPartNumber = lodash.get(this, 'domain.ncData.ncPn');
+            let subAssyPartNum = lodash.get(ncLineItem, 'dispPn');
+            let subAssySerialNum = lodash.get(ncLineItem, 'dispPnSn');
+            this.initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNum, subAssySerialNum);
+        } else {
+            this.domain.updateConfigFromModalPromise.resolve([]);
+        }
+        return this.domain.updateConfigFromModalPromise.promise;
     }
 }
 

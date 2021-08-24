@@ -154,7 +154,7 @@
                     <div class="row">
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToOperation"
-                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isNotAppliesToOperation() || vm.domain.viewOnly'}}"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isNotAppliesToOperation() || (vm.segmentRecord && vm.segmentRecord.guiElementsPk) || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToOperation"
                             ng-focus="vm.helpModalListener('Operation', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:10')" ></div>
                             <label>Operation</label>

@@ -1,4 +1,4 @@
-// LINT_TAG 156A663C452AE6841021D6B574976192E53398F88C293DFEDA8B728567D2BF03
+// LINT_TAG 79048A5922704A5AFD8488C0926B466AE8D4EF4EB1E15A36F5CB0767B352C2C6
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1006,7 +1006,7 @@ class DmParentDocumentController extends dmEvaluationController {
             downloadFileParams.businessUnit = data.businessUnit;
             downloadFileParams.useDmDocument = true;
             downloadFileParams._csrf = data._csrf;
-            return downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams, data.filenameata);
+            return downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams, data.filename);
             // this.dataService.updateRequests(false); //Show load panel
             // return this.$http({
             //     "method":  'POST',

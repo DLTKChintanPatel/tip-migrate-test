@@ -1,4 +1,4 @@
-// LINT_TAG 14230AC0A5564219D10C42E40463111061E68B355E5902E8C2C35EA13CFE277D
+// LINT_TAG 362E550ECCECD6937F1BD58547D1CA0E607B63A29B5CFE38FB78FE3915DB5B10
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -951,6 +951,9 @@ class IpInspectResultController extends IpInspectController {
             }
         }
         if (this.quantities.openQuantity < 1) {
+            if (!this.performMilStd1916Validation()) {
+                return;
+            }
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
                 || this.validateRequiredTools(false)) {
                 if (ignorePassFailValidation || this.performPassFailValidation(false)) {
@@ -998,6 +1001,26 @@ class IpInspectResultController extends IpInspectController {
         }
         return isValid;
     }
+
+    performMilStd1916Validation() {
+        let isValid = true;
+        let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
+        let failedcriteriaCodes = [];
+
+        for (var i = 0; i < specificCriteriaList.length; i++) {
+            if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V" && specificCriteriaList[i].critIs100PctRequired == "T" && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.inspectionData.ipRec.lotQty) {
+                failedcriteriaCodes = specificCriteriaList[i].critCode;
+            }
+        }
+        if (failedcriteriaCodes.length > 0) {
+            isValid = false;
+            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } 
+
+        return isValid;
+    }
+
     //Validate required tools usage
     validateRequiredTools(warnContinue) {
         let isValid = true;
@@ -1431,7 +1454,7 @@ class IpInspectResultController extends IpInspectController {
                                 if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
                                     rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                                 }
-                                if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
+                                if (result.wecoResult.xbar14ConsAlt === 'T' || result.wecoResult.range14ConsAlt === 'T') {
                                     rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                                 }
                                 if (result.wecoResult.xbar8ConsNotInZoneC === 'T' || result.wecoResult.range8ConsNotInZoneC === 'T') {
@@ -1442,48 +1465,53 @@ class IpInspectResultController extends IpInspectController {
                                 }
                                 let rulesViolatedMessage;
                                 if (rulesViolated.length > 0) {
-                                    let rulesViolatedText = rulesViolated[0].join(', ');
-                                    if (this.spcSetup.sendShopViolationEmail === 'T' && this.spcSetup.shopEmailRecipient) {
+                                    let rulesViolatedText = rulesViolated.join(', ');
+                                    if (this.spcSetup.sendIpViolationEmail === 'T' && this.spcSetup.ipEmailRecipient) {
                                         let params_ = {
-                                            "loginid":      this.spcSetup.shopEmailRecipient,
+                                            "loginid":      this.spcSetup.ipEmailRecipient,
                                             "businessUnit": this.userData.businessUnit
                                         };
-                                        this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
+                                        this.dataService.getLoginIdQueryResult(params_).then(result => result.data).then(data_ => {
                                             if (data_.message) {
                                                 reject(data_.message);
                                                 return;
                                             } else {
                                                 if (data_.loginIdList && data_.loginIdList.length > 0) {
-                                                    self.domain.loginIdGridData = data_.loginIdList;
+                                                    let item = data_.loginIdList.find(item => item.businessUnit == this.userData.businessUnit);
                                                     let name = '';
-                                                    if (data_.firstname) {
-                                                        if (data_.lastname) {
-                                                            name = `${data_.firstname} ${data_.lastname}`;
-                                                        } else {
-                                                            name = data_.firstname;
+                                                    if (item) {
+                                                        if (item.firstname) {
+                                                            if (item.lastname) {
+                                                                name = `${item.firstname} ${item.lastname}`;
+                                                            } else {
+                                                                name = item.firstname;
+                                                            }
+                                                        } else if (item.lastname) {
+                                                            name = item.lastname;
                                                         }
-                                                    } else if (data_.lastname) {
-                                                        name = data_.lastname;
                                                     }
                                                     if (name) {
-                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
+                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER_AND_NAME
                                                             .replace('%1%', rulesViolatedText)
-                                                            .replace('%2%', this.spcSetup.shopEmailRecipient)
+                                                            .replace('%2%', this.spcSetup.ipEmailRecipient)
                                                             .replace('%3%', name);
                                                     } else {
-                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
+                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.ipEmailRecipient);
                                                     }
                                                 } else {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
+                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.ipEmailRecipient);
                                                 }
+                                                this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                                    resolve([]);
+                                                });
                                             }
                                         });
                                     } else {
                                         rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
+                                        this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                            resolve([]);
+                                        });
                                     }
-                                    this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                        resolve([]);
-                                    });
                                 } else {
                                     resolve([]);
                                 }

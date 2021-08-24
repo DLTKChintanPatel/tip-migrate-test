@@ -1,4 +1,4 @@
-// LINT_TAG AAC85B00EA3C07DAE48E52AE4F98410267C1ADBCBEBAE75EF8179D2A5E911EB6
+// LINT_TAG 9E6E682E40425360CD0DC1927977E7549292BB8531996B7AF831A92C187D88A7
 'use strict';
 import AssetStatusController from '../assetStatus.controller';
 
@@ -16,7 +16,9 @@ class AssetStatusFormViewController extends AssetStatusController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+        if (this.domain.newRecord) {
+            this.createRecord();
+        } else if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
             // this.record.preventModUsage = this.record.preventModUsage,
             // this.record.preventTransChkOut = this.record.preventTransChkOut,
@@ -47,18 +49,7 @@ class AssetStatusFormViewController extends AssetStatusController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
-            self.record = [];
-            self.record = {
-                "businessUnit":           self.userData.businessUnit,
-                "preventModUsage":        "F",
-                "preventTransChkOut":     "F",
-                "recalcCalDueChkOutEmp":  "F",
-                "recalcCalDueChkOutSup":  "F",
-                "recalcCalDueTransOut":   "F",
-                "preventToolsFromReport": "F",
-                "preventCalib":           "F",
-                "status":                 "A"
-            };
+            self.createRecord();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -75,6 +66,20 @@ class AssetStatusFormViewController extends AssetStatusController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+    }
+
+    createRecord () {
+        this.record = {
+            "businessUnit":           this.userData.businessUnit,
+            "preventModUsage":        "F",
+            "preventTransChkOut":     "F",
+            "recalcCalDueChkOutEmp":  "F",
+            "recalcCalDueChkOutSup":  "F",
+            "recalcCalDueTransOut":   "F",
+            "preventToolsFromReport": "F",
+            "preventCalib":           "F",
+            "status":                 "A"
+        };
     }
 }
 

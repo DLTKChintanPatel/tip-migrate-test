@@ -1,4 +1,4 @@
-// LINT_TAG 4CF572BB099AC1DC0857A80A04E2E6A93847EAA0D0492DDA74ADA1D8C683B774
+// LINT_TAG 43E144307B8271E376400CF0F872BB7DC427DA5BE2E2FA1F21891EEE4C1B2E9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -279,19 +279,20 @@ class RouteCodeFindFormController {
     loadRouteCodeStepOperations() {
         if (this.routeCodeRowData && this.routeCodeRowData.routeCode) {
             let params = {
-                "routeCode":         this.routeCodeRowData.routeCode,
-                "routeRev":          this.routeCodeRowData.routeRev,
-                "routeNumber":       this.routeCodeRowData.routeNumber,
-                "routingSequenceId": this.routeCodeRowData.routingSequenceId,
-                "planNumber":        this.routeCodeRowData.planNumber,
-                "planRevision":      this.routeCodeRowData.planRevision,
-                "businessUnit":      this.userData.businessUnit,
-                "mrpRouteRev":       this.routeCodeRowData.mrpRouteRev
+                "routeCode":              this.routeCodeRowData.routeCode,
+                "routeRev":               this.routeCodeRowData.routeRev,
+                "routeNumber":            this.routeCodeRowData.routeNumber,
+                "routingSequenceId":      this.routeCodeRowData.routingSequenceId,
+                "planNumber":             this.routeCodeRowData.planNumber,
+                "planRevision":           this.routeCodeRowData.planRevision,
+                "businessUnit":           this.userData.businessUnit,
+                "mrpRouteRev":            this.routeCodeRowData.mrpRouteRev,
+                "launchExternalTypeList": parentScope.launchExternalTypeList
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.data.message] || data.data.message;
+                        this.warningMessage = this.vari[0][data.message] || data.message;
                         angular.element('#warningMess').modal('show');
                     } else if (data.routeOperationStepList) {
                         this.routeCodeStepListGridData = data.routeOperationStepList || [];

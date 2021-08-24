@@ -1,4 +1,4 @@
-// LINT_TAG C41000FD587FBEF316CB73347D0DD2B584D45C2E759C71002FB8B37CAD06A5B2
+// LINT_TAG B6CA01AE0FE809E792C2B48A89B2F9F38000F7EC81E3CD9E121A1B11867DDAE1
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -241,18 +241,29 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     deleteRecord () {
         this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.doDeleteRecord();
+                this.doDeleteOrReactivateRecord();
             }
         });
     }
 
-    doDeleteRecord () {
+    reactivateSelectedRecord () {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].RECEIVING_INSPECTION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.doDeleteOrReactivateRecord(true);
+            }
+        });
+    }
+
+    doDeleteOrReactivateRecord (reactivate) {
         if (!this.domain.recordIsEdited && !this.domain.subrecordIsEdited) {
             let params = {
                 "risn":         this.domain.currentSelectedRI.risn,
+                "rStatus":      reactivate ? "A" : "I",
                 "businessUnit": this.userData.businessUnit
             };
-            this.riMaintenanceService.deleteRiRecord(params).then(data => {
+            this.riMaintenanceService.deleteOrReactivateRiRecord(params).then(data => {
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -951,7 +962,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     // Reverse Function
 
     canReverse() {
-        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.currentSelectedRI.inspStatus != 'W';
+        return !this.domain.isScreenReadOnly && !this.domain.recordIsEdited && this.domain.riPwAdmin.alwInspReverse == 'T' && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.getInspStatus() != 'W';
     }
 
     clickReverseButton() {
@@ -979,11 +990,11 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             "risn":         this.domain.currentSelectedRI.risn,
             "businessUnit": this.userData.businessUnit
         };
-        this.riMaintenanceService.riReverse(params).then(data => {
+        this.riMaintenanceService.riReverseRiRecord(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.scope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
+                this.initializeRiRecord();
             }
         });
     }

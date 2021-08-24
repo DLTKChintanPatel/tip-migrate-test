@@ -1,4 +1,4 @@
-// LINT_TAG 30DCB223C4A56C64E9BEB57952BBE2EB71781079D708679C5B9065874DA5E2CB
+// LINT_TAG 4D515B85A4A35C688DE9DA3B97081789D32B61B984B18A0E06BDD9FF5651B289
 'use strict';
 
 import $log from 'hlog';
@@ -17,6 +17,12 @@ class FmeTypeController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allAttachmentBarSettings = [];
+        this.hasSavedAttachmentBars = false;
+
+        if (!$state.previousState.name.includes("app.fmetype")) {
+            this.domain.clear();
+        }
+
         this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {
@@ -35,13 +41,11 @@ class FmeTypeController extends ComponentController {
 
     setScreenReadOnly() {
         let menuAccess = this.getMenuAccess('FMEfrmFmeType');
-        if (menuAccess.accessType != 'N') {
+        if (menuAccess && menuAccess.accessType != 'N') {
             if (menuAccess.accessType == 'E') {
-                this.domain.isScreenReadOnly = this.domain.showHistory;
-                this.domain.savedIsScreenReadOnly = false;
+                this.domain.isScreenReadOnly = this.domain.showHistory || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
             } else {
                 this.domain.isScreenReadOnly = true;
-                this.domain.savedIsScreenReadOnly = true;
             }
         } else {
             // access state error, you shouldn't have gotten here
@@ -51,9 +55,19 @@ class FmeTypeController extends ComponentController {
         }
     }
 
+    canNewDelete () {
+        let menuAccess = this.getMenuAccess('FMEfrmFmeType');
+        if (menuAccess && menuAccess.accessType != 'N') {
+            return menuAccess.accessType == 'E';
+        } else {
+            return false;
+        }
+    }
+
     setRecord(record) {
-        this.domain.currentSelectedRecordOriginalData = record;
-        this.domain.currentSelectedRecord = angular.copy(record);
+        this.domain.currentSelectedRecordOriginalData = angular.copy(record);
+        this.domain.currentSelectedRecord = record;
+        this.setScreenReadOnly();
         this.scope.$broadcast('FME_TYPE_RECORD_CHANGED');
     }
 
@@ -63,7 +77,7 @@ class FmeTypeController extends ComponentController {
     }
 
     enablePrevRecord() {
-        return this.domain.currentRecordIndex == 0 || this.domain.fmeTypeGridResults.length == 0;
+        return this.domain.currentRecordIndex > 0 && this.domain.fmeTypeGridResults.length != 0;
     }
 
     prevRecord() {
@@ -72,7 +86,7 @@ class FmeTypeController extends ComponentController {
     }
 
     enableNextRecord() {
-        return this.domain.currentRecordIndex == this.domain.fmeTypeGridResults.length - 1 || this.domain.fmeTypeGridResults.length == 0;
+        return this.domain.currentRecordIndex < this.domain.fmeTypeGridResults.length - 1 && this.domain.fmeTypeGridResults.length != 0;
     }
 
     nextRecord() {
@@ -106,14 +120,23 @@ class FmeTypeController extends ComponentController {
         });
     }
 
-    deleteSelectedRecord() {
+    deleteSelectedRecord(override = false) {
         let params = {
             "type":         this.domain.currentSelectedRecord.type,
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "override":     override
         };
         this.fmeTypeService.deleteFmeType(params).then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message == 'NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE') {
+                    this.messageDialogBoxService.show(this.getVariMessage('NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.deleteSelectedRecord(true);
+                        }
+                    });
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             } else {
                 this.removeFromGrid();
             }
@@ -144,6 +167,48 @@ class FmeTypeController extends ComponentController {
         }
     }
 
+    getLatestFromHistory () {
+        let params = {
+            "type":         this.domain.currentSelectedRecord.type,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        return this.fmeTypeService.getFmeTypeHistList(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                return null;
+            } else {
+                let dateModifiedData = data.fmeTypeHistList.map(row => {
+                    this.convertDataForUi(row);
+                    row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                    return row;
+                });
+                return dateModifiedData[0];
+            }
+        });
+    }
+
+    useRecordFromHistory () {
+        this.getLatestFromHistory().then(data => {
+            if (data) {
+                angular.merge(this.domain.currentSelectedRecord, data);
+                this.domain.newRecord = false;
+                this.domain.isCommentsUpdated = false;
+                this.saveChanges();
+            }
+        });
+    }
+
+    reuseNameFromHistory () {
+        this.getLatestFromHistory().then(data => {
+            if (data) {
+                this.domain.currentSelectedRecord.typeRev = data.typeRev;
+                this.domain.newRecord = false;
+                this.domain.isCommentsUpdated = false;
+                this.saveChanges();
+            }
+        });
+    }
+
     saveChanges() {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.convertDataForServer(this.domain.currentSelectedRecord);
@@ -156,8 +221,17 @@ class FmeTypeController extends ComponentController {
             if (!this.isNullOrEmpty(params.fmeType.type)) {
                 this.fmeTypeService.saveOrUpdateFmeType(params).then(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        if (data.message == 'FME_TYPE_ALREADY_EXISTS_IN_HISTORY') {
+                            this.messageDialogBoxService.show(this.getVariMessage('FME_TYPE_ALREADY_EXISTS_IN_HISTORY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.useRecordFromHistory();
+                                } else {
+                                    this.reuseNameFromHistory();
+                                }
+                            });
+                        } else {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                     } else {
                         data.fmeType.dateModified = this.dateToFrmtDateDetailed(data.fmeType.dateModified);
                         this.domain.currentSelectedRecordOriginalData = data.fmeType;
@@ -165,6 +239,7 @@ class FmeTypeController extends ComponentController {
                         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                         this.updateFmeTypeGridData();
                         this.domain.clearFlags();
+                        this.setScreenReadOnly();
                         this.scope.$broadcast("FME_TYPE_RECORD_CHANGED", true);
                     }
                 });
@@ -185,20 +260,20 @@ class FmeTypeController extends ComponentController {
             if (this.domain.fmeTypeGridData && this.domain.fmeTypeGridData.length > 0) {
                 let rowIndex = this.domain.fmeTypeGridData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
                 if (rowIndex != -1) {
-                    this.domain.fmeTypeGridData[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                    this.domain.fmeTypeGridData[rowIndex] = this.domain.currentSelectedRecord;
                     this.domain.createMapSource();
                 }
             }
             if (this.domain.fmeTypeGridResults && this.domain.fmeTypeGridResults.length > 0) {
                 let rowIndex = this.domain.fmeTypeGridResults.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
                 if (rowIndex != -1) {
-                    this.domain.fmeTypeGridResults[rowIndex] = this.domain.currentSelectedRecordOriginalData;
+                    this.domain.fmeTypeGridResults[rowIndex] = this.domain.currentSelectedRecord;
                 }
             }
         } else {
             this.domain.fmeTypeGridOriginalData.push(this.domain.currentSelectedRecordOriginalData);
-            this.domain.fmeTypeGridData.push(this.domain.currentSelectedRecordOriginalData);
-            this.domain.fmeTypeGridResults.push(this.domain.currentSelectedRecordOriginalData);
+            this.domain.fmeTypeGridData.push(this.domain.currentSelectedRecord);
+            this.domain.fmeTypeGridResults.push(this.domain.currentSelectedRecord);
             this.domain.createMapSource();
         }
     }
@@ -213,8 +288,9 @@ class FmeTypeController extends ComponentController {
 
     cancelChanges() {
         cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+            angular.merge(this.domain.currentSelectedRecord, angular.copy(this.domain.currentSelectedRecordOriginalData));
             this.domain.clearFlags();
+            this.setScreenReadOnly();
             this.scope.$broadcast("CANCEL_FME_TYPE_CHANGES");
         });
     }
@@ -236,7 +312,6 @@ class FmeTypeController extends ComponentController {
                         this.domain.savedFmeTypeGridOriginalData = this.domain.fmeTypeGridOriginalData;
                         this.domain.savedFmeTypeGridData = this.domain.fmeTypeGridData;
                         this.domain.savedFmeTypeGridResults = this.domain.fmeTypeGridResults;
-                        this.domain.savedIsScreenReadOnly = this.domain.isScreenReadOnly;
                         let dateModifiedData = data.fmeTypeHistList.map(row => {
                             this.convertDataForUi(row);
                             row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
@@ -247,7 +322,8 @@ class FmeTypeController extends ComponentController {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.fmeTypeGridData[0];
                         this.domain.fmeTypeGridResults = angular.copy(this.domain.fmeTypeGridData);
-                        this.domain.isScreenReadOnly = true;
+                        this.domain.createMapSource();
+                        this.setScreenReadOnly();
                         this.scope.$broadcast('FME_SHOW_HISTORY_CHANGED');
                     }
                 });
@@ -259,7 +335,8 @@ class FmeTypeController extends ComponentController {
             this.domain.fmeTypeGridOriginalData = this.domain.savedFmeTypeGridOriginalData;
             this.domain.fmeTypeGridData = this.domain.savedFmeTypeGridData;
             this.domain.fmeTypeGridResults = this.domain.savedFmeTypeGridResults;
-            this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
+            this.domain.createMapSource();
+            this.setScreenReadOnly();
             this.scope.$broadcast('FME_SHOW_HISTORY_CHANGED');
         }
     }
@@ -421,6 +498,16 @@ class FmeTypeController extends ComponentController {
                 if (shouldPreventStateChange) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (this.$state.current.name.includes('fmetypecomments')) {
+                    if (!this.hasSavedAttachmentBars) {
+                        event.preventDefault();
+                        let goingToState = super.getGoingToState();
+                        let goingToStateParams = super.getGoingToStateParams();
+                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                            this.hasSavedAttachmentBars = true;
+                            this.$state.go(goingToState, goingToStateParams);
+                        });
+                    }
                 }
                 if (!super.getGoingToState().includes("app.fmetype")) {
                     this.domain.fmeTypeGridData = [];

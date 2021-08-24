@@ -1,4 +1,4 @@
-// LINT_TAG 8881289A18178B525B8D52828A12AC6F304EB3070A2FE8FDB320010927D81663
+// LINT_TAG B9AB05CEF17011D6221DF97F7239A1D13DA8B03378916F7466DF9AF6AA4E18B2
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -18,6 +18,8 @@ import * as dx from 'DevExpress/dist/js/dx.all';
 import { openNcWorkflowHoldStatusPrompt } from './../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { openSerialAssignFindForm } from '../common/serialAssignFindForm/serialAssignFindForm.controller';
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -66,6 +68,9 @@ class NonconformanceController extends ComponentController {
         this.keyDataModifiedRow = null;
         this.keyDataSavedRow = null;
         this.letterDataGridConfig = null;
+        this.domain.updateTcModalRecord = {};
+        this.auditCustomElementDataObj = {};
+        this.auditCustomElementDataListByAuditIndex = {};
         this.yesAction = () => {
             angular.element('#warnignMessYesNoNc').modal('hide');
         };
@@ -104,6 +109,10 @@ class NonconformanceController extends ComponentController {
 
         $scope.$on('CUSTOM_DATE_TIME_MODIFIED', function () {
             self.dataModified();
+        });
+
+        $scope.$on("LOAD_DATA_SEGMENT_FOR_AUDIT_REV", function(e, param) {
+            self.populateDataSegmentsForAudit(param);
         });
 
         // Needed for NC Report
@@ -806,6 +815,7 @@ class NonconformanceController extends ComponentController {
                 this.navigateToPage('nclist');
             }
         });
+        this.ncscope.$broadcast('CANCEL_DATA_ACTION_HISTORY');
     }
 
     prevRecord() {
@@ -2156,7 +2166,12 @@ class NonconformanceController extends ComponentController {
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     //let stateToGo = 'app.nonconformance.ncidentification';
-                    let stateToGo = 'app.nonconformance.ncdisposition';
+                    let stateToGo = null;
+                    if (!this.domain.isShopFloorNc) {
+                        stateToGo = 'app.nonconformance.ncdisposition';
+                    } else {
+                        stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
+                    }
                     this.$state.go(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
@@ -2830,7 +2845,7 @@ class NonconformanceController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView, isFieldsReadOnly) {
+    prepareElementToDisplay(elementToView, isFieldsReadOnly, isForAuditTrail) {
         elementToView.id = elementToView.elementId;
         elementToView.carryForwardData = (elementToView.carryForwardData == "T") ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
@@ -2880,14 +2895,18 @@ class NonconformanceController extends ComponentController {
                 elementToView[key] = lData[key];
             }
         }
-        elementToView.dataSourceName = 'customElementData';
+        elementToView.dataSourceName = (isForAuditTrail == true) ? 'auditCustomElementDataObj' : 'customElementData';
         elementToView.ngChangeEventName = "dataModified";
         elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
-            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            if (isForAuditTrail == true) {
+                this.auditCustomElementDataObj[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            } else {
+                this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            }
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -3238,8 +3257,11 @@ class NonconformanceController extends ComponentController {
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData(ncLetter, ncLine, updatingParentNc) {
+    saveCustomElementsData(ncLetter, ncLine, updatingParentNc, docRevision) {
         let dataToSave = this.createCustomElemenetDataDto();
+        for (let i = 0; i < dataToSave.length; ++i) {
+            dataToSave[i].docRevision = docRevision;
+        }
         let ncsn = updatingParentNc ? this.domain.ncRecordSaved.ncsn : this.ncRecord.ncsn;
         return this.$q((resolve, reject) => {
             if (ncsn && this.domain.isCustomDataLoading != true) {
@@ -4619,12 +4641,12 @@ class NonconformanceController extends ComponentController {
                 //Stamp
                 this.dataService.getCurrentDBTime().then(result => {
                     element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
-                    this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                    this.ncscope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
                 });
             } else {
                 //Un-Stamp
                 element.dataSource[element.bindValue] = "";
-                this.scope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
+                this.ncscope.$broadcast('CUSTOM_DATE_TIME_MODIFIED');
             }
         }
     }
@@ -4807,6 +4829,471 @@ class NonconformanceController extends ComponentController {
             deferred.resolve(newNcQty);
         }
         return deferred.promise;
+    }
+
+    checkCommonEligibilityToUpdateConfig() {
+        return lodash.get(this, 'domain.ncTypeObject.allowConfigUpdateRr', null) == 'T'
+        && lodash.get(this, 'userData.businessUnitObj.materialTransaction') != 'T'
+        && lodash.get(this, 'domain.ncData.seralized', null) == true
+        && lodash.get(this, 'userData.menuAccessMap.SNfrmSnConfiguration5.accessType', null) == 'E';
+    }
+
+    isDispositionPromptForConfigUpdate(ncLineItem, dispCodeList) {
+        let dispositionCode = lodash.get(ncLineItem, 'disposition');
+        let dispCodeObj = dispCodeList.find(item => item.disCode == dispositionCode);
+        return dispCodeObj && dispCodeObj.promptForConfigUpdate == 'T';
+    }
+
+    isEligibleToInitUpdateTC(ncLineItem, dispCodeList) {
+        return this.checkCommonEligibilityToUpdateConfig()
+        && ncLineItem && ncLineItem.dispPn && ncLineItem.dispPnSn
+        && this.isDispositionPromptForConfigUpdate(ncLineItem, dispCodeList);
+    }
+
+    async initiateUpdateConfiguration(serialList, ncPartNumber, subAssyPartNumber, subAssySerialNumber) {
+        let response = await this.getUpperLevelsForUpdate(serialList, ncPartNumber, subAssyPartNumber, subAssySerialNumber);
+        let upperLevels = response.upperLevels;
+        let isSuccess = response.isSuccess;
+        if (isSuccess) {
+            if (upperLevels && upperLevels.length > 0) {
+                this.setFieldsForPopulatingUpdateTcModal(upperLevels, serialList, subAssyPartNumber, subAssySerialNumber);
+            } else {
+                this.domain.updateConfigFromModalPromise.resolve([]);
+            }
+        }
+    }
+
+    async setFieldsForPopulatingUpdateTcModal(upperLevels, serialList, subAssyPartNumber, subAssySerialNumber) {
+        let isSuccess = await this.getSnPwAdmin();
+        if (isSuccess) {
+            this.domain.upperLevelsForTcUpdate = upperLevels;
+            this.domain.assignedSerialListForTcUpdate = serialList;
+            this.domain.subAssyPartNumberForTcUpdate = subAssyPartNumber;
+            this.domain.subAssySerialNumberForTcUpdate = subAssySerialNumber;
+            this.domain.currentIndexOfSerialForTcUpdate = 0;
+            this.domain.updateTcModalOpened = false;
+            this.setSubAssyPartAndSerialInMessage();
+            this.populateUpdateTcModal();
+        }
+    }
+
+    populateUpdateTcModal() {
+        if (this.domain.currentIndexOfSerialForTcUpdate == this.domain.assignedSerialListForTcUpdate.length) {
+            angular.element('#updateTraceableConfigModal').modal('hide');
+            this.domain.updateConfigFromModalPromise.resolve([]);
+        } else {
+            let assignSerialNumber = this.domain.assignedSerialListForTcUpdate[this.domain.currentIndexOfSerialForTcUpdate];
+            this.domain.currentUpperLevelForTcUpdate = this.domain.upperLevelsForTcUpdate.find(item => item.ulSerialNumber == assignSerialNumber);
+            if (this.domain.currentUpperLevelForTcUpdate) {
+                this.refreshUpdateTraceableConfigurationModal();
+                if (!this.domain.updateTcModalOpened) {
+                    this.openUpdateTcModal();
+                    this.domain.updateTcModalOpened = true;
+                }
+            } else {
+                this.domain.currentIndexOfSerialForTcUpdate++;
+                this.populateUpdateTcModal();
+            }
+        }
+    }
+
+    async okClickedOnUpdateTcModal() {
+        if (this.isFieldsArePopulatedForAssociatedUpdateOptions()) {
+            let isSuccess = true;
+            if (this.domain.updateTcModalRecord.updateOption != "doNotUpdate") {
+                isSuccess = await this.updateTraceableConfiguration(this.domain.currentUpperLevelForTcUpdate);
+            }
+            if (isSuccess) {
+                this.domain.currentIndexOfSerialForTcUpdate++;
+                this.populateUpdateTcModal();
+            }
+        }
+    }
+
+    getUpperLevelsForUpdate(serialList, ncPartNumber, subAssyPartNumber, subAssySerialNumber) {
+        let upperLevels = [];
+        let isSuccess = false;
+        let params = {
+            "serialNumberList":    serialList,
+            "partNumber":          ncPartNumber,
+            "subAssyPartNumber":   subAssyPartNumber,
+            "subAssySerialNumber": subAssySerialNumber,
+            "businessUnit":        this.userData.businessUnit
+        };
+        return this.dataService.getUpperLevelListForUpdateFromNc(params).then(res => res.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                isSuccess = false;
+            } else {
+                upperLevels = data.snUpperLevelList;
+                isSuccess = true;
+            }
+            return {
+                "upperLevels": upperLevels,
+                "isSuccess":   isSuccess
+            };
+        });
+    }
+
+    async updateTraceableConfiguration(upperLevel) {
+        let isSuccess = true;
+        let params = {
+            "ulsn":                upperLevel.ulsn,
+            "ulRev":               upperLevel.ulRev,
+            "subAssyPartNumber":   this.domain.subAssyPartNumberForTcUpdate,
+            "subAssySerialNumber": this.domain.subAssySerialNumberForTcUpdate,
+            "replacePartNumber":   lodash.get(this, 'domain.updateTcModalRecord.replacePartNumber'),
+            "replaceSerialNumber": lodash.get(this, 'domain.updateTcModalRecord.replaceSerialNumber'),
+            "ncsn":                lodash.get(this, 'domain.ncData.ncsn'),
+            "ncType":              lodash.get(this, 'domain.ncData.ncType'),
+            "ncTypeRev":           lodash.get(this, 'domain.ncData.ncTypeRev'),
+            "ncBusinessUnit":      lodash.get(this, 'domain.ncData.businessUnit'),
+            "updateOption":        lodash.get(this, 'domain.updateTcModalRecord.updateOption'),
+            "businessUnit":        this.userData.businessUnit
+        };
+        let data = await this.dataService.updateTraceableConfigurationFromNc(params).then(res => res.data);
+        if (data.message) {
+            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (data.message == "ASSOCIATED_UPPER_LEVEL_TRACEABLE_CONFIGURATION_IS_LOCKED_AND_CANNOT_BE_UPDATED") {
+                isSuccess = true;
+            } else {
+                isSuccess = false;
+            }
+        }
+        return isSuccess;
+    }
+
+    refreshUpdateTraceableConfigurationModal() {
+        this.domain.updateTcModalRecord = {};
+        this.domain.updateTcModalRecord.updateOption = "removeLlSerialNumber";
+    }
+
+    setSubAssyPartAndSerialInMessage() {
+        this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL = this.vari[0].TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION;
+        this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL = this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL.replace('%1%', this.domain.subAssyPartNumberForTcUpdate).replace('%2%', this.domain.subAssySerialNumberForTcUpdate);
+        this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssySerialNumberForTcUpdate);
+        this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssySerialNumberForTcUpdate);
+        this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssyPartNumberForTcUpdate).replace('%2%', this.domain.subAssySerialNumberForTcUpdate);
+    }
+
+    isFieldsArePopulatedForAssociatedUpdateOptions() {
+        let isPopulated = true;
+        if (this.isNullOrEmptyString(this.domain.updateTcModalRecord.replaceSerialNumber) && this.isReplaceSerialNumEnabled()) {
+            isPopulated = false;
+            this.messageDialogBoxService
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_SERIAL_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => $('#replaceSerialId').trigger('focus'));
+        } else if (this.isNullOrEmptyString(this.domain.updateTcModalRecord.replacePartNumber) && this.isReplacePartNumEnabled()) {
+            isPopulated = false;
+            this.messageDialogBoxService
+                .show(this.getVariMessage("PLEASE_ENTER_A_REPLACEMENT_PART_NUMBER_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => $('#replacePartId').trigger('focus'));
+        }
+        return isPopulated;
+    }
+
+    isReplaceSerialNumEnabled() {
+        return this.domain.updateTcModalRecord.updateOption == "removeAndReplaceLlSerialNumber" || this.domain.updateTcModalRecord.updateOption == "removeAndReplaceLlPartAndSerialNumber";
+    }
+
+    isReplacePartNumEnabled() {
+        return this.domain.updateTcModalRecord.updateOption == "removeAndReplaceLlPartAndSerialNumber" && this.domain.snPwadmin && this.domain.snPwadmin.allowChangeNontraceFields == 'T';
+    }
+
+    updateConfigOptionChanged() {
+        this.domain.updateTcModalRecord.replaceSerialNumber = null;
+        if (this.isReplacePartNumEnabled()) {
+            this.domain.updateTcModalRecord.replacePartNumber = this.domain.subAssyPartNumberForTcUpdate;
+        } else {
+            this.domain.updateTcModalRecord.replacePartNumber = null;
+        }
+    }
+
+    openUpdateTcModal() {
+        angular.element('#updateTraceableConfigModal').modal('show');
+        this.timeout(() => {}, 10);
+    }
+
+    //get SN PwAdmin Data
+    getSnPwAdmin() {
+        let isSuccess = false;
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getSnPwAdmin(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.snPwadmin = data.data.snPwadmin;
+                isSuccess = true;
+            }
+            return isSuccess;
+        });
+    }
+
+    cancelClickedOnUpdateTcModal() {
+        this.domain.currentIndexOfSerialForTcUpdate++;
+        this.populateUpdateTcModal();
+    }
+
+    openPartNumberFindFromUpdateTC() {
+        this.domain.findFormLoaded.partNumber = true;
+        this.domain.updateTcModalRecord.isFromUpdateTcModal = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPartNumberFindForm( this, true );
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK (selectedRow) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (this.domain.updateTcModalRecord.isFromUpdateTcModal) {
+            this.domain.updateTcModalRecord.replacePartNumber = selectedRow[0].partNumber;
+            this.domain.updateTcModalRecord.isFromUpdateTcModal = false;
+        }
+    }
+
+    openSerialAssignFindForm() {
+        this.domain.findFormLoaded.serialAssign = true;
+        angular.element("#serialAssignQuery").modal("show");
+        openSerialAssignFindForm(this);
+    }
+
+    serialAssignFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.serialnum) {
+            this.domain.updateTcModalRecord.replaceSerialNumber = selectedRow.serialnum;
+        }
+    }
+
+    showNcAuditTrails() {
+        this.auditCustomElementListByScreenName = {};
+        this.auditCustomElementDataListByAuditIndex = {};
+
+        this.loadAuditCustomElements().then(() => {
+            this.showAuditTrail('NC', this.ncsn);
+        });
+    }
+
+    populateDataSegmentsForAudit(param) {
+        let self = this;
+        param.screenName = this.getScreenNameByTableNameForAudit(param.tableName);
+        let selectedAuditRecord = param.selectedAuditRecord;
+        let elementIdList = [];
+        if (this.auditCustomElementListByScreenName && this.auditCustomElementListByScreenName[param.screenName]) {
+            elementIdList = this.auditCustomElementListByScreenName[param.screenName].map(element => element.elementId);
+        }
+
+        this.loadAuditCustomElementsData(param).then(() => {
+            let customElementsData = [];
+            elementIdList.forEach(elementId => {
+                let maxDataSegmentDocRevision = Math.max.apply(Math, this.auditCustomElementDataListByAuditIndex[param.auditTrailIndex].map(element => {
+                    return (
+                        element.elementId != elementId ||
+                        element.docRevision > selectedAuditRecord.revision ||
+                        (element.ncLetter ? element.ncLetter != selectedAuditRecord.ncLetter : false) ||
+                        (element.lineNumber ? element.lineNumber != selectedAuditRecord.lineNumber : false)
+                    ) ? -1 : element.docRevision;
+                }));
+
+                if (maxDataSegmentDocRevision && maxDataSegmentDocRevision != -1) {
+                    let segmentListByCurrentElementId = this.auditCustomElementDataListByAuditIndex[param.auditTrailIndex].filter(element => {
+                        return (
+                            element.elementId == elementId &&
+                            element.docRevision == maxDataSegmentDocRevision &&
+                            (element.ncLetter ? element.ncLetter == selectedAuditRecord.ncLetter : true) &&
+                            (element.lineNumber ? element.lineNumber == selectedAuditRecord.lineNumber : true)
+                        );
+                    });
+
+                    let maxDataSegmentRevision = Math.max.apply(Math, segmentListByCurrentElementId.map(element => element.revision));
+                    segmentListByCurrentElementId = segmentListByCurrentElementId.filter(element => element.revision == maxDataSegmentRevision);
+
+                    if (segmentListByCurrentElementId.length > 0) {
+                        customElementsData.push(segmentListByCurrentElementId[0]);
+                    }
+                }
+            });
+
+            this.auditCustomElementDataObj = {};
+            this.assignUILayoutDataSources(this.auditCustomElementListByAuditIndex[param.auditTrailIndex]);
+            this.assignAuditCustomDataToElement(customElementsData, param.auditTrailIndex);
+
+            // to fix "data-segment value not populating" issue
+            setTimeout(function() {
+                self.ncscope.$apply();
+            });
+        });
+    }
+
+    loadAuditCustomElements() {
+        let params = {
+            "moduleFk":     this.domain.ncType.ncTypePk,
+            "moduleRev":    this.domain.ncType.typeRev,
+            "moduleSn":     this.ncsn,
+            "businessUnit": this.domain.ncData.businessUnit,
+            "moduleName":   "NC"
+        };
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(data => {
+                let message = data.data.message;
+                if (message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        for (let i = 0; i < data.data.elements.length; i++) {
+                            data.data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.data.elements[i], true, true);
+                            if (this.isNullOrUndefined(this.auditCustomElementListByScreenName[data.data.elements[i].screenName])) {
+                                this.auditCustomElementListByScreenName[data.data.elements[i].screenName] = [];
+                            }
+                            this.auditCustomElementListByScreenName[data.data.elements[i].screenName].push(data.data.elements[i]);
+                        }
+                    }
+                }
+            });
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    loadAuditCustomElementsData(param) {
+        let elementIdList = [];
+        if (this.auditCustomElementListByScreenName && this.auditCustomElementListByScreenName[param.screenName]) {
+            elementIdList = this.auditCustomElementListByScreenName[param.screenName].map(element => element.elementId);
+            this.auditCustomElementListByAuditIndex[param.auditTrailIndex] = angular.copy(this.auditCustomElementListByScreenName[param.screenName]);
+        }
+
+        if (this.auditCustomElementDataListByAuditIndex[param.auditTrailIndex] &&
+            this.auditCustomElementDataListByAuditIndex[param.auditTrailIndex].length > 0) {
+            return Promise.resolve(true);
+        }
+
+        if (param.selectedAuditRecord && param.selectedAuditRecord.ncsn && elementIdList.length > 0) {
+            let requestParams = {
+                "elementId":    elementIdList,
+                "screenName":   param.screenName,
+                "ncsn":         param.selectedAuditRecord.ncsn,
+                "businessUnit": param.selectedAuditRecord.businessUnit
+            };
+
+            return this.dataService.getSavedCustomElementAuditDataForNc(requestParams).then(data => {
+                let message = data.data.message;
+                if (message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.customElementsData) {
+                        for (let i = 0; i < data.data.customElementsData.length; ++i) {
+                            if (this.isNullOrUndefined(data.data.customElementsData[i].docRevision)) {
+                                data.data.customElementsData[i].docRevision = 0;
+                            }
+                        }
+                        this.auditCustomElementDataListByAuditIndex[param.auditTrailIndex] = data.data.customElementsData;
+                    } else {
+                        this.auditCustomElementDataListByAuditIndex[param.auditTrailIndex] = [];
+                    }
+                }
+            });
+        } else {
+            this.auditCustomElementDataListByAuditIndex[param.auditTrailIndex] = [];
+            return Promise.resolve(true);
+        }
+    }
+
+    assignAuditCustomDataToElement(dataFromDb, auditTrailIndex) {
+        if (dataFromDb && dataFromDb.length > 0) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                for (let j = 0; j < this.auditCustomElementListByAuditIndex[auditTrailIndex].length; j++) {
+                    if (dataFromDb[i].elementId == this.auditCustomElementListByAuditIndex[auditTrailIndex][j].elementId) {
+                        switch (this.auditCustomElementListByAuditIndex[auditTrailIndex][j].elementType) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                            case 'receiverInterface':
+                                this.auditCustomElementDataObj[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if (dataFromDb[i].textMtsn) {
+                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                        this.auditCustomElementDataObj[dataFromDb[i].elementId] = data.text;
+                                    });
+                                } else {
+                                    this.auditCustomElementDataObj[dataFromDb[i].elementId] = "";
+                                }
+                                if (dataFromDb[i].attachmentGrp && this.auditCustomElementListByAuditIndex[auditTrailIndex][j].attachmentSettings) {
+                                    this.copyAttachmentFromSourceModuleToDestModule("NC", dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                        "NC", this.userData.businessUnit).then(data => {
+                                        this.auditCustomElementListByAuditIndex[auditTrailIndex][j].attachmentSettings.attachmentGrp = data;
+                                    });
+                                }
+                                break;
+                            case 'number':
+                                this.auditCustomElementDataObj[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                            case 'datetimewithstamp':
+                                this.auditCustomElementDataObj[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
+                                break;
+                            case 'timeControlled':
+                                this.auditCustomElementDataObj[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.auditCustomElementDataObj[dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate(dataFromDb[i].startTime, true);
+                                this.auditCustomElementDataObj[dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate(dataFromDb[i].endTime, true);
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    getScreenNameByTableNameForAudit(tableName) {
+        switch (tableName) {
+            case "NonconformHist":
+                return "ncIdentification";
+            case "NclineHist":
+                return "ncDiscrepancy";
+            case "NclineDHist":
+                return "ncDisposition";
+            case "NclineCHist":
+                return "ncCauseCorrectiveAction";
+            case "NclineClsHist":
+                return "ncClosure";
+            default:
+                return "";
+        }
+    }
+
+    getDocRevision(ncLineItem, ncLineList) {
+        let docRevision = 0;
+        if (ncLineItem && ncLineList) {
+            for (let i = 0; i < ncLineList.length; i++) {
+                if (ncLineItem.ncLetter == ncLineList[i].ncLetter && (ncLineList[i].lineNumber ? ncLineItem.lineNumber == ncLineList[i].lineNumber : true)) {
+                    docRevision = ncLineList[i].revision;
+                    break;
+                }
+            }
+        }
+        return docRevision;
+    }
+
+    setCustomElementsReadOnlyLogic(isReadOnly) {
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    this.lookUpUIElementById[key].isReadOnly = isReadOnly;
+                    if (this.lookUpUIElementById[key].elementType == 'attachmentbarWithTextarea') {
+                        this.lookUpUIElementById[key].attachmentSettings.isViewOnly = isReadOnly;
+                    }
+                }
+            }
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CAD04A3AAD74930B14E229DC9A790DC95E7DB0CDF73E3A691C7E08D1AA3786D3
+// LINT_TAG D14DEAF70EB83D78DBAF90800F434635F38D51859793E4FD32B1165F5166EC0
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1550,6 +1550,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     saveCommentAttachments ( attachmentGrp ) {
         this.chEvaluation.attachmentGrp = attachmentGrp;
         this.chEvaluation.isAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     updateCommentsText () {
