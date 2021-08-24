@@ -1,7 +1,8 @@
-// LINT_TAG 5649597D11BD879867844EF9C6FFCE2372ACD9EFEF5B1DE238E7173C02B4E96D
+// LINT_TAG 89243BC87B9E521E1C9719B6125DF4A626464FAA42DAADEF4F7082B436707C2D
 package com.tiptech.tipqadatamodel.domain;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
@@ -13,6 +14,7 @@ public class RskPotAreaOfImpact extends DomainBase {
     private long rskPotAreaOfImpactPk;
     private String potAreaOfImpactName;
     private String businessUnit;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String revisedBy;
     @JsonSerialize(using = JsonDateDetailedSerializer.class)

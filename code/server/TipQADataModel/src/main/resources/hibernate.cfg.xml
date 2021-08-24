@@ -936,5 +936,9 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCharManagementDrawing.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCharMngmntBubbles.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCharMngmntBubblesHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RskTaskPlan.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RskTaskPlanHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RskAppr.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RskPotAreaOfImpact.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
