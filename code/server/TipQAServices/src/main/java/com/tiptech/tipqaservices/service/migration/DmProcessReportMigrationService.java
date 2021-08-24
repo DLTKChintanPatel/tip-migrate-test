@@ -1,4 +1,4 @@
-// LINT_TAG 661B81F207CD9D939663F08B73C6CCD963FE93E70B2AA2FAFA920026FD9C7002
+// LINT_TAG 21A7B7D4921F66E8A7FE5E1B3FD97B1251EEAB4B4C42851BBAF926F3268F31BF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
@@ -53,35 +53,32 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
         return reportHeader;
     }
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                  List<String> dmProcessReportHeaderSet, List<String> businessUnitList) {
-        boolean isSuccess = true;
-        if (dmProcessReportHeaderSet.isEmpty()) {
-            return isSuccess;
-        }
-
         Set<String> newDmProcessReportHeaderSet = dmProcessReportHeaderSet.stream()
                 .filter(item -> !exportTracker.getDmProcessReportHeaderSet().contains(item))
                 .collect(Collectors.toSet());
 
-        try {
-            List<DmProcessReport> dmProcessReports = dmProcessReportDAO.getDmProcessReportList(new ArrayList<>(newDmProcessReportHeaderSet), businessUnitList);
-            for (DmProcessReport dmProcessReport : dmProcessReports) {
-                getAndSetAllMemoTexts(dmProcessReport);
-                resultantMigrationDTO.getDmProcessReportList().add(dmProcessReport);
-                exportTracker.getCaProcessReportSet().add(dmProcessReport.getRptHeader());
-                newDmProcessReportHeaderSet.remove(dmProcessReport.getRptHeader());
-                exportTracker.logExportSuccess(recordType, dmProcessReport.getRptHeader() + ", DM");
-            }
-            for (String reportHeader : newDmProcessReportHeaderSet) {
-                exportTracker.logExportFailure(recordType, reportHeader + ", DM", null);
-            }
+        if (!newDmProcessReportHeaderSet.isEmpty()) {
+            try {
+                List<DmProcessReport> dmProcessReports = dmProcessReportDAO.getDmProcessReportList(new ArrayList<>(newDmProcessReportHeaderSet), businessUnitList);
+                exportTracker.getDmProcessReportHeaderSet().addAll(newDmProcessReportHeaderSet);
 
-        } catch (Exception ex) {
-            exportTracker.logExportFailure(recordType + "(DM)", String.join(", ", newDmProcessReportHeaderSet), ex);
-            throw ex;
+                for (DmProcessReport dmProcessReport : dmProcessReports) {
+                    getAndSetAllMemoTexts(dmProcessReport);
+                    resultantMigrationDTO.getDmProcessReportList().add(dmProcessReport);
+                    newDmProcessReportHeaderSet.remove(dmProcessReport.getRptHeader());
+                    exportTracker.logExportSuccess(recordType, dmProcessReport.getRptHeader() + ", DM");
+                }
+                for (String reportHeader : newDmProcessReportHeaderSet) {
+                    exportTracker.logExportFailure(recordType, reportHeader + ", DM", null);
+                }
+
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, String.join(", ", newDmProcessReportHeaderSet), ex);
+                throw ex;
+            }
         }
-        return  isSuccess;
     }
 
     private void getAndSetAllMemoTexts(DmProcessReport dmProcessReport) {

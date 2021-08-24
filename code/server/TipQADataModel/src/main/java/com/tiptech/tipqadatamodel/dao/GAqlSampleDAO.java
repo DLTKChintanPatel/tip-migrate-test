@@ -1,4 +1,4 @@
-// LINT_TAG B81BA4FDFB2356186CF3E2825D6DFB392952E8A178743352A7555B694F189A34
+// LINT_TAG 153DBA3F46CFEFB48CA95FC4FC8DC1C914AF5111ADD8A061F0E015984D62A2A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
-import com.tiptech.tipqadatamodel.domain.GSampleLevels;
-import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.NonUniqueResultException;
@@ -17,6 +15,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -185,12 +184,31 @@ public class GAqlSampleDAO extends BaseDAO{
     }
 
     public List<GAqlSampleExt> getGAqlSampleExtListByPkList(List<Long> aqlSamplePkList, List<String> businessUnitList) {
-        List<GAqlSampleExt> gAqlSampleExtResponseList = new ArrayList<>();
-        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "gAqlSamplePk", aqlSamplePkList));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
-        gAqlSampleExtResponseList = queryList(GAqlSampleExt.class, conditions);
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GAqlSampleExt.class);
+        ca.add(Restrictions.in("gAqlSamplePk", aqlSamplePkList));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        return ca.list();
+    }
 
-        return gAqlSampleExtResponseList;
+    public List<GAqlSample> getGAqlSampleListByPlanCodes(List<String> planCodes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "planCode", planCodes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GAqlSample.class, conditions);
+    }
+
+    public void deleteGAqlSamplByPlanCode(String planCode, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" DELETE FROM G_AQL_SAMPLE \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	PLAN_CODE = :planCode \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("planCode", planCode);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
     }
 }

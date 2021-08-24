@@ -1,4 +1,4 @@
-// LINT_TAG A481F673F6747597878B04F4A09B2CF6C1806D2DE9CEEF8A75DA59B5D604188
+// LINT_TAG 5DC32F3C543FB88F6997E00EA3D06F882B1DBDC445D9755445C6B0A8DA3EB53A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
@@ -55,7 +55,7 @@ public class GDefectLocationMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDefectLocations), ex);
-                success = false;
+                throw ex;
             }
         }
         return success;
