@@ -19,7 +19,15 @@
             <button class="btn btn-md" ng-if="vm.isFromMfgPlan" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">{{vm.vari[0].HEADER}}</button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.disableAddToPlan()" ng-click="vm.addPlanToOperationCode()" ng-hide="vm.hideManufactureElements()">{{vm.vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.disabledCopyOperation()" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
-            <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="vm.domain.accessType != 'E' || !vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I' || vm.viewOnlyCheckForMfgPlan()">{{vm.vari[0].REACTIVATE}}</button>
+            <button class="btn btn-md btn-primary" 
+                ng-click="vm.reactiveOperationCode()" 
+                ng-disabled="vm.domain.accessType != 'E' 
+                || !vm.domain.currentSelectedOperationRecord 
+                || vm.domain.currentSelectedOperationRecord.rstatus != 'I' 
+                || vm.viewOnlyCheckForMfgPlan()
+                || !vm.domain.isRecordEditableBasedOnOpMethod()">
+                {{vm.vari[0].REACTIVATE}}
+            </button>
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Refresh" ng-hide="vm.hideManufactureElements()" ng-disabled="vm.disabledRefreshBtn()" ng-click="vm.refreshList()"><i class="glyphicon glyphicon-refresh noMargin"></i></button>

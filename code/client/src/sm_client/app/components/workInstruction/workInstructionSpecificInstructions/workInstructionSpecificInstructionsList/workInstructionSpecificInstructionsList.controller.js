@@ -1,4 +1,4 @@
-// LINT_TAG D7D77A79530868B61BC9C38AEB84CB6AA59557A0FD1E06C71FAD5B0AC7FF8A8
+// LINT_TAG 5CB07E8BB11EC8E46045392B9496CE9E20F2176CA6185FC3DBECECCE8DB5EA87
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -77,8 +77,10 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             "mode": 'infinite'
         };
         gridConfig.height = "100%";
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );

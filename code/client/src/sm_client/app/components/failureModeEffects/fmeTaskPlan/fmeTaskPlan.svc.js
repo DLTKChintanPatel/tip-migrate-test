@@ -1,4 +1,4 @@
-// LINT_TAG 591D0EE65DB5BD3F61C24CA9B9DF30432036E0ABF98BBE3F370DACD97DF0785E
+// LINT_TAG 98DC9A5814418C0F9E567A2C267B2B20835247442D04C2DA8B87C606EC4F2873
 'use strict';
 
 class FmeTaskPlanService {
@@ -413,7 +413,7 @@ class FmeTaskPlanService {
                         container.append(`${options.data.assignTo} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                     }
-                    if (!self.isScreenReadOnly() && options.data.dateActionDue) {
+                    if (!self.isScreenReadOnly() && (options.data.dateActionDue || (self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate != 'T'))) {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
                     }
                 },
@@ -432,7 +432,7 @@ class FmeTaskPlanService {
                                 }
                             }
                         });
-                    if (!self.isScreenReadOnly() && options.data.dateActionDue) {
+                    if (!self.isScreenReadOnly() && (options.data.dateActionDue || (self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate != 'T'))) {
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;

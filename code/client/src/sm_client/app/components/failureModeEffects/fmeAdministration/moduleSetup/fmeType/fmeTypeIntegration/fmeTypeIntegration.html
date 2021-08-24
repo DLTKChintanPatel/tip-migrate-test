@@ -26,7 +26,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-6">
-                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.alwTaskPlanCompleteWoCa" ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.alwTaskPlanCompleteWoCa" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                     ng-options="item.id as item.name for item in vm.nmpOptions">
                                 </select>
                             </div>
@@ -42,7 +42,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-6">
-                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqClsCaForTaskPlanComp" ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqClsCaForTaskPlanComp" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                     ng-options="item.id as item.name for item in vm.nmpOptions">
                                 </select>
                             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 2243FB803A919DED2E7F0A1C46F76FFED7220A772B050E3CDAC6229A7C746D98
+// LINT_TAG 362E550ECCECD6937F1BD58547D1CA0E607B63A29B5CFE38FB78FE3915DB5B10
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -951,6 +951,9 @@ class IpInspectResultController extends IpInspectController {
             }
         }
         if (this.quantities.openQuantity < 1) {
+            if (!this.performMilStd1916Validation()) {
+                return;
+            }
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
                 || this.validateRequiredTools(false)) {
                 if (ignorePassFailValidation || this.performPassFailValidation(false)) {
@@ -998,6 +1001,26 @@ class IpInspectResultController extends IpInspectController {
         }
         return isValid;
     }
+
+    performMilStd1916Validation() {
+        let isValid = true;
+        let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
+        let failedcriteriaCodes = [];
+
+        for (var i = 0; i < specificCriteriaList.length; i++) {
+            if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V" && specificCriteriaList[i].critIs100PctRequired == "T" && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.inspectionData.ipRec.lotQty) {
+                failedcriteriaCodes = specificCriteriaList[i].critCode;
+            }
+        }
+        if (failedcriteriaCodes.length > 0) {
+            isValid = false;
+            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } 
+
+        return isValid;
+    }
+
     //Validate required tools usage
     validateRequiredTools(warnContinue) {
         let isValid = true;
