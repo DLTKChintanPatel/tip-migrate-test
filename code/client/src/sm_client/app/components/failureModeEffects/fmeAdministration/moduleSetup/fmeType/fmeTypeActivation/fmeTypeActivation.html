@@ -157,7 +157,7 @@
                         <label ng-attr-title="{{vm.vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RPN_VALUE_IS_GREATER_THAN_SPECIFIED}}">{{vm.vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RPN_VALUE_IS_GREATER_THAN_SPECIFIED}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <select class="form-control" ng-model="vm.domain.currentSelectedRecord.limitTaskPlanComplete" ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                        <select class="form-control" ng-model="vm.domain.currentSelectedRecord.limitTaskPlanComplete" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                             ng-options="item.id as item.name for item in vm.nmpOptions">
                         </select>
                     </div>

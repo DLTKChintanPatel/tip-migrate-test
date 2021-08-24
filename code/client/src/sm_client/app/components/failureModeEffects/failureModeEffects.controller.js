@@ -1,4 +1,4 @@
-// LINT_TAG 5AD89B73BDC1F18C04525675B50E9E9B7C90667B2E27CEE0F800610843E6D97F
+// LINT_TAG 469DA49E56663C835143E6A13D21BB359B4E5DA6E241DF95B0C11EA21768C242
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -438,7 +438,8 @@ class FailureModeEffectsController extends ComponentController {
     prepParamsForReport() {
         let params = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'reportBusinessUnit': this.fmeProcessReport.businessUnit,
+            'businessUnit':       this.userData.businessUnit
         };
         if (this.processReport.reportOption == "selectedCurFme") {
             params.fmesnList = [];

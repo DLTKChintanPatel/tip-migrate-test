@@ -1,4 +1,4 @@
-// LINT_TAG BC0A649F1CAFA1E1D40E7A9EB45B8E88F6222003882BF420AB155BB98F7B2E45
+// LINT_TAG 26B898C01CAAB03FB48CCA15EB0D484CCC7B36A90E118BF65015B4D7222A485E
 'use strict';
 
 import $log from 'hlog';
@@ -174,8 +174,8 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
-                    self.selectedRecordIndex = self.gridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                    self.selectedRelationIndex = self.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
                 }
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             } else {
@@ -314,9 +314,9 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(this.gridContainer);
                     dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "fmeRptType"));
+                    dataGrid.editCell(this.selectedRelationIndex, 'fmeRptType');
                 }, 0);
             });
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
