@@ -1,4 +1,4 @@
-// LINT_TAG F453143B8B8A8B7C32FEA41E4A0EF673C4DF98FED9BBE641100B5C3B54566C33
+// LINT_TAG F35BA234CE6328A426607BE4C47B25F6FA31B0F0FFF5F43CC2A7AFF53B5D11BB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
@@ -263,7 +263,6 @@ public class AmTypeMigrationService extends BaseMigrationService {
             ext.setNotiTempltWarnUser(validateNotificationTemplate(ext.getNotiTempltWarnUser(), importTracker));
         }
         auditDAO.updateAmType(amType, true, false, null);
-        importTracker.logSaveSuccessful(recordType, amType.getAuditTypeCode(), operationType);
     }
 
     private String validateNotificationTemplate(String template, ImportTracker tracker) {

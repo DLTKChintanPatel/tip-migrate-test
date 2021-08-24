@@ -1,6 +1,8 @@
-// LINT_TAG 8BBEC7CEC69CA909D9E52884B3280A8852DA7FE1F6104C41FADF1FE415EDABF3
+// LINT_TAG 9F98150F9B6DD4C4416FBAC0E5D170AC1DC36A571D4165A30DE554F68963111
 package com.tiptech.tipqaservices.service.migration;
 
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
@@ -35,6 +37,17 @@ public class BaseMigrationService {
             return false;
         } else {
             return recordAndStatus.getStatus() != MigrationEnums.MigrationStatus.FAIL;
+        }
+    }
+
+    protected String validateApprovalGroupOrLoginId(Map<String, RecordAndStatus<GApprGroups>> recordAndStatusMap, String value, ImportTracker importTracker) {
+        if (value == null) {
+            return null;
+        } else if (TipUtils.isApprovalGroup(value)) {
+            RecordAndStatus<GApprGroups> status = recordAndStatusMap.get(value);
+            return status.getStatus() != MigrationEnums.MigrationStatus.FAIL ? value : null;
+        } else {
+            return importTracker.getLoginIdMap().get(value) != null ? value : null;
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C255BD0A3ED51A5E321B4033E8024FBFA41623A4C7207F00E33CEB174DB9566B
+// LINT_TAG 372B6F005AFD0152EB9A429A04580411AE4CB64CCA307138A2F66993B4A48105
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -440,10 +440,14 @@ public class ChTypeMigrationService extends BaseMigrationService {
         }
         chType.setDateRevised(currentDate);
         chType.setWhoModified(userInfo.getLoginId());
-        chType.setTypeAdmin(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getTypeAdmin(), chType.getTypeAdmin()));
-        chType.setDfltApprGrpWca(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getDfltApprGrpWca(), chType.getDfltApprGrpWca()));
-        chType.setDfltApprGrpWcl(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getDfltApprGrpWcl(), chType.getDfltApprGrpWcl()));
-        chType.setDfltApprGrpWe(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getDfltApprGrpWe(), chType.getDfltApprGrpWe()));
+
+        chType.setTypeAdmin(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getTypeAdmin(), importTracker));
+        chType.setDfltApprGrpWca(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getDfltApprGrpWca(), importTracker));
+        chType.setDfltApprGrpWcl(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getDfltApprGrpWcl(), importTracker));
+        chType.setDfltApprGrpWe(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getDfltApprGrpWe(), importTracker));
+        chType.setDfltApprGrpWcaCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getDfltApprGrpWcaCc(), importTracker));
+        chType.setDfltApprGrpWclCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getDfltApprGrpWclCc(), importTracker));
+        chType.setDfltApprGrpWeCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), chType.getDfltApprGrpWeCc(), importTracker));
         chType.setDfltManufactureSite(validateImportedRecord(importTracker.getRecordMapForImport().getManufacturerMap(), chType.getDfltManufactureSite(), chType.getDfltManufactureSite()));
         chType.setDfltEventLocation(validateImportedRecord(importTracker.getRecordMapForImport().getChEventLocationMap(), chType.getDfltEventLocation(), chType.getDfltEventLocation()));
         chType.setDfltSourceCode(validateImportedRecord(importTracker.getRecordMapForImport().getChSourceMap(), chType.getDfltSourceCode(), chType.getDfltSourceCode()));

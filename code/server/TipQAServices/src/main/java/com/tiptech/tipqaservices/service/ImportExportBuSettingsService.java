@@ -1,4 +1,4 @@
-// LINT_TAG 26EE4B6A2AD5A8D95742E67E85654CD59D25BD19E56FA0A70C17A5717D907468
+// LINT_TAG AFEA78CCAB9C605C0F69CF751305EACEDB4D6071B7D85CFFAF8C034C9B00F6A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.ApqType;
@@ -67,8 +68,11 @@ import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
@@ -226,6 +230,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private TmParameterMigrationService tmParameterMigrationService;
+
+    @Autowired
+    private UserDAO userDAO;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -391,6 +398,7 @@ public class ImportExportBuSettingsService {
     }
 
     private void importDataFromMigrationDtoToDb(ResultantMigrationDTO migrationDTO, ImportTracker importTracker) {
+        setLoginIdMapInImportTracker(importTracker, importTracker.getConfiguration().getBusinessUnitList());
         dmTypeMigrationService.importAllDmType(importTracker, migrationDTO);
         apqTypeMigrationService.importBatch(importTracker, migrationDTO);
         gtTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, migrationDTO);
@@ -653,4 +661,10 @@ public class ImportExportBuSettingsService {
         setMigrationObjectForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.TmParameters, TmSetup.class, ResultantMigrationDTO::setTmParameters, RecordMapForImport::setTmParameterMap, TmParameterMigrationService::getKey);
     }
 
+    private void setLoginIdMapInImportTracker(ImportTracker importTracker, List<String> businesssUnitList) {
+        List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(new FindFormLoginIdRequestDTO(), businesssUnitList);
+        if (loginIdList != null) {
+            importTracker.setLoginIdMap(ListUtils.listToMap(loginIdList, FindFormLoginIdDTO::getLoginId));
+        }
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG E4921284E74C5B3DCEF43C53B85F2F4EE2861510169BB15B12E2F0385CA3510F
+// LINT_TAG 11ABFC6482537D5918544BF9A107F0757401BA16E5D9927168DEA29082C8CDCB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -441,14 +441,13 @@ public class CaTypeMigrationService extends BaseMigrationService {
         caType.setRevDate(currentDate);
         caType.setWhoModified(userInfo.getLoginId());
         caType.setTypeRev(isNull(revInfo) ? 1 : revInfo.getRevision() + 1);
-        caType.setForceProcessDis(validateImportedRecord(importTracker.getRecordMapForImport().getProcessCodesMap(),
-                caType.getForceProcessDis(), caType.getForceProcessDis()));
-        caType.setWcaAssignmnt(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(),
-                caType.getWcaAssignmnt(), caType.getWcaAssignmnt()));
-        caType.setFlwAssignmnt(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(),
-                caType.getFlwAssignmnt(), caType.getFlwAssignmnt()));
-        caType.setWaitClsAssignmnt(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(),
-                caType.getWaitClsAssignmnt(), caType.getWaitClsAssignmnt()));
+        caType.setForceProcessDis(validateImportedRecord(importTracker.getRecordMapForImport().getProcessCodesMap(), caType.getForceProcessDis(), caType.getForceProcessDis()));
+        caType.setWcaAssignmnt(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getWcaAssignmnt(), importTracker));
+        caType.setFlwAssignmnt(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getFlwAssignmnt(), importTracker));
+        caType.setWaitClsAssignmnt(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getWaitClsAssignmnt(), importTracker));
+        caType.setWcaAssignmntCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getWcaAssignmntCc(), importTracker));
+        caType.setFlwAssignmntCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getFlwAssignmntCc(), importTracker));
+        caType.setWaitClsAssignmntCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getWaitClsAssignmntCc(), importTracker));
         caType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, caType.getAttachmentGrp(), "CA", srcBusinessUnit, caType.getBusinessUnit()));
         caType.setCommentsMtsn(memoService.saveMemoHtml("CA", caType.getBusinessUnit(), caTypeMigrationDTO.getCaTypeCommentText(), 0L));
 

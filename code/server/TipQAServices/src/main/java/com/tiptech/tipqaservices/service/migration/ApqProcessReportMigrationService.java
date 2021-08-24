@@ -1,4 +1,4 @@
-// LINT_TAG A8F55023487D2C5B6E5417A33740C4B55F3218B85FD299DA8CD6429D8223123C
+// LINT_TAG 5210D5BBCE771069EBEB83A57572CAE2C22392D6A2208C9E6879E9E73A5C3F30
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -44,10 +44,10 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
         if (!filteredReportTypes.isEmpty()) {
             try {
                 List<ApqProcessReport> apqProcessReportList = apqProcessReportDAO.getApqProcessReportListByReportTypes(new ArrayList<>(filteredReportTypes), businessUnitList);
-                resultantMigrationDTO.getApqProcessReportList().addAll(apqProcessReportList);
                 exportTracker.getApqProcessReportSet().addAll(filteredReportTypes);
                 for (ApqProcessReport apqProcessReport : apqProcessReportList) {
                     getAndSetAllMemoTexts(apqProcessReport);
+                    resultantMigrationDTO.getApqProcessReportList().add(apqProcessReport);
                     filteredReportTypes.remove(apqProcessReport.getApqRptType());
                     exportTracker.logExportSuccess(recordType, apqProcessReport.getApqRptType());
                 }

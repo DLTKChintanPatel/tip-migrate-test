@@ -1,4 +1,4 @@
-// LINT_TAG 6394D77AA7A0751D981484F3820F79181F74D5F9EE0F47EC9B7B4EC0DE380C2F
+// LINT_TAG EDB97DD59C39BF38A857673D67B5B52DB7C76F54BF43AF7653772B71FDC4DCFB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -376,6 +376,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
             ncType.setNcTypePk(0L);
             ncType.setBusinessUnit(userInfo.getBusinessUnit());
         }
+        // Revision gets incremented in the saveOrUpdate method
         if (revInfo != null) {
             ncType.setTypeRev(revInfo.getRevision());
         } else {
@@ -387,11 +388,11 @@ public class NcTypeMigrationService extends BaseMigrationService {
         ncType.setDfltDispMngDispCode(validateImportedRecord(importTracker.getRecordMapForImport().getDispCodesMap(), ncType.getDfltDispMngDispCode(), ncType.getDfltDispMngDispCode()));
         ncType.setForceCcPre(validateImportedRecord(importTracker.getRecordMapForImport().getDispCodesMap(), ncType.getForceCcPre(), ncType.getForceCcPre()));
         ncType.setForceProcessPre(validateImportedRecord(importTracker.getRecordMapForImport().getProcessCodesMap(), ncType.getForceProcessPre(), ncType.getForceProcessPre()));
-        ncType.setDfltSupvr(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltSupvr(), ncType.getDfltSupvr()));
-        ncType.setDfltApprGrpWca(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWca(), ncType.getDfltApprGrpWca()));
-        ncType.setDfltApprGrpWpd(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWpd(), ncType.getDfltApprGrpWpd()));
-        ncType.setDfltApprGrpWd(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWd(), ncType.getDfltApprGrpWd()));
-        ncType.setDfltApprGrpWcl(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWcl(), ncType.getDfltApprGrpWcl()));
+        ncType.setDfltSupvr(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltSupvr(), importTracker));
+        ncType.setDfltApprGrpWca(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWca(), importTracker));
+        ncType.setDfltApprGrpWpd(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWpd(), importTracker));
+        ncType.setDfltApprGrpWd(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWd(), importTracker));
+        ncType.setDfltApprGrpWcl(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ncType.getDfltApprGrpWcl(), importTracker));
         ncType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, ncType.getAttachmentGrp(), "NC", srcBusinessUnit, ncType.getBusinessUnit()));
         ncType.setCommentsMtsn(memoService.saveMemoHtml("NC", ncType.getBusinessUnit(), ncTypeMigrationDTO.getNcTypeCommentText(), 0L));
 
@@ -411,7 +412,9 @@ public class NcTypeMigrationService extends BaseMigrationService {
         NcTypeExtDTO dto = new NcTypeExtDTO();
         PropertyHelper.copyProperties(ncType, dto);
         PropertyHelper.copyProperties(ncType.getNcTypeExt(), dto);
-        ncTypeDAO.saveOrUpdateNcType(null, dto, operationType == ImportTracker.OPERATION_TYPE.INSERT);
+        dto = ncTypeDAO.saveOrUpdateNcType(null, dto, operationType == ImportTracker.OPERATION_TYPE.INSERT);
+        PropertyHelper.copyProperties(dto, ncType);
+        PropertyHelper.copyProperties(dto, ncType.getNcTypeExt());
     }
 
     private String validateNotificationTemplate(String template, ImportTracker tracker) {

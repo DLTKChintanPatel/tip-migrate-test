@@ -1,4 +1,4 @@
-// LINT_TAG 24FBE272DD551F4E6BC3EE7A8D71C6588E25FD317D10537AEAB1C2BDE79B8AB
+// LINT_TAG B714861FC5FEBC440D4D5769062E9226C05E09CA98AB4D0295F7405C8849F818
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -114,11 +114,13 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                                 collect(Collectors.toList());
 
                         for (GApprGroupsToLoginRel groupsToLoginRel : groupsToLoginRels) {
-                            groupsToLoginRel.setGApprGroupsToLoginRelPk(0);
-                            groupsToLoginRel.setDateModified(currentDate);
-                            groupsToLoginRel.setWhoModified(userInfo.getLoginId());
-                            groupsToLoginRel.setBusinessUnit(gApprGroups.getBusinessUnit());
-                            gApprGroupsToLoginRelDAO.saveOrUpdate(groupsToLoginRel);
+                            if (validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), groupsToLoginRel.getLoginid(), importTracker) != null) {
+                                groupsToLoginRel.setGApprGroupsToLoginRelPk(0);
+                                groupsToLoginRel.setDateModified(currentDate);
+                                groupsToLoginRel.setWhoModified(userInfo.getLoginId());
+                                groupsToLoginRel.setBusinessUnit(gApprGroups.getBusinessUnit());
+                                gApprGroupsToLoginRelDAO.saveOrUpdate(groupsToLoginRel);
+                            }
                         }
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                         importTracker.logSaveSuccessful(recordType, gApprGroups.getApprovalGroup(), operationType);
