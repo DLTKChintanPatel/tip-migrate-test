@@ -37,7 +37,13 @@
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
                             <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" 
-                                ng-disabled="vm.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep))) || vm.hasChangeEventParent() || vm.isStepOnHold(vm.domain.workInstructions.selectedOperationStep, true)"
+                                ng-disabled="vm.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' 
+                                || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true 
+                                || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' 
+                                || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep))) 
+                                || vm.hasChangeEventParent() 
+                                || vm.isStepOnHold(vm.domain.workInstructions.selectedOperationStep, true)
+                                || !vm.canEditOpStep(vm, vm.domain.workInstructions.selectedOperationStep)"
                                 ng-click="vm.deleteStepRelation()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
@@ -75,7 +81,14 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                        <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' || (vm.domain.workInstructions.header.approvalStatus !== 'NEW' && vm.domain.workInstructions.header.planNumber !== 0) || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep)))" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                        <textarea ng-change="vm.updateText()" 
+                        ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true 
+                        || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' 
+                        || (vm.domain.workInstructions.header.approvalStatus !== 'NEW' && vm.domain.workInstructions.header.planNumber !== 0) 
+                        || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep)))
+                        || !vm.canEditOpStep(vm, vm.domain.workInstructions.selectedOperationStep)" 
+                        id="instructionsMemo" class="form-control textarea-smaller" rows="7" 
+                        ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                     </div>
                 </div>
                 <div class="row">

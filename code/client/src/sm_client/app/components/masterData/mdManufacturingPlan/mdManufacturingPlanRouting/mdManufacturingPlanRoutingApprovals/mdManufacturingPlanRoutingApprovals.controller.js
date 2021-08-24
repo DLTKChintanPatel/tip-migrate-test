@@ -1,6 +1,7 @@
-// LINT_TAG F18E981850B0D51CD645FBCE00B8B4DFF17BF553F38C5FF00EF3A880CA361E47
+// LINT_TAG 31281B9526E20F862322CB5DAF24188F61E750C203B94DB4699AFDAF9AF99F3E
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import RoutingController from '../mdManufacturingPlanRouting.controller';
 
 class RoutingApprovalsController extends RoutingController {
@@ -18,6 +19,9 @@ class RoutingApprovalsController extends RoutingController {
         } else {
             this.domain.routeScreenReadOnly = true;
         }
+        this.isScreenReadOnly = this.domain.routeScreenReadOnly
+            || (this.domain.alwEditRouteInspStepOnly
+                && !this.domain.allowedOpMethods.includes(lodash.get(this.domain, "currentSelectedRoutingOperationStep.launchExternalType", "")));
 
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
             if (!toState.name.includes("routing") && this.canAddToPlan() && !this.continueWithoutSaving) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3B52D9EE6CA2D4C45C984C080228F6CB5E8931513CE7F86E6D0DFBCEBA01EB30
+// LINT_TAG C8F2808E08D6EFF088417DDAD892FD6DB5B9B74E6C11CE8CC5A3D09AB009465E
 'use strict';
 
 import $log from 'hlog';
@@ -166,8 +166,8 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
-                    self.selectedRecordIndex = self.gridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                    self.selectedRelationIndex = self.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
                 }
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             } else {
@@ -457,6 +457,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(this.gridContainer);
                     dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
+                    dataGrid.editCell(this.selectedRelationIndex, 'groupId');
                 }, 0);
             });
         }

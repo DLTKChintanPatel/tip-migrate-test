@@ -38,7 +38,7 @@
     </div> -->
 
     <div class="pull-right">
-        <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canReverse()" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
+        <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canReverse() || vm.domain.isRecordInactive()" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
         <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>

@@ -1,4 +1,4 @@
-// LINT_TAG F081E6DA58585243EE10CE23668D729979BB9EE17325493A72FF6C433F09B137
+// LINT_TAG 4BAEF0AD5AB6648702E98E4DA721AE291858431D73564DA18E38187DBD13DCE3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -284,11 +284,12 @@ class RiFaiInspectController extends RiFaiController {
                     } else {
                         self.domain.riFaiListData.push( data );
                         self.domain.riFaiListIdx = -1;
-                        self.domain.selectedRow = data;
-                        self.domain.currentRecord = {};
                         self.domain.isNewRecord = false;
                         self.domain.currentModified = false;
-                        self.$state.go( 'app.rifai.rifailist' );
+                        self.domain.selectedRow = data;
+                        self.setCurrentRecordFromSelected();
+                        // self.domain.currentRecord = {};
+                        // self.$state.go( 'app.rifai.rifailist' );
                     }
                 } );
             } else {
