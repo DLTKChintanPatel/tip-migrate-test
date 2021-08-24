@@ -1,4 +1,4 @@
-// LINT_TAG C5CD253376675EF15CA25A2B8EB20DBAC6DD1D0600728D705DB756F505E15B82
+// LINT_TAG 269518D430B131C2A2A23807CD1FC650C04FADC870AA1FD4A9B4A6CC51B3DB90
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -43,10 +43,12 @@ import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqaservices.dto.GSetupDTO;
 
 import java.util.HashMap;
 import java.util.List;
@@ -111,6 +113,8 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<GCountryCode>> countryCodeMap = new HashMap<>();
     private Map<String, RecordAndStatus<GManufacturerMigrationDTO>> manufacturerMap = new HashMap<>();
     private Map<String, RecordAndStatus<NcTypeMigrationDTO>> ncTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GSetupDTO>> gSetupTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<TmSetup>> tmParameterMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -590,5 +594,21 @@ public class RecordMapForImport {
 
     public void setNcTypeMap(Map<String, RecordAndStatus<NcTypeMigrationDTO>> ncTypeMap) {
         this.ncTypeMap = ncTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<GSetupDTO>> getgSetupTypeMap() {
+        return gSetupTypeMap;
+    }
+
+    public void setgSetupTypeMap(Map<String, RecordAndStatus<GSetupDTO>> gSetupTypeMap) {
+        this.gSetupTypeMap = gSetupTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<TmSetup>> getTmParameterMap() {
+        return tmParameterMap;
+    }
+
+    public void setTmParameterMap(Map<String, RecordAndStatus<TmSetup>> tmParameterMap) {
+        this.tmParameterMap = tmParameterMap;
     }
 }

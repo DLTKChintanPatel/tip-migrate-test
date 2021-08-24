@@ -1,4 +1,4 @@
-// LINT_TAG 18AC8DA78722A266B614FF1E6413E24028456547EA1D60831E106929FA6ED9D
+// LINT_TAG 675F48C02C7A8D77E15FCF5848470CF1184B63B9DD46D85A9E6EE346FA4C135A
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -45,10 +45,12 @@ import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqaservices.dto.GSetupDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -116,6 +118,8 @@ public class ResultantMigrationDTO {
     private List<GCountryCode> countryCodeList = new ArrayList<>();
     private List<GManufacturerMigrationDTO> gManufacturerList = new ArrayList<>();
     private List<NcTypeMigrationDTO> ncTypeList = new ArrayList<>();
+    private GSetupDTO acParameters;
+    private TmSetup tmParameters;
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -611,5 +615,21 @@ public class ResultantMigrationDTO {
 
     public void setNcTypeList(List<NcTypeMigrationDTO> ncTypeList) {
         this.ncTypeList = ncTypeList;
+    }
+
+    public GSetupDTO getAcParameters() {
+        return acParameters;
+    }
+
+    public void setAcParameters(GSetupDTO acParameters) {
+        this.acParameters = acParameters;
+    }
+
+    public TmSetup getTmParameters() {
+        return tmParameters;
+    }
+
+    public void setTmParameters(TmSetup tmParameters) {
+        this.tmParameters = tmParameters;
     }
 }

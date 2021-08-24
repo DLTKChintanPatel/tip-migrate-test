@@ -1,4 +1,4 @@
-// LINT_TAG 86A3C21A354FFB1EE961E566B7D184A65696D590AEC618DEE45972F022978022
+// LINT_TAG B3B97930A19682E6C92995B153DFF89AE61E2AE48687B1AC3DA543D69920F09F
 package com.tiptech.tipqaservices.enums;
 
 public final class MigrationEnums {
@@ -65,7 +65,10 @@ public final class MigrationEnums {
         ChType("chtypelist"),
         GManufacturer("gmanufacturer"),
         GCountryCode("gcountrycode"),
-        NcType("nctypelist");
+        NcType("nctypelist"),
+        AcParameters("acParameters"),
+        TmParameters("tmParameters");
+
         private final String fileName;
         BU_MIGRATION_OBJECTS (String fileName) {
             this.fileName = fileName;
@@ -81,5 +84,19 @@ public final class MigrationEnums {
         IN_PROGRESS,
         FAIL,
         UNVISITED
+    }
+
+    public enum BU_STRING {
+        DFLT_AC("???"),
+        ALT_AC("AcParamBu");
+
+        private final String buString;
+        BU_STRING (String buString) {
+            this.buString = buString;
+        }
+
+        public String getValue() {
+            return this.buString;
+        }
     }
 }
