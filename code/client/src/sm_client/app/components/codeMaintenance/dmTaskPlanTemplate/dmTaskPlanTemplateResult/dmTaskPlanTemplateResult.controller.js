@@ -1,4 +1,4 @@
-// LINT_TAG F37BE57E669C4B1A5CE35B598FA83E8C71937700F3F3A8FEE75E5432F8A0EE3F
+// LINT_TAG C89BB81C24BCFC6EE9B19E084812C17B274C54ECFEF273378910D69848220BA2
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -44,9 +44,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
         let self = this;
-        self.screenIsReadOnlyforBU = self.domain.screenReadOnly || !self.domain.currentSelectedRecord || self.domain.currentSelectedRecord.businessUnit != self.userData.businessUnit;
         $scope.$on('DM_TASK_TEMPLATE_UPPER_RECORD_CHANGED', function (event, arg) {
-            self.screenIsReadOnlyforBU = self.domain.screenReadOnly || !self.domain.currentSelectedRecord || self.domain.currentSelectedRecord.businessUnit != self.userData.businessUnit;
             self.changeRecordTo(self.domain.currentSelectedRecord);
             if (!self.objectIsEmpty(self.domain.currentSelectedRecord) && self.objectIsEmpty(self.domain.originalRelationData[self.domain.currentSelectedRecord.templateName])) {
                 self.loadData();
@@ -92,6 +90,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     changeRecordTo(record) {
         this.timeout(() => {
+            this.screenIsReadOnlyforBU = this.domain.screenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
             this.record = angular.copy(record);
             if (this.taskCodeAttachSettings) {
                 this.taskCodeAttachSettings.isViewOnly = this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.currentSelectedRecord.rstatus != 'A'  || this.domain.recordEdited  || this.screenIsReadOnlyforBU;
@@ -322,6 +321,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             } else if (row.data.taskCode != this.domain.currentSelectedRelation.taskCode && this.domain.relationRecordEdited) {
                 row.cancel = true;
             } else if (row.data.businessUnit != this.userData.businessUnit) {
+                row.cancel = true;
+            } else if (this.screenIsReadOnlyforBU) {
                 row.cancel = true;
             } else {
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];

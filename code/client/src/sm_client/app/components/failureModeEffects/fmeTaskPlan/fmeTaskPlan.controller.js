@@ -1,4 +1,4 @@
-// LINT_TAG F37D93C4D564A6FDE4A6237F3B6B8CD323E96F8F0E287447F7DF1F29CCE5D2A9
+// LINT_TAG 3324CE383DDB7FC16192E6178B4C31B05C6340B39C88C6C2DBBB77091F86373C
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -458,15 +458,15 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     convertRowIntoLetter(row) {
         let lines = [
             `<b>${this.getVariMessage('ITEM')}</b>`,
-            row.item,
+            row.item && row.item.trim() ? row.item : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('FUNCTIONS')}</b>`,
-            row.functions,
+            row.functions && row.functions.trim() ? row.functions : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('REQUIREMENTS')}</b>`,
-            row.requirements,
+            row.requirements && row.requirements.trim() ? row.requirements : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('FAILURE_MODE')}</b>`,
-            row.failureMode,
+            row.failureMode && row.failureMode.trim() ? row.failureMode : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('EFFECTS')}</b>`,
-            row.effects,
+            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA'),
         ];
         let text = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params = {
@@ -485,10 +485,10 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     }
 
     canCreateCa () {
-        this.isScreenViewOnly ||
+        return !(this.isScreenViewOnly ||
                 (this.domain.getFmeType() && this.domain.getFmeType().usingCaTrace != 'T') ||
                 (this.domain.fmePwadmin && this.domain.fmePwadmin.allowCaDocumentCreation != 'T') ||
-                (this.fmeRecord.fmeStatus != 'WP');
+                (this.fmeRecord.fmeStatus != 'WP'));
     }
 
     // FME Task Plan Grid Section
@@ -634,7 +634,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                         });
                     }
                 } else if (fmeType.failureModeVal == 'N') {
-                    if (taskPlan && taskPlan != '') {
+                    if (taskPlan.failureMode && taskPlan.failureMode != '') {
                         let failureMode = this.findFailureMode(taskPlan.failureMode);
                         if (failureMode && failureMode.RStatus == 'A') {
                             resolve(true);
@@ -689,7 +689,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                         });
                     }
                 } else if (fmeType.detectionControlVal == 'N') {
-                    if (taskPlan && taskPlan != '') {
+                    if (taskPlan.detectionControl && taskPlan.detectionControl != '') {
                         let detectionControl = this.findDetectionControl(taskPlan.detectionControl);
                         if (detectionControl && detectionControl.RStatus == 'A') {
                             resolve(true);
@@ -744,7 +744,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                         });
                     }
                 } else if (fmeType.preventionControlVal == 'N') {
-                    if (taskPlan && taskPlan != '') {
+                    if (taskPlan.preventionControl && taskPlan.preventionControl != '') {
                         let preventionControl = this.findPreventionControl(taskPlan.preventionControl);
                         if (preventionControl && preventionControl.RStatus == 'A') {
                             resolve(true);
@@ -1211,7 +1211,8 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     }
 
     validateAssignTo(value, data, rowIndex, cellElement, self) {
-        if (self.isNullOrEmpty(data.dateActionDue) && !self.isNullOrEmpty(value)) {
+        let fmeType = self.domain.getFmeType();
+        if (fmeType && fmeType.reqTaskActionDueDate == 'T' && self.isNullOrEmpty(data.dateActionDue) && !self.isNullOrEmpty(value)) {
             self.showMessageBox('INVALID_DATE_ACTION_DUE', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(self.fmeTaskPlanGridContainer);

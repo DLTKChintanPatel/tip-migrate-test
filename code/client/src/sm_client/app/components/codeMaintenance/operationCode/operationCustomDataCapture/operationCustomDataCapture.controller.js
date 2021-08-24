@@ -1,4 +1,4 @@
-// LINT_TAG 776C4868E87F592C85BE38790B9AB4642D363C147FF9DC44F70E2CE6A2577997
+// LINT_TAG E2182EEADAC92A096919F663078B4BD9879FC8FCFB209F69FFEF90FFBD6AE0A5
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -37,7 +37,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         $scope.$on( 'OPERATION_RECORD_CHANGED', function () {
             self.initializeVariables();
             if (self.domain.currentSelectedOperationRecord.goperationPk) {
-                self.screenIsViewOnly = false;
+                self.screenIsViewOnly = !self.domain.isRecordEditableBasedOnOpMethod();
                 self.viewPieceGrid = false;
                 self.disableEditPieceLevelData = true;
                 self.loadElements();
@@ -61,7 +61,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         super.activate();
         this.initializeVariables();
         if (this.domain.currentSelectedOperationRecord.goperationPk) {
-            this.screenIsViewOnly = false;
+            this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
             this.disableEditPieceLevelData = true;
             this.initializeCustomVariable();
             this.loadElements();
@@ -321,6 +321,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.whoModified = null;
         this.customRecordRev = null;
         this.applyUserAccess();
+        this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
         //this.$timeout( () => {  }, 0); // sync only
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];
