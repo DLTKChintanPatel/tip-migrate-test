@@ -1,4 +1,4 @@
-// LINT_TAG 1DFAB309B967A105B73C3920404CAD4270EDF11E8859538C9A46E6AC2E771B2A
+// LINT_TAG 343DBFB208FBFF7EBEEC2196B6F23F0ED9DD97B0FD574CFDBE95BB347642DE1A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -59,7 +59,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
         return dto.getTmsetupSn() + "_" + dto.getBusinessUnit();
     }
 
-    public void exportSingle(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker) throws SQLException {
+    public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker) throws SQLException {
         String exportTmParameters = exportTracker.getRequestParams().getExportTmParameters();
         if ("T".equals(exportTmParameters)) {
             try {
@@ -78,13 +78,13 @@ public class TmParameterMigrationService extends BaseMigrationService {
                 tmSetupLatest.setTmsetupSn(0L);
                 resultantMigrationDTO.setTmParameters(tmSetupLatest);
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, " No Record Details ", ex);
+                exportTracker.logExportFailure(recordType, "No Record Details", ex);
                 throw ex;
             }
         }
     }
 
-    public void importSingle(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
+    public void importSingleRecord(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
                 && !isNull(resultantMigrationDTO.getTmParameters())) {
 
@@ -94,9 +94,9 @@ public class TmParameterMigrationService extends BaseMigrationService {
             ImportTracker.OPERATION_TYPE operationType = ImportTracker.OPERATION_TYPE.OVERWRITE;
             try {
                 saveOrUpdateTmParameterMigrationData(tmSetup, currentDate, importTracker);
-                importTracker.logSaveSuccessful(recordType, " No Record Details ", operationType);
+                importTracker.logSaveSuccessful(recordType, "No Record Details", operationType);
             } catch (Exception ex) {
-                importTracker.logException(recordType, " No Record Details ", operationType, ex);
+                importTracker.logException(recordType, "No Record Details", operationType, ex);
             }
         }
     }

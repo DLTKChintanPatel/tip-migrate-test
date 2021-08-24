@@ -1,4 +1,4 @@
-// LINT_TAG 6607084A5A57B4BB0D3BFD9686F581B23F77DF650A156A19001280E29EFD34CE
+// LINT_TAG A156CDA6D1FE07B8A8123D94193AB68B4B1587DB8200A45B08D434B7FE503171
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -47,7 +47,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
         return String.valueOf(dto.getGsetupSn());
     }
 
-    public void exportSingle(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker) throws SQLException {
+    public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker) throws SQLException {
         String exportAcParameters = exportTracker.getRequestParams().getExportAcParameters();
         if ("T".equals(exportAcParameters)) {
             try {
@@ -68,7 +68,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
                 resultantMigrationDTO.setAcParameters(exportableGSetup);
             } catch (Exception ex) {
                 SQLException sqlException = (SQLException) ex;
-                exportTracker.logExportFailure(recordType, " No Record Details ", sqlException);
+                exportTracker.logExportFailure(recordType, "No Record Details", sqlException);
                 throw sqlException;
             }
         }
@@ -98,7 +98,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
     }
 
 
-    public void importSingle(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
+    public void importSingleRecord(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
                 && !isNull(resultantMigrationDTO.getAcParameters())) {
 
@@ -108,9 +108,9 @@ public class AcParameterMigrationService extends BaseMigrationService {
             ImportTracker.OPERATION_TYPE operationType = ImportTracker.OPERATION_TYPE.OVERWRITE;
             try {
                 saveOrUpdateAcParameterMigrationData(acParameters, currentDate, importTracker);
-                importTracker.logSaveSuccessful(recordType, " No Record Details ", operationType);
+                importTracker.logSaveSuccessful(recordType, "No Record Details", operationType);
             } catch (Exception ex) {
-                importTracker.logException(recordType, " No Record Details ", operationType, ex);
+                importTracker.logException(recordType, "No Record Details", operationType, ex);
             }
         }
     }

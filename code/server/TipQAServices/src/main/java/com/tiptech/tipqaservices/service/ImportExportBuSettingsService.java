@@ -1,4 +1,4 @@
-// LINT_TAG AFEA78CCAB9C605C0F69CF751305EACEDB4D6071B7D85CFFAF8C034C9B00F6A3
+// LINT_TAG 5388C9F5406B064897EE7060DA1216CEF4813079FED886522D5B48AA350CDD3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -392,8 +392,8 @@ public class ImportExportBuSettingsService {
                 new HashSet<>(exportTracker.getRequestParams().getNcTypeList()),
                 businessUnitList
         );
-        acParameterMigrationService.exportSingle(migrationDTO, exportTracker);
-        tmParameterMigrationService.exportSingle(migrationDTO, exportTracker);
+        acParameterMigrationService.exportSingleRecord(migrationDTO, exportTracker);
+        tmParameterMigrationService.exportSingleRecord(migrationDTO, exportTracker);
         // TODO: export types
     }
 
@@ -407,8 +407,8 @@ public class ImportExportBuSettingsService {
         amTypeMigrationService.importBatch(importTracker, migrationDTO);
         chTypeMigrationService.importBatch(importTracker, migrationDTO);
         ncTypeMigrationService.importBatch(importTracker, migrationDTO);
-        acParameterMigrationService.importSingle(importTracker, migrationDTO);
-        tmParameterMigrationService.importSingle(importTracker, migrationDTO);
+        acParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
+        tmParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
         // TODO: import types
     }
 
