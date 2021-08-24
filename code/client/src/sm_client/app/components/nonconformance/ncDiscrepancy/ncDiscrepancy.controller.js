@@ -1,4 +1,4 @@
-// LINT_TAG B432BBFF8170E2D0D0216F7929E61B71155A4E66320185EF58FC0075B096A00A
+// LINT_TAG 5458A97C8014B0DC1C90F5BB67F0ADC03CF701D2D2EA74D4664A9E7E97BD2149
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1972,7 +1972,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         };
         let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = "";
+        let modLinkFrom = "NC";
 
         this.ncDiscrepancyService.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {

@@ -33,8 +33,8 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
         });
 
         $scope.$on('SAVE_DATA', function(event, arg) {
-            if (!self.segmentRecord.category || self.segmentRecord.category === '') {
-                self.messageDialogBoxService.show(self.getVariMessage("PLEASE_ENTER_CATEGORY"), self.enums.MESSAGE_DIALOG_BOX.OK);
+            if (!self.segmentRecord.potAreaOfImpactName || self.segmentRecord.potAreaOfImpactName === '') {
+                self.messageDialogBoxService.show(self.getVariMessage("PLEASE_ENTER_POTENTIAL_AREA_OF_IMPACT"), self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.saveFormData();
             }
@@ -58,7 +58,7 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
 
     setUserAccess() {
         this.viewOnly = false;
-        if (this.segmentRecord && !this.isNullOrEmpty(this.segmentRecord.category)) {
+        if (this.segmentRecord && !this.isNullOrEmpty(this.segmentRecord.potAreaOfImpactName)) {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = this.domain.screenIsViewOnly ? true : false;
             this.viewOnly = this.segmentRecord.RStatus == 'I' | this.domain.screenIsViewOnly;
@@ -76,10 +76,6 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
     loadData() {
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedRecord);
-            this.segmentRecord.appliesToCa = this.segmentRecord.appliesToCa == "T";
-            this.segmentRecord.appliesToApq = this.segmentRecord.appliesToApq == "T";
-            this.segmentRecord.appliesToFme = this.segmentRecord.appliesToFme == "T";
-            this.segmentRecord.appliesToRsk = this.segmentRecord.appliesToRsk == "T";
         } else {
             this.segmentRecord = null;
         }
@@ -92,19 +88,14 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.RStatus = "A";
         this.segmentRecord.revisedBy = this.userData.loginId;
-        this.segmentRecord.appliesToCa = false;
-        this.segmentRecord.appliesToApq = false;
-        this.segmentRecord.appliesToFme = false;
-        this.segmentRecord.appliesToRsk = false;
-        this.setAppliesToCheckBox();
         this.domain.isNew = true;
         this.domain.saveDataDisable = false;
         this.setUserAccess();
     }
 
     saveFormData() {
-        if (this.isNullOrEmpty(this.segmentRecord.category)) {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CATEGORY_CODE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (this.isNullOrEmpty(this.segmentRecord.potAreaOfImpactName)) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_POTENTIAL_AREA_OF_IMPACT"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.segmentRecord.dateRevised = this.dateToFrmtDateDetailedWithoutAmPm(this.segmentRecord.dateRevised);
             this.updateRecord(this.segmentRecord, "A");
@@ -126,23 +117,6 @@ class PotentialAreasOfImpactFormViewController extends PotentialAreasOfImpactCon
         this.setUserAccess();
         this.dataChanged = false;
         this.domain.saveDataDisable = true;
-    }
-
-    setAppliesToCheckBox() {
-        switch (this.domain.module) {
-            case "CA":
-                this.segmentRecord.appliesToCa = true;
-                break;
-            case "APQ":
-                this.segmentRecord.appliesToApq  = true;
-                break;
-            case "FME":
-                this.segmentRecord.appliesToFme  = true;
-                break;
-            case "RSK":
-                this.segmentRecord.appliesToRsk  = true;
-                break;
-        }
     }
 
     cleanup(eventType, event) {
