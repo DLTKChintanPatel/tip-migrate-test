@@ -1,4 +1,4 @@
-// LINT_TAG 6E76DE7C96F680D05A51AFB920634C34CCF7D237C74AB8CE19C4D9902A46F038
+// LINT_TAG DCD9B3691D40377E9FE717D0429F7AC866A00AFC7889BE360461E657C17AD6B5
 'use strict';
 
 class Enums {
@@ -1799,6 +1799,10 @@ class Enums {
         //FME Subscription grid
         this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
         this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
+
+        // Personnel Agent Active directory and Database Mapping grid
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer';
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName';
 
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',

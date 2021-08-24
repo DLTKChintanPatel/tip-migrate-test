@@ -1,4 +1,4 @@
-// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
+// LINT_TAG 6B900F81E8135511F2795BE9E49B192B755E5220BA5EB384ACD9A67FCB49F85C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10453,6 +10453,14 @@ class DataService {
 
     updateActionHistory(params) {
         return this.doPut('nc/updateActionHistory', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.doPut('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.doPut('interface/testActiveDirectoryConnection', params);
     }
 
     static factory($q, $http, restService) {

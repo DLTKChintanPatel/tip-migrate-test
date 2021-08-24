@@ -1,4 +1,4 @@
-// LINT_TAG 2BB51280CBAEF9A8EC3263912CEDF9A762A3F718D3718EEDF863E5EF0173A640
+// LINT_TAG C25CAE240440E3B6657270AA03CCB14854DE391A7A61E7E8B7C0BB2A14B93692
 'use strict';
 import $log from 'hlog';
 
@@ -108,6 +108,27 @@ class optionsService {
                         "context":            self,
                         "validationCallback": self.validateSAPVendorOptionCompanyCode
                     } ],
+            },
+        ];
+        return columns;
+    }
+
+    getActiveDirectoryPersonnelDBMapGridColumns(lang, self, allowEdit) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'DatabaseField',
+                "caption":      lang.DATABASE_FIELD,
+                "allowEditing": false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ActiveDirectoryField',
+                "caption":   lang.ACTIVE_DIRECTORY_FIELD,
+                "lookup":    {
+                    "dataSource": [ "THIS", "TEST" ] //To-do Populate with AD Field list..
+                },
+                "allowEditing": allowEdit
             },
         ];
         return columns;
