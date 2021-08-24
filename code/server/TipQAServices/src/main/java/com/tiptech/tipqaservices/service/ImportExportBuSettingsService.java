@@ -1,4 +1,4 @@
-// LINT_TAG C70B887372014EF01642C6C8B34E4B67C0D81CA7F0CB4D33FAE0F5896C6B0DB7
+// LINT_TAG C4C3398BBC0D178B7395EABF412F07B4EAAEE515CB9B6B576B56D129A2044383
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -548,6 +548,24 @@ public class ImportExportBuSettingsService {
         RecordMapForImport recordMap = tracker.getRecordMapForImport();
         if(recordMap != null && setterOfRecordMap != null && keyGetter != null) {
             setterOfRecordMap.accept(tracker.getRecordMapForImport(), RecordMapForImport.convertToListToRecordMap(list, keyGetter));
+        }
+    }
+
+    private <T> void setMigrationObjectForImport(ResultantMigrationDTO migrationDTO,
+                                                     ImportTracker tracker,
+                                                     MigrationEnums.BU_MIGRATION_OBJECTS type,
+                                                     Class<T> className,
+                                                     BiConsumer<ResultantMigrationDTO, T> setterOfMigrationDTO,
+                                                     BiConsumer<RecordMapForImport, Map<String, RecordAndStatus<T>>> setterOfRecordMap,
+                                                     Function<T, String> keyGetter) throws IOException, ClassNotFoundException {
+        String directory = tracker.getTemporaryExtractDirPath();
+        T obj = readObjFromFile(directory, type.getFileName() + ".json", className);
+        if(setterOfMigrationDTO != null) {
+            setterOfMigrationDTO.accept(migrationDTO, obj);
+        }
+        RecordMapForImport recordMap = tracker.getRecordMapForImport();
+        if(recordMap != null && setterOfRecordMap != null && keyGetter != null) {
+            setterOfRecordMap.accept(tracker.getRecordMapForImport(), RecordMapForImport.convertToObjtToRecordMap(obj, keyGetter));
         }
     }
 

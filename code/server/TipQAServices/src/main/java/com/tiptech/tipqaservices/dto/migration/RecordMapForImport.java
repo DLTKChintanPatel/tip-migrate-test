@@ -1,4 +1,4 @@
-// LINT_TAG CEF02BD6BFF53CC2054093DCD115CEEC38C6696A4B7A935F741D6B0943B895DE
+// LINT_TAG C5CD253376675EF15CA25A2B8EB20DBAC6DD1D0600728D705DB756F505E15B82
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -122,6 +122,15 @@ public class RecordMapForImport {
             for(T record: list) {
                 map.put(getKey.apply(record), getDefaultRecordValue(record));
             }
+            return map;
+        }
+        return new HashMap<>();
+    }
+
+    public static <T> Map<String, RecordAndStatus<T>> convertToObjtToRecordMap(T obj, Function<T, String> getKey) {
+        if(obj != null) {
+            Map<String, RecordAndStatus<T>> map = new HashMap<>();
+            map.put(getKey.apply(obj), getDefaultRecordValue(obj));
             return map;
         }
         return new HashMap<>();
