@@ -1,4 +1,4 @@
-// LINT_TAG 10383A16C8C7AA157A188B7DC554952083448E298C7873AB4B8503C711A0727C
+// LINT_TAG 74535475CA6A536C33A9A62D7F3F2FD08E9C7FCB9E72AD58D19E8D5BA5C4F5FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -86,7 +86,17 @@ class SmAddressController extends SupplierMasterController {
                 self.getSiteDetailsList();
             }
             //self.getSiteDetailsList();
-
+            if (self.domain.currentSiteCode == null || self.domain.currentSiteCode == "" || self.domain.currentSiteCode == "N/A") {
+                self.addressList = [];
+                self.smRecord = {};
+                let s = angular.copy(self.smRecord);
+                self.addressList.push(s);
+                self.addressIdx = 0;
+                self.smRecord.isSmUpdating = "T";
+                self.smRecord.isSmCreating = "F";
+                self.assignViewDataSources(self.criticalView, self.adminDrawerView);
+            }
+            
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
