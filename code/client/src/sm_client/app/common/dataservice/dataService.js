@@ -1,4 +1,4 @@
-// LINT_TAG C513C3286E776932F141CD5FFBC955D8F6E97BA332BAE3EF34740C7FC2C2345C
+// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10401,7 +10401,7 @@ class DataService {
     }
 
     getCharManagementBubbles(params) {
-        return this.doPut('getCharManagementBubbles', params);
+        return this.doPut('getCharManagementBubbles', params, true);
     }
 
     completeCharManagement(params) {
@@ -10470,6 +10470,10 @@ class DataService {
 
     deleteCmType(params) {
         return this.doPut('cm/deleteCmType', params);
+    }
+
+    saveOrUpdateChangeManagementModule(params) {
+        return this.doPut('saveOrUpdateChangeManagementModule', params);
     }
 
     static factory($q, $http, restService) {

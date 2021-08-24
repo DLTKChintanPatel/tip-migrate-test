@@ -1,4 +1,4 @@
-// LINT_TAG E9F33953CDA8719F9492D8020BC518B37DCF70AAF460B8E70C873D2EF884778E
+// LINT_TAG 2514B63AD2D158D12A88CA84A6F942A6A06A092FBB192DCD0B04D56C328A5B67
 'use strict';
 import $log from 'hlog';
 import FMEVoidController from '../fmeVoid.controller';
@@ -76,7 +76,7 @@ class FMEVoidQueryController extends FMEVoidController {
                 "displayLabelID": "PART_NUMBER",
                 "showLabel":      true,
                 "isVisible":      true,
-                "isReadOnly":     true,
+                "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",

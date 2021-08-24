@@ -1,4 +1,4 @@
-// LINT_TAG D8684FEBC4CF4BB50A6ED113E496FFF7A7944FDB0F8418048975E915F0D05E3B
+// LINT_TAG 594E0BF66DD264FE628E810EF9832F668408DD78F5A00E8ACECB250C0CD8A4B7
 'use strict';
 
 import FmeTypeController from '../fmeType.controller';
@@ -99,7 +99,6 @@ class FmeTypeListController extends FmeTypeController {
                     self.domain.mapSource.load().done(function(items) {
                         self.domain.fmeTypeGridResults = items;
                         if (!self.domain.firstLoad) {
-                            self.domain.currentGridResults = items;
                             let oldCurrentRecordIndex = self.domain.currentRecordIndex;
                             let oldCurrentSelectedRecord = self.domain.currentSelectedRecord;
                             self.domain.currentRecordIndex = self.domain.fmeTypeGridResults.indexOf(self.domain.currentSelectedRecord);

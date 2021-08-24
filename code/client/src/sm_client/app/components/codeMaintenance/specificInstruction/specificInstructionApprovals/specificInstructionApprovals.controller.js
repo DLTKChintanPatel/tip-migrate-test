@@ -1,4 +1,4 @@
-// LINT_TAG B8EC77471E75A6F03CC067D0AE99040D6444BED4CA492C99F783E9AF47B7CEC6
+// LINT_TAG 10801E08A2999EE44DF8AFFDE6C97DCE235F9BE4090D6C2CE5E1E114C881CF7C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -43,7 +43,7 @@ class SpecificInstructionApprovalsController extends SpecificInstructionControll
         this.screenIsViewOnly = false;
         if (this.domain.currentSelectedSpecificInstructionRecord.RStatus == "I"
         || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit
-        || this.domain.accessType == "V" || !this.domain.accessType) {
+        || this.domain.accessType == "V" || !this.domain.accessType || !this.canEditSpecInst()) {
             this.screenIsViewOnly = true;
         }
     }

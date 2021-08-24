@@ -1,4 +1,4 @@
-// LINT_TAG 1A5CD8CD7A5A16FB057DD234873B9D24320FD86453367999DD637F4E8EC82D0E
+// LINT_TAG 322C2905B7E653966692589D9E87E4D2973F067C1C126421213BAB217CA1F47E
 
 'use strict';
 import angular from 'angular';
@@ -25,6 +25,7 @@ import masterDataModule from '../../../common/moduleSetup/masterDataModule/maste
 import advProductQualityModule from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule';
 import riskManagementModule from '../../../common/moduleSetup/riskManagementModule/riskManagementModule';
 import failureModeEffectsModule from '../../../common/moduleSetup/failureModeEffectsModule/failureModeEffectsModule';
+import changeManagementModule from '../../../common/moduleSetup/changeManagementModule/changeManagementModule';
 
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
@@ -54,7 +55,8 @@ let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
     masterDataModule.name,
     advProductQualityModule.name,
     riskManagementModule.name,
-    failureModeEffectsModule.name
+    failureModeEffectsModule.name,
+    changeManagementModule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG 55330E4234A4398984A7D396997830ABC59B839D726384BD1F212CB4C5252209
+// LINT_TAG BB3C2CE73DA76D9599BF97678CBCBFFB27512742C1D9FFEB9CB19B7FBA99A79C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -36,6 +36,10 @@ class FailureModeFindFormController {
         this.failureModeListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
+    }
+
+    ready () {
+        this.failureModeMRUValues = this.dataService.getMRUList("failureModeMRU");
     }
 
     isNullOrEmpty ( field ) {
@@ -135,6 +139,7 @@ class FailureModeFindFormController {
     clickFailureModeOkFunction () {
         let dataGrid = getGridInstance( this.failureModeListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
+        selectedRows.forEach(row => this.dataService.addMRUEntry('failureModeMRU', row.failureMode));
         parentScope.failureModeFindFormGridClickOK( selectedRows );
         angular.element('#failureModeQuery').modal('hide');
     }
@@ -157,6 +162,7 @@ export function openFailureModeFindForm ( pageScope, failureMode, multiSelect ) 
     parentScope = pageScope;
     ffc.failureMode = failureMode;
     ffc.multi = multiSelect;
+    ffc.ready();
 }
 
 export default FailureModeFindFormController;

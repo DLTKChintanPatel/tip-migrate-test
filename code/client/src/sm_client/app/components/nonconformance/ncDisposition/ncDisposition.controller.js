@@ -1,4 +1,4 @@
-// LINT_TAG 2274BDDCFF8EAA4884E75B49E9A20DB766B12E88CACACFB064B64F14C5EDB7C8
+// LINT_TAG 756F220379C22087EC6134E6717D58BE3CD0F122F66BCDA6164C3102EB14D757
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2939,8 +2939,10 @@ class ncDispositionController extends NonconformanceController {
     }
 
     navigateToChildNc() {
-        if (this.ncLineItem.childDocNcsn) {
+        if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
             this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
+        } else if (this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
         }
     }
 
@@ -5014,8 +5016,8 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         // this.saveData(false, false);
                         let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
-                        if ((!super.getGoingToState().includes("app.nonconformance")
-                                || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        if (((!super.getGoingToState().includes("app.nonconformance") && !super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance"))
+                                || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenclist"))
                             && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;

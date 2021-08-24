@@ -1,4 +1,4 @@
-// LINT_TAG B1D3E494B1E64D267950AC9F78D7D43FCF71C58E47D343A6F1456A8196C06836
+// LINT_TAG EA1681FE61866C8E62BDB12A0D61909B85F68AB5D3616F3C0D35DA12D2B38AC6
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -155,6 +155,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "usedIn1916Samp":     'F',
                 "snPattern":          '',
                 "customerNumber":     this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
+                "inspRequired":       'T',
                 "businessUnit":       this.userData.businessUnit
             },
             "trace": {
@@ -167,6 +168,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             }
         };
         this.domain.recordNew = true;
+        this.valueChanged();
     }
 
     initializeUILayout() {
@@ -197,7 +199,6 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     enableDisableFields() {
-
         //The RI Maintenance screen fields should not be disabled.
         //This is used for supervisor override and correction.
         /*
@@ -208,6 +209,9 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         this.setElementState('wdsProject', this.domain.riSetup.lockProjectFld);
         this.setElementState('contract', this.domain.riSetup.lockContractFld);
         */
+
+        //TWJ-5875 -- inspection required needs to be set to read only on status C
+        this.lookUpUIElementById['inspRequired'].isReadOnly = this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C" ? true : false;
     }
 
     activateTypeCodeSetup() {
@@ -2011,13 +2015,13 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "uicheckbox",
                 "displayLabelID":          "INSPECTION_REQUIRED",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              this.domain.isFieldsReadOnly,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               255,
                 "bindValue":               "inspRequired",
-                "ngChangeEventName":       "valueChanged",
+                "ngChangeEventName":       "inspectionRequiredChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2025,6 +2029,15 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isValidationIconVisible": false,
             },
         ];
+    }
+
+    inspectionRequiredChanged() {
+        if (this.domain.modifiedRiIdentRec.riRecord.inspStatus == 'S') {
+            this.domain.modifiedRiIdentRec.riRecord.inspRequired = "F";
+            this.messageDialogBoxService.show(this.getVariMessage('SETTING_INSPECTION_REQUIRED_PREVENT_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.valueChanged();
+        }
     }
 
     supplierEditUpdated() {

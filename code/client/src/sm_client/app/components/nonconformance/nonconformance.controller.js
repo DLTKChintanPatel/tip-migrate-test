@@ -1,4 +1,4 @@
-// LINT_TAG 2E8C6D6577DA24D35864E7154682F98B9951669BCF2B79F52A9E3DFF02DE8096
+// LINT_TAG B9AB05CEF17011D6221DF97F7239A1D13DA8B03378916F7466DF9AF6AA4E18B2
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -2166,7 +2166,12 @@ class NonconformanceController extends ComponentController {
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     //let stateToGo = 'app.nonconformance.ncidentification';
-                    let stateToGo = 'app.nonconformance.ncdisposition';
+                    let stateToGo = null;
+                    if (!this.domain.isShopFloorNc) {
+                        stateToGo = 'app.nonconformance.ncdisposition';
+                    } else {
+                        stateToGo = 'app.shopfloorexecution.sfenonconformance.sfencdisposition';
+                    }
                     this.$state.go(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
