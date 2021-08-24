@@ -1,4 +1,4 @@
-// LINT_TAG 63A8B3A3CC294FF62C4D36BAB359AE46DD17E10295CD910C7D81DF4A64503E6E
+// LINT_TAG FF21216AAE035B4970113F5326FA0DCBE159377ACE1EE901678DB071ACB1A701
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -164,7 +164,10 @@ public class NotificationTemplateService {
     private NcTypeDAO ncTypeDAO;
 
     @Autowired
-    MemoService memoService;
+    private MemoService memoService;
+
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -3690,7 +3693,7 @@ public class NotificationTemplateService {
             rtype = "G";
         } else {
             AcIds acIds = businessUnitDAO.getAcIds(session, recipientId);
-            if (shouldAcIdReceiveEmail(acIds, "T")) {
+            if (!isNull(acIds) && shouldAcIdReceiveEmail(acIds, !isNull(approvalGroupService.getLoginIdToNotify(session, moduleName, recipientId)) ? "T" : "F")) {
                 if (forCC) {
                     ccLogins.add(recipientId);
                 } else {
