@@ -1,4 +1,4 @@
-// LINT_TAG 369562AF5E6CF0523A077F2A6C93CEA7112B0C9227FA33C0E68542673380D20E
+// LINT_TAG D37F7DBAEE70B59947D5F4B179FEE70D46553ED066A2C7455320A131722C701A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -708,11 +708,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     response = processSubAgentWoPicklist(agentInfo, logId, logs);
                 }
 
-                // WO Routing
+                // Call Operation Agent
+                // process Operations SubAgent
+                processSubAgentOperations(agentInfo, logId, logs);
+
+                // WO Routing // this is WOOperation Subagent
                 if(isNull(subAgentWorkOrder)) {
                     processSubAgentWoRouting(agentInfo, logId, logs);
                 }
-                // WO Operations
+                // WO Operations // Remove this
                 if(isNull(subAgentWorkOrder)) {
                     processSubAgentWoOperations(agentInfo, logId, logs);
                 }
@@ -1405,6 +1409,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrderOperationSteps.setStepOrderDesc(Objects.toString(queryResult[15], null));
         stgWorkOrderOperationSteps.setLaunchExternalType("N");
         stgWorkOrderOperationSteps.setAltOperation("N");
+        stgWorkOrderOperationSteps.setOperationHours((BigDecimal) queryResult[12]);
 
     }
 
