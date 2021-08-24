@@ -1,4 +1,4 @@
-// LINT_TAG 269518D430B131C2A2A23807CD1FC650C04FADC870AA1FD4A9B4A6CC51B3DB90
+// LINT_TAG 8895DB94E6386BE103DF32247EEC2C58B0D96A4E8C53BC6F7E631AD3CA6DD2BD
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
+import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 
 import java.util.HashMap;
 import java.util.List;
@@ -115,6 +116,7 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<NcTypeMigrationDTO>> ncTypeMap = new HashMap<>();
     private Map<String, RecordAndStatus<GSetupDTO>> gSetupTypeMap = new HashMap<>();
     private Map<String, RecordAndStatus<TmSetup>> tmParameterMap = new HashMap<>();
+    private Map<String, RecordAndStatus<SaveImSetupRequestDTO>> tcmParameterMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -610,5 +612,13 @@ public class RecordMapForImport {
 
     public void setTmParameterMap(Map<String, RecordAndStatus<TmSetup>> tmParameterMap) {
         this.tmParameterMap = tmParameterMap;
+    }
+
+    public Map<String, RecordAndStatus<SaveImSetupRequestDTO>> getTcmParameterMap() {
+        return tcmParameterMap;
+    }
+
+    public void setTcmParameterMap(Map<String, RecordAndStatus<SaveImSetupRequestDTO>> tcmParameterMap) {
+        this.tcmParameterMap = tcmParameterMap;
     }
 }

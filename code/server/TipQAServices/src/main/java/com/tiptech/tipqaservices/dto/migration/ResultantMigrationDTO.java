@@ -1,4 +1,4 @@
-// LINT_TAG 675F48C02C7A8D77E15FCF5848470CF1184B63B9DD46D85A9E6EE346FA4C135A
+// LINT_TAG B383847CB9A7412804FE2A256D0789021386135B63A7CCFB4ABF68A2CB99EB7E
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
+import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -120,6 +121,7 @@ public class ResultantMigrationDTO {
     private List<NcTypeMigrationDTO> ncTypeList = new ArrayList<>();
     private GSetupDTO acParameters;
     private TmSetup tmParameters;
+    private SaveImSetupRequestDTO tcmParameters;
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -631,5 +633,13 @@ public class ResultantMigrationDTO {
 
     public void setTmParameters(TmSetup tmParameters) {
         this.tmParameters = tmParameters;
+    }
+
+    public SaveImSetupRequestDTO getTcmParameters() {
+        return tcmParameters;
+    }
+
+    public void setTcmParameters(SaveImSetupRequestDTO tcmParameters) {
+        this.tcmParameters = tcmParameters;
     }
 }
