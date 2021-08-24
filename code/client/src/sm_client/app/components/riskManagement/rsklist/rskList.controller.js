@@ -227,6 +227,7 @@ class RskListController extends RiskManagementController {
                 this.domain.currentRskRecordIndex = this.domain.currentGridResults.indexOf( source );
                 this.domain.selectedRskListRow = this.domain.currentGridResults[this.domain.currentRskRecordIndex];
                 this.setRskDataInScreen(data);
+                this.getPotentialAreasOfImpactList();
                 this.navigateToIdentification();
             }
         } );
