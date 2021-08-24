@@ -1,4 +1,4 @@
-// LINT_TAG D6147BB59DB9BC179C130E4F3812E4B8C6DD71654429CA807D35B8E3953E98BB
+// LINT_TAG 235A38C926902A072F820197CBC1A35EB5978AF758854714667241C3533B3510
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1730,7 +1730,7 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("Task Assigned To"),
                     sanitizeString(""));
             text = text.replace(generateKeyForFields("Task Assigned to Details"),
-                    getLoginIdDetailsString(""));
+                    sanitizeString(""));
         }
 
 
