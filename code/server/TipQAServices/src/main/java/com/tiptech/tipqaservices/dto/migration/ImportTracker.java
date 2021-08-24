@@ -1,5 +1,7 @@
-// LINT_TAG F57168BD5D0271417EB84C1CB3F126B590A01AD874ABB4C58B056729FE62F45A
+// LINT_TAG 70C69BE082FF005D659C4A9B284E808C42D79AAD623C9631938FF5D3168BEEBD
 package com.tiptech.tipqaservices.dto.migration;
+
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -23,6 +25,7 @@ public class ImportTracker {
     }
 
     private String temporaryExtractDirPath;
+    private Map<String, FindFormLoginIdDTO> loginIdMap = new HashMap<>();
     private Map<Long, Long> elementExportIdToImportId = new HashMap<>();
     private Set<String> importedNodeSet = new HashSet<>();
     private RecordMapForImport recordMapForImport = new RecordMapForImport();
@@ -109,5 +112,13 @@ public class ImportTracker {
 
     public void setElementExportIdToImportId(Map<Long, Long> elementExportIdToImportId) {
         this.elementExportIdToImportId = elementExportIdToImportId;
+    }
+
+    public Map<String, FindFormLoginIdDTO> getLoginIdMap() {
+        return loginIdMap;
+    }
+
+    public void setLoginIdMap(Map<String, FindFormLoginIdDTO> loginIdMap) {
+        this.loginIdMap = loginIdMap;
     }
 }

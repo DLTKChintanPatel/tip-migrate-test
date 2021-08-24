@@ -1,4 +1,4 @@
-// LINT_TAG 87216EF6F521837822687C408953CC10DDFBFBCA816B25A65D45B6A8477642F0
+// LINT_TAG D911C703B006E5B3C58F841663A350040930693D32F6A3889A36997567A68412
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,15 +17,11 @@ import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
+import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateForNcTypeDTO;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -37,6 +33,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -46,6 +43,14 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -620,6 +625,10 @@ public class NcTypeDAO extends BaseDAO {
     }
     
     public NcTypeExtDTO saveOrUpdateNcType(Session session, NcTypeExtDTO nctype, boolean isNew) throws Exception {
+
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
 
         NcType saveNcType = null;
         NcTypeExt ncExt = null;
@@ -1374,5 +1383,59 @@ public class NcTypeDAO extends BaseDAO {
         List<NcType> response = session.createQuery(criteria).getResultList();
         
         return response;
+    }
+
+    public <T> List<T> getNcTypeRelData(List<String> businessUnitList, List<String> fieldValueList, String fieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, fieldName, fieldValueList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
+    }
+
+    public Map<String, RecordIdentityInfo> getNcTypeHistIdentityInfo(List<String> ncTypes, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT MAX(TYPE_REV) AS MAXREV, TYPE_CODE, BUSINESS_UNIT FROM NC_TYPE_HIST WHERE TYPE_CODE IN :ncTypes AND BUSINESS_UNIT IN :businessUnitList GROUP BY TYPE_CODE, BUSINESS_UNIT");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.addScalar("TYPE_CODE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.setParameterList("ncTypes", ncTypes);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for (Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L: (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+
+    public <T> void deleteNcTypeRelations(List<String> businessUnitList, String ncType, String typeField, Class<T> className) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, typeField, ncType));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+            List<T> relations = queryList(className, conditions, session);
+            if (relations != null && !relations.isEmpty()) {
+                for (T record: relations) {
+                    session.delete(record);
+                }
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            ex.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 }

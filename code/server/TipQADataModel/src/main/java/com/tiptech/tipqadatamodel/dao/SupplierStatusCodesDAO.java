@@ -1,4 +1,4 @@
-// LINT_TAG C226E8B0D8B2AB003902B5587B615934B823FBFCB65DB458020DEC76E63F7F0
+// LINT_TAG EC53320857735BB1D23F26FA51891B7017302E0C8846FFD0EC2345934761480D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,12 +15,8 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
-import org.apache.logging.log4j.LogManager;
 import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -31,6 +27,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
 
 @Repository(value = "SupplierStatusCodesDAO")
 @Transactional
@@ -319,5 +320,12 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         hist.setSrStatChangeHistPk(0);
         hist.setRStatus("A");
         return hist;
+    }
+
+    public List<SrValidStatus> getSupplierStatusList(List<String> supplierStatusList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "supplierStatus", supplierStatusList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(SrValidStatus.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 954C55E3631C8F49F61E221C12C9026D41672B855D328058949D613E4DE4F982
+// LINT_TAG F00A297D922D5CC2F17829B2A8BAEEE948AE642FE95C5FCE29E221162FCD4A20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -194,6 +194,18 @@ public final class FileUtils {
             return Arrays.asList(objects);
         }
         return new ArrayList<>();
+    }
+
+    public static <T> T readObjFromFile(String directory, String fileName, Class<T> className) throws IOException, ClassNotFoundException {
+        File file = new File(directory + File.separator + fileName);
+        if(file.exists()) {
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,false);
+            Class<T> objClass = (Class<T>) Class.forName(className.getName());
+            T object = mapper.readValue(file, objClass);
+            return object;
+        }
+        return null;
     }
 
     public static void unzip(MultipartFile file, String destDirectory) throws IOException {

@@ -1,4 +1,4 @@
-// LINT_TAG 224CD13193710F9C201C63605E6B09A60922216813D633987F16625A496295C0
+// LINT_TAG A307236D8374DD15CA8CC2518ACF583D561847D0B4AF6DA39741BDA15DA7DAA0
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -88,7 +88,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
     ApqTypeDAO apqTypeDAO;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> apqTypes, List<String> businessUnitList) throws SQLException {
-        Set<String> newApqTypes = apqTypes.stream().filter(apqType -> !exportTracker.getApqTypeSet().contains(apqType)).collect(Collectors.toSet());
+        Set<String> newApqTypes = apqTypes.stream().filter(apqType -> !exportTracker.getApqTypeSet().contains(apqType) && !isNull(apqType)).collect(Collectors.toSet());
         if (!newApqTypes.isEmpty()) {
             try {
                 List<String> newApqTypeList = new ArrayList<>(newApqTypes);
@@ -296,9 +296,9 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         saveOrUpdateApqType(apqType, apqTypeMigration.getApqTypeCommentText(), currentDate, existingApqTypes, importTracker, operationType);
 
         // Delete existing relations
-        apqTypeDAO.deleteApprovalGroupRelations(apqType.getType(), apqType.getBusinessUnit());
-        apqTypeDAO.deleteTaskPlanTemplateRelations(apqType.getType(), apqType.getBusinessUnit());
-        apqTypeDAO.deleteProcessReportRelations(apqType.getType(), apqType.getBusinessUnit());
+        apqTypeDAO.deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqApprovals.class);
+        apqTypeDAO.deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqTaskPlanTmplt.class);
+        apqTypeDAO.deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqTypeRptTypeRel.class);
 
         // Approval Group Relations
         saveApprovalGroupRelations(apqType, apqTypeMigration.getApqApprovals(), currentDate, importTracker);

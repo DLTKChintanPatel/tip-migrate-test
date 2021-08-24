@@ -1,4 +1,4 @@
-// LINT_TAG C97C14940928C21ADEDB2309EE28D4956460323908C3F06C2307BCEE006CA3E7
+// LINT_TAG 63B2C3F902E17BA423C53BAEB6E0F82FF06342288B374F314A27DD881AA1408F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
@@ -75,6 +76,7 @@ import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -4102,5 +4104,68 @@ public class AuditDAO extends BaseDAO{
         } else {
             sql.append(" AND ss2.SITE_CODE = :defaultSiteCode )) \n");
         }
+    }
+
+    public List<AmType> getAmTypeList(List<String> auditTypeCodes, List<String> businessUnits, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "auditTypeCode", auditTypeCodes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        List<AmType> amTypeList = queryList(AmType.class, conditions);
+        for (AmType amType : amTypeList) {
+            if (amType.getAmTypeExt() == null) {
+                AmTypeExt ext = new AmTypeExt();
+                PropertyHelper.copyProperties(amType, ext);
+                amType.setAmTypeExt(ext);
+            }
+        }
+        return amTypeList;
+    }
+
+    public List<AmTypeCaTypeRel> getAmTypeToCaTypeList(List<String> auditTypeCodes, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "amType", auditTypeCodes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return queryList(AmTypeCaTypeRel.class, conditions);
+    }
+
+    public Map<String, RecordIdentityInfo> getAmTypeHistIdentityInfo(List<String> amTypes, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT MAX(TYPE_REV) AS MAXREV, AUDIT_TYPE_CODE, BUSINESS_UNIT, MAX(AM_TYPE_KEY) AS TYPEKEY FROM AM_TYPE WHERE AUDIT_TYPE_CODE IN :amTypes AND BUSINESS_UNIT IN :businessUnitList GROUP BY AUDIT_TYPE_CODE, BUSINESS_UNIT");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.addScalar("AUDIT_TYPE_CODE", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.addScalar("TYPEKEY", StandardBasicTypes.LONG);
+        query.setParameterList("amTypes", amTypes);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for(Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L: (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            identityInfo.setTypeKey(element[3] == null ? 0L : (Long)element[3]);
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+
+    public void deleteAmTypeCaTypeRels(String amType, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" DELETE \n");
+        sql.append(" FROM \n");
+        sql.append(" 	AM_TYPE_CA_TYPE_REL \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	AM_TYPE = :amType \n");
+        sql.append(" 	AND BUSINESS_UNIT IN :businessUnitList \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("amType", amType);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.executeUpdate();
     }
 }

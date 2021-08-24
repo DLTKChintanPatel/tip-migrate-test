@@ -1,4 +1,4 @@
-// LINT_TAG A159E8C4943E4FA7D3AAC0E3ED760F68CF4E1A9BF88BFDF4173B6FB0406B376F
+// LINT_TAG 487CB5B63FC2C134866EC7F68DBBAC89E277AD821C68A4BA8958A01A46F3E966
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -49,6 +49,12 @@ public class ChProcessReport  extends DomainBase {
      private Long pageFooterMtsn;
      private String addPageHeader;
      private String addPageFooter;
+
+     // Non-DB Fields
+     private String introductionMtsnText;
+     private String closingMtsnText;
+     private String pageHeaderMtsnText;
+     private String pageFooterMtsnText;
 
     public ChProcessReport() {
     }
@@ -398,9 +404,37 @@ public class ChProcessReport  extends DomainBase {
         this.addPageFooter = addPageFooter;
     }
 
+    public String getIntroductionMtsnText() {
+        return introductionMtsnText;
+    }
 
+    public void setIntroductionMtsnText(String introductionMtsnText) {
+        this.introductionMtsnText = introductionMtsnText;
+    }
 
+    public String getClosingMtsnText() {
+        return closingMtsnText;
+    }
 
+    public void setClosingMtsnText(String closingMtsnText) {
+        this.closingMtsnText = closingMtsnText;
+    }
+
+    public String getPageHeaderMtsnText() {
+        return pageHeaderMtsnText;
+    }
+
+    public void setPageHeaderMtsnText(String pageHeaderMtsnText) {
+        this.pageHeaderMtsnText = pageHeaderMtsnText;
+    }
+
+    public String getPageFooterMtsnText() {
+        return pageFooterMtsnText;
+    }
+
+    public void setPageFooterMtsnText(String pageFooterMtsnText) {
+        this.pageFooterMtsnText = pageFooterMtsnText;
+    }
 }
 
 

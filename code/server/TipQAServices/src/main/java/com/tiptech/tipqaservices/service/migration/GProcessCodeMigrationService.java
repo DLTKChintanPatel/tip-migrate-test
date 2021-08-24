@@ -1,4 +1,4 @@
-// LINT_TAG 2CC3BB49B7502FD406D8E57D86F6FA42EB30E80E07927A33D43DDFA54293A26
+// LINT_TAG 3FD46F91815910C9EDC3D29E7AD2C030D33C3870399CC9F62467CD2D3AACF161
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -55,7 +55,7 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredProcessCodes), ex);
-                success = false;
+                throw ex;
             }
         }
         return success;
