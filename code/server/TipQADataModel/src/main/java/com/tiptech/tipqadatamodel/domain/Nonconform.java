@@ -1,11 +1,10 @@
-// LINT_TAG 1E37B213A41A4F97687849A69F7B6412108E80E395C690516144A4C308CFE606
+// LINT_TAG 899E0B821196C966A5910FD18BB4418CEDEE71769A0E47F629F60CB2ECAC08CB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.deser.std.JsonNodeDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -40,7 +39,7 @@ public class Nonconform  extends DomainBase {
      private BigDecimal ncLotQty;
      private BigDecimal ncQtyInsp;
     @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonNodeDeserializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
      private Date ncDateCreat;
      private String ncPo;
      private Long ncLn;

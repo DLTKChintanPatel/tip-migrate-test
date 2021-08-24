@@ -1,4 +1,4 @@
-// LINT_TAG FC305176AFD08945EED7B77175F48B74FBA4373E666F7BE710E00EA289E91A90
+// LINT_TAG 792E5005F170692961C434BE4DA24AFD5CC04D3F8DE8383A068D8329142ACEA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -124,7 +124,7 @@ public class AuditReportService {
         relationData = auditDAO.AmTypesForCaRelation(request, businessUnits);
         for(AmToCaRelationDTO temp : relationData){
             List<Correct> caList = auditDAO.getCaForAmRelation(temp.getAmsn(), request.getPartNumber(), businessUnits);
-            timeZoneConvertService.convertTimeZoneForCorrect(caList, request.getBusinessUnit());
+            timeZoneConvertService.convertTimeZoneForCorrect(caList);
             temp.setCaList(caList);
         }
         return relationData;
@@ -207,7 +207,7 @@ public class AuditReportService {
                 auditCompletionAmsnReport addAmsnGroup = new auditCompletionAmsnReport();
                 addAmsnGroup.setAmsn(tempAmsn);
                 List<AmCompletionReportDTO> auditList = auditDAO.auditCompletionReport(request, tempGroup.getGroupBy(), businessUnits, userInfo.getLoginId(), tempAmsn);
-                timeZoneConvertService.convertTimeZoneForAmCompletionReportDTO(auditList.get(0), request.getBusinessUnit());
+                timeZoneConvertService.convertTimeZoneForAmCompletionReportDTO(auditList.get(0));
                 addAmsnGroup.setDateScheduled(auditList.get(0).getScheduledDate());
                 addAmsnGroup.setDateStarted(auditList.get(0).getDateStarted());
                 addAmsnGroup.setDateCompleted(auditList.get(0).getDateCompleted());
@@ -407,7 +407,7 @@ public class AuditReportService {
         GBusinessUnit buInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId(), buInfo);
         for (auditScheduleDataDTO item : response) {
-            timeZoneConvertService.convertTimeZoneForAuditScheduleDataDTO(item, req.getBusinessUnit());
+            timeZoneConvertService.convertTimeZoneForAuditScheduleDataDTO(item);
         }
         return response;
     }
@@ -491,7 +491,7 @@ public class AuditReportService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response = auditDAO.auditScheduleCalendarReport(req, businessUnits, userInfo.getLoginId());
         for (auditScheduleCalendarDataDTO item : response) {
-            timeZoneConvertService.convertTimeZoneForAuditScheduleCalendarDataDTO(item, req.getBusinessUnit());
+            timeZoneConvertService.convertTimeZoneForAuditScheduleCalendarDataDTO(item);
         }
         return response;
     }

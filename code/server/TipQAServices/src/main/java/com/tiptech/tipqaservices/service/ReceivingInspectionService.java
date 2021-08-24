@@ -1,4 +1,4 @@
-// LINT_TAG 7E961531AB6862FDA997AF1D7C8D5A6EC3193E1A7718DEC5EE4FE3FB6682C433
+// LINT_TAG 67B1378BC3BDA589D068A2C44990670FBFC1D78F6B3C71DEC13D515EB2815FAF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -9990,7 +9990,7 @@ public class ReceivingInspectionService {
             fillAssociatedNcSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord);
             fillRiTransactionSectionOfLotCertiLetterReport(riLotCertificationLetter, riRecord);
         }
-        timeZoneConvertService.convertTimeZoneForRiLotCertification(riLotCertificationLetter, request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForRiLotCertification(riLotCertificationLetter);
         List<RiLotCertificationLetterReportResponseDTO> riLotCertificationLetterList = new ArrayList<>();
         riLotCertificationLetterList.add(riLotCertificationLetter);
 

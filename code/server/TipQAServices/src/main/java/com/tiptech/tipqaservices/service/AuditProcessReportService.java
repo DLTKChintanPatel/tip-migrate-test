@@ -1,4 +1,4 @@
-// LINT_TAG 153747421D90C6831A76BA949A05D58B9ECB75400D369A079F06CAFAAA2A285B
+// LINT_TAG 70947FC030464245DCA041771598890DFC583E813243FE5F663CC9A8F6DFA23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,7 +123,7 @@ public class AuditProcessReportService {
         long start = System.currentTimeMillis();
         ReportResponseDTO response = new ReportResponseDTO();
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
-        timeZoneConvertService.convertTimeZoneForAmRecord(amRecord, request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForAmRecord(amRecord);
         String webAppContextPath = context.getRealPath("");
         webAppContextPath = webAppContextPath + File.separator+"WEB-INF"+ File.separator+"reports"+File.separator+"amProcessReport"+File.separator + "amProcessReport.properties";
         Map<String,String> languageMap = getAuditProcessReportProperties(webAppContextPath);
@@ -280,12 +280,12 @@ public class AuditProcessReportService {
         requestForCriteria.setLockRecord(false);
         SavedCriteriaListResponseDTO responseForCriteria = new SavedCriteriaListResponseDTO();
         responseForCriteria = auditService.getCriteria(requestForCriteria);
-        timeZoneConvertService.convertTimeZoneForAmRecordAndDescriptionDTO(responseForCriteria.getAuditRecord(), amRecord.getBusinessUnit());
-        timeZoneConvertService.convertTimeZoneForAmType(responseForCriteria.getAmType(), amRecord.getBusinessUnit());
-        timeZoneConvertService.convertTimeZoneForCorrect(responseForCriteria.getCaRecordsList(), amRecord.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForAmRecordAndDescriptionDTO(responseForCriteria.getAuditRecord());
+        timeZoneConvertService.convertTimeZoneForAmType(responseForCriteria.getAmType());
+        timeZoneConvertService.convertTimeZoneForCorrect(responseForCriteria.getCaRecordsList());
 
         for( CriteriaDetailsResponseDTO criteria: responseForCriteria.getCriteriaDetailsResponseListDTO()){
-            timeZoneConvertService.convertTimeZoneForAmResult(criteria.getAmResult(), amRecord.getBusinessUnit());
+            timeZoneConvertService.convertTimeZoneForAmResult(criteria.getAmResult());
             CriteriaDetailReportDTO criteriaDetailReportRow =  new CriteriaDetailReportDTO();
             if(criteria.getInstMtsn() != 0){
                 MemoRequestDTO memoRequest = new MemoRequestDTO();
@@ -429,7 +429,7 @@ public class AuditProcessReportService {
         List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         procCodeTabDataList = auditService.loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
         for( AmAuditToProcTabDTO processCodeRecord : procCodeTabDataList){
-            timeZoneConvertService.convertTimeZoneForAmAuditToProcTabDTO(processCodeRecord, amRecord.getBusinessUnit());
+            timeZoneConvertService.convertTimeZoneForAmAuditToProcTabDTO(processCodeRecord);
             processCodeList.add(processCodeRecord);
         }
     }
@@ -439,7 +439,7 @@ public class AuditProcessReportService {
         List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         commCodeTabDataList = auditService.loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
         for( AmAuditToCommCodeTabDTO commCodeRecord : commCodeTabDataList){
-            timeZoneConvertService.convertTimeZoneForAmAuditToCommCodeTabDTO(commCodeRecord, amRecord.getBusinessUnit());
+            timeZoneConvertService.convertTimeZoneForAmAuditToCommCodeTabDTO(commCodeRecord);
             commodityCodeList.add(commCodeRecord);
         }
     }
@@ -449,7 +449,7 @@ public class AuditProcessReportService {
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         pgrpTabDataList = auditService.loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
         for( AmAuditToPgrpTabDTO partGroupRecord : pgrpTabDataList){
-            timeZoneConvertService.convertTimeZoneForAmAuditToPgrpTabDTO(partGroupRecord, amRecord.getBusinessUnit());
+            timeZoneConvertService.convertTimeZoneForAmAuditToPgrpTabDTO(partGroupRecord);
             partGroupList.add(partGroupRecord);
         }
     }
@@ -459,7 +459,7 @@ public class AuditProcessReportService {
         List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         partNumTabDataList = auditService.loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
         for( AmAuditToPartNumTabDTO partNumberRecord : partNumTabDataList){
-            timeZoneConvertService.convertTimeZoneForAmAuditToPartNumTabDTO(partNumberRecord, amRecord.getBusinessUnit());
+            timeZoneConvertService.convertTimeZoneForAmAuditToPartNumTabDTO(partNumberRecord);
             partNumberList.add(partNumberRecord);
         }
     }

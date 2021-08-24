@@ -1,4 +1,4 @@
-// LINT_TAG F0ABD822A172096798D93E12AB15958C10E7BD882685879B7314585EB47697FD
+// LINT_TAG 354B3663F929AAA63C5DDE4FBF0F64618069DF0BFD2E1EBC553640E7B776BFE7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -136,6 +136,7 @@ import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -280,6 +281,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private SpecInstructionService specInstructionService;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -3773,6 +3777,7 @@ public class ManufacturingPlanService {
             }
             routeData.setRoutingStep(new JRBeanCollectionDataSource(routeOpStepData));
             fillManufacturingPlanGenericApprovalData(routeData, request, routeCode, attachmentList);
+            routeData.setDateModified(dateUtils.convertToBuTimeZone(routeData.getDateModified(), userInfo.getTimeZoneInfo().getTimeZone()));
             routeDataSource = reportService.convertSingleObjectToJRBeanCollection(routeData);
         }
         return routeDataSource;
@@ -3976,6 +3981,7 @@ public class ManufacturingPlanService {
         if(!request.getPrintOpCodeDetail()) {
             return null;
         }
+        String buTimeZoneInfo = userInfo.getTimeZoneInfo().getTimeZone();
         List<MfgOperationCodeForReportDTO> operationCodeData = getOperationCodeDataForReport(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         if(request.getIsWasReport()) {
             operationCodeData = mergeOldPlanRevisionDataWithCurrentOperation(request, operationCodeData,businessUnits);
@@ -3986,6 +3992,7 @@ public class ManufacturingPlanService {
 
         if (!isNull(operationCodeData) && operationCodeData.size() > 0) {
             for (MfgOperationCodeForReportDTO operationCode: operationCodeData) {
+                operationCode.setDateModified(dateUtils.convertToBuTimeZone(operationCode.getDateModified(), buTimeZoneInfo));
                 operationCode.convertOperationMethodKeyToValue();
             }
             response = new JRBeanCollectionDataSource(operationCodeData);
@@ -4012,7 +4019,7 @@ public class ManufacturingPlanService {
         }
     }
     
-    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) throws SQLException {
+    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) throws Exception {
         JRBeanCollectionDataSource response = null;
         if(!request.getPrintSpecificInsDetail()) {
             return null;
@@ -4020,7 +4027,9 @@ public class ManufacturingPlanService {
         List<SnSpecInstructionsReportDTO> specificInstructionData = new ArrayList<>();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
         List<SnSpecInstructions> specificInstructionList = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits, true, snSetup.getSubstWorkOrder());
+        timeZoneConvertService.convertTimeZoneForSpecInstruction(specificInstructionList);
         Collections.sort(specificInstructionList, SnSpecInstructions.snSpecInstrucComparatorByStepSubStep);
+
         if (!request.getIsWasReport()) {
             specificInstructionData = populateSpecificInstructionDTO(specificInstructionList, null, false);
         } else if(request.getPlanRevision() > 1){
@@ -4169,8 +4178,10 @@ public class ManufacturingPlanService {
     
     private JRBeanCollectionDataSource fillManufacturingPlanSummaryChangeData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) {
         List <GManufacturingChangeRecord> summaryChangeData = manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnits, null);
+        String buTimeZoneId = userInfo.getTimeZoneInfo().getTimeZone();
         if (!isNull(summaryChangeData) && summaryChangeData.size() > 0) {
             for (GManufacturingChangeRecord summaryChangeRecord: summaryChangeData) {
+                summaryChangeRecord.setDateModified(dateUtils.convertToBuTimeZone(summaryChangeRecord.getDateModified(), buTimeZoneId));
                 summaryChangeRecord.convertChangeEventKeyToValue();
             }
         }

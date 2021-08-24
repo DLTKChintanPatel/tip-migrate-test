@@ -1,4 +1,4 @@
-// LINT_TAG BFF0DE2324DF4EB1ACB57382EDE07BEB8EF27E2F6CDEDE0CF4A5CFA9C297B4E5
+// LINT_TAG C3D32CD27598313B8C8D197F8862A4F97FC12EF27772DF7803DD40C3266554A8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -97,8 +97,8 @@ public class Correct  extends DomainBase {
      @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateModified;
      private String flwWhoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date flwDateModified;
      @JsonSerialize(using=UTCDateSerializer.class)
      @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -141,8 +141,8 @@ public class Correct  extends DomainBase {
      private String caModelNumber;
      private String workCenter;
      private String fracasIdentifier;
-     @JsonSerialize(using=UTCDateSerializer.class)
-     @JsonDeserialize(using=UTCDateDeserializer.class)
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateResponseReceived;
      private String isIdentPopupRevised;
      private String isFollowupPopupRevised;

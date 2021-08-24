@@ -1,4 +1,4 @@
-// LINT_TAG E7E963D2A10E1F9336F72E9501F724072D315016F9DDB104DA3F0B0278B3DDB0
+// LINT_TAG 5476B1618BA216F40FCE601AC51E5AD1CA775E09E086DB1229AA1D414DBA14B8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -61,8 +61,8 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private String wdsProject;
      private BigDecimal purchPrice;
      private String inspPriority;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date shelfLifeExpire;
      private Long timeSpent;
      private String partGroup;
@@ -76,8 +76,8 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private String fromHost;
      private BigDecimal origLotQty;
      private Long srcsn;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date srcDateInserted;
      private String inspStatus;
      private String inspOrigin;
@@ -90,8 +90,8 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private String serializedDateCd;
      private String startedBy;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateModified;
      private String reinspect;
      private String usedInZ14Samp;

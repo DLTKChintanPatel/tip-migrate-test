@@ -1,4 +1,4 @@
-// LINT_TAG 9D822A12AAECED5152A95E93542B6DBD41AF64918C0E616D7B7B16FB4816C357
+// LINT_TAG 4FE619370A4438117DAF518DF1CC4A3EC171345A1C2270790CA5DB1B96997F5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -387,7 +387,7 @@ public class GtReportService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);
-        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(req.getBusinessUnit());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         gtsnRecord.setCompleteDate(dateUtils.convertToBuTimeZone(gtsnRecord.getCompleteDate(), buTimeZoneId));
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Certificate Of Calibration");
@@ -804,7 +804,7 @@ public class GtReportService {
     public ReportResponseDTO fillReprintReceiptsByEmployee(String compiledReportFilePath, GtReprintReceiptsRequestDTO request) throws JRException {
         List<GtReprintReceiptsByEmployeeDTO> reportList = gtReportsDAO.getReprintReceiptsByEmployee(request.getToolNum(), request.getLoginId(),
                 request.getGtype(), "O", request.getBusinessUnit());
-        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(request.getBusinessUnit());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         for (GtReprintReceiptsByEmployeeDTO rep : reportList) {
             if (rep.getToolUseOutMtsn() != null) {
                 String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getToolUseOutMtsn()), rep.getBusinessUnit()).getText();
@@ -834,7 +834,7 @@ public class GtReportService {
     public ReportResponseDTO fillReprintReceiptsByTransfer(String compiledReportFilePath, GtReprintReceiptsRequestDTO request) throws JRException {
         List<GtReprintReceiptsByTransferDTO> reportList = gtReportsDAO.getReprintReceiptsByTransfer(request.getToolNum(), request.getLoginId(),
                 request.getGtype(), "O", request.getBusinessUnit());
-        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(request.getBusinessUnit());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         for (GtReprintReceiptsByTransferDTO rep : reportList) {
             if (rep.getTransUseOutMtsn() != null) {
                 String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getTransUseOutMtsn()), rep.getBusinessUnit()).getText();
@@ -910,7 +910,7 @@ public class GtReportService {
         // Tool Number Identification Sub-Report
         List<GtMaster> identificationList = new ArrayList<>();
 
-        timeZoneConvertService.convertTimeZoneGTMaster(gtMaster, businessUnit);
+        timeZoneConvertService.convertTimeZoneGTMaster(gtMaster);
         identificationList.add(gtMaster);
         JRBeanCollectionDataSource identificationData = new JRBeanCollectionDataSource(identificationList);
         parameters.put("identificationData", identificationData);

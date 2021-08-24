@@ -1,4 +1,4 @@
-// LINT_TAG 1BB900D7AA43390BF0B3385D7C3889F850BE66BF8C1E7A14EBEA69B8FD8BD912
+// LINT_TAG DFB88FA4CBC4C43A55C812CC03A88A26507C845871C3F2E822CD272727214A4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -171,6 +171,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderInstDetailReportDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -346,6 +347,9 @@ public class WorkOrderService {
 
     @Autowired
     private CustomElementDAO customElementDao;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -2375,8 +2379,10 @@ public class WorkOrderService {
         for (WorkOrderTravelerDetailReportDTO detailReport : travelerList) {
             List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = workOrderDAO.getWOTInProcessInspectionDetailReport(workOrder,
                     businessUnit, detailReport.getStepOrder(), serialNumber);
+            timeZoneConvertService.convertTimeZoneForTravelerIPDto(procesInspectionList);
             List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList = workOrderDAO.getWOTTransactionSequencesDetailReport(workOrder,
                     businessUnit, detailReport.getStepOrder(), detailReport.getStepOrderSub(), serialNumber);
+            timeZoneConvertService.convertTimeZoneForTravelerTransaction(transactionSequencesList);
             detailReport.setTransactionSequencesList(transactionSequencesList);
             detailReport.setProcesInspectionList(procesInspectionList);
 

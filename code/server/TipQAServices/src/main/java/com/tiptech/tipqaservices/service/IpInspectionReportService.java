@@ -1,4 +1,4 @@
-// LINT_TAG 895770BE7859B4BB37E7351EBC814FA2B5E6D5A9DDE8C2BDEA297D4A332083E3
+// LINT_TAG 97ADF9FD0819DF4AD69813A455F6A9B050F2261DB4E595607546FD87229413B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -176,7 +176,7 @@ public class IpInspectionReportService {
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
         List<IpRecord> ipRecords = inspectionDAO.getIpRecords(ipSnList, buList);
-        timeZoneConvertService.convertTimeZoneForIpRecords(ipRecords, businessUnit);
+        timeZoneConvertService.convertTimeZoneForIpRecords(ipRecords);
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(ipRecords);
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("ItemDataSource", itemsJRBean);
@@ -226,7 +226,7 @@ public class IpInspectionReportService {
     private void fillDataSourceAndParametersForIpReport(IpReportRequestDTO request,
                                                         List<IPInspectRecord> ipRecordDataSource, Map parameters,
                                                         AttachmentManager attachMgr) throws Exception {
-        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(request.getBusinessUnit());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         IPInspectDetailRequestDTO requestDTO = new IPInspectDetailRequestDTO();
         requestDTO.setIpsn(request.getIpsn());
         requestDTO.setBusinessunit(request.getBusinessUnit());
@@ -245,6 +245,7 @@ public class IpInspectionReportService {
             IPInspectRecord ipRecord = ipRecordDetail.getIpRec();
             ipRecord.setDateCompleted(dateUtils.convertToBuTimeZone(ipRecord.getDateCompleted(), buTimeZoneId));
             ipRecord.setDateInsp(dateUtils.convertToBuTimeZone(ipRecord.getDateInsp(), buTimeZoneId));
+            ipRecord.setDateModified(dateUtils.convertToBuTimeZone(ipRecord.getDateModified(), buTimeZoneId));
             ipRecordDataSource.add(ipRecord);
 
             IpType ipType = ipRecordDetail.getIpTypeObj();
@@ -368,7 +369,7 @@ public class IpInspectionReportService {
             ipLotResultrecord.setQtyScrap(ipRecord.getQtyScrap());
             ipLotResultrecord.setQtyMrb(ipRecord.getQtyMrb());
             ipLotResultrecord.setDateCompleted(ipRecord.getDateCompleted());
-            ipLotResultrecord.setDateInsp(ipRecord.getDateInsp());
+            ipLotResultrecord.setDateInsp(dateUtils.convertToBuTimeZone(ipLotResultrecord.getDateInsp(), buTimeZoneId));
             ipLotResultrecord.setInspBy(ipRecord.getInspBy());
             ipLotResultrecord.setCountry(ipRecord.getCountry());
             ipLotResultrecord.setAdditionalChanges(ipRecord.getAdditionalChanges());

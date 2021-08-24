@@ -1,4 +1,4 @@
-// LINT_TAG 896EF2D1724B9100BA924C2B38451802AB4C2CC866085D776AD72F8711E95045
+// LINT_TAG 47F5CCD0C94ADC950EC64A554AB6844720EB3445A5E279CE9FF1063464D779F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1811,7 +1811,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTomeZoneID(request.getBusinessUnit());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         //ReceivingInspectionRecordReportDTO scheduleData = new ReceivingInspectionRecordReportDTO();
         scheduleData = fillRi(request);
         BigDecimal risn=null;
@@ -1819,6 +1819,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         Map parameters = new HashMap();
         if(!scheduleData.isEmpty())
         {
+         timeZoneConvertService.convertTimeZoneForRiRecordDTO(scheduleData);
          risn = scheduleData.get(0).getRisn();
          receiverNu = scheduleData.get(0).getReceiverNum();
         parameters.put("receiverNum", scheduleData.get(0).getReceiverNum());
@@ -2011,6 +2012,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         List<SrReceiver> srReceiverData = new ArrayList<>();
         srReceiverData= fillSrReceiver(request, receiverNu);
+        timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
         JRBeanCollectionDataSource srReceivertDataSource = new JRBeanCollectionDataSource(srReceiverData);
        
         byte companyLogoByteArray[] = userInfo.getReportHeaderImage();
@@ -2366,11 +2368,11 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
 
-    public ReportResponseDTO fillJasperReportForAllRi(Session session, ReceivingInspectionRecordRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public ReportResponseDTO fillJasperReportForAllRi(Session session, ReceivingInspectionRecordRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         /* Fetching All Ri Records */
         List<RiRecord> riRecords = getRiRecords(request.getRisnList(), businessUnitList);
-        timeZoneConvertService.convertTimeZoneForRiRecords(riRecords, request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForRiRecords(riRecords);
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riRecords);
