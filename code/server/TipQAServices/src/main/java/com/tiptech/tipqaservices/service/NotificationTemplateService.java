@@ -1,4 +1,4 @@
-// LINT_TAG 8C8362B62B4ACA6EFA4885821DFC861145C6D05F052072468004C6123BDC5F5F
+// LINT_TAG 606920DFD7E81F83CFB03EE4003A9677A55582BC89D3E0B8C6693B3DA4B08F94
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1724,8 +1724,7 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(""));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(""));
         }
-
-
+        
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("CORRECT.CA_WHO_RESP"), sanitizeString(caRecord.getCaWhoResp()));

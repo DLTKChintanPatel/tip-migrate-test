@@ -47,10 +47,15 @@ select
   end) as INSP_REQUIRED,
   cast(PO_NOTES.PO_HDR_TX as text) as PURCHASE_HEADER_TEXT,
   cast(PL_NOTES.PO_LN_TX as text) as PURCHASE_TEXT,
-  (case
-	when PO.S_PO_TYPE = 'P' then 'O'
-	when PO.S_PO_TYPE = 'R' then 'S'
-       when PO.S_PO_TYPE = 'G' then 'S'
+ (case
+ 	when PO.S_PO_TYPE = 'P' then 'O'  -- PURCHASE ORDER
+ 	when PO.S_PO_TYPE = 'G' then 'O'  -- GFM/GFE ORDER
+    when PO.S_PO_TYPE = 'B' then 'O'  -- BLANKET ORDER -- NOTE: RELEASE NUMBER =0 AS WELL
+    when PO.S_PO_TYPE = 'A' then 'O'  -- SUBCONTRACTOR AGREEMENT
+    when PO.S_PO_TYPE = 'S' then 'O'  -- SUBCONTRACTOR RETAINAGE PO
+    when PO.S_PO_TYPE = 'L' then 'S'  -- SUBCONTRACTOR AGREEMENT RELEASE -- NOTE: RELEASE NUMBER >0 AS WELL
+    when PO.S_PO_TYPE = 'R' then 'S'  -- RELEASE ORDER -- NOTE: RELEASE NUMBER >0 AS WELL
+    when PO.S_PO_TYPE = 'K' then 'S'  -- SUBCRONTRACTOR AGREEMENT BLANKET -- NOTE: RELEASE NUMBER =0 AS WELL
   end) as PURCHASE_TYPE,
   cast(null as varchar(40)) as CONTRACT_HEADER,
   cast(null as numeric(10,0)) as CONTRACT_LINE_ITEM,
