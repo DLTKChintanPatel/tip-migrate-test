@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.ActiveDirectoryAndDatabaseFieldMap;
+import com.tiptech.tipqadatamodel.domain.ActiveDirectoryConfigurationObj;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
@@ -113,6 +115,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapReqDTO;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
@@ -131,6 +135,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
+import com.tiptech.tipqaservices.service.activedirectory.ActiveDirectory;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -142,11 +147,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.ldap.core.AttributesMapper;
+import org.springframework.ldap.core.LdapTemplate;
+import org.springframework.ldap.core.support.LdapContextSource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpStatusCodeException;
 
 import javax.naming.NamingException;
+import javax.naming.directory.Attributes;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.net.UnknownHostException;
@@ -161,6 +170,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static org.springframework.ldap.query.LdapQueryBuilder.query;
 
 /**
  *
@@ -3077,4 +3088,110 @@ public class InterfaceService {
         List<InterfaceProfileToBuDTO> interfaceProfilesforBu = interfaceDAO.getInterfaceProfiles(businessUnit);
         return interfaceProfilesforBu.stream().filter(x -> mrpType.equals(x.getMrpType())).collect(Collectors.toList()).size() > 0;
     }
+
+
+    private List<String> getDfltColumnsToBeIgnored() {
+        List<String> ignoredColumns = new ArrayList<>();
+        ignoredColumns.add("BUSINESS_UNIT");
+        ignoredColumns.add("R_STATUS");
+        ignoredColumns.add("TRANS_TYPE");
+        ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
+        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+        ignoredColumns.add("HOST_MRP_TYPE");
+        ignoredColumns.add("HOST_ORGANIZATION");
+        ignoredColumns.add("FROM_HOST");
+        ignoredColumns.add("WHO_MODIFIED");
+        ignoredColumns.add("MODIFIED_BY");
+        ignoredColumns.add("DATE_MODIFIED");
+        ignoredColumns.add("MODIFIED_DATE");
+        ignoredColumns.add("DATE_REVISED");
+        ignoredColumns.add("REVISED_BY");
+
+        return ignoredColumns;
+    }
+
+    private List<String> getDataBaseColumnList(Class className) {
+        List<String> columns = utilDAO.getColumnsForEntity(className);
+        List<String> ignoredColumns = getDfltColumnsToBeIgnored();
+
+        columns = columns.stream().map(columnName -> {
+            columnName = columnName.replace("[", "");
+            columnName = columnName.replace("]", "");
+            return columnName;
+        }).collect(Collectors.toList());
+
+        columns = columns.stream().filter(columnName -> {
+            if(ignoredColumns.contains(columnName)) {
+                return false;
+            } else {
+                return true;
+            }
+        }).collect(Collectors.toList());
+
+        return columns;
+    }
+
+    private ActiveDirectoryAndDatabaseFieldMap getActiveDirDbColMapObject(String columnName, String activeDirFieldName) {
+        ActiveDirectoryAndDatabaseFieldMap activeDirectoryAndDatabaseFieldMap = new ActiveDirectoryAndDatabaseFieldMap();
+        activeDirectoryAndDatabaseFieldMap.databaseField = columnName;
+        activeDirectoryAndDatabaseFieldMap.activeDirectoryField = activeDirFieldName;
+        return  activeDirectoryAndDatabaseFieldMap;
+    }
+
+    public ActiveDirectoryStgTableMapRespDTO getActiveDirMappingObjectForAgent(ActiveDirectoryStgTableMapReqDTO requestDto) {
+        ActiveDirectoryStgTableMapRespDTO response = new ActiveDirectoryStgTableMapRespDTO();
+        Class className = null;
+        if("Personnel".equals(requestDto.getAgentName())) {
+            className = StgPersonnel.class;
+        }
+        List<String> columns = getDataBaseColumnList(className);
+        List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMaps = new ArrayList<>();
+        for(String column : columns) {
+            activeDirectoryAndDatabaseFieldMaps.add(this.getActiveDirDbColMapObject(column, null));
+        }
+        response.setActiveDirectoryAndDatabaseFieldMapList(activeDirectoryAndDatabaseFieldMaps);
+        return  response;
+    }
+
+    public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration) {
+        LdapContextSource ctxSrc = new LdapContextSource();
+        ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
+        ctxSrc.setBase(configuration.activeDirectoryUserContext);
+        ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
+        ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
+        ctxSrc.setReferral("follow");
+        ctxSrc.afterPropertiesSet(); // this method should be called.
+
+        LdapTemplate tmpl = new LdapTemplate(ctxSrc);
+        tmpl.setDefaultCountLimit(1);
+        tmpl.setIgnorePartialResultException(true);
+
+        return tmpl;
+    }
+
+    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) throws Exception {
+        BaseDTO response = new BaseDTO();
+        if(activeDirContext == null) {
+            activeDirContext = createActiveDirectoryContext(configuration);
+        }
+        try {
+           activeDirContext.search(
+                    query()
+                            .attributes("sn")
+                            .where("objectclass").isPresent(),
+                    new AttributesMapper<Attributes>() {
+                        public Attributes mapFromAttributes(Attributes attrs)
+                                throws org.springframework.ldap.NamingException, javax.naming.NamingException {
+                            return attrs;
+                        }
+                    });
+            response.setMessage("Connection Success!");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
 }

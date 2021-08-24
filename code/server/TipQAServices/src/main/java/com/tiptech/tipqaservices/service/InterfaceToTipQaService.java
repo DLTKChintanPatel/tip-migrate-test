@@ -1,4 +1,4 @@
-// LINT_TAG 8DD77802ED141BA24D07FCB96CA8D5881A8BD1720588EEEC6B7AB8E60E75735F
+// LINT_TAG 29ACFCD9FAE061C50AF59BD34771E31FDB2C6A10ACE758E8001793E8472BFF14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
     private AgentLog agentLog;
     @Autowired
     private InterfaceToTipQaDataService interfaceToTipQaDAO;
+
+    @Autowired
+    private InterfaceActiveDirectoryToTipQaService interfaceActiveDirectoryToTipQaService;
 
     @Override
     public Boolean processSpecificAgent(AgentInfoDTO agentInfo) throws Exception {
@@ -408,11 +411,20 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
+    private Boolean needToIntegrateActiveDirectory (AgentInfoDTO agentInfo) {
+        return EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                    && "Personnel".equals(agentInfo.getAgentType())
+                        && "T".equals(agentInfo.getInterfaceOptions().hostToQAOptions.intWithActiveDirectory);
+    }
+
     private Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Personnel staging to TipQa",true);
+            if(needToIntegrateActiveDirectory(agentInfo)) {
+                response = interfaceActiveDirectoryToTipQaService.integrateActiveDirectoryIntoPersonnelAgent(agentInfo, logId);
+            }
             response = interfaceToTipQaDAO.processAgentPersonnel(businessUnit, agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Personnel staging to TipQa",true);
         } catch (Exception e) {

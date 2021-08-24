@@ -10916,3 +10916,13 @@ DUPLICATE_FME_TYPE = A duplicate FME Type already exists. Please re-enter.
 FME_TYPE_ALREADY_EXISTS_IN_HISTORY = This FME Type already exists in the history record. Do you wish to use the history data?
 FME_TYPE_ALREADY_EXISTS_IN_ANOTHER_BU = This FME Type already exists in a parent or child Business Unit.
 NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE = Non-CLS, non-VD status FME records belong to this FME Type. Do you wish to continue?
+
+INTEGRATE_WITH_ACTIVE_DIRECTORY = Integrate with Active Directory
+HOST_URL = Host URL
+USER_CONTEXT = User Context
+USER_DN = User DN(Distinguished Name)
+USER_SCHEMA_DN = User Schema DN(Distinguished Name)
+ACTIVE_DIRECTORY_CONFIGURATION = Active Directory Configuration
+ACTIVE_DIRECTORY_AGENT_MAPPING = Active Directory and Agent Database field Mapping.
+DATABASE_FIELD = Database Field
+ACTIVE_DIRECTORY_FIELD = Active Directory Field
