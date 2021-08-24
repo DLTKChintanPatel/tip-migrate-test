@@ -1,4 +1,4 @@
-// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
+// LINT_TAG B8197E6574AA11C8666443956D3C1E409572DBC359BD90D763D62A4315024F57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10474,6 +10474,14 @@ class DataService {
 
     saveOrUpdateChangeManagementModule(params) {
         return this.doPut('saveOrUpdateChangeManagementModule', params);
+    }
+
+    saveUpdateChangeDisposition(params) {
+        return this.doPut('cm/updateSaveChangeDisposition', params);
+    }
+
+    getChangeDispositionList(params) {
+        return this.doPut('cm/getChangeDispositionList', params);
     }
 
     static factory($q, $http, restService) {

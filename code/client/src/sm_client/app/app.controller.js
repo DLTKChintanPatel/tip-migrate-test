@@ -1,4 +1,4 @@
-// LINT_TAG 22BF849003564181CBEEA47835CE315A2A39250B8C106EBE872FEADAE4046DDA
+// LINT_TAG 5E32024C3856E60D45E73395154DB2B928D240B1B14F368FD227943990462735
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5067,6 +5067,15 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.sourcecode.sourcecodequery",
                                         "parentName": "app.codemaintenance.sourcecode",
                                         "accessType": (this.userData.menuAccessMap.CHfrmChSourceCode509 ? this.userData.menuAccessMap.CHfrmChSourceCode509.accessType : "N")
+                                    },
+                                    {
+                                        //"isVisible":  this.userCanViewPage('CMfrmChangeDisposition1133'),
+                                        "isVisible":  true,
+                                        "name":       lang.CHANGE_DISPOSITION,
+                                        "url":        "app.codemaintenance.changedisposition.changedispositionquery",
+                                        "parentName": "app.codemaintenance.changedisposition",
+                                        // "accessType": (this.userData.menuAccessMap.CMfrmChangeDisposition1133 ? this.userData.menuAccessMap.CMfrmChangeDisposition1133.accessType : "N")
+                                        "accessType": "E"
                                     }
                                 ]
                             },

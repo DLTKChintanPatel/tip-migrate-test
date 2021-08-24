@@ -1,4 +1,4 @@
-// LINT_TAG 1969F2E75333DDA32E880C5BD87CB8738D57706B82104F8A5173BA470E445E5E
+// LINT_TAG 966E9F7DD6BFCD0738F561CE3DC4E3D899C6F7229BA1B6D4FE19F149C0E79799
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -93,6 +93,7 @@ import endUsePartModel from './endUsePartModel/endUsePartModel';
 import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
+import changeDisposition from './changeDisposition/changeDisposition';
 
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
@@ -180,7 +181,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
     endUsePartModel.name,
     mdCategoryCode.name,
     apprReject.name,
-    potentialAreasOfImpact.name
+    potentialAreasOfImpact.name,
+    changeDisposition.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
