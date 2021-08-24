@@ -136,6 +136,8 @@ import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SnSpecInstructionsReportDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -4036,7 +4038,7 @@ public class ManufacturingPlanService {
         }
     }
     
-    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits) throws SQLException {
+    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetManufacturingPlanReportRequestDTO request, List<String> businessUnits,  AttachmentManager attachMgr) throws Exception {
         JRBeanCollectionDataSource response = null;
         if(!request.getPrintSpecificInsDetail()) {
             return null;
