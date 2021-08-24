@@ -2871,6 +2871,17 @@ class ComponentController {
             }
         });
     }
+
+    fillUpFromToDatesIfNull(record, fromField, toField) {
+        if (this.isNullOrEmpty(record[toField])) {
+            record[toField] = new Date();
+            record[toField] = !this.isNullOrEmpty(record[fromField]) && record[fromField] > record[toField] ? record[fromField] : record[toField];
+        }
+        if (this.isNullOrEmpty(record[fromField])) {
+            record[fromField] = new Date();
+            record[fromField] = !this.isNullOrEmpty(record[toField]) && record[toField] < record[fromField] ? record[toField] : record[fromField];
+        }
+    }
 }
 
 export function getDefaultHtmlEditorConfig() {
