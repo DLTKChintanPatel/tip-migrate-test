@@ -1,4 +1,4 @@
-// LINT_TAG 606920DFD7E81F83CFB03EE4003A9677A55582BC89D3E0B8C6693B3DA4B08F94
+// LINT_TAG 63A8B3A3CC294FF62C4D36BAB359AE46DD17E10295CD910C7D81DF4A64503E6E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4641,18 +4641,18 @@ public class NotificationTemplateService {
     public String populateFieldsForFme(String text, FmeRecord fmeRecord, boolean forSubject, String comments,
                                        TEmailOptions emailOptions, String formattedWhoResp, FmeTaskPlanDTO taskPlanRecord) {
 
-//        if (text.contains(generateKeyForFields("Record Link"))) {
+        if (text.contains(generateKeyForFields("Record Link"))) {
 //            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-//                String recordLink = " <baseUrl>?state=app.correctiveaction" +
-//                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
+//                String recordLink = " <baseUrl>?state=app.failuremodeeffects" +
+//                        ".fmeidentification&fmesn=<fmesn>&businessUnit=<businessUnit> ";
 //                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
 //                recordLink = recordLink.replace("<fmesn>", String.valueOf(fmeRecord.getFmesn()));
 //                recordLink = recordLink.replace("<businessUnit>", fmeRecord.getBusinessUnit());
 //                text = text.replace(generateKeyForFields("Record Link"), recordLink);
 //            } else {
-//                text = text.replace(generateKeyForFields("Record Link"), "");
+                text = text.replaceAll(generateKeyForFields(forSubject, "Record Link"), "");
 //            }
-//        }
+        }
         text = text.replace(generateKeyForFields(forSubject, "FME Number"), fmeRecord.getFmenumber());
         text = text.replace(generateKeyForFields(forSubject, "FME Type"), fmeRecord.getFmeType());
         text = text.replace(generateKeyForFields(forSubject, "FME Status"), fmeRecord.getFmeStatus());

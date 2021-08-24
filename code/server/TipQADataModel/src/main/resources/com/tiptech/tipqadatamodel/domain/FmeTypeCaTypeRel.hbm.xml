@@ -28,16 +28,16 @@
                     defined will be marked to all transactions within the system.</comment>
             </column>
         </property>
-        <property name="dateModified" type="timestamp">
-            <column name="DATE_MODIFIED" length="7">
-                <comment>Last Date/time of modification</comment>
-            </column>
-        </property>
-        <property name="whoModified" type="string">
-            <column name="WHO_MODIFIED" length="8">
-                <comment>Last login id who modified the Approval Record.</comment>
-            </column>
-        </property>
+<!--        <property name="dateModified" type="timestamp">-->
+<!--            <column name="DATE_MODIFIED" length="7">-->
+<!--                <comment>Last Date/time of modification</comment>-->
+<!--            </column>-->
+<!--        </property>-->
+<!--        <property name="whoModified" type="string">-->
+<!--            <column name="WHO_MODIFIED" length="8">-->
+<!--                <comment>Last login id who modified the Approval Record.</comment>-->
+<!--            </column>-->
+<!--        </property>-->
 
     </class>
 
