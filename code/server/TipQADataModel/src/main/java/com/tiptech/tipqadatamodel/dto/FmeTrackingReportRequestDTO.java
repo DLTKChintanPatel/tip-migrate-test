@@ -1,4 +1,4 @@
-// LINT_TAG A21943949E8F694A0BA8C4F4D4B549248927BFA67D473D0FB90DD5A587616304
+// LINT_TAG D8FD0FE5B0C736104D07CF4F538711BCA7A26267B8067F6BD4631CF257937B1C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -28,7 +28,7 @@ public class FmeTrackingReportRequestDTO {
     private String planner;
     private String partNumber;
     private String modelNumber;
-    private String whoModified;
+    private String owner;
     private String customer;
     private String supplierNumber;
     private String siteCode;
@@ -42,6 +42,7 @@ public class FmeTrackingReportRequestDTO {
     private String contract;
     private String poLine;
     private String fmeDrawNum;
+    private String fmePriority;
     private String groupBy;
     private String includeInactiveTypes;
     private String isReportTypePDF;
@@ -127,12 +128,12 @@ public class FmeTrackingReportRequestDTO {
         this.modelNumber = modelNumber;
     }
 
-    public String getWhoModified() {
-        return whoModified;
+    public String getOwner() {
+        return owner;
     }
 
-    public void setWhoModified(String whoModified) {
-        this.whoModified = whoModified;
+    public void setOwner(String owner) {
+        this.owner = owner;
     }
 
     public String getCustomer() {
@@ -229,6 +230,14 @@ public class FmeTrackingReportRequestDTO {
 
     public void setPoLine(String poLine) {
         this.poLine = poLine;
+    }
+
+    public String getFmePriority() {
+        return fmePriority;
+    }
+
+    public void setFmePriority(String fmePriority) {
+        this.fmePriority = fmePriority;
     }
 
     public String getGroupBy() {

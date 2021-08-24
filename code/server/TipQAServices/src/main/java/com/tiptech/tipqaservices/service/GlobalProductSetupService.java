@@ -1,4 +1,4 @@
-// LINT_TAG 7B5D5D564FF5AF98E95E4C10C20AF9AC64CC4AA279F90DCE160C465F7035953C
+// LINT_TAG 78D7E9A9D45C135A49AEABBD51FA44176088B14F13506FB13E8DC8AFCF53C3DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -160,6 +160,16 @@ public class GlobalProductSetupService {
             GSetupModule dto = null;
             dto = modList.stream()
                     .filter(item -> item.getName() == "RSK")
+                    .findFirst().orElse(null);
+            if(dto != null) {
+                modList.remove(dto);
+            }
+        }
+
+        if(!lic.isCm()) {
+            GSetupModule dto = null;
+            dto = modList.stream()
+                    .filter(item -> item.getName() == "CM")
                     .findFirst().orElse(null);
             if(dto != null) {
                 modList.remove(dto);

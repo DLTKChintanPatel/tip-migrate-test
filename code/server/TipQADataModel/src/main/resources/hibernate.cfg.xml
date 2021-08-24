@@ -936,6 +936,11 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCharManagementDrawing.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCharMngmntBubbles.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCharMngmntBubblesHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmPwadmin.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmMemoText.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmMemoHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmGrpToAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmTypeHist.hbm.xml"/>
 	</session-factory>

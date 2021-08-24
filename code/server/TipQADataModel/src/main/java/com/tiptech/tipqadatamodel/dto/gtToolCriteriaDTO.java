@@ -1,4 +1,4 @@
-// LINT_TAG FB3CC560B68E1CF7F6B0CF069F0495DCEA9E555C6A6253C2A69221F67F3706C2
+// LINT_TAG 8A31460A5D15BEFD0A59E12941998C008EEC55C9D020B897402EFE474C18BDB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,11 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private String units2;
     private long rowOrder;
     private String passFailRequired;
+    private BigDecimal negativeTolerance;
+    private BigDecimal bilateralTolerance;
+    private BigDecimal positiveTolerance;
+    private String gdtPrimary;
+    private String gdtDescription;
     
     private Long blankInstMtsn;
     private Long instructionMtsn;
@@ -581,5 +586,45 @@ public class gtToolCriteriaDTO extends BaseDTO{
 
     public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+
+    public BigDecimal getNegativeTolerance() {
+        return negativeTolerance;
+    }
+
+    public void setNegativeTolerance(BigDecimal negativeTolerance) {
+        this.negativeTolerance = negativeTolerance;
+    }
+
+    public BigDecimal getBilateralTolerance() {
+        return bilateralTolerance;
+    }
+
+    public void setBilateralTolerance(BigDecimal bilateralTolerance) {
+        this.bilateralTolerance = bilateralTolerance;
+    }
+
+    public BigDecimal getPositiveTolerance() {
+        return positiveTolerance;
+    }
+
+    public void setPositiveTolerance(BigDecimal positiveTolerance) {
+        this.positiveTolerance = positiveTolerance;
+    }
+
+    public String getGdtPrimary() {
+        return gdtPrimary;
+    }
+
+    public void setGdtPrimary(String gdtPrimary) {
+        this.gdtPrimary = gdtPrimary;
+    }
+
+    public String getGdtDescription() {
+        return gdtDescription;
+    }
+
+    public void setGdtDescription(String gdtDescription) {
+        this.gdtDescription = gdtDescription;
     }
 }

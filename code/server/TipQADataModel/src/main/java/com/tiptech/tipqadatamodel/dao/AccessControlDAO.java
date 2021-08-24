@@ -1,4 +1,4 @@
-// LINT_TAG 3C50DF2A84A375C2C829D7BFFC74F74674FE66BB39B844C0767DDDF099C8B5CF
+// LINT_TAG 9599BB30E5344C3A83903E4E87C056E445FB98A91E1433592DD977D09E66FF06
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -827,6 +827,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBum.setApqAccess(acIdsBumExt.getApqAccess());
             acIdsBum.setRskAccess(acIdsBumExt.getRskAccess());
             acIdsBum.setFmeAccess(acIdsBumExt.getFmeAccess());
+            acIdsBum.setCmAccess(acIdsBumExt.getCmAccess());
             acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
         }
 
@@ -969,6 +970,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setApqAccess(login.getApqAccess());
             acIdsBumExt.setRskAccess(login.getRskAccess());
             acIdsBumExt.setFmeAccess(login.getFmeAccess());
+            acIdsBumExt.setCmAccess(login.getCmAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
             session.update(acIdsBumExt);
         } else {
@@ -980,6 +982,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setApqAccess(login.getApqAccess());
             acIdsBumExt.setRskAccess(login.getRskAccess());
             acIdsBumExt.setFmeAccess(login.getFmeAccess());
+            acIdsBumExt.setCmAccess(login.getCmAccess());
             acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
             session.save(acIdsBumExt);
         }
@@ -994,6 +997,7 @@ public class AccessControlDAO extends BaseDAO {
         bumAuditExt.setApqAccess(acIdsBumAudit.getApqAccess());
         bumAuditExt.setRskAccess(acIdsBumAudit.getRskAccess());
         bumAuditExt.setFmeAccess(acIdsBumAudit.getFmeAccess());
+        bumAuditExt.setCmAccess(acIdsBumAudit.getCmAccess());
         bumAuditExt.setDmViewerOnly(acIdsBumAudit.getDmViewerOnly());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
         session.save(bumAuditExt);
@@ -1023,7 +1027,7 @@ public class AccessControlDAO extends BaseDAO {
 
                 session.update(acIdsBum);
                 session.save(acIdsBumAudit);
-                if(acIdsBum.getMdAccess() != null || acIdsBum.getTcmAccess() != null || acIdsBum.getApqAccess() != null || acIdsBum.getFmeAccess() != null) {
+                if(acIdsBum.getMdAccess() != null || acIdsBum.getTcmAccess() != null || acIdsBum.getApqAccess() != null || acIdsBum.getFmeAccess() != null || acIdsBum.getCmAccess() != null) {
                     saveOrUpdateAcIdsBumExtTable(session, acIdsBum);
                     saveAcIdsBumAuditExtTable(session, acIdsBumAudit);
                 }
@@ -1288,6 +1292,7 @@ public class AccessControlDAO extends BaseDAO {
                 acIdsBumAudit.setTcmAccess(acIdsBumAuditExt.getTcmAccess());
                 acIdsBumAudit.setApqAccess(acIdsBumAuditExt.getApqAccess());
                 acIdsBumAudit.setFmeAccess(acIdsBumAuditExt.getFmeAccess());
+                acIdsBumAudit.setCmAccess(acIdsBumAuditExt.getCmAccess());
             }
         }
         return response;

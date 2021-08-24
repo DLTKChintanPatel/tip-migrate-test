@@ -1,7 +1,8 @@
-// LINT_TAG EACA31A29760A6DBC54C015897465D09653D630E944C090314B2315A312BD506
+// LINT_TAG DAAFA8BE1D243770E9B2568F4DDF153B363C7C740FB5230DDEAC69A173F044BD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
@@ -38,6 +39,17 @@ public class FmeTypeDAO extends BaseDAO {
         List<OrderCondition> orders = new ArrayList<>();
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "typeRev"));
         return queryList(FmeTypeHist.class, conditions, orders);
+    }
+
+    public List<FmeRecord> getNonVdNonClsFmeRecordsForFmeType(String type, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<String> fmeStatuses = new ArrayList<>();
+        fmeStatuses.add("CLS");
+        fmeStatuses.add("VD");
+        conditions.add(new QueryCondition(ConditionType.EQ, "fmeType", type));
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "fmeStatus", fmeStatuses));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(FmeRecord.class, conditions);
     }
 
     public FmeType getFmeType(String type, String businessUnit) {

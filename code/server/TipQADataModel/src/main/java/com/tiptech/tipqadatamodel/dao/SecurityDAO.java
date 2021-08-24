@@ -1,4 +1,4 @@
-// LINT_TAG FB5BF3A618B57B4481067AB9736BAAF283FEED621AC9B321A8A83DB3E6EA8E46
+// LINT_TAG 205213880CC671CF8E464FBE875ACF74ECB66EB8F7193840CE9D64636ADA7B6F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
@@ -336,7 +337,7 @@ public class SecurityDAO extends BaseDAO {
         if (modules == null || modules.isEmpty()) {
             modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
                     "NC", "RI", "SFE", "SN", "MD",
-                    "AC", "SPC", "TM","TCM", "APQ","RSK", "FME"));
+                    "AC", "SPC", "TM","TCM", "APQ","RSK", "FME", "CM"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
@@ -1505,6 +1506,7 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("apqAccess", "APQ");
         modulePropertyMap.put("fmeAccess", "FME");
         modulePropertyMap.put("rskAccess", "RSK");
+        modulePropertyMap.put("cmAccess", "CM");
 
         return modulePropertyMap;
     }
@@ -1603,6 +1605,13 @@ public class SecurityDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(ApqPwadmin.class, conditions);
+    }
+
+    public CmPwadmin getChangeManagementModuleData(String securityGroup, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(CmPwadmin.class, conditions);
     }
 
     public FmePwadmin getFailureModeEffectsModuleData(String securityGroup, String businessUnit) {

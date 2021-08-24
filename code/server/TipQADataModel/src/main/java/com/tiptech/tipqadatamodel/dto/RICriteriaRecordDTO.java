@@ -1,4 +1,4 @@
-// LINT_TAG BEB4A4A1ACE62F46DBC4E6E33050AA9AF9C9EF86C6FC95F095A9248CDA34942F
+// LINT_TAG 2A462F0E5CE8B2032FC203CA88DFF7275750BA723ABBF7CD4861B7C66E681AFD
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -77,7 +77,11 @@ public class RICriteriaRecordDTO {
     private Long spcCritSn;
     private String firstarticle;
     private String gdtPrimary;
-    
+    private String gdtDescription;
+    private BigDecimal negativeTolerance;
+    private BigDecimal bilateralTolerance;
+    private BigDecimal positiveTolerance;
+
     //fields for validation 
     private boolean hasBeenOverridden;
     private String overrideComments;
@@ -88,6 +92,12 @@ public class RICriteriaRecordDTO {
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
     private String machineDataTestName;
+
+    private BigDecimal kCriterion;
+    private BigDecimal fCriterion;
+    private BigDecimal kQualityIndex;
+    private BigDecimal fValue;
+    private String critIs100PctRequired;
 
     public RICriteriaRecordDTO() {
     }
@@ -674,5 +684,77 @@ public class RICriteriaRecordDTO {
 
     public void setGdtPrimary(String gdtPrimary) {
         this.gdtPrimary = gdtPrimary;
+    }
+
+    public String getGdtDescription() {
+        return gdtDescription;
+    }
+
+    public void setGdtDescription(String gdtDescription) {
+        this.gdtDescription = gdtDescription;
+    }
+
+    public BigDecimal getNegativeTolerance() {
+        return negativeTolerance;
+    }
+
+    public void setNegativeTolerance(BigDecimal negativeTolerance) {
+        this.negativeTolerance = negativeTolerance;
+    }
+
+    public BigDecimal getBilateralTolerance() {
+        return bilateralTolerance;
+    }
+
+    public void setBilateralTolerance(BigDecimal bilateralTolerance) {
+        this.bilateralTolerance = bilateralTolerance;
+    }
+
+    public BigDecimal getPositiveTolerance() {
+        return positiveTolerance;
+    }
+
+    public void setPositiveTolerance(BigDecimal positiveTolerance) {
+        this.positiveTolerance = positiveTolerance;
+    }
+
+    public BigDecimal getkCriterion() {
+        return kCriterion;
+    }
+
+    public void setkCriterion(BigDecimal kCriterion) {
+        this.kCriterion = kCriterion;
+    }
+
+    public BigDecimal getfCriterion() {
+        return fCriterion;
+    }
+
+    public void setfCriterion(BigDecimal fCriterion) {
+        this.fCriterion = fCriterion;
+    }
+
+    public BigDecimal getkQualityIndex() {
+        return kQualityIndex;
+    }
+
+    public void setkQualityIndex(BigDecimal kQualityIndex) {
+        this.kQualityIndex = kQualityIndex;
+    }
+
+    public BigDecimal getfValue() {
+        return fValue;
+    }
+
+    public void setfValue(BigDecimal fValue) {
+        this.fValue = fValue;
+    }
+
+    public String getCritIs100PctRequired() {
+        return critIs100PctRequired;
+    }
+
+    public void setCritIs100PctRequired(String critIs100PctRequired) {
+        this.critIs100PctRequired = critIs100PctRequired;
     }
 }

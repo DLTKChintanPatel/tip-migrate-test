@@ -1,4 +1,4 @@
-// LINT_TAG DA2151258747DF342AFB86D08114D6871038CC507ADB2CCF73343469FA2B191E
+// LINT_TAG F8094A0485563860C8684425250B775DFD42D4B386FC9D0F57AEB87F4DB9C084
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3967,6 +3967,11 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
+                crit.setBilateralTolerance(calHist.getBilateralTolerance());
+                crit.setPositiveTolerance(calHist.getPositiveTolerance());
+                crit.setNegativeTolerance(calHist.getNegativeTolerance());
+                crit.setGdtPrimary(calHist.getGdtPrimary());
+                crit.setGdtDescription(calHist.getGdtDescription());
             } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                 //If history doesn't have criteria then return the latest crit record from regular table
@@ -3996,6 +4001,11 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
+                crit.setBilateralTolerance(calHist.getBilateralTolerance());
+                crit.setPositiveTolerance(calHist.getPositiveTolerance());
+                crit.setNegativeTolerance(calHist.getNegativeTolerance());
+                crit.setGdtPrimary(calHist.getGdtPrimary());
+                crit.setGdtDescription(calHist.getGdtDescription());
             } else {
                 //blank criteria
                 //crit.setCritDesc("INFO");
@@ -5107,6 +5117,12 @@ public class CommonCodeMaintService {
         gtCommCrit = gtCommCritDAO.getCommonCalibration(req.getCritCode(), businessUnit);
         if(gtCommCrit == null) {
             response.setMessage("NO RECORD FOUND WITH THIS CRITCODE");
+        }
+        //Check Relations Not allowed to delete if active relation exists.
+        List<GtCommToCrit> commToCritList = gtCommToCritDAO.getCommonRelation(businessUnit, new GtCommToCritRequestDTO(req.getCritCode()));
+        if(commToCritList != null && commToCritList.size() > 0) {
+            response.setMessage("ACTIVE_RELATION_CRITERIA_DELETE_WARNING");
+            return response;
         }
         gtCommCritDAO.deleteCommonCalibration(gtCommCrit);
         PropertyHelper.copyProperties(req, response);

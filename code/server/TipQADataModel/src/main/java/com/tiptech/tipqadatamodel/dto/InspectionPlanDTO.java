@@ -1,4 +1,4 @@
-// LINT_TAG 449EF2583EB73EB3A1A1DC837133279B493121EA9AEBB22BB80756999921F9BB
+// LINT_TAG 60DE5ACEBAE5E0D346643A1987EBDC60CC27E3D2B193AC0F695E25D88360104A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,6 +80,11 @@ public class InspectionPlanDTO extends BaseDTO {
     private String machineDataDeviceId;
     private String machineDataTestName;
     private String charDimensionProperties;
+    private String gdtPrimary;
+    private String gdtDescription;
+    private BigDecimal negativeTolerance;
+    private BigDecimal bilateralTolerance;
+    private BigDecimal positiveTolerance;
 
     public InspectionPlanDTO() {
     }
@@ -172,6 +177,17 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataTestName = (String) item[47];
             if (item.length > 48) {
                 this.charDimensionProperties = (String) item[48];
+                this.gdtPrimary = (String) item[49];
+                this.gdtDescription = (String) item[50];
+                if(!isNull(item[51])) {
+                    this.negativeTolerance = (BigDecimal)item[51];
+                }
+                if(!isNull(item[52])) {
+                    this.positiveTolerance = (BigDecimal)item[52];
+                }
+                if(!isNull(item[53])) {
+                    this.bilateralTolerance = (BigDecimal)item[53];
+                }
             }
         } else {
             this.toleranceType = !isNull(item[36]) ? item[36].toString() : null;
@@ -180,6 +196,19 @@ public class InspectionPlanDTO extends BaseDTO {
             this.machineDataRetrievalMethod = (String) item[39];
             this.machineDataDeviceId = (String) item[40];
             this.machineDataTestName = (String) item[41];
+            if (item.length > 42) {
+                this.gdtPrimary = (String) item[42];
+                this.gdtDescription = (String) item[43];
+                if(!isNull(item[44])) {
+                    this.negativeTolerance = (BigDecimal)item[44];
+                }
+                if(!isNull(item[45])) {
+                    this.positiveTolerance = (BigDecimal)item[45];
+                }
+                if(!isNull(item[46])) {
+                    this.bilateralTolerance = (BigDecimal)item[46];
+                }
+            }
         }
     }
 
@@ -581,6 +610,46 @@ public class InspectionPlanDTO extends BaseDTO {
 
     public void setCharDimensionProperties(String charDimensionProperties) {
         this.charDimensionProperties = charDimensionProperties;
+    }
+
+    public String getGdtPrimary() {
+        return gdtPrimary;
+    }
+
+    public void setGdtPrimary(String gdtPrimary) {
+        this.gdtPrimary = gdtPrimary;
+    }
+
+    public String getGdtDescription() {
+        return gdtDescription;
+    }
+
+    public void setGdtDescription(String gdtDescription) {
+        this.gdtDescription = gdtDescription;
+    }
+
+    public BigDecimal getNegativeTolerance() {
+        return negativeTolerance;
+    }
+
+    public void setNegativeTolerance(BigDecimal negativeTolerance) {
+        this.negativeTolerance = negativeTolerance;
+    }
+
+    public BigDecimal getBilateralTolerance() {
+        return bilateralTolerance;
+    }
+
+    public void setBilateralTolerance(BigDecimal bilateralTolerance) {
+        this.bilateralTolerance = bilateralTolerance;
+    }
+
+    public BigDecimal getPositiveTolerance() {
+        return positiveTolerance;
+    }
+
+    public void setPositiveTolerance(BigDecimal positiveTolerance) {
+        this.positiveTolerance = positiveTolerance;
     }
 
     @Override

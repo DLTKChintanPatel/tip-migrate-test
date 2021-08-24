@@ -1,4 +1,4 @@
-// LINT_TAG 8B5EF50D2685C2E247FD087D0A39A1DA08771B02C5584603443CFCDC931EDEFA
+// LINT_TAG 2943A45B30228697016BF46B8AE7DF4B3C3A554D3EB3EEC4F22539F8848207D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -160,7 +161,7 @@ public class BusinessUnitService {
         }
         return businessUnitList;
     }
-    
+
     public List<String> getBusinessUnitList(Session session, String childBusinessUnit){
         
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
@@ -239,7 +240,36 @@ public class BusinessUnitService {
         }
         return businessUnitList;
     }
-    
+
+    /* If current BU is MBU and Security Group Param "Allow user to Query Local Business Unit data from the Master Business Unit" being enabled then return MBU as well as all CBU or only MBU. If current BU is CBU then return CBU and its MBU*/
+    @Transactional
+    public List<String> getAllChildrenOrParentBusinessUnits(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAllChildrenOrParentBusinessUnits(session, businessUnit);
+    }
+
+    public List<String> getAllChildrenOrParentBusinessUnits(Session session, String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
+        List<String> businessUnitList = new ArrayList<>();
+
+        if (gBusinessUnit != null) {
+            if (gBusinessUnit.getParentBu() != null) {
+                if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                    List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                    for (GBusinessUnit bu : childBusinessUnits) {
+                        businessUnitList.add(bu.getBusinessUnit());
+                    }
+                } else {
+                    businessUnitList.add(gBusinessUnit.getBusinessUnit());
+                    businessUnitList.add(gBusinessUnit.getParentBu());
+                }
+            } else {
+                businessUnitList.add(gBusinessUnit.getBusinessUnit());
+            }
+        }
+        return businessUnitList;
+    }
+
     // returns list with this businessunit and parent if it has one or
     // if master bu, then children that the user has.
     public List<String> getExtendedBusinessUnitList( String businessUnit ) {
@@ -637,7 +667,8 @@ public class BusinessUnitService {
         //TcmPwadmin tcmPwadmin = new TcmPwadmin();
         ApqPwadmin apqPwadmin = new ApqPwadmin();
         FmePwadmin fmePwadmin = new FmePwadmin();
-        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, ADMIN_GROUP, businessUnit);
+        CmPwadmin cmPwadmin = new CmPwadmin();
+        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, cmPwadmin, ADMIN_GROUP, businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "F", "F");
         businessUnitHelperDao.saveOrUpdateObjectInDb(secGroup, session);
