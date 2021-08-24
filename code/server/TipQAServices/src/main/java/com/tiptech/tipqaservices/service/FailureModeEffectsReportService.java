@@ -1,4 +1,4 @@
-// LINT_TAG 1BE44A55A3F1A12BE889E3F4EB8245BA3B936BA81CB726B3A797D84FFFC9E238
+// LINT_TAG EB246C79689C08664FD3ACFA7E5EFC8E09B33C3B917D1C4B9AE43313CE366802
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -129,7 +129,8 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
     public FmeProcessReportListResponseDTO getFmeProcessReportList(BaseRequestDTO request) {
         FmeProcessReportListResponseDTO response = new FmeProcessReportListResponseDTO();
-        List<FmeProcessReport> fmeProcessReportList = fmeProcessReportDAO.getFmeProcessReportTypeRecordsList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<FmeProcessReport> fmeProcessReportList = fmeProcessReportDAO.getFmeProcessReportTypeRecordsList(businessUnits);
         response.setFmeProcessReportList(fmeProcessReportList);
         return response;
     }
@@ -279,7 +280,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         ArrayList<FmeClosureReportDTO> fmeClosureData = new ArrayList<>();
         ArrayList<FmeAging> fmeHistoryData = new ArrayList<>();
 
-        FmeProcessReport fmeProcessReport = failureModeEffectsDAO.getFmeProcessReportRecordData(request.getReportType(), request.getBusinessUnit());
+        FmeProcessReport fmeProcessReport = failureModeEffectsDAO.getFmeProcessReportRecordData(request.getReportType(), request.getReportBusinessUnit());
         fillHeaderContents(headerContents, fmeRecord);
 
         //FME Identification Data
