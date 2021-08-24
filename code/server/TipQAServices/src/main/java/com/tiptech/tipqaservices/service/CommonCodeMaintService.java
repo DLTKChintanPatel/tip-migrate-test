@@ -1,4 +1,4 @@
-// LINT_TAG F8094A0485563860C8684425250B775DFD42D4B386FC9D0F57AEB87F4DB9C084
+// LINT_TAG C8D8FF023D1A6C089309EAE316DA2F95286B64FFEFE77D5154E557CD06CABF54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerTypeDAO;
@@ -126,6 +127,7 @@ import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -266,6 +268,10 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
@@ -732,6 +738,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private ProjectDAO projectDAO;
+    
+    @Autowired
+    private CmChangeDispositionDAO cmChangeDispositionDAO;
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
@@ -1427,6 +1436,29 @@ public class CommonCodeMaintService {
             request.getComplaintRecord().setRevisedBy(userInfo.getLoginId());
             gComplaintCodeDAO.updateSaveComplaintCode(request.getComplaintRecord(), request.isIsNew());
             response.setComplaintRecord(gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits));
+        }
+
+        return response;
+    }
+
+    public ChangeDispositionListResponseDTO getChangeDispositionList(ChangeDispositionListRequestDTO request) {
+        ChangeDispositionListResponseDTO response = new ChangeDispositionListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setChangeDispositionRecordList(cmChangeDispositionDAO.getChangeDispositions(request.getChangeDisposition(), request.getChangeDispositionDesc(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public ChangeDispositionUpdateResponseDTO updateSaveChangeDisposition(ChangeDispositionUpdateRequestDTO request) throws Exception {
+        ChangeDispositionUpdateResponseDTO response = new ChangeDispositionUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        CmChangeDisposition complaintCode = cmChangeDispositionDAO.getChangeDisposition(request.getChangeDispositionRecord().getChangeDisposition(), businessUnits);
+        if(complaintCode != null && request.isIsNew() == true) {
+            response.setMessage("DUPLICATE_CHANGE_DISPOSITION");
+        } else {
+            request.getChangeDispositionRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getChangeDispositionRecord().setRevisedBy(userInfo.getLoginId());
+            cmChangeDispositionDAO.updateSaveChangeDisposition(request.getChangeDispositionRecord(), request.isIsNew());
+            response.setChangeDispositionRecord(cmChangeDispositionDAO.getChangeDisposition(request.getChangeDispositionRecord().getChangeDisposition(), businessUnits));
         }
 
         return response;

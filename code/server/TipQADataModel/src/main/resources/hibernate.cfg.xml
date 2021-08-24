@@ -945,5 +945,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmRecordHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmAging.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmAppr.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmChangeDisposition.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

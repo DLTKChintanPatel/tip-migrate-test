@@ -1,4 +1,4 @@
-// LINT_TAG 5449DF894B4F17667B65A6AFF263F0AEEEBBABCB9428159A5796C647B2F08363
+// LINT_TAG 68F66EA6FBAEA09FFEB92CD3937D45A2429C559E7121E1B987744B494718E60D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,10 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
@@ -1170,6 +1174,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ComplaintCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getChangeDispositionList", method = RequestMethod.PUT)
+    public ChangeDispositionListResponseDTO getChangeDispositionList(@RequestBody ChangeDispositionListRequestDTO request) {
+        ChangeDispositionListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getChangeDispositionList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangeDispositionListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/updateSaveChangeDisposition", method = RequestMethod.PUT)
+    public ChangeDispositionUpdateResponseDTO updateSaveChangeDisposition(@RequestBody ChangeDispositionUpdateRequestDTO request) {
+        ChangeDispositionUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveChangeDisposition(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangeDispositionUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
