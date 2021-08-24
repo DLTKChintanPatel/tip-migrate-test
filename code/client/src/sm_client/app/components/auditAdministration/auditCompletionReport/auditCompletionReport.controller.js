@@ -1,4 +1,4 @@
-// LINT_TAG B0B8E9C67A3E6F50B2300BDF7010B50D58028C55F3CCD5BB83E32AFD956D67C7
+// LINT_TAG 57F0E4004674047778B8FB38E7A147C2768BA8F1D2C03D8B60703BE361678BEA
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -77,6 +77,7 @@ class auditCompletionReportController extends auditAdministrationController {
     }
 
     triggerReport() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
