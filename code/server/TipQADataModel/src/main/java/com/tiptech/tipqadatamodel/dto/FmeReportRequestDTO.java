@@ -1,4 +1,4 @@
-// LINT_TAG E8EB0BAB80B19417DA2F52A6BD6F94BD645CCBCB0243A77CA6425217BCFE87DF
+// LINT_TAG 5FF998F9DE1D4A7A62FDCC68F5CB919B8B15C8D0EB463A09BAB012ECEEE74DD
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -8,6 +8,7 @@ public class FmeReportRequestDTO extends BaseRequestDTO{
     private long fmesn;
     private List<Long> fmesnList;
     private String reportType;
+    private String reportBusinessUnit;
     private String reportOption;
     private boolean printRelatedAttachments;
     private boolean headerImage;
@@ -35,6 +36,14 @@ public class FmeReportRequestDTO extends BaseRequestDTO{
 
     public void setReportType(String reportType) {
         this.reportType = reportType;
+    }
+
+    public String getReportBusinessUnit() {
+        return reportBusinessUnit;
+    }
+
+    public void setReportBusinessUnit(String reportBusinessUnit) {
+        this.reportBusinessUnit = reportBusinessUnit;
     }
 
     public String getReportOption() {

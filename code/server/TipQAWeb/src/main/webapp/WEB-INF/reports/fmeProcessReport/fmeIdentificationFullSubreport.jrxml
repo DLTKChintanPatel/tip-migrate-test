@@ -45,6 +45,8 @@
 	<field name="fmeInspector" class="java.lang.String"/>
 	<field name="fmeModelNumber" class="java.lang.String"/>
 	<field name="fmeExtension" class="java.util.Date"/>
+	<field name="whoModified" class="java.lang.String"/>
+	<field name="planner" class="java.lang.String"/>
 	<columnHeader>
 		<band height="16">
 			<textField>
@@ -115,7 +117,7 @@
 				<text><![CDATA[Part Revision]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="295" y="250" width="96" height="20" uuid="2dc36b02-2e78-48d8-b1d2-8205613de232"/>
+				<reportElement x="295" y="230" width="96" height="20" uuid="2dc36b02-2e78-48d8-b1d2-8205613de232"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -185,7 +187,7 @@
 				<textFieldExpression><![CDATA[$F{mfgPartNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="400" y="250" width="100" height="20" uuid="6604fcc2-c2c0-42c7-a6d0-6adef622e425"/>
+				<reportElement x="400" y="230" width="100" height="20" uuid="6604fcc2-c2c0-42c7-a6d0-6adef622e425"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -339,7 +341,7 @@
 				<text><![CDATA[Author]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="132" y="270" width="100" height="20" uuid="5877ffde-2fab-4634-a0d8-d1e91435207a"/>
+				<reportElement x="132" y="270" width="140" height="20" uuid="5877ffde-2fab-4634-a0d8-d1e91435207a"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -392,7 +394,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Po Number]]></text>
+				<text><![CDATA[PO Number]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="132" y="351" width="100" height="20" uuid="64c61436-1be6-4a99-85c9-b05e676a445c"/>
@@ -406,7 +408,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Po LineNumber]]></text>
+				<text><![CDATA[PO Line Number]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="132" y="371" width="56" height="20" uuid="1c9a39ed-7011-48f0-ab0a-4b5ca07a343b"/>
@@ -513,6 +515,34 @@
 				</textElement>
 				<text><![CDATA[Product SubGroup]]></text>
 			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="400" y="250" width="100" height="20" uuid="fa6e4ee6-01a2-4f2a-afa1-fdff8b4cd843"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{planner}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="295" y="250" width="96" height="20" uuid="a33b5eba-e512-4d7b-ae03-42f29cda8518"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Planner]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="325" y="310" width="63" height="20" uuid="62c42e43-b848-47fb-a526-391e0313db41"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revised By]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="401" y="310" width="154" height="20" uuid="b642a311-4c02-469a-af36-3c4315cff8d1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
+			</textField>
 		</band>
 		<band height="21">
 			<printWhenExpression><![CDATA[new Boolean($P{identificationDataSegmentList} != null)]]></printWhenExpression>
