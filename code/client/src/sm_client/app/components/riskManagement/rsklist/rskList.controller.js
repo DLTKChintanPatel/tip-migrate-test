@@ -1,4 +1,4 @@
-// LINT_TAG CAB976DA2B77D7D14C4456E1CCC597D38E84F429EB7B42DA917862905DB1185F
+// LINT_TAG 2831B3364263D680E94882BB63E28FB01BED2E77AD6DECE441BD57BFC32D12BB
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -227,6 +227,7 @@ class RskListController extends RiskManagementController {
                 this.domain.currentRskRecordIndex = this.domain.currentGridResults.indexOf( source );
                 this.domain.selectedRskListRow = this.domain.currentGridResults[this.domain.currentRskRecordIndex];
                 this.setRskDataInScreen(data);
+                this.getPotentialAreasOfImpactList();
                 this.navigateToIdentification();
             }
         } );

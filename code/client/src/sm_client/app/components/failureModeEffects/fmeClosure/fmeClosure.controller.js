@@ -1,4 +1,4 @@
-// LINT_TAG 376846CE1F24A4A732459C1B26CBE1BED9858A7C3BE299ECBACA37EC4E3B4CE5
+// LINT_TAG D9398B9668948AEF45DE5DEF13F9B9224BB1E653B4D7BF34272DD8F20664ABF6
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -404,6 +404,7 @@ class FmeClosureController extends FailureModeEffectsController {
                 "displayLabelID":          "FMEA_DOCUMENT_COMPLETE",
                 "isVisible":               true,
                 "isReadOnly":              false,
+                "isRequired":              true,
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "fmeDocumentCompleted",
                 "ngChangeEventName":       "dataModified",

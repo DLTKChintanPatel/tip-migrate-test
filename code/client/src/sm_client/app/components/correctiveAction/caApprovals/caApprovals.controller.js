@@ -1,4 +1,4 @@
-// LINT_TAG C0BF091407567A559330F3552B6DDA82493C83FD6573142C69FB67C1CC51B065
+// LINT_TAG 81F9F5E7BF2BC931615B532A55815E1780F2E095258DD1F81087A1A113044121
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -141,6 +141,8 @@ class CaApprovalsController extends CorrectiveActionController {
                     }
                 }
             });
+        } else {
+            this.domain.setProcessEnabled(false);
         }
         this.addApprovalGrp = false;
         if ( this.caRecord && this.caRecord.casn > 0 ) {
@@ -148,12 +150,6 @@ class CaApprovalsController extends CorrectiveActionController {
             this.loadCommentMemoText();
             // super.lockCa( this.caRecord.casn );
             super.setHeaderInfo(this.caRecord, this.parentScope);
-        }
-
-        if (this.caRecord && this.caRecord.caStatus != "WA") {
-            this.domain.setProcessEnabled( false );
-        } else {
-            this.domain.setProcessEnabled( true );
         }
     }
 
@@ -301,9 +297,8 @@ class CaApprovalsController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 )
-                    && this.caRecord && this.caRecord.caStatus == "WA" ) {
-                this.setIsStatusViewOnly( false );
+            if (super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 )) {
+                this.setIsStatusViewOnly(!this.caRecord || this.caRecord.caStatus != "WA");
                 this.domain.userHasEditAccess = true;
             } else {
                 this.setIsStatusViewOnly( true );
@@ -413,8 +408,9 @@ class CaApprovalsController extends CorrectiveActionController {
                 } else {
                     this.caApprovalsGridData = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.caApprovalsGridData );
+                    this.domain.setProcessEnabled(this.caRecord.caStatus == "WA" && this.checkAllApproved());
                 }
-            } );
+            });
     }
 
     getCurruntRevision ( data ) {
@@ -1017,19 +1013,7 @@ class CaApprovalsController extends CorrectiveActionController {
 
     process (reassignTo, canAutoProcess) {
         if (canAutoProcess) {
-            let approvedList = [];
-            for ( let i = 0; i < this.caApprovalsGridData.length; i++ ) {
-                if (this.caApprovalsGridData[i].revision == this.caRecord.caRev) {
-                    approvedList.push( this.caApprovalsGridData[i].datetimeAppr );
-                }
-            }
-            let count = 0;
-            for ( let j = 0; j < approvedList.length; j++ ) {
-                if ( approvedList[j] == null ) {
-                    count = count + 1;
-                }
-            }
-            if ( count == 0 ) {
+            if (this.checkAllApproved()) {
                 this.processToWFL(reassignTo);
             }
         }
@@ -1237,6 +1221,17 @@ class CaApprovalsController extends CorrectiveActionController {
             this.ncData.descriptionText = this.previousComments;
             this.ncRecord.attachGrpAppr = this.previousMemoAttachemnt;
         });
+    }
+
+    checkAllApproved() {
+        for ( let i = 0; i < this.caApprovalsGridData.length; i++ ) {
+            if (this.caApprovalsGridData[i].revision == this.caRecord.caRev) {
+                if (this.isNullOrEmpty(this.caApprovalsGridData[i].datetimeAppr)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }
 

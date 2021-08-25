@@ -1,4 +1,4 @@
-// LINT_TAG B8197E6574AA11C8666443956D3C1E409572DBC359BD90D763D62A4315024F57
+// LINT_TAG B2E548B0E1DF5382F576C6C1D38F3ED2C505AA50AFD5528F894F4AA327D108A4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9940,14 +9940,6 @@ class DataService {
         return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
-    }
-
-    deleteRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
-    }
-
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
     }
@@ -10453,6 +10445,26 @@ class DataService {
 
     updateActionHistory(params) {
         return this.doPut('nc/updateActionHistory', params);
+    }
+
+    queryRskList(params) {
+        return this.doPut('rsk/queryRskList', params);
+    }
+
+    processToNextRSKStatus(params) {
+        return this.doPut('rsk/processToNextRSKStatus', params);
+    }
+
+    getRskData(params) {
+        return this.doPut('rsk/getRiskManagementData', params);
+    }
+
+    getPotentialAreasOfImpactList(params) {
+        return this.doPut('rsk/getPotentialAreasOfImpactList', params);
+    }
+
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
     }
 
     // CM Type API calls

@@ -1,4 +1,4 @@
-// LINT_TAG 2FD182079E0A459B9CF827D35200EB7896974C755AA1952D8021FFF88F08127
+// LINT_TAG 3B9E90D4E8B425D92F5C5C43744C8B721B67D4EED8934B6FFC90D41A17ED2D72
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -61,6 +61,7 @@ class caReportsListingController extends caReportsController {
     }
 
     chooseDownloadReportType() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
             this.domain.downloadReportScope = this;
             angular.element('#downloadCommentsModel').modal('show');

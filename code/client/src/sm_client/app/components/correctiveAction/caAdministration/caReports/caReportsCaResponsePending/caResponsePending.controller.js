@@ -1,4 +1,4 @@
-// LINT_TAG 9A38512D8CB25400BE0C2A3D87BFF6D654D5B931652A70C03DFFC7ABC37740F8
+// LINT_TAG 11DBA28008F39B6F0BA31AAEA9E37703DFB9AB15C1EF5337D1CD8E9F3BE310D1
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -61,6 +61,7 @@ class caResponsePendingController extends caReportsController {
     }
 
     triggerReport() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
             this.domain.downloadReportScope = this;
             angular.element('#downloadCommentsModel').modal('show');

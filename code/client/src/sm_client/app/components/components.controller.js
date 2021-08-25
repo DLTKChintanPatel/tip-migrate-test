@@ -1,4 +1,4 @@
-// LINT_TAG B07DBBAAEC1094A0E583C66DFAFFA2D1E6CD238A0FAD08426C5619FD6E6C6554
+// LINT_TAG 8B4D525095BA311105BA8B31455004249309EF5BE13BBEF3CC8FD93193E0302F
 /**
  * Base controller class
  */
@@ -2870,6 +2870,17 @@ class ComponentController {
                 this.commonLogoutEventListener();
             }
         });
+    }
+
+    fillUpFromToDatesIfNull(record, fromField, toField) {
+        if (this.isNullOrEmpty(record[toField])) {
+            record[toField] = new Date();
+            record[toField] = !this.isNullOrEmpty(record[fromField]) && record[fromField] > record[toField] ? record[fromField] : record[toField];
+        }
+        if (this.isNullOrEmpty(record[fromField])) {
+            record[fromField] = new Date();
+            record[fromField] = !this.isNullOrEmpty(record[toField]) && record[toField] < record[fromField] ? record[toField] : record[fromField];
+        }
     }
 }
 

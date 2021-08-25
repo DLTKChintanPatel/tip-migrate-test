@@ -1,4 +1,4 @@
-// LINT_TAG AF896529C0FC1066404BCBF9CD09D6026E0416A26061B0A8C6680E754157B66A
+// LINT_TAG 3CBEB93C897EA788786A15A5550FA0FA67DEA20CB5165D08BCE1D35DE0F8A80A
 'use strict';
 
 class PotentialAreasOfImpactListService {
@@ -10,7 +10,7 @@ class PotentialAreasOfImpactListService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'potentialAreasOfImpact',
+                "dataField": 'potAreaOfImpactName',
                 "caption":   lang.POTENTIAL_AREAS_OF_IMPACT
             },
             {

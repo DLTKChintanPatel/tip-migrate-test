@@ -1,4 +1,4 @@
-// LINT_TAG CF3C645D88E639A95FE841505E882D5F1E68241694DD6A774003399D677E55FF
+// LINT_TAG 9FF8E1E5745E4FF6EB165014AF021AFE1FBAF34DDD428A566C6D45BCBCC12062
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -406,6 +406,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 this.saveCustomElementsData(this.domain.getFmeRecord())
                     .then(() => {
                         if (fmeRecordParams.isCreating) {
+                            this.domain.editAfterNavigation = true;
                             this.navigateToProcessing();
                         } else {
                             this.initializeUILayout();
@@ -578,7 +579,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.fmeRecord.fmeCommodity = rec.commRefNum;
             this.fmeRecord.fmeModelNumber = rec.modelNumber;
             this.fmeRecord.fmePartCriticality = rec.partCriticalityCode;
-            this.fmeRecord.fmeMslLevel = rec.fmeMslLevel;
+            this.fmeRecord.fmeMslLevel = rec.mslLevel;
             this.fmeRecord.productGroup = rec.partGroup;
             this.fmeRecord.productSubgroup = rec.productSubgroup;
             this.fmeRecord.fmeDrawNum = rec.drawingNumber;
@@ -1170,7 +1171,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "displayLabelID":          "PRODUCT_GROUP",
                 "isVisible":               true,
                 "drawRedBorder":           false,
-                "isReadOnly":              false,
+                "isReadOnly":              true,
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "productGroup",
                 "ngChangeEventName":       "dataModified",
@@ -1189,7 +1190,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "displayLabelID":          "PRODUCT_SUB_GROUP",
                 "isVisible":               true,
                 "drawRedBorder":           false,
-                "isReadOnly":              false,
+                "isReadOnly":              true,
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "productSubgroup",
                 "ngChangeEventName":       "dataModified",
@@ -1309,7 +1310,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "fmeDrawNum",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "fmeDrawNumModified",
                 "maxlength":               30,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1500,6 +1501,11 @@ class FmeIdentificationController extends FailureModeEffectsController {
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
         }
+    }
+
+    fmeDrawNumModified () {
+        this.fmeRecord.fmeDrawRev = null;
+        this.dataModified();
     }
 }
 

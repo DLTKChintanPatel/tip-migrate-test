@@ -1,4 +1,4 @@
-// LINT_TAG 469DA49E56663C835143E6A13D21BB359B4E5DA6E241DF95B0C11EA21768C242
+// LINT_TAG 8CF5F9B5B75BE8722C0A36FDA99889722F336A8DDB1B6A687F06ADB26F6C77F5
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -200,6 +200,7 @@ class FailureModeEffectsController extends ComponentController {
         if (this.isNullOrEmpty(this.fmeTypeSelect)) {
             return;
         }
+        angular.element('#fmeTypeSelectId').modal('hide');
         let fmeType = this.fmeTypeSelect;
         let fmeData = this.getEmptyFmeData();
         fmeData.fmeRecord = this.getNewFmeRecord(fmeType);

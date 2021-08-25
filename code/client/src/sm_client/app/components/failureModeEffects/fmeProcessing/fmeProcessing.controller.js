@@ -1,4 +1,4 @@
-// LINT_TAG DCDD0857B75414BC3C2E72594EA4DD8F56A705B331835784C44C17CE1FDFE67
+// LINT_TAG C5D71532179F1D5CA7D6F8CB245DD2046ED2049CEA8E0EED9527441FF0B6798
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -73,6 +73,11 @@ class FmeProcessingController extends FailureModeEffectsController {
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("FMEProcessingParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+
+        if (this.domain.editAfterNavigation) {
+            this.domain.editAfterNavigation = false;
+            this.dataModified();
+        }
     }
 
     initializeUILayout() {
@@ -346,8 +351,8 @@ class FmeProcessingController extends FailureModeEffectsController {
             .map(item => ({
                 "id":   item.category,
                 "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
-            }))
-            .sort((item1, item2) => item1.name < item2.name);
+            }));
+        this.fmeRecord.categoryList.sort((item1, item2) => item1.name < item2.name ? -1 : 1);
     }
 
     // getRiskAssessmentLevelList() {

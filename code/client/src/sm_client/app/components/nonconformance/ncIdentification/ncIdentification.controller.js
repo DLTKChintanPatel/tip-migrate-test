@@ -1,4 +1,4 @@
-// LINT_TAG 3091BCD5F3B8585F8DAE88F663691D92F03A5064FC93561E815D96C87800F516
+// LINT_TAG D708352F5E9D8F5CFC0D999A7CDFAF440DAFE480B55F2D6CC8913B3E9AE5B2C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1436,7 +1436,7 @@ class NcIdentificationController extends NonconformanceController {
         if ( this.unassigned.length == 1 && this.assigned.length == 0 ) {   //Auto assign if there is only 1 serial #36941
             this.assigned.push(this.unassigned[0]);
             this.unassigned = [];
-            this.twoPaneDone(true);
+            this.twoPaneDone(true, false);
         } else {
             this.assignedTemp = angular.copy(this.assigned);
             this.unassignedTemp = angular.copy(this.unassigned);
@@ -1854,8 +1854,9 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    twoPaneDone(autoAssign) {
+    twoPaneDone(autoAssign, confirm) {
         $log.info("twoPaneDone");
+        angular.element( '#warningMessYesNoTwoPaneModal' ).modal( 'hide' );
         let transactSnBySerial = {};
         let serialByTransactSn = {};
         if (this.ncSerialMasterList && this.ncSerialMasterList.length > 0) {
@@ -1889,6 +1890,13 @@ class NcIdentificationController extends NonconformanceController {
             };
             this.traceBySerialGridData.push(obj);
         }
+
+        if (this.traceBySerialGridData.length == 0 && !confirm) {
+            this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
+            angular.element( '#warningMessYesNoTwoPaneModal' ).modal( 'show' );
+            return;
+        }
+
         if (!this.disSerial) {
             this.domain.isNcUpdating = true;
             this.isNcUpdating = true;
@@ -6698,7 +6706,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         };
         let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = "";
+        let modLinkFrom = (this.ncRecord.modLinkFrom && this.ncRecord.modLinkFrom.length > 0) ? this.ncRecord.modLinkFrom : "NC";
 
         this.ncIdentificationService.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {

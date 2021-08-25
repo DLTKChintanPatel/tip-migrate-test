@@ -1,4 +1,4 @@
-// LINT_TAG 6599E2228E4B7DFEEDD747A8DC9AB5F7549AF901A6D65069A12CFBA0D9AD73F1
+// LINT_TAG 7557A03707D116BD8CB38E295EFFB5B414054A525616C3176926C9C430F9C88F
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -479,6 +479,7 @@ class RiskManagementController extends ComponentController {
                     this.showWarningMessage(data.message);
                 } else if ( data.rskRecord ) {
                     this.setRskDataInScreen(data);
+                    this.getPotentialAreasOfImpactList();
                     this.scope.$broadcast( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
                 }
             } );
@@ -518,6 +519,24 @@ class RiskManagementController extends ComponentController {
                     }
                 });
         }
+    }
+
+    getPotentialAreasOfImpactList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      "A",
+            "rskType":      this.domain.rskData.rskType.type
+        };
+        this.dataService.getPotentialAreasOfImpactList( params )
+            .then( data => {
+                $log.info( 'getPotentialAreasOfImpactList: ', data );
+                if ( data.data.message ) {
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.potentialAreasOfImpactList = data.data.potentialAreasOfImpactList;
+                }
+            } );
     }
 
     subscriptionEnabled () {

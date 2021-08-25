@@ -1,4 +1,4 @@
-// LINT_TAG A095AA46AA28F96CD8F26D6693BD426F71ADDAC612F18C06F4BFE4539D0EA983
+// LINT_TAG D30FA8B4F0572FB53C051DE453AA4C5535429EA4F470AF4824C37FD02577A114
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -596,10 +596,10 @@ class GridController {
             }
         } );
         // DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {
-        //     extenders: {
-        //         controllers: {
-        //             columns: {
-        //                 getChooserColumns: function() {
+        //     "extenders": {
+        //         "controllers": {
+        //             "columns": {
+        //                 "getChooserColumns": function() {
         //                     var result = this._columns;
         //                     result.sort(function(column1, column2) {
         //                         return column1.visibleIndex - column2.visibleIndex;
@@ -609,7 +609,7 @@ class GridController {
         //             }
         //         }
         //     }
-        //  });
+        // });
         return this.gridDefaultConfig;
     }
 

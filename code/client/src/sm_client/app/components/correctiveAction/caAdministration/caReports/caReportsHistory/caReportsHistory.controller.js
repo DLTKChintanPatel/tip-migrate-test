@@ -1,4 +1,4 @@
-// LINT_TAG 536D4EDB184FDFFE4E62F7D5A1ED16AF0F31577A5548388298AD24F0889945DC
+// LINT_TAG 5C32A859A128AF8A84A5557934FD4CAF63B1F811AB4391E055B5DADB77EAC7C8
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -61,6 +61,7 @@ class caReportsHistoryController extends caReportsController {
     }
 
     chooseDownloadReportType() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
             this.domain.downloadReportScope = this;
             this.updateMRUs();

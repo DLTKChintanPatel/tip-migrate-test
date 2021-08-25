@@ -1,4 +1,4 @@
-// LINT_TAG 763BA96049DAF0D7AF076628A7B8C19EE44AF7332F372E07709CB5E8F00338B5
+// LINT_TAG 4E0A5975295456DCCDFA18A6E18BDD33FA0C3934490E7248ED1AE45B392FE7AA
 'use strict';
 
 class FmeTypeRelApprovalGroupService {
@@ -49,7 +49,7 @@ class FmeTypeRelApprovalGroupService {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
-                "dataType ":    'date',
+                "dataType":     'date',
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },

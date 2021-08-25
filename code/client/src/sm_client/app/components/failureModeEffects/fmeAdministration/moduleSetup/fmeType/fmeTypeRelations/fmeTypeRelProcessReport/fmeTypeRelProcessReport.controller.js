@@ -1,4 +1,4 @@
-// LINT_TAG 26B898C01CAAB03FB48CCA15EB0D484CCC7B36A90E118BF65015B4D7222A485E
+// LINT_TAG CF4D5E44E579EB19B4AA61CEBA64FA9A359E86BA5F40A24069898A1808DD8C85
 'use strict';
 
 import $log from 'hlog';
@@ -294,6 +294,7 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
                             this.timeout(() => {
                                 let dataGrid = getGridInstance(this.gridContainer);
                                 dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "fmeRptType"));
+                                dataGrid.editCell(this.selectedRelationIndex, 'fmeRptType');
                             }, 100);
                         });
                     }

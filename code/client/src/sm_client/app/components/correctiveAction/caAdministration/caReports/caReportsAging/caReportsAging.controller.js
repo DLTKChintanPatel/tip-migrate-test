@@ -1,4 +1,4 @@
-// LINT_TAG 95BE7B7442ED663EA5B70D7541D11B5CF1357D0EE7FA0AC6D1D92D5C4DB8AAAF
+// LINT_TAG 3D18BAC6917BB4488B24F53A09F518EB64AEE59C245EAB817F228ED5284ED928
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -59,6 +59,7 @@ class caReportsAgingController extends caReportsController {
     }
 
     chooseDownloadReportType() {
+        this.fillUpFromToDatesIfNull(this.record, "dateOfActionFrom", "dateOfActionTo");
         if (!this.validateDates(this.record.dateOfActionFrom, this.record.dateOfActionTo, '#dateFrom')) {
             return;
         }

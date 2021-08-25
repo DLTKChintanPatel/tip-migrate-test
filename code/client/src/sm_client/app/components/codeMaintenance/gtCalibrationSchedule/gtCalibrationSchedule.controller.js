@@ -1,4 +1,4 @@
-// LINT_TAG 19362949E2E928321B0988617819A380BD6FBD4C6F3B9491E02864696C90A261
+// LINT_TAG ECA32C7A0A0B6DC076662554553083C079E780A05A147E79FC63D980492E17A0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -50,6 +50,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     }
 
     triggerReport() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.record.dateCreatedFrom && this.record.dateCreatedTo && moment(this.record.dateCreatedFrom).isAfter(this.record.dateCreatedTo)) {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');

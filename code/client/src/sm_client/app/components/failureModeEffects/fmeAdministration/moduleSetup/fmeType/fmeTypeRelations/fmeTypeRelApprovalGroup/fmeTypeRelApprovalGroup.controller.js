@@ -1,4 +1,4 @@
-// LINT_TAG C8F2808E08D6EFF088417DDAD892FD6DB5B9B74E6C11CE8CC5A3D09AB009465E
+// LINT_TAG 614897CB68CF722550D8B769BB1630057EC511566280D150A48E13C7702AA543
 'use strict';
 
 import $log from 'hlog';
@@ -439,6 +439,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                             this.timeout(() => {
                                 let dataGrid = getGridInstance(this.gridContainer);
                                 dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
+                                dataGrid.editCell(this.selectedRelationIndex, 'groupId');
                             }, 100);
                         });
                     }

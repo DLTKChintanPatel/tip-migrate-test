@@ -1,4 +1,4 @@
-// LINT_TAG C7B892D3120A12BBB8A7E4136B3A7248E6FD03BE720AD46D2A9F68E840AA33A8
+// LINT_TAG 934892DE5CA1DEDE26BBFE7134051C4E45FAC66805FD1AE5C2E13A18334D379A
 'use strict';
 import $log from 'hlog';
 
@@ -54,16 +54,17 @@ class RiFaiReportController extends ComponentController {
     }
 
     runReport() {
+        this.params.firstDateFrom = this.firstDateFrom;
+        this.params.firstDateTo = this.firstDateTo;
+        this.fillUpFromToDatesIfNull(this.params, "firstDateFrom", "firstDateTo");
+        this.firstDateFrom = this.params.firstDateFrom;
+        this.firstDateTo = this.params.firstDateTo;
         // validate
         if ( this.params.risn || this.params.partNumber || this.params.partRevision || this.firstDateFrom || this.firstDateTo ||
                 this.params.serialNum || this.params.reviewedBy || this.params.receiverNum || this.params.manufacturer ||
                 this.params.vNumber || this.params.siteCode ) {
-            if (this.firstDateFrom) {
-                this.params.firstDateFrom = this.dateToFrmtDate(this.firstDateFrom);
-            }
-            if (this.firstDateTo) {
-                this.params.firstDateTo = this.dateToFrmtDate(this.firstDateTo);
-            }
+            this.params.firstDateFrom = this.dateToFrmtDate(this.params.firstDateFrom);
+            this.params.firstDateTo = this.dateToFrmtDate(this.params.firstDateTo);
             if (this.validateFaiDateRange()) {
                 this.getFaiReport();
             }

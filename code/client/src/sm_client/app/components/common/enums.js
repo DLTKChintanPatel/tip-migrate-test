@@ -1,4 +1,4 @@
-// LINT_TAG 96E1AF72D191E0F9F17D4D24DF6F9E9272560BB088B135713A0F7C3872492809
+// LINT_TAG 95BB81794B48B75AB55316032C045FEBB147688E09FD262781C1ED1BF27F20D4
 'use strict';
 
 class Enums {
@@ -1803,6 +1803,14 @@ class Enums {
         // CM Type
         this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
         this.CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName';
+
+        //RSK LIST
+        this.RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER = 'rskProductQualityListGridContainer';
+        this.RSK_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = 'rskProductQualityListGridGenericName';
+
+        //RSK Potential Areas Of Impact
+        this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer';
+        this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName';
 
         //Change Disposition grid
         this.CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer';
