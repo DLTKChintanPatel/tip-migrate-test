@@ -1,4 +1,4 @@
-// LINT_TAG D37F7DBAEE70B59947D5F4B179FEE70D46553ED066A2C7455320A131722C701A
+// LINT_TAG 2D2E52C7EEFCD2CED7ABD152234B2947C2DF49DACEB076323ABD552DF0548258
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2468,6 +2468,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setHostOrganization(Objects.toString(queryResult[1], null));
                         stgOperation.setOperationCode(Objects.toString(queryResult[2], null));
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
+                        stgOperation.setoPControlInspection((queryResult[4] != null) ? queryResult[4].toString() : "F");
+                        stgOperation.setoPControlManufacturing((queryResult[5] != null) ? queryResult[5].toString() : "F");
+                        stgOperation.setoPControlOsp((queryResult[6] != null) ? queryResult[6].toString() : "F");
 
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
@@ -2535,6 +2538,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setHostOrganization((queryResult[1] != null) ? queryResult[1].toString() : "");
                         stgOperation.setOperationCode((queryResult[2] != null) ? queryResult[2].toString() : "");
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
+                        stgOperation.setoPControlInspection((queryResult[4] != null) ? queryResult[4].toString() : "F");
+                        stgOperation.setoPControlManufacturing((queryResult[5] != null) ? queryResult[5].toString() : "F");
+                        stgOperation.setoPControlOsp((queryResult[6] != null) ? queryResult[6].toString() : "F");
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;

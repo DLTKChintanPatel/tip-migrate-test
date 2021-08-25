@@ -1,4 +1,4 @@
-// LINT_TAG BC1B0F4B0F26990CC682B53A456DA7B9BA6749698D614F721E1D3C07F39F1123
+// LINT_TAG 4B9887F56BA1FE6E8B429A44CF222690C588DF333BACB0F80B6884019D44731A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,8 +16,35 @@ public class StgOperation extends StgMasterBase {
     private String operationDesc;
     private long departmentId;
     private long standardOperationId;
+    private String oPControlInspection;
+    private String oPControlManufacturing;
+    private String oPControlOsp;
 
     public StgOperation() {
+    }
+
+    public String getoPControlInspection() {
+        return oPControlInspection;
+    }
+
+    public void setoPControlInspection(String oPControlInspection) {
+        this.oPControlInspection = oPControlInspection;
+    }
+
+    public String getoPControlManufacturing() {
+        return oPControlManufacturing;
+    }
+
+    public void setoPControlManufacturing(String oPControlManufacturing) {
+        this.oPControlManufacturing = oPControlManufacturing;
+    }
+
+    public String getoPControlOsp() {
+        return oPControlOsp;
+    }
+
+    public void setoPControlOsp(String oPControlOsp) {
+        this.oPControlOsp = oPControlOsp;
     }
 
     public long getOperationId() {

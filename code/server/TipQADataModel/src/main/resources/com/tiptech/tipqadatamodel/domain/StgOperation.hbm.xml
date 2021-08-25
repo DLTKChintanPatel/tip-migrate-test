@@ -52,6 +52,15 @@
         <property name="hostOrganization" type="string">
             <column length="10" name="HOST_ORGANIZATION"/>
         </property>
+        <property name="oPControlInspection" type="string">
+            <column name="OP_CONTROL_INSPECTION" length="1" default="'F'"/>
+        </property>
+        <property name="oPControlManufacturing" type="string">
+            <column name="OP_CONTROL_MANUFACTURING" length="1" default="'F'"/>
+        </property>
+        <property name="oPControlOsp" type="string">
+            <column name="OP_CONTROL_OSP" length="1" default="'F'"/>
+        </property>
     </class>
 
   <database-object>
