@@ -1,4 +1,4 @@
-// LINT_TAG 8CFEDAED0EA1A1384DDDF285A10302240714F3069A779298276D36570C68E174
+// LINT_TAG CADD17EBB634CF2CEEC10C8B208CF52193C4444E3952C1B56C55D9D6B3CC34D7
 'use strict';
 
 import $log from 'hlog';
@@ -308,6 +308,7 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
                             this.timeout(() => {
                                 let dataGrid = getGridInstance(this.gridContainer);
                                 dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "caType"));
+                                dataGrid.editCell(this.selectedRelationIndex, 'caType');
                             }, 100);
                         });
                     }

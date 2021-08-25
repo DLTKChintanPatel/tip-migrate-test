@@ -1,4 +1,4 @@
-// LINT_TAG E8407C9A3C057EF8A0F0E7774B1BC54F119D57670CD6841EE39A3DD27CF33614
+// LINT_TAG C80CC7BC2900C82A9FB51C99942ECEA700DC3B4BCFD3326999B8543D55D50F58
 'use strict';
 
 class FmeTypeRelReportTypeService {
@@ -28,6 +28,21 @@ class FmeTypeRelReportTypeService {
                 "alignment": 'center',
                 "dataField": 'fmeRptType',
                 "caption":   lang.REPORT_SETUP_TYPE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "caption":      lang.DATE_REVISED,
+                "dataType":     'date',
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',

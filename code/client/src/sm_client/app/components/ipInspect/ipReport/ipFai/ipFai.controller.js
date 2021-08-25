@@ -1,4 +1,4 @@
-// LINT_TAG 48F52D3214A8CD4469836318549D735FE3B6298A8987C22FB2A6A3515BBA836
+// LINT_TAG 9A08B52E1E014CA23995DE39075D85DCABEED82823132BB222B287D4B45732B3
 'use strict';
 import $log from 'hlog';
 
@@ -42,16 +42,16 @@ class IpFaiController extends ComponentController {
     }
 
     runReport() {
+        this.params.firstDateFrom = this.firstDateFrom;
+        this.params.firstDateTo = this.firstDateTo;
+        this.fillUpFromToDatesIfNull(this.params, "firstDateFrom", "firstDateTo");
+        this.firstDateFrom = this.params.firstDateFrom;
+        this.firstDateTo = this.params.firstDateTo;
         // validate?
         if ( this.params.ipsn || this.params.partNumber || this.params.partRevision || this.firstDateFrom || this.firstDateTo ||
                 this.params.serialNum || this.params.reviewedBy || this.params.mfgProcessRef || this.params.workOrder ) {
-            if (this.firstDateFrom) {
-                this.params.firstDateFrom = this.dateToFrmtDate(this.firstDateFrom);
-            }
-            if (this.firstDateTo) {
-                this.params.firstDateTo = this.dateToFrmtDate(this.firstDateTo);
-            }
-
+            this.params.firstDateFrom = this.dateToFrmtDate(this.params.firstDateFrom);
+            this.params.firstDateTo = this.dateToFrmtDate(this.params.firstDateTo);
             this.getFaiReport();
         } else {
             this.messageDialogBoxService.show("RPT_GEN_AT_LEAST_ONE", this.enums.MESSAGE_DIALOG_BOX.OK);

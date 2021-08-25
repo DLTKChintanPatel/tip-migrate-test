@@ -1,4 +1,4 @@
-// LINT_TAG 853CCAF349595076512281F63DA471953D51DFE7F9CEB29325E545C0E1AD903D
+// LINT_TAG 36FC28E2D4438B7C173976AF9A4588367F9C365ADB9BFFE2A1CED7850BFECD71
 'use strict';
 
 class fmeApprovalsService {
@@ -43,7 +43,7 @@ class fmeApprovalsService {
                 "alignment":    'center',
                 "dataField":    'presp',
                 "dataType":     'string',
-                "caption":      lang.RESPONSIBLE_APPRO,
+                "caption":      lang.RESPONSIBLE_FOR_APPROVAL,
                 "cellTemplate": (container, options) => {
                     if (options.data.presp) {
                         container.append(`${options.data.presp} `);
@@ -55,13 +55,13 @@ class fmeApprovalsService {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
                 "dataType":  'date',
-                "caption":   lang.DATE_TIME_APPRO
+                "caption":   lang.TRANSACTION_COMPLETED,
             },
             {
                 "alignment":    'center',
                 "dataField":    'approvedby',
                 "dataType":     'string',
-                "caption":      lang.APPROVED_BY,
+                "caption":      lang.TRANSACTED_BY,
                 "cellTemplate": (container, options) => {
                     if (options.data.approvedby) {
                         container.append(`${options.data.approvedby} `);
@@ -75,15 +75,14 @@ class fmeApprovalsService {
                 "dataType":  'string',
                 "caption":   lang.APPROVAL_STATUS,
             },
-            {
-                "alignment": 'center',
-                "dataField": 'asmntOrder',
-                "dataType":  'number',
-                "caption":   lang.TASK_SEQUENCE,
-                "sortOrder": 'asc',
-                "visible":   false
-            },
-
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'asmntOrder',
+            //     "dataType":  'number',
+            //     "caption":   lang.TASK_SEQUENCE,
+            //     "sortOrder": 'asc',
+            //     "visible":   false
+            // },
         ];
         return columns;
     }

@@ -9940,14 +9940,6 @@ class DataService {
         return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
-    }
-
-    deleteRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
-    }
-
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
     }
@@ -10455,7 +10447,27 @@ class DataService {
         return this.doPut('nc/updateActionHistory', params);
     }
 
-    // CM Type API calls
+    queryRskList(params) {
+        return this.doPut('rsk/queryRskList', params);
+    }
+
+    processToNextRSKStatus(params) {
+        return this.doPut('rsk/processToNextRSKStatus', params);
+    }
+
+    getRskData(params) {
+        return this.doPut('rsk/getRiskManagementData', params);
+    }
+
+    getPotentialAreasOfImpactList(params) {
+        return this.doPut('rsk/getPotentialAreasOfImpactList', params);
+    }
+
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    }
+
+   // CM Type API calls
     getCmTypeList(params) {
         return this.doPut('cm/getCmTypeList', params);
     }

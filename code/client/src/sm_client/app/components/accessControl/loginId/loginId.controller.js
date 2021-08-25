@@ -1,4 +1,4 @@
-// LINT_TAG 27E109F6C1D9C165CCF77E102584035C63F91CE3BB63DA8DDDED3476D931FD70
+// LINT_TAG E41BB5A9197547EF2C39518560AC85163FDB6A3F5DF797E9C7751AEC467DA77B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -223,6 +223,7 @@ class LoginIdController extends ComponentController {
             "receiveSprEmailValue": false,
             "receiveTmEmailValue":  false,
             "receiveGtEmailValue":  false,
+            "receiveFmeEmailValue": false,
             "primarySecGroup":      null,
             "rStatus":              "A"
         };
@@ -334,6 +335,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentSelectedLoginIdDetail.receiveSprEmail = this.domain.currentSelectedLoginIdDetail.receiveSprEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveTmEmail = this.domain.currentSelectedLoginIdDetail.receiveTmEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveGtEmail = this.domain.currentSelectedLoginIdDetail.receiveGtEmailValue == true ? 'T' : 'F';
+            this.domain.currentSelectedLoginIdDetail.receiveFmeEmail = this.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue == true ? 'T' : 'F';
             acIdsToSave = this.domain.currentSelectedLoginIdDetail;
         }
 
@@ -402,7 +404,17 @@ class LoginIdController extends ComponentController {
             }));
         }
 
-        let receiveEmailCheckboxes = [ 'receiveAmEmailValue', 'receiveCaEmailValue', 'receiveChEmailValue', 'receiveDmEmailValue', 'receiveNcEmailValue', 'receiveRiEmailValue', 'receiveTmEmailValue', 'receiveGtEmailValue' ];
+        let receiveEmailCheckboxes = [
+            'receiveAmEmailValue',
+            'receiveCaEmailValue',
+            'receiveChEmailValue',
+            'receiveDmEmailValue',
+            'receiveNcEmailValue',
+            'receiveRiEmailValue',
+            'receiveTmEmailValue',
+            'receiveGtEmailValue',
+            'receiveFmeEmailValue'
+        ];
         let emailAbsent = false;
         if (!this.domain.currentSelectedLoginIdDetail.email) {
             receiveEmailCheckboxes.forEach(item => {
@@ -753,6 +765,7 @@ class LoginIdController extends ComponentController {
         self.domain.currentSelectedLoginIdDetail.receiveSprEmailValue = self.domain.currentSelectedLoginIdDetail.receiveSprEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveTmEmailValue = self.domain.currentSelectedLoginIdDetail.receiveTmEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveGtEmailValue = self.domain.currentSelectedLoginIdDetail.receiveGtEmail == 'T' ? true : false;
+        self.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue = self.domain.currentSelectedLoginIdDetail.receiveFmeEmail == 'T' ? true : false;
     }
 
     convertCurrentBusinessUnitDetailData(self) {

@@ -1,4 +1,4 @@
-// LINT_TAG 756F220379C22087EC6134E6717D58BE3CD0F122F66BCDA6164C3102EB14D757
+// LINT_TAG C4BE29C04E4D0AA9D30C90A5FEEE96689C65326C44C9A4ABEB792B824BE51E80
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2293,7 +2293,7 @@ class ncDispositionController extends NonconformanceController {
             }
         };
         let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = "";
+        let modLinkFrom = "NC";
 
         this.ncDispositionService.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {
