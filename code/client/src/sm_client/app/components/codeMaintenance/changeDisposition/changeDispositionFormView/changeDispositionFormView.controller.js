@@ -1,4 +1,4 @@
-// LINT_TAG D55B62B6328765DCD4F960F615311AEE9D587916039D61151A70D628D63ED50D
+// LINT_TAG 3636FC3DAE387B739CD327077D58B824DF43D405752A0D57D917575FF639C90E
 'use strict';
 import $log from 'hlog';
 import ChangeDispositionController from '../changeDisposition.controller';
@@ -33,8 +33,8 @@ class ChangeDispositionFormViewController extends ChangeDispositionController {
             if (self.record.changeDisposition && self.record.changeDisposition != "") {
                 self.saveData(self.record);
             } else {
-                this.messageDialogBoxService.show(this.getVariMessage(self.vari[0].ENTER_CHANGE_DISPOSITION), this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.setFocus("Change_Disposition");
+                self.messageDialogBoxService.show(self.getVariMessage(self.vari[0].ENTER_CHANGE_DISPOSITION), self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.setFocus("Change_Disposition");
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
@@ -53,7 +53,7 @@ class ChangeDispositionFormViewController extends ChangeDispositionController {
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                this.messageDialogBoxService.show(this.getVariMessage(self.vari[0].SAVE_DATA_WARNING), this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(self.getVariMessage(self.vari[0].SAVE_DATA_WARNING), self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } );
     }

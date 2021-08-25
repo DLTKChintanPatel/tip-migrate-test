@@ -1,4 +1,4 @@
-// LINT_TAG 6EF56C6B781925C93604A90A1560CEEE5DD5620373F15C752A6FB1053CA0459E
+// LINT_TAG 9BEE6B3E69A3F93A7D232D3846C0ED7ABA60DBC7222E2EA6CB20F00621B187DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -62,10 +62,10 @@ class ChangeDispositionController extends ComponentController {
         this.changeDispositionService.saveUpdateChangeDisposition( params )
             .then( data => {
                 $log.info( 'saveUpdateChangeDisposition: ', data );
-                if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let changeDispositionRecord = data.data.changeDispositionRecord;
+                    let changeDispositionRecord = data.changeDispositionRecord;
                     if (this.domain.newRecord) {
                         this.domain.originalGridData.push(changeDispositionRecord);
                         this.domain.gridDataResults.push(changeDispositionRecord);
@@ -99,7 +99,7 @@ class ChangeDispositionController extends ComponentController {
         }
     }
 
-    createNewSegment() {
+    createNewRecord() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
@@ -141,8 +141,8 @@ class ChangeDispositionController extends ComponentController {
         this.changeDispositionService.saveUpdateChangeDisposition( params )
             .then( data => {
                 $log.info( 'saveUpdateChangeDisposition: ', data );
-                if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.setFocus("Change_Disposition");
                 } else {
                     this.removeFromGrid();

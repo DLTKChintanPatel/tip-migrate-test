@@ -1,4 +1,4 @@
-// LINT_TAG 10E8173EBBA680834E43F3E8660F25AD96C6950DD8A4535265B3C9594411FD0F
+// LINT_TAG 266364119AE8D0171271FCE4E0DAA62B5DB2AEEFEF31AEDAE771478EF65E431A
 'use strict';
 
 class ChangeDispositionService {
@@ -7,7 +7,7 @@ class ChangeDispositionService {
     }
 
     saveUpdateChangeDisposition(params) {
-        return this.dataService.saveUpdateChangeDisposition(params).then(data => data);
+        return this.dataService.saveUpdateChangeDisposition(params).then(data => data.data);
     }
 
     static factory ( dataService ) {

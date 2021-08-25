@@ -1,4 +1,4 @@
-// LINT_TAG AEA8792DE025B78DBF99BC1748BFBDAFC370AF5BEEB45E2CE2BF5D8D607DFE37
+// LINT_TAG 84985B9D2A72949AB788DE6139BA9CA1CB6F03073ACB355F8B7C3F4EB0B2C7B7
 'use strict';
 import $log from 'hlog';
 import ChangeDispositionController from '../changeDisposition.controller';
@@ -39,10 +39,10 @@ class ChangeDispositionQueryController extends ChangeDispositionController {
         this.changeDispositionQueryService.getChangeDispositionList( params )
             .then( data => {
                 $log.info( 'getChangeDispositionList: ', data );
-                if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.data.changeDispositionRecordList;
+                    this.domain.originalGridData = data.changeDispositionRecordList;
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};

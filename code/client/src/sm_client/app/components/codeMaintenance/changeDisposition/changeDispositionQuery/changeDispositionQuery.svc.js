@@ -1,4 +1,4 @@
-// LINT_TAG CA32AC1030F4AEC3E7AFF1ECB4D1D5D605349D8947D90C3E98183A931ACBAE62
+// LINT_TAG 8DD7783CD9EF47D0F3C1EB54363439500321BBD36870D9074FC97C1393D76827
 'use strict';
 
 class changeDispositionQueryService {
@@ -7,7 +7,7 @@ class changeDispositionQueryService {
     }
 
     getChangeDispositionList( params ) {
-        return this.dataService.getChangeDispositionList( params ).then(data => data);
+        return this.dataService.getChangeDispositionList( params ).then(data => data.data);
     }
 
     static factory ( dataService ) {
