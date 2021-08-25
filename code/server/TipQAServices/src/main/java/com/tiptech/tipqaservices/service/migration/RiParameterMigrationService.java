@@ -1,4 +1,4 @@
-// LINT_TAG 79A46C6A045CD504ABA5585A324522E6DC391802052BD75C8B081E89EBB3118
+// LINT_TAG 6AE10DEE4A3E892A049F91F865E9EBF420C5E8E5D73C101B0973D35FAD10D73B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -94,6 +94,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
                 if (isNull(riSetupLatest)) {
                     return;
                 }
+
                 mapAndExportChildData(resultantMigrationDTO, exportTracker, riSetupLatest, businessUnitList);
                 RiParameterMigrationDTO riParameterMigrationDTO = new RiParameterMigrationDTO();
                 RISetupRequestDTO riSetupRequestDTO = new RISetupRequestDTO();
@@ -103,10 +104,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
                 // Data Segments & UI Layouts
                 addDataSegmentsAndUILayout(resultantMigrationDTO,exportTracker, riParameterMigrationDTO, businessUnitList);
 
-                riSetupLatest.setRiSetupPk(0L);
-                riSetupLatest.setRisetupSn(0L);
-                riSetupLatest.setAutoSampRunDate(null);
-                riSetupRequestDTO.setRiSetup(riSetupLatest);
+                prepareRiSetupRequestDTO(riSetupLatest, riSetupRequestDTO);
                 riParameterMigrationDTO.setRiSetupDTO(riSetupRequestDTO);
                 resultantMigrationDTO.setRiParameters(riParameterMigrationDTO);
                 exportTracker.logExportSuccess(recordType, "No Record Details");
@@ -157,6 +155,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
         gOperationStatusMigrationService.exportBatch(resultantMigrationDTO, exportTracker, operationStatuses, businessUnitList);
 
         autoLevels.add(riSetup.getRiInitAutoLevel());
+        autoLevels.add(riSetup.getZ14InitSampLvl());
         gAutoLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, autoLevels, businessUnitList);
 
         approvalGroups.add(riSetup.getApprovalGroup());
@@ -190,6 +189,12 @@ public class RiParameterMigrationService extends BaseMigrationService {
         }
     }
 
+    private void prepareRiSetupRequestDTO(RiSetup riSetupLatest, RISetupRequestDTO riSetupRequestDTO) {
+        riSetupLatest.setRiSetupPk(0L);
+        riSetupLatest.setRisetupSn(0L);
+        riSetupLatest.setAutoSampRunDate(null);
+        riSetupRequestDTO.setRiSetup(riSetupLatest);
+    }
 
     public void importSingleRecord(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
