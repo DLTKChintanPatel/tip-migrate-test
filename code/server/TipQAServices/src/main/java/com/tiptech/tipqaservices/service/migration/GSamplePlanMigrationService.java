@@ -1,4 +1,4 @@
-// LINT_TAG 78F8FA879FB36FA2CE8C3BEF57CED11E08E71F11323E9D832CA5F9C113039972
+// LINT_TAG 48B1CE020330279186FD7C42A412E41B49CFF05373C6FD04661ACF9030C24ADB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
@@ -61,12 +61,21 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
                 List<GSamplePlansExt> gSampleLevelExtObjList = gSamplePlanDAO.getSamplePlanExtListByPkList(samplePlanPkList, businessUnitList);
                 Map<Long, GSamplePlansExt> extSamplePlanMapper = ListUtils.listToMap(gSampleLevelExtObjList, GSamplePlansExt::getGSamplePlansPk);
 
+                List<Long> aqlSamplePkList = new ArrayList<>();
+                Map<String, List<GAqlSample>> samplePlanToAqlMap = new HashMap<>();
+                List<GAqlSampleExt> gAqlSampleExtObjList = new ArrayList<>();
+                Map<Long, GAqlSampleExt> extAqlMapper = new HashMap<>();
+                boolean isAqlPresent = true;
                 // GAqlSample Relation
                 List<GAqlSample> gAqlSampleObjList = gAqlSampleDAO.getGAqlSampleListByPlanCodes(new ArrayList<>(samplePlanList), businessUnitList);
-                List<Long> aqlSamplePkList = gAqlSampleObjList.stream().map(GAqlSample::getgAqlSamplePk).collect(Collectors.toList());
-                Map<String, List<GAqlSample>> samplePlanToAqlMap = ListUtils.groupList(gAqlSampleObjList, GAqlSample::getPlanCode);
-                List<GAqlSampleExt> gAqlSampleExtObjList = gAqlSampleDAO.getGAqlSampleExtListByPkList(aqlSamplePkList, businessUnitList);
-                Map<Long, GAqlSampleExt> extAqlMapper = ListUtils.listToMap(gAqlSampleExtObjList, GAqlSampleExt::getgAqlSamplePk);
+                if (!isNull(gAqlSampleObjList) && !gAqlSampleObjList.isEmpty()) {
+                    aqlSamplePkList = gAqlSampleObjList.stream().map(GAqlSample::getgAqlSamplePk).collect(Collectors.toList());
+                    samplePlanToAqlMap = ListUtils.groupList(gAqlSampleObjList, GAqlSample::getPlanCode);
+                    gAqlSampleExtObjList = gAqlSampleDAO.getGAqlSampleExtListByPkList(aqlSamplePkList, businessUnitList);
+                    extAqlMapper = ListUtils.listToMap(gAqlSampleExtObjList, GAqlSampleExt::getgAqlSamplePk);
+                } else {
+                    isAqlPresent = false;
+                }
 
                 exportTracker.getgSamplePlanSet().addAll(samplePlanList);
 
@@ -74,8 +83,9 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
                     GSamplePlanMigrationDTO gSamplePlanObj = new GSamplePlanMigrationDTO();
                     gSamplePlanObj.setgSamplePlans(samplePlans);
                     gSamplePlanObj.setgSamplePlansExt(extSamplePlanMapper.get(samplePlans.getGSamplePlansPk()));
-                    setGAqlForSamplePlan(gSamplePlanObj, samplePlanToAqlMap, extAqlMapper);
-
+                    if (isAqlPresent) {
+                        setGAqlForSamplePlan(gSamplePlanObj, samplePlanToAqlMap, extAqlMapper);
+                    }
                     resultantMigrationDTO.getgSamplePlanList().add(gSamplePlanObj);
                     samplePlanList.remove(samplePlans.getPlanCode());
                     exportTracker.logExportSuccess(recordType + "(" + moduleType + ")", samplePlans.getPlanCode());
@@ -154,6 +164,7 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
         gSamplePlanDAO.saveOrUpdate(samplePlans);
         GSamplePlansExt ext = isNull(dto.getgSamplePlansExt()) ? new GSamplePlansExt() : dto.getgSamplePlansExt();
         ext.setGSamplePlansPk(samplePlans.getGSamplePlansPk());
+        ext.setBusinessUnit(samplePlans.getBusinessUnit());
         ext.setRevisedBy(userInfo.getLoginId());
         ext.setDateRevised(currentDate);
         gSamplePlanDAO.saveOrUpdate(ext);
