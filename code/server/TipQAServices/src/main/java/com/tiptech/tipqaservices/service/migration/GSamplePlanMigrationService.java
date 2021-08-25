@@ -1,4 +1,4 @@
-// LINT_TAG 48B1CE020330279186FD7C42A412E41B49CFF05373C6FD04661ACF9030C24ADB
+// LINT_TAG 909F466A2EDBF6E779E5354AE55FDB1C29C3E9D438807FF6F0D98A5C5D150DD2
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
@@ -58,7 +58,10 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
                 // GSamplePlan
                 List<GSamplePlans> gSamplePlanObjList = gSamplePlanDAO.getSamplePlanList(new ArrayList<>(samplePlanList), businessUnitList);
                 List<Long> samplePlanPkList = gSamplePlanObjList.stream().map(GSamplePlans::getGSamplePlansPk).collect(Collectors.toList());
-                List<GSamplePlansExt> gSampleLevelExtObjList = gSamplePlanDAO.getSamplePlanExtListByPkList(samplePlanPkList, businessUnitList);
+                List<GSamplePlansExt> gSampleLevelExtObjList = new ArrayList<>();
+                if (!samplePlanPkList.isEmpty()) {
+                    gSampleLevelExtObjList = gSamplePlanDAO.getSamplePlanExtListByPkList(samplePlanPkList, businessUnitList);
+                }
                 Map<Long, GSamplePlansExt> extSamplePlanMapper = ListUtils.listToMap(gSampleLevelExtObjList, GSamplePlansExt::getGSamplePlansPk);
 
                 List<Long> aqlSamplePkList = new ArrayList<>();
