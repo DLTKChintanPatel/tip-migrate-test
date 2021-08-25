@@ -1,4 +1,4 @@
-// LINT_TAG 9A11E7FDB5AC55BBFC9F402938F81BD4762CA6E9269F68274EA899F87D03541F
+// LINT_TAG C87864E3DE38F37E9A9D490DA97020780583EE139A82764413CD2EFE41C77BC3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -58,6 +58,8 @@ public class ReceivingInspectionRecordDTO {
     private String location;
     private String partBuyer;
     private String warehouse;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateCompleted;
     private String wdsProject;
     private String contract;
@@ -73,6 +75,8 @@ public class ReceivingInspectionRecordDTO {
     private String hostOrderNumber;
     private String isSerialized;
     private String isLotControlled;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date srcDateInserted;
     private String iitype;
     private String startedBy;
@@ -82,6 +86,8 @@ public class ReceivingInspectionRecordDTO {
     private String reinspect;
     private String hasInspectorAttach;
     private String ardNumber;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateCreated;
     private String contractHeader;
     private Long contractLineItem;
