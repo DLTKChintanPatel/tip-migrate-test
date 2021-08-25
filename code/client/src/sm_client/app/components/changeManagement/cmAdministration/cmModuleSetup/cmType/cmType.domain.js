@@ -1,4 +1,4 @@
-// LINT_TAG E84CDCCAD513880BD4BB8478ACE52A10E271946E128C9BA0646F1B3DB2066B0B
+// LINT_TAG E25117BF2B10A292ED8E37FD3DC9CD835B4B3E2E43674210335755B5C2687AF6
 'use strict';
 
 class CmTypeDomain {
@@ -29,29 +29,20 @@ class CmTypeDomain {
         this.currentSelectedRecord = {};
         this.cmTypeGridData = [];
         this.cmTypeGridResults = [];
+        this.gridSettings = {};
 
         this.savedIsScreenReadOnly = false;
         this.savedCmTypeGridResults = [];
         this.savedCurrentRecordIndex = 0;
         this.savedCurrentSelectedRecord = {};
         this.savedCmTypeGridData = [];
-
-        // this.relationDataEdited = false;
-        // this.isCommentsUpdated = false;
-        // this.comments = "";
-        // this.cmTypeGridOriginalData = [];
-        // this.savedCmTypeGridOriginalData = [];
-        // this.mapSource = {};
-        // this.timeOfDayWarn = false;
-        // this.allAttachmentBarSettings = [];
+        this.savedGridSettings = {};
     }
 
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-        // this.isCommentsUpdated = false;
-        // this.comments = "";
     }
 
     createMapSource() {

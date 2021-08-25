@@ -8,7 +8,7 @@
                         <label>{{vm.vari[0].CM_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="2" class="form-control" ng-change="vm.dataModified()" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CM_TYPE, 'CM_Type')" />
+                        <input type="text" maxlength="4" class="form-control" ng-change="vm.dataModified()" ng-disabled="!vm.domain.newRecord" ng-model="vm.domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CM_TYPE, 'CM_Type')" />
                     </div>
                     <div class="col-md-2" style="text-align: right">
                         <label>{{vm.vari[0].CM_STYLE}}</label>
@@ -110,7 +110,7 @@
                         <label>{{vm.vari[0].WAITING_PROCESSING}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.autoAssignAuthorWa || vm.domain.isScreenReadOnly"
+                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.loginApprWpPriInterCont || vm.domain.isScreenReadOnly"
                         ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.loginApprWpAssignee" name="none" autocomplete="off" ng-blur="vm.validateLoginId('loginApprWpAssignee')"
                         ng-focus="vm.helpModalListener(vm.vari[0].WAITING_PROCESSING, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:5')" >
                         <span ng-click="vm.openAssigneeFind('loginApprWpAssignee')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -121,7 +121,7 @@
                         <span ng-click="vm.openLoginIdFindForm('loginApprWpCcEmail')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-3 text-center">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.currentSelectedRecord.loginApprWpAssignee || vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.loginApprWpPriInterCont" ></div>
                     </div>
                 </div>
@@ -130,7 +130,7 @@
                         <label>{{vm.vari[0].WAITING_CLOSE}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.autoAssignAuthorWcl || vm.domain.isScreenReadOnly"
+                        <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.loginApprWclPriInterCont || vm.domain.isScreenReadOnly"
                         ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.loginApprWclAssignee" name="none" autocomplete="off"
                         ng-blur="vm.validateLoginId('loginApprWclAssignee')" ng-focus="vm.helpModalListener(vm.vari[0].WAITING_CLOSE, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:7')" >
                         <span ng-click="vm.openAssigneeFind('loginApprWclAssignee')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -141,7 +141,7 @@
                         <span ng-click="vm.openLoginIdFindForm('loginApprWclCcEmail')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-3 text-center">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.currentSelectedRecord.loginApprWclAssignee || vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.loginApprWclPriInterCont"></div>
                     </div>
                 </div>
