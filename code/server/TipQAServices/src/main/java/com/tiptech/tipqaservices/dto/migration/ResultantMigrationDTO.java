@@ -1,4 +1,4 @@
-// LINT_TAG B383847CB9A7412804FE2A256D0789021386135B63A7CCFB4ABF68A2CB99EB7E
+// LINT_TAG 234E4E78117793BA35A794C15B6FC90FCD953FE9CA7D5DCADE67753181E4BAE4
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -122,6 +122,7 @@ public class ResultantMigrationDTO {
     private GSetupDTO acParameters;
     private TmSetup tmParameters;
     private SaveImSetupRequestDTO tcmParameters;
+    private List<FmeTypeMigrationDTO> fmeTypeList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -641,5 +642,13 @@ public class ResultantMigrationDTO {
 
     public void setTcmParameters(SaveImSetupRequestDTO tcmParameters) {
         this.tcmParameters = tcmParameters;
+    }
+    
+    public List<FmeTypeMigrationDTO> getFmeTypeList() {
+        return fmeTypeList;
+    }
+
+    public void setFmeTypeList(List<FmeTypeMigrationDTO> fmeTypeList) {
+        this.fmeTypeList = fmeTypeList;
     }
 }
