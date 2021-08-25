@@ -1,8 +1,6 @@
-// LINT_TAG 7BA250F0D90B19892161FE39C57F57F78BADA47A6D0AF49DDA917B93549E4BB
+// LINT_TAG 8D20C46856940DA7778AB3046FA1D74E3C5DD043DEFA8FEB727E489186FE7519
 package com.tiptech.tipqaservices.service.migration;
 
-import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -10,13 +8,10 @@ import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
-import com.tiptech.tipqaservices.service.GlobalProductSetupService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
-import com.tiptech.tipqaservices.service.TmCodeMaintService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -40,25 +35,10 @@ public class TcmParameterMigrationService extends BaseMigrationService {
     MemoService memoService;
 
     @Autowired
-    UtilService utilService;
-
-    @Autowired
     DateUtils dateUtils;
 
     @Autowired
     UserInfo userInfo;
-
-    @Autowired
-    GlobalProductSetupService globalProductSetupService;
-
-    @Autowired
-    TmCodeMaintDAO tmCodeMaintDAO;
-
-    @Autowired
-    TmCodeMaintService tmCodeMaintService;
-
-    @Autowired
-    TmPersonnelDAO tmPersonnelDAO;
 
     @Autowired
     TCMInventoryMasterService tcmInventoryMasterService;
@@ -91,8 +71,7 @@ public class TcmParameterMigrationService extends BaseMigrationService {
                 }
                 mapAndExportChildData(resultantMigrationDTO, exportTracker, tcmSetupLatest, businessUnitList);
                 SaveImSetupRequestDTO tcmSetupDTO = new SaveImSetupRequestDTO();
-                tcmSetupDTO.setImSetup(tcmSetupLatest);
-                if (tcmSetupLatest.getCommentsMtsn() != null && tcmSetupLatest.getCommentsMtsn()  > 0) {
+                if (tcmSetupLatest.getCommentsMtsn() != null && tcmSetupLatest.getCommentsMtsn() > 0) {
                     tcmSetupDTO.setCommentText(memoService.getMemoTextHtml(tcmSetupLatest.getCommentsMtsn(), "TCM", "A", userInfo.getBusinessUnit()));
                 }
                 // Attachments

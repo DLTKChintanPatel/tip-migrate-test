@@ -1,4 +1,4 @@
-// LINT_TAG 11C5C50507D56AA182278EC9FE2D4E25BA21983F60410414E694442778243AA0
+// LINT_TAG 3FD7A573238BA7CAEB298ACFFE73A11743115D621D67A83D305FFE72FA67BA29
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -11,7 +11,6 @@ import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.GlobalProductSetupService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -29,9 +28,6 @@ public class AcParameterMigrationService extends BaseMigrationService {
 
     @Autowired
     MemoService memoService;
-
-    @Autowired
-    UtilService utilService;
 
     @Autowired
     DateUtils dateUtils;
@@ -55,7 +51,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
                 if(isNull(gSetupDTO)) {
                     return;
                 }
-                if (gSetupDTO.getCommentsMtsn() != null && gSetupDTO.getCommentsMtsn()  > 0) {
+                if (gSetupDTO.getCommentsMtsn() != null && gSetupDTO.getCommentsMtsn() > 0) {
                     gSetupDTO.setCommentsText(memoService.getMemoTextHtml(gSetupDTO.getCommentsMtsn(), "AC", "A", dfltAcBuString));
                     gSetupDTO.setIsCommentsUpdating(true);
                 }

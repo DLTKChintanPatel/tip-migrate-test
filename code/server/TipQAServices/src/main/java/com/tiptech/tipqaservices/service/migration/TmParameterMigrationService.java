@@ -1,4 +1,4 @@
-// LINT_TAG 343DBFB208FBFF7EBEEC2196B6F23F0ED9DD97B0FD574CFDBE95BB347642DE1A
+// LINT_TAG 36C679529F477E6029D28C9DF4BC37C9E1553CAEFED6CA785642F0486FE5D02D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -9,11 +9,9 @@ import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
-import com.tiptech.tipqaservices.service.GlobalProductSetupService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.TmCodeMaintService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -35,16 +33,10 @@ public class TmParameterMigrationService extends BaseMigrationService {
     MemoService memoService;
 
     @Autowired
-    UtilService utilService;
-
-    @Autowired
     DateUtils dateUtils;
 
     @Autowired
     UserInfo userInfo;
-
-    @Autowired
-    GlobalProductSetupService globalProductSetupService;
 
     @Autowired
     TmCodeMaintDAO tmCodeMaintDAO;
@@ -67,7 +59,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
                 if (isNull(tmSetupLatest)) {
                     return;
                 }
-                if (tmSetupLatest.getCommentsMtsn() != null && tmSetupLatest.getCommentsMtsn()  > 0) {
+                if (tmSetupLatest.getCommentsMtsn() != null && tmSetupLatest.getCommentsMtsn() > 0) {
                     tmSetupLatest.setCommentsText(memoService.getMemoTextHtml(tmSetupLatest.getCommentsMtsn(), "TM", "A", userInfo.getBusinessUnit()));
                     tmSetupLatest.setIsCommentRevised("T");
                 }
