@@ -1,4 +1,4 @@
-// LINT_TAG B6CA01AE0FE809E792C2B48A89B2F9F38000F7EC81E3CD9E121A1B11867DDAE1
+// LINT_TAG 44D68408F32763640BA45EACC6A5001F6BD0CA8EAD61EA63F58610DB659A3DF1
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -968,7 +968,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
     clickReverseButton() {
         if (this.domain.currentSelectedRI.inspStatus == 'C') {
             this.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reverseInspection();
                 }
             });
@@ -977,7 +977,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if (this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.reverseInspection();
                     }
                 });
