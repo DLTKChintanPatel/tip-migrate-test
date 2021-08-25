@@ -1,4 +1,4 @@
-// LINT_TAG 71007ECBF1EA60DED88CF8F5362FA0EA05218F91C116B18AA103E787AD8856AE
+// LINT_TAG 24598AB40882D72E3BF70D5012A35C709362A45EA63E5C3D34580AD461FAEEE6
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
@@ -44,7 +44,7 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> operationStatusList, List<String> businessUnitList) {
         boolean success = true;
-        operationStatusList = operationStatusList.stream().filter(operationStatus -> !exportTracker.getgOperationStatusSet().contains(operationStatus)).collect(Collectors.toSet());
+        operationStatusList = operationStatusList.stream().filter(operationStatus -> !exportTracker.getgOperationStatusSet().contains(operationStatus) && !isNull(operationStatus)).collect(Collectors.toSet());
         if(!operationStatusList.isEmpty()) {
             try {
                 List<GOperationStatus> gOperationStatusObjList = gOperationStatusDAO.getOperationStatusList(new ArrayList<>(operationStatusList), businessUnitList);

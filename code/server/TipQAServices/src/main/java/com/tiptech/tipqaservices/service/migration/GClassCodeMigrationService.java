@@ -1,4 +1,4 @@
-// LINT_TAG 255FE8744BB49AF7A848051B9F0DCF460A7AEA96B3EA1014CD00DCDD465E3222
+// LINT_TAG D7E63416D270F87D2B824CC75B2C7079AC5D437D2CF6A167CAC2910F0F00255E
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
@@ -40,7 +40,7 @@ public class GClassCodeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> classCodes, List<String> businessUnitList) {
-        Set<String> newClassCodes = classCodes.stream().filter(item -> !exportTracker.getClassCodeSet().contains(item)).collect(Collectors.toSet());
+        Set<String> newClassCodes = classCodes.stream().filter(item -> !exportTracker.getClassCodeSet().contains(item) && !isNull(item)).collect(Collectors.toSet());
         if (!newClassCodes.isEmpty()) {
             try {
                 List<GClassCode> gClassCodeList = gClassCodeDAO.getClassCodeList(new ArrayList<>(newClassCodes), businessUnitList);

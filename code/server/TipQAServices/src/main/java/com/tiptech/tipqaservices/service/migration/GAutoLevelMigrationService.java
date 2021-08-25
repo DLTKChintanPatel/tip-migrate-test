@@ -1,4 +1,4 @@
-// LINT_TAG 387C351CB034392723EE1072557A200E2420277EA8D626A5BB027E7031F34E37
+// LINT_TAG 7EE33234FCA785B699B464053A54C2B90DA166070F6CB9CFEBE4C6A76F9B4111
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
@@ -47,7 +47,7 @@ public class GAutoLevelMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> autoLevelList, List<String> businessUnitList) {
-        autoLevelList = autoLevelList.stream().filter(autoLevel -> !exportTracker.getgAutoLevelSet().contains(autoLevel)).collect(Collectors.toSet());
+        autoLevelList = autoLevelList.stream().filter(autoLevel -> !exportTracker.getgAutoLevelSet().contains(autoLevel) && !isNull(autoLevel)).collect(Collectors.toSet());
         if (!autoLevelList.isEmpty()) {
             try {
                 Set<String> sampleMethods = new HashSet<>();
