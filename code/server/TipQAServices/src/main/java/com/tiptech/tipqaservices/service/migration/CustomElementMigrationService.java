@@ -1,4 +1,4 @@
-// LINT_TAG F9649D960B2C319833AEAF95CF6E2A0BAC526250ED9147C7E576FCCBB8A87B51
+// LINT_TAG ACB5551785ED4AD42F8407B4FA54E17130FDCF729C8CAFF3C2C0A426391AB9ED
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -63,7 +63,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
     UiLayoutDAO uiLayoutDAO;
 
     public static String getKey(CustomElementDTO dto) {
-        return Long.toString(dto.getGUiElementsPk());
+        return Long.toString(dto.getElementId());
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<Long> elementPks, String moduleType, List<String> businessUnitList) throws SQLException {
@@ -128,12 +128,6 @@ public class CustomElementMigrationService extends BaseMigrationService {
             customDataCaptureService.createNewElement(req, resp);
         }
         importTracker.getElementExportIdToImportId().put(element.getElementId(), resp.getElement().getElementId());
-
-        Long key = resp.getElement().getElementId();
-        CustomElementDTO val = resp.getElement();
-        RecordAndStatus<CustomElementDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCustomElementMap(), key.toString(), val);
-        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-        importTracker.getRecordMapForImport().getCustomElementMap().put(key.toString(), recordAndStatus);
     }
 
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
@@ -174,6 +168,10 @@ public class CustomElementMigrationService extends BaseMigrationService {
                 } else {
                     importTracker.logDuplicate(recordType, element.getLabel());
                     recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                    GUiElements prevElement = existingElementsMap.get(element.getLabel());
+                    if (!isNull(prevElement)) {
+                        importTracker.getElementExportIdToImportId().put(element.getElementId(), prevElement.getElementId());
+                    }
                 }
             }
         }
