@@ -1,4 +1,4 @@
-// LINT_TAG ACB5551785ED4AD42F8407B4FA54E17130FDCF729C8CAFF3C2C0A426391AB9ED
+// LINT_TAG E1CAE57D9451A04EA995C25A82AAC8A884E9B780DC95275804936F373EC1D3BF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -153,7 +153,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                 importTracker.logSaveSuccessful(recordType, element.getLabel(), operationType);
                                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                             } else {
-                                importTracker.logException(recordType, element.getLabel() + "Cannot overwrite data segements of different type", operationType, null);
+                                importTracker.logException(recordType, element.getLabel() + "Cannot overwrite data segments of different type", operationType, null);
                                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                             }
                         } else {

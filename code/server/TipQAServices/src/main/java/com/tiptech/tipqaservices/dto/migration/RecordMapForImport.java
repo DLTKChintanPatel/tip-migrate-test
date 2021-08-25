@@ -1,4 +1,4 @@
-// LINT_TAG 633745E4E7BD39361AE7B320AD67BDB859DAADD4831B867B5BEBD06AE6D84785
+// LINT_TAG DB0AA371D8CDC7FB75D3196B225B1EBC37717AEC34D882CCF852E7E2FC455FF3
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -119,6 +119,7 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<SaveImSetupRequestDTO>> tcmParameterMap = new HashMap<>();
     private Map<String, RecordAndStatus<FmeTypeMigrationDTO>> fmeTypeMap = new HashMap<>();
     private Map<String, RecordAndStatus<RiParameterMigrationDTO>> riParameterMap = new HashMap<>();
+    private Map<String, RecordAndStatus<SrCategoryMigrationDTO>> srCategoryMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -638,5 +639,13 @@ public class RecordMapForImport {
 
     public void setRiParameterMap(Map<String, RecordAndStatus<RiParameterMigrationDTO>> riParameterMap) {
         this.riParameterMap = riParameterMap;
+    }
+
+    public Map<String, RecordAndStatus<SrCategoryMigrationDTO>> getSrCategoryMap() {
+        return srCategoryMap;
+    }
+
+    public void setSrCategoryMap(Map<String, RecordAndStatus<SrCategoryMigrationDTO>> srCategoryMap) {
+        this.srCategoryMap = srCategoryMap;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 23B506466D5A4758FADC361EFF4723BE14C11C70B1B87EF0C16CE70DEAC82033
+// LINT_TAG 41BD7D622D231709331E7A9CC63FFEAC0191281A8B52BEAD99245C76BD36B052
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -114,6 +114,7 @@ import com.tiptech.tipqaservices.dto.migration.RecordMapForImport;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.RiParameterMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.SkillLevelMigrationDTO;
+import com.tiptech.tipqaservices.dto.migration.SrCategoryMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.migration.AcParameterMigrationService;
 import com.tiptech.tipqaservices.service.migration.AmTypeMigrationService;
@@ -137,6 +138,7 @@ import com.tiptech.tipqaservices.service.migration.IpTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.NcTypeMigrationService;
 import com.tiptech.tipqaservices.service.migration.NotificationTemplateMigrationService;
 import com.tiptech.tipqaservices.service.migration.RiParameterMigrationService;
+import com.tiptech.tipqaservices.service.migration.SrCategoryMigrationService;
 import com.tiptech.tipqaservices.service.migration.TcmParameterMigrationService;
 import com.tiptech.tipqaservices.service.migration.TmParameterMigrationService;
 import org.apache.commons.io.FileUtils;
@@ -253,6 +255,9 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private RiParameterMigrationService riParameterMigrationService;
+
+    @Autowired
+    private SrCategoryMigrationService srCategoryMigrationService;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -426,11 +431,15 @@ public class ImportExportBuSettingsService {
                 new HashSet<>(exportTracker.getRequestParams().getFmeTypeList()),
                 businessUnitList
         );
+        srCategoryMigrationService.exportBatch(migrationDTO,
+                exportTracker,
+                new HashSet<>(exportTracker.getRequestParams().getSrCategoryList()),
+                businessUnitList
+        );
         acParameterMigrationService.exportSingleRecord(migrationDTO, exportTracker);
         tmParameterMigrationService.exportSingleRecord(migrationDTO, exportTracker);
         tcmParameterMigrationService.exportSingleRecord(migrationDTO, exportTracker, businessUnitList);
         riParameterMigrationService.exportSingleRecord(migrationDTO, exportTracker, businessUnitList);
-        // TODO: export types
     }
 
     private void importDataFromMigrationDtoToDb(ResultantMigrationDTO migrationDTO, ImportTracker importTracker) {
@@ -448,7 +457,7 @@ public class ImportExportBuSettingsService {
         tcmParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
         fmeTypeMigrationService.importBatch(importTracker, migrationDTO);
         riParameterMigrationService.importSingleRecord(importTracker, migrationDTO);
-        // TODO: import types
+        srCategoryMigrationService.importBatch(importTracker, migrationDTO);
     }
 
     public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws Exception {
@@ -599,6 +608,7 @@ public class ImportExportBuSettingsService {
         writeObjectAsJsonFile(absolutePath, migrationDTO.getTcmParameters(), MigrationEnums.BU_MIGRATION_OBJECTS.TcmParameters.getFileName());
         writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getFmeTypeList(), MigrationEnums.BU_MIGRATION_OBJECTS.FmeType.getFileName());
         writeObjectAsJsonFile(absolutePath, migrationDTO.getRiParameters(), MigrationEnums.BU_MIGRATION_OBJECTS.RiParameters.getFileName());
+        writeNonEmptyListAsJsonFile(absolutePath, migrationDTO.getSrCategoryList(), MigrationEnums.BU_MIGRATION_OBJECTS.SrCategory.getFileName());
     }
 
     private <T> void setMigrationObjectListForImport(ResultantMigrationDTO migrationDTO,
@@ -704,6 +714,7 @@ public class ImportExportBuSettingsService {
         setMigrationObjectForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.TcmParameters, SaveImSetupRequestDTO.class, ResultantMigrationDTO::setTcmParameters, RecordMapForImport::setTcmParameterMap, TcmParameterMigrationService::getKey);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.FmeType, FmeTypeMigrationDTO.class, ResultantMigrationDTO::setFmeTypeList, RecordMapForImport::setFmeTypeMap, FmeTypeMigrationService::getKey);
         setMigrationObjectForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.RiParameters, RiParameterMigrationDTO.class, ResultantMigrationDTO::setRiParameters, RecordMapForImport::setRiParameterMap, RiParameterMigrationService::getKey);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.SrCategory, SrCategoryMigrationDTO.class, ResultantMigrationDTO::setSrCategoryList, RecordMapForImport::setSrCategoryMap, SrCategoryMigrationService::getKey);
     }
 
     private void setLoginIdMapInImportTracker(ImportTracker importTracker, List<String> businesssUnitList) {
