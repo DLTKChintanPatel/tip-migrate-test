@@ -1,4 +1,4 @@
-// LINT_TAG 451E8E5075340EA4B3B986E01E83190BEE0B158AD080B6219B62484D1F260BE2
+// LINT_TAG E7458664104F7299DF8A8B2355AD9973239C5B0B40A5F5FC7E0C3D9EF1B89526
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
@@ -38,8 +38,7 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
     @Autowired
     private UserInfo userInfo;
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> causeCodes, List<String> businessUnitList) {
-        boolean success = true;
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> causeCodes, List<String> businessUnitList) {
         Set<String> filteredCauseCodes = causeCodes.stream().filter(causeCode -> !exportTracker.getCauseCodeSet().contains(causeCode)).collect(Collectors.toSet());
         if (!filteredCauseCodes.isEmpty()) {
             try {
@@ -55,10 +54,9 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCauseCodes), ex);
-                success = false;
+                throw ex;
             }
         }
-        return success;
     }
 
     private Map<String, GCauseCodes> getExistingCauseCodeMap(List<GCauseCodes> causeCodesToExportList, List<String> businessUnitList) {

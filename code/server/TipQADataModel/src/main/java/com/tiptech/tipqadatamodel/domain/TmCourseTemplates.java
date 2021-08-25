@@ -1,4 +1,4 @@
-// LINT_TAG 37301557F8150605B805F3BF551B2D3722A97CE231DDC2C005F50C914C29F002
+// LINT_TAG 3C65D1A940A3B5712DA40704B172A9BC78D3FE2796E87CCBF88FD26B815ACB7A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -43,6 +43,9 @@ public class TmCourseTemplates  extends DomainBase {
      private String certificateReq;
      private String refresherCourseOnly;
      private String gradeParams;
+
+     // Non-DB fields
+    private String ctMtsnText;
 
     public TmCourseTemplates() {
     }
@@ -314,9 +317,13 @@ public class TmCourseTemplates  extends DomainBase {
         this.gradeParams = gradeParams;
     }
 
+    public String getCtMtsnText() {
+        return ctMtsnText;
+    }
 
-
-
+    public void setCtMtsnText(String ctMtsnText) {
+        this.ctMtsnText = ctMtsnText;
+    }
 }
 
 

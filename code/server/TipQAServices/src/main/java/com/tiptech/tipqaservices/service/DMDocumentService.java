@@ -1,4 +1,4 @@
-// LINT_TAG ED68AFAB8D248FF4DF4ECC60C3E9B4DAF151740F623E997CD1D194A6CB0793F
+// LINT_TAG F3EC87FB5261DE06D5D9BC404F77BD5D0AD2F9D46F300EEB8370C8DEAC98D903
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1345,7 +1345,8 @@ public class DMDocumentService {
 
         Transaction tx = null;
         if (req.getDmChildDocsList() != null && !req.getDmChildDocsList().isEmpty()) {
-            try (Session session = sessionFactory.openSession()) {
+            Session session = sessionFactory.openSession();
+            try {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
 
@@ -1383,6 +1384,10 @@ public class DMDocumentService {
                 }
                 logger.error(e.getMessage());
                 throw (e);
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
             }
         }
 

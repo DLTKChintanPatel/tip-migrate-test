@@ -1,4 +1,4 @@
-// LINT_TAG 8C8362B62B4ACA6EFA4885821DFC861145C6D05F052072468004C6123BDC5F5F
+// LINT_TAG CDC1C49851580726630BB2054C25E41A6023228E7740AD03541F3AB13F1AD8CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -164,7 +164,10 @@ public class NotificationTemplateService {
     private NcTypeDAO ncTypeDAO;
 
     @Autowired
-    MemoService memoService;
+    private MemoService memoService;
+
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -335,7 +338,8 @@ public class NotificationTemplateService {
                                               String successMessage, TEmailOptions emailOptions) {
         Boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -344,6 +348,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -596,7 +604,8 @@ public class NotificationTemplateService {
                                          String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -606,6 +615,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1044,7 +1057,8 @@ public class NotificationTemplateService {
                                          List<String> toIds, String subject, boolean escalation) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1053,6 +1067,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1063,7 +1081,8 @@ public class NotificationTemplateService {
                                          boolean isProcessing, CaTaskPlan caTaskPlan, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1072,6 +1091,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1081,13 +1104,18 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId, forApprovalRow);
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1720,12 +1748,19 @@ public class NotificationTemplateService {
             String memoText = memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn() ),caTaskPlan.getBusinessUnit()).getText();
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(memoText));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(String.valueOf(caTaskPlan.getTaskSequence())));
+            text = text.replace(generateKeyForFields("Task Assigned To"),
+                    sanitizeString(caTaskPlan.getAssignTo()));
+            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+                    getLoginIdDetailsString(caTaskPlan.getAssignTo()));
         } else {
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(""));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(""));
+            text = text.replace(generateKeyForFields("Task Assigned To"),
+                    sanitizeString(""));
+            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+                    sanitizeString(""));
         }
-
-
+        
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("CORRECT.CA_WHO_RESP"), sanitizeString(caRecord.getCaWhoResp()));
@@ -2226,7 +2261,8 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -2235,6 +2271,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -3024,7 +3064,8 @@ public class NotificationTemplateService {
                                          List<String> ccLoginIdList, String customerNumber) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(ccLoginIdList == null) {
@@ -3037,6 +3078,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -3683,7 +3728,7 @@ public class NotificationTemplateService {
             rtype = "G";
         } else {
             AcIds acIds = businessUnitDAO.getAcIds(session, recipientId);
-            if (shouldAcIdReceiveEmail(acIds, "T")) {
+            if (!isNull(acIds) && shouldAcIdReceiveEmail(acIds, !isNull(approvalGroupService.getLoginIdToNotify(session, moduleName, recipientId)) ? "T" : "F")) {
                 if (forCC) {
                     ccLogins.add(recipientId);
                 } else {
@@ -4634,18 +4679,18 @@ public class NotificationTemplateService {
     public String populateFieldsForFme(String text, FmeRecord fmeRecord, boolean forSubject, String comments,
                                        TEmailOptions emailOptions, String formattedWhoResp, FmeTaskPlanDTO taskPlanRecord) {
 
-//        if (text.contains(generateKeyForFields("Record Link"))) {
+        if (text.contains(generateKeyForFields("Record Link"))) {
 //            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-//                String recordLink = " <baseUrl>?state=app.correctiveaction" +
-//                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
+//                String recordLink = " <baseUrl>?state=app.failuremodeeffects" +
+//                        ".fmeidentification&fmesn=<fmesn>&businessUnit=<businessUnit> ";
 //                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
 //                recordLink = recordLink.replace("<fmesn>", String.valueOf(fmeRecord.getFmesn()));
 //                recordLink = recordLink.replace("<businessUnit>", fmeRecord.getBusinessUnit());
 //                text = text.replace(generateKeyForFields("Record Link"), recordLink);
 //            } else {
-//                text = text.replace(generateKeyForFields("Record Link"), "");
+                text = text.replaceAll(generateKeyForFields(forSubject, "Record Link"), "");
 //            }
-//        }
+        }
         text = text.replace(generateKeyForFields(forSubject, "FME Number"), fmeRecord.getFmenumber());
         text = text.replace(generateKeyForFields(forSubject, "FME Type"), fmeRecord.getFmeType());
         text = text.replace(generateKeyForFields(forSubject, "FME Status"), fmeRecord.getFmeStatus());

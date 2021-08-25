@@ -1,4 +1,4 @@
-// LINT_TAG E2D0FF0B75C4B2C007BA3F7776480286EB16A0EF9D2D8E61CAABBD265223149A
+// LINT_TAG FB29F8A8A2324491B2B3DF7423DB71AF8CE2FD111513D9F06DD8405DA0F07A0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -923,7 +923,8 @@ public class QueryService {
         int increment = allowBlankSearch ? 2 : 1;
         long newId = zGlobalIdDAO.getNextId("CUSTOM_Q_OPERATION_ID", increment);
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             queryDAO.saveOpGroup(opGroup, true, session);
@@ -957,6 +958,10 @@ public class QueryService {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return new BaseDTO();
     }
@@ -976,7 +981,8 @@ public class QueryService {
         }
         Transaction tx = null;
         boolean opChange = false;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             opGroup.setQuery(query);
@@ -1028,6 +1034,10 @@ public class QueryService {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return new BaseDTO();
     }
@@ -1116,7 +1126,8 @@ public class QueryService {
 
         Transaction tx = null;
         boolean opChange = false;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             // handle operations
@@ -1223,6 +1234,10 @@ public class QueryService {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return new BaseDTO();
     }
@@ -1249,7 +1264,8 @@ public class QueryService {
 
         Transaction tx = null;
         boolean opChange = false;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1273,6 +1289,10 @@ public class QueryService {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return response;
     }

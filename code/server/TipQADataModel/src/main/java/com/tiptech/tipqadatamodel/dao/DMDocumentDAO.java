@@ -1,4 +1,4 @@
-// LINT_TAG 97E76BBCE40230A39C73F0404AD7AABE07265F5DE49654313183667CC0D9FE52
+// LINT_TAG B57066A83E90A4B741E15F46113745657B47CF21B2EF9B3B687A7635A609F318
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1445,7 +1445,8 @@ public class DMDocumentDAO extends BaseDAO {
     
     public boolean saveOrUpdateDmDocumentToKeyword(DmDocumentToKeyword dmDocumentToKeyword) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmDocumentToKeyword);
@@ -1456,6 +1457,10 @@ public class DMDocumentDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -1486,7 +1491,8 @@ public class DMDocumentDAO extends BaseDAO {
 
     public DmDocument saveOrUpdateDmDocument(DmDocument dmDocument) throws Exception {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             if(dmDocument.getDmsn() == 0){
                 dmDocument.setDmsn(getNextDmsn(dmDocument.getBusinessUnit()));
             }
@@ -1503,6 +1509,10 @@ public class DMDocumentDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return dmDocument;
     }
@@ -1545,7 +1555,8 @@ public class DMDocumentDAO extends BaseDAO {
      
      public boolean saveOrUpdateDmChildDocument(DmChildDocs dmChildDocs) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmChildDocs);
@@ -1559,6 +1570,10 @@ public class DMDocumentDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -2685,7 +2700,8 @@ public class DMDocumentDAO extends BaseDAO {
     public Boolean saveOrUpdateDmDocumentRecord(DmDocument dmDocument) throws Exception {
         Transaction tx = null;
         Boolean isSuccess = false;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             if(dmDocument.getDmsn() == 0){
                 dmDocument.setDmsn(getNextDmsn(dmDocument.getBusinessUnit()));
             }
@@ -2704,6 +2720,10 @@ public class DMDocumentDAO extends BaseDAO {
             isSuccess = false;
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return isSuccess;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 670E6EFD3BC901536098CF72E827AA51DCB5E9A029A6273D93BE20578227D24F
+// LINT_TAG 2C6EE1A836A119802B995D828DC86DFF8A19090D09D2A077E726B3B581A10F58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,10 @@ public class NcTracePopupDAO extends BaseDAO {
                 tx.rollback(); 
             }
             throw e; 
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return isSuccess;
     }
