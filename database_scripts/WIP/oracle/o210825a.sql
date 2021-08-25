@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/23/2021
+       date: 08/25/2021
    versions: 10.0.0.16
       issue: TWJ-3583
        desc: Added agent 'BOM' for all business unit, service type 'TIPQA', interface type 'HOSTTOQA'
@@ -25,7 +25,7 @@ DECLARE
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
 
 BEGIN
-filename := 'o210823a';
+filename := 'o210825a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
