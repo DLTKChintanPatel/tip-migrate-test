@@ -62,7 +62,7 @@
             </column>
         </property>
         <property name="caRequired" type="string">
-            <column name="CA_REQUIRED" length="1" not-null="true" default="F">
+            <column name="CA_REQUIRED" length="1" not-null="true" default="'F'">
                 <comment>A T/F field referring to RSK Required</comment>
             </column>
         </property>
@@ -91,13 +91,13 @@
                 <comment>An alphanumeric field referring to the reEvalRiskImpact.</comment>
             </column>
         </property>
-        <property name="reEvalRiskRatio" type="long">
+        <property name="reEvalRiskRatio" type="java.lang.Long">
             <column name="RE_EVAL_RISK_RATIO" precision="10" scale="0">
                 <comment>Revision: Numerical reEvalRiskRatio of the document.</comment>
             </column>
         </property>
         <property name="taskComplete" type="string">
-            <column name="TASK_COMPLETE" length="1" not-null="true" default="F">
+            <column name="TASK_COMPLETE" length="1" not-null="true" default="'F'">
                 <comment>Task Complete: When set (T)rue this field indicates that the task is completed.</comment>
             </column>
         </property>

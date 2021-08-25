@@ -177,6 +177,18 @@ Begin
 		ALTER TABLE RSK_TASK_PLAN ADD OWNER NVARCHAR(8);
 	end;
 	
+	set @ex = dbo.columnExists('RSK_TASK_PLAN', 'PREVENTION_CONTROL');
+	if @ex > 0
+	begin
+		ALTER TABLE RSK_TASK_PLAN DROP COLUMN PREVENTION_CONTROL;
+	end;
+	
+	set @ex = dbo.columnExists('RSK_TASK_PLAN', 'OCCURRENCE');
+	if @ex > 0
+	begin
+		ALTER TABLE RSK_TASK_PLAN DROP COLUMN OCCURRENCE;
+	end;
+	
 	-- Task Plan Hist
 	
 	set @ex = dbo.columnExists('RSK_TASK_PLAN_HIST', 'FUNCTIONS');
