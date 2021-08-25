@@ -1,4 +1,4 @@
-// LINT_TAG AAED0165CCEB75248B5020FB7C6DC77C847E341051EBB41355CF8EDBFED2A165
+// LINT_TAG 2F9CF73D83D6874750A45115B7EB398148BCF486F8D0D3908DAB120AD5AEDFD6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -957,7 +957,11 @@ public class FailureModeEffectsService extends BaseDAO {
 
     private List<String> getUnclosedCaList(Session session, List<FmeTaskPlan> fmeTaskPlanList, String businessUnit) {
         List<String> canumberList = fmeTaskPlanList.stream().map(item -> item.getCanumber()).collect(Collectors.toList());
-        return correctiveActionDAO.getUnclosedCaList(session, canumberList, businessUnit);
+        if (!canumberList.isEmpty()) {
+            return correctiveActionDAO.getUnclosedCaList(session, canumberList, businessUnit);
+        } else {
+            return new ArrayList<>();
+        }
     }
 
     @Transactional
