@@ -1,0 +1,193 @@
+// LINT_TAG F36605562B6CE3FE59CF8FCF10CA82A67BB8ACC9E68A9D284A22B3603DA82AC0
+package com.tiptech.tipqaservices.service.migration;
+
+import com.tiptech.tipqadatamodel.dao.IpSetupDAO;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.service.IpGlobalParamsSetupService;
+import com.tiptech.tipqaservices.service.MemoService;
+import com.tiptech.tipqaservices.service.UserInfo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
+
+@Service(value = "IpParameterMigrationService")
+public class IpParameterMigrationService extends BaseMigrationService {
+    final String recordType = "IP Parameters";
+    final String ImportExportKeyForList = "ipParameters";
+
+    @Autowired
+    AttachmentMigrationService attachmentMigrationService;
+
+    @Autowired
+    MemoService memoService;
+
+    @Autowired
+    DateUtils dateUtils;
+
+    @Autowired
+    UserInfo userInfo;
+
+    @Autowired
+    GSampleLevelMigrationService gSampleLevelMigrationService;
+
+    @Autowired
+    GSamplePlanMigrationService gSamplePlanMigrationService;
+
+    @Autowired
+    GClassCodeMigrationService gClassCodeMigrationService;
+
+    @Autowired
+    GAutoLevelMigrationService gAutoLevelMigrationService;
+
+    @Autowired
+    ApprovalGroupMigrationService approvalGroupMigrationService;
+
+    @Autowired
+    IpSetupDAO ipSetupDAO;
+
+    @Autowired
+    IpGlobalParamsSetupService ipGlobalParamsSetupService;
+
+    public static String getKey(IpSetupUpdateRequestDTO dto) {
+        return dto.getIpSetup().getIpsetupSn() + "_" + dto.getIpSetup().getBusinessUnit();
+    }
+
+    public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws Exception {
+        String exportIpParameters = exportTracker.getRequestParams().getExportIpParameters();
+        if ("T".equals(exportIpParameters)) {
+            try {
+                IpSetup ipSetup = ipSetupDAO.getIpSetupObject(userInfo.getBusinessUnit());
+                if (isNull(ipSetup)) {
+                    return;
+                }
+
+                String moduleType = "IP";
+                if (ipSetup.getCommentsMtsn() != null && ipSetup.getCommentsMtsn() > 0) {
+                    ipSetup.setCommentText(memoService.getMemoTextHtml(ipSetup.getCommentsMtsn(), moduleType, "A", userInfo.getBusinessUnit()));
+                    ipSetup.setIsCommentRevised("T");
+                }
+                // Attachments
+                attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, ipSetup.getAttachmentGrp(), moduleType, userInfo.getBusinessUnit());
+
+                mapAndExportChildData(resultantMigrationDTO, exportTracker, ipSetup, businessUnitList);
+
+                resultantMigrationDTO.setIpParameters(prepareIpSetupRequestDTO(ipSetup));
+                exportTracker.logExportSuccess(recordType, "No Record Details");
+            } catch (Exception ex) {
+                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                throw ex;
+            }
+        }
+    }
+
+    private void mapAndExportChildData(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                                       IpSetup ipSetup, List<String> businessUnitList) throws Exception {
+        String moduleType = "IP";
+        Set<String> sampleLevels = new HashSet<>();
+        Set<String> samplePlans = new HashSet<>();
+        Set<String> classCodes = new HashSet<>();
+        Set<String> autoLevels = new HashSet<>();
+        Set<String> approvalGroups = new HashSet<>();
+
+        sampleLevels.add(ipSetup.getInspLevelDflt());
+        sampleLevels.add(ipSetup.getIpDfltInspLevel());
+        gSampleLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, sampleLevels, businessUnitList);
+
+        samplePlans.add(ipSetup.getSampMthdDflt());
+        gSamplePlanMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, samplePlans, businessUnitList);
+
+        autoLevels.add(ipSetup.getIpInitAutoLevel());
+        autoLevels.add(ipSetup.getZ14InitSampLvl());
+        autoLevels.add(ipSetup.getInitMinorSampLvl1916());
+        autoLevels.add(ipSetup.getInitMajorSampLvl1916());
+        gAutoLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, autoLevels, businessUnitList);
+
+        classCodes.add(ipSetup.getDfltClassification());
+        gClassCodeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(classCodes), businessUnitList);
+
+        approvalGroups.add(ipSetup.getApprovalGroup());
+        approvalGroupMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(approvalGroups), businessUnitList);
+    }
+
+    private IpSetupUpdateRequestDTO prepareIpSetupRequestDTO(IpSetup ipSetup) {
+        ipSetup.setIpSetupPk(0L);
+        ipSetup.setIpsetupSn(0L);
+        ipSetup.setAutoSampRunDate(null);
+
+        IpSetupUpdateRequestDTO ipSetupDTO = new IpSetupUpdateRequestDTO();
+        ipSetupDTO.setIpSetup(ipSetup);
+        ipSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());
+
+        return ipSetupDTO;
+    }
+
+    public void importSingleRecord(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
+        if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList)
+                && !isNull(resultantMigrationDTO.getIpParameters())) {
+
+            importTracker.getImportedNodeSet().add(ImportExportKeyForList);
+            ImportTracker.OPERATION_TYPE operationType = ImportTracker.OPERATION_TYPE.OVERWRITE;
+
+            importChildEntityRecords(importTracker, resultantMigrationDTO);
+            IpSetupUpdateRequestDTO ipSetupDTO = resultantMigrationDTO.getIpParameters();
+            try {
+                saveOrUpdateIpParameterMigrationData(ipSetupDTO, importTracker);
+                importTracker.logSaveSuccessful(recordType, "No Record Details", operationType);
+            } catch (Exception ex) {
+                importTracker.logException(recordType, "No Record Details", operationType, ex);
+            } catch (Throwable th) {
+                importTracker.logException(recordType, "No Record Details", operationType, th);
+            }
+        }
+    }
+
+    private void importChildEntityRecords(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
+        try {
+            gSampleLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);
+            gSamplePlanMigrationService.importBatch(importTracker, resultantMigrationDTO);
+            gAutoLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);
+            gClassCodeMigrationService.importBatch(importTracker, resultantMigrationDTO);
+            approvalGroupMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    private void saveOrUpdateIpParameterMigrationData(IpSetupUpdateRequestDTO ipSetupDTO, ImportTracker importTracker) throws Exception {
+
+        IpSetup ipSetup = ipSetupDTO.getIpSetup();
+        String moduleType = "IP";
+        ipSetup.setCommentsMtsn(memoService.saveMemoHtml(moduleType, userInfo.getBusinessUnit(), ipSetup.getCommentText(), 0L));
+        ipSetup.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, ipSetup.getAttachmentGrp(), moduleType, ipSetup.getBusinessUnit(), userInfo.getBusinessUnit()));
+        ipSetup.setApprovalGroup(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ipSetup.getApprovalGroup(), importTracker));
+
+        IpSetup ipSetupCurr = ipSetupDAO.getIpSetupObject(userInfo.getBusinessUnit());
+        copyProperties(ipSetup, ipSetupCurr, getIpSetupIgnoreProperties());
+
+        ipSetupDTO.setIpSetup(ipSetupCurr);
+        ipSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());
+        ipGlobalParamsSetupService.saveUpdateIpSetup(ipSetupDTO);
+    }
+
+    private String[] getIpSetupIgnoreProperties() {
+        String[] propertiesToIgnore = {
+                "ipSetupPk",
+                "ipsetupSn",
+                "businessUnit",
+                "autoSampRunDate"
+        };
+        return  propertiesToIgnore;
+    }
+}

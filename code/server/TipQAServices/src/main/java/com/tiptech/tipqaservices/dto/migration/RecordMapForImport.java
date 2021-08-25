@@ -1,4 +1,4 @@
-// LINT_TAG DB0AA371D8CDC7FB75D3196B225B1EBC37717AEC34D882CCF852E7E2FC455FF3
+// LINT_TAG B0BE081BC88D55C938E072CA4A0F0A8491B4CE3B33415E3F699342CD38DFC1EB
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
+import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 
 import java.util.HashMap;
@@ -120,6 +121,7 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<FmeTypeMigrationDTO>> fmeTypeMap = new HashMap<>();
     private Map<String, RecordAndStatus<RiParameterMigrationDTO>> riParameterMap = new HashMap<>();
     private Map<String, RecordAndStatus<SrCategoryMigrationDTO>> srCategoryMap = new HashMap<>();
+    private Map<String, RecordAndStatus<IpSetupUpdateRequestDTO>> ipParameterMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -647,5 +649,13 @@ public class RecordMapForImport {
 
     public void setSrCategoryMap(Map<String, RecordAndStatus<SrCategoryMigrationDTO>> srCategoryMap) {
         this.srCategoryMap = srCategoryMap;
+    }
+
+    public Map<String, RecordAndStatus<IpSetupUpdateRequestDTO>> getIpParameterMap() {
+        return ipParameterMap;
+    }
+
+    public void setIpParameterMap(Map<String, RecordAndStatus<IpSetupUpdateRequestDTO>> ipParameterMap) {
+        this.ipParameterMap = ipParameterMap;
     }
 }
