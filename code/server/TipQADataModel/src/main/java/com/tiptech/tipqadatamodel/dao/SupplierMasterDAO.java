@@ -1,4 +1,4 @@
-// LINT_TAG 93C8729B8145A1323923E93244D5BB158CF9766129F98110E9E6165BD6E5EDCD
+// LINT_TAG AC6F755B255B8DCDD7208A051C9F28A5B3029053FF03AB49315355FCE8B8DBD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -992,7 +992,8 @@ public class SupplierMasterDAO {
         
         boolean response = false; 
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1044,6 +1045,10 @@ public class SupplierMasterDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         
         return response;
@@ -1059,7 +1064,8 @@ public class SupplierMasterDAO {
     public boolean deleteDefaultRecords(String defaultSiteCode, String businessUnit) {
         boolean response = false; 
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             deleteDefaultExtRecords(session, defaultSiteCode, businessUnit, "SR_PN_CERT_AUDIT", "SUPPLIER_NUMBER", false, "SR_PN_CERT_AUDIT_EXT", "SR_PN_CERT_AUDIT_PK");
@@ -1094,8 +1100,12 @@ public class SupplierMasterDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
-        
+
         return response;
     }
     

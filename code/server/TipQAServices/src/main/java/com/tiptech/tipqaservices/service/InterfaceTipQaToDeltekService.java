@@ -1,4 +1,4 @@
-// LINT_TAG 7DC1E57C841B944F464B1DE5E2091442042CBB2774800865093024F6422462C3
+// LINT_TAG 8789FDAEC1C2DD541E7C088DADB83781D3C0A6184991B85AFEBE588EA1DF4142
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1010,7 +1010,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private SessionFactory getSeseionFactoryToFecthSerialLotSubkey (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         if (!isNull(sessionFactoryDel)) {
-            try (Session session = sessionFactoryDel.openSession()) {
+            Session session = sessionFactoryDel.openSession();
+            try {
                 String mainViewName = "TIPQA_SERIAL_LOT_SUB_KEY_V";
                 Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, mainViewName, agentInfo);
                 if (!isMainViewPresent) {
@@ -1020,12 +1021,15 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Serial Lot View: " + mainViewName + " is missing",
                             logs);
-                    session.close();
                     sessionFactoryDel = null;
                 }
             } catch (Exception ex) {
                 putExceptionLog(agentInfo, logId, logs, "getSeseionFactoryToFecthSerialLotSubkey", ex, null);
                 sessionFactoryDel = null;
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
             }
         }
         return sessionFactoryDel;

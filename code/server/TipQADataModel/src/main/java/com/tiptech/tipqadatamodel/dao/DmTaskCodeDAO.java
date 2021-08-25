@@ -1,4 +1,4 @@
-// LINT_TAG D5A055EBC4485C1D11569B0D468DB9C1114D21F70E4F3A38F1F599F4B965D93E
+// LINT_TAG C9712AAC9C864AD41BCFA0171F947485CAAF4BE50A63A6A7981FB566A7DABC83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,8 @@ public class DmTaskCodeDAO extends BaseDAO{
     
     public boolean saveDMTaskCode(GTaskCode dmTaskCode, boolean isNew) throws Throwable {
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(isNew) {
@@ -56,6 +57,10 @@ public class DmTaskCodeDAO extends BaseDAO{
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
