@@ -247,7 +247,7 @@ public class GtStockRoomDAO extends BaseDAO {
     }
     
     public GtStockRoomDTO saveOrUpdateStockRoom(Session session, GtStockRoom stockRoom, String user) {
-        Date now = utilDAO.getDBCurrentDate(session);
+        Date now = utilDAO.getCurrentUTCDate();
         GtStockRoomExt ext;
         
         session.saveOrUpdate(stockRoom);

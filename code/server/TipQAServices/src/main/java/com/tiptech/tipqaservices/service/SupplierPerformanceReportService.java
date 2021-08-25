@@ -694,7 +694,7 @@ public class SupplierPerformanceReportService {
             }
         } else {
             request.getSrLetterDistributionRecord().setRevisedBy(userInfo.getLoginId());
-            request.getSrLetterDistributionRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getSrLetterDistributionRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             srLetterDistribution = supplierPerformanceReportDAO.saveOrUpdateSrLetterDistributionRecord(request.getSrLetterDistributionRecord(), request.isIsNew());
             response.setSrLetterDistributionRecord(srLetterDistribution);
         }

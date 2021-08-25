@@ -1647,7 +1647,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 newSn.setComponent((String) element[6]);
                 newSn.setrStatus("A");
                 newSn.setOperation(snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
-                newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+                newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
                 newSn.setOperator("system");
                 newSn.setFromHost("T");
                 newSn.setBusinessUnit(agentInfo.getBusinessUnit());
@@ -1672,7 +1672,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     "InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception: " + e.getMessage(), logs);
             logger.error("InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception[1454] ", e, stackTrace);
         } finally {
-            interfaceDAO.setAgentHostTableDate(hostDateObj, dateUtils.getCurrentDBDate(), lastRan);
+            interfaceDAO.setAgentHostTableDate(hostDateObj, dateUtils.getCurrentUTCDate(), lastRan);
             if (session != null) {
                 session.close();
             }
@@ -1719,7 +1719,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setComponent((String) element[3]);
             newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
-            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
             newSn.setOperator("system");
             newSn.setFromHost("T");
             newSn.setLabelPrinted("F");
@@ -1844,7 +1844,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
-            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");
             newSn.setFromHost("T".equals(buObject.getActivateOutSnAssignments())? "T":"F");
@@ -1924,7 +1924,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
-            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");
             newSn.setFromHost("T".equals(buObject.getActivateOutSnAssignments())? "T":"F");
@@ -2541,7 +2541,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgVendor.setVType(vType);
                         stgVendor.setSubtierType("P");
 
-                        Date currentDbDate = dateUtils.getCurrentDBDate();
+                        Date currentDbDate = dateUtils.getCurrentUTCDate();
                         if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(currentDbDate) <=0 ) {
                             stgVendor.setTransType("D");
                         }
@@ -2683,7 +2683,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Vendor Site Record: " + vendorSiteId, logs);
-                    Date currentDbDate = dateUtils.getCurrentDBDate();
+                    Date currentDbDate = dateUtils.getCurrentUTCDate();
                     if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(currentDbDate) <=0 ) {
                         vendorSites.setTransType("D");
                     }
@@ -4528,7 +4528,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             lastRan = startDate;
         }
         if(lastRan.compareTo(baseDate)==0) {
-            lastRan = dateUtils.getCurrentDBDate();
+            lastRan = dateUtils.getCurrentUTCDate();
         }
 
         Date hostRecordDate = null;
@@ -5177,7 +5177,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
                 stgPoDistribution.setReceiverNum(receiver.getReceiverNum());
-                stgPoDistribution.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                stgPoDistribution.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                 numberValue = ((Number) queryResult[11]);
                 stgPoDistribution.setTaskId(isNull(numberValue) ? 0L : numberValue.longValue());
 
@@ -6205,7 +6205,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             //   - compare # returned to ensure we found the correct quantity
 //            System.out.println(" Search: " + snPattern);
 
-            Triple<String, String, String> snPatternAndSns = insertDates(snPattern, startingSn, endingSn, dateUtils.getCurrentDBDate());
+            Triple<String, String, String> snPatternAndSns = insertDates(snPattern, startingSn, endingSn, dateUtils.getCurrentUTCDate());
             snPattern = snPatternAndSns.getLeft();
             startingSn = snPatternAndSns.getMiddle();
             endingSn = snPatternAndSns.getRight();

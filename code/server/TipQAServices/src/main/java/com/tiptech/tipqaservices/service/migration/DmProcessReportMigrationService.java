@@ -137,7 +137,7 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getDmProcessReportList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, DmProcessReport> existingReportMap = getExistingDmProcessReportMap(resultantMigrationDTO.getDmProcessReportList(), businessUnitList);
             for (DmProcessReport dmProcessReport : resultantMigrationDTO.getDmProcessReportList()) {
                 RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDmProcessReportMap(), getKey(dmProcessReport), dmProcessReport);

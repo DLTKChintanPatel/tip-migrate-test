@@ -473,7 +473,7 @@ public class TCMInventoryMasterService {
             }
         }
 
-        Date now = utilDAO.getDBCurrentDate(session);
+        Date now = utilDAO.getCurrentUTCDate();
         if ( req.isIsNew() && inventory.getDateOfInventory() == null ) {
             if ( StringUtils.isNotEmpty(inventory.getReceiverNumber()) ) {
                 RiRecord riRecord = riRecordDAO.getRiRecordByReceiverNum(session, inventory.getReceiverNumber(), inventory.getBusinessUnit(), null);
@@ -672,7 +672,7 @@ public class TCMInventoryMasterService {
                                  rTransNew.setRiTransactPk(0);
                                  rTransNew.setRiTransactSn(0);
                                  rTransNew.setQtySn(BigDecimal.ONE);
-                                 rTransNew.setDateTransact(dateUtils.getCurrentDBDate());
+                                 rTransNew.setDateTransact(dateUtils.getCurrentUTCDate());
                                  rTransNew.setRevision(1);
                                  rTransNew.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                                  rTransNew.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
@@ -708,14 +708,14 @@ public class TCMInventoryMasterService {
         riTransact.setUsedInReceipt("F");
         riTransact.setLotCode(tcmInventory.getLotCode());
         riTransact.setQtySn(BigDecimal.ONE);
-        riTransact.setDateTransact(dateUtils.getCurrentDBDate());
+        riTransact.setDateTransact(dateUtils.getCurrentUTCDate());
         riTransact.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
         riTransact.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
         riTransact.setHostOrderNumber(getHostOrderNumberForNewRiTransact(riRecord));
         riTransact = riTransactDAO.saveRiTransactRec(riTransact);
         riRecord.setIsLotSerial("T");
         riRecord.setWhoModified(userInfo.getLoginId());
-        riRecord.setDateModified(dateUtils.getCurrentDBDate());
+        riRecord.setDateModified(dateUtils.getCurrentUTCDate());
         riRecord.setRevision(riRecord.getRevision() + 1);
         riRecordDAO.UpdateSIRecord(session, riRecord);
         this.updateTcmInventoryRecDis(session, tcmInventory, riTransact);
@@ -1039,7 +1039,7 @@ public class TCMInventoryMasterService {
                 request.setMatlAllocProjectValidate(imSetup.getMatlAllocProjectValidate());
                 validateMaterialAllocation(materialAllocations, transactionQuantity, request);
             }
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             materialAllocations = materialAllocations.stream().map(item -> {
                 item.setWhoModified(userInfo.getLoginId());
                 item.setDateModified(currentDate);
@@ -1141,7 +1141,7 @@ public class TCMInventoryMasterService {
                     gHostTrans.setPartRevision(gLotTransResponse.gLotTransactions.getPartRevision());
                     gHostTrans.setWarehouse(gLotTransResponse.gLotTransactions.getHostOrganization());
                     gHostTrans.setPartNumber(gLotTransResponse.gLotTransactions.getHostOrganization());
-                    gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
+                    gHostTrans.setDateCompleted(dateUtils.getCurrentUTCDate());
                     gHostTrans.setTranstat("R");
                     gHostTrans.setBusinessUnit(materialAllocation.getBusinessUnit());
                     gHostTrans.setProjectId(gLotTransResponse.gLotTransactions.getProjectId());
@@ -1268,7 +1268,7 @@ public class TCMInventoryMasterService {
             inventory.setRevisedBy(request.getRequalificationRecord().getRequalifiedBy());
             inventory.setRevision(inventory.getRevision() + 1);
             inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
-            inventory.setDateRevised(dateUtils.getCurrentDBDate());
+            inventory.setDateRevised(dateUtils.getCurrentUTCDate());
             inventory.setLifeLimitExpDate(request.getRequalificationRecord().getNewLifeLimitExpDate());
             if(!StringHelper.isNullorEmpty(request.getCommentText())){
                 String existingMemoText = "";
@@ -1355,7 +1355,7 @@ public class TCMInventoryMasterService {
         List<MaterialAllocationDTO> materialAllocationList = request.getMaterialAllocationList();
         saveMaterialAllocationListForDataSegment(request, true);
         List<Object> saveObjectList = new ArrayList<>();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<MaterialExpirSupOverrideDTO> materialExpirSupOverrideList = request.getMaterialExpirSupOverrides();
         for(MaterialAllocationDTO record: materialAllocationList) {
             ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
@@ -1416,7 +1416,7 @@ public class TCMInventoryMasterService {
         List<MaterialAllocationDTO> materialAllocationList = request.getMaterialAllocationList();
         List<MaterialAllocationDTO> deleted = request.getDeletedList();
         List<Object> saveObjectList = new ArrayList<>();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<MaterialExpirSupOverrideDTO> materialExpirSupOverrideList = request.getMaterialExpirSupOverrides();
         if(onlyDelete == false) {
             for(MaterialAllocationDTO record: materialAllocationList) {
@@ -1575,7 +1575,7 @@ public class TCMInventoryMasterService {
         label.setDateOfInventory(dateOfInventory);
         label.setContainer(request.getContainer());
         label.setDescription(request.getDescription());
-        Date printDate = dateUtils.getCurrentDBDate();
+        Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(printDate));
         label.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
         String qrCodeString = "";
@@ -1649,7 +1649,7 @@ public class TCMInventoryMasterService {
         requalificationRec.setAttachmentGrp(req.getAttachmentGroup());
         requalificationRec.setRequalifiedBy(userInfo.getLoginId());
         requalificationRec.setNewRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
-        requalificationRec.setDateOfRequalification(utilDAO.getDBCurrentDate());
+        requalificationRec.setDateOfRequalification(utilDAO.getCurrentUTCDate());
         requalificationRec.setrStatus("A");
         requalificationRec.setBusinessUnit(req.getBusinessUnit());
         requestDTO.setRequalificationRecord(requalificationRec);
@@ -1741,7 +1741,7 @@ public class TCMInventoryMasterService {
                 }
                 
                 inventory.setRevisedBy(userInfo.getLoginId());
-                inventory.setDateRevised(dateUtils.getCurrentDBDate());
+                inventory.setDateRevised(dateUtils.getCurrentUTCDate());
                 inventory.setRevision(inventory.getRevision() + 1);
                 tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
 
@@ -1821,7 +1821,7 @@ public class TCMInventoryMasterService {
         }
         label.setContainer(materialLabelInfo.getContainerCode());
         label.setDescription(materialLabelInfo.getDescription());
-        Date printDate = dateUtils.getCurrentDBDate();
+        Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(printDate));
         String remainingRoomMinutes = "0";
         if (materialLabelInfo.getRemainingRoomMinutes() != null){
@@ -1928,7 +1928,7 @@ public class TCMInventoryMasterService {
             }
             label.setContainer(materialLabelInfo.getContainerCode());
             label.setDescription(materialLabelInfo.getDescription());
-            Date printDate = dateUtils.getCurrentDBDate();
+            Date printDate = dateUtils.getCurrentUTCDate();
             label.setDate(df.format(printDate));
             String remainingRoomMinutes = "0";
             if (materialLabelInfo.getRemainingRoomMinutes() != null){

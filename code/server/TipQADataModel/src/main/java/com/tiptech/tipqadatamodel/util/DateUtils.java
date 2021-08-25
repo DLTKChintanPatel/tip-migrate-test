@@ -1,4 +1,4 @@
-// LINT_TAG 1ABC7E4AE76270285C051FE4B7E734C975A305C674EDBBBB66845D2DA5AA9E01
+// LINT_TAG 8F2BD89EB5E53A50A18E2744B5FCFBE7710591EB3135073266D064E15A7D4E5B
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -14,6 +14,7 @@ import java.sql.Timestamp;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
@@ -26,6 +27,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.TimeZone;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -312,7 +314,7 @@ public class DateUtils {
     
 
     public Date getDateTime() throws SQLException {
-        return getCurrentDBDate();
+        return getCurrentUTCDate();
     };
 
     public Date getTime() {
@@ -356,12 +358,12 @@ public class DateUtils {
     }
     
     public Date getCurrentDBDate() {
-        Date currentDBDate = utilDAO.getDBCurrentDate();
+        Date currentDBDate = utilDAO.getCurrentUTCDate();
         return currentDBDate;
     }
     
     public Date getTruncateDBDate() throws SQLException {
-        return DateUtils.truncate(utilDAO.getDBCurrentDate());
+        return DateUtils.truncate(utilDAO.getCurrentUTCDate());
     }
     
     public Date getCurrentDBDateForCountdown() throws SQLException {
@@ -370,7 +372,7 @@ public class DateUtils {
     }
 
     public java.sql.Date getCurrentSQLDate() throws SQLException {
-        java.sql.Date currentDBDate = new java.sql.Date(utilDAO.getDBCurrentDate().getTime());
+        java.sql.Date currentDBDate = new java.sql.Date(utilDAO.getCurrentUTCDate().getTime());
         return currentDBDate;
     }
     
@@ -711,5 +713,9 @@ public class DateUtils {
             timeZoneInfoList.add(timeZoneInfo);
         }
         return timeZoneInfoList;
+    }
+
+    public Date getCurrentUTCDate() {
+        return convertToUTCTimezone(Date.from(Instant.now()), TimeZone.getDefault().getID());
     }
 }

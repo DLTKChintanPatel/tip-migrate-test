@@ -80,7 +80,7 @@ public class GDefectCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getDefectCodesList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GDefectCodes> existingDefectCodeMap = getExistingDefectCodeMap(resultantMigrationDTO.getDefectCodesList(), businessUnitList);
 
             for (GDefectCodes defectCode : resultantMigrationDTO.getDefectCodesList()) {

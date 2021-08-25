@@ -495,7 +495,7 @@ public class StgWoPickListDAO {
 
 
     private void validateWoPickList(StgWoPickList stgWoPickList, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWoPickList, logId, agentInfo, currentTime, logs);
         stgWoPickList.validateAllStringColumns(validationDto);
     }

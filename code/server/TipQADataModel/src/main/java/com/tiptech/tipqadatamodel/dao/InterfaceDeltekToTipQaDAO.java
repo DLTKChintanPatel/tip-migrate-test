@@ -460,7 +460,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgPersonnel.setPersonnelType(Objects.toString(queryResult[12], null));
         stgPersonnel.setPersonnelClass(Objects.toString(queryResult[13], null));
         stgPersonnel.setLoginid(Objects.toString(queryResult[14], null));
-        stgPersonnel.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgPersonnel.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
         stgPersonnel.setHostOrganization(Objects.toString(queryResult[15], null));
         String rStatus = Objects.toString(queryResult[16], null);

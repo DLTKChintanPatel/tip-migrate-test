@@ -308,7 +308,7 @@ public class GtToolUseDAO extends BaseDAO{
     
     public boolean checkGtStatusUsageMode(String toolNum, String businessUnit, List<String> businessUnitList) throws SQLException {
         boolean canUse = true;
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT GT_STATUS.PREVENT_MOD_USAGE, GT_MASTER.TOOL_NUM FROM GT_MASTER GT_MASTER \n");
         sql.append(" LEFT JOIN GT_STATUS GT_STATUS ON (GT_MASTER.GT_STATUS_CODE=GT_STATUS.GT_STATUS_CODE) AND (GT_STATUS.BUSINESS_UNIT IN (:businessUnitList)) \n");

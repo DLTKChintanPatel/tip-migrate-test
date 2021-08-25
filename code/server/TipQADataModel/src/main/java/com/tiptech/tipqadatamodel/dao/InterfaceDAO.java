@@ -364,14 +364,14 @@ public class InterfaceDAO {
         GInterfaceProfile interfaceProfile = new GInterfaceProfile();
         BeanUtils.copyProperties(request, interfaceProfile);
         interfaceProfile.setRevisedBy(revisedBy);
-        interfaceProfile.setDateRevised(dateUtils.getCurrentDBDate());
+        interfaceProfile.setDateRevised(dateUtils.getCurrentUTCDate());
         interfaceProfile.setErpProperties(StringHelper.stringToClob(request.getErpPropertiesString()));
         
         GInterfaceProfileBu interfaceProfileBu = new GInterfaceProfileBu();
         interfaceProfileBu.setProfileName(interfaceProfile.getProfileName());
         interfaceProfileBu.setBusinessUnit(request.getBusinessUnit());
         interfaceProfileBu.setRevisedBy(revisedBy);
-        interfaceProfileBu.setDateRevised(dateUtils.getCurrentDBDate());
+        interfaceProfileBu.setDateRevised(dateUtils.getCurrentUTCDate());
                 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -892,7 +892,7 @@ public class InterfaceDAO {
 
 
             if (shouldUpdateNextStartTime) {
-                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate());
+                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate());
                 this.updateAgentStatusForAgent(agentStatus.getAgentStatusPk(), agentStatus.getAgentStatus(), nextStartTime);
             }
         } catch(Exception ex) {

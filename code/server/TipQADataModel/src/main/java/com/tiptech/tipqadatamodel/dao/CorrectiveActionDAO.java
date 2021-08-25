@@ -2052,7 +2052,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
     public List<Correct> getCaLateLetter(CaLateLetterRequestDTO request, String businessUnit) {
-//        Date date = utilDAO.getDBCurrentDate();
+//        Date date = utilDAO.getCurrentUTCDate();
         
         List<Correct> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -3996,7 +3996,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(getCaResponsePendingSql(req));
         if(!req.isReportOptionResponse()) {
-            query.setParameter("today", dateUtils.getCurrentDBDate());
+            query.setParameter("today", dateUtils.getCurrentUTCDate());
         }
         if (req.getDateCreatedFrom() != null) {
             query.setParameter("dateStart", req.getDateCreatedFrom());
@@ -4281,7 +4281,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             dto.setDateActionDue((Date)item[index++]);
             dto.setAssignedTo((String)item[index++]);
             dto.setCaType((String)item[index++]);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             if(currentDate.after(dto.getDateActionDue())) {
                 dto.setLateAction("LATE");
             }

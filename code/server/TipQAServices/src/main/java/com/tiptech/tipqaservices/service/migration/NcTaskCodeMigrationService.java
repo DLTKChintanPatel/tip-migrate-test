@@ -80,7 +80,7 @@ public class NcTaskCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getNcTaskCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, NcTaskCode> existingTaskCodeMap = getExistingNcTaskCodeMap(resultantMigrationDTO.getNcTaskCodeList(), businessUnitList);
             gInspSkillLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);

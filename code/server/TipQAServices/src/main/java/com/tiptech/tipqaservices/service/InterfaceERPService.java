@@ -96,7 +96,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             } finally {
                 status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
-                status.setLastRunTime(dateUtils.getCurrentDBDate());
+                status.setLastRunTime(dateUtils.getCurrentUTCDate());
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
                 agentStatusDAO.update(status);
 
@@ -375,9 +375,9 @@ public class InterfaceERPService extends BaseBackgroundService {
             ) {
                 String scheduleType = AgentUtil.getScheduleType(agentInfo);
                 String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
-                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
+                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate()));
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-                status.setLastRunTime(dateUtils.getCurrentDBDate());
+                status.setLastRunTime(dateUtils.getCurrentUTCDate());
                 logger.log(Level.DEBUG, "UPDATED GAGENT Status is :"+status);
                 agentStatusDAO.update(status);
             }

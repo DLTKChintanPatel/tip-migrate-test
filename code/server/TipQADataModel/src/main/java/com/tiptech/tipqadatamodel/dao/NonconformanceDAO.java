@@ -2088,7 +2088,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("OP_CONTROL_MANUFACTURING", opControlManufacturing);
         query.setParameter("OP_CONTROL_OSP", opControlOsp);
         query.setParameter("HOLD_STATUS", holdStatus);  //JPC 12/27/15
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         query.setParameter("DATE_MODIFIED", currentDate);  //JPC 12/27/15
 
         query.executeUpdate();
@@ -2473,7 +2473,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
 
         if(req.isShowLimitedRecord()) {
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Date filterDate = DateUtils.addOrSubtractMonths(currentDate, -12);
             cr.add(Restrictions.gt("ncDateCreat", filterDate));
         }
@@ -3212,7 +3212,7 @@ public class NonconformanceDAO extends BaseDAO {
                             ncLine.setLineQty(BigDecimal.valueOf(cntCreate));
                             ncLine.setRevision(ncLine.getRevision() + 1);
                             ncLine.setLoginid(loginid);
-                            ncLine.setNdate(dateUtils.getCurrentDBDate());
+                            ncLine.setNdate(dateUtils.getCurrentUTCDate());
                             session.update(ncLine);
                             BeanUtils.copyProperties(ncLine, nclineHist);
                             session.save(nclineHist);
@@ -3235,7 +3235,7 @@ public class NonconformanceDAO extends BaseDAO {
                             ncLineD.setLineQty(BigDecimal.valueOf(cntDisp));
                             ncLineD.setRevision(ncLineD.getRevision() + 1);
                             ncLineD.setLoginid(loginid);
-                            ncLineD.setNdate(dateUtils.getCurrentDBDate());
+                            ncLineD.setNdate(dateUtils.getCurrentUTCDate());
                             session.update(ncLineD);
                             BeanUtils.copyProperties(ncLineD, nclineDHist);
                             session.save(nclineDHist);
@@ -3258,7 +3258,7 @@ public class NonconformanceDAO extends BaseDAO {
                             ncLineCls.setLineQty(BigDecimal.valueOf(cntCls));
                             ncLineCls.setRevision(ncLineCls.getRevision() + 1);
                             ncLineCls.setLoginid(loginid);
-                            ncLineCls.setNdate(dateUtils.getCurrentDBDate());
+                            ncLineCls.setNdate(dateUtils.getCurrentUTCDate());
                             session.update(ncLineCls);
                             BeanUtils.copyProperties(ncLineCls, nclineClsHist);
                             session.save(nclineClsHist);
@@ -3325,7 +3325,7 @@ public class NonconformanceDAO extends BaseDAO {
                     ncLine.setDefectQty(ncLine.getDefectQty().add(lineQtyToAdd));
                     ncLine.setRevision(ncLine.getRevision() + 1);
                     ncLine.setLoginid(loginId);
-                    ncLine.setNdate(dateUtils.getCurrentDBDate());
+                    ncLine.setNdate(dateUtils.getCurrentUTCDate());
                     session.update(ncLine);
 
                     /** Addressing NC Serial Disp Updates **/
@@ -3350,7 +3350,7 @@ public class NonconformanceDAO extends BaseDAO {
                             ncLineD.setLineQty(ncLineD.getLineQty().add(lineQtyToAdd));
                             ncLineD.setRevision(ncLineD.getRevision() + 1);
                             ncLineD.setLoginid(loginId);
-                            ncLineD.setNdate(dateUtils.getCurrentDBDate());
+                            ncLineD.setNdate(dateUtils.getCurrentUTCDate());
                             session.update(ncLineD);
                         }
                     }
@@ -3637,7 +3637,7 @@ public class NonconformanceDAO extends BaseDAO {
                 cr.add(Restrictions.in("businessUnit", businessUnitList));
                 Nonconform nonconform = (Nonconform)cr.uniqueResult();
                 nonconform.setWhoModified(loginId);
-                nonconform.setDateModified(utilDAO.getDBCurrentDate());
+                nonconform.setDateModified(utilDAO.getCurrentUTCDate());
                 nonconform.setRevision(nonconform.getRevision() + 1);
                 NonconformHist nonconformHist = new NonconformHist();
                 BeanUtils.copyProperties(nonconform, nonconformHist);

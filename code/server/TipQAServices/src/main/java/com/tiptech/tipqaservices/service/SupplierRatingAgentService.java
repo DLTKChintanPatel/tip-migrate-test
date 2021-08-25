@@ -19,18 +19,20 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqaservices.service.SupplierPerformanceCronService.logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+
+import static com.tiptech.tipqaservices.service.SupplierPerformanceCronService.logger;
 
 /**
  *
@@ -109,7 +111,7 @@ public class SupplierRatingAgentService {
             } else if ((SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.PREVIOUS.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns)) ||
                       ("P".equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns))){
                 
-                Date lastMonth = DateUtils.getPreviousMonthYear(dateUtils.getCurrentDBDate());
+                Date lastMonth = DateUtils.getPreviousMonthYear(dateUtils.getCurrentUTCDate());
                 year = String.format("%04d", DateUtils.getYearFromDate(lastMonth));
                 month = String.format("%02d", DateUtils.getMonthFromDate(lastMonth));
                 data.setRatingMonth(month);
@@ -213,7 +215,7 @@ public class SupplierRatingAgentService {
             } else if ((SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.PREVIOUS.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns)) ||
                       ("P".equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns))){
                 
-                Date lastMonth = DateUtils.getPreviousMonthYear(dateUtils.getCurrentDBDate());
+                Date lastMonth = DateUtils.getPreviousMonthYear(dateUtils.getCurrentUTCDate());
                 year = String.format("%04d", DateUtils.getYearFromDate(lastMonth));
                 month = String.format("%02d", DateUtils.getMonthFromDate(lastMonth));
                 data.setRatingMonth(month);

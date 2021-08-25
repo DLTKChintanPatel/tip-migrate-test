@@ -141,7 +141,7 @@ public class FmeTypeService {
             request.setIsNew(true);
         }
         BeanUtils.copyProperties(request.getFmeType(), fmeType);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         fmeType.setDateModified(now);
         fmeType.setWhoModified(userInfo.getLoginId());
         fmeType.setTypeRev(fmeType.getTypeRev() + 1);
@@ -196,7 +196,7 @@ public class FmeTypeService {
             response.setMessage("FME_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(userInfo.getLoginId());
         fmeTypeDAO.saveOrUpdate(approvalRecord);

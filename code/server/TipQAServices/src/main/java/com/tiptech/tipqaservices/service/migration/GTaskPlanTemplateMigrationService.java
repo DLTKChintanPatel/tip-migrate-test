@@ -145,7 +145,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgTaskPlanTemplateUpperList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GTaskPlanTemplateUpper> existingTaskPlanTempUpperMap = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getgTaskPlanTemplateUpperList(), businessUnitList);
 
             // Import Child Entity

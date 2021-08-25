@@ -679,7 +679,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         try {
             riPoLineItem = getRiPoLineItemRecord(session, request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
             riPoLineItem.setWhoModified(loginId);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             riPoLineItem.setDateModified(currentDate);
             long poRevision = request.getRevision() + 1;
             riPoLineItem.setRevision(poRevision);
@@ -1383,7 +1383,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         try {
             riPoLineItem = getRiPoLineItemRecord(session, request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
             riPoLineItem.setWhoModified(loginId);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             riPoLineItem.setDateModified(currentDate);
             long poRevision = request.getRevision() + 1;
             riPoLineItem.setRevision(poRevision);

@@ -1176,7 +1176,7 @@ public class GtReportsDAO {
     public StringBuilder calibrationScheduleConditions(GtCalibrationScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             df = new SimpleDateFormat("dd/MMM/yyyy");
@@ -1519,7 +1519,7 @@ public class GtReportsDAO {
     public StringBuilder pmScheduleConditions(GtPmScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             df = new SimpleDateFormat("dd/MMM/yyyy");
         }
@@ -1905,7 +1905,7 @@ public class GtReportsDAO {
             query.setParameter("locCode", request.getLocationCode());
         }
         
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         if(request.getDateCreatedFrom() != null){
             query.setParameter("creationDateFrom", request.getDateCreatedFrom());
             if(request.getDateCreatedTo() != null){
@@ -2075,7 +2075,7 @@ public class GtReportsDAO {
             query.setParameter("stockRoomLocation", request.getStockRoomLocation());
         }
         
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         if(request.getDateCreatedFrom() != null){
             query.setParameter("creationDateFrom", request.getDateCreatedFrom());
             sql = sql.replace(":creationDateFrom", "'" + request.getDateCreatedFrom() + "'");
@@ -2748,7 +2748,7 @@ public class GtReportsDAO {
                 query.setParameter("maintenanceDateTo", df.format(request.getMaintenanceDateTo()));
             }
             else{
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 query.setParameter("currentDate", df.format(currentDate));
             }
         }

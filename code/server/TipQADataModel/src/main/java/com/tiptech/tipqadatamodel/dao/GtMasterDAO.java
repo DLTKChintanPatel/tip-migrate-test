@@ -371,7 +371,7 @@ public class GtMasterDAO extends BaseDAO {
                     gtMasterData.setToolFamily(request.getAssetFamily());
                 }
 
-                gtMasterData.setDateModified(dateUtils.getCurrentDBDate());
+                gtMasterData.setDateModified(dateUtils.getCurrentUTCDate());
                 gtMasterData.setWhoModified(revisedBy);
                 gtMasterData.setToolNumRev(gtMasterData.getToolNumRev() + 1);
                 session.update(gtMasterData);

@@ -237,7 +237,7 @@ public class QueryService {
                     .filter(item -> updatedSecGroups.stream().filter(item2 -> item2 == item.getAcSecurityGroupPk()).collect(Collectors.toList()).size() < 1)
                     .collect(Collectors.toList());
             
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             
             needUpdate.forEach(item -> {
                 item.setrStatus("I");
@@ -856,7 +856,7 @@ public class QueryService {
         }
         int varCnt = 0;
 
-        Date today = DateUtils.truncate(dateUtils.getCurrentDBDate(), java.util.Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(dateUtils.getCurrentUTCDate(), java.util.Calendar.DAY_OF_MONTH);
 
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode node = objectMapper.readTree(conditions);

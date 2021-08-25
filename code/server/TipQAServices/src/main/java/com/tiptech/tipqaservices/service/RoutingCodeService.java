@@ -155,7 +155,7 @@ public class RoutingCodeService {
    public RoutingUpdateResponseDTO createSaveRoutingData(RoutingUpdateRequestDTO req) throws SQLException, InvalidParameterException, IOException{
        RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
        
-       Date now = dateUtils.getCurrentDBDate();
+       Date now = dateUtils.getCurrentUTCDate();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        
        if(req.isIsNew()){
@@ -366,7 +366,7 @@ public class RoutingCodeService {
    
    public RoutingUpdateResponseDTO reactivateRouting(RoutingUpdateRequestDTO req) throws SQLException{
        RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
-       Date now = dateUtils.getCurrentDBDate();
+       Date now = dateUtils.getCurrentUTCDate();
        List<String> businessUnitList = new ArrayList<>();
        businessUnitList.add( req.getBusinessUnit() );
        
@@ -435,7 +435,7 @@ public class RoutingCodeService {
    }
    
     public GRouteCode getSaveObjectListForApplyRouteUpdates(RoutingUpdateRequestDTO req, List<Object> saveObjectList, List<GRouteOperationSteps> operationSteps, boolean cloneRouteCode) throws SQLException {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         
          GRouteCode routeRelatedToUpdatingPlan = routeCodeDAO.getLatestRouteCode(

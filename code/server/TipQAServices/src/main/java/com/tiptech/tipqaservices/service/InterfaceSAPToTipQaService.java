@@ -431,7 +431,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ITEM_MASTER, sapOptions.sapAgentServiceNames, lastRan)
                     .replace("%language%", isNullorEmpty(sapOptions.itemMasterLanguage) ? "E" : sapOptions.itemMasterLanguage);
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
@@ -542,7 +542,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PERSONNEL", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PERSONNEL, sapOptions.sapAgentServiceNames, lastRan);
             try {
@@ -608,7 +608,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         } else {
             stgCommCode.setCommDesc(longText);
         }
-        stgCommCode.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgCommCode.setHostLastImportDate(dateUtils.getCurrentUTCDate());
         return stgCommCode;
     }
 
@@ -677,7 +677,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date currentDate = null;
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.CUSTOMER, sapOptions.sapAgentServiceNames, lastRan);
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             try {
                 for(String companyCode : companyCodeList) {
                     String url = originalUrl.replace("%companyCode%", companyCode);
@@ -876,7 +876,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date lastRan = hostDateObj.getDateModified();
             Date hostRecordDate = null;
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.VENDOR, sapOptions.sapAgentServiceNames, lastRan);
             originalUrl = originalUrl.replace("%purchasingOrganization%", getMultiOrConditionalParamForAgentsRequestUrl("Ekorg", purchasingOrgaziations));
@@ -1021,7 +1021,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PO_LINE, sapOptions.sapAgentServiceNames, lastRan);
             originalUrl = originalUrl.replace("%purchaseTypeParam%", getMultiOrConditionalParamForAgentsRequestUrl("Bsart", purchaseType));
@@ -1103,7 +1103,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RECEIVER, sapOptions.sapAgentServiceNames, lastRan);
             originalUrl = originalUrl.replace("%movementType%",
@@ -1314,7 +1314,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.PROJECT, sapOptions.sapAgentServiceNames, lastRan);
             try {
@@ -1378,7 +1378,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_CENTER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_CENTER, sapOptions.sapAgentServiceNames, lastRan);
             try {
@@ -1482,7 +1482,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             Date currentDate = null;
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.ROUTING, sapOptions.sapAgentServiceNames, lastRan);
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for (String plantCode : plantCodes) {
@@ -1735,7 +1735,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
                 return false;
             }
             String[] plantCodes = sapOptions.inventoryAllowablePlants.split(";");
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory");
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.INVENTORY, sapOptions.sapAgentServiceNames);
@@ -1848,7 +1848,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(agentInfo);
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER, sapOptions.sapAgentServiceNames, lastRan);
             originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
@@ -2020,7 +2020,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(logDTO.getAgentInfo().getBusinessUnit(), "WO_ROUTING", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_ROUTING, sapOptions.sapAgentServiceNames, lastRan);
             originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
@@ -2122,7 +2122,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(logDTO.getAgentInfo().getBusinessUnit(), "WORK_ORDER_BOM", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_BOM, sapOptions.sapAgentServiceNames, lastRan);
             originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
@@ -2179,7 +2179,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(logDTO.getAgentInfo().getBusinessUnit(), "WO_PICK_LIST", interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             InterfaceRestService restService = getSAPRestService(logDTO.getAgentInfo());
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.WORK_ORDER_PICKLIST, sapOptions.sapAgentServiceNames, lastRan);
             originalUrl = originalUrl.replace("%workOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.workOrderOrderTypes.split(";")));
@@ -2263,7 +2263,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
             String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.REPAIR_ORDER, sapOptions.sapAgentServiceNames, lastRan);
             originalUrl = originalUrl.replace("%repairOrderType%", getMultiOrConditionalParamForAgentsRequestUrl("Auart", sapOptions.repairOrderOrderTypes .split(";")));
 
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             try {
                 Date maxDateForCurrentPlantCode = null;
                 for(String plantCode : plantCodes) {

@@ -215,7 +215,7 @@ public class TrainingManagementService {
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), businessUnitList);
             skillLevelRec.setRStatus("I");
             skillLevelRec.setRevision(skillLevelRec.getRevision() + 1);
-            skillLevelRec.setDateModified(dateUtils.getCurrentDBDate());
+            skillLevelRec.setDateModified(dateUtils.getCurrentUTCDate());
             skillLevelRec.setWhoModified(userInfo.getLoginId());
             inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
         }
@@ -265,14 +265,14 @@ public class TrainingManagementService {
             }
 //            RiFirstRcptHist maxRevFirstRecpt = null; 
 //            RiSkipLotHist maxRevSkipLot = null;
-    //            riMaster.setCritDate(dateUtils.getCurrentDBDate());
+    //            riMaster.setCritDate(dateUtils.getCurrentUTCDate());
     //            riCriteria.setWhoModified(userInfo.getLoginId());
     
             String[] excluded = {"GInspSkillLevelPk", "dateModified"};
             if(request.isIsReactivating()){
 //                org.springframework.beans.BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
                 requestData.setRevision(skillLevelRec.getRevision() + 1);
-                requestData.setDateModified(dateUtils.getCurrentDBDate());
+                requestData.setDateModified(dateUtils.getCurrentUTCDate());
                 requestData.setWhoModified(userInfo.getLoginId());
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(requestData, false);
             }
@@ -293,7 +293,7 @@ public class TrainingManagementService {
                     this.saveOrDeleteSkillToCourseTempRecords(request.getTmSkillToCourseTemplateList(), requestData.getSkillLevel(), requestData.getBusinessUnit());
                 }
                 BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
-                skillLevelRec.setDateModified(dateUtils.getCurrentDBDate());
+                skillLevelRec.setDateModified(dateUtils.getCurrentUTCDate());
                 skillLevelRec.setWhoModified(userInfo.getLoginId());
                 skillLevelRec.setRevision(1);
                 if(!isNull(requestData.getIsCommentTextRevised()) && "T".equals(requestData.getIsCommentTextRevised())){
@@ -333,7 +333,7 @@ public class TrainingManagementService {
                         this.saveOrDeleteSkillToCourseTempRecords(request.getTmSkillToCourseTemplateList(), requestData.getSkillLevel(), requestData.getBusinessUnit());
                     }
                     BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
-                    skillLevelRec.setDateModified(dateUtils.getCurrentDBDate());
+                    skillLevelRec.setDateModified(dateUtils.getCurrentUTCDate());
                     skillLevelRec.setWhoModified(userInfo.getLoginId());
                     skillLevelRec.setRevision(skillLevelRec.getRevision() + 1);
                     if(!isNull(requestData.getIsCommentTextRevised()) && "T".equals(requestData.getIsCommentTextRevised())){
@@ -796,7 +796,7 @@ public class TrainingManagementService {
             TmTrainingClass  tmTrainingClass = new TmTrainingClass();
             PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, getNullPropertyNames(tmClassScheduleDTO));
             tmTrainingClass.setWhoModified(userInfo.getLoginId());
-            tmTrainingClass.setDateModified(dateUtils.getCurrentDBDate());
+            tmTrainingClass.setDateModified(dateUtils.getCurrentUTCDate());
 
             TmValidateDTO tmVal = new TmValidateDTO(tmTrainingClass.getBusinessUnit(), tmTrainingClass.getTrainingMethod(), tmTrainingClass.getRoomSetup(), tmTrainingClass.getSurveyFreq());
             String saveValidation = getValidationMsgClassSchedule(tmVal, req.isUserAcceptedWarnings());
@@ -877,7 +877,7 @@ public class TrainingManagementService {
                   }
                   tmClassSchedule.setRevision(tmClassSchedule.getRevision() + 1);
                   tmClassSchedule.setWhoModified(userInfo.getLoginId());
-                  tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
+                  tmClassSchedule.setDateModified(dateUtils.getCurrentUTCDate());
                   trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
                   if(sendAbsenceMail || sendMinAttnedanceMail || sendClassScheduleConfirmationMail) {
                       TmNotificationTemplateFieldsDTO templateFieldsDTO  = new TmNotificationTemplateFieldsDTO();
@@ -1009,7 +1009,7 @@ public class TrainingManagementService {
         gSkillsToEmpTest.setRefresherCourseOnly(tmClassScheduleDTO.getRefresherCourseOnly());
         gSkillsToEmpTest.setSkillLevel(tmClassScheduleDTO.getSkillLevel());
         gSkillsToEmpTest.setPisn(pisn);
-        gSkillsToEmpTest.setDateTestResultEntered(dateUtils.getCurrentDBDate());
+        gSkillsToEmpTest.setDateTestResultEntered(dateUtils.getCurrentUTCDate());
         gSkillsToEmpTest.setWhoEnteredTestResult(userInfo.getLoginId());
     }
         
@@ -1030,7 +1030,7 @@ public class TrainingManagementService {
     public boolean updateTmEscalation(TmEscalationUpdateRequestDTO request) throws SQLException {
         request.getEscalation().setRevision(request.getEscalation().getRevision() + 1);
         request.getEscalation().setWhoModified(userInfo.getLoginId());
-        request.getEscalation().setDateModified(dateUtils.getCurrentDBDate());
+        request.getEscalation().setDateModified(dateUtils.getCurrentUTCDate());
         return trainingManagementDAO.updatetTmEscalation(request.getEscalation());
     }
     
@@ -1186,7 +1186,7 @@ public class TrainingManagementService {
                 if (!found) {
                     tmPersonnelToSkillRelFromDb.setRStatus("I");
                     try {
-                        tmPersonnelToSkillRelFromDb.setDateModified(dateUtils.getCurrentDBDate());
+                        tmPersonnelToSkillRelFromDb.setDateModified(dateUtils.getCurrentUTCDate());
                     } catch (Exception ex) {
                         java.util.logging.Logger.getLogger(TrainingManagementService.class.getName()).log(Level.SEVERE, null, ex);
                     }
@@ -1244,7 +1244,7 @@ public class TrainingManagementService {
                 }
                 this.setSkillExpiryDate(skillLevelRec, gSkillsToEmpUpdate, businessUnitList, false);
                 this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
-                gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
                 gSkillsToEmpUpdate.setRevision(1);
                 inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmpUpdate, true);
@@ -1253,7 +1253,7 @@ public class TrainingManagementService {
                 BeanUtils.copyProperties(updatesTmSkillToCourseTemp, gSkillsToEmpUpdate, excludedProperties);
                 this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
                 this.setSkillExpiryDate(null, gSkillsToEmpUpdate, businessUnitList, false);
-                gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
                 gSkillsToEmpUpdate.setRevision(gSkillsToEmpUpdate.getRevision() + 1);
                 inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmpUpdate, false);
@@ -1311,7 +1311,7 @@ public class TrainingManagementService {
                     for(TmSkillToPrereqSkill skillToPrereq: tmSkillToPrereqSkillList){
                         if(skillListMap.containsKey(skillToPrereq.getPrereqSkill())){
                             GSkillsToEmp fromDbRec = skillListMap.get(skillToPrereq.getPrereqSkill());
-                            if(isNull(fromDbRec.getDateSkillObtained()) || ((!isNull(fromDbRec.getDateSkillExpires()) && fromDbRec.getDateSkillExpires().before(dateUtils.getCurrentDBDate())) && (isNull(fromDbRec.getDateExtended()) || fromDbRec.getDateExtended().before(dateUtils.getCurrentDBDate())))){
+                            if(isNull(fromDbRec.getDateSkillObtained()) || ((!isNull(fromDbRec.getDateSkillExpires()) && fromDbRec.getDateSkillExpires().before(dateUtils.getCurrentUTCDate())) && (isNull(fromDbRec.getDateExtended()) || fromDbRec.getDateExtended().before(dateUtils.getCurrentUTCDate())))){
                                 response.setMessage("(Skill Level: "+dataListFromReq.get(i).getSkillLevel()+", Prereq Skill: "+skillToPrereq.getPrereqSkill()+", Date Obtained: "+fromDbRec.getDateSkillObtained()+", Date Skill Expires: "+fromDbRec.getDateSkillExpires()+", Date Extended: "+fromDbRec.getDateExtended()+")");
                                 isValidSkill = false;
                                 return isValidSkill;
@@ -1477,7 +1477,7 @@ public class TrainingManagementService {
         tmCourseTemplate = request.getTmCourseTemplate();
         tmCourseTemplate.setBusinessUnit(request.getBusinessUnit());
         tmCourseTemplate.setWhoModified(userInfo.getLoginId());
-        tmCourseTemplate.setDateModified(dateUtils.getCurrentDBDate());
+        tmCourseTemplate.setDateModified(dateUtils.getCurrentUTCDate());
         
         GInspSkillLevel skillLevel = trainingManagementDAO.getSkillLevel(tmCourseTemplate.getSkillLevel());
 
@@ -1551,7 +1551,7 @@ public class TrainingManagementService {
         TmPersonnelDTO tmPersonnelDTO = request.getTmPersonnelDTO();
         tmPersonnelDTO.setBusinessUnit(request.getBusinessUnit());
         tmPersonnelDTO.setWhoModified(userInfo.getLoginId());
-        tmPersonnelDTO.setDateModified(dateUtils.getCurrentDBDate());
+        tmPersonnelDTO.setDateModified(dateUtils.getCurrentUTCDate());
         if(isNullorEmpty(tmPersonnelDTO.getRStatus())){
             tmPersonnelDTO.setRStatus("A");
         }
@@ -1625,7 +1625,7 @@ public class TrainingManagementService {
                         acIds.setPhoneExtension(!isNullorEmpty(tmPersonnelDTO.getPhoneExtension())? tmPersonnelDTO.getPhoneExtension() : acIds.getPhoneExtension());
                         acIds.setRevision(acIds.getRevision() + 1);
                         acIds.setWhoModified(userInfo.getLoginId());
-                        acIds.setDateModified(dateUtils.getCurrentDBDate());
+                        acIds.setDateModified(dateUtils.getCurrentUTCDate());
                         tmPersonnelDAO.saveOrUpdateObject(acIds);
                     }
                 }
@@ -1634,7 +1634,7 @@ public class TrainingManagementService {
                     if(!isNull(acIdsBum)){
                         acIdsBum.setDeptNum(tmPersonnelDTO.getDeptNum());
                         acIdsBum.setRevision(acIdsBum.getRevision() + 1);
-                        acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
+                        acIdsBum.setDateRevised(dateUtils.getCurrentUTCDate());
                         acIdsBum.setRevisedBy(userInfo.getLoginId());
                         tmPersonnelDAO.saveOrUpdateObject(acIdsBum);
                     }
@@ -1877,7 +1877,7 @@ public class TrainingManagementService {
         List <String> failedPersonnelIds = new ArrayList<>();
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(tmClassScheduleDTO.getBusinessUnit());
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         GInspSkillLevel inspSkillLevel = inspSkillLevelDAO.checkSkillLevel(tmClassScheduleDTO.getSkillLevel(), businessUnits);
         if (inspSkillLevel == null) {
             throw new IllegalArgumentException("SKILL_LEVEL_REQUIRED");

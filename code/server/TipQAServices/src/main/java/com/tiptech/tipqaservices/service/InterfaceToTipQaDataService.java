@@ -1049,7 +1049,7 @@ public class InterfaceToTipQaDataService {
 
                     snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
                     snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
-                    snBomUpper.setDateModified(dateUtils.getCurrentDBDate());
+                    snBomUpper.setDateModified(dateUtils.getCurrentUTCDate());
                     snBomUpper.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     if(isWOSubAgent) {
                         copyProperties(stgBomUpper, snBomUpper, propertiesToSkip);
@@ -1223,7 +1223,7 @@ public class InterfaceToTipQaDataService {
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
-            boolean setInactive = stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentDBDate()) < 1;
+            boolean setInactive = stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) < 1;
             if(setInactive){
                 stgBomlower.setTransType("D");
             }
@@ -1358,7 +1358,7 @@ public class InterfaceToTipQaDataService {
             stgBomlower.setLlPartRev(origStgLlPartRev);
             ErrorHandler.handleError(ErrorHandler.getStat(lowerBomResponse), errorMessage, stgBomlower);
             //TWJ-4417 Keeping record in staging table as active until date expired is met so we can remove it.
-            boolean expireDateNotMet = lowerBomResponse && stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentDBDate()) > 0 ;
+            boolean expireDateNotMet = lowerBomResponse && stgBomlower.getLlEffectEndDate() != null && stgBomlower.getLlEffectEndDate().compareTo(dateUtils.getCurrentUTCDate()) > 0 ;
             stgBomlower.setrStatus(lowerBomResponse ? expireDateNotMet ? "A" : "C" : "E");
             try {
                 stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
@@ -1501,7 +1501,7 @@ public class InterfaceToTipQaDataService {
 //
 //                    snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
 //                    snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
-//                    snBomUpper.setDateModified(dateUtils.getCurrentDBDate());
+//                    snBomUpper.setDateModified(dateUtils.getCurrentUTCDate());
 //                    snBomUpper.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 //                    applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord, new HashMap<>(),
 //                            defaultProperties);
@@ -2267,7 +2267,7 @@ public class InterfaceToTipQaDataService {
                     commodity.setHostLastImportDate(stgCommodity.getHostLastImportDate());
                     commodity.setHostMrpType(stgCommodity.getHostMrpType());
                     commodity.setHostOrganization(stgCommodity.getHostOrganization());
-                    commodity.setDateRevised(dateUtils.getCurrentDBDate());
+                    commodity.setDateRevised(dateUtils.getCurrentUTCDate());
                     commodity.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     applyOverwriteSettings(logId, agentInfo, stgCommodity, commodity, newRecord, new HashMap<>(), null);
                     Boolean saveResult = false;
@@ -2616,7 +2616,7 @@ public class InterfaceToTipQaDataService {
                             propertiesToSkip);
 
                     itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    itemMaster.setDateModified(dateUtils.getCurrentDBDate());
+                    itemMaster.setDateModified(dateUtils.getCurrentUTCDate());
                     itemMaster.setDesignAuthority("F");
                     itemMaster.setReceivingOpportunityCount(1L);
 
@@ -2934,7 +2934,7 @@ public class InterfaceToTipQaDataService {
         gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
         gWorkOrder.setRoutingFromHost("T");
         gWorkOrder.setRouteReleased("T");
-        gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+        gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
         Long routeRev = gWorkOrder.getRouteRev();
@@ -3119,7 +3119,7 @@ public class InterfaceToTipQaDataService {
         gWoOpSteps.setStepOrderMtsn(0L);
         gWoOpSteps.setStepOrderAttachmentGrp(0L);
         gWoOpSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        gWoOpSteps.setDateModifiedStep(dateUtils.getCurrentDBDate());
+        gWoOpSteps.setDateModifiedStep(dateUtils.getCurrentUTCDate());
         gWoOpSteps.setPlanApprovalStatus("APPROVED");
 
     }
@@ -3300,7 +3300,7 @@ public class InterfaceToTipQaDataService {
                     gWoPickList.setTaskId(stgWoPickList.getTaskId());
                 }
                 gWoPickList.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                gWoPickList.setDateModified(dateUtils.getCurrentDBDate());
+                gWoPickList.setDateModified(dateUtils.getCurrentUTCDate());
                 Integer countReceiverRecord = 0;
                 List<String> heatCodes = new ArrayList<>();
                 if (referentialTraceability) {
@@ -3529,7 +3529,7 @@ public class InterfaceToTipQaDataService {
 
     private void addWoOpStepRelation(GWorkOrders workOrder, List<String> businessUnits) throws SQLException {
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         logger.debug("MFGDEBUG =>Adding WO Step Relation for GWorkOrder " + workOrder);
         if (!isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits,
@@ -4254,7 +4254,7 @@ public class InterfaceToTipQaDataService {
                         woOpStep.setOperationStatus("C");
                         woOpStep.setQtyMfg(lotQty);
                         woOpStep.setWhoModifiedStep("system");
-                        woOpStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                        woOpStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                         workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
                         UpdateWorkOrderOperationStepsRequestDTO mrbUploadReq = new UpdateWorkOrderOperationStepsRequestDTO();
                         mrbUploadReq.setBusinessUnit(businessUnit);
@@ -4321,7 +4321,7 @@ public class InterfaceToTipQaDataService {
                             workOrder.getPartNumber(),
                             workOrder.getLotCode(),
                             workOrder.getBusinessUnit(),
-                            dateUtils.getCurrentDBDate());
+                            dateUtils.getCurrentUTCDate());
             agentLog.addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     String.format("Created Inventory number <%s> for work order <%s>", newTcmInventory.getInventoryItemNumber(), newTcmInventory.getWorkOrder()),
@@ -4426,7 +4426,7 @@ public class InterfaceToTipQaDataService {
         srVendorType.setBusinessUnit(businessUnit);
         srVendorType.setVendorType(vendorType);
         srVendorType.setVendorTypeDesc(vendorType);
-        srVendorType.setDateRevised(dateUtils.getCurrentDBDate());
+        srVendorType.setDateRevised(dateUtils.getCurrentUTCDate());
         srVendorType.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
     }
@@ -4505,7 +4505,7 @@ public class InterfaceToTipQaDataService {
                                 vendorTypeList.add(vType);
                             }
 
-                            saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentDBDate());
+                            saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
                         } catch (Exception ex) {
                             ex.printStackTrace();
                             errorMessage = ex.getMessage();
@@ -4584,7 +4584,7 @@ public class InterfaceToTipQaDataService {
                             if ("F".equals(ASBSC)) {
                                 // unreachable block
                                 gVendor.setVStatus("U");
-                                gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentDBDate());
+                                gVendorDAO.saveOrUpdateGVendor(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
                             }
                             String siteCode = "T".equals(
                                     ASBSC) ? stgSites.getSiteCode() :
@@ -4880,7 +4880,7 @@ public class InterfaceToTipQaDataService {
                     validStatus.setStatusCode(stgAslStatus.getStatusCode());
                     validStatus.setSupplierStatus(stgAslStatus.getSupplierStatus());
                     validStatus.setBusinessUnit(stgAslStatus.getBusinessUnit());
-                    validStatus.setDateRevised(dateUtils.getCurrentDBDate());
+                    validStatus.setDateRevised(dateUtils.getCurrentUTCDate());
                     validStatus.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     validStatus.setInterfaceType(agentInfo.getInterfaceType());
                     validStatus.setStatusDesc(stgAslStatus.getStatusDescription());
@@ -5183,7 +5183,7 @@ public class InterfaceToTipQaDataService {
                     riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
                     riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
 
-                    riPoLineItem.setDateModified(dateUtils.getCurrentDBDate());
+                    riPoLineItem.setDateModified(dateUtils.getCurrentUTCDate());
                     riPoLineItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     riPoLineItem.setTranstat(stgPoLineItem.getTransType());
 
@@ -5358,7 +5358,7 @@ public class InterfaceToTipQaDataService {
                 isRouteRevisionChanged = false;
                 long newRouteRevision = 0;
                 long prevRouteRevision = 0;
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Routing record: " + stgRouting.getOperationCode(), logs);
@@ -5869,7 +5869,7 @@ public class InterfaceToTipQaDataService {
                 }
                 copyProperties(stgLocationCode, gLocationCodes, propertiesToSkip);
                 gLocationCodes.setLocateCode(stgLocationCode.getLocationCode());
-                gLocationCodes.setDateRevised(dateUtils.getCurrentDBDate());
+                gLocationCodes.setDateRevised(dateUtils.getCurrentUTCDate());
                 gLocationCodes.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 if (!isNull(stgLocationCode.getLocationCodeDesc())) {
                     gLocationCodes.setLocateCodeDesc(stgLocationCode.getLocationCodeDesc());
@@ -6532,7 +6532,7 @@ public class InterfaceToTipQaDataService {
                     GCommCode gCommCode = stgCommCodeDAO.getCommodityCode(businessUnit, stgReceiver.getCommRefNum());
                     if (gCommCode.getGCommCodePk() == 0) {
                         gCommCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        gCommCode.setDateRevised(dateUtils.getCurrentDBDate());
+                        gCommCode.setDateRevised(dateUtils.getCurrentUTCDate());
                         gCommCode.setHostMrpType(agentInfo.getMrpType());
                         gCommCode.setHostOrganization(stgReceiver.getHostOrganization());
                         gCommCode.setHostLastImportDate(stgReceiver.getHostLastImportDate());
@@ -7053,7 +7053,7 @@ public class InterfaceToTipQaDataService {
                         gDepartment.setAppliesToDmViewer("F");
                     }
 
-                    gDepartment.setDateRevised(dateUtils.getCurrentDBDate());
+                    gDepartment.setDateRevised(dateUtils.getCurrentUTCDate());
                     gDepartment.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
                     Boolean saveResult = true;
@@ -7203,7 +7203,7 @@ public class InterfaceToTipQaDataService {
                         tmPersonnel.setRStatus("I");
                     }
                     tmPersonnel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    tmPersonnel.setDateModified(dateUtils.getCurrentDBDate());
+                    tmPersonnel.setDateModified(dateUtils.getCurrentUTCDate());
                     // Overwrite settings will not affect this field
                     tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
                     try {
@@ -7241,7 +7241,7 @@ public class InterfaceToTipQaDataService {
                             copyProperties(stgPersonnelBum, tmPersonnelBum);
                             tmPersonnelBum.setSupervisor(stgPersonnelBum.getTmSupervisor());
                             tmPersonnelBum.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                            tmPersonnelBum.setDateModified(dateUtils.getCurrentDBDate());
+                            tmPersonnelBum.setDateModified(dateUtils.getCurrentUTCDate());
                             tmPersonnelBum.setPisn(tmPersonnel.getPisn());
                             tmPersonnelBum.setAllowBuAccess(stgPersonnelBum.getTmAllowBuAccess());
                             if ("D".equals(stgPersonnelBum.getTransType()) || stgPersonnelBum.getrStatus().equals("I")) {
@@ -7309,7 +7309,7 @@ public class InterfaceToTipQaDataService {
                         }
                         acIds.setFirstInitial(stgPersonnel.getMiddleInitial());
                         acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        acIds.setDateModified(dateUtils.getCurrentDBDate());
+                        acIds.setDateModified(dateUtils.getCurrentUTCDate());
                         acIds.setRevision(acIds.getRevision() + 1);
                         acIds.setRStatus("A");
                         if ("D".equals(stgPersonnel.getTransType())) {
@@ -7463,7 +7463,7 @@ public class InterfaceToTipQaDataService {
         tmJobCode.setRStatus("A");
         tmJobCode.setBusinessUnit(businessUnit);
         tmJobCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        tmJobCode.setDateRevised(dateUtils.getCurrentDBDate());
+        tmJobCode.setDateRevised(dateUtils.getCurrentUTCDate());
         trainingManagementDAO.saveUpdateObject(tmJobCode);
 
     }
@@ -7920,7 +7920,7 @@ public class InterfaceToTipQaDataService {
                     Boolean saveResult = true;
                     try {
                         riRecord.setRevision(riRecord.getRevision() + 1);
-                        riRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        riRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         riRecord.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         riRecordDAO.UpdateSIRecord(riRecord);
                     } catch (Exception e) {
@@ -7928,7 +7928,7 @@ public class InterfaceToTipQaDataService {
                         errorMessage = e.getMessage();
                         logger.error(e);
                     }
-                    stgReceiverStock.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                    stgReceiverStock.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     saveStgReceiverStock(stgReceiverStock, false, saveResult, errorMessage, agentInfo, logId, logs);
                 } catch (Exception e) {
                     logger.error(e);
@@ -8173,7 +8173,7 @@ stgSpecificCriteria.getSiteCode() : null,
                                 errorMessage, logs);
                     }
                 }
-                stgSpecificCriteria.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                stgSpecificCriteria.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                 stgSpecificCriteria.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSpecificCriteria);
                 stgSpecificCriteriaDAO.saveStgSpecificCriteria(stgSpecificCriteria, false, logId, agentInfo, logs);
@@ -8558,7 +8558,7 @@ stgSpecificCriteria.getSiteCode() : null,
                             stgSnConfig.getUlPartNumber(),
                             stgSnConfig.getUlLotCode(),
                             stgSnConfig.getBusinessUnit(),
-                            dateUtils.getCurrentDBDate());
+                            dateUtils.getCurrentUTCDate());
             agentLog.addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     String.format("Created Inventory number <%s> for Sn Config Record: <%s>", newTcmInventory.getInventoryItemNumber(), stgSnConfig.getStgSnConfigId()),
@@ -9338,7 +9338,7 @@ stgSpecificCriteria.getSiteCode() : null,
     GtMaster setGtMasterObject(StgGageMaster stgGageMaster, GtMaster gtMaster) throws Exception {
         Long gtMasterPk = gtMaster.getGtMasterPk();
         String loginid = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         if (gtMasterPk != null && gtMasterPk > 0) {
             gtMaster = populateGtMasterRecord(stgGageMaster, gtMaster, loginid, now);
         } else {
@@ -9356,7 +9356,7 @@ stgSpecificCriteria.getSiteCode() : null,
         gtLocation.setBusinessUnit(stgGtMaster.getBusinessUnit());
         gtLocation.setRStatus("A");
         gtLocation.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        gtLocation.setDateRevised(dateUtils.getCurrentDBDate());
+        gtLocation.setDateRevised(dateUtils.getCurrentUTCDate());
         return gtLocation;
     }
 
@@ -9379,7 +9379,7 @@ stgSpecificCriteria.getSiteCode() : null,
         gtCategory.setRStatus("A");
         gtCategory.setBusinessUnit(stgGageMaster.getBusinessUnit());
         gtCategory.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        gtCategory.setDateRevised(dateUtils.getCurrentDBDate());
+        gtCategory.setDateRevised(dateUtils.getCurrentUTCDate());
         return gtCategory;
     }
 
@@ -9404,7 +9404,7 @@ stgSpecificCriteria.getSiteCode() : null,
         gtCommCode.setAppliesToPm("T");
         gtCommCode.setRStatus("A");
         gtCommCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        gtCommCode.setDateRevised(dateUtils.getCurrentDBDate());
+        gtCommCode.setDateRevised(dateUtils.getCurrentUTCDate());
         return gtCommCode;
     }
 
@@ -9634,7 +9634,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         }
 
                         copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
-                        gClauseCode.setDateRevised(dateUtils.getCurrentDBDate());
+                        gClauseCode.setDateRevised(dateUtils.getCurrentUTCDate());
                         gClauseCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         Boolean saveResult = true;
                         try {
@@ -9764,7 +9764,7 @@ stgSpecificCriteria.getSiteCode() : null,
                 applyOverwriteSettings(logId, agentInfo, stgAltItem, altItem, newRecord, new HashMap<>(), propertiesToSkip);
 
                 altItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                altItem.setDateModified(dateUtils.getCurrentDBDate());
+                altItem.setDateModified(dateUtils.getCurrentUTCDate());
 
                 try {
                     itemDAO.saveOrUpdate(altItem);

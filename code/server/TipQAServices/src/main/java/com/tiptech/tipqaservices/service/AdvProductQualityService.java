@@ -458,7 +458,7 @@ public class AdvProductQualityService extends BaseDAO {
                 dateToConsider = apqRecord.getDueDate();
                 break;
             default:
-                dateToConsider = dateUtils.getCurrentDBDate();
+                dateToConsider = dateUtils.getCurrentUTCDate();
                 break;
         }
         return dateToConsider;
@@ -630,7 +630,7 @@ public class AdvProductQualityService extends BaseDAO {
     }
 
     private void initializeOrUpdateApqRecord(ApqRecord apqRecord, String businessUnit, String loginId, boolean isCreating) {
-        Date dateNow = dateUtils.getCurrentDBDate();
+        Date dateNow = dateUtils.getCurrentUTCDate();
         if (isCreating) {
             apqRecord.setApqStatus("NEW");
             apqRecord.setApqWhoResp(loginId);
@@ -736,7 +736,7 @@ public class AdvProductQualityService extends BaseDAO {
 
         List<ApqAging> actionList = apqVoidDAO.getApqActionHistoryList(req.getApqsn(), req.getBusinessUnit());
 
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         ApqAging last = actionList.get(0);
         long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
         try {
@@ -831,7 +831,7 @@ public class AdvProductQualityService extends BaseDAO {
         ApqListForEscResponseDTO response = new ApqListForEscResponseDTO();
         ApqListEscalationRequestDTO req = new ApqListEscalationRequestDTO();
 
-        request.getApqRecord().setDateModified(dateUtils.getCurrentDBDate());
+        request.getApqRecord().setDateModified(dateUtils.getCurrentUTCDate());
         request.getApqRecord().setWhoModified(userInfo.getLoginId());
 
         Session session = sessionFactory.getCurrentSession();
@@ -920,7 +920,7 @@ public class AdvProductQualityService extends BaseDAO {
         ApqPwadmin apqPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), ApqPwadmin.class);
         ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(session, req.getApqsn(), req.getBusinessUnit());
         ApqTypeHist typeHist = apqTypeDAO.getApqTypeHist(session, apqRecord.getApqType(), apqRecord.getTypeRev(), buList);
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         String currentStatus = apqRecord.getApqStatus();
         String nextStatus = getNextStatusForApq(apqRecord.getApqStatus());
         List<ApqTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
@@ -1116,7 +1116,7 @@ public class AdvProductQualityService extends BaseDAO {
             if("T".equals(typeHist.getForceReassignComment()) && isNullorEmpty(req.getReassignCommentText())) {
                 response.setMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
             } else {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
 
                 prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), currentDate);
 
@@ -1160,7 +1160,7 @@ public class AdvProductQualityService extends BaseDAO {
             if("T".equals(typeHist.getForceReverseComment()) && isNullorEmpty(req.getComments())) {
                 response.setMessage("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING");
             } else {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
 
                 prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), currentDate);
 
@@ -1222,7 +1222,7 @@ public class AdvProductQualityService extends BaseDAO {
                 apqApprNew.setRevision(apqRecord.getApqRev());
                 advProductQualityDAO.saveOrUpdate(apqApprNew);
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             apqAppr.setDatetimeAppr(now);
             apqAppr.setApprovedby(userInfo.getLoginId());
             advProductQualityDAO.saveOrUpdate(apqAppr);
@@ -1249,7 +1249,7 @@ public class AdvProductQualityService extends BaseDAO {
         if (request.getAttachGrp() != null) {
             apqRecord.setAttachGrpAppr(request.getAttachGrp());
         }
-        advProductQualityDAO.updateApqRecord(prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
+        advProductQualityDAO.updateApqRecord(prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), dateUtils.getCurrentUTCDate()));
         response.setApqRecord(apqRecord);
         return response;
     }
@@ -1297,7 +1297,7 @@ public class AdvProductQualityService extends BaseDAO {
         StringBuilder headerTaskPlanStatus = new StringBuilder();
         boolean headerSave = false;
         List <ApqTaskPlan> planListToSave = new ArrayList<>();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         boolean childTaskPlanDateNotCompleted = false;
         int numberOfChildTaskPlans = 0;
 
@@ -1419,7 +1419,7 @@ public class AdvProductQualityService extends BaseDAO {
 
     private void updateTaskPlan(ApqTaskPlanDTO taskPlanFromReq, ApqTaskPlan taskPlanOrig, ApqTypeHist apqType, String loginId,
                                 ApqTaskPlan priorTaskPlan, StringBuilder headerTaskPlanStatus) {
-        Date dateToday = dateUtils.getCurrentDBDate();
+        Date dateToday = dateUtils.getCurrentUTCDate();
 
         // Clear escalation fields on clear of assignedTo field
         if (isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanOrig.getAssignTo())) {
@@ -1513,7 +1513,7 @@ public class AdvProductQualityService extends BaseDAO {
     public void evaluateScheduleStatus(ApqTaskPlanDTO taskPlanFromReq, StringBuilder headerTaskPlanStatus, boolean updateHeaderOnly) {
         if (!updateHeaderOnly) {
             Date endDate = isNull(taskPlanFromReq.getDateExtended()) ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             if (isNull(endDate)) {
                 return;
             } else if (!isNull(taskPlanFromReq.getDateCompleted())) {

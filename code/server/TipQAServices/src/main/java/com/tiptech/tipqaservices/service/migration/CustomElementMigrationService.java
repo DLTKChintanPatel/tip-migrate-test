@@ -140,7 +140,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
                 && !isNull(resultantMigrationDTO.getCustomElementsList())
                 && !resultantMigrationDTO.getCustomElementsList().isEmpty()) {
 
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Map<String, GUiElements> existingElementsMap = getExisitingCustomElementsMap(resultantMigrationDTO.getCustomElementsList(), businessUnitList);
 

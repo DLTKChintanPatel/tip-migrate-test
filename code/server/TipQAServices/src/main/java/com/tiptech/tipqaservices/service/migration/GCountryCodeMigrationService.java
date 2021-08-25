@@ -62,7 +62,7 @@ public class GCountryCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getCountryCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GCountryCode> existingCountryCode = getExistingCountryCodeMap(resultantMigrationDTO.getCountryCodeList());
             for (GCountryCode countryCode : resultantMigrationDTO.getCountryCodeList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCountryCode.get(countryCode.getCountryCode()) != null, importTracker);

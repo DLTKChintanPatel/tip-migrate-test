@@ -128,7 +128,7 @@ public class StgBomDAO {
     }
 
     private void validateBomUpper(StgBomUpper bomUpper, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(bomUpper, logId, agentInfo, currentTime, logs);
         bomUpper.validateAllStringColumns(validationDto);
     }
@@ -184,7 +184,7 @@ public class StgBomDAO {
     }
 
     private void validateBomLower(StgBomLower bomLower, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(bomLower, logId, agentInfo, currentTime, logs);
         bomLower.validateAllStringColumns(validationDto);
         if(bomLower.getLlQuantity() != null) {

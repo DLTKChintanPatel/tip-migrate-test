@@ -511,7 +511,7 @@ public class ReceivingDAO extends BaseDAO {
             riRecord.setRevision(riRecord.getRevision() + 1);
         }
 
-        riRecord.setDateModified(utilDAO.getDBCurrentDate(session));
+        riRecord.setDateModified(utilDAO.getCurrentUTCDate());
 
         if (!isNullorEmpty(riRecord.getSupplier()) && riRecord.getDateRec() != null) {
             GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
@@ -1677,7 +1677,7 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         List<Object[]> queryResponse = query.list();
-        Date d = dateUtils.getCurrentDBDate();
+        Date d = dateUtils.getCurrentUTCDate();
         for(Object item[] : queryResponse) {
             ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
 
@@ -3353,7 +3353,7 @@ public class ReceivingDAO extends BaseDAO {
     
     public RiTime saveRiTime(Session session, RiTime riTime) throws Exception {
         if(riTime.getEndDateTime() == null) {
-            riTime.setEndDateTime(dateUtils.getCurrentDBDate());
+            riTime.setEndDateTime(dateUtils.getCurrentUTCDate());
         }
         session.save(riTime);
         return riTime;
@@ -3839,7 +3839,7 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public List<RiPriority> getRiPriorityList(String poNumber, Long lineNumber, String project, String partNumber, List<String> businessUnits) {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT PO_NUMBER, LINE_NUMBER, PART_NUMBER, PROJECT, INSP_PRIORITY FROM RI_PRIORITY ");
         sql.append(" WHERE ( (PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber) ");

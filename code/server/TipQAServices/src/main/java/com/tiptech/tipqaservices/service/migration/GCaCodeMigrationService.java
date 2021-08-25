@@ -77,7 +77,7 @@ public class GCaCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgCaCodeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GCaCode> existingCaCodeMap = getExistingCaCodeMap(resultantMigrationDTO.getgCaCodeList(), businessUnitList);
             for (GCaCode gCaCode : resultantMigrationDTO.getgCaCodeList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCaCodeMap.get(gCaCode.getCorrectCode()) != null, importTracker);

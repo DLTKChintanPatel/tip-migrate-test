@@ -276,7 +276,7 @@ public class CorrectiveActionReportService {
 
                     String body = pr.getCaHeaderMessage();
 
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
 
                     javax.mail.Session msession = NotificationService.createEmailSession(emailOptions.smtpServer,
                             emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
@@ -1965,7 +1965,7 @@ public class CorrectiveActionReportService {
     private List<Correct> filterCaRecordsListByReportType(String reportType,
                                                           List<Correct> allCaList) throws SQLException {
         List<Correct> filteredList = new ArrayList<>();
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         if ("LTACTION".equals(reportType)) {
             for (Correct record : allCaList) {
                 if ("WFL".equals(record.getCaStatus()) && !isNull(
@@ -2027,7 +2027,7 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
 
-        parameters.put("date", dateUtils.getCurrentDBDate().toString());
+        parameters.put("date", dateUtils.getCurrentUTCDate().toString());
         parameters.put("dateRange", getDateRangeForCaReport(request.getDateOfActionFrom(), request.getDateOfActionTo()));
         parameters.put("groupByName", groupByMap.get("groupHeader"));
         parameters.put("reportHeader", "CA Aging");
@@ -2126,7 +2126,7 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
 
-        parameters.put("date", dateUtils.getCurrentDBDate().toString());
+        parameters.put("date", dateUtils.getCurrentUTCDate().toString());
         parameters.put("dateRange", getDateRangeForCaReport(request.getCaDateCreatFrom(), request.getCaDateCreatTo()));
         parameters.put("reportHeader", "CA Listing");
         parameters.put("caListingDataSource", caListingGroupDataSource);

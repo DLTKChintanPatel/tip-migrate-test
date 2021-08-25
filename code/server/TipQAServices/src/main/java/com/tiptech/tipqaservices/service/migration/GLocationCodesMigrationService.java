@@ -62,7 +62,7 @@ public class GLocationCodesMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgLocationCodesList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GLocationCodes> existingLocationCode = getExistingLocationCodeMap(resultantMigrationDTO.getgLocationCodesList(), businessUnitList);
             for (GLocationCodes locationCode : resultantMigrationDTO.getgLocationCodesList()) {

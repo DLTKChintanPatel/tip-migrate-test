@@ -1262,7 +1262,7 @@ public class QueryDAO extends BaseDAO {
             // Date in last X days
             case "105":
                 fromDays = -(((int) objectTargetList.get(0)) + 1);
-                targetDateEnd= dateUtils.endDate(dateUtils.getCurrentDBDate());
+                targetDateEnd= dateUtils.endDate(dateUtils.getCurrentUTCDate());
                 targetDateBegin = dateUtils.addDay(targetDateEnd, fromDays);
                 conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
                 break;

@@ -234,7 +234,7 @@ public class UserService {
         //Commented incorrect logic to check inactive login id we need to use Last Login Date (instead of last password change date)
 //        if(gSetup.getPasswdInactiveNumDays() != null && gSetup.getPasswdInactiveNumDays() > 0) {
 //            Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdInactiveNumDays());
-//            Date today = dateUtils.getCurrentDBDate();
+//            Date today = dateUtils.getCurrentUTCDate();
 //            if(dateNeeded.before(today)) {
 //                userLoginResponseDTO.setLoginId(loginId);
 //                userLoginResponseDTO.setMessage("Expired login id");
@@ -352,7 +352,7 @@ public class UserService {
                 && !applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)
                 && !applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED)) { //Do not check if user is login through 3rd party
             Date chgDate = acIds.getPasswordChgDate();
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             Date target = dateUtils.addDay(chgDate, gSetup.getFrcPasswordChg().intValue());
             if(target.before(today)) {
                 userLoginResponseDTO.setForcePasswordChange("T");
@@ -583,7 +583,7 @@ public class UserService {
         }
         
         //get message of the day list 
-        userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentDBDate()));
+        userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentUTCDate()));
 
         //get Interface Profiles associated with the current BU
         userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(businessUnitName).getInterfaceProfileToBuDTO());
@@ -987,7 +987,7 @@ public class UserService {
             if(strPwErrorMessage == null && (!StringHelper.isNullorEmpty(acIds.getPasswd()) && (acIds.getChgPwNextLogin() == null || "F".equals(acIds.getChgPwNextLogin()))) && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() > 0 && !changingOtherPassword) {
                 Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdMinAge());
                 try {
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
                     if (dateNeeded.after(today)) {
                         strPwErrorMessage = "PASSWORD_MINIMUM_TIME";
                     }

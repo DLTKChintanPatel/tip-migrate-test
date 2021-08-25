@@ -1147,7 +1147,7 @@ public class SpcDAO extends BaseDAO {
         numResult.setSessionSn(sessionSn);
         numResult.setCritSn(critSn);
         numResult.setMeasure(measure);
-        numResult.setDateModified(utilDAO.getDBCurrentDate());
+        numResult.setDateModified(utilDAO.getCurrentUTCDate());
         numResult.setResultCounter(resultCounter);
         numResult.setBusinessUnit(businessUnit);
         Session session = sessionFactory.getCurrentSession();

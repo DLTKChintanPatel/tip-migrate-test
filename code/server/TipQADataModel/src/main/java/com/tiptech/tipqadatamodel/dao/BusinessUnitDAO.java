@@ -267,7 +267,7 @@ public class BusinessUnitDAO extends BaseDAO {
         AcIds acIds = (AcIds) cr.uniqueResult();
         if (success) {
             acIds.setFailedLogins(0L);
-            acIds.setLastLoggedInDate(dateUtils.getCurrentDBDate());
+            acIds.setLastLoggedInDate(dateUtils.getCurrentUTCDate());
         } else {
             acIds.setFailedLogins(acIds.getFailedLogins() + 1);
         }
@@ -538,7 +538,7 @@ public class BusinessUnitDAO extends BaseDAO {
             }
         }
         this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
-        acIdsBum.setDateRevised(utilDAO.getDBCurrentDate(session));
+        acIdsBum.setDateRevised(utilDAO.getCurrentUTCDate());
         
         return acIdsBum;
     }

@@ -110,7 +110,7 @@ public class StgItemMasterDAO {
         return propertiesToSkip;
     }
     private void validateItemMaster(StgItemMaster itemMaster, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(itemMaster, logId, agentInfo, currentTime, logs, getPropertiesToSkip(), null);
         itemMaster.validateAllStringColumns(validationDto);
     }

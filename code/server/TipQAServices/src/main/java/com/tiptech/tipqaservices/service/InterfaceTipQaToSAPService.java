@@ -58,7 +58,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         ObjectNode gHostTransJSONObject = objectMapper.createObjectNode();
         gHostTransJSONObject.put("QA_ORDER_NUMBER", convertToString(gHostTrans.getQaOrderNumber()));
         gHostTransJSONObject.put("HOST_ORDER_NUMBER", convertToString(gHostTrans.getHostOrderNumber()));
-        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentDBDate() : gHostTrans.getDateCompleted();
+        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
         gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(dateCompletedInInterfaceTimeZone));
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
@@ -101,7 +101,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransDispJsonObject.put("SERIAL_NUM", convertToString(gHostTransDisp.getSerialNum()));
         gHostTransDispJsonObject.put("LOT_CODE", convertToString(gHostTransDisp.getLotCode()));
         gHostTransDispJsonObject.put("DISPOSITION", convertToString(disposition));
-        gHostTransDispJsonObject.put("SHELF_LIFE_EXPIRE", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? dateUtils.getCurrentDBDate() : gHostTransDisp.getShelfLifeExpire()));
+        gHostTransDispJsonObject.put("SHELF_LIFE_EXPIRE", dateFormatter.format(gHostTransDisp.getShelfLifeExpire() == null ? dateUtils.getCurrentUTCDate() : gHostTransDisp.getShelfLifeExpire()));
         return JsonHelper.mergeJSON(gHostTransJSONObject, gHostTransDispJsonObject);
     }
 
@@ -219,7 +219,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected()));
         gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap()));
         gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb()));
-        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentDBDate() : gHostTrans.getDateCompleted();
+        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
         gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(dateCompletedInInterfaceTimeZone));
         gHostTransJSONObject.put("PERSONNEL_ID", convertToString(gHostTrans.getPersonnelId()));
@@ -266,7 +266,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("QTY_REJECTED", convertToString(gHostTrans.getQtyRejected() == null ? BigDecimal.ZERO : gHostTrans.getQtyRejected()));
         gHostTransJSONObject.put("QTY_SCRAP", convertToString(gHostTrans.getQtyScrap() == null ? BigDecimal.ZERO : gHostTrans.getQtyScrap()));
         gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb() == null ? BigDecimal.ZERO : gHostTrans.getQtyMrb()));
-        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentDBDate() : gHostTrans.getDateCompleted();
+        Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate(): gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
         gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(dateCompletedInInterfaceTimeZone));
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));

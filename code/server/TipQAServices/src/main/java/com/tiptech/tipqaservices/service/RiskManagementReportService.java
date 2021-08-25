@@ -576,7 +576,7 @@ public class RiskManagementReportService extends BaseDAO {
 //    private String getTaskStatus(List<RskTaskPlan> rskTaskPlansFromDb, RskTaskPlan headerTask){
 //        int index = rskTaskPlansFromDb.indexOf(headerTask);
 //        boolean late = false;
-//        Date currentDate = dateUtils.getCurrentDBDate();
+//        Date currentDate = dateUtils.getCurrentUTCDate();
 //        for(int i=index + 1; i< rskTaskPlansFromDb.size() && !"T".equals(rskTaskPlansFromDb.get(i).getIsHeader()); i++){
 //            RskTaskPlan subTask = rskTaskPlansFromDb.get(i);
 //            if("F".equals(subTask.getTaskComplete()) && !isNull(subTask.getDateActionDue()) && currentDate.after(subTask.getDateActionDue())

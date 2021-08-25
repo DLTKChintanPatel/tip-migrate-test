@@ -256,7 +256,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replaceAll("%MO_OPER_STEP_NO%", stepOrderSub == null ? "0" : String.valueOf(stepOrderSub));
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
-        Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentDBDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+        Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
 
         String transDate = sdf.format(currentDate);
         xml = xml.replaceAll("%TRANS_DT_VAL%", transDate);
@@ -326,7 +326,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         String personnelId = operationInsp.getPersonnelId();
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
-        Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentDBDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+        Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
         String inspDate = sdf.format(currentDate);
 
         xml = xml.replaceAll("%QA_ORDER_NUMBER%", qaOrderNumber);

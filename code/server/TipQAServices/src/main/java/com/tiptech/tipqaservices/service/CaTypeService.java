@@ -213,7 +213,7 @@ public class CaTypeService {
             return response;
         }
         newCaTypeRecord.setTypeRev(newCaTypeRecord.getTypeRev() + 1);
-        newCaTypeRecord.setRevDate(utilDAO.getDBCurrentDate());
+        newCaTypeRecord.setRevDate(utilDAO.getCurrentUTCDate());
         newCaTypeRecord.setWhoModified(userInfo.getLoginId());
         if(request.getCaTypeRecord().isCaTypeCommentsUpdated() && (request.getUseHistory() == null || !request.getUseHistory())) {
             newCaTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), request.getCaTypeRecord().getCaTypeCommentsText(), 0L));
@@ -268,7 +268,7 @@ public class CaTypeService {
                 return response;
             }
         }
-        newCaApprovalsRecord.setDateModified(utilDAO.getDBCurrentDate());
+        newCaApprovalsRecord.setDateModified(utilDAO.getCurrentUTCDate());
         newCaApprovalsRecord.setWhoModified(userInfo.getLoginId());
         caTypeDAO.updateSaveCaTypeApprGroupRelRecord(newCaApprovalsRecord, request.isIsNew());
         CaTypeApprGroupRelDTO dto = caTypeDAO.getCaTypeApprGroupRel(request.getCaTypeApprGroupRelRecord().getCaType(), request.getCaTypeApprGroupRelRecord().getGroupId(), businessUnits);

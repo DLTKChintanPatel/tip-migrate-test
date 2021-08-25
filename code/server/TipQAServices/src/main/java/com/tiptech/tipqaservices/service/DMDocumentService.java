@@ -801,7 +801,7 @@ public class DMDocumentService {
                             memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(),
                                     Long.valueOf(0)));
                 dmType4.setRevisedBy(userInfo.getLoginId());
-                dmType4.setRevisionDate(dateUtils.getCurrentDBDate());
+                dmType4.setRevisionDate(dateUtils.getCurrentUTCDate());
                 dmType4.setDmTypeExt(dmTypeExt4);
                 dmTypeExt4.setDmType(dmType4);
                DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType4);
@@ -828,7 +828,7 @@ public class DMDocumentService {
                     dmType2.setRevision(dmType.getRevision()+1); 
                  }
                 dmType2.setRevisedBy(userInfo.getLoginId());
-                dmType2.setRevisionDate(dateUtils.getCurrentDBDate());
+                dmType2.setRevisionDate(dateUtils.getCurrentUTCDate());
                 if(!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())){
                     dmType2.setDmTypePk(0l);
                 }
@@ -1063,8 +1063,8 @@ public class DMDocumentService {
             }
             
             //set remaining defaults for WE
-            saveDocument.setDateModified(dateUtils.getCurrentDBDate());
-            saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
+            saveDocument.setDateModified(dateUtils.getCurrentUTCDate());
+            saveDocument.setDateCreate(dateUtils.getCurrentUTCDate());
             saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),saveDocument.getBusinessUnit()));
             saveDocument.setDmrsn(req.getUploadedAttachment().getDmrsn());
 
@@ -1132,7 +1132,7 @@ public class DMDocumentService {
 //                .getDocumentRevision(), null, req.getDocumentIdentifier(), req.getNcsn(), null);
 //                dmReleasedDAO.saveDmReleased(dmReleased);
 //            }
-            saveDocument.setDateModified(dateUtils.getCurrentDBDate());
+            saveDocument.setDateModified(dateUtils.getCurrentUTCDate());
             saveDocument.setWhoModified(userInfo.getLoginId());
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
             saveOrUpdateDmDocumentToKeyword(req);
@@ -1169,7 +1169,7 @@ public class DMDocumentService {
         boolean updateAging = false;
         DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getBusinessUnit());
         if(dmDocument != null) {
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             if(req.isCheckOut()) {
                 if(dmDocument.getDateCheckedout() != null) {
                     response.setMessage("DM_DOCUMENT_IS_ALREADY_CHECKED_OUT");
@@ -1242,8 +1242,8 @@ public class DMDocumentService {
             }
             PropertyHelper.copyProperties(req.getDmDocument(), saveDocument, PropertyHelper.getNullPropertyNames(req.getDmDocument()));
             saveDocument.setFilename(temp.getFilename());
-            saveDocument.setDateModified(dateUtils.getCurrentDBDate());
-            saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
+            saveDocument.setDateModified(dateUtils.getCurrentUTCDate());
+            saveDocument.setDateCreate(dateUtils.getCurrentUTCDate());
             saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),temp.getBusinessUnit()));
             saveDocument.setDmrsn(temp.getDmrsn());
             
@@ -1299,7 +1299,7 @@ public class DMDocumentService {
         }
         
         
-        Date escDate = dateUtils.getCurrentDBDate();
+        Date escDate = dateUtils.getCurrentUTCDate();
         if(escDelay != null &&  escDelay > 0){
             escDate = nextDateInRange.calculateNextDate(escDate, escDelay, businessUnit);
         } else {
@@ -1333,7 +1333,7 @@ public class DMDocumentService {
         if (bytes != null) {
             blob = new javax.sql.rowset.serial.SerialBlob( bytes );
         }
-        DmRepository repository = new DmRepository(0, attach.getFilename(), dateUtils.getCurrentDBDate(), blob,
+        DmRepository repository = new DmRepository(0, attach.getFilename(), dateUtils.getCurrentUTCDate(), blob,
                 attach.getBusinessUnit(), attach.getDocumentStoredAs());
         Long dmrsn = dmRepositoryDAO.saveDmRepositoryRec( repository );
         return dmrsn;
@@ -1371,7 +1371,7 @@ public class DMDocumentService {
                     }
 
                     dbChild.setWhoModified(userInfo.getLoginId());
-                    dbChild.setDateModified(utilDAO.getDBCurrentDate(session));
+                    dbChild.setDateModified(utilDAO.getCurrentUTCDate());
 
                     dmDocumentDAO.saveOrUpdateDmChildDocument(session, dbChild);
                 }
@@ -1582,7 +1582,7 @@ public class DMDocumentService {
       
     public DmDocumentNextStatusResponseDTO saveOrUpdateDmAppr(DmApprRequestDTO req) throws Exception, Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
-        Date currentDateTime = dateUtils.getCurrentDBDate();
+        Date currentDateTime = dateUtils.getCurrentUTCDate();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<DmAppr> dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
         boolean isUpdate = false;
@@ -1767,12 +1767,12 @@ public class DMDocumentService {
                     dmDocument.setDmStatus("REL");
                     dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                     DmAppr tempAppr = new DmAppr(0, dmDocument.getDmsn(), userInfo.getLoginId(), dmDocument.getDocRev(),
-                            1L, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), "ACC",
+                            1L, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), "ACC",
                             dmDocument.getBusinessUnit());
                     dmApprDAO.saveOrUpdate(tempAppr); 
                     dmDocument.setWhoResp(userInfo.getLoginId());
                     if(dmType.getFrequencyNumber() != null) {
-                        dmDocument.setDocReviewDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(),
+                        dmDocument.setDocReviewDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(),
                                 dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
                     }
                     //updates current and saves current into hist
@@ -1908,7 +1908,7 @@ public class DMDocumentService {
                     Date revDate = null;
                     Short sres = dmType.getFrequencyNumber();
                     int cnt = sres != null ? sres : 0;
-                    Date now = dateUtils.getCurrentDBDate();
+                    Date now = dateUtils.getCurrentUTCDate();
                     Date tnow = DateUtils.truncate( now );
                     switch ( dmType.getFrequencyType() ) {
                         case "D":
@@ -1942,7 +1942,7 @@ public class DMDocumentService {
                     dmDocument.setWhoResp(dmDocument.getDocAuthor());
                 }
                 
-                dmDocument.setDateReleased(dateUtils.getCurrentDBDate());
+                dmDocument.setDateReleased(dateUtils.getCurrentUTCDate());
                 
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
@@ -1994,7 +1994,7 @@ public class DMDocumentService {
                 dmDocument.setDmStatus("WE");
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setWhoModified(userInfo.getLoginId());
-                dmDocument.setDateModified(dateUtils.getCurrentDBDate());
+                dmDocument.setDateModified(dateUtils.getCurrentUTCDate());
                 dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 
                 List<DmDocumentHist> histList = dmDocumentDAO.getDmDocumentHistList(dmDocument.getBusinessUnit(),
@@ -2402,7 +2402,7 @@ public class DMDocumentService {
                     amRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
                     amRecord.setRevision(amRecord.getRevision() + 1);        
                     amRecord.setWhoModified(userInfo.getLoginId());
-                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    Date currentDBDate = dateUtils.getCurrentUTCDate();
                     amRecord.setDateModified(currentDBDate);
                     auditDAO.updateAmRecord(amRecord, false);
                 }
@@ -2418,7 +2418,7 @@ public class DMDocumentService {
                     riRecord.setAttachmentGrp(attachResponse.getAttachmentGrp());
                     riRecord.setRevision(riRecord.getRevision() + 1);        
                     riRecord.setWhoModified(userInfo.getLoginId());
-                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    Date currentDBDate = dateUtils.getCurrentUTCDate();
                     riRecord.setDateModified(currentDBDate);
                     receivingDAO.saveRiRecord(riRecord);
                 }
@@ -2650,7 +2650,7 @@ public class DMDocumentService {
         UpdateDmEscalationResponseDTO response = new UpdateDmEscalationResponseDTO();
         //List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request
         // .getBusinessUnit());
-        request.getDmDocument().setDateModified(dateUtils.getCurrentDBDate());
+        request.getDmDocument().setDateModified(dateUtils.getCurrentUTCDate());
         request.getDmDocument().setWhoModified(userInfo.getLoginId());
         request.getDmDocument().setRevision(request.getDmDocument().getRevision() + 1);
         dmDocumentDAO.saveOrUpdateDmDocument(request.getDmDocument());
@@ -2762,7 +2762,7 @@ public class DMDocumentService {
             } else {
                 dmRecord.setRevision(dmRecord.getRevision() + 1);
                 dmRecord.setWhoModified(userInfo.getLoginId());
-                dmRecord.setDateModified(dateUtils.getCurrentDBDate());
+                dmRecord.setDateModified(dateUtils.getCurrentUTCDate());
                 dmRecord.setDmStatus("VD");
                 dmDocumentDAO.saveOrUpdateDmDocument(dmRecord);
                 agingService.saveAgingInfo("DM", dmRecord.getDmsn(), previousStatus, dmRecord.getDmStatus(),
@@ -2841,7 +2841,7 @@ public class DMDocumentService {
         }
         
         dmDocument.setWhoModified(userInfo.getLoginId());
-        dmDocument.setDateModified(dateUtils.getCurrentDBDate());
+        dmDocument.setDateModified(dateUtils.getCurrentUTCDate());
         //save and save to hist
         dmDocumentDAO.saveDmDocument(dmDocument);
         
@@ -3041,7 +3041,7 @@ public class DMDocumentService {
                 }
                 DmSubscriptionRelation saveRel = new DmSubscriptionRelation(
                         dmSubscriptionRel.getDmSubscriptionRelationPk(), req.getDmsn(), dmSubscriptionRel.getLoginId(),
-                        req.getBusinessUnit(), dateUtils.getCurrentDBDate(), userInfo.getLoginId(),
+                        req.getBusinessUnit(), dateUtils.getCurrentUTCDate(), userInfo.getLoginId(),
                         dmSubscriptionRel.getSubscriptionIdent());
                 dmDocumentDAO.saveOrUpdate(saveRel);
             }
@@ -3074,10 +3074,10 @@ public class DMDocumentService {
         } else {
             //only set date create on first insert 
             if(isNullorEmpty(dmDocument.getFilenameSecondary())){
-                dmDocument.setDateCreateSecondary(dateUtils.getCurrentDBDate());
+                dmDocument.setDateCreateSecondary(dateUtils.getCurrentUTCDate());
             }
                 //only set who modifed on update
-            dmDocument.setDateModifiedSecondary(dateUtils.getCurrentDBDate());
+            dmDocument.setDateModifiedSecondary(dateUtils.getCurrentUTCDate());
             dmDocument.setWhoModifiedSecondary(userInfo.getLoginId());
             dmDocument.setDmrsnSecondary(req.getDmrsn());
             dmDocument.setFilenameSecondary(req.getFilename());
@@ -3085,7 +3085,7 @@ public class DMDocumentService {
         
         //update aging
         dmDocument.setRevision(dmDocument.getRevision() + 1);
-        dmDocument.setDateModified(dateUtils.getCurrentDBDate());
+        dmDocument.setDateModified(dateUtils.getCurrentUTCDate());
         dmDocument.setWhoModified(req.getLoginId());
         dmDocumentDAO.saveDmDocument(dmDocument);
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
@@ -3116,7 +3116,7 @@ public class DMDocumentService {
             PropertyHelper.copyProperties(dmType, dmHist);
             dmHist.setRevision(dmHist.getRevision()+1);
             dmHist.setRevisedBy(userInfo.getLoginId());
-            dmHist.setRevisionDate(utilDAO.getDBCurrentDate(session));
+            dmHist.setRevisionDate(utilDAO.getCurrentUTCDate());
             
             session.delete(dmType);
             
@@ -3352,7 +3352,7 @@ public class DMDocumentService {
         AttachmentResponseDTO attachmentResponse = attachmentsDAO.updateAttachment(updateAttachReqDTO);
         riRecord.setRevision(riRecord.getRevision() + 1);
         riRecord.setWhoModified(userInfo.getLoginId());
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         riRecord.setDateModified(currentDBDate);
         riRecord.setAttachmentGrp(attachmentResponse.getAttachmentGrp());
         receivingDAO.saveRiRecord(riRecord);

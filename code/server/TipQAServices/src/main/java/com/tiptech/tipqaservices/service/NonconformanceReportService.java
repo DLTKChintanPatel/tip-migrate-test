@@ -321,7 +321,7 @@ public class NonconformanceReportService {
 
                     String body = pr.getNcHeaderMessage();
 
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
 
                     javax.mail.Session msession
                             = NotificationService.createEmailSession(

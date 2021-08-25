@@ -50,7 +50,7 @@ public class AgingService {
     public void saveAgingInfo(String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp, 
                                 String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp) throws Exception {
         
-        Date actionDate = dateUtils.getCurrentDBDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
+        Date actionDate = dateUtils.getCurrentUTCDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
         Date prevActionDate = agingDAO.getPreviousActionDate(module, sequenceNumber, businessUnit);
         
         if (Objects.isNull(prevActionDate)) {
@@ -77,7 +77,7 @@ public class AgingService {
     public void saveAgingInfo(Session session, String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
                                 String deptResp, String revision, String agingMemo, String actionBy, String businessUnit, Long attachmentGrp) throws Exception {
         
-        Date actionDate = utilDAO.getDBCurrentDate(session); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
+        Date actionDate = utilDAO.getCurrentUTCDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
         Date prevActionDate = agingDAO.getPreviousActionDate(session, module, sequenceNumber, businessUnit);
         
         if (Objects.isNull(prevActionDate)) {

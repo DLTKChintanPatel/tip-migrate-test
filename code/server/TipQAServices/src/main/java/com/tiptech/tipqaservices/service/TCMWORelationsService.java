@@ -278,7 +278,7 @@ public class TCMWORelationsService {
                 .add("TCM_WO_RELATION.BUSINESS_UNIT IN (:businessUnits)");
         WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
         try(Session session = factory.openSession()) {
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameter("rStatus", active ? "A" : "I");
@@ -380,7 +380,7 @@ public class TCMWORelationsService {
                 results.add(new MaterialInfoQueryResultDTO(raw));
             }
 
-            result = new WOMaterialInfoResponseDTO(parentWorkOrder, dateUtils.getCurrentDBDate());
+            result = new WOMaterialInfoResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
 
             if ((long) results.size() < 1) {
                 return result;

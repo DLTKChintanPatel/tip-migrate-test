@@ -77,7 +77,7 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgProcessCodesList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GProcessCodes> existingProcessCodeMap = getExistingProcessCodeMap(resultantMigrationDTO.getgProcessCodesList(), businessUnitList);
             for (GProcessCodes gProcessCode : resultantMigrationDTO.getgProcessCodesList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingProcessCodeMap.get(gProcessCode.getProcessCode()) != null, importTracker);

@@ -89,7 +89,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getApprGroupList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GApprGroups> existingApprGroups = getExistingApprGroupMap(resultantMigrationDTO.getApprGroupList(), businessUnitList);
             for (GApprGroups gApprGroups : resultantMigrationDTO.getApprGroupList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingApprGroups.get(gApprGroups.getApprovalGroup()) != null, importTracker);

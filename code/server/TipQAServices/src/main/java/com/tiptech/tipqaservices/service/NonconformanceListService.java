@@ -805,7 +805,7 @@ public class NonconformanceListService {
         columns.add("NCLINE_CLS_HIST.NDATE");
         String template = curr.getOp().getTemplate();
         List vals = curr.getValues();
-        Date today = DateUtils.truncate(utilDAO.getDBCurrentDate(), java.util.Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(utilDAO.getCurrentUTCDate(), java.util.Calendar.DAY_OF_MONTH);
         List<String> dateres = queryService.processDate(dates, curr.getOp(), vals, today, "QBNCdateMod", 0 );
         //
         String temp = "";

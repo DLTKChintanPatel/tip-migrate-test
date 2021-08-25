@@ -264,7 +264,7 @@ public class ItemMasterService {
                 if(req.isIsCreating()){
                     if(hasValidSnBasedOnSNpattern(request, response)){
                         BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
-                        itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        itemMasterRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
                         itemDAO.saveOrUpdateItemMaster(itemMasterRecord, true);
                         
@@ -285,7 +285,7 @@ public class ItemMasterService {
                 else if(req.isIsUpdating()){
                     if(hasValidSnBasedOnSNpattern(request, response)){
                         BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
-                        itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        itemMasterRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
                         itemDAO.saveOrUpdateItemMaster(itemMasterRecord, false);
                         request.setDateModified(itemMasterRecord.getDateModified());
@@ -349,7 +349,7 @@ public class ItemMasterService {
         
         GItemMaster im = itemDAO.getItemMasterActiveInactive(request.getPartNumber(), businessUnitList, session);
         
-        im.setDateModified(dateUtils.getCurrentDBDate());
+        im.setDateModified(dateUtils.getCurrentUTCDate());
         im.setWhoModified(userInfo.getLoginId());
         if(req.isIsActivate()){
             im.setRStatus("A");
@@ -434,7 +434,7 @@ public class ItemMasterService {
         
         for(GPnToOperation element: gPnToOperationRequestList){
             if(!isNull(element.getIsNew()) && element.getIsNew()){
-                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setDateModified(dateUtils.getCurrentUTCDate());
                 if(isNullorEmpty(element.getProcessCode())){
                     element.setProcessCode("N/A");
                 }
@@ -442,7 +442,7 @@ public class ItemMasterService {
             }
             else{
                 if(!isNull(element.getIsModified()) && element.getIsModified()){
-                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setDateModified(dateUtils.getCurrentUTCDate());
                     itemDAO.createOrUpdateGPnToOperationRecord(element, false);
                 }
             }

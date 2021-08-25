@@ -359,7 +359,7 @@ public class SrSetupDAO extends BaseDAO{
                 "          AND LATEST_HIST.BUSINESS_UNIT = latest_audit.BUSINESS_UNIT\n" +
                 " WHERE ext.SUPPLIER_REVISION IS NULL";
 
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
 
         //First find all RI Master Relationship records related to the supplier in the Supplier Category where there is no matching supplier part number certification record.
         // We just need the record keys, part number, supplier, site code and BU to create new Supplier Part Number Certification records. 
@@ -501,7 +501,7 @@ public class SrSetupDAO extends BaseDAO{
 
         String insertGvendorSurveyHistSQL = insertVendorSurveyHistSqlString();
 
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
         
         //First, each supplier in the SR Category shall have their Use in Skip Lot parameter set to True.  
         NativeQuery setVendor = session.createNativeQuery(setVendorSQL);
@@ -629,7 +629,7 @@ public class SrSetupDAO extends BaseDAO{
         String getAllNotSkipLotVendorsSQL = getAllUpdatedVendorsSqlBasedOnSkipLot(false);
         String insertGvendorSurveyHistSQL = insertVendorSurveyHistSqlString();
 
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
 
         //First, each supplier in the Supplier Category shall have their Use in Skip Lot parameter set to False. 
         NativeQuery setVendor = session.createNativeQuery(setVendorSQL);

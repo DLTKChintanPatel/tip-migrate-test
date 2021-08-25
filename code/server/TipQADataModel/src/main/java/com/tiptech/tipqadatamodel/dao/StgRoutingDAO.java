@@ -201,7 +201,7 @@ public class StgRoutingDAO extends BaseDAO{
     }
     
     public void validateRouting(StgRouting stgRouting, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> list) throws IOException, SQLException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgRouting, logId, agentInfo, currentTime, list);
         stgRouting.validateAllStringColumns(validationDto);
     }

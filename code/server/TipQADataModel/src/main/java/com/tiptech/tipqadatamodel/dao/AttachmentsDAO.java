@@ -1318,7 +1318,7 @@ public class AttachmentsDAO extends BaseDAO {
 //            query.setParameter("DOC_REV", aRequest.getDocRev());
 //            query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
 //            query.setParameter("ATTACHMENT_GRP", attachGrp);
-//            query.setParameter("DATE_MODIFIED", dateUtils.getCurrentDBDate());
+//            query.setParameter("DATE_MODIFIED", dateUtils.getCurrentUTCDate());
 //            query.setParameter("WHO_MODIFIED", aRequest.getLoginId());
 //            rowCount = query.executeUpdate();
 //            if (rowCount == 1) {

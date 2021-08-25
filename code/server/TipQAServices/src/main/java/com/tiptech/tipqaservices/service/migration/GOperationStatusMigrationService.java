@@ -83,7 +83,7 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgOperationStatusList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GOperationStatus> existingOperationStatusMap = getExistingOperationStatusMap(resultantMigrationDTO.getgOperationStatusList(), businessUnitList);
             for (GOperationStatus gOperationStatus : resultantMigrationDTO.getgOperationStatusList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingOperationStatusMap.get(gOperationStatus.getStatusCode()) != null, importTracker);

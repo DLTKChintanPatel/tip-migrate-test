@@ -586,7 +586,7 @@ public class AdvProductQualityReportService extends BaseDAO {
     private String getTaskStatus(List<ApqTaskPlan> apqTaskPlansFromDb, ApqTaskPlan headerTask){
         int index = apqTaskPlansFromDb.indexOf(headerTask);
         boolean late = false;
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         for(int i=index + 1; i< apqTaskPlansFromDb.size() && !"T".equals(apqTaskPlansFromDb.get(i).getIsHeader()); i++){
             ApqTaskPlan subTask = apqTaskPlansFromDb.get(i);
             if("F".equals(subTask.getTaskComplete()) && !isNull(subTask.getDateActionDue()) && currentDate.after(subTask.getDateActionDue())

@@ -604,7 +604,7 @@ public class ReceivingInspectionService {
             rt.setRStatus("A");
         }
         if(rt.getDateTransact() == null) {
-            rt.setDateTransact(dateUtils.getCurrentDBDate());
+            rt.setDateTransact(dateUtils.getCurrentUTCDate());
         }
         if(rt.getQtySn() == null) {
             rt.setQtySn(BigDecimal.ONE);
@@ -656,7 +656,7 @@ public class ReceivingInspectionService {
         nr.setMeasurementType(measureType);
         nr.setSerialNum(serial);
         nr.setWhoModified(userInfo.getLoginId());
-        nr.setDateModified(dateUtils.getCurrentDBDate());
+        nr.setDateModified(dateUtils.getCurrentUTCDate());
 
         return nr;
     }
@@ -2286,7 +2286,7 @@ public class ReceivingInspectionService {
         logger.debug(" RiResult" + receiverResult.toString());
         BigDecimal quantityCount = new BigDecimal(0L);
         LocalDateTime periodDate = null;
-        Date currentDBDate = utilDAO.getDBCurrentDate(session);
+        Date currentDBDate = utilDAO.getCurrentUTCDate();
         LocalDateTime currentDate = LocalDateTime.ofInstant(currentDBDate.toInstant(), ZoneId.systemDefault());
         String businessUnit = riRecord.getBusinessUnit();
         logger.debug(" RiResult manual update start");
@@ -2525,7 +2525,7 @@ public class ReceivingInspectionService {
 
         GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
-        Date now = utilDAO.getDBCurrentDate(session);
+        Date now = utilDAO.getCurrentUTCDate();
 
         boolean doSave = false;
         if(req.isInitialize() || req.isPreview()) {
@@ -2983,7 +2983,7 @@ public class ReceivingInspectionService {
                 qtyPlusOneCompare = qtyCountPlusOne.compareTo(riCriteria.getQuantity());
             }
 
-            Date currentDBDate = dateUtils.getCurrentDBDate();
+            Date currentDBDate = dateUtils.getCurrentUTCDate();
             if (("S".equals(riCriteria.getPeriodType()) && (!isNull(riCriteria.getDateNextLoad()) && riCriteria.getDateNextLoad().after(currentDBDate)))) {
                 loadThisCrit = false;
             }
@@ -3472,7 +3472,7 @@ public class ReceivingInspectionService {
                 }
 
                 String who = userInfo.getLoginId();
-                Date now = dateUtils.getCurrentDBDate();
+                Date now = dateUtils.getCurrentUTCDate();
                 long criteriaPk = 0;
                 if(resultUpdated) {
                     receiverResult.setLoginId(who);
@@ -4066,7 +4066,7 @@ public class ReceivingInspectionService {
         if(message.length() == 0) {
             riRecord.setWhoModified(userInfo.getLoginId());
             if(isNew) {
-                riRecord.setDateCreated(utilDAO.getDBCurrentDate());
+                riRecord.setDateCreated(utilDAO.getCurrentUTCDate());
             }
             if("T".equals(riRecord.getFromHost())) {
                 riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
@@ -4095,8 +4095,8 @@ public class ReceivingInspectionService {
                 newSrRecRecord.setSrReceiverId(0);
                 newSrRecRecord.setBusinessUnit(riRecord.getBusinessUnit());
                 newSrRecRecord.setLotQty(riRecord.getLotQty());
-                newSrRecRecord.setScheduleDate(utilDAO.getDBCurrentDate());
-                newSrRecRecord.setDateOrgPromised(utilDAO.getDBCurrentDate());
+                newSrRecRecord.setScheduleDate(utilDAO.getCurrentUTCDate());
+                newSrRecRecord.setDateOrgPromised(utilDAO.getCurrentUTCDate());
                 newSrRecRecord.setRStatus("A");
                 srReceiverDAO.updateSaveSrReceiver(newSrRecRecord, true);
             } else if(partNumberChanged) {
@@ -4255,7 +4255,7 @@ public class ReceivingInspectionService {
             riSetup.setRevisedBy("System");
         }
         if(riSetup.getRevisionDate() == null) {
-            riSetup.setRevisionDate(dateUtils.getCurrentDBDate());
+            riSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
         }
         if(StringUtils.isEmpty(riSetup.getSampMthdDflt())) {
             riSetup.setSampMthdDflt("%");
@@ -4730,7 +4730,7 @@ public class ReceivingInspectionService {
         setRiSetupDefaults(riSetup);
         setRiSetupRequired(riSetup);
         riSetup.setRevisedBy(userInfo.getLoginId());
-        riSetup.setRevisionDate(dateUtils.getCurrentDBDate());
+        riSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
         sn++;
         riSetup.setRisetupSn(sn);
         //
@@ -4931,7 +4931,7 @@ public class ReceivingInspectionService {
         RiPriorityUpdateResponseDTO response = new RiPriorityUpdateResponseDTO();
         RiPriority oldRecord;
         RiPriority newRecord = new RiPriority();
-        Date currentDate = utilDAO.getDBCurrentDate();
+        Date currentDate = utilDAO.getCurrentUTCDate();
         if(!request.isIsNew()) {
             oldRecord = receivingDAO.getRiPriority(request.getRiPriorityRecord().getBusinessUnit(), request.getRiPriorityRecord().getRiPrioritySn());
             if(isNull(oldRecord)) {
@@ -5886,7 +5886,7 @@ public class ReceivingInspectionService {
         for(RiTransact t : tlist) {
             if(t.getRiTransactPk() > 0) {
                 t.setRevision(t.getRevision() + 1);
-                t.setDateTransact(utilDAO.getDBCurrentDate());
+                t.setDateTransact(utilDAO.getCurrentUTCDate());
                 t.setWhoResp(userInfo.getLoginId());
                 riTransactDAO.saveRiTransact(session, t);
             }
@@ -5948,7 +5948,7 @@ public class ReceivingInspectionService {
         }
 
         //Save riRecord
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
 
         //mark approved
         if(req.isApprovalToggle()) {
@@ -6200,7 +6200,7 @@ public class ReceivingInspectionService {
         copyProperties(sourceTransact, newTransact, ignore);
         newTransact.setRevision(1L);
         newTransact.setQtySn(splitQty);
-        newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+        newTransact.setDateTransact(dateUtils.getCurrentUTCDate());
         newTransact.setWhoResp(userInfo.getLoginId());
 
         String businessUnit = req.getBusinessUnit();
@@ -6768,7 +6768,7 @@ public class ReceivingInspectionService {
         riRecord.setQtyOpen(BigDecimal.ZERO);
         riRecord.setQtyRejected(BigDecimal.ZERO);
         riRecord.setQtyScrap(BigDecimal.ZERO);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         riRecord.setDateCompleted(now);
         riRecord.setDateInsp(now);
         riRecord.setInspBy("system");
@@ -6837,7 +6837,7 @@ public class ReceivingInspectionService {
             }
             copyProperties(oldRecord, newRecord);
         } else {
-            newRecord.setDateTransact(utilDAO.getDBCurrentDate());
+            newRecord.setDateTransact(utilDAO.getCurrentUTCDate());
             newRecord.setBusinessUnit(request.getRiTransactRecord().getBusinessUnit());
             RiRecord receiver = receivingDAO.getRiRecord(newRecord.getBusinessUnit(), -1L, newRecord.getReceiverNum());
             if (newRecord.getShelfLifeExpire() == null &&
@@ -7060,7 +7060,7 @@ public class ReceivingInspectionService {
                 copyProperties(sourceTransact, newTransact, ignore);
                 newTransact.setRevision(1L);
                 newTransact.setQtySn(BigDecimal.ONE);
-                newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+                newTransact.setDateTransact(dateUtils.getCurrentUTCDate());
                 newTransact.setInventoryItemNumber(inventoryList.get(currentInventoryIndex));
                 newTransact.setWhoResp(userInfo.getLoginId());
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
@@ -7089,7 +7089,7 @@ public class ReceivingInspectionService {
                 copyProperties(sourceTransact, newTransact, ignore);
                 newTransact.setRevision(1L);
                 newTransact.setQtySn(BigDecimal.ONE);
-                newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+                newTransact.setDateTransact(dateUtils.getCurrentUTCDate());
                 newTransact.setInventoryItemNumber(inventoryList.get(currentInventoryIndex));
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
                 saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
@@ -8002,7 +8002,7 @@ public class ReceivingInspectionService {
         List <RiSubTierAssociation> riSubTierAssociationsToSave = new ArrayList<>();
         List <RiSubTierAssociation> riSubTierAssociationsToDelete = new ArrayList<>();
         List <RiSubTierAssoAudit> riSubTierAssociationsAuditList = new ArrayList<>();
-        Date currentDate = utilDAO.getDBCurrentDate();
+        Date currentDate = utilDAO.getCurrentUTCDate();
 
         if(request.getRiRecordRevision() == 0){
             RiRecord riRecord = receivingDAO.getRiRecordByPk(request.getRiRecordPk());
@@ -8078,7 +8078,7 @@ public class ReceivingInspectionService {
         newRiNumCustom.setRiNumCustDataCalcHistPk(0);
         newRiNumCustom.setRevision(riNumCustomDto.getRevision()+1);
         newRiNumCustom.setWhoModified(userInfo.getLoginId());
-        newRiNumCustom.setDateModified(dateUtils.getCurrentDBDate());
+        newRiNumCustom.setDateModified(dateUtils.getCurrentUTCDate());
         RiNumCustDataCalcHist responseRiNumCustom = receivingDAO.saveRiNumCustomDataCalcHist(newRiNumCustom, riNumCustomDto.getCustomDataCalc());
         if(responseRiNumCustom != null) {
             RiNumCustDataCalcHistDTO responseDto = new RiNumCustDataCalcHistDTO();
@@ -8128,7 +8128,7 @@ public class ReceivingInspectionService {
                     RiNumCustDataCalcHist riNumCustom = new RiNumCustDataCalcHist();
                     riNumCustom.setRiNumCustDataCalcHistPk(0);
                     riNumCustom.setWhoModified(userInfo.getLoginId());
-                    riNumCustom.setDateModified(dateUtils.getCurrentDBDate());
+                    riNumCustom.setDateModified(dateUtils.getCurrentUTCDate());
                     riNumCustom.setCritFk(critPk);
                     riNumCustom.setRevision(1);
                     riNumCustom.setgUiElementsFk(guiElement.getGUiElementsPk());
@@ -8429,7 +8429,7 @@ public class ReceivingInspectionService {
          for ( RICriteriaRecordDTO riCriteriaRecord : req.getRiCriteriaRecords()) {
              RiResult riResult = riResult = riResultDAO.getRiResult(riCriteriaRecord.getRiResultPk());
              copyProperties(riCriteriaRecord, riResult);
-             Date currentDBDate = dateUtils.getCurrentDBDate();
+             Date currentDBDate = dateUtils.getCurrentUTCDate();
              riResult.setRevisionDate( currentDBDate );
              riResult.setRevision(riResult.getRevision() + 1L);
              riResultDAO.saveRiResult(riResult);
@@ -8683,7 +8683,7 @@ public class ReceivingInspectionService {
 //
 //                                    if(receiverAutomated) {
 //                                        riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
-//                                        riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
+//                                        riMaster.setLastSkipDate(dateUtils.getCurrentUTCDate());
 //                                        riMaster.setLastSkipSn(riRecord.getRisn());
 //                                        riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
 //                                    }
@@ -8879,7 +8879,7 @@ public class ReceivingInspectionService {
                     }
                 }
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             riRecord.setDateCompleted(now);
             riRecord.setDateInsp(now);
             riRecord.setInspBy("system");
@@ -9048,7 +9048,7 @@ public class ReceivingInspectionService {
 //            return false;
 //        }
 //
-//        Date now = dateUtils.getCurrentDBDate();
+//        Date now = dateUtils.getCurrentUTCDate();
 //        Date rangeDate = DateUtils.addOrSubtractMonths(now, -riSetup.getNewFaiMonthsNoReceipts().intValue());
 //        boolean hasRecordsInRange = receivingDAO.hasRecordsInRange(riRecord.getBusinessUnit(), riRecord.getPartNumber(), riRecord.getPartRevision(),
 //                riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getManufacturer(), rangeDate);
@@ -9259,7 +9259,7 @@ public class ReceivingInspectionService {
             Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
             Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
             Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Long numberOfDays = riMaster.getLastInspection() != null ? dateUtils.differenceInDays(riMaster.getLastInspection(), currentDate) : 0;
 
             if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots && (riMaster.getLastInspection() == null || riMaster.getOverrideDays() == null || riMaster.getOverrideDays() == 0 || (numberOfDays <= riMaster.getOverrideDays()))) {
@@ -9267,7 +9267,7 @@ public class ReceivingInspectionService {
                 boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SKIP_LOT", isFromInterface);
 
                 if (receiverAutomated) {
-                    Date now = dateUtils.getCurrentDBDate();
+                    Date now = dateUtils.getCurrentUTCDate();
                     riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
                     riMaster.setLastSkipDate(now);
                     riMaster.setLastSkipSn(riRecord.getRisn());
@@ -9538,7 +9538,7 @@ public class ReceivingInspectionService {
         riRecord.setQtyRejected(BigDecimal.ZERO);
         riRecord.setQtyScrap(BigDecimal.ZERO);
         riRecord.setAutoReceiver("T");
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         riRecord.setDateCompleted(now);
         riRecord.setDateInsp(now);
         riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());

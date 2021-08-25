@@ -178,7 +178,7 @@ public class InspectionDAO extends BaseDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {  //This list should never be so big we need to commit in batches. 
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             for ( String processCode : processCodeList ) {
                 tx = session.beginTransaction();
                 tx.setTimeout( 1000 );
@@ -517,7 +517,7 @@ public class InspectionDAO extends BaseDAO {
                 gHostTransNext = getNext( "G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID" );
                 gHostTrans.setTransId( gHostTransNext.getNextId() );
             }
-            gHostTrans.setDateModified( dateUtils.getCurrentDBDate() );
+            gHostTrans.setDateModified( dateUtils.getCurrentUTCDate());
             session.saveOrUpdate( gHostTrans );
             tx.commit();
         } catch ( Exception e ) {

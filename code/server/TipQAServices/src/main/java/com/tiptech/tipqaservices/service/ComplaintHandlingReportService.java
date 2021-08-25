@@ -642,7 +642,7 @@ public class ComplaintHandlingReportService {
         Map params = new HashMap();
         String buTimeZone = timeZoneConvertService.getBusinessUnitTimeZoneID();
 
-        params.put("reportTime", sdfLong.format(dateUtils.convertToBuTimeZone(dateUtils.getCurrentDBDate(), buTimeZone)));
+        params.put("reportTime", sdfLong.format(dateUtils.convertToBuTimeZone(dateUtils.getCurrentUTCDate(), buTimeZone)));
 
         StringBuilder sb = null;
         if (req.isShowSql()) {
