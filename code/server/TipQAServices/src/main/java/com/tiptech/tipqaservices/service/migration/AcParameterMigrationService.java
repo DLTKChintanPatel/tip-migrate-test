@@ -1,4 +1,4 @@
-// LINT_TAG A156CDA6D1FE07B8A8123D94193AB68B4B1587DB8200A45B08D434B7FE503171
+// LINT_TAG 11C5C50507D56AA182278EC9FE2D4E25BA21983F60410414E694442778243AA0
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -15,7 +15,6 @@ import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.sql.SQLException;
 import java.util.Date;
 
 import static java.util.Objects.isNull;
@@ -47,7 +46,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
         return String.valueOf(dto.getGsetupSn());
     }
 
-    public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker) throws SQLException {
+    public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker) throws Exception {
         String exportAcParameters = exportTracker.getRequestParams().getExportAcParameters();
         if ("T".equals(exportAcParameters)) {
             try {
@@ -67,9 +66,8 @@ public class AcParameterMigrationService extends BaseMigrationService {
                 PropertyHelper.copyProperties(gSetupDTO, exportableGSetup, getGSetupIgnoreProperties());
                 resultantMigrationDTO.setAcParameters(exportableGSetup);
             } catch (Exception ex) {
-                SQLException sqlException = (SQLException) ex;
-                exportTracker.logExportFailure(recordType, "No Record Details", sqlException);
-                throw sqlException;
+                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                throw ex;
             }
         }
     }

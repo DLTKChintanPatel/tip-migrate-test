@@ -1,4 +1,4 @@
-// LINT_TAG C84F516A260D2BB79D4595B69037D6237C803066C37DD403990927026879393C
+// LINT_TAG 13B2BD6B5505F69D3B0F51BF7C6A6C0347DDE380685A3C24CE752A5A506BA53B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -143,7 +143,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
@@ -355,7 +354,7 @@ public class ImportExportBuSettingsService {
 
     /* Start of import export logic */
 
-    private void exportDataFromDbToMigrationDto(ResultantMigrationDTO migrationDTO, ExportTracker exportTracker) throws SQLException {
+    private void exportDataFromDbToMigrationDto(ResultantMigrationDTO migrationDTO, ExportTracker exportTracker) throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(exportTracker.getBusinessUnit());
         dmTypeMigrationService.exportBatch(migrationDTO,
                 exportTracker,
@@ -419,7 +418,7 @@ public class ImportExportBuSettingsService {
         // TODO: import types
     }
 
-    public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws IOException, SQLException {
+    public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws Exception {
         ExportTracker tracker = new ExportTracker();
         tracker.setRequestParams(req);
         tracker.setBusinessUnit(req.getBusinessUnit());
