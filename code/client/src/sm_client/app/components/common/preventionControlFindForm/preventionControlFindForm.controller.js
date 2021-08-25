@@ -1,4 +1,4 @@
-// LINT_TAG 63DC1AB47A5BDA4398E086DF98C544AF8ADA6D16081A96E722FBF2614F0D3575
+// LINT_TAG 3223B752638B450736248ED5C415361215AB963D01E74F0EC0CBBB7490C5E00B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -63,7 +63,7 @@ class PreventionControlFindFormController {
         this.preventionControlListGridData = [];
         let params = {
             "preventionControl": this.findForm.preventionControl,
-            "RStatus":           'A',
+            "rStatus":           'A',
             "businessUnit":      this.userData.businessUnit
         };
         this.dataService.getPreventionControlList( params ).then( data =>{

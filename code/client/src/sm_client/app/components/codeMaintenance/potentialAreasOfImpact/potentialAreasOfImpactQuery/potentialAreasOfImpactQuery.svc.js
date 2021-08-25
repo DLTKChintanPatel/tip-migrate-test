@@ -10,6 +10,10 @@ class PotentialAreasOfImpactQueryService {
         return this.dataService.getPotentialAreasOfImpactList(params).then(result => result.data);
     }
 
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.dataService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new PotentialAreasOfImpactQueryService(dataService);
     }
