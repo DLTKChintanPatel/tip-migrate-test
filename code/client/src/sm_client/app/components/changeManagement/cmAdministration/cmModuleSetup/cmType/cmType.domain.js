@@ -1,4 +1,4 @@
-// LINT_TAG 8D1E58447D251691C9F600CCD65FD05AAC883749EDB9C97DE2145A21752AD40C
+// LINT_TAG E25117BF2B10A292ED8E37FD3DC9CD835B4B3E2E43674210335755B5C2687AF6
 'use strict';
 
 class CmTypeDomain {
@@ -29,12 +29,14 @@ class CmTypeDomain {
         this.currentSelectedRecord = {};
         this.cmTypeGridData = [];
         this.cmTypeGridResults = [];
+        this.gridSettings = {};
 
         this.savedIsScreenReadOnly = false;
         this.savedCmTypeGridResults = [];
         this.savedCurrentRecordIndex = 0;
         this.savedCurrentSelectedRecord = {};
         this.savedCmTypeGridData = [];
+        this.savedGridSettings = {};
     }
 
     clearFlags() {

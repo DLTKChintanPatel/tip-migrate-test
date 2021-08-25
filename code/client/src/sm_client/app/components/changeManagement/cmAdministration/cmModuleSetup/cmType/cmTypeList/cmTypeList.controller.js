@@ -1,6 +1,7 @@
-// LINT_TAG 8EF34814A30A6545140E06F0FC75EEED426A70D7A93B17B02B7BD8046E9CB5FC
+// LINT_TAG B1692BFA63607A36CD76BC9750B8A2AF3F03B5CDFFC694433ABCBA33E53F2D40
 'use strict';
 
+import $log from 'hlog';
 import CmTypeController from '../cmType.controller';
 import GridController from './../../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from './../../../../../grid/grid.controller';
@@ -25,6 +26,7 @@ class CmTypeListController extends CmTypeController {
         });
 
         this.scope.$on('CM_SHOW_HISTORY_CHANGED', (event, arg) => {
+            self.clearSortAndFilter();
             self.initGridResources();
         });
 
@@ -60,6 +62,7 @@ class CmTypeListController extends CmTypeController {
                         this.domain.cmTypeGridData = [];
                     }
                     this.clearGridSelection();
+                    this.clearSortAndFilter();
                     this.initGridResources();
                 }
             });
@@ -95,6 +98,10 @@ class CmTypeListController extends CmTypeController {
             if (self.domain.cmTypeGridData.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
+                    if (!angular.equals(self.domain.gridSettings, {})) {
+                        self.domain.gridSettings.selectedRowKeys = [];
+                        e.component.state(self.domain.gridSettings);
+                    }
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0 && self.domain.currentSelectedRecord == null) {
                         self.domain.currentSelectedRecord = self.domain.cmTypeGridResults[0];
@@ -130,6 +137,7 @@ class CmTypeListController extends CmTypeController {
                 }
             }
 
+            self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
         };
         gridConfig.onRowClick = (e) => {
@@ -167,6 +175,15 @@ class CmTypeListController extends CmTypeController {
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    clearSortAndFilter() {
+        let dataGrid = getGridInstance(this.cmTypeListGridContainer);
+        if (dataGrid) {
+            dataGrid.clearSorting();
+            dataGrid.clearFilter();
+            this.flashSelectedGridConfig(this.cmTypeListGridContainer, this);
         }
     }
 

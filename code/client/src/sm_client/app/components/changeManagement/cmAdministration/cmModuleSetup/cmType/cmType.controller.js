@@ -1,4 +1,4 @@
-// LINT_TAG D0CB1F0EC6EFF3C4B8A817E3B6B4DAFE8E8B5753BC9A2C488DC3152D76E43F09
+// LINT_TAG B0BD4ADDECC96D556E4E5537CCBDDF8AD4BB46723DE32697572BDE5F5B6DA285
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -140,15 +140,14 @@ class CmTypeController extends ComponentController {
     }
 
     saveChanges() {
-        this.prepareDataForServer(this.domain.currentSelectedRecord);
-
         let params = {
-            "cmType":     this.domain.currentSelectedRecord,
+            "cmType":     angular.copy(this.domain.currentSelectedRecord),
             "newRecord":  this.domain.newRecord,
             "useHistory": this.useHistory
         };
+        this.prepareDataForServer(params.cmType);
 
-        if (this.validateCmType(params)) {
+        if (this.validateCmType(params.cmType)) {
             this.cmTypeService.saveOrUpdateCmType(params).then(data => {
                 if (data.message == "DUPLICATE_CM_TYPE_USE_HISTORY") {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -187,6 +186,7 @@ class CmTypeController extends ComponentController {
     }
 
     cancelChanges() {
+        this.useHistory = null;
         this.domain.clearFlags();
         this.setRecord(this.domain.currentSelectedRecordOriginalData);
     }
@@ -209,6 +209,7 @@ class CmTypeController extends ComponentController {
                         this.domain.savedCmTypeGridData = angular.copy(this.domain.cmTypeGridData);
                         this.domain.savedCmTypeGridResults = angular.copy(this.domain.cmTypeGridResults);
                         this.domain.savedIsScreenReadOnly = angular.copy(this.domain.isScreenReadOnly);
+                        this.domain.savedGridSettings = angular.copy(this.domain.gridSettings);
 
                         let uiPreparedData = data.cmTypeHistList.map(row => {
                             this.prepareDataForUI(row);
@@ -219,6 +220,7 @@ class CmTypeController extends ComponentController {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = this.domain.cmTypeGridResults[0];
                         this.domain.isScreenReadOnly = true;
+                        this.domain.gridSettings = {};
                         this.scope.$broadcast('CM_SHOW_HISTORY_CHANGED');
                     }
                 });
@@ -230,6 +232,7 @@ class CmTypeController extends ComponentController {
             this.domain.cmTypeGridData = this.domain.savedCmTypeGridData;
             this.domain.cmTypeGridResults = this.domain.savedCmTypeGridResults;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
+            this.domain.gridSettings = this.domain.savedGridSettings;
             this.scope.$broadcast('CM_SHOW_HISTORY_CHANGED');
         }
     }
@@ -257,8 +260,8 @@ class CmTypeController extends ComponentController {
         };
     }
 
-    validateCmType(params) {
-        if (this.isNullOrEmpty(params.cmType.type)) {
+    validateCmType(cmType) {
+        if (this.isNullOrEmpty(cmType.type)) {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_CM_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -304,7 +307,7 @@ class CmTypeController extends ComponentController {
                     this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (!super.getGoingToState().includes("app.cmtype")) {
-                    this.domain.cmTypeGridData = [];
+                    this.domain.clear();
                 }
                 doLogout = false;
             }
