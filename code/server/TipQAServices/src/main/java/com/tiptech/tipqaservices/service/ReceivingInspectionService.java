@@ -1,4 +1,4 @@
-// LINT_TAG E2BC27AC4D9DCA71B4E48B58D88DEF94425E4FD8BDD4805F8492F43C15914D7
+// LINT_TAG 68667242E2362AC293DDD41D84C2BFC48906B051AFC2B46BF4504E1C1C5D0003
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5435,7 +5435,7 @@ public class ReceivingInspectionService {
         RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, riResult.getCritCode(), riResult.getCritSn(), "X", "A", null);
 
         Transaction tx = null;
-        Session session = sessionFactory.openSession()
+        Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
