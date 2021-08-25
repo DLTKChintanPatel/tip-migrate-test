@@ -1,4 +1,4 @@
-// LINT_TAG 9421ABA2F7B590E342BD348A0763F5481D45A9A7F3DA2F27ED3D45C88B6C8805
+// LINT_TAG 6DB7FC1C09A31A71076B61868EE414E9E35E0E10634AAFAB758E56622F7D4B31
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -15,6 +15,9 @@ import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.FmeAging;
+import com.tiptech.tipqadatamodel.domain.FmeAppr;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.NcAging;
@@ -336,6 +339,28 @@ public class TimeZoneConvertService {
         String [] fields = {"dateModified"};
         for(SnSpecInstructions specInstructions : specificInstructionList) {
             convertTimeZoneForObject(specInstructions, fields, timeZoneId);
+        }
+    }
+
+    public void convertTimeZoneForFME(FmeRecord fmeRecord) throws Exception {
+        String timeZoneId = getBusinessUnitTimeZoneID();
+        String [] fields = {"fmeDateCreat", "dateModified", "processDateWp", "processDateAppr", "processDateWcl", "processDateCls"};
+        convertTimeZoneForObject(fmeRecord, fields, timeZoneId);
+    }
+
+    public void convertTimeZoneForFMEApprovals(List<FmeAppr> approvalRows) throws Exception {
+        String timeZoneId = getBusinessUnitTimeZoneID();
+        String [] fields = {"datetimeAppr"};
+        for(FmeAppr fmeAppr : approvalRows) {
+            convertTimeZoneForObject(fmeAppr, fields, timeZoneId);
+        }
+    }
+
+    public void convertTimeZoneForFMEAging(List<FmeAging> fmeAgings) throws Exception{
+        String timeZoneId = getBusinessUnitTimeZoneID();
+        String [] fields = {"prevActionDate", "actionDate"};
+        for(FmeAging chAging : fmeAgings) {
+            convertTimeZoneForObject(chAging, fields, timeZoneId);
         }
     }
 
