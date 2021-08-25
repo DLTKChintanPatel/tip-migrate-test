@@ -1,4 +1,4 @@
-// LINT_TAG C7B62D1DDB6CB5C271F200D782CAB6B100F418B164D581D00F0B0E977DA497B6
+// LINT_TAG 2C00926CB8F71F21FB238AD3E72C1D929C1CE131FD00CC5107E8BB91E3BBE5D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -201,7 +201,7 @@ public class GClassCodeDAO extends BaseDAO {
         sb.append(" ON G_CLASS_CODE.G_CLASS_CODE_PK = G_CLASS_CODE_EXT.G_CLASS_CODE_PK \n");
         sb.append(" AND G_CLASS_CODE.BUSINESS_UNIT = G_CLASS_CODE_EXT.BUSINESS_UNIT \n");
         sb.append(" WHERE G_CLASS_CODE.BUSINESS_UNIT IN (:businessUnits) \n");
-        sb.append(" AND G_CLASS_CODE.CLASSIFICATION IN (:classifications \n");
+        sb.append(" AND G_CLASS_CODE.CLASSIFICATION IN (:classifications) \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
