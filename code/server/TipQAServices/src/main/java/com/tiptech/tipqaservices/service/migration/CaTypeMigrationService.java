@@ -1,4 +1,4 @@
-// LINT_TAG 4F752398F8F9B49C002B98E175B6F38B6B7DF88C3AA8FE47F6E5A34F1E32681B
+// LINT_TAG 4AF0002B516BFA3D93EF4CEBCD2EF678E34BE849485283687A2E93FE41A0A2E8
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -117,7 +117,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> caTypes, List<String> businessUnitList) throws SQLException {
-        Set<String> newCaTypes = caTypes.stream().filter(type -> !exportTracker.getCaTypeSet().contains(type)).collect(Collectors.toSet());
+        Set<String> newCaTypes = caTypes.stream().filter(type -> !exportTracker.getCaTypeSet().contains(type) && !isNull(type)).collect(Collectors.toSet());
         if (!newCaTypes.isEmpty()) {
             try {
                 List<String> newCaTypeList = new ArrayList<>(newCaTypes);
@@ -213,7 +213,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private void mapStandardTextsAndExport(ResultantMigrationDTO resultantMigrationDTO,
-                                           ExportTracker exportTracker, List<CaType> caTypeList, List<String> businessUnitList) {
+                                           ExportTracker exportTracker, List<CaType> caTypeList, List<String> businessUnitList) throws SQLException {
         Set<String> standardTexts = new HashSet<>();
         for (CaType caType : caTypeList) {
             standardTexts.add(caType.getCaTypeExt().getDiscrepancyDesc());
@@ -305,7 +305,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeStdLnRel>> getStandardTextRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                       ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                    ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) throws SQLException {
         List<CaTypeStdLnRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeStdLnRel.class);
         if (!relations.isEmpty()) {
             Set<String> standardTexts = relations.stream().map(CaTypeStdLnRel::getMessagenum).collect(Collectors.toSet());
@@ -412,6 +412,8 @@ public class CaTypeMigrationService extends BaseMigrationService {
                         caTypeMigrationDTO.getgUiRecordsToElementsList(),
                         caTypeMigrationDTO.getgUiLayoutList(),
                         importTracker);
+                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                importTracker.logSaveSuccessful(recordType, getKey(caTypeMigrationDTO), operationType);
 
             } catch (Exception ex) {
                 importTracker.logException(recordType, caTypeMigrationDTO.getCaType().getType(), ex);
@@ -439,14 +441,13 @@ public class CaTypeMigrationService extends BaseMigrationService {
         caType.setRevDate(currentDate);
         caType.setWhoModified(userInfo.getLoginId());
         caType.setTypeRev(isNull(revInfo) ? 1 : revInfo.getRevision() + 1);
-        caType.setForceProcessDis(validateImportedRecord(importTracker.getRecordMapForImport().getProcessCodesMap(),
-                caType.getForceProcessDis(), caType.getForceProcessDis()));
-        caType.setWcaAssignmnt(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(),
-                caType.getWcaAssignmnt(), caType.getWcaAssignmnt()));
-        caType.setFlwAssignmnt(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(),
-                caType.getFlwAssignmnt(), caType.getFlwAssignmnt()));
-        caType.setWaitClsAssignmnt(validateImportedRecord(importTracker.getRecordMapForImport().getApprovalGroupsMap(),
-                caType.getWaitClsAssignmnt(), caType.getWaitClsAssignmnt()));
+        caType.setForceProcessDis(validateImportedRecord(importTracker.getRecordMapForImport().getProcessCodesMap(), caType.getForceProcessDis(), caType.getForceProcessDis()));
+        caType.setWcaAssignmnt(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getWcaAssignmnt(), importTracker));
+        caType.setFlwAssignmnt(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getFlwAssignmnt(), importTracker));
+        caType.setWaitClsAssignmnt(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getWaitClsAssignmnt(), importTracker));
+        caType.setWcaAssignmntCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getWcaAssignmntCc(), importTracker));
+        caType.setFlwAssignmntCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getFlwAssignmntCc(), importTracker));
+        caType.setWaitClsAssignmntCc(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), caType.getWaitClsAssignmntCc(), importTracker));
         caType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, caType.getAttachmentGrp(), "CA", srcBusinessUnit, caType.getBusinessUnit()));
         caType.setCommentsMtsn(memoService.saveMemoHtml("CA", caType.getBusinessUnit(), caTypeMigrationDTO.getCaTypeCommentText(), 0L));
 
@@ -464,7 +465,6 @@ public class CaTypeMigrationService extends BaseMigrationService {
             ext.setFollowUpDesc(validateImportedRecord(importTracker.getRecordMapForImport().getStandardTextMap(), ext.getFollowUpDesc(), ext.getFollowUpDesc()));
         }
         caTypeDAO.updateSaveCaTypeRecord(caType, caType.getCaTypePk() == 0);
-        importTracker.logSaveSuccessful(recordType, caType.getType(), operationType);
     }
 
     private String validateNotificationTemplate(String template, ImportTracker tracker) {

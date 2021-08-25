@@ -1,4 +1,4 @@
-// LINT_TAG 6CC4F47CED9BAA7628AA24AD25E45AE190CD1BB2904BC3320DE11465A95FEF25
+// LINT_TAG 3FBFC5580EF43789CC209CB9EC89D9050E91AB0240DA484BB110CA5768B97B03
 package com.tiptech.tipqadatamodel.domain;
 import java.util.Date;
 
@@ -39,8 +39,17 @@ public class StgPersonnel extends StgMasterBase {
     private String partPlanner;     //Badri Not supported by SAP
     private Date dateAssessed;
     private Date nextAssessmentDate;
+    private String receiveFmeEmail;
     private String securityGroups;
     private String approvalGroup;
+
+    public String getReceiveFmeEmail() {
+        return receiveFmeEmail;
+    }
+
+    public void setReceiveFmeEmail(String receiveFmeEmail) {
+        this.receiveFmeEmail = receiveFmeEmail;
+    }
 
     public StgPersonnel() {
     }

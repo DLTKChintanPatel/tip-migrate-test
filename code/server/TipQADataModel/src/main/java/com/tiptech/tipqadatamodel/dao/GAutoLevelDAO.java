@@ -1,18 +1,10 @@
-// LINT_TAG 79C5F6106785DEDFA0194C8BDFB883010E17944C58A6B2AA83C68AB833938D38
+// LINT_TAG 7343BA82BF73793185320852DC4D3C3F03D3A18385EF4C6E076127763E3CFBD3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GAutoLevelExt;
 import com.tiptech.tipqadatamodel.dto.GAutoLevelDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.NoResultException;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -20,11 +12,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.NoResultException;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author Paul
  */
 @Repository(value = "GAutoLevelDAO")
+@Transactional
 public class GAutoLevelDAO extends BaseDAO {
     
     @Autowired

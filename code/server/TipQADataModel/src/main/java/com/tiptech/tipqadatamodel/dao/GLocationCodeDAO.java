@@ -1,4 +1,4 @@
-// LINT_TAG 156CEB4ACAAA9A7492C7FE60B85ACB63FBB4EF20C163214BAD6140AE615BE0A2
+// LINT_TAG 41042BC95287C1023A9C503D65D20D9D13CA97EE2F8CD6A04F3BAECDE08B8C06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -157,5 +158,12 @@ public class GLocationCodeDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+
+    public List<GLocationCodes> getGLocationCodesList(List<String> codes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "locateCode", codes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GLocationCodes.class, conditions);
     }
 }

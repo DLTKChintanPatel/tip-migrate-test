@@ -1,4 +1,4 @@
-// LINT_TAG 7F8DA8744DBA1D885053598E201351F4D8DBC11F248ACEC00D91B9130D47462F
+// LINT_TAG 89D40EB498A408C6732065DD0CF07D996550DF304E5E916E11AD955C931D155F
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
@@ -48,6 +48,31 @@ public class ExportTracker {
     private Set<String> gtTypeSet = new HashSet<>();
     private Set<String> caTypeSet = new HashSet<>();
     private Set<String> ipTypeSet = new HashSet<>();
+    private Set<String> supplierStatusSet = new HashSet<>();
+    private Set<String> amTypeSet = new HashSet<>();
+    private Set<String> chCustomerTypeSet = new HashSet<>();
+    private Set<String> chEventLocationSet = new HashSet<>();
+    private Set<String> chProcessReportSet = new HashSet<>();
+    private Set<String> chProductGroupSet = new HashSet<>();
+    private Set<String> chProductSubgroupSet = new HashSet<>();
+    private Set<String> dispCodeSet = new HashSet<>();
+    private Set<String> programCodeSet = new HashSet<>();
+    private Set<String> locationCodeSet = new HashSet<>();
+    private Set<String> standardDispSet = new HashSet<>();
+    private Set<String> ncProcessReportSet = new HashSet<>();
+    private Set<String> fmeProcessReportSet = new HashSet<>();
+    private Set<String> ncTaskCodeSet = new HashSet<>();
+    private Set<String> skillClassSet = new HashSet<>();
+    private Set<String> skillLevelSet = new HashSet<>();
+    private Set<String> trainingTypeSet = new HashSet<>();
+    private Set<String> trainingMethodSet = new HashSet<>();
+    private Set<String> roomSetupSet = new HashSet<>();
+    private Set<String> courseTemplateSet = new HashSet<>();
+    private Set<String> surveyFreqSet = new HashSet<>();
+    private Set<String> chTypeSet = new HashSet<>();
+    private Set<String> manufacturerSet = new HashSet<>();
+    private Set<String> countryCodeSet = new HashSet<>();
+    private Set<String> ncTypeSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
 
@@ -381,5 +406,205 @@ public class ExportTracker {
 
     public void setIpTypeSet(Set<String> ipTypeSet) {
         this.ipTypeSet = ipTypeSet;
+    }
+
+    public Set<String> getSupplierStatusSet() {
+        return supplierStatusSet;
+    }
+
+    public void setSupplierStatusSet(Set<String> supplierStatusSet) {
+        this.supplierStatusSet = supplierStatusSet;
+    }
+
+    public Set<String> getAmTypeSet() {
+        return amTypeSet;
+    }
+
+    public void setAmTypeSet(Set<String> amTypeSet) {
+        this.amTypeSet = amTypeSet;
+    }
+
+    public Set<String> getChCustomerTypeSet() {
+        return chCustomerTypeSet;
+    }
+
+    public void setChCustomerTypeSet(Set<String> chCustomerTypeSet) {
+        this.chCustomerTypeSet = chCustomerTypeSet;
+    }
+
+    public Set<String> getChEventLocationSet() {
+        return chEventLocationSet;
+    }
+
+    public void setChEventLocationSet(Set<String> chEventLocationSet) {
+        this.chEventLocationSet = chEventLocationSet;
+    }
+
+    public Set<String> getChProcessReportSet() {
+        return chProcessReportSet;
+    }
+
+    public void setChProcessReportSet(Set<String> chProcessReportSet) {
+        this.chProcessReportSet = chProcessReportSet;
+    }
+
+    public Set<String> getChProductGroupSet() {
+        return chProductGroupSet;
+    }
+
+    public void setChProductGroupSet(Set<String> chProductGroupSet) {
+        this.chProductGroupSet = chProductGroupSet;
+    }
+
+    public Set<String> getChProductSubgroupSet() {
+        return chProductSubgroupSet;
+    }
+
+    public void setChProductSubgroupSet(Set<String> chProductSubgroupSet) {
+        this.chProductSubgroupSet = chProductSubgroupSet;
+    }
+
+    public Set<String> getDispCodeSet() {
+        return dispCodeSet;
+    }
+
+    public void setDispCodeSet(Set<String> dispCodeSet) {
+        this.dispCodeSet = dispCodeSet;
+    }
+
+    public Set<String> getProgramCodeSet() {
+        return programCodeSet;
+    }
+
+    public void setProgramCodeSet(Set<String> programCodeSet) {
+        this.programCodeSet = programCodeSet;
+    }
+
+    public Set<String> getLocationCodeSet() {
+        return locationCodeSet;
+    }
+
+    public void setLocationCodeSet(Set<String> locationCodeSet) {
+        this.locationCodeSet = locationCodeSet;
+    }
+
+    public Set<String> getStandardDispSet() {
+        return standardDispSet;
+    }
+
+    public void setStandardDispSet(Set<String> standardDispSet) {
+        this.standardDispSet = standardDispSet;
+    }
+
+    public Set<String> getNcProcessReportSet() {
+        return ncProcessReportSet;
+    }
+
+    public void setNcProcessReportSet(Set<String> ncProcessReportSet) {
+        this.ncProcessReportSet = ncProcessReportSet;
+    }
+
+    public Set<String> getFmeProcessReportSet() {
+        return fmeProcessReportSet;
+    }
+
+    public void setFmeProcessReportSet(Set<String> fmeProcessReportSet) {
+        this.fmeProcessReportSet = fmeProcessReportSet;
+    }
+
+    public Set<String> getNcTaskCodeSet() {
+        return ncTaskCodeSet;
+    }
+
+    public void setNcTaskCodeSet(Set<String> ncTaskCodeSet) {
+        this.ncTaskCodeSet = ncTaskCodeSet;
+    }
+
+    public Set<String> getSkillClassSet() {
+        return skillClassSet;
+    }
+
+    public void setSkillClassSet(Set<String> skillClassSet) {
+        this.skillClassSet = skillClassSet;
+    }
+
+    public Set<String> getSkillLevelSet() {
+        return skillLevelSet;
+    }
+
+    public void setSkillLevelSet(Set<String> skillLevelSet) {
+        this.skillLevelSet = skillLevelSet;
+    }
+
+    public Set<String> getTrainingTypeSet() {
+        return trainingTypeSet;
+    }
+
+    public void setTrainingTypeSet(Set<String> trainingTypeSet) {
+        this.trainingTypeSet = trainingTypeSet;
+    }
+
+    public Set<String> getTrainingMethodSet() {
+        return trainingMethodSet;
+    }
+
+    public void setTrainingMethodSet(Set<String> trainingMethodSet) {
+        this.trainingMethodSet = trainingMethodSet;
+    }
+
+    public Set<String> getRoomSetupSet() {
+        return roomSetupSet;
+    }
+
+    public void setRoomSetupSet(Set<String> roomSetupSet) {
+        this.roomSetupSet = roomSetupSet;
+    }
+
+    public Set<String> getCourseTemplateSet() {
+        return courseTemplateSet;
+    }
+
+    public void setCourseTemplateSet(Set<String> courseTemplateSet) {
+        this.courseTemplateSet = courseTemplateSet;
+    }
+
+    public Set<String> getSurveyFreqSet() {
+        return surveyFreqSet;
+    }
+
+    public void setSurveyFreqSet(Set<String> surveyFreqSet) {
+        this.surveyFreqSet = surveyFreqSet;
+    }
+
+    public Set<String> getChTypeSet() {
+        return chTypeSet;
+    }
+
+    public void setChTypeSet(Set<String> chTypeSet) {
+        this.chTypeSet = chTypeSet;
+    }
+
+    public Set<String> getManufacturerSet() {
+        return manufacturerSet;
+    }
+
+    public void setManufacturerSet(Set<String> manufacturerSet) {
+        this.manufacturerSet = manufacturerSet;
+    }
+
+    public Set<String> getCountryCodeSet() {
+        return countryCodeSet;
+    }
+
+    public void setCountryCodeSet(Set<String> countryCodeSet) {
+        this.countryCodeSet = countryCodeSet;
+    }
+
+    public Set<String> getNcTypeSet() {
+        return ncTypeSet;
+    }
+
+    public void setNcTypeSet(Set<String> ncTypeSet) {
+        this.ncTypeSet = ncTypeSet;
     }
 }

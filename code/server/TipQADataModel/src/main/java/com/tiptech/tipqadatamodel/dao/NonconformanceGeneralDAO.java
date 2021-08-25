@@ -1,4 +1,4 @@
-// LINT_TAG 522DA1C67D3D0775C7AB83A45BD058377272BCE158445AED2255A595FBCEF7A4
+// LINT_TAG 34199F3A5A5DF4F9669FB4C0C6AF0C4DE38D41CAD7DBBD00DF2D8AEF552295A7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgeHours;
@@ -37,9 +37,6 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralProjectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -51,6 +48,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -1297,5 +1299,28 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "templateUlsn", ulsnList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(NcTaskPlanTemplateLower.class, conditions);
+    }
+
+    public void deleteLowerTemplateDataByULSN(Long templateULSN, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" DELETE \n");
+        sql.append(" FROM \n");
+        sql.append(" 	NC_TASK_PLAN_TEMPLATE_LOWER \n");
+        sql.append(" WHERE \n");
+        sql.append(" 	TEMPLATE_ULSN = :templateULSN \n");
+        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("templateULSN", templateULSN);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
+
+    public List<NcTaskCode> getNcTaskCodeList(List<String> taskCodeList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "taskCode", taskCodeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(NcTaskCode.class, conditions);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 56E3F52A6C61E77F35F2EA88BE9EBA750D83879FFF66E086FEDBF478421BC2B
+// LINT_TAG 341BABD5231848683A2FAE5B92E3BD9868C32FE432AB87011927D2D93402F9C0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqApprovals;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.ApqTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.ApqTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -334,51 +335,28 @@ public class ApqTypeDAO extends BaseDAO {
         return list;
     }
 
-    public void deleteApprovalGroupRelations(String apqType, String businessUnit) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(" DELETE \n");
-        sql.append(" FROM \n");
-        sql.append(" 	APQ_APPROVALS \n");
-        sql.append(" WHERE \n");
-        sql.append(" 	APQ_TYPE = :apqType \n");
-        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("apqType", apqType);
-        query.setParameter("businessUnit", businessUnit);
-        query.executeUpdate();
-    }
-
-    public void deleteTaskPlanTemplateRelations(String apqType, String businessUnit) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(" DELETE \n");
-        sql.append(" FROM \n");
-        sql.append(" 	APQ_TYPE_TASK_PLAN_TMPLT \n");
-        sql.append(" WHERE \n");
-        sql.append(" 	APQ_TYPE = :apqType \n");
-        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("apqType", apqType);
-        query.setParameter("businessUnit", businessUnit);
-        query.executeUpdate();
-    }
-
-    public void deleteProcessReportRelations(String apqType, String businessUnit) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(" DELETE \n");
-        sql.append(" FROM \n");
-        sql.append(" 	APQ_TYPE_RPT_TYPE_REL \n");
-        sql.append(" WHERE \n");
-        sql.append(" 	APQ_TYPE = :apqType \n");
-        sql.append(" 	AND BUSINESS_UNIT = :businessUnit \n");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("apqType", apqType);
-        query.setParameter("businessUnit", businessUnit);
-        query.executeUpdate();
+    public <T> void deleteApqTypeRelations(List<String> businessUnitList, String apqType, String typeField, Class<T> className) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, typeField, apqType));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+            List<T> relations = queryList(className, conditions, session);
+            if (relations != null && !relations.isEmpty()) {
+                for (T record: relations) {
+                    session.delete(record);
+                }
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            ex.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 }

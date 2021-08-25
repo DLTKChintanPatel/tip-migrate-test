@@ -25,4 +25,11 @@ public class FmeProcessReportDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "fmeRptType", fmeRptType));
         return querySingle(FmeProcessReport.class, conditions);
     }
+
+    public List<FmeProcessReport> getFmeProcessReportList(List<String> reportTypeList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "fmeRptType", reportTypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(FmeProcessReport.class, conditions);
+    }
 }

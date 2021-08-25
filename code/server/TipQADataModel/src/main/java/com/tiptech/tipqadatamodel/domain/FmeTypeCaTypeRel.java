@@ -1,11 +1,22 @@
-// LINT_TAG 3ACCFFE503B11F9AA43DF56D0D58E435152A7897369203B32830AD9EBDB6E94
+// LINT_TAG 3C108B5D5451562342955D7244996CE25AB7FF9E7939607B754F79A040219361
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.util.Date;
 
 public class FmeTypeCaTypeRel extends DomainBase {
     private long fmeTypeCaTypeRelPk;
     private String fmeType;
     private String caType;
     private String businessUnit;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateModified;
+    private String whoModified;
 
     public FmeTypeCaTypeRel() {
     }
@@ -40,5 +51,21 @@ public class FmeTypeCaTypeRel extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
     }
 }

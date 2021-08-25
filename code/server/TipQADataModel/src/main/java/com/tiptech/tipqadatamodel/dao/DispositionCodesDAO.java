@@ -1,4 +1,4 @@
-// LINT_TAG D6A73D41CA4C21B956FA20D3C6DBFA31944EDDBA9932C976EAA23C736B56F0D9
+// LINT_TAG 35B7C78693EF74052CC262C2E74FFE43528E632B8D002F094763C9B1FC83D962
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,7 @@ import static com.tiptech.tipqadatamodel.dao.NonconformanceListDAO.logger;
 
 @Repository(value = "DispositionCodesDAO")
 @Transactional
-public class DispositionCodesDAO {
+public class DispositionCodesDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -299,5 +299,12 @@ public class DispositionCodesDAO {
             session.close();
             throw e;
         }
+    }
+
+    public List<GDispCodes> getGDispCodesList(List<String> dispCodes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "disCode", dispCodes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GDispCodes.class, conditions);
     }
 }
