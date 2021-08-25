@@ -1,4 +1,4 @@
-// LINT_TAG 85AC74131C9C4AF5693BBA6C96B83672FBE0639EE51E6AE979B6E07BCCB9BAA6
+// LINT_TAG 2F8DD1F556C498B404371ED3475EAF57B6B51FC939FE79122347299D32E8D06A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5067,15 +5067,6 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.sourcecode.sourcecodequery",
                                         "parentName": "app.codemaintenance.sourcecode",
                                         "accessType": (this.userData.menuAccessMap.CHfrmChSourceCode509 ? this.userData.menuAccessMap.CHfrmChSourceCode509.accessType : "N")
-                                    },
-                                    {
-                                        //"isVisible":  this.userCanViewPage('CMfrmChangeDisposition1133'),
-                                        "isVisible":  true,
-                                        "name":       lang.CHANGE_DISPOSITION,
-                                        "url":        "app.codemaintenance.changedisposition.changedispositionquery",
-                                        "parentName": "app.codemaintenance.changedisposition",
-                                        // "accessType": (this.userData.menuAccessMap.CMfrmChangeDisposition1133 ? this.userData.menuAccessMap.CMfrmChangeDisposition1133.accessType : "N")
-                                        "accessType": "E"
                                     }
                                 ]
                             },
@@ -6041,8 +6032,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangeDisposition1133'),
                                         "name":       lang.CHANGE_DISPOSITION,
-                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
-                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "url":        "app.codemaintenance.changedisposition.changedispositionquery",
+                                        "parentName": "app.codemaintenance.changedisposition",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangeDisposition1133 ? this.userData.menuAccessMap.CMfrmChangeDisposition1133.accessType : "N",
                                         "module":     "CM"
                                     },
