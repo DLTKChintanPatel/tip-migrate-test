@@ -1,4 +1,4 @@
-// LINT_TAG 5AE703B2C201BABE7C5AF0DDE5806169198EE4DDE020DB1193ACB46B95D5C310
+// LINT_TAG F60D7B257BAC4AC71F492694BF3A6B2B407E84A44EBC059BA786C8A0752F881F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
@@ -15,6 +15,7 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -45,8 +46,8 @@ public class GStandardTextMigrationService extends BaseMigrationService {
     @Autowired
     AttachmentMigrationService attachmentMigrationService;
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> descriptions, List<String> businessUnitList) {
-        boolean success = true;
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType,
+                            Set<String> descriptions, List<String> businessUnitList) throws SQLException {
         Set<String> filteredDescriptions = descriptions.stream().filter(description -> !exportTracker.getStandardTextDescriptionSet().contains(description)).collect(Collectors.toSet());
         if (!filteredDescriptions.isEmpty()) {
             try {
@@ -75,10 +76,9 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDescriptions), ex);
-                success = false;
+                throw ex;
             }
         }
-        return success;
     }
 
     private Map<String, GStandardText> getExistingStandardTextMap(List<GStandardText> standardTextToExportList, List<String> businessUnitList) {

@@ -1,4 +1,4 @@
-// LINT_TAG DD58180BA2091CB642B7ADAEB0E8A3B96B45FE5AB3808C8E9E0E3B54FEFB1127
+// LINT_TAG 2C3E41B4322B34768048BDAB326E8EFD9771AE529D55765E5A7BDFF202D06765
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,6 +26,9 @@ public class NcTaskPlanTemplateLower  extends DomainBase {
      private String preventPriorTaskEditSeq;
      private String taskPlanType;
      private String assignTo;
+
+     // Non-DB Fields
+    private String taskPlanMtsnText;
 
     public NcTaskPlanTemplateLower() {
     }
@@ -164,9 +167,13 @@ public class NcTaskPlanTemplateLower  extends DomainBase {
         this.assignTo = assignTo;
     }
 
+    public String getTaskPlanMtsnText() {
+        return taskPlanMtsnText;
+    }
 
-
-
+    public void setTaskPlanMtsnText(String taskPlanMtsnText) {
+        this.taskPlanMtsnText = taskPlanMtsnText;
+    }
 }
 
 

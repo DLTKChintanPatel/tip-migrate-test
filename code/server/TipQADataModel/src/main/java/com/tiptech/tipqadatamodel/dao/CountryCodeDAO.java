@@ -1,4 +1,4 @@
-// LINT_TAG 26D23636850A9535D1C84F56F7942EB1A104A99EDEA912318B9A9E41B3D86B4C
+// LINT_TAG 785C408EC887FC79D0D4B827322B23151956BC94C00EE6625BB51CC60C47C36B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -21,6 +20,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author Dhaivat
@@ -28,7 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "CountryCodeDAO")
 @Transactional
-public class CountryCodeDAO {
+public class CountryCodeDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(CountryCodeDAO.class);
 
@@ -120,5 +122,11 @@ public class CountryCodeDAO {
         }
         
         return isSuccess;
+    }
+
+    public List<GCountryCode> getGCountryCodeList(List<String> codeList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "countryCode", codeList));
+        return queryList(GCountryCode.class, conditions);
     }
 }

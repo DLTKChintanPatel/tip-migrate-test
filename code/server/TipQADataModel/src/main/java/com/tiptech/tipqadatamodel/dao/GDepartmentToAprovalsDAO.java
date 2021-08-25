@@ -1,4 +1,4 @@
-// LINT_TAG 98570C7D1482EBF74B1FCD0C6CA2279018ABD6602B015A0ABA048A275A7780
+// LINT_TAG 7F4A382E85B7506BDB157FE01E076D4851C6750050AB5529819D162371556A23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,8 @@ public class GDepartmentToAprovalsDAO extends BaseDAO {
     
     public boolean saveOrUpdateGDeptToApproval(GDepartmentToAprovals gDepartmentToAprovals, boolean isApprovalGroupNew, boolean isDelete) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (isApprovalGroupNew) {
@@ -56,6 +57,10 @@ public class GDepartmentToAprovalsDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

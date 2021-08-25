@@ -1,4 +1,4 @@
-// LINT_TAG 32B2B01FA0970AB3F01ABAD6700ECECCA421E5D463C52F83EED83F5485D96B9F
+// LINT_TAG 9FE6CB4BE932CF5E68FBFD6FCEEE198D75C0F8310F2543B5226362D11B4723D3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -315,7 +315,9 @@ public class DMCategoryService {
                     }
                     break;
                 case FME:
-                    loginIdToNotify = loginIdToCheckForNotification;
+                    if ("T".equals(acidsRec.getReceiveFmeEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
                     break;
                 default:
                     throw new IllegalStateException("Unsupported module name :" + moduleName.toString());
