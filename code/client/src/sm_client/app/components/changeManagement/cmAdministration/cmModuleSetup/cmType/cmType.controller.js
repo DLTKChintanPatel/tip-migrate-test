@@ -1,4 +1,4 @@
-// LINT_TAG B0BD4ADDECC96D556E4E5537CCBDDF8AD4BB46723DE32697572BDE5F5B6DA285
+// LINT_TAG 68923194265DA90CA5FFDB31FEA7D129FA016C796CCD9704228C066031B9CBA3
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -266,6 +266,20 @@ class CmTypeController extends ComponentController {
             return false;
         }
         return true;
+    }
+
+    validateLoginId(field) {
+        if (this.domain.currentSelectedRecord[field]) {
+            let params = {
+                "loginId": this.domain.currentSelectedRecord[field],
+            };
+            this.cmTypeService.validateAssignToData(params, true).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.currentSelectedRecord[field] = angular.copy(this.domain.currentSelectedRecordOriginalData[field]);
+                }
+            });
+        }
     }
 
     prepareDataForUI(record) {
