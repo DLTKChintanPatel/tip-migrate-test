@@ -1,11 +1,11 @@
-// LINT_TAG 84985B9D2A72949AB788DE6139BA9CA1CB6F03073ACB355F8B7C3F4EB0B2C7B7
+// LINT_TAG 3259917691C2E99376FBA6FDD9A9FFD2C39F37D54FE61B81534B77DCEAB23BDC
 'use strict';
 import $log from 'hlog';
 import ChangeDispositionController from '../changeDisposition.controller';
 
 class ChangeDispositionQueryController extends ChangeDispositionController {
     constructor(changeDispositionQueryService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, $location, $timeout, changeDispositionService, messageDialogBoxService) {
-        super('changeDispositionQuery', changeDispositionQueryService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, messageDialogBoxService);
+        super('changeDispositionQuery', changeDispositionQueryService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

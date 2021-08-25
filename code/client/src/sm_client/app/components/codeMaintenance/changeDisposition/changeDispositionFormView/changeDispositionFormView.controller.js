@@ -1,11 +1,11 @@
-// LINT_TAG 3636FC3DAE387B739CD327077D58B824DF43D405752A0D57D917575FF639C90E
+// LINT_TAG E8AB36AD2388A20300E4C6B8C626F3612CFFF630BDD44D18948D569363B5C686
 'use strict';
 import $log from 'hlog';
 import ChangeDispositionController from '../changeDisposition.controller';
 
 class ChangeDispositionFormViewController extends ChangeDispositionController {
     constructor(changeDispositionFormViewService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, $location, $timeout, changeDispositionService, messageDialogBoxService) {
-        super('changeDispositionFormView', changeDispositionFormViewService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, messageDialogBoxService);
+        super('changeDispositionFormView', changeDispositionFormViewService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -33,8 +33,12 @@ class ChangeDispositionFormViewController extends ChangeDispositionController {
             if (self.record.changeDisposition && self.record.changeDisposition != "") {
                 self.saveData(self.record);
             } else {
-                self.messageDialogBoxService.show(self.getVariMessage(self.vari[0].ENTER_CHANGE_DISPOSITION), self.enums.MESSAGE_DIALOG_BOX.OK);
-                self.setFocus("Change_Disposition");
+                self.messageDialogBoxService.show(self.getVariMessage(self.vari[0].ENTER_CHANGE_DISPOSITION), self.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(response => {
+                        if (response == self.enums.MESSAGE_DIALOG_BOX.OK) {
+                            self.setFocus("Change_Disposition");
+                        }
+                    });
             }
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {

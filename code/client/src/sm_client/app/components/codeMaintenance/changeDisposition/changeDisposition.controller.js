@@ -1,15 +1,16 @@
-// LINT_TAG 9BEE6B3E69A3F93A7D232D3846C0ED7ABA60DBC7222E2EA6CB20F00621B187DA
+// LINT_TAG 87D349D7C1B4FCF3A28B7C21BB3359A04F8C8B927C42B61739252456D671C8B7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class ChangeDispositionController extends ComponentController {
-    constructor(name, changeDispositionService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, messageDialogBoxService) {
+    constructor(name, changeDispositionService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope, changeDispositionDomain);
         this.domain = changeDispositionDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
+        this.$timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.changeDispositionService = changeDispositionService;
@@ -20,7 +21,7 @@ class ChangeDispositionController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-        // this.validateUnAuthorizedAccess("CMfrmChangeDisposition1133", "NOT_AUTHORIZED");
+        this.validateUnAuthorizedAccess("CMfrmChangeDisposition1133", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {
@@ -143,7 +144,6 @@ class ChangeDispositionController extends ComponentController {
                 $log.info( 'saveUpdateChangeDisposition: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.setFocus("Change_Disposition");
                 } else {
                     this.removeFromGrid();
                 }

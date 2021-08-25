@@ -1,4 +1,4 @@
-// LINT_TAG EB9AE8546C98C286C2DD5A18DC09B4EAC15910794CA90AA01A6D213DC37FF7A
+// LINT_TAG 6D1B8479C76402AEEBE13FD298DA759BE1814D7E6D3A5BDB48649008442ADF46
 'use strict';
 import $log from 'hlog';
 import ChangeDispositionController from '../changeDisposition.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOpti
 
 class ChangeDispositionListController extends ChangeDispositionController {
     constructor(changeDispositionListService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, $location, $timeout, changeDispositionService, messageDialogBoxService) {
-        super('changeDispositionList', changeDispositionListService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, messageDialogBoxService);
+        super('changeDispositionList', changeDispositionListService, dataService, $state, changeDispositionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
