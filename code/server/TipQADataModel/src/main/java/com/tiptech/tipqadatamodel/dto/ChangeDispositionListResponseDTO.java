@@ -1,4 +1,4 @@
-// LINT_TAG 71C1F7EA8699AEC74A4B8AA048B8991CEB8FEBBE01BF5503A3F17751F756DE49
+// LINT_TAG 52F00AA351E3EF0FD208163367535E561EBA8659F40948C572570D2C29794207
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,10 +10,6 @@ import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
 
 import java.util.List;
 
-/**
- *
- * @author rs
- */
 public class ChangeDispositionListResponseDTO extends BaseDTO{
     private List<CmChangeDisposition> changeDispositionRecordList;
     

@@ -1,4 +1,4 @@
-// LINT_TAG 68F66EA6FBAEA09FFEB92CD3937D45A2429C559E7121E1B987744B494718E60D
+// LINT_TAG AD674E04D8AFD6EE2A70454B5F6439C4711AA145FE0440BD72C518B1988FC22A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1196,7 +1196,7 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "cm/updateSaveChangeDisposition", method = RequestMethod.PUT)
+    @RequestMapping(value = "/cm/updateSaveChangeDisposition", method = RequestMethod.PUT)
     public ChangeDispositionUpdateResponseDTO updateSaveChangeDisposition(@RequestBody ChangeDispositionUpdateRequestDTO request) {
         ChangeDispositionUpdateResponseDTO response = null;
         try {

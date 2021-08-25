@@ -1,4 +1,4 @@
-// LINT_TAG C8D8FF023D1A6C089309EAE316DA2F95286B64FFEFE77D5154E557CD06CABF54
+// LINT_TAG BBB1088D6518C625B88F3F93D6630BA0D2982107341966BC4150A162774AA5A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1451,12 +1451,15 @@ public class CommonCodeMaintService {
     public ChangeDispositionUpdateResponseDTO updateSaveChangeDisposition(ChangeDispositionUpdateRequestDTO request) throws Exception {
         ChangeDispositionUpdateResponseDTO response = new ChangeDispositionUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        CmChangeDisposition complaintCode = cmChangeDispositionDAO.getChangeDisposition(request.getChangeDispositionRecord().getChangeDisposition(), businessUnits);
-        if(complaintCode != null && request.isIsNew() == true) {
+        CmChangeDisposition changeDisposition = cmChangeDispositionDAO.getChangeDisposition(request.getChangeDispositionRecord().getChangeDisposition(), businessUnits);
+        if(changeDisposition != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CHANGE_DISPOSITION");
         } else {
             request.getChangeDispositionRecord().setDateRevised(dateUtils.getCurrentDBDate());
             request.getChangeDispositionRecord().setRevisedBy(userInfo.getLoginId());
+            if(request.isIsNew()) {
+                request.getChangeDispositionRecord().setRStatus("A");
+            }
             cmChangeDispositionDAO.updateSaveChangeDisposition(request.getChangeDispositionRecord(), request.isIsNew());
             response.setChangeDispositionRecord(cmChangeDispositionDAO.getChangeDisposition(request.getChangeDispositionRecord().getChangeDisposition(), businessUnits));
         }

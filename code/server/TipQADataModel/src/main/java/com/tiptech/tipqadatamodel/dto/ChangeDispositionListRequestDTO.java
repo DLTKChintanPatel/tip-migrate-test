@@ -1,4 +1,4 @@
-// LINT_TAG 1D670D5418026DC51E846AF31CBC0957E3149F65EAE30C1898DAFC3F693DB7FA
+// LINT_TAG FAA6D7A3AD4F6191D06A33CAFDBFF338ECACA3F4D351556DDBA72CDDE6FBE2BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-/**
- *
- * @author rs
- */
 public class ChangeDispositionListRequestDTO extends BaseRequestDTO{
     private String changeDisposition;
     private String changeDispositionDesc;

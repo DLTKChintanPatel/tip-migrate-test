@@ -1,4 +1,4 @@
-// LINT_TAG 896AF2541FD1A1F099E7E6817001A5604C58E6E59ABDD05F8C50E15138333583
+// LINT_TAG D1F0847735C9FF4A435A7E31F929FABA65B4E049915153691CAE8AA4AF930A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,6 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
 
-/**
- *
- * @author rs
- */
 public class ChangeDispositionUpdateRequestDTO extends BaseRequestDTO{
     private CmChangeDisposition changeDispositionRecord;
     private boolean isNew;

@@ -1,4 +1,4 @@
-// LINT_TAG 3AFF75980506031782CA354E41FB911AD8CA8C852962BE1A7A939CE49A5D5861
+// LINT_TAG 5960D140DD84E75C8A0BF0FE773218354ED48698F990ADBD6BFE00E2F8C84EF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,12 +22,7 @@ import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- *
- * @author rs
- */
-
-@Repository(value = "CmChangeDisposition")
+@Repository(value = "CmChangeDispositionDAO")
 @Transactional
 public class CmChangeDispositionDAO extends BaseDAO {
     
@@ -90,7 +85,6 @@ public class CmChangeDispositionDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             if(isNewRecord){
-                changeDisposition.setRStatus("A");
                 session.save(changeDisposition);
             }
             else{

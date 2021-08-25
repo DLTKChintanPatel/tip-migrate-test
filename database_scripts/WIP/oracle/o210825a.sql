@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date:08/23/2021
+       date:08/25/2021
    versions: 10.0.0.16
       issue: TWJ-5857
        desc: New Table CM_CHANGE_DISPOSITION
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o210823a';
+  filename := 'o210825a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -44,6 +44,14 @@ BEGIN
 	  WHEN object_exists THEN
 		NULL;
 	END;
+	
+	BEGIN
+	  Execute Immediate
+		'CREATE UNIQUE INDEX CM_CHANGE_DISPOSITION001 ON CM_CHANGE_DISPOSITION (CHANGE_DISPOSITION, BUSINESS_UNIT)';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
+	END;
 
 	BEGIN
 	  Execute Immediate 'CREATE SEQUENCE  "CM_CHANGE_DISPOSITION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20';
@@ -60,6 +68,9 @@ BEGIN
 			 WHEN ((NEW.CM_CHANGE_DISPOSITION_PK IS NULL) OR (NEW.CM_CHANGE_DISPOSITION_PK < 1)) BEGIN
 			  :NEW.CM_CHANGE_DISPOSITION_PK := CM_CHANGE_DISPOSITION_SEQ.NEXTVAL;
 			END;';
+	EXCEPTION
+	  WHEN object_exists THEN
+		NULL;
 	END;
 
 	  -- ----------------------------------------------------------------------
