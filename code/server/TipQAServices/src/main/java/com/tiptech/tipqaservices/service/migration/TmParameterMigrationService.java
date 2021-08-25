@@ -1,4 +1,4 @@
-// LINT_TAG 36C679529F477E6029D28C9DF4BC37C9E1553CAEFED6CA785642F0486FE5D02D
+// LINT_TAG EB41309AAC5EAE0228FD9F5467BF0B4700FC6A33CA4BEDD5508B78EE06F54F50
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -69,6 +69,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
                 tmSetupLatest.setTmSetupPk(0L);
                 tmSetupLatest.setTmsetupSn(0L);
                 resultantMigrationDTO.setTmParameters(tmSetupLatest);
+                exportTracker.logExportSuccess(recordType, "No Record Details");
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, "No Record Details", ex);
                 throw ex;

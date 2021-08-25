@@ -1,4 +1,4 @@
-// LINT_TAG 3FD7A573238BA7CAEB298ACFFE73A11743115D621D67A83D305FFE72FA67BA29
+// LINT_TAG C945E592111C3C731531C640DEA67C683B823AA91130D88620B6EB498AAD92D9
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -61,6 +61,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
                 GSetupDTO exportableGSetup = new GSetupDTO();
                 PropertyHelper.copyProperties(gSetupDTO, exportableGSetup, getGSetupIgnoreProperties());
                 resultantMigrationDTO.setAcParameters(exportableGSetup);
+                exportTracker.logExportSuccess(recordType, "No Record Details");
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, "No Record Details", ex);
                 throw ex;

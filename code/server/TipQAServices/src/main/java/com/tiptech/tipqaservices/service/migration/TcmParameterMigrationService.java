@@ -1,4 +1,4 @@
-// LINT_TAG 8D20C46856940DA7778AB3046FA1D74E3C5DD043DEFA8FEB727E489186FE7519
+// LINT_TAG B80CF6073A54F6BF2EBD0E277C6E4F7977EDA78EC026CA097B3981A57C19DBF5
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -81,6 +81,7 @@ public class TcmParameterMigrationService extends BaseMigrationService {
                 tcmSetupDTO.setImSetup(tcmSetupLatest);
                 tcmSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 resultantMigrationDTO.setTcmParameters(tcmSetupDTO);
+                exportTracker.logExportSuccess(recordType, "No Record Details");
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, "No Record Details", ex);
                 throw ex;
