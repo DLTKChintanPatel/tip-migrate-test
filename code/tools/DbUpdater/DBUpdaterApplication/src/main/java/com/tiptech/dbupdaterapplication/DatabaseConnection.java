@@ -2,6 +2,7 @@
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
+import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -21,6 +22,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Arrays;
 import java.util.Properties;
+import java.util.TimeZone;
 
 import static java.util.Objects.isNull;
 
@@ -241,13 +243,18 @@ public class DatabaseConnection {
 
     public static void runSQLFile(ConnectionSettings connectionSettings, 
             String serverName, File file) throws Exception {
+        if(!(file.getName().equals("m210824a.sql") || file.getName().equals("m210824b.sql"))) {
+            return;
+        }
+        String severTimeZoneId = TimeZone.getDefault().getID();
         ProcessBuilder processBuilder = new ProcessBuilder();
         String sqlCommand;
         Process proc;
         boolean isMsSQL = connectionSettings.getDatabaseType().equalsIgnoreCase("mssql");
         try {
             if(isMsSQL) {
-                sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
+                sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
+                        " -v timeZoneId = \"" + severTimeZoneId +"\" -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
             } else {
                 sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
             }
@@ -264,7 +271,16 @@ public class DatabaseConnection {
             String s = null;
 
             if(!isMsSQL){
-                executeOracleScriptWithServerOutput(proc, file);
+                if (file.getName().equals("o210824b.sql")) {
+                    CommandLineParameter commandLineParameter = new CommandLineParameter(
+                            "timeZoneId",
+                            "varchar2(35)",
+                            severTimeZoneId
+                    );
+                    executeOracleScriptWithServerOutputAndParaMeters(proc, file, commandLineParameter);
+                } else {
+                    executeOracleScriptWithServerOutput(proc, file);
+                }
             }
             
             while ((s = stdInput.readLine()) != null) {
@@ -382,6 +398,26 @@ public class DatabaseConnection {
         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(proc.getOutputStream()));
         writer.newLine();
         writer.write(Settings.ORACLE_SERVER_OUTPUT_SQL);
+        writer.newLine();
+        writer.flush();
+
+        writer.write("@\"" + file.getAbsolutePath()+"\"");
+        writer.newLine();
+        writer.flush();
+        writer.close();
+    }
+
+    private static void executeOracleScriptWithServerOutputAndParaMeters(Process proc, File file, CommandLineParameter parameter)  throws Exception {
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(proc.getOutputStream()));
+        writer.newLine();
+        writer.write(Settings.ORACLE_SERVER_OUTPUT_SQL);
+        writer.newLine();
+        writer.flush();
+
+        writer.write("var " + parameter.getVaribaleName() +" " + parameter.getDataType() + ";");
+        writer.newLine();
+        writer.flush();
+        writer.write("exec :" + parameter.getVaribaleName() + " := '" + parameter.getValue() + "';");
         writer.newLine();
         writer.flush();
 
