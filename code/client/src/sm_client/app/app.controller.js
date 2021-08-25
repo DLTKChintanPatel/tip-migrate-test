@@ -4040,11 +4040,11 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeProcess'),
+                                        "isVisible":  this.userCanViewPage('FMEfrmFmeProcess1098'),
                                         "name":       lang.FAILURE_MODE_EFFECTS,
                                         "url":        "app.failuremodeeffects.fmelist",
                                         "parentName": "app.failuremodeeffects",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeProcess')
+                                        "accessType": this.userData && this.userData.menuAccessMap.FMEfrmFmeProcess1098 ? this.userData.menuAccessMap.FMEfrmFmeProcess1098.accessType : "N"
                                     }
                                 ]
                             }

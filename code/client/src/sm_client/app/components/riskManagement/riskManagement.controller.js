@@ -479,6 +479,7 @@ class RiskManagementController extends ComponentController {
                     this.showWarningMessage(data.message);
                 } else if ( data.rskRecord ) {
                     this.setRskDataInScreen(data);
+                    this.getPotentialAreasOfImpactList();
                     this.scope.$broadcast( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
                 }
             } );
@@ -518,6 +519,24 @@ class RiskManagementController extends ComponentController {
                     }
                 });
         }
+    }
+
+    getPotentialAreasOfImpactList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      "A",
+            "rskType":      this.domain.rskData.rskType.type
+        };
+        this.dataService.getPotentialAreasOfImpactList( params )
+            .then( data => {
+                $log.info( 'getPotentialAreasOfImpactList: ', data );
+                if ( data.data.message ) {
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.potentialAreasOfImpactList = data.data.potentialAreasOfImpactList;
+                }
+            } );
     }
 
     subscriptionEnabled () {
