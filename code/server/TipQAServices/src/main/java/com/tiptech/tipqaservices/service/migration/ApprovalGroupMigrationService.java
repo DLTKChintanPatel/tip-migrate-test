@@ -1,4 +1,4 @@
-// LINT_TAG 24FBE272DD551F4E6BC3EE7A8D71C6588E25FD317D10537AEAB1C2BDE79B8AB
+// LINT_TAG 9F2D1B8B9970444B879444337D9FE73208039E426414D7D4CC03BFE22C535408
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -48,7 +48,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                                       List<String> apprGrps, List<String> businessUnitList) {
         boolean isSuccess = true;
         Set<String> newApprGrps = apprGrps.stream()
-                .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item))
+                .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item) && !isNull(item))
                 .collect(Collectors.toSet());
 
         if (!newApprGrps.isEmpty()) {
@@ -114,11 +114,13 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                                 collect(Collectors.toList());
 
                         for (GApprGroupsToLoginRel groupsToLoginRel : groupsToLoginRels) {
-                            groupsToLoginRel.setGApprGroupsToLoginRelPk(0);
-                            groupsToLoginRel.setDateModified(currentDate);
-                            groupsToLoginRel.setWhoModified(userInfo.getLoginId());
-                            groupsToLoginRel.setBusinessUnit(gApprGroups.getBusinessUnit());
-                            gApprGroupsToLoginRelDAO.saveOrUpdate(groupsToLoginRel);
+                            if (validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), groupsToLoginRel.getLoginid(), importTracker) != null) {
+                                groupsToLoginRel.setGApprGroupsToLoginRelPk(0);
+                                groupsToLoginRel.setDateModified(currentDate);
+                                groupsToLoginRel.setWhoModified(userInfo.getLoginId());
+                                groupsToLoginRel.setBusinessUnit(gApprGroups.getBusinessUnit());
+                                gApprGroupsToLoginRelDAO.saveOrUpdate(groupsToLoginRel);
+                            }
                         }
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                         importTracker.logSaveSuccessful(recordType, gApprGroups.getApprovalGroup(), operationType);

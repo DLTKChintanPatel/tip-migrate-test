@@ -1,4 +1,4 @@
-// LINT_TAG FBA1B1EAC3748895EC33DEC237D4662A8B2CED41D7CD1BC7F6B592F5DE00EE82
+// LINT_TAG 4E976325B665DD3A255C32EC0CB6F1EB2213D087A4CA7A527908C784A55B43DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3341,5 +3341,12 @@ public class ComplaintHandlingDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<ChSerialEvaluation> record = cr.list();
         return record;
+    }
+
+    public <T> List<T> getChTypeRelData(List<String> valueList, List<String> businessUnitList, String fieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, fieldName, valueList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
     }
 }

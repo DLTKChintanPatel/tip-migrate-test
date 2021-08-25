@@ -1,4 +1,4 @@
-// LINT_TAG CE55CEDCC48F1E6AEBFA5B091CBB7198BE5CC1A5480A786ED08DDC0DA8F3B6AD
+// LINT_TAG 839A12ECD0D95B7170D49C89D415E988F086D91B5E1B3D59DE0349E4C8583256
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -825,5 +825,37 @@ public class GInspSkillLevelDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(GSkillsToEmp.class, conditions);
+    }
+
+    public <T, M> List<T> getSkillLevelRelData(List<M> fieldValues, List<String> businessUnitList, String field, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, field, fieldValues));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
+    }
+
+    public <T> void deleteSkillLevelRelData(String businessUnit, String skillLevel, String typeField, Class<T> className) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, typeField, skillLevel));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            List<T> relations = queryList(className, conditions, session);
+            if (relations != null && !relations.isEmpty()) {
+                for (T record: relations) {
+                    session.delete(record);
+                }
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            ex.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 }

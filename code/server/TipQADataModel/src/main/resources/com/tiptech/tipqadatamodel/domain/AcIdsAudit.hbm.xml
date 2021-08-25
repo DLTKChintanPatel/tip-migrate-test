@@ -208,6 +208,11 @@
         <comment>Attachment Group: Digital Signature.</comment>
       </column>
     </property>
+    <property name="receiveFmeEmail" type="string">
+      <column length="1" name="RECEIVE_FME_EMAIL" default="'F'">
+        <comment>Receive FME Email: In order for this user (Login ID) to Messages</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG E3EE208F4B067A291E3D2FA57A56AE3658FCF9BA4C048C1D66EAC924992380B5
+// LINT_TAG 806CE4A2A61B7FC33E70457C6A2965C76F95730309389C17DE6432CC9FEA4E9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,7 +116,8 @@ public class DMTypeDAO extends BaseDAO{
     
     public DmType saveOrUpdateDmType(DmType dmType) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmType);
@@ -135,6 +136,10 @@ public class DMTypeDAO extends BaseDAO{
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return dmType;
     }
@@ -233,7 +238,8 @@ public class DMTypeDAO extends BaseDAO{
 
     public boolean updateVoidDocument(DmDocument dmDocument) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             DmDocumentHist docHist = new DmDocumentHist();
@@ -247,6 +253,10 @@ public class DMTypeDAO extends BaseDAO{
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -267,7 +277,8 @@ public class DMTypeDAO extends BaseDAO{
     
     public boolean saveOrUpdateDmTypeToApprovals(DmTypeToAprovals dmTypeToAprovals) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmTypeToAprovals);
@@ -278,6 +289,10 @@ public class DMTypeDAO extends BaseDAO{
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -326,7 +341,8 @@ public class DMTypeDAO extends BaseDAO{
      
       public boolean saveOrUpdateDmTypeToCatRel(DmTypeToCatRel dmTypeToCatRel) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+          Session session = sessionFactory.openSession();
+          try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmTypeToCatRel);
@@ -337,6 +353,10 @@ public class DMTypeDAO extends BaseDAO{
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

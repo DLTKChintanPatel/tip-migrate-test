@@ -1,13 +1,11 @@
-// LINT_TAG B2889FAFF6B7B2FE9F0626671BB1CDED9830643D56A0F7DDECB26D124B685B1C
+// LINT_TAG 93650CA7A5155BEF91B9D394E093FBDF0F04E455ABAB89CA5D583B42CC1D0FD4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
-import com.tiptech.tipqadatamodel.dao.RskProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.RskVoidDAO;
@@ -18,33 +16,24 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
-import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
-import com.tiptech.tipqadatamodel.domain.RskProcessReport;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskAging;
 import com.tiptech.tipqadatamodel.domain.RskAppr;
 import com.tiptech.tipqadatamodel.domain.RskPwadmin;
-import com.tiptech.tipqadatamodel.domain.RskRecord;
-import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskType;
-import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
-import com.tiptech.tipqadatamodel.domain.RskPwadmin;
-import com.tiptech.tipqadatamodel.domain.RskRecord;
-import com.tiptech.tipqadatamodel.domain.RskTypeHist;
-import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ApqTypeToRptTypeRelListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
+import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.RskApprovalCommentsAttachRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskApprovalCommentsAttachResponseDTO;
@@ -52,13 +41,11 @@ import com.tiptech.tipqadatamodel.dto.RskListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskListResultDTO;
 import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.RskTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
-//import com.tiptech.tipqadatamodel.dto.RskTypeListResponseDTo;
+import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDataResponseDTO;
@@ -69,9 +56,6 @@ import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiskManagementModuleResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
-import com.tiptech.tipqadatamodel.dto.SaveRskEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveRiskManagementModuleDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -79,18 +63,11 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.AdvProductQualityRequestDTO;
-import com.tiptech.tipqaservices.dto.AdvProductQualityResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqProcessReportListResponseDTO;
-import com.tiptech.tipqaservices.dto.ApqTaskPlanListRequestDTO;
-import com.tiptech.tipqaservices.dto.ApqTaskPlanListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.PotentialAreasOfImpactResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementResponseDTO;
-import com.tiptech.tipqaservices.dto.RskActionHistoryListRequestDTO;
-import com.tiptech.tipqaservices.dto.RskActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskAdditionalInfoDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateResponseDTO;
@@ -105,45 +82,35 @@ import com.tiptech.tipqaservices.dto.RskListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.RskReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListRequestDTO;
-import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignRskRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqaservices.dto.RskAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
-import com.tiptech.tipqaservices.service.BusinessUnitService;
-import com.tiptech.tipqaservices.service.MemoService;
-import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.lang3.tuple.ImmutableTriple;
-import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -187,9 +154,6 @@ public class RiskManagementService extends BaseDAO {
 
     @Autowired
     private SecurityDAO securityDAO;
-
-    @Autowired
-    private RskProcessReportDAO rskProcessReportDAO;
 
     @Autowired
     private GSetupDAO gSetupDAO;
@@ -368,58 +332,58 @@ public class RiskManagementService extends BaseDAO {
         return response;
     }
 
-//    public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
-//        RskListResponseDTO response = new RskListResponseDTO();
-//
-//        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-//        int max = (int)setup.getMaxRecordCount();
-//        int maxplus = 0;
-//        if(max > 0) {
-//            maxplus = max + 1;
-//        }
-//
-//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-//        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-//
-//        String cond = projectAccess.createProjectSQL("RSK_RECORD.RSK_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
-//        qOptions.getCriteria().add(cond);
-//
-//        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-//        List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
-//        List<String> rskTypesToEdit = allowDenyMap.get("RSKTypesEdit");
-//
-////        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus);
-////        if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
-////            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-////            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-////        }
-//
-//        HashMap<String, String> rskTypesAvailableToViewOnly = new HashMap<>();
-//
-//        //RskTypes which are available to view and/or edit
-//        for (String key : rskTypesToView) {
-//            rskTypesAvailableToViewOnly.put(key, key);
-//        }
-//
-//        //Keep RskTypes which are available to view only(not available for edit)
-//        for (String key : rskTypesToEdit) {
-//            rskTypesAvailableToViewOnly.remove(key);
-//        }
-//
-//        //Mark flag in read only RSKs.
-//        for (RskListResultDTO rskRecord : rskRecords) {
-//            if (rskTypesAvailableToViewOnly.containsKey(rskRecord.getRskType())) {
-//                rskRecord.setRskViewOnly(Boolean.TRUE);
-//            } else {
-//                rskRecord.setRskViewOnly(Boolean.FALSE);
-//            }
-//        }
-//
-//        response.setRskResultDTOList(rskRecords);
-//
-//        return response;
-//    }
-//
+    public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
+        RskListResponseDTO response = new RskListResponseDTO();
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+
+        String cond = projectAccess.createProjectSQL("RSK_RECORD.RSK_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
+        List<String> rskTypesToEdit = allowDenyMap.get("RSKTypesEdit");
+
+        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus);
+        if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
+
+        HashMap<String, String> rskTypesAvailableToViewOnly = new HashMap<>();
+
+        //RskTypes which are available to view and/or edit
+        for (String key : rskTypesToView) {
+            rskTypesAvailableToViewOnly.put(key, key);
+        }
+
+        //Keep RskTypes which are available to view only(not available for edit)
+        for (String key : rskTypesToEdit) {
+            rskTypesAvailableToViewOnly.remove(key);
+        }
+
+        //Mark flag in read only RSKs.
+        for (RskListResultDTO rskRecord : rskRecords) {
+            if (rskTypesAvailableToViewOnly.containsKey(rskRecord.getRskType())) {
+                rskRecord.setRskViewOnly(Boolean.TRUE);
+            } else {
+                rskRecord.setRskViewOnly(Boolean.FALSE);
+            }
+        }
+
+        response.setRskResultDTOList(rskRecords);
+
+        return response;
+    }
+
     private boolean validateForRestrictSupplier(String supplier) {
         return isNullorEmpty(userInfo.getRestrictSupplier()) ||  !isNullorEmpty(supplier);
     }
@@ -893,24 +857,24 @@ public class RiskManagementService extends BaseDAO {
         return response;
     }
 
-    @Transactional
-    public RskListForEscResponseDTO saveRskEscalationData(SaveRskEscalationDataRequestDTO request) throws Exception {
-        RskListForEscResponseDTO response = new RskListForEscResponseDTO();
-        RskListEscalationRequestDTO req = new RskListEscalationRequestDTO();
-
-        request.getRskRecord().setDateModified(dateUtils.getCurrentDBDate());
-        request.getRskRecord().setWhoModified(userInfo.getLoginId());
-
-        Session session = sessionFactory.getCurrentSession();
-        riskManagementDAO.updateRskRecord(session,request.getRskRecord());
-
-        PropertyHelper.copyProperties(request, req);
-        req.setSelectedRSKStatus(request.getSelectedStatus());
-        req.setSelectedRSKType(request.getRskType());
-        response = getRskListForEscRsk(req);
-
-        return response;
-    }
+//    @Transactional
+//    public RskListForEscResponseDTO saveRskEscalationData(SaveRskEscalationDataRequestDTO request) throws Exception {
+//        RskListForEscResponseDTO response = new RskListForEscResponseDTO();
+//        RskListEscalationRequestDTO req = new RskListEscalationRequestDTO();
+//
+//        request.getRskRecord().setDateModified(dateUtils.getCurrentDBDate());
+//        request.getRskRecord().setWhoModified(userInfo.getLoginId());
+//
+//        Session session = sessionFactory.getCurrentSession();
+//        riskManagementDAO.updateRskRecord(session,request.getRskRecord());
+//
+//        PropertyHelper.copyProperties(request, req);
+//        req.setSelectedRSKStatus(request.getSelectedStatus());
+//        req.setSelectedRSKType(request.getRskType());
+//        response = getRskListForEscRsk(req);
+//
+//        return response;
+//    }
 
     private boolean isAllowedToProcessRskRecord(String status, RskPwadmin rskPwAdmin) {
         boolean isAllowed;
@@ -975,12 +939,12 @@ public class RiskManagementService extends BaseDAO {
         return null;
     }
 
-//    @Transactional
-//    public RskCreateOrUpdateResponseDTO processToNextStatus(RskProcessStatusRequestDTO req) throws Exception {
-//        Session session = sessionFactory.getCurrentSession();
-//        return processToNextStatus(session, req, true);
-//    }
-//
+    @Transactional
+    public RskCreateOrUpdateResponseDTO processToNextStatus(RskProcessStatusRequestDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return processToNextStatus(session, req, true);
+    }
+
     public RskCreateOrUpdateResponseDTO processToNextStatus(Session session, RskProcessStatusRequestDTO req, boolean populateResponse) throws Exception {
         RskCreateOrUpdateResponseDTO response = new RskCreateOrUpdateResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
@@ -1472,7 +1436,7 @@ public class RiskManagementService extends BaseDAO {
 //            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
          //   if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
             if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null)) {
-                Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+                //Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
              //   taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
         }
@@ -1518,4 +1482,42 @@ public class RiskManagementService extends BaseDAO {
 //    }
 //
 
+    public PotentialAreasOfImpactResponseDTO getPotentialAreasOfImpactList(PotentialAreasOfImpactRequestDTO req) {
+        PotentialAreasOfImpactResponseDTO response = new PotentialAreasOfImpactResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        if(!isNullorEmpty(req.getRskType())) {
+            List<RskTypePotAreaOfImpactRelDTO> rskTypePotAreaOfImpactRelList = rskTypeDAO.getRskTypePotAreaOfImpactRelList(req.getRskType(), businessUnits);
+            if(rskTypePotAreaOfImpactRelList != null && rskTypePotAreaOfImpactRelList.size() > 0) {
+                List<String> typeList = new ArrayList<>();
+                for(RskTypePotAreaOfImpactRelDTO relList : rskTypePotAreaOfImpactRelList) {
+                    typeList.add(relList.getPotentialAreasOfImpactName());
+                }
+                req.setPotAreaOfImpactNameList(typeList);
+            }
+        }
+        response.setPotentialAreasOfImpactList(riskManagementDAO.getPotentialAreasOfImpactList(req, businessUnits));
+        return response;
+    }
+
+    public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskTypePotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) {
+        PotentialAreasOfImpactSaveUpdateResponseDTO response = new PotentialAreasOfImpactSaveUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        RskPotAreaOfImpact rskPotAreaOfImpact = null;
+        if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() == 0) {
+            rskPotAreaOfImpact = riskManagementDAO.getPotentialAreasOfImpact(request.getRskPotAreaOfImpact().getPotAreaOfImpactName(), businessUnitList);
+            if (rskPotAreaOfImpact != null) {
+                response.setMessage("DUPLICATE_CATEGORY_CODE");
+                return response;
+            } else {
+                rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
+            }
+        } else {
+            rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
+        }
+        rskPotAreaOfImpact.setDateRevised(dateUtils.getCurrentDBDate());
+        rskPotAreaOfImpact.setRevisedBy(userInfo.getLoginId());
+        riskManagementDAO.saveOrUpdate(rskPotAreaOfImpact);
+        response.setRskPotAreaOfImpact(riskManagementDAO.getPotentialAreasOfImpact(rskPotAreaOfImpact.getPotAreaOfImpactName(), businessUnitList));
+        return response;
+    }
 }

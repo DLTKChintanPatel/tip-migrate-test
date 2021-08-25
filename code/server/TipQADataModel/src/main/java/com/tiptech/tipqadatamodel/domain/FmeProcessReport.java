@@ -1,4 +1,4 @@
-// LINT_TAG A366EAFD0F65F0EC66BC666694891B92D161139DE4B2C6D2A237374911F54A25
+// LINT_TAG 1F7CA91AB3631905165B456FD63090F2F73CD768721219DEFD9A25A0B5712817
 package com.tiptech.tipqadatamodel.domain;
 
 public class FmeProcessReport extends DomainBase {
@@ -32,6 +32,12 @@ public class FmeProcessReport extends DomainBase {
     private Long pageFooterMtsn;
     private String addPageHeader;
     private String addPageFooter;
+
+    // Non-DB Fields
+    private String introMtsnText;
+    private String closeMtsnText;
+    private String pageHeaderMtsnText;
+    private String pageFooterMtsnText;
 
     public FmeProcessReport() {
     }
@@ -266,5 +272,37 @@ public class FmeProcessReport extends DomainBase {
 
     public void setAddPageFooter(String addPageFooter) {
         this.addPageFooter = addPageFooter;
+    }
+
+    public String getIntroMtsnText() {
+        return introMtsnText;
+    }
+
+    public void setIntroMtsnText(String introMtsnText) {
+        this.introMtsnText = introMtsnText;
+    }
+
+    public String getCloseMtsnText() {
+        return closeMtsnText;
+    }
+
+    public void setCloseMtsnText(String closeMtsnText) {
+        this.closeMtsnText = closeMtsnText;
+    }
+
+    public String getPageHeaderMtsnText() {
+        return pageHeaderMtsnText;
+    }
+
+    public void setPageHeaderMtsnText(String pageHeaderMtsnText) {
+        this.pageHeaderMtsnText = pageHeaderMtsnText;
+    }
+
+    public String getPageFooterMtsnText() {
+        return pageFooterMtsnText;
+    }
+
+    public void setPageFooterMtsnText(String pageFooterMtsnText) {
+        this.pageFooterMtsnText = pageFooterMtsnText;
     }
 }

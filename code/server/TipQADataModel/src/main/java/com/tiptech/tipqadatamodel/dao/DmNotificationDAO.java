@@ -1,4 +1,4 @@
-// LINT_TAG 9C8AD67EEC1AB0A1339C33C2A3F2C638E55ECCFA9929299CA6BCBFBD9C90EEE
+// LINT_TAG ED36CB30265EF5EDC4983E5E235BBF642FAF5C0EE1A83BD2EDA961560F161A4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,7 +58,8 @@ public class DmNotificationDAO extends BaseDAO{
    
    public boolean saveOrUpdateDmNotifications(DmNotifications dmNotifications) throws Throwable {
         Transaction  tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmNotifications);
@@ -71,15 +72,16 @@ public class DmNotificationDAO extends BaseDAO{
             session.save(dmNotificationsHist);
             
             tx.commit();
-            session.close();
-            
-            
         } catch (Throwable e) {
             if (tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
