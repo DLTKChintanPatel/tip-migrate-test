@@ -1,132 +1,207 @@
-<project xmlns='antlib:org.apache.tools.ant'>
+<project>
 
-<echo message="Reading build.xml!" />
-<tempfile property="unwar.dir" destdir="${java.io.tmpdir}" deleteonexit="yes"/>
-<mkdir dir="${unwar.dir}"/>
-<unwar src="target/TipQAWeb.war" dest="${unwar.dir}"/>
+    <echo message="Reading build.xml!"/>
+    <tempfile property="unwar.dir" destdir="${java.io.tmpdir}" deleteonexit="yes"/>
+    <mkdir dir="${unwar.dir}"/>
+    <unwar src="target/TipQAWeb.war" dest="${unwar.dir}"/>
+    <!-- create a jar of webapp classes (required by yguard) for obfuscation -->
+    <jar destfile="${unwar.dir}/WEB-INF/lib/TipQAWeb.jar" whenempty="fail">
+        <zipfileset dir="${unwar.dir}/WEB-INF/classes"/>
+    </jar>
 
-<!-- create a jar of webapp classes (required by yguard) for obfuscation -->
-<jar destfile="${unwar.dir}/WEB-INF/lib/TipQAWeb.jar" whenempty="fail">
-    <zipfileset dir="${unwar.dir}/WEB-INF/classes"/>
-</jar>
+    <delete dir="${unwar.dir}/WEB-INF/classes"/>
 
-<delete dir="${unwar.dir}/WEB-INF/classes"/>
-
-<!-- create a fileset of internal libraries to be obfuscated -->
-<fileset dir="${unwar.dir}/WEB-INF/lib" id="internal.lib.set">
-    <include name="TipQAWeb.jar"/>
-    <include name="TipQADataModel-1.0.0.jar"/>
-    <include name="TipQAServices-1.0.0.jar"/>
-</fileset>
-
-<!-- move the internal libraries to a temporary directory and make a fileset out of them -->
-<tempfile property="obfuscation.dir" destDir="${java.io.tmpdir}" deleteonexit="yes"/>
-<mkdir dir="${obfuscation.dir}"/>
-<move todir="${obfuscation.dir}">
-    <fileset refid="internal.lib.set"/>
-</move>
-
-<!-- create a jar of web.xml (required by yguard) for obfuscation -->
-<jar destfile="${obfuscation.dir}/web.xml.jar" whenempty="fail">
-    <zipfileset dir="${unwar.dir}/WEB-INF" includes="web.xml"/>
-</jar>
-<delete file="${unwar.dir}/WEB-INF/web.xml"/>
-
-<!-- make a fileset of all jars to be obfuscated -->
-<fileset dir="${obfuscation.dir}" includes="*.jar" id="in-out.set"/>
-
-<!-- make a fileset of the remaining libraries, these are not obfuscated -->
-<path id="external.lib.path">
-    <fileset dir="${unwar.dir}/WEB-INF/lib" includes="*.jar"/>
-</path>
-
-<taskdef name="yguard"
-    classname="com.yworks.yguard.YGuardTask"
-    classpath="yguard.jar"/>
-
-<yguard>
-    <inoutpairs>
-        <!-- these filesets are inputs to be obfuscated -->
-        <fileset refid="in-out.set"/>
-    </inoutpairs>
-    <externalclasses refid="external.lib.path"/>  <!-- external libs, not obfuscated -->
-    <rename>
-        <!--<property name="naming-scheme" value="best"/>-->
-        
-         <!--Uncomment this if you obfuscate com.tiptech.tipqadatamodel.domain package-->
-<!--         <adjust replaceContent="true">
-            <include name="**/*.hbm.xml"/>
-         </adjust>-->
-        <adjust replaceContent="false">
-            <include name="web.xml"/>    <!--modified to reference the obfuscated Servlet -->
-        </adjust>
-        <adjust replacePath="false">
-            <include name="com/tiptech/tipqadatamodel/domain/*"/>
-        </adjust>
-        <keep>
-            <!--Key should not be obfuscted because it is used in hbm.xml as a key-->
-<!--            <field name="*Pk">
-                <patternset>
-                  <include name="com.tiptech.tipqadatamodel.domain.**"/>
-                </patternset>
-              </field>-->
-            <!-- classes, packages, methods, and fields which should not obfuscated are specified here -->
-      		<class name="com.tiptech.tipqaweb.listener.TipServletContextListener"/>
-<!--        <class name="com.tiptech.tipqadatamodel.util.TipCustomDialectResolver"/>
-            <class name="com.tiptech.tipqadatamodel.util.TipSqlServerDialect"/>
-            <class name="com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory"/>-->                
-            <class name="com.tiptech.tipqadatamodel.dto.BaseDTO"/>
-            <class name="com.tiptech.tipqaservices.service.utils.WebServiceConfiguration"/>
-            <class name="com.tiptech.tipqaservices.service.utils.Ns1UserTokenWebServiceCallback"/>
-            <class classes="private"
-                   methods="private"
-                   fields="private">
-                <patternset>
-				  <include name="com.tiptech.tipqadatamodel.util."/>
-				  <include name="com.tiptech.tipqaservices.util."/>
-                  <include name="com.tiptech.tipqadatamodel.dto."/>
-                  <include name="com.tiptech.tipqaservices.dto."/>
-                  <include name="com.tiptech.tipqadatamodel.domain."/>
-                  <include name="com.tiptech.tipqadatamodel.aspect."/>
-                  <include name="com.tiptech.tipqaservices.service.tipcpintfxsservice."/>
-                  <include name="com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice."/>
-                  <include name="com.tiptech.tipqaweb.security."/>
-                  <include name="com.tiptech.tipqaweb.config."/>
-                  <include name="com.tiptech.tipqaweb.controller."/>
-                  <include name="com.tiptech.tipqaweb.aspect."/>
-                </patternset>
-              </class>
-              <package>
-                    <patternset>
-                      <include name="com.tiptech."/>
-                      <include name="com.tiptech.tipqadatamodel."/>
-                    </patternset>
-                </package>
-        </keep>
-    </rename>
-</yguard>
-
-<!-- move our newly obfuscated classes back into the lib area -->
-<move todir="${unwar.dir}/WEB-INF/lib">
-    <fileset dir="${obfuscation.dir}" includes="*_obf.jar"/>
-</move>
-
-<!-- unjar the adjusted web.xml --> 
-<unzip dest="${unwar.dir}/WEB-INF/" src="${unwar.dir}/WEB-INF/lib/web.xml_obf.jar">
-    <patternset includes="web.xml"/>
-</unzip>
-<delete>
-    <fileset dir="${unwar.dir}/WEB-INF/lib" includes="web.xml*.jar"/>
-</delete>
-
-<echo file="${unwar.dir}/WEB-INF/system.properties" append="true">ENVIRONMENT = PROD</echo>
-
-<!-- rebuild the war file -->
-<!--<war manifest="${unwar.dir}/META-INF/MANIFEST.MF" destfile="target/TipQAWeb_obf.war" basedir="${unwar.dir}"/>-->
-
-<zip destfile="target/TipQAWeb_obf.war">
-    <fileset dir="${unwar.dir}">
-        <include name="**/**" />
+    <!-- create a fileset of internal libraries to be obfuscated -->
+    <fileset dir="${unwar.dir}/WEB-INF/lib" id="internal.lib.set">
+        <include name="TipQAWeb.jar"/>
+        <include name="TipQADataModel-1.0.0.jar"/>
+        <include name="TipQAServices-1.0.0.jar"/>
     </fileset>
-</zip>
+
+    <!-- move the internal libraries to a temporary directory and make a fileset out of them -->
+    <tempfile property="obfuscation.dir" destDir="${java.io.tmpdir}" deleteonexit="yes"/>
+    <mkdir dir="${obfuscation.dir}"/>
+    <move todir="${obfuscation.dir}">
+        <fileset refid="internal.lib.set"/>
+    </move>
+
+    <!-- create a jar of web.xml (required by yguard) for obfuscation -->
+    <jar destfile="${obfuscation.dir}/web.xml.jar" whenempty="fail">
+        <zipfileset dir="${unwar.dir}/WEB-INF" includes="web.xml"/>
+    </jar>
+    <delete file="${unwar.dir}/WEB-INF/web.xml"/>
+
+    <!-- make a fileset of all jars to be obfuscated -->
+    <fileset dir="${obfuscation.dir}" includes="*.jar" id="in-out.set"/>
+
+    <!-- make a fileset of the remaining libraries, these are not obfuscated -->
+    <path id="external.lib.path">
+        <fileset dir="${unwar.dir}/WEB-INF/lib" includes="*.jar"/>
+    </path>
+    <path id="java.lib.path">
+        <fileset dir="${java.home}/jmods" includes="*.jmod"/>
+    </path>
+    <taskdef resource="proguard/ant/task.properties"
+             classpath="proguard-ant.jar" />
+    <proguard
+              overloadaggressively="true" obfuscate="false" shrink="false">
+        <injar file="${obfuscation.dir}/TipQAWeb.jar"/>
+        <outjar file="${obfuscation.dir}/TipQAWeb_obf.jar"/>
+        <injar file="${obfuscation.dir}/TipQADataModel-1.0.0.jar"/>
+        <outjar file="${obfuscation.dir}/TipQADataModel-1.0.0_obf.jar"/>
+        <injar file="${obfuscation.dir}/TipQAServices-1.0.0.jar"/>
+        <outjar file="${obfuscation.dir}/TipQAServices-1.0.0_obf.jar"/>
+        <injar file="${obfuscation.dir}/web.xml.jar"/>
+        <outjar file="${obfuscation.dir}/web.xml_obf.jar"/>
+        <!-- As of Java 9, the runtime classes are packaged in modular jmod files. -->
+        <libraryjar refid="java.lib.path"/>
+
+        <libraryjar refid="external.lib.path"/>
+        <keep allowobfuscation="false" allowoptimization="true" allowshrinking="true" name="web.xml"/>
+        <keepdirectories name="com/tiptech/tipqadatamodel/domain/*"/>
+        <keep allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqaweb.listener.TipServletContextListener"/>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqadatamodel.dto.BaseDTO"/>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true"  name="com.tiptech.tipqaservices.service.utils.WebServiceConfiguration"/>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true"  name="com.tiptech.tipqaservices.service.utils.Ns1UserTokenWebServiceCallback"/>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqadatamodel.util.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqaservices.util.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqadatamodel.dto.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqaservices.dto.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqadatamodel.domain.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqadatamodel.aspect.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqaservices.service.tipcpintfxsservice.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqaweb.security.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqaweb.config.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqaweb.controller.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keep allowobfuscation="false" allowshrinking="true" allowoptimization="true" name="com.tiptech.tipqaweb.aspect.*">
+            <field access="private"/>
+            <method access="private"/>
+        </keep>
+        <keeppackagename name="com.tiptech.*"/>
+        <keeppackagename name="com.tiptech.tipqadatamodel.*"/>
+    </proguard>
+
+    <taskdef name="yguard"
+             classname="com.yworks.yguard.YGuardTask"
+             classpath="yguard.jar"/>
+
+<!--    <yguard>-->
+<!--        <inoutpairs>-->
+<!--            &lt;!&ndash; these filesets are inputs to be obfuscated &ndash;&gt;-->
+<!--            <fileset refid="in-out.set"/>-->
+<!--        </inoutpairs>-->
+<!--        <externalclasses refid="external.lib.path"/>  &lt;!&ndash; external libs, not obfuscated &ndash;&gt;-->
+<!--        <rename>-->
+<!--            &lt;!&ndash;<property name="naming-scheme" value="best"/>&ndash;&gt;-->
+
+<!--            &lt;!&ndash;Uncomment this if you obfuscate com.tiptech.tipqadatamodel.domain package&ndash;&gt;-->
+<!--            &lt;!&ndash;         <adjust replaceContent="true">-->
+<!--            <include name="**/*.hbm.xml"/>-->
+<!--         </adjust>&ndash;&gt;-->
+<!--            <adjust replaceContent="false">-->
+<!--                <include name="web.xml"/>    &lt;!&ndash;modified to reference the obfuscated Servlet &ndash;&gt;-->
+<!--            </adjust>-->
+<!--            <adjust replacePath="false">-->
+<!--                <include name="com/tiptech/tipqadatamodel/domain/*"/>-->
+<!--            </adjust>-->
+<!--            <keep>-->
+<!--                &lt;!&ndash;Key should not be obfuscted because it is used in hbm.xml as a key&ndash;&gt;-->
+<!--                &lt;!&ndash;            <field name="*Pk">-->
+<!--                <patternset>-->
+<!--                  <include name="com.tiptech.tipqadatamodel.domain.**"/>-->
+<!--                </patternset>-->
+<!--              </field>&ndash;&gt;-->
+<!--                &lt;!&ndash; classes, packages, methods, and fields which should not obfuscated are specified here &ndash;&gt;-->
+<!--                <class name="com.tiptech.tipqaweb.listener.TipServletContextListener"/>-->
+<!--                &lt;!&ndash;        <class name="com.tiptech.tipqadatamodel.util.TipCustomDialectResolver"/>-->
+<!--            <class name="com.tiptech.tipqadatamodel.util.TipSqlServerDialect"/>-->
+<!--            <class name="com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory"/>&ndash;&gt;-->
+<!--                <class name="com.tiptech.tipqadatamodel.dto.BaseDTO"/>-->
+<!--                <class name="com.tiptech.tipqaservices.service.utils.WebServiceConfiguration"/>-->
+<!--                <class name="com.tiptech.tipqaservices.service.utils.Ns1UserTokenWebServiceCallback"/>-->
+<!--                <class classes="private"-->
+<!--                       methods="private"-->
+<!--                       fields="private">-->
+<!--                    <patternset>-->
+<!--                        <include name="com.tiptech.tipqadatamodel.util."/>-->
+<!--                        <include name="com.tiptech.tipqaservices.util."/>-->
+<!--                        <include name="com.tiptech.tipqadatamodel.dto."/>-->
+<!--                        <include name="com.tiptech.tipqaservices.dto."/>-->
+<!--                        <include name="com.tiptech.tipqadatamodel.domain."/>-->
+<!--                        <include name="com.tiptech.tipqadatamodel.aspect."/>-->
+<!--                        <include name="com.tiptech.tipqaservices.service.tipcpintfxsservice."/>-->
+<!--                        <include name="com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice."/>-->
+<!--                        <include name="com.tiptech.tipqaweb.security."/>-->
+<!--                        <include name="com.tiptech.tipqaweb.config."/>-->
+<!--                        <include name="com.tiptech.tipqaweb.controller."/>-->
+<!--                        <include name="com.tiptech.tipqaweb.aspect."/>-->
+<!--                    </patternset>-->
+<!--                </class>-->
+<!--                <package>-->
+<!--                    <patternset>-->
+<!--                        <include name="com.tiptech."/>-->
+<!--                        <include name="com.tiptech.tipqadatamodel."/>-->
+<!--                    </patternset>-->
+<!--                </package>-->
+<!--            </keep>-->
+<!--        </rename>-->
+<!--    </yguard>-->
+
+    <!-- move our newly obfuscated classes back into the lib area -->
+    <move todir="${unwar.dir}/WEB-INF/lib">
+        <fileset dir="${obfuscation.dir}" includes="*_obf.jar"/>
+    </move>
+
+    <!-- unjar the adjusted web.xml -->
+    <unzip dest="${unwar.dir}/WEB-INF/" src="${unwar.dir}/WEB-INF/lib/web.xml_obf.jar">
+        <patternset includes="web.xml"/>
+    </unzip>
+    <delete>
+        <fileset dir="${unwar.dir}/WEB-INF/lib" includes="web.xml*.jar"/>
+    </delete>
+
+    <echo file="${unwar.dir}/WEB-INF/system.properties" append="true">ENVIRONMENT = PROD</echo>
+
+    <!-- rebuild the war file -->
+    <!--<war manifest="${unwar.dir}/META-INF/MANIFEST.MF" destfile="target/TipQAWeb_obf.war" basedir="${unwar.dir}"/>-->
+
+    <zip destfile="target/TipQAWeb_obf.war">
+        <fileset dir="${unwar.dir}">
+            <include name="**/**"/>
+        </fileset>
+    </zip>
 </project>

@@ -17,20 +17,20 @@ import org.springframework.util.SocketUtils;
  */
 public class TipQaSAPAgentDemo {
     
-    private static TipQaCommodityAgentDemo sapAgent = null;
-
-    public static void main(String[] args){
-        if (isNull(sapAgent)) {
-            try {
-                String wsName = InetAddress.getLocalHost().getHostName();
-                int availablePort = SocketUtils.findAvailableTcpPort();  //9999
-                System.out.println("serverNameWS: " + wsName + "; availablePort: " + availablePort);
-                sapAgent = new TipQaCommodityAgentDemo();
-                Endpoint.publish("http://" + wsName + ":" + availablePort + "/TipQaCommodity", sapAgent);
-            } catch (Exception ex) {
-                System.err.println("Exception in TipQaSAPAgentDemo: " + ex.getMessage());
-            }
-        }
-    }
+//    private static TipQaCommodityAgentDemo sapAgent = null;
+//
+//    public static void main(String[] args){
+//        if (isNull(sapAgent)) {
+//            try {
+//                String wsName = InetAddress.getLocalHost().getHostName();
+//                int availablePort = SocketUtils.findAvailableTcpPort();  //9999
+//                System.out.println("serverNameWS: " + wsName + "; availablePort: " + availablePort);
+//                sapAgent = new TipQaCommodityAgentDemo();
+//                Endpoint.publish("http://" + wsName + ":" + availablePort + "/TipQaCommodity", sapAgent);
+//            } catch (Exception ex) {
+//                System.err.println("Exception in TipQaSAPAgentDemo: " + ex.getMessage());
+//            }
+//        }
+//    }
     
 }

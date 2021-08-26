@@ -7,20 +7,20 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqaservices.interfaces.TipQaCommodity;
-import javax.jws.WebService;
-
-/**
- *
- * @author mob
- */
-@WebService(endpointInterface = "com.tiptech.tipqaservices.interfaces.TipQaCommodity")
-public class TipQaCommodityAgentDemo implements TipQaCommodity {
-
-    @Override
-    public Boolean processCommodity(StgCommCode commodity) throws Exception {
-        System.out.println(commodity.toString());
-        
-        return true;
-    }
-}
+//import com.tiptech.tipqaservices.interfaces.TipQaCommodity;
+//import javax.jws.WebService;
+//
+///**
+// *
+// * @author mob
+// */
+//@WebService(endpointInterface = "com.tiptech.tipqaservices.interfaces.TipQaCommodity")
+//public class TipQaCommodityAgentDemo implements TipQaCommodity {
+//
+//    @Override
+//    public Boolean processCommodity(StgCommCode commodity) throws Exception {
+//        System.out.println(commodity.toString());
+//
+//        return true;
+//    }
+//}

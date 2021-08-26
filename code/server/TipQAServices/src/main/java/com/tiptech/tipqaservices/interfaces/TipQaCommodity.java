@@ -6,21 +6,21 @@
  */
 package com.tiptech.tipqaservices.interfaces;
 
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import javax.jws.WebMethod;
-import javax.jws.WebService;
-import javax.ws.rs.Consumes;
-import javax.ws.rs.Produces;
-
-/**
- *
- * @author mob
- */
-@WebService
-public interface TipQaCommodity {
-    
-    @Consumes("application/xml")
-    @Produces("application/xml")
-    @WebMethod Boolean processCommodity(StgCommCode commodity) throws Exception;    
-   
-}
+//import com.tiptech.tipqadatamodel.domain.StgCommCode;
+//import javax.jws.WebMethod;
+//import javax.jws.WebService;
+//import javax.ws.rs.Consumes;
+//import javax.ws.rs.Produces;
+//
+///**
+// *
+// * @author mob
+// */
+//@WebService
+//public interface TipQaCommodity {
+//
+//    @Consumes("application/xml")
+//    @Produces("application/xml")
+//    @WebMethod Boolean processCommodity(StgCommCode commodity) throws Exception;
+//
+//}
