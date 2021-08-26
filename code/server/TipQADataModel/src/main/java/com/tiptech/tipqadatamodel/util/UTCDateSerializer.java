@@ -1,8 +1,7 @@
-// LINT_TAG FE2BC8428B21FBDAAED604478CC1AD93DFEEF933CA1C14F1AD3D3D3954E32583
+// LINT_TAG A6A4010E7A0EE758EA1EBECB36BCDF3F1DA9D8A0AE1685948319EA8F626AB9A5
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
@@ -28,13 +27,9 @@ public class UTCDateSerializer extends JsonSerializer<Date>{
 
     @Override
     public void serialize(Date date, JsonGenerator gen, SerializerProvider provider)
-            throws IOException, JsonProcessingException {
-        try {
-            date = dateUtils.convertTimeZone(date, "UTC", timeZoneInfo.getTimeZone());
-            String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss.SSS").format(date);
-            gen.writeString(formattedDate);
-        } catch (Exception ex) {
-            logger.error(ex);
-        }
+            throws IOException {
+        date = dateUtils.convertTimeZone(date, "UTC", timeZoneInfo.getTimeZone());
+        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss.SSS").format(date);
+        gen.writeString(formattedDate);
     }
 }

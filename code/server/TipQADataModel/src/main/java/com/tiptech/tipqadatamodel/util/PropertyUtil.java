@@ -1,4 +1,4 @@
-// LINT_TAG EC64FABAD56E80B574C36437B7EC3545909290B5B5D302BE634AD4AE86ED1F79
+// LINT_TAG 3A66BFC50538361844F04E363C77F46670B58D121CCE2D060D644B2D2F701A24
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -233,21 +233,16 @@ public final class PropertyUtil {
 
     public static Map<String, Method> getPropertyToMethodMap(String [] properties, List<Method> methods, String methodType) {
         Map<String, Method> result = new HashMap<>();
-        try {
-            String methodName;
-            methodType = methodType.substring(0, 3);
-            for (String prop : properties) {
-                for (Method method : methods) {
-                    methodName = method.getName();
-                    if (Objects.equals((methodType + prop).toLowerCase(), methodName.toLowerCase())) {
-                        result.put(prop, method);
-                        break;
-                    }
+        String methodName;
+        methodType = methodType.substring(0, 3);
+        for (String prop : properties) {
+            for (Method method : methods) {
+                methodName = method.getName();
+                if (Objects.equals((methodType + prop).toLowerCase(), methodName.toLowerCase())) {
+                    result.put(prop, method);
+                    break;
                 }
             }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            logger.error(ex);
         }
         return result;
     }

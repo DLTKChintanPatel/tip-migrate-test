@@ -1,4 +1,4 @@
-// LINT_TAG 2943A45B30228697016BF46B8AE7DF4B3C3A554D3EB3EEC4F22539F8848207D0
+// LINT_TAG AB4DED0B110BEADF0D6FA54A42ADB69DD30B60406025D87FB2433212C7B8ACDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -461,10 +461,10 @@ public class BusinessUnitService {
             buFromDb.setRevisedBy(userInfo.getLoginId());
             buFromDb.setDateRevised(utilDAO.getCurrentUTCDate());
             buFromDb.setGBusinessUnitPk(0);
-            BeanUtils.copyProperties(buFromDb, buExtFromDb);
             if(reqBuObj.getgBusinessUnitExt() != null) {
-                buExtFromDb.setTimeZoneId(reqBuObj.getgBusinessUnitExt().getTimeZoneId());
+                BeanUtils.copyProperties(reqBuObj.getgBusinessUnitExt(), buExtFromDb);
             }
+            BeanUtils.copyProperties(buFromDb, buExtFromDb);
             buExtFromDb.setgBusinessUnit(buFromDb);
             buFromDb.setgBusinessUnitExt(buExtFromDb);
             if("T".equals(reqBuObj.getIsCommentRevised())){

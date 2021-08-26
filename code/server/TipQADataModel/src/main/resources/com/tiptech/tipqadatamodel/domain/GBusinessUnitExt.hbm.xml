@@ -18,7 +18,9 @@
             </column>
         </property>
         <property name="businessUnitRev" type="long">
-            <column name="BUSINESS_UNIT_REV" not-null="true" precision="10" scale="0"/>
+            <column name="BUSINESS_UNIT_REV" not-null="true" precision="10" scale="0">
+                <comment>Business Unit Revision</comment>
+            </column>
         </property>
         <property name="timeZoneId" type="string">
             <column name="TIME_ZONE_ID" not-null="true" length="35">

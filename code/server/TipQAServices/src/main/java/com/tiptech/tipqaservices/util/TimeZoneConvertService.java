@@ -1,4 +1,4 @@
-// LINT_TAG E8E6343DF288BDE28C642E233EEE2DE5143C8D7B81843BE5A393EFFBD0F066EE
+// LINT_TAG D19205876935C5CD7202BBB756B2FBA77A8BC6AC1C25C23F237C1EE5545B308
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -377,6 +377,4 @@ public class TimeZoneConvertService {
             mapTargetPropToSetterMethod.get(fieldName).invoke(source, date);
         }
     }
-
-
 }
