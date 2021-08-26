@@ -1,4 +1,4 @@
-// LINT_TAG 5416E8257D0E2008E907612BB594414D30101591D6E0BC5584B4EA2336AB66F4
+// LINT_TAG 965F1640157292C7BD7AC5434EC70D475ED750362F7988AF650DBE8CF1C16D61
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -51,7 +51,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             "canShowProprietary":  false,
             "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
             "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
-            "viewingDoc":          false
+            "viewingDoc":              false,
+            "requirePagesForPdfFiles": true
         };
 
         this.auditTrailVisibleAttachmentSettings = {
