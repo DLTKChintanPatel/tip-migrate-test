@@ -1,4 +1,4 @@
-// LINT_TAG 8CE0F418CBA93716868523122B825ADADF046F2EB2A54C6114CB561727EC39C2
+// LINT_TAG 541370B12300A064E9097FF57010D435C7D4930CD02EDAF6540076CEA42058FF
 'use strict';
 import $log from 'hlog';
 
@@ -850,8 +850,7 @@ class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'llPartRevision',
                 "caption":      lang.LOWER_LEVEL_BUILD_REVISION,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "allowEditing": userCanEdit
             },
             {
                 "alignment":          'center',
