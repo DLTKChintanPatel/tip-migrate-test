@@ -386,22 +386,22 @@
         </property>
         <property name="ncNum" type="string">
             <column name="NC_NUM" length="10">
-                <comment>Associated NC number/comment>
+                <comment>Associated NC number </comment>
             </column>
         </property>
         <property name="chNum" type="string">
             <column name="CH_NUM" length="10">
-                <comment>Associated CH number/comment>
+                <comment>Associated CH number </comment>
             </column>
         </property>
         <property name="caNum" type="string">
             <column name="CA_NUM" length="10">
-                <comment>Associated CA number/comment>
+                <comment>Associated CA number </comment>
             </column>
         </property>
         <property name="cmNum" type="string">
             <column name="CM_NUM" length="10">
-                <comment>Associated CM number/comment>
+                <comment>Associated CM number </comment>
             </column>
         </property>
         <property name="taskPlanComplete" type="string">
