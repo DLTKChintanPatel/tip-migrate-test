@@ -1,4 +1,4 @@
-// LINT_TAG 6F51311EA626F185D50E49521EF887845BE1DB2D688CF37E415D2602225982DA
+// LINT_TAG 92E18FA85C13D7E232EEF277592D74A9B37E3CC989129DFF16BCC2D953FA5053
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -187,6 +187,19 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeCheckBox":      "ncTypeCheckBox"
             },
             {
+                "id":                "fmeType",
+                "typeName":          "FME_TYPES",
+                "elementType":       "dropdownMultiButtons",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenReadOnly,
+                "dataSource":        this.uiDataSource,
+                "dropdownSelection": "fmeTypeList",
+                "bindValue":         "selectedFmeTypes",
+                "allSelectEvent":    this.selectAllFromType,
+                "clearEvent":        this.deselectAllFromType,
+                "typeCheckBox":      "fmeTypeCheckBox"
+            },
+            {
                 "id":                "rskType",
                 "typeName":          "RSK_TYPES",
                 "elementType":       "dropdownMultiButtons",
@@ -224,6 +237,7 @@ class ImportExportBuSettingsController extends ComponentController {
         this.prepareGtTypeSelector(data);
         this.prepareIpTypeSelector(data);
         this.prepareNcTypeSelector(data);
+        this.prepareFmeTypeSelector(data);
         this.prepareRskTypeSelector(data);
         this.prepareSrCategorySelector(data);
     }
@@ -276,6 +290,12 @@ class ImportExportBuSettingsController extends ComponentController {
         this.uiDataSource.ncTypeList = lodash.get(data, "ncTypeList", []);
     }
 
+    prepareFmeTypeSelector(data) {
+        this.uiDataSource.fmeTypeCheckBox = "F";
+        this.uiDataSource.selectedFmeTypes = [];
+        this.uiDataSource.fmeTypeList = lodash.get(data, "fmeTypeList", []);
+    }
+
     prepareRskTypeSelector(data) {
         this.uiDataSource.rskTypeCheckBox = "F";
         this.uiDataSource.selectedRskTypes = [];
@@ -326,6 +346,9 @@ class ImportExportBuSettingsController extends ComponentController {
             case "ncType":
                 self.uiDataSource.selectedNcTypes = self.uiDataSource.ncTypeList.slice();
                 break;
+            case "fmeType":
+                self.uiDataSource.selectedFmeTypes = self.uiDataSource.fmeTypeList.slice();
+                break;
             case "rskType":
                 self.uiDataSource.selectedRskTypes = self.uiDataSource.rskTypeList.slice();
                 break;
@@ -363,6 +386,9 @@ class ImportExportBuSettingsController extends ComponentController {
             case "ncType":
                 self.uiDataSource.selectedNcTypes = [];
                 break;
+            case "fmeType":
+                self.uiDataSource.selectedFmeTypes = [];
+                break;
             case "rskType":
                 self.uiDataSource.selectedRskTypes = [];
                 break;
@@ -397,6 +423,7 @@ class ImportExportBuSettingsController extends ComponentController {
             "gtTypeList":       this.uiDataSource.selectedGtTypes,
             "ipTypeList":       this.uiDataSource.selectedIpTypes,
             "ncTypeList":       this.uiDataSource.selectedNcTypes,
+            "fmeTypeList":      this.uiDataSource.selectedFmeTypes,
             "rskTypeList":      this.uiDataSource.selectedRskTypes,
             "srCategoryList":   this.uiDataSource.selectedSrCategories,
             "businessUnit":     this.userData.businessUnit
