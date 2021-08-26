@@ -1,4 +1,4 @@
-// LINT_TAG AED7233D05F338EBB7BB8DE6EEDFA78EDA3F0BBC70675A33D11BA3A338EB4725
+// LINT_TAG 1695656CA7B9E0839BE9BBCC466B5572378D8E5DD99E30CA45BD85AC14A230D3
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -251,11 +251,16 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
         this.domain.workInstructions.selectedRouting.planNumber === 0)
-        && this.isEditableBasedOnHoldStep();
+        && this.isEditableBasedOnHoldStep()
+        && this.isEditableBasedOnOpStep();
     }
 
     isEditableBasedOnHoldStep () {
         return this.domain.workInstructions.queryType == 'routing' || (this.domain.workInstructions && !super.isOperationStepOnHold(this.domain.workInstructions.selectedOperationStep));
+    }
+
+    isEditableBasedOnOpStep() {
+        return !this.domain.alwEditRouteInspStepOnly || this.domain.allowedOpMethods.includes(lodash.get(this.domain, "workInstructions.selectedOperationStep.launchExternalType", ""));
     }
 
     concatenateAllSpecificInstructions() {
@@ -485,6 +490,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         findFormParams.appliesTo = [];
         findFormParams.appliesTo.push("APPLIES_TO_ROUTING");
         angular.element("#OperationFind").modal("show");
+        if (this.domain.alwEditRouteInspStepOnly) {
+            findFormParams.launchExternalTypeList = this.domain.allowedOpMethods;
+        }
         openOperationFindForm(this, findFormParams);
     }
 

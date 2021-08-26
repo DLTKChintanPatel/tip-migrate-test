@@ -1,4 +1,4 @@
-// LINT_TAG 972AA58705E8E8958B8074EB16438DD2778AC84681D099421BAF2786BA1581D2
+// LINT_TAG 2ED8B2D70D94E487F87F11AE836A26D246FCBA209DE6D8DDA48301E4FE1321DB
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -65,7 +65,7 @@ class RskProcessingController extends RiskManagementController {
             this.setScreenViewOnly();
         });
 
-        $scope.$on(this.BROADCAST_MESSAGES.SAVE_APQ, () => {
+        $scope.$on(this.BROADCAST_MESSAGES.SAVE_RSK, () => {
             this.saveData();
         });
 
@@ -532,8 +532,8 @@ class RskProcessingController extends RiskManagementController {
 
     getRemoveableFieldsFromAdminDrawer() {
         return {
-            'dueDate':             'standardView',
-            'category':            'standardView',
+            'dueDate':  'standardView',
+            'category': 'standardView',
             //   'riskAssessmentLevel': 'riskAssessmentView'
         };
     }

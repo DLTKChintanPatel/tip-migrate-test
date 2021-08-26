@@ -1,4 +1,4 @@
-// LINT_TAG E77609BB414C85137F003CE1D412A07DF28FBBE6794225F5113588983194E655
+// LINT_TAG 8FC099D2137E4A77C0B25A0578AE99F18CAB40E2938A375879B65072D0F40CFC
 
 'use strict';
 
@@ -271,16 +271,16 @@ class rskListService {
                 "caption":   lang.SALES_ORDER_NUMBER
             },
             {
-                "alignment":    'center',
-                "dataField":    'scheduleStatus',
-                "dataType":     'string',
-                "caption":      lang.SCHEDULE_STATUS,
-                "cellTemplate": (container, options) => {
-                    if (options.data.scheduleStatus) {
-                        container.addClass(self.setBackgroundColorForScheduleStatus(options.data.scheduleStatus));
-                        container.append(options.data.scheduleStatus);
-                    }
-                }
+                "alignment": 'center',
+                "dataField": 'scheduleStatus',
+                "dataType":  'string',
+                "caption":   lang.SCHEDULE_STATUS,
+                // "cellTemplate": (container, options) => {
+                //     if (options.data.scheduleStatus) {
+                //         container.addClass(self.setBackgroundColorForScheduleStatus(options.data.scheduleStatus));
+                //         container.append(options.data.scheduleStatus);
+                //     }
+                // }
             },
             {
                 "alignment": 'center',

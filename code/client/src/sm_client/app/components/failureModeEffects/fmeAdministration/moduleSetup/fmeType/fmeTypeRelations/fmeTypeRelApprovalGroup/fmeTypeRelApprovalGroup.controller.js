@@ -1,4 +1,4 @@
-// LINT_TAG 3B52D9EE6CA2D4C45C984C080228F6CB5E8931513CE7F86E6D0DFBCEBA01EB30
+// LINT_TAG EAD5B1AA66260B34A2BE7438328D054755C47E85A59962CCFEED4D621F0317F
 'use strict';
 
 import $log from 'hlog';
@@ -166,8 +166,8 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
-                    self.selectedRecordIndex = self.gridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                    self.selectedRelationIndex = self.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
                 }
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             } else {
@@ -209,9 +209,10 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value.toUpperCase());
                                     self.domain.relationDataEdited = true;
-                                }
+                                },
+                                "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
@@ -221,12 +222,6 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
-                    col.validationRules = [
-                        {
-                            "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
-                        },
-                    ];
                 } else if (col.dataField === 'locateCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.locateCode) {
@@ -247,7 +242,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value.toUpperCase());
                                     self.domain.relationDataEdited = true;
                                 }
                             });
@@ -270,11 +265,13 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == 'asmntOrder') {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.asmntOrder = args.value;
-                    self.domain.relationDataEdited = true;
-                };
+            if (e.parentType == "dataRow") {
+                if (e.dataField == 'asmntOrder') {
+                    e.editorOptions.onValueChanged = function (args) {
+                        e.row.data.asmntOrder = args.value >= 0 ? (args.value <= 9999999999 ? args.value : 9999999999) : 0;
+                        self.domain.relationDataEdited = true;
+                    };
+                }
             }
         };
 
@@ -439,6 +436,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                             this.timeout(() => {
                                 let dataGrid = getGridInstance(this.gridContainer);
                                 dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
+                                dataGrid.editCell(this.selectedRelationIndex, 'groupId');
                             }, 100);
                         });
                     }
@@ -457,6 +455,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(this.gridContainer);
                     dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
+                    dataGrid.editCell(this.selectedRelationIndex, 'groupId');
                 }, 0);
             });
         }

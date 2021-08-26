@@ -1,4 +1,4 @@
-// LINT_TAG 135638B6D55CF55EF8811143C942D0E1C600B255EACDA2F2F86B87A3DC10F904
+// LINT_TAG 66531A9330C4888E410D50D9C1EA4D35FD8885086F28669D3A80DEA01DC4C360
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -77,6 +77,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
     }
 
     triggerReport() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.isValid(this.record)) {
             this.downloadReport();
         } else {

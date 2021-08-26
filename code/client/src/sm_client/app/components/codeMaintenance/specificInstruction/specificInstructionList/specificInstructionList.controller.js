@@ -1,4 +1,4 @@
-// LINT_TAG D89EB34FCFC782C07916529755CAA976C293C76B288913361461F3174525960C
+// LINT_TAG C2850A1FE8713ECBBF5D0CEA9F3ED3DB559BA111F1247F8713707D5A633F9114
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -17,7 +17,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
         }
         this.getSnSetUp();
-        this.domain.deleteDisable = false;
+        this.domain.deleteDisable = !this.canEditSpecInst();
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
         this.domain.auditTrailDisable = true;
@@ -50,7 +50,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             self1.domain.operationStepsLoaded = false;
             this.getOperationStepsOfRoutingUnderMFGPlan();
             this.domain.createNewDisable =  !this.canCreateSpecificInstruction();
-            this.domain.deleteDisable = false;
+            this.domain.deleteDisable = !this.canEditSpecInst();
         } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
         }
@@ -98,16 +98,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
         });
     }
 
-    canCreateSpecificInstruction() {
-        return !(
-            this.domain.accessType != 'E' ||
-            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
-            (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
-            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-        );
-    }
-
     canEditSpecificInstruction() {
         return !(
             this.domain.accessType != 'E' ||
@@ -116,7 +106,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             (!this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null) != null) ||
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planNumber', null)
                 != lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.planNumber', null))
-        );
+        ) && this.canEditSpecInst();
     }
 
     loadData() {
@@ -249,20 +239,16 @@ class SpecificInstructionListController extends SpecificInstructionController {
             this.isAllInstructionMismatchedWithOperationStep = false;
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            // if (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null) {
-            //     this.domain.createNewDisable = true;
-            //     this.domain.deleteDisable = true;
-            //     this.domain.isCopyHeaderDisable = true;
-            //     this.domain.auditTrailDisable = true;
-            //     this.specificInstructionListGridCanEdit = false;
-            // } else {
+            superOnRowScroll(e);
             const data = e.selectedRowsData[0];
             this.domain.currentSelectedSpecificInstructionRecord = data;
             this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
                 : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+            this.domain.deleteDisable = !this.canEditSpecInst();
             this.domain.isCopyHeaderDisable = true; // no functionality was implemented in this screen to copy a row
             this.domain.auditTrailDisable = true; // no functionality was implemented in this screen to show audit for a row
             this.specificInstructionListGridCanEdit = !this.canEditSpecificInstruction();
@@ -289,12 +275,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
                     }
                 }
             }
-        };
-
-        let superOnRowScroll = gridConfig.onRowScroll;
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            superOnRowScroll(e);
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName);

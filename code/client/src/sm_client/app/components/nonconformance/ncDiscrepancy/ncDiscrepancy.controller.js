@@ -1,4 +1,4 @@
-// LINT_TAG D19F30E00EC8284AAC205CF11F483CC62E39780F907DDF7188FDD25DF370F81
+// LINT_TAG C55D410E3AAD863F81B0681A054F40CDF156358BC7CFCDE3EE613674D7F66E61
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1767,6 +1767,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     if (ncLineList[i].ncDesc) {
                         ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
                     }
+                    if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
+                        ncLineList[i].isLetterUpdating = "T";
+                    }
                 }
                 let params = {
                     "ncLineList":   ncLineList,
@@ -1796,7 +1799,9 @@ class ncDiscrepancyController extends NonconformanceController {
                                 if (data.ncLineC) {
                                     this.ncData.nclinesCaCo = data.ncLineC;
                                 }
-                                self.saveCustomElementsData(self.ncLineItem.ncLetter).then(() => {
+                                let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineList);
+
+                                self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
                                     self.ncData.nclines = data.ncLineList;
                                     self.ncLineItem = self.getNCLine(self.scope.currentNumber);
                                     self.resetMemoTextFlags();
@@ -1967,7 +1972,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         };
         let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = "";
+        let modLinkFrom = "NC";
 
         this.ncDiscrepancyService.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {
@@ -3336,7 +3341,9 @@ class ncDiscrepancyController extends NonconformanceController {
 
             quantity = this.roundDecimal(quantity);
             this.ncLineItem.lineQty = quantity;
-            this.ncLineItem.defectQty = quantity;
+            if (!this.ncLineItem.defectQty) {    //If defect quantity is populated, then don't update programetically. Let user update it.
+                this.ncLineItem.defectQty = quantity;
+            }
             // this.updateViews();
         }
     }

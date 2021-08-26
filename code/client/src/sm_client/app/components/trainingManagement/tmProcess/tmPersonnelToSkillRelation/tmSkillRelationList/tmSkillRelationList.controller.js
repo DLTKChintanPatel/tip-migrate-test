@@ -1,4 +1,4 @@
-// LINT_TAG 7C3C9E50607D7A940470C5FD3B0D94C1F8290A1A5D0FD83FB69A7A936EFBA2A6
+// LINT_TAG BC00579E4465D49AB4D13D32D6B688D0A2D3599B614FC96E429F66121199D821
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -271,79 +271,94 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         let superOnCellClick = gridConfig.onCellClick;
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            superOnCellClick(e);
-            if (e.data) {
-                e.component.columnOption("origBusinessUnit", "allowEditing", false);
-                e.component.columnOption("skillDesc", "allowEditing", false);
-                e.component.columnOption("businessUnit", "allowEditing", false);
-                // e.component.columnOption("dateSkillObtained", "allowEditing",true);
-                // e.component.columnOption("dateSkillExpires", "allowEditing",true);
-                // e.component.columnOption("dateExtended", "allowEditing",true);
-                // e.component.columnOption("skillLevel", "allowEditing", true);
-                // e.component.columnOption("skillReq", "allowEditing", true);
-                // e.component.columnOption("reasonModified", "allowEditing", true);
-                // e.component.columnOption("courseOfStudy", "allowEditing", true);
-                // e.component.columnOption("schoolName", "allowEditing", true);
-                // e.component.columnOption("dateAttended", "allowEditing", true);
-                // e.component.columnOption("documentAchieved", "allowEditing", true);
-                // e.component.columnOption("designationAchieved", "allowEditing", true);
-                if (e.data.classesReq == "T" && this.domain.tmPwadmin.alwSkillValidationOverride == "T") {
-                    e.component.columnOption("dateSkillObtained", "allowEditing", true);
-                    e.component.columnOption("dateSkillExpires", "allowEditing", true);
-                    e.component.columnOption("dateExtended", "allowEditing", true);
-                } else if (e.data.classesReq == "T") {
-                    e.component.columnOption("dateSkillObtained", "allowEditing", false);
-                    e.component.columnOption("dateSkillExpires", "allowEditing", false);
-                    e.component.columnOption("dateExtended", "allowEditing", false);
+            if (!self.domain.dataChanged) {
+                e.component.selectRows(e.data, false);
+                superOnCellClick(e);
+                if (e.data) {
+                    e.component.columnOption("origBusinessUnit", "allowEditing", false);
+                    e.component.columnOption("skillDesc", "allowEditing", false);
+                    e.component.columnOption("businessUnit", "allowEditing", false);
+                    // e.component.columnOption("dateSkillObtained", "allowEditing",true);
+                    // e.component.columnOption("dateSkillExpires", "allowEditing",true);
+                    // e.component.columnOption("dateExtended", "allowEditing",true);
+                    // e.component.columnOption("skillLevel", "allowEditing", true);
+                    // e.component.columnOption("skillReq", "allowEditing", true);
+                    // e.component.columnOption("reasonModified", "allowEditing", true);
+                    // e.component.columnOption("courseOfStudy", "allowEditing", true);
+                    // e.component.columnOption("schoolName", "allowEditing", true);
+                    // e.component.columnOption("dateAttended", "allowEditing", true);
+                    // e.component.columnOption("documentAchieved", "allowEditing", true);
+                    // e.component.columnOption("designationAchieved", "allowEditing", true);
+                    if (e.data.classesReq == "T" && this.domain.tmPwadmin.alwSkillValidationOverride == "T") {
+                        e.component.columnOption("dateSkillObtained", "allowEditing", true);
+                        e.component.columnOption("dateSkillExpires", "allowEditing", true);
+                        e.component.columnOption("dateExtended", "allowEditing", true);
+                    } else if (e.data.classesReq == "T") {
+                        e.component.columnOption("dateSkillObtained", "allowEditing", false);
+                        e.component.columnOption("dateSkillExpires", "allowEditing", false);
+                        e.component.columnOption("dateExtended", "allowEditing", false);
+                    }
+                    if (e.data && e.data.businessUnit != self.userData.businessUnit ) {
+                        e.component.columnOption("skillLevel", "allowEditing", false);
+                        e.component.columnOption("skillReq", "allowEditing", false);
+                        e.component.columnOption("dateSkillObtained", "allowEditing", false);
+                        e.component.columnOption("dateSkillExpires", "allowEditing", false);
+                        e.component.columnOption("dateExtended", "allowEditing", false);
+                        e.component.columnOption("reasonModified", "allowEditing", false);
+                        e.component.columnOption("courseOfStudy", "allowEditing", false);
+                        e.component.columnOption("schoolName", "allowEditing", false);
+                        e.component.columnOption("dateAttended", "allowEditing", false);
+                        e.component.columnOption("documentAchieved", "allowEditing", false);
+                        e.component.columnOption("designationAchieved", "allowEditing", false);
+                    } else if (e.data && e.data.gskillsToEmpPk > 0) {
+                        e.component.columnOption("skillLevel", "allowEditing", false);
+                    } else if (e.data && e.data.GSkillsToEmpPk == 0) {
+                        e.component.columnOption("skillLevel", "allowEditing", true);
+                    }
                 }
-                if (e.data && e.data.businessUnit != self.userData.businessUnit ) {
-                    e.component.columnOption("skillLevel", "allowEditing", false);
-                    e.component.columnOption("skillReq", "allowEditing", false);
-                    e.component.columnOption("dateSkillObtained", "allowEditing", false);
-                    e.component.columnOption("dateSkillExpires", "allowEditing", false);
-                    e.component.columnOption("dateExtended", "allowEditing", false);
-                    e.component.columnOption("reasonModified", "allowEditing", false);
-                    e.component.columnOption("courseOfStudy", "allowEditing", false);
-                    e.component.columnOption("schoolName", "allowEditing", false);
-                    e.component.columnOption("dateAttended", "allowEditing", false);
-                    e.component.columnOption("documentAchieved", "allowEditing", false);
-                    e.component.columnOption("designationAchieved", "allowEditing", false);
-                } else if (e.data && e.data.gskillsToEmpPk > 0) {
-                    e.component.columnOption("skillLevel", "allowEditing", false);
-                } else if (e.data && e.data.GSkillsToEmpPk == 0) {
-                    e.component.columnOption("skillLevel", "allowEditing", true);
-                }
-            }
 
-            // if ( self.isGridDataModified == false) {
-            self.newRecIndex = self.tmSkillRelationListGridData.indexOf(e.data);
-            e.component.selectRowsByIndexes(self.newRecIndex);
-            // } else {
-            //     e.cancel = true;
-            // }
-            // self.selectedRelationCopy = angular.copy(self.selectedRelation);
+                self.newRecIndex = self.tmSkillRelationListGridData.indexOf(e.data);
+                self.selectedSkillRowData = e.data;
+                e.component.selectRows(e.data, false);
+            } else {
+                e.component.selectRows(self.selectedSkillRowData, false);
+                e.cancel = true;
+            }
+        };
+        gridConfig.onEditingStart = (e) => {
+            if (self.domain.dataChanged) {
+                if (e.data != self.selectedSkillRowData)  {
+                    e.cancel = true;
+                }
+            } else {
+                self.selectedSkillRowData = e.data;
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            let promise = this.$q.resolve([]);
-            if (e.currentDeselectedRowKeys[0]) {
-                this.targetRow = e.currentDeselectedRowKeys[0];
-                promise = saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                    this.targetRow = null;
-                });
-            }
-            promise.then(() => {
-                this.timeout(() => {
-                    let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
-                    if (data) {
-                        self.selectedRelationIndex = self.tmSkillRelationListGridData.indexOf(data);
-                    } else {
-                        self.selectedRelationIndex = self.tmSkillRelationListGridData.length - 1;
-                    }
+            if (!this.domain.dataChanged) {
+                // let promise = this.$q.resolve([]);
+                // if (e.currentDeselectedRowKeys[0]) {
+                //     this.targetRow = e.currentDeselectedRowKeys[0];
+                //     promise = saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                //         this.targetRow = null;
+                //     });
+                // }
+                // promise.then(() => {
+                //     this.timeout(() => {
+                let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+                if (data) {
+                    self.selectedRelationIndex = self.tmSkillRelationListGridData.indexOf(data);
+                } else {
+                    self.selectedRelationIndex = self.tmSkillRelationListGridData.length - 1;
+                }
 
-                    this.selectedSkillRowData = data;
-                    this.loadSkillRelatedData();
-                }, 0);
-            });
+                this.selectedSkillRowData = data;
+                this.loadSkillRelatedData();
+                //     }, 0);
+                // });
+            } else {
+                e.component.selectRows(this.selectedSkillRowData, false);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.tmSkillRelationListGridContainer, self.tmSkillRelationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {

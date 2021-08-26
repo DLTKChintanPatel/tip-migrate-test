@@ -1,4 +1,4 @@
-// LINT_TAG 624F68FC23B8424E8305448BD954DDB79BD25BC3FEE3348ACE2BAABBB84EB731
+// LINT_TAG 4FA58E1C2A0F3EFC64D87C9C0E810B957D7E2D2B80072D2634B99AFC01FEF162
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -100,7 +100,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
     }
 
     loadSkillLevelRelationList () {
-        this.screenIsViewOnly = false;
+        this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
         if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || !this.domain.accessType || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;

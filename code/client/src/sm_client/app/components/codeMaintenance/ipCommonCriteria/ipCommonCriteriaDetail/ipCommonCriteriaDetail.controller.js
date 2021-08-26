@@ -1,4 +1,4 @@
-// LINT_TAG E16B5C38180628257649BD90349A06BACBBFD636044A0018CFCD48668E1389F8
+// LINT_TAG 88BF88B92D8D58BEDB13F35C587D7170037D35DD5865FF1595331D8EC408F70E
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -236,9 +236,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             //this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
-            if (this.critRecord.toleranceType == "C") {
-                this.isToleranceTypeCustom = true;
-            }
+            this.isToleranceTypeCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
             this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
@@ -523,18 +521,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     // }
 
     enableDisableMeasurmentReq () {
-        if ( this.critRecord.measurementType == "A" ) {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.critRecord.measurementReq = "F";
-            this.critRecord.allowAttributeSpecs = "F";
-            this.emptyCharecteristicFields();
-        } else {
-            this.measurementReqDisable = false;
-            if ( !this.dataLoading ) {
-                this.critRecord.measurementReq == "F";
-            }
-        }
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }

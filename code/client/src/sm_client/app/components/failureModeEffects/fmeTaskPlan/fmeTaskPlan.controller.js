@@ -1,4 +1,4 @@
-// LINT_TAG F37D93C4D564A6FDE4A6237F3B6B8CD323E96F8F0E287447F7DF1F29CCE5D2A9
+// LINT_TAG 9D71848E11FA73250E807DD4EE60A34FD67CB6D2F8C3CB8BF3DF3FD6C91ED28F
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -145,16 +145,14 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         gridConfig.wordWrapOption = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                self.selectedFmeTaskPlanRowIndex = self.selectedFmeTaskPlanRowIndex ? self.selectedFmeTaskPlanRowIndex : 0;
-                // console.log("selecting from contentReady", self.selectedFmeTaskPlanRowIndex);
-                e.component.selectRowsByIndexes(self.selectedFmeTaskPlanRowIndex);
-                // self.updateViews();
+            if (self.fmeTaskPlanGridData.length > 0) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0 && self.selectedFmeTaskPlanRowIndex < 1) {
+                    self.selectedFmeTaskPlanRowIndex = 0;
+                    e.component.selectRowsByIndexes(self.selectedFmeTaskPlanRowIndex);
+                }
             }
-            // self.initDragging( e.element, self );
         };
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == "dataRow") {
@@ -198,24 +196,13 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             }
         };
         gridConfig.onEditingStart = ( e ) => {
-            // $log.info( 'onEditingStart', e );
-            let currentRow = gridGetRowIndexByKey( self.fmeTaskPlanGridContainer, e.key );
-            // console.log("onEditingStart: ", currentRow, self.selectedFmeTaskPlanRowIndex);
-            // if ( self.selectedFmeTaskPlanRowIndex !== currentRow ) {
-            //     if (self.isModified && self.isTaskPlanGridCellUpdating) {
-            // if a record modified and we select an editing cell then selection event was triggering before update completed
-            // as a result, grid is not being saved properly and populating with the previous data
-            // so we will select the row after update is successful
-            // self.indexNeedsToBeSelectedAfterUpdate = currentRow;
-            // } else {
-            // console.log("selecting from Editing Start", currentRow);
-            e.component.selectRowsByIndexes(currentRow, false);
-            //     }
-            // }
-
             if ( e.data ) {
+                // e.component.selectRows(e.key, false);
                 if (e.column.dataField == 'dateExtended' && !e.data.dateActionDue) {
-                    // console.log("cancel edit ", e.data);
+                    e.cancel = true;
+                }
+                let fmeType = this.domain.getFmeType();
+                if (e.column.dataField == 'dateCompleted' && fmeType && fmeType.editTaskPlanDateComplete != 'T') {
                     e.cancel = true;
                 }
             }
@@ -223,14 +210,14 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         gridConfig.onSelectionChanged = ( e ) => {
             // $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
-            if ( e.selectedRowsData.length > 0 ) {
-                let currentRow = gridGetRowIndexByKey( self.fmeTaskPlanGridContainer, e.selectedRowsData[0] );
+            if ( e.selectedRowKeys.length > 0 ) {
+                let currentRow = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
                 // console.log("Selection Changed: ", currentRow, self.selectedFmeTaskPlanRowIndex);
                 if ( ( self.selectedFmeTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
                     self.selectedFmeTaskPlanRowIndex = currentRow;
                     if (self.isModified) {
                         self.isModified = false;
-                        gridSaveEditData(self.fmeTaskPlanGridContainer).then( () => {
+                        e.component.saveEditData().then( () => {
                             self.saveTaskPlans().then( () => {
                                 // console.log("selecting from selectionChanged", self.selectedFmeTaskPlanRowIndex);
                                 e.component.selectRowsByIndexes(currentRow);
@@ -260,19 +247,6 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data) {
-                // $log.info( 'onCellClick', e );
-                let fmeType = this.domain.getFmeType();
-                if (fmeType) {
-                    if (fmeType.editTaskPlanDateComplete == 'T') {
-                        e.component.columnOption("dateCompleted", "allowEditing", true);
-                    } else {
-                        e.component.columnOption("dateCompleted", "allowEditing", false);
-                    }
-                } else {
-                    e.component.columnOption("dateCompleted", "allowEditing", false);
-                }
-            }
             e.component.selectRowsByIndexes(e.rowIndex);
         };
 
@@ -328,6 +302,9 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         // gridConfig.onRowUpdated(e => {
         //     this.saveTaskPlans();
         // });
+        gridConfig.customizeColumns = (columns) => {
+            // Do nothing on purpose; this is to override the default grid behavior which breaks bands.
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.fmeTaskPlanGridContainer, self.fmeTaskPlanGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.fmeTaskPlanGridContainer, self.fmeTaskPlanGridGenericName, self.gridConfigList, self.vari[0]);
@@ -458,15 +435,15 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     convertRowIntoLetter(row) {
         let lines = [
             `<b>${this.getVariMessage('ITEM')}</b>`,
-            row.item,
+            row.item && row.item.trim() ? row.item : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('FUNCTIONS')}</b>`,
-            row.functions,
+            row.functions && row.functions.trim() ? row.functions : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('REQUIREMENTS')}</b>`,
-            row.requirements,
+            row.requirements && row.requirements.trim() ? row.requirements : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('FAILURE_MODE')}</b>`,
-            row.failureMode,
+            row.failureMode && row.failureMode.trim() ? row.failureMode : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('EFFECTS')}</b>`,
-            row.effects,
+            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA'),
         ];
         let text = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params = {
@@ -485,10 +462,10 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     }
 
     canCreateCa () {
-        this.isScreenViewOnly ||
+        return !(this.isScreenViewOnly ||
                 (this.domain.getFmeType() && this.domain.getFmeType().usingCaTrace != 'T') ||
                 (this.domain.fmePwadmin && this.domain.fmePwadmin.allowCaDocumentCreation != 'T') ||
-                (this.fmeRecord.fmeStatus != 'WP');
+                (this.fmeRecord.fmeStatus != 'WP'));
     }
 
     // FME Task Plan Grid Section
@@ -634,7 +611,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                         });
                     }
                 } else if (fmeType.failureModeVal == 'N') {
-                    if (taskPlan && taskPlan != '') {
+                    if (taskPlan.failureMode && taskPlan.failureMode != '') {
                         let failureMode = this.findFailureMode(taskPlan.failureMode);
                         if (failureMode && failureMode.RStatus == 'A') {
                             resolve(true);
@@ -689,7 +666,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                         });
                     }
                 } else if (fmeType.detectionControlVal == 'N') {
-                    if (taskPlan && taskPlan != '') {
+                    if (taskPlan.detectionControl && taskPlan.detectionControl != '') {
                         let detectionControl = this.findDetectionControl(taskPlan.detectionControl);
                         if (detectionControl && detectionControl.RStatus == 'A') {
                             resolve(true);
@@ -744,7 +721,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                         });
                     }
                 } else if (fmeType.preventionControlVal == 'N') {
-                    if (taskPlan && taskPlan != '') {
+                    if (taskPlan.preventionControl && taskPlan.preventionControl != '') {
                         let preventionControl = this.findPreventionControl(taskPlan.preventionControl);
                         if (preventionControl && preventionControl.RStatus == 'A') {
                             resolve(true);
@@ -1040,6 +1017,10 @@ class FmeTaskPlanController extends FailureModeEffectsController {
             taskObject[field] = null;
         });
         this.fmeTaskPlanGridData.push(taskObject);
+        this.selectedFmeTaskPlanRowIndex = this.fmeTaskPlanGridData.length - 1;
+        this.timeout(() => {
+            getGridInstance(this.fmeTaskPlanGridContainer).selectRowsByIndexes(this.selectedFmeTaskPlanRowIndex);
+        }, 100);
 
         // this.saveTaskPlans();
     }
@@ -1211,7 +1192,8 @@ class FmeTaskPlanController extends FailureModeEffectsController {
     }
 
     validateAssignTo(value, data, rowIndex, cellElement, self) {
-        if (self.isNullOrEmpty(data.dateActionDue) && !self.isNullOrEmpty(value)) {
+        let fmeType = self.domain.getFmeType();
+        if (fmeType && fmeType.reqTaskActionDueDate == 'T' && self.isNullOrEmpty(data.dateActionDue) && !self.isNullOrEmpty(value)) {
             self.showMessageBox('INVALID_DATE_ACTION_DUE', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(self.fmeTaskPlanGridContainer);

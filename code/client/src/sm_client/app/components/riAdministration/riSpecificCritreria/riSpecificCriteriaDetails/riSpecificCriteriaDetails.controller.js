@@ -1,4 +1,4 @@
-// LINT_TAG E6DE1D1517AB9C15550DAC834310AD796AFFCBC62D6A48E703DF138D48EC61E3
+// LINT_TAG DB07FB659C2123120CCF0B8B1B8872647362B8FEEDFDA42EF20CCE397342FD21
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -256,9 +256,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
-            if (this.critRecord.toleranceType == "C" ) {
-                this.isToleranceControlCustom = true;
-            }
+            this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
             if (!this.rispecificcriteriadomain.recordCreationInProcess) {
                 if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
@@ -369,17 +367,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     enableDisableMeasurmentReq () {
-        if ( this.critRecord.measurementType == "A" ) {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.critRecord.measurementReq = "F";
-            this.emptyCharecteristicFields();
-        } else {
-            this.measurementReqDisable = false;
-            if ( !this.dataLoading ) {
-                this.critRecord.measurementReq == "F";
-            }
-        }
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }

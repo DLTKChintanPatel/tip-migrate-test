@@ -1,4 +1,4 @@
-// LINT_TAG 25EBB27EB8B5308853A974E88B504C130D078DE9CBF020A256904AD05DAB38C5
+// LINT_TAG 6D5468D3D2E11C7D6D730F1EDB73AB1F720279E1C54959F77612F60AEDD3800A
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -68,6 +68,7 @@ class auditScheduleReportController extends auditAdministrationController {
     }
 
     triggerReport() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         let ok = false;
         if (this.record.waitingAudit) {
             ok = true;

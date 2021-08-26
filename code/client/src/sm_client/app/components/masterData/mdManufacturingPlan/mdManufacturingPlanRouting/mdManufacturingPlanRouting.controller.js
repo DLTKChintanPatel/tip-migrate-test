@@ -1,4 +1,4 @@
-// LINT_TAG 7EF1689BC6F2662352654B5A506D1B8B05B1205D3FB30943543AE71530083D20
+// LINT_TAG E8D8FC31905B3239483FAD132577E1BE52799E058B0DFC49DA61F840A5A43BBC
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -42,6 +42,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+
+        if ($state.previousState.name != "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting") {
+            this.getSfeSetup();
+        }
 
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', ( event, arg ) => {
             this.getManufacturingPlanRouteCodeData();
@@ -119,6 +123,16 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     navigateToRouteTab() {
         this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+    }
+
+    getSfeSetup() {
+        return this.getSfePwadmin(this.messageDialogBoxService)
+            .then(data => {
+                if (this.isNullOrEmptyString(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                }
+            });
     }
 
     allowCreate() {
@@ -582,6 +596,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.fromCopyPlan = true;
                 this.currentSelectedIndex = null;
                 this.defaultSelectAll = true;
+                this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
                 openRouteCodeFindForm(this, false, false);
             }
         });

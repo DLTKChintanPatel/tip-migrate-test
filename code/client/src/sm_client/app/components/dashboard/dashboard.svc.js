@@ -1,4 +1,4 @@
-// LINT_TAG 5FC6302D08D622EFBFCCEA6F5E09CDF2148870CC012A1F5EF5E1EB0B618199C6
+// LINT_TAG 358F7BED8B2D38C9D824E0CF4313BD7AC69690DC4F09B897D76C7CF798FC4531
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -546,12 +546,12 @@ class DashboardService {
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         }
@@ -1241,12 +1241,12 @@ class DashboardService {
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         }

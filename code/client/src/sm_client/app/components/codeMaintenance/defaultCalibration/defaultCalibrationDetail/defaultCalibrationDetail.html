@@ -239,14 +239,14 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}" class="fixed-length">
-                            <input type="radio" ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.measurementType"
+                            <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.measurementType"
                                 value="A" ng-focus="vm.helpModalListener(vm.vari[0].ATTRIBUTE, 'Attribute_Variable', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:22')" >
                             {{vm.vari[0].ATTRIBUTE}}
                         </label>
                     </div>
                     <div class="col-sm-6">
                         <label ng-attr-title="{{vm.vari[0].VARIABLE }}" class="fixed-length">
-                            <input type="radio" ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.measurementType" value="V"
+                            <input type="radio" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.measurementType" value="V"
                             ng-focus="vm.helpModalListener(vm.vari[0].VARIABLE, 'Attribute_Variable', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:23')" >
                             {{vm.vari[0].VARIABLE}}
                         </label>

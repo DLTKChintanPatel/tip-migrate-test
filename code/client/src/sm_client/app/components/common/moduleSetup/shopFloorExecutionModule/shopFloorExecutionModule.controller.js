@@ -1,4 +1,4 @@
-// LINT_TAG FD6352EE11E03B4A13B7068417EA829D6304999B934B31DC52F417453A66C751
+// LINT_TAG DE79248EB7E56E43F49D71BD0B87113AF422461D021D05DD5A4F7945524C3430
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -15,7 +15,7 @@ class ShopFloorExecutionModuleController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.enums = new Enums();
         currentScope = this;
-        
+
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -45,6 +45,7 @@ class ShopFloorExecutionModuleController {
         data.sfePwadmin.alwEditWorkOrder = data.sfePwadmin.alwEditWorkOrder == 'T' ? true : false;
         data.sfePwadmin.alwEditApprType = data.sfePwadmin.alwEditApprType == 'T' ? true : false;
         data.sfePwadmin.allowClockOffOtherUser = data.sfePwadmin.allowClockOffOtherUser == 'T' ? true : false;
+        data.sfePwadmin.alwEditRouteInspStepOnly = data.sfePwadmin.alwEditRouteInspStepOnly == 'T' ? true : false;
         return data;
     }
 
@@ -67,6 +68,7 @@ class ShopFloorExecutionModuleController {
         shopFloorExecution.alwEditWorkOrder = shopFloorExecution.alwEditWorkOrder == true ? 'T' : 'F';
         shopFloorExecution.alwEditApprType = shopFloorExecution.alwEditApprType == true ? 'T' : 'F';
         shopFloorExecution.allowClockOffOtherUser = shopFloorExecution.allowClockOffOtherUser == true ? 'T' : 'F';
+        shopFloorExecution.alwEditRouteInspStepOnly = shopFloorExecution.alwEditRouteInspStepOnly == true ? 'T' : 'F';
 
         if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!shopFloorExecution.businessUnit) shopFloorExecution.businessUnit = this.userData.businessUnit;

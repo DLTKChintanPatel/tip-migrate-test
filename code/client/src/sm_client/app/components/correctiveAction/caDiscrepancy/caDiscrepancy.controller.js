@@ -1,4 +1,4 @@
-// LINT_TAG 483DC654DB2711E250E9EA6B57C907DD4C816A3BDCA3659CAB38AC075A9627B1
+// LINT_TAG 3122B964CE94BA42197816D23645D9D242E251632ED156F6F1C7A5928A4F4FB9
 
 'use strict';
 import $log from 'hlog';
@@ -2590,7 +2590,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
         }
         if (validWarningMessage.length > 0) {
-            this.messageDialogBoxService.show(this.validWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(validWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.userAcceptedAllWarnings = true;
             this.showLookUpWarningMessage();

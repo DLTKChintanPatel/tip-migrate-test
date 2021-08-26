@@ -1,4 +1,4 @@
-// LINT_TAG F959AC3CF2706E8D1A73C48F604955EEC43FA8D91BC32676A7361BD25FC5B462
+// LINT_TAG 6EAA76BC41C84E10BBC0BA6D8D6ACA008B1F429C772DC6CF7766EC7EBF1586CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5061,6 +5061,10 @@ class DataService {
         return this.doPut('nc/dataCapture/getSavedData', params);
     }
 
+    getSavedCustomElementAuditDataForNc(params) {
+        return this.doPut('nc/dataCapture/getSavedAuditData', params);
+    }
+
     saveCustomElementDataForNc(params) {
         return this.doPut('nc/dataCapture/saveData', params);
     }
@@ -9936,14 +9940,6 @@ class DataService {
         return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
-    }
-
-    deleteRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
-    }
-
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
     }
@@ -10397,7 +10393,7 @@ class DataService {
     }
 
     getCharManagementBubbles(params) {
-        return this.doPut('getCharManagementBubbles', params);
+        return this.doPut('getCharManagementBubbles', params, true);
     }
 
     completeCharManagement(params) {
@@ -10449,6 +10445,26 @@ class DataService {
 
     updateActionHistory(params) {
         return this.doPut('nc/updateActionHistory', params);
+    }
+
+    queryRskList(params) {
+        return this.doPut('rsk/queryRskList', params);
+    }
+
+    processToNextRSKStatus(params) {
+        return this.doPut('rsk/processToNextRSKStatus', params);
+    }
+
+    getRskData(params) {
+        return this.doPut('rsk/getRiskManagementData', params);
+    }
+
+    getPotentialAreasOfImpactList(params) {
+        return this.doPut('rsk/getPotentialAreasOfImpactList', params);
+    }
+
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
     }
 
     static factory($q, $http, restService) {

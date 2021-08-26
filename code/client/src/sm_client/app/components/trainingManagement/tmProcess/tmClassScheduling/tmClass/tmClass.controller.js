@@ -1,4 +1,4 @@
-// LINT_TAG 3032A2312D3DD5AB1C1159036FDD05329CB1504079C46A1D5A33FA303185A1C6
+// LINT_TAG 7F39D85EBA9C01465107DFF7BBA2805AF9CCAECA9AE2225E1B31B6B8294DE5D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,10 +23,12 @@ class TmClassController extends TmClassSchedulingController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.findFormLoaded = {};
         this.initializeAttachmentSetting();
+        this.disableCourseId = false;
 
         this.record = {};
         if (this.domain.currentSelectedRecord) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
+            this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
             this.convertDate(this.record);
             this.loadAttachmentsAndMemoText();
         }
@@ -43,6 +45,7 @@ class TmClassController extends TmClassSchedulingController {
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.disableCourseId = (self.record.courseId && self.record.courseId != null) ? true : false;
             self.convertDate(self.record);
             self.loadAttachmentsAndMemoText();
         } );
@@ -57,6 +60,7 @@ class TmClassController extends TmClassSchedulingController {
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.currentSelectedRecord = angular.copy(self.domain.originalRecord);
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.disableCourseId = (self.record.courseId && self.record.courseId != null) ? true : false;
             self.convertDate(self.record);
             self.loadAttachmentsAndMemoText();
         } );
@@ -521,6 +525,7 @@ class TmClassController extends TmClassSchedulingController {
                 this.record.whoModified = this.domain.originalRecord.whoModified;
                 // this.classPurpose = "";
                 // this.instructorComments = "";
+                this.disableCourseId = false;
             }
         });
     }

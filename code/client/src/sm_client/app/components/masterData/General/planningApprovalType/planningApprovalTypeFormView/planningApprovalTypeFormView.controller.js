@@ -1,4 +1,4 @@
-// LINT_TAG E320B072D8E858E3DDB88CF0729A5A49B249A5308D4923B8DD874E862FAAA025
+// LINT_TAG 246C6C49732088319185316F9B70FA0C9273491EA0184CDB5CB95BEC5FB4F70B
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -277,7 +277,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                         }
                         if (!self.readOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
-                        }                        
+                        }
                     };
                     col.editCellTemplate = (container, options) => {
                         $('<div>')
@@ -336,6 +336,12 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         // gridConfig.onRowUpdating = (e) => {
         //     e.cancel = self.saveAprovalRecord(e.data);
         // };
+
+        gridConfig.onEditingStart = (e) => {
+            if (this.domain.screenIsViewOnly || !this.record || !this.record.businessUnit || this.record.businessUnit != this.userData.businessUnit) {
+                e.cancel = true;
+            }
+        },
 
         gridConfig.onRowInserted = (e) => {
             //self.saveAprovalRecord(e.data);
