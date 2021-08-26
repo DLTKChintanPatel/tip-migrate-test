@@ -1,4 +1,4 @@
-// LINT_TAG 2BC9C5C0B167A4A25F90C352E14BC9998B8CCFBE68838DECFB5D2E1143A9F507
+// LINT_TAG 1B578FFFCB17B2938440358C540B729A9051387CC68A5C902544C9A7999B43FB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -10,7 +10,9 @@ import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.GSamplePlanMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.RiParameterMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
@@ -238,6 +240,24 @@ public class RiParameterMigrationService extends BaseMigrationService {
         riSetup.setApprovalGroup(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), riSetup.getApprovalGroup(), importTracker));
         riSetup.setSkipLotEmailTo(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), riSetup.getSkipLotEmailTo(), importTracker));
 
+        riSetup.setInitMinorSampLvl1916(validateImportedRecord(importTracker.getRecordMapForImport().getgSampleLevelMap(), riSetup.getInitMinorSampLvl1916(), riSetup.getInitMajorSampLvl1916()));
+        riSetup.setInitMajorSampLvl1916(validateImportedRecord(importTracker.getRecordMapForImport().getgSampleLevelMap(), riSetup.getInitMajorSampLvl1916(), riSetup.getInitMajorSampLvl1916()));
+        riSetup.setInspLevelDflt(validateImportedRecord(importTracker.getRecordMapForImport().getgSampleLevelMap(), riSetup.getInspLevelDflt(), riSetup.getInspLevelDflt()));
+        riSetup.setRiDfltInspLevel(validateImportedRecord(importTracker.getRecordMapForImport().getgSampleLevelMap(), riSetup.getRiDfltInspLevel(), riSetup.getRiDfltInspLevel()));
+
+        RecordAndStatus<GSamplePlanMigrationDTO> recordAndStatusSampleDflt = importTracker.getRecordMapForImport().getgSamplePlanMap().get(riSetup.getSampMthdDflt());
+        if (!isRecordStatusPassed(recordAndStatusSampleDflt)) {
+            riSetup.setSampMthdDflt(null);
+            riSetup.setAqlDflt(null);
+        }
+        RecordAndStatus<GSamplePlanMigrationDTO> recordAndStatusAsSampleDflt = importTracker.getRecordMapForImport().getgSamplePlanMap().get(riSetup.getAsSampMthdDflt());
+        if (!isRecordStatusPassed(recordAndStatusAsSampleDflt)) {
+            riSetup.setAsSampMthdDflt(null);
+            riSetup.setAsAqlDflt(null);
+        }
+
+        riSetup.setDfltCritStatus(validateImportedRecord(importTracker.getRecordMapForImport().getgOperationStatusMap(), riSetup.getDfltCritStatus(), riSetup.getDfltCritStatus()));
+        riSetup.setRiInitAutoLevel(validateImportedRecord(importTracker.getRecordMapForImport().getgAutoLevelMap(), riSetup.getRiInitAutoLevel(), riSetup.getRiInitAutoLevel()));
 
         BusinessUnitOnlyRequestDTO request = new BusinessUnitOnlyRequestDTO();
         request.setBusinessUnit(userInfo.getBusinessUnit());

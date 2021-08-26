@@ -1,4 +1,4 @@
-// LINT_TAG 41B1F085704658D8D14ECAE83AFCEBE404D4324C83D9CEF74C7893D8B7EF7AFE
+// LINT_TAG FE27ADCA5F70CD2436FACCEA677AED682DF39CF417F78CEA57EBF354EE2B213C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -139,6 +139,13 @@ public class TcmParameterMigrationService extends BaseMigrationService {
         tcmSetup.setCommentsMtsn(memoService.saveMemoHtml("TCM", userInfo.getBusinessUnit(), tcmSetupDTO.getCommentText(), 0L));
         tcmSetup.setCommentsAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, tcmSetup.getCommentsAttachmentGrp(),
                 "TCM", tcmSetup.getBusinessUnit(), userInfo.getBusinessUnit()));
+
+
+        tcmSetup.setMatlOverConsNotifTemplate(validateImportedRecord(importTracker.getRecordMapForImport().getNotificationTemplateMap(),
+                NotificationTemplateMigrationService.getKey(tcmSetup.getMatlOverConsNotifTemplate(), "TCM"),
+                tcmSetup.getMatlOverConsNotifTemplate()));
+        tcmSetup.setStockRoom(validateImportedRecord(importTracker.getRecordMapForImport().getGtStockRoomMap(), tcmSetup.getStockRoom(), tcmSetup.getStockRoom()));
+        tcmSetup.setGtype(validateImportedRecord(importTracker.getRecordMapForImport().getGtTypeMap(), tcmSetup.getGtype(), tcmSetup.getGtype()));
 
         tcmSetup.setBusinessUnit(userInfo.getBusinessUnit());
         tcmSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());

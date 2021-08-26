@@ -1,4 +1,4 @@
-// LINT_TAG 5339C296A5C23372B49042F1AAEA6D342103ACC305D16BAEDA0045DE7D6F959A
+// LINT_TAG DC77A2B1666959CC4A1F1FA8E16E42612D56B124558D83FE6BE14683CB4B0FB6
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.IpSetupDAO;
@@ -6,7 +6,9 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
+import com.tiptech.tipqaservices.dto.migration.GSamplePlanMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.IpGlobalParamsSetupService;
@@ -171,6 +173,18 @@ public class IpParameterMigrationService extends BaseMigrationService {
         ipSetup.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, ipSetup.getAttachmentGrp(), moduleType, ipSetup.getBusinessUnit(), userInfo.getBusinessUnit()));
         ipSetup.setApprovalGroup(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), ipSetup.getApprovalGroup(), importTracker));
 
+        ipSetup.setInspLevelDflt(validateImportedRecord(importTracker.getRecordMapForImport().getgSampleLevelMap(), ipSetup.getInspLevelDflt(), ipSetup.getInspLevelDflt()));
+        ipSetup.setIpDfltInspLevel(validateImportedRecord(importTracker.getRecordMapForImport().getgSampleLevelMap(), ipSetup.getIpDfltInspLevel(), ipSetup.getIpDfltInspLevel()));
+
+        RecordAndStatus<GSamplePlanMigrationDTO> recordAndStatusSampleDflt = importTracker.getRecordMapForImport().getgSamplePlanMap().get(ipSetup.getSampMthdDflt());
+        if (!isRecordStatusPassed(recordAndStatusSampleDflt)) {
+            ipSetup.setSampMthdDflt(null);
+            ipSetup.setAqlDflt(null);
+        }
+
+        ipSetup.setIpInitAutoLevel(validateImportedRecord(importTracker.getRecordMapForImport().getgAutoLevelMap(), ipSetup.getIpInitAutoLevel(), ipSetup.getIpInitAutoLevel()));
+        ipSetup.setDfltClassification(validateImportedRecord(importTracker.getRecordMapForImport().getClassCodeMap(), ipSetup.getDfltClassification(), ipSetup.getDfltClassification()));
+        
         IpSetup ipSetupCurr = ipSetupDAO.getIpSetupObject(userInfo.getBusinessUnit());
         copyProperties(ipSetup, ipSetupCurr, getIpSetupIgnoreProperties());
 
