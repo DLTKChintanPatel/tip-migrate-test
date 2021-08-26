@@ -1,4 +1,4 @@
-// LINT_TAG 10DB3ECB768FE3497DFC72FF438AA1B9A61D8354766643EB5B6257BEC9B69F6C
+// LINT_TAG 10173E67BFBF7444C85991795E14A6BD7D9B1589E599C2809CFA882962DD642F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4436,7 +4436,8 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     public boolean saveOrUpdateCaTaskPlanTemplate(CaTaskPlanTemplateUpper caTaskPlanTemplateUpper) {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (caTaskPlanTemplateUpper.getTemplateUlsn() == 0) {
@@ -4456,13 +4457,16 @@ public class CorrectiveActionDAO extends BaseDAO {
                 session.saveOrUpdate(caTaskPlanTemplateLower);
             }
             tx.commit();
-            session.close();
         } catch (Throwable e) {
             if (tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

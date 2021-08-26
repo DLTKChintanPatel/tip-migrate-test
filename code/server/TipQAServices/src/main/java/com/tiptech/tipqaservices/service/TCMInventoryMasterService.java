@@ -1,4 +1,4 @@
-// LINT_TAG 441A26B16A4F5BD5A95708E4C09FE9039216EB3FCB78B403E412BB7956129708
+// LINT_TAG B650D7CD0E9A2E5BB2F787EC95C82B36C3BF3289D38C229D14C99002FFD49EBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1517,7 +1517,8 @@ public class TCMInventoryMasterService {
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
                 .add(" AND TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
         MaterialInfoResponseDTO response = new MaterialInfoResponseDTO();
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             NativeQuery query = session.createNativeQuery(sql.toString());
 
             query.setParameter("transactionId", transactionId);
@@ -1526,6 +1527,10 @@ public class TCMInventoryMasterService {
 
             Object[] rawQResult = (Object[]) query.getSingleResult();
             response = new MaterialInfoResponseDTO(rawQResult);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return response;
     }

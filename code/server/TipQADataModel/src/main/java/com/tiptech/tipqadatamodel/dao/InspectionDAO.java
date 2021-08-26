@@ -1,4 +1,4 @@
-// LINT_TAG 25107AA04F26CFB38A7A1F82F5378F6C75CC93A8B0531EE35B203E1A12C4D0E9
+// LINT_TAG DFD0C33954725CA2B7A522A62569522B74D01D16149FDD029F8BD0641D47F117
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -201,8 +201,8 @@ public class InspectionDAO extends BaseDAO {
     
     public void saveIpResult ( IpResult ipResult ) {
         Transaction tx = null;
-        
-        try (Session session = sessionFactory.openSession();) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
 
@@ -214,6 +214,10 @@ public class InspectionDAO extends BaseDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
     }
 
