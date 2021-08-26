@@ -1,4 +1,4 @@
-// LINT_TAG E1CAE57D9451A04EA995C25A82AAC8A884E9B780DC95275804936F373EC1D3BF
+// LINT_TAG F9FDFC9120C22A7F8416CAB1664A4F998B88922ABC7EE4111A380CB12DA0E55D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -67,7 +67,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<Long> elementPks, String moduleType, List<String> businessUnitList) throws SQLException {
-        Set<Long> filteredElementPks = elementPks.stream().filter(pk -> !exportTracker.getCustomElementPkSet().contains(pk)).collect(Collectors.toSet());
+        Set<Long> filteredElementPks = elementPks.stream().filter(pk -> !exportTracker.getCustomElementPkSet().contains(pk) && !isNull(pk)).collect(Collectors.toSet());
         if (!filteredElementPks.isEmpty()) {
             try {
                 List<GUiElements> elementsList = customElementDAO.getAllElementsByPk(new ArrayList<>(filteredElementPks));

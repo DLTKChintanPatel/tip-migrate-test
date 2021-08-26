@@ -1,4 +1,4 @@
-// LINT_TAG D7E63416D270F87D2B824CC75B2C7079AC5D437D2CF6A167CAC2910F0F00255E
+// LINT_TAG 3E05F11EFBF157A58043075C27229D19E0FA0BBE59159D4B15B8B7BADD0337EE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GClassCodeExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GClassCodeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> classCodes, List<String> businessUnitList) {
-        Set<String> newClassCodes = classCodes.stream().filter(item -> !exportTracker.getClassCodeSet().contains(item) && !isNull(item)).collect(Collectors.toSet());
+        Set<String> newClassCodes = classCodes.stream().filter(item -> !exportTracker.getClassCodeSet().contains(item) && !StringHelper.isNullorEmpty(item)).collect(Collectors.toSet());
         if (!newClassCodes.isEmpty()) {
             try {
                 List<GClassCode> gClassCodeList = gClassCodeDAO.getClassCodeList(new ArrayList<>(newClassCodes), businessUnitList);
