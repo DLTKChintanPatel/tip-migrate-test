@@ -1,4 +1,4 @@
-// LINT_TAG D57F444A63A03258342E4612BA50793BDFE0597EEDC41A14674A1B12CA2995E3
+// LINT_TAG D5F05013117FF84841126135D1B5AEE47E06227E82076B982C5F24A7F21857D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11648,7 +11648,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.customDataCalcGridData[id][item].measure = eval(currentFormula);
             }
         }
-        getGridInstance(this.customDataCalcGridContainer + id).refresh();
+        //getGridInstance(this.customDataCalcGridContainer + id).refresh();
     }
 
     validateCustomDataCalculationSegment(completeAll) {
