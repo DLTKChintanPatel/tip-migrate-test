@@ -1,4 +1,4 @@
-// LINT_TAG 6A83657A444E03DD1BD23E2B849CC101E0C94D5932E996632F39CB6EEBCD41AB
+// LINT_TAG 434CC129CDE542239D469256338BD26D8E5C06E57E0DFC9CEFDB2C3247DBBFC6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -61,7 +61,7 @@ class DetectionControlFindFormController {
         this.detectionControlListGridData = [];
         let params = {
             "detectionControl": this.findForm.detectionControl,
-            "RStatus":          'A',
+            "rStatus":          'A',
             "businessUnit":     this.userData.businessUnit
         };
         this.dataService.getDetectionControlList( params ).then( data =>{

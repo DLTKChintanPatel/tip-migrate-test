@@ -10,7 +10,7 @@ class PotentialAreasOfImpactListService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'potentialAreasOfImpact',
+                "dataField": 'potAreaOfImpactName',
                 "caption":   lang.POTENTIAL_AREAS_OF_IMPACT
             },
             {

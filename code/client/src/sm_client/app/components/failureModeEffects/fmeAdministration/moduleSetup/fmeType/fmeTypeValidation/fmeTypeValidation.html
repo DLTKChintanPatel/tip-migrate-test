@@ -27,7 +27,7 @@
                                 <label>{{vm.vari[0].DETECTION_CONTROL}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.detectionControlVal" ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.detectionControlVal" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                     ng-options="item.id as item.name for item in vm.validationTypes">
                                 </select>
                             </div>
@@ -37,7 +37,7 @@
                                 <label>{{vm.vari[0].FAILURE_MODE}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.failureModeVal" ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.failureModeVal" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                     ng-options="item.id as item.name for item in vm.validationTypes">
                                 </select>
                             </div>
@@ -47,7 +47,7 @@
                                 <label>{{vm.vari[0].PREVENTION_CONTROL}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.preventionControlVal" ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly"
+                                <select class="form-control" ng-model="vm.domain.currentSelectedRecord.preventionControlVal" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                     ng-options="item.id as item.name for item in vm.validationTypes">
                                 </select>
                             </div>

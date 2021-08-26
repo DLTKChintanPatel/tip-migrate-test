@@ -1,4 +1,4 @@
-// LINT_TAG BC0A649F1CAFA1E1D40E7A9EB45B8E88F6222003882BF420AB155BB98F7B2E45
+// LINT_TAG F373AC306402BC698A7E33F83BE5557377B0971FDC62BC82967BA0205B9ED2D4
 'use strict';
 
 import $log from 'hlog';
@@ -174,8 +174,8 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
-                    self.selectedRecordIndex = self.gridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                    self.selectedRelationIndex = self.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
                 }
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             } else {
@@ -294,6 +294,7 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
                             this.timeout(() => {
                                 let dataGrid = getGridInstance(this.gridContainer);
                                 dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "fmeRptType"));
+                                dataGrid.editCell(this.selectedRelationIndex, 'fmeRptType');
                             }, 100);
                         });
                     }
@@ -314,9 +315,9 @@ class FmeTypeRelProcessReportController extends FmeTypeController {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(this.gridContainer);
                     dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "fmeRptType"));
+                    dataGrid.editCell(this.selectedRelationIndex, 'fmeRptType');
                 }, 0);
             });
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

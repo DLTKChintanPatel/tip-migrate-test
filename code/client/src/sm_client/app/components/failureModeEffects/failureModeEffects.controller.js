@@ -1,4 +1,4 @@
-// LINT_TAG 5AD89B73BDC1F18C04525675B50E9E9B7C90667B2E27CEE0F800610843E6D97F
+// LINT_TAG EC63C0A5DA5F2D51F8BB4AFFA917210EA6FA0EE01575E69992ED6C2EC90CFAD6
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -200,6 +200,7 @@ class FailureModeEffectsController extends ComponentController {
         if (this.isNullOrEmpty(this.fmeTypeSelect)) {
             return;
         }
+        angular.element('#fmeTypeSelectId').modal('hide');
         let fmeType = this.fmeTypeSelect;
         let fmeData = this.getEmptyFmeData();
         fmeData.fmeRecord = this.getNewFmeRecord(fmeType);
@@ -438,7 +439,8 @@ class FailureModeEffectsController extends ComponentController {
     prepParamsForReport() {
         let params = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'reportBusinessUnit': this.fmeProcessReport.businessUnit,
+            'businessUnit':       this.userData.businessUnit
         };
         if (this.processReport.reportOption == "selectedCurFme") {
             params.fmesnList = [];

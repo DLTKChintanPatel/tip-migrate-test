@@ -65,7 +65,7 @@ class RskProcessingController extends RiskManagementController {
             this.setScreenViewOnly();
         });
 
-        $scope.$on(this.BROADCAST_MESSAGES.SAVE_APQ, () => {
+        $scope.$on(this.BROADCAST_MESSAGES.SAVE_RSK, () => {
             this.saveData();
         });
 
@@ -532,8 +532,8 @@ class RskProcessingController extends RiskManagementController {
 
     getRemoveableFieldsFromAdminDrawer() {
         return {
-            'dueDate':             'standardView',
-            'category':            'standardView',
+            'dueDate':  'standardView',
+            'category': 'standardView',
             //   'riskAssessmentLevel': 'riskAssessmentView'
         };
     }
