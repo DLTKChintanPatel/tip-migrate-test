@@ -1,4 +1,4 @@
-// LINT_TAG AB3E902B77CD85DF1EC0196EC41018197E8CAC622C0AF43934E46ED3C5D8BD4D
+// LINT_TAG 2BC9C5C0B167A4A25F90C352E14BC9998B8CCFBE68838DECFB5D2E1143A9F507
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -155,7 +155,6 @@ public class RiParameterMigrationService extends BaseMigrationService {
         gOperationStatusMigrationService.exportBatch(resultantMigrationDTO, exportTracker, operationStatuses, businessUnitList);
 
         autoLevels.add(riSetup.getRiInitAutoLevel());
-        autoLevels.add(riSetup.getZ14InitSampLvl());
         gAutoLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, autoLevels, businessUnitList);
 
         approvalGroups.add(riSetup.getApprovalGroup());

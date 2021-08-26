@@ -1,4 +1,4 @@
-// LINT_TAG E42AAB10CBDB28588F86162807A8EBA3125E8E33D0718A49DFE8AA616440B132
+// LINT_TAG 5339C296A5C23372B49042F1AAEA6D342103ACC305D16BAEDA0045DE7D6F959A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.IpSetupDAO;
@@ -110,9 +110,6 @@ public class IpParameterMigrationService extends BaseMigrationService {
         gSamplePlanMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, samplePlans, businessUnitList);
 
         autoLevels.add(ipSetup.getIpInitAutoLevel());
-        autoLevels.add(ipSetup.getZ14InitSampLvl());
-        autoLevels.add(ipSetup.getInitMinorSampLvl1916());
-        autoLevels.add(ipSetup.getInitMajorSampLvl1916());
         gAutoLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, autoLevels, businessUnitList);
 
         classCodes.add(ipSetup.getDfltClassification());
