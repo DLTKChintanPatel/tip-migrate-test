@@ -243,9 +243,6 @@ public class DatabaseConnection {
 
     public static void runSQLFile(ConnectionSettings connectionSettings, 
             String serverName, File file) throws Exception {
-        if(!(file.getName().equals("m210824a.sql") || file.getName().equals("m210824b.sql"))) {
-            return;
-        }
         String severTimeZoneId = TimeZone.getDefault().getID();
         ProcessBuilder processBuilder = new ProcessBuilder();
         String sqlCommand;
@@ -271,7 +268,7 @@ public class DatabaseConnection {
             String s = null;
 
             if(!isMsSQL){
-                if (file.getName().equals("o210824b.sql")) {
+                if (file.getName().equals("o210825b.sql")) {
                     CommandLineParameter commandLineParameter = new CommandLineParameter(
                             "timeZoneId",
                             "varchar2(35)",

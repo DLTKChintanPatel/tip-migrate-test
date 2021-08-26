@@ -2,20 +2,17 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/24/2021
+       date: 08/25/2021
    versions: 10.0.0.16
       issue: TWJ-4543
-       desc: Added server timezoneId for all existing business Unit
+       desc: Add new Business Unit Extension table And added new column to G_INTERFACE_PROFILE table 
+	   to support timezone feature
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-DECLARE @cnt int
-DECLARE @BusinessUnitCursor CURSOR;
-DECLARE @BusinessUnit NVARCHAR(3);
-DECLARE @BusinessUnitRev numeric(10,0);
-DECLARE @BusinessUnitPk numeric(10,0);
-select @filename = 'm210824b'
+DECLARE @ex int
+select @filename = 'm210825a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -29,17 +26,23 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
+	set @ex = dbo.tableExists('G_BUSINESS_UNIT_EXT');
+	if @ex < 1
+	begin
+		CREATE TABLE G_BUSINESS_UNIT_EXT (
+			G_BUSINESS_UNIT_PK numeric(10,0) NOT NULL,
+			BUSINESS_UNIT nvarchar(3)  NOT NULL,
+			BUSINESS_UNIT_REV numeric(10,0) NOT NULL,
+			TIME_ZONE_ID nvarchar(35)  DEFAULT 'UTC' NOT NULL
+		);
+	end;
 	
-	SET @BusinessUnitCursor = CURSOR FOR SELECT BUSINESS_UNIT, BUSINESS_UNIT_REV, G_BUSINESS_UNIT_PK FROM G_BUSINESS_UNIT;
-	OPEN @BusinessUnitCursor 
-	FETCH NEXT FROM @BusinessUnitCursor INTO @BusinessUnit, @BusinessUnitRev, @BusinessUnitPk
-	WHILE @@FETCH_STATUS = 0
-	BEGIN
-		INSERT INTO G_BUSINESS_UNIT_EXT VALUES(@BusinessUnitPK, @BusinessUnit, @BusinessUnitRev, '$(timeZoneId)');
-		FETCH NEXT FROM @BusinessUnitCursor INTO @BusinessUnit, @BusinessUnitRev, @BusinessUnitPk
-	END;
-	CLOSE @BusinessUnitCursor ;
-	DEALLOCATE @BusinessUnitCursor;
+	set @ex = dbo.columnExists('G_INTERFACE_PROFILE', 'TIME_ZONE_ID');
+	if @ex < 1
+	begin
+		ALTER TABLE G_INTERFACE_PROFILE ADD TIME_ZONE_ID nvarchar(35) DEFAULT 'UTC' WITH VALUES NOT NULL;
+	end;
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

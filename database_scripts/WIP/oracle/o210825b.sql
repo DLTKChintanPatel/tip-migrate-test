@@ -2,24 +2,22 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/24/2021
+       date: 08/25/2021
    versions: 10.0.0.16
       issue: TWJ-4543
-       desc: Add new Business Unit Extension table And added new column to G_INTERFACE_PROFILE table 
-	   to support timezone feature
+       desc: Populate all exiting BusinessUnit with server timezoneId
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  object_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(object_exists, -955);
   
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
- 
+  BusinessUnit varchar2(3 char);
+  BusinessUnitPK NUMBER(10,0);
+  BusinessUnitRev NUMBER(10,0); 
+  CURSOR business_unit_cursor is SELECT BUSINESS_UNIT, BUSINESS_UNIT_REV, G_BUSINESS_UNIT_PK FROM G_BUSINESS_UNIT;
 BEGIN
-  filename := 'm210824a';
+  filename := 'o210825b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -33,26 +31,17 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		
-      BEGIN
-	  Execute Immediate
-		  'CREATE TABLE G_BUSINESS_UNIT_EXT (
-			G_BUSINESS_UNIT_PK NUMBER(10,0) NOT NULL,
-			BUSINESS_UNIT VARCHAR2(3 CHAR)  NOT NULL,
-			BUSINESS_UNIT_REV NUMBER(10,0) NOT NULL,
-			TIME_ZONE_ID VARCHAR2(35 CHAR)  DEFAULT ''UTC'' NOT NULL
-		  )';
-	  EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
-	  END;
 	  
 	  BEGIN
-		Execute Immediate 'ALTER TABLE G_INTERFACE_PROFILE ADD TIME_ZONE_ID nvarchar(35) DEFAULT ''UTC'' NOT NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
+		OPEN business_unit_cursor; 
+		LOOP	
+			FETCH business_unit_cursor into BusinessUnit, BusinessUnitRev, BusinessUnitPK; 
+			EXIT WHEN business_unit_cursor%notfound;	
+			INSERT INTO G_BUSINESS_UNIT_EXT VALUES(BusinessUnitPK, BusinessUnit, BusinessUnitRev, :timeZoneId);
+		END LOOP;
+		CLOSE business_unit_cursor; 
 	  END;
-	  
+      
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
