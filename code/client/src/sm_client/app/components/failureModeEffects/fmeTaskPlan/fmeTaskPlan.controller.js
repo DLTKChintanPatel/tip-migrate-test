@@ -1,4 +1,4 @@
-// LINT_TAG 9D71848E11FA73250E807DD4EE60A34FD67CB6D2F8C3CB8BF3DF3FD6C91ED28F
+// LINT_TAG 5D9DF8E981F842F29DF115BDCED2B6B5D820FDB1C0708ED5C1328419C165F52
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -346,26 +346,25 @@ class FmeTaskPlanController extends FailureModeEffectsController {
 
     // Open FME Task Plan records for CA selection modal
     openFmeTaskPlanRecordsForCaModal () {
-        this.fmeTaskPlanRecordsForCaList = this.fmeTaskPlanGridData.filter(record => !record.dateCompleted && record.caRequired == 'T' && !record.canumber);
-        if (this.fmeTaskPlanRecordsForCaList.length > 1) {
-            this.enableFmeTaskPlanRecordsForCaOk = true;
-            angular.element('#fmeTaskPlanRecordsForCa').modal('show');
-            getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).selectRows(this.fmeTaskPlanRecordsForCaList, false);
-        } else if (this.fmeTaskPlanRecordsForCaList.length) {
-            this.continueCaCreation(this.fmeTaskPlanRecordsForCaList);
-        } else {
-            this.showMessageBox('THERE_ARE_NO_TASK_PLAN_RECORDS_WHERE_CA_REQUIRED_IS_CHECKED_BUT_NO_CA_IS_REFERENCED', this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
+        let dataGrid = getGridInstance(this.fmeTaskPlanGridContainer);
+        dataGrid.saveEditData().then(() => {
+            this.saveTaskPlans().then(() => {
+                this.fmeTaskPlanRecordsForCaList = this.fmeTaskPlanGridData.filter(record => !record.dateCompleted && record.caRequired == 'T' && !record.canumber);
+                if (this.fmeTaskPlanRecordsForCaList.length > 1) {
+                    this.enableFmeTaskPlanRecordsForCaOk = true;
+                    angular.element('#fmeTaskPlanRecordsForCa').modal('show');
+                    getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).selectRows(this.fmeTaskPlanRecordsForCaList, false);
+                } else if (this.fmeTaskPlanRecordsForCaList.length) {
+                    this.createCa(this.fmeTaskPlanRecordsForCaList);
+                } else {
+                    this.showMessageBox('THERE_ARE_NO_TASK_PLAN_RECORDS_WHERE_CA_REQUIRED_IS_CHECKED_BUT_NO_CA_IS_REFERENCED', this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        });
     }
 
     selectTaskPlanRecordsForCa () {
-        this.continueCaCreation(getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).getSelectedRowsData());
-    }
-
-    continueCaCreation (rows) {
-        this.saveTaskPlans().then(success => {
-            this.createCa(rows);
-        });
+        this.createCa(getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).getSelectedRowsData());
     }
 
     createLinkedCaCallback(caRecord, selectedLetters) {
