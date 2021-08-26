@@ -1,4 +1,4 @@
-// LINT_TAG 909F466A2EDBF6E779E5354AE55FDB1C29C3E9D438807FF6F0D98A5C5D150DD2
+// LINT_TAG 337BC2D7C3D3ADE04EA1BEC25F329F86E1E6FBAE922FB86431FEB4C99AFE99CF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GSamplePlansExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.GAqlSampleMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GSamplePlanMigrationDTO;
@@ -52,7 +53,7 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> samplePlanList, List<String> businessUnitList) {
-        samplePlanList = samplePlanList.stream().filter(samplePlan -> !exportTracker.getgSamplePlanSet().contains(samplePlan) && !isNull(samplePlan)).collect(Collectors.toSet());
+        samplePlanList = samplePlanList.stream().filter(samplePlan -> !exportTracker.getgSamplePlanSet().contains(samplePlan) && !StringHelper.isNullorEmpty(samplePlan)).collect(Collectors.toSet());
         if (!samplePlanList.isEmpty()) {
             try {
                 // GSamplePlan

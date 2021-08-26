@@ -1,9 +1,10 @@
-// LINT_TAG 83248C50B0AFED23B2B27FD25DDF190E8F95FFE2CDB823DF86FDAC47BE98E2B2
+// LINT_TAG 516311B7134A0F82E1275840E88FAF455A488C0F6B237D25C9C0D9EE7EA18CC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -34,7 +35,7 @@ public class GtStockRoomMigrationService extends BaseMigrationService {
     private UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> stockRooms, List<String> businessUnitList) {
-        Set<String> filteredStockRooms = stockRooms.stream().filter(stockRoom -> !exportTracker.getStockRoomSet().contains(stockRoom) && !isNull(stockRoom)).collect(Collectors.toSet());
+        Set<String> filteredStockRooms = stockRooms.stream().filter(stockRoom -> !exportTracker.getStockRoomSet().contains(stockRoom) && !StringHelper.isNullorEmpty(stockRoom)).collect(Collectors.toSet());
         if (!filteredStockRooms.isEmpty()) {
             try {
                 List<GtStockRoom> gtStockRoomList = gtStockRoomDAO.getGtStockRoomList(new ArrayList<>(filteredStockRooms), businessUnitList, null);
