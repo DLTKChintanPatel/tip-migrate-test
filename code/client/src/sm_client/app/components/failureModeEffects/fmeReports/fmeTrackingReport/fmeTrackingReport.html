@@ -36,12 +36,12 @@
                                             <label class="wrap-lablel"
                                                 ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
                                             <input type="date" class="form-control"
-                                                ng-model="vm.record.dateCreatedFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')" />
+                                                ng-model="vm.record.dateCreatedFrom" max="9999-12-31" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')" />
                                         </div>
                                         <div class="col-md-6">
                                             <label class="wrap-lablel"
                                                 ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')" />
+                                            <input type="date" class="form-control" max="9999-12-31" ng-model="vm.record.dateCreatedTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')" />
                                         </div>
                                     </div>
                                 </fieldset>
@@ -159,12 +159,12 @@
                                         <div class="col-md-6">
                                             <label class="wrap-lablel"
                                                 ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.record.dateDueFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')" /> 
+                                            <input type="date" class="form-control" max="9999-12-31" ng-model="vm.record.dateDueFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')" /> 
                                         </div>
                                         <div class="col-md-6">
                                             <label class="wrap-lablel"
                                                 ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.record.dateDueTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')" />
+                                            <input type="date" class="form-control" max="9999-12-31" ng-model="vm.record.dateDueTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')" />
                                         </div>
                                     </div>
                                 </fieldset>
