@@ -1,4 +1,4 @@
-// LINT_TAG 9041C1DD0FA700B05B11D638325776821B260B356802DDFFD30439262C26CE2
+// LINT_TAG 5644B943852A4C3BAC63ADBEBE3F95F40095BA03471C3CADB05FEB97E6F71362
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,13 @@ public class GtCommToCritRequestDTO extends BaseRequestDTO{
      private String businessUnit;
      private boolean isNew;
      private boolean isDeleting;
+
+    public GtCommToCritRequestDTO() {
+    }
+
+    public GtCommToCritRequestDTO(String critCode) {
+        this.critCode = critCode;
+    }
 
     public boolean isIsDeleting() {
         return isDeleting;

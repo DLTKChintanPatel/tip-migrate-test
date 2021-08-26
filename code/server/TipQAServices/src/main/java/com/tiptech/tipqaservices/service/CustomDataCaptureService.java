@@ -1,4 +1,4 @@
-// LINT_TAG 6FD4EA1A0B7098E2DF4EF69F96F7E13F3960DEC6DDD76F549BDA30616E205CFF
+// LINT_TAG C2AE6D6BA6E4BE2A815AA08E0FE0432EF3C181DDC4CA283F5D3468D3906E5BAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -652,7 +652,8 @@ public class CustomDataCaptureService {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
         
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             
@@ -785,6 +786,10 @@ public class CustomDataCaptureService {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         
         return response;
@@ -1114,6 +1119,16 @@ public class CustomDataCaptureService {
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
             List<NcCustomData> savedData = customElementDao.getNcCustomElementsData(request.getNcsn(), request.getNcLetter(), request.getNcLine(), request.getScreenName(), elementIdList, request.getBusinessUnit());
+            response.setCustomElementsData(savedData);
+        }
+        return response;
+    }
+
+    public NcCustomDataGetResponseDTO getNcCustomElementsAuditData(NcCustomDataGetRequestDTO request) throws SQLException{
+        NcCustomDataGetResponseDTO response = new NcCustomDataGetResponseDTO();
+        if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
+            List<Long> elementIdList = request.getElementId();
+            List<NcCustomData> savedData = customElementDao.getNcCustomElementDataListForAudit(request.getNcsn(), request.getNcLetter(), request.getNcLine(), request.getScreenName(), elementIdList, request.getBusinessUnit());
             response.setCustomElementsData(savedData);
         }
         return response;
@@ -2012,6 +2027,7 @@ public class CustomDataCaptureService {
             ncCustomData.setStartTime(elementData.getStartTime());
             ncCustomData.setEndTime(elementData.getEndTime());
             ncCustomData.setElapsedTime(elementData.getElapsedTime());
+            ncCustomData.setDocRevision(elementData.getDocRevision());
             //End-----------actual data attributes
             
             ncCustomData.setWhoModified(whoModified);

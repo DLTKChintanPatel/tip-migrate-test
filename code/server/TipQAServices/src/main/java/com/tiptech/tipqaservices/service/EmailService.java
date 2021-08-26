@@ -1,4 +1,4 @@
-// LINT_TAG 3960771CBBB9A1BBFC825BF1A3F39C13B0D7976041BAA61BC3E5FF22978DA3E9
+// LINT_TAG FBCA1ABAE2EF6DAFBB4C2913714342AD7F33734C9048172E2A1F00D1D86C8AFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,7 +248,7 @@ public class EmailService {
         
         if (canSendPrimaryEmail || canSendCCEmail) {
             //  Don't send emails to ourselves, we already know we processed the record
-            if (!whoResp.equals(loginId) && !"SPC".equalsIgnoreCase(module) && loginRecord != null && loginRecord.getEmail() != null) {   //NOPMD
+            if ((!whoResp.equals(loginId) || "SPC".equalsIgnoreCase(module)) && loginRecord != null && loginRecord.getEmail() != null) {   //NOPMD
                 writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn,
                         mtsn, canActivateParallelEmails, "", loginRecord.getEmail(), false, null, null,
                         "", false);
@@ -372,7 +372,7 @@ public class EmailService {
     private boolean canReceiveEmail(AcIds record, String moduleToEmail) {
         boolean canReceiveEmail = true;
         
-        if (!StringHelper.isNullorEmpty(moduleToEmail)) {
+        if (!StringHelper.isNullorEmpty(moduleToEmail) && !"SPC".equals(moduleToEmail)) {
             String propertyName = "receive" + moduleToEmail + "Email";
 
             canReceiveEmail = PropertyHelper.checkPropertyValueByName(record, propertyName, "T");
@@ -655,7 +655,8 @@ public class EmailService {
     public boolean writeEmailRecordForReports(ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForReports(session, reportResponse, req);
@@ -663,6 +664,10 @@ public class EmailService {
             session.close();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -722,7 +727,8 @@ public class EmailService {
     public boolean writeEmailRecordForSmLetterDistribution(ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForSmLetterDistribution(session, reportResponse, req);
@@ -730,6 +736,10 @@ public class EmailService {
             session.close();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }

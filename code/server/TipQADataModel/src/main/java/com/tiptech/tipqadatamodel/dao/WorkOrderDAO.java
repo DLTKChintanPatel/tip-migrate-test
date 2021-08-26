@@ -1,4 +1,4 @@
-// LINT_TAG 6193CB653388FECF2122DFBFDD191FD50ABE1029C5E9F4F3426A78FB9C4EAB8
+// LINT_TAG 26CD9E35670C4D18AC3C3EB360EB6F2442EAE9758FCAD0CAB1BA73D314971540
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -3051,7 +3051,14 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
 
-    public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit, List<String> businessUnitList, Long routeRev) {
+    public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit,
+                                                                                      List<String> businessUnitList, Long routeRev) {
+        return getWorkOrderOpStepRelationWithOperationPlan(workOrder, businessUnit, businessUnitList, routeRev, null);
+    }
+
+    public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit,
+                                                                               List<String> businessUnitList, Long routeRev,
+                                                                               List<String> launchExternalTypeList) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append(" SELECT * FROM ( ");
         sb.append(" SELECT DISTINCT ");
@@ -3125,6 +3132,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" GROUP BY GROUP_ID) \n ");
         sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
         sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
+        if (!isNull(launchExternalTypeList) && launchExternalTypeList.size() > 0) {
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE IN (:launchExternalTypeList))  \n ");
+        }
         sb.append(" ) WORK_ORDER_OPERATION_STEPS WHERE ROW_NO = 1 \n ");
         sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB ");
 
@@ -3138,6 +3148,9 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev == null ? 0L : routeRev);
+        if (!isNull(launchExternalTypeList) && launchExternalTypeList.size() > 0) {
+            query.setParameter("launchExternalTypeList", launchExternalTypeList);
+        }
         List<Object[]> queryResult = query.list();
 
         List<WoOpStepResultDTO> resultList = new ArrayList<>();

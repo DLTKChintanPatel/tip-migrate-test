@@ -1,37 +1,29 @@
-// LINT_TAG 61B392FF46E6D1D1ADD8660CB18DCD70A0442EC4488A9AC855DA46B1D8BBE1F0
+// LINT_TAG B89A58CE992F1D4F0772E901C79F7DA1C35A56C55D041230F5FAEBE4FA69DDFD
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
 
-import java.math.BigDecimal;
 
 public class RskTaskPlan extends DomainBase {
     private long rskTaskPlanPk;
     private long tpsn;
-    //    private long parentTpsn;
     private long rsksn;
     private String businessUnit;
     private String item;
-    private String functions;
-    private String requirements;
-    private String failureMode;
-    private String effects;
-    private Long severity;
-    private String klass;
-    private String causes;
-    private String preventionControl;
-    private Long occurrence;
-    private String detectionControl;
-    private Long detection;
+    private String risk;
+    private String ptAreasOfImp;
+    private String severity;
+    private String likelihood;
+    private String riskImpact;
+    private Long riskRatio;
     private String caRequired;
     private String caNumber;
-    private Long rpn;
     private String action;
-    private Long reEvalSeverity;
-    private Long reEvalOccurrence;
-    private Long reEvalDetection;
-    private Long reEvalRpn;
+    private String reEvalSeverity;
+    private String reEvalLikelihood;
+    private String reEvalRiskImpact;
+    private Long reEvalRiskRatio;
     private String taskComplete;
     private Date dateCompleted;
     private String completedBy;
@@ -45,9 +37,17 @@ public class RskTaskPlan extends DomainBase {
     private Date nextEscDate;
     private String lastEscLoginid;
     private Date lastEscDate;
-    //    private long daysRequired;
     private Long taskSequence;
     private Long escsn;
+    private String owner;
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
 
     public long getRskTaskPlanPk() {
         return rskTaskPlanPk;
@@ -89,92 +89,52 @@ public class RskTaskPlan extends DomainBase {
         this.item = item;
     }
 
-    public String getFunctions() {
-        return functions;
+    public String getRisk() {
+        return risk;
     }
 
-    public void setFunctions(String functions) {
-        this.functions = functions;
+    public void setRisk(String risk) {
+        this.risk = risk;
     }
 
-    public String getRequirements() {
-        return requirements;
+    public String getPtAreasOfImp() {
+        return ptAreasOfImp;
     }
 
-    public void setRequirements(String requirements) {
-        this.requirements = requirements;
+    public void setPtAreasOfImp(String ptAreasOfImp) {
+        this.ptAreasOfImp = ptAreasOfImp;
     }
 
-    public String getFailureMode() {
-        return failureMode;
-    }
-
-    public void setFailureMode(String failureMode) {
-        this.failureMode = failureMode;
-    }
-
-    public String getEffects() {
-        return effects;
-    }
-
-    public void setEffects(String effects) {
-        this.effects = effects;
-    }
-
-    public Long getSeverity() {
+    public String getSeverity() {
         return severity;
     }
 
-    public void setSeverity(Long severity) {
+    public void setSeverity(String severity) {
         this.severity = severity;
     }
 
-    public String getKlass() {
-        return klass;
+    public String getLikelihood() {
+        return likelihood;
     }
 
-    public void setKlass(String klass) {
-        this.klass = klass;
+    public void setLikelihood(String likelihood) {
+        this.likelihood = likelihood;
     }
 
-    public String getCauses() {
-        return causes;
+    public String getRiskImpact() {
+        return riskImpact;
     }
 
-    public void setCauses(String causes) {
-        this.causes = causes;
+    public void setRiskImpact(String riskImpact) {
+        this.riskImpact = riskImpact;
     }
 
-    public String getPreventionControl() {
-        return preventionControl;
+    public Long getRiskRatio() {
+        return riskRatio;
     }
 
-    public void setPreventionControl(String preventionControl) {
-        this.preventionControl = preventionControl;
-    }
-
-    public Long getOccurrence() {
-        return occurrence;
-    }
-
-    public void setOccurrence(Long occurrence) {
-        this.occurrence = occurrence;
-    }
-
-    public String getDetectionControl() {
-        return detectionControl;
-    }
-
-    public void setDetectionControl(String detectionControl) {
-        this.detectionControl = detectionControl;
-    }
-
-    public Long getDetection() {
-        return detection;
-    }
-
-    public void setDetection(Long detection) {
-        this.detection = detection;
+    public void setRiskRatio(Long riskRatio) {
+        this.riskRatio = riskRatio;
     }
 
     public String getCaRequired() {
@@ -193,14 +153,6 @@ public class RskTaskPlan extends DomainBase {
         this.caNumber = caNumber;
     }
 
-    public Long getRpn() {
-        return rpn;
-    }
-
-    public void setRpn(Long rpn) {
-        this.rpn = rpn;
-    }
-
     public String getAction() {
         return action;
     }
@@ -209,36 +161,36 @@ public class RskTaskPlan extends DomainBase {
         this.action = action;
     }
 
-    public Long getReEvalSeverity() {
+    public String getReEvalSeverity() {
         return reEvalSeverity;
     }
 
-    public void setReEvalSeverity(Long reEvalSeverity) {
+    public void setReEvalSeverity(String reEvalSeverity) {
         this.reEvalSeverity = reEvalSeverity;
     }
 
-    public Long getReEvalOccurrence() {
-        return reEvalOccurrence;
+    public String getReEvalLikelihood() {
+        return reEvalLikelihood;
     }
 
-    public void setReEvalOccurrence(Long reEvalOccurrence) {
-        this.reEvalOccurrence = reEvalOccurrence;
+    public void setReEvalLikelihood(String reEvalLikelihood) {
+        this.reEvalLikelihood = reEvalLikelihood;
     }
 
-    public Long getReEvalDetection() {
-        return reEvalDetection;
+    public String getReEvalRiskImpact() {
+        return reEvalRiskImpact;
     }
 
-    public void setReEvalDetection(Long reEvalDetection) {
-        this.reEvalDetection = reEvalDetection;
+    public void setReEvalRiskImpact(String reEvalRiskImpact) {
+        this.reEvalRiskImpact = reEvalRiskImpact;
     }
 
-    public Long getReEvalRpn() {
-        return reEvalRpn;
+    public Long getReEvalRiskRatio() {
+        return reEvalRiskRatio;
     }
 
-    public void setReEvalRpn(Long reEvalRpn) {
-        this.reEvalRpn = reEvalRpn;
+    public void setReEvalRiskRatio(Long reEvalRiskRatio) {
+        this.reEvalRiskRatio = reEvalRiskRatio;
     }
 
     public String getTaskComplete() {

@@ -1,4 +1,4 @@
-// LINT_TAG 1D45E011322421A9834C2A7A755BE61945F4F88D49163A4FC31FB3ACF4233801
+// LINT_TAG 30B0A4F34DA7051AE9E446B95525125412656D8CCAD0545D037BD37BB9DF79E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2275,7 +2275,8 @@ public class ShopFloorService {
         int ssize = slist.size();
 
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             // get gCustomerParts
@@ -2365,6 +2366,10 @@ public class ShopFloorService {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -4429,7 +4434,8 @@ public class ShopFloorService {
         GetRouteOperationStepsForMassUpdateResponseDTO response = new GetRouteOperationStepsForMassUpdateResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response.setRouteOperationStepList(routeCodeDAO.getRouteOperationStepList(req.getRouteCode(),
-                req.getRouteRev(), req.getRouteNumber(), req.getRoutingSequenceId(), req.getBusinessUnit(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getMrpRouteRev(), req.getAlternate()));
+                req.getRouteRev(), req.getRouteNumber(), req.getRoutingSequenceId(), req.getBusinessUnit(), buList,
+                req.getPlanNumber(), req.getPlanRevision(), req.getMrpRouteRev(), req.getAlternate(), req.getLaunchExternalTypeList()));
         return response;
     }
 

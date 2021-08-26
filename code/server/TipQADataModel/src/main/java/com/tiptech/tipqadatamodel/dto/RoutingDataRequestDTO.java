@@ -1,10 +1,12 @@
-// LINT_TAG 4B5D8290176A08015E5D2B24AFA2A22558774F20C9427A76FC42F0195925ECA3
+// LINT_TAG A6A1FA00143D49AC018D4C7704EFFD371DD6906B46BC1F55F7B2261A888604B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.List;
 
 /**
  *
@@ -19,6 +21,7 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
     private long routingSequenceId;
     private long planNumber;
     private long planRevision;
+    private List<String> launchExternalTypeList;
 
     public long getPlanNumber() {
         return planNumber;
@@ -82,5 +85,13 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
 
     public void setMrpRouteRev(String mrpRouteRev) {
         this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public List<String> getLaunchExternalTypeList() {
+        return launchExternalTypeList;
+    }
+
+    public void setLaunchExternalTypeList(List<String> launchExternalTypeList) {
+        this.launchExternalTypeList = launchExternalTypeList;
     }
 }

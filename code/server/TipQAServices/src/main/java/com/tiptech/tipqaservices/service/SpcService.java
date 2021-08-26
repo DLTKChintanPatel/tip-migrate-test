@@ -1,4 +1,4 @@
-// LINT_TAG 828B4033DA5C929AE9989FEA72CF42C2E8F2F51695EF4D5128651EF8E0F8B48B
+// LINT_TAG 7AA44D408EB45420020D8517C40128D75B2CE94CE32A40CB19D1E5CF84A7AC1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,7 +71,6 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.StringJoiner;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -103,7 +102,7 @@ public class SpcService {
     private MemoService memoService;
 
     @Autowired
-    private EmailService emailService;
+    private NotificationTemplateService notificationTemplateService;
 
     @Autowired
     private UtilDAO utilDAO;
@@ -710,58 +709,58 @@ public class SpcService {
         List<String> events = new ArrayList<>();
         SpcWecoResult lastWecoResult = wecoResults.get(wecoResults.size() - 1);
         if ("T".equals(lastWecoResult.getXbar1OutsideZoneA())) {
-            events.add("A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT");
+            events.add("XBAR_WECO_1_OUTSIDE_ZONE_A");
         }
         if ("T".equals(lastWecoResult.getXbar2Of3SuccInZoneA())) {
-            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE");
+            events.add("XBAR_WECO_2_OF_3_SUCC_IN_ZONE_A");
         }
         if ("T".equals(lastWecoResult.getXbar4Of5SuccInZoneB())) {
-            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE");
+            events.add("XBAR_WECO_4_OF_5_SUCC_IN_ZONE_B");
         }
         if ("T".equals(lastWecoResult.getXbar8SuccInZoneC())) {
-            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND");
+            events.add("XBAR_WECO_8_SUCC_IN_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getXbar9SuccInZoneC())) {
-            events.add("NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND");
+            events.add("XBAR_WECO_9_SUCC_IN_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getXbar6ConsTrend())) {
-            events.add("SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN");
+            events.add("XBAR_WECO_6_CONS_TREND");
         }
         if ("T".equals(lastWecoResult.getXbar14ConsAlt())) {
-            events.add("FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN");
+            events.add("XBAR_WECO_14_CONS_ALT");
         }
         if ("T".equals(lastWecoResult.getXbar8ConsNotInZoneC())) {
-            events.add("MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C");
+            events.add("XBAR_WECO_8_CONS_NOT_IN_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getXbar15ConsInZoneC())) {
-            events.add("MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C");
+            events.add("XBAR_WECO_15_CONS_IN_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getRange1OutsideZoneA())) {
-            events.add("A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT");
+            events.add("RANGE_WECO_1_OUTSIDE_ZONE_A");
         }
         if ("T".equals(lastWecoResult.getRange2Of3SuccInZoneA())) {
-            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE");
+            events.add("RANGE_WECO_2_OF_3_SUCC_IN_ZONE_A");
         }
         if ("T".equals(lastWecoResult.getRange4Of5SuccInZoneB())) {
-            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE");
+            events.add("RANGE_WECO_4_OF_5_SUCC_IN_ZONE_B");
         }
         if ("T".equals(lastWecoResult.getRange8SuccInZoneC())) {
-            events.add("SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND");
+            events.add("RANGE_WECO_8_SUCC_IN_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getRange9SuccInZoneC())) {
-            events.add("NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND");
+            events.add("RANGE_WECO_9_SUCC_IN_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getRange6ConsTrend())) {
-            events.add("SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN");
+            events.add("RANGE_WECO_6_CONS_TREND");
         }
         if ("T".equals(lastWecoResult.getRange14ConsAlt())) {
-            events.add("FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN");
+            events.add("RANGE_WECO_14_CONS_ALT");
         }
         if ("T".equals(lastWecoResult.getRange8ConsNotInZoneC())) {
-            events.add("MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C");
+            events.add("RANGE_WECO_8_CONS_NOT_IN_ZONE_C");
         }
         if ("T".equals(lastWecoResult.getRange15ConsInZoneC())) {
-            events.add("MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C");
+            events.add("RANGE_WECO_15_CONS_IN_ZONE_C");
         }
         if (!events.isEmpty()) {
             if ("FROMRI".equals(session.getMachine()) && "T".equals(setup.getSendRiViolationEmail())) {
@@ -1071,15 +1070,10 @@ public class SpcService {
     }
 
     private void sendEmail(String recipient, List<String> events, SpcSession session, SpcCriteria criterion) {
-        StringJoiner eventJoiner = new StringJoiner("\n");
-        for (String event : events) {
-            eventJoiner.add(PropertyUtil.getString(event));
-        }
         String criterionInfo = !isNull(criterion.getCritCode()) ? criterion.getCritCode() : ((Long) criterion.getCritSn()).toString();
         try {
-            emailService.createEmailRecord(null, criterionInfo + " " + session.getSessionSn(), null, recipient, eventJoiner.toString(),
-                    userInfo.getLoginId(), criterion.getBusinessUnit(), "", new ArrayList<>(),
-                    "", 0, 0, null, null, null, null, false, false, "", "", "", null, null, null);
+            notificationTemplateService.writeEmailRecordForSpc(recipient, criterionInfo, session.getSessionSn(),
+                    userInfo.getLoginId(), events, criterion.getBusinessUnit());
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

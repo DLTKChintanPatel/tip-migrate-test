@@ -1,4 +1,4 @@
-// LINT_TAG BBBDDA2699922D89F7F8FB75139AE4AF3D5383548DFF8E621E7D15006EA53DC5
+// LINT_TAG 1405DF60D7E05DF078395A0E1A609FBE1D0D04424187B70AFC6C3ED900F7D9A8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -37,13 +37,18 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
     private String alwEditWorkOrder;
     private String alwEditApprType;
     private String allowClockOffOtherUser;
+    private String alwEditRouteInspStepOnly;
     
     public SfePwadmin() {
         super();
     }
 
-    public void update(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab, String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection, String shopFloorManufacturing,
-                       String shopFloorOther, String allowViewAllWorkOrderTime, String allowApprovalOverride, String alwEditWorkOrder, String alwEditApprType, String allowClockOffOtherUser) {
+    public void update(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd,
+                       String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab,
+                       String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection,
+                       String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime,
+                       String allowApprovalOverride, String alwEditWorkOrder, String alwEditApprType,
+                       String allowClockOffOtherUser, String alwEditRouteInspStepOnly) {
        this.sfePwadminPk = sfePwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
@@ -61,6 +66,7 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
        this.alwEditWorkOrder = alwEditWorkOrder;
        this.alwEditApprType = alwEditApprType;
        this.allowClockOffOtherUser = allowClockOffOtherUser;
+       this.alwEditRouteInspStepOnly = alwEditRouteInspStepOnly;
     }
 
     public String getAllowApprovalOverride() {
@@ -226,6 +232,14 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
 
     public void setAllowClockOffOtherUser(String allowClockOffOtherUser) {
         this.allowClockOffOtherUser = allowClockOffOtherUser;
+    }
+
+    public String getAlwEditRouteInspStepOnly() {
+        return alwEditRouteInspStepOnly;
+    }
+
+    public void setAlwEditRouteInspStepOnly(String alwEditRouteInspStepOnly) {
+        this.alwEditRouteInspStepOnly = alwEditRouteInspStepOnly;
     }
 
     @Override

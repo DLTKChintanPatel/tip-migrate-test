@@ -1,4 +1,4 @@
-// LINT_TAG 6F8A807BC64091D5A90B00328CAFFEE9015400D47A9FFBA4BC5AF441BBA6F2B1
+// LINT_TAG CFB4F01C65ED3F51116DFF2D4A9B07EBF58C4234129FD89BB793C21F2306BB13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
@@ -36,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.FmePwadmin;
+import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GSecToAmType;
@@ -45,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.GSecToCaType;
 import com.tiptech.tipqadatamodel.domain.GSecToChType;
 import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.domain.GSecToDmType;
+import com.tiptech.tipqadatamodel.domain.GSecToFmeType;
 import com.tiptech.tipqadatamodel.domain.GSecToNcType;
 import com.tiptech.tipqadatamodel.domain.GSecToRskType;
 import com.tiptech.tipqadatamodel.domain.GSecToSprType;
@@ -83,6 +86,9 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToFmeTypeRelDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToFmeTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToFmeTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToLoginIdListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToRskTypeRelDTO;
@@ -185,6 +191,9 @@ public class SecurityGroupService {
     @Autowired
     private RskTypeDAO rskTypeDAO;
 
+    @Autowired
+    private FmeTypeDAO fmeTypeDAO;
+
     @Transactional
     public GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(GetItemMasterUiConfigRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
@@ -274,7 +283,7 @@ public class SecurityGroupService {
         riPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", "T", businessUnit, "F", "T", "T", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F", "F", "F", "F", "T");
         snPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "T", "F", "T", "T", "T", "F", "F");
         spcPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F");
-        sfePwadmin.update(0, securityGroup, "F", "T", businessUnit, "T", "T", "F","F", "F", "F", "F", "F", "F", "F","F", "F");
+        sfePwadmin.update(0, securityGroup, "F", "T", businessUnit, "T", "T", "F","F", "F", "F", "F", "F", "F", "F","F", "F", "F");
         srPwadmin.update(0, securityGroup, "F", "T", businessUnit);
         tmPwadmin.update(0, securityGroup, "F", "T", businessUnit, 2, "F", "F", "F", "F", "F");
         amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F", "F");
@@ -890,4 +899,50 @@ public class SecurityGroupService {
         }
         return response;
     }
+
+    public SecGrpToFmeTypeRelResponseDTO saveUpdateSecToFmeTypeRel(SecGrpToFmeTypeRelSaveRequestDTO request) {
+        Date now = dateUtils.getCurrentDBDate();
+        SecGrpToFmeTypeRelResponseDTO response = new SecGrpToFmeTypeRelResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        for (GSecToFmeType gSecToFmeType : request.getSecGrpToFmeTypeRelList()) {
+            if (!request.isIsDeleting()) {
+                FmeType fmeType = fmeTypeDAO.getFmeType(gSecToFmeType.getFmeType(), businessUnitList);
+                if (!isNull(fmeType)) {
+                    gSecToFmeType.setDateModified(now);
+                    gSecToFmeType.setWhoModified(this.userInfo.getLoginId());
+                    securityDao.saveOrUpdate(gSecToFmeType);
+                } else {
+                    response.setMessage("ENTER_VALID_FME_TYPE");
+                }
+            } else {
+                securityDao.deleteObject(gSecToFmeType);
+            }
+        }
+        if (StringHelper.isNullorEmpty(response.getMessage())) {
+            SecGrpRelListRequestDTO listRequest = new SecGrpRelListRequestDTO();
+            listRequest.setSecurityGroup(request.getSecurityGroup());
+            listRequest.setBusinessUnit(request.getBusinessUnit());
+            response = this.getSecToFmeTypeRelList(listRequest);
+        }
+        return response;
+    }
+
+    public SecGrpToFmeTypeRelResponseDTO getSecToFmeTypeRelList(SecGrpRelListRequestDTO request) {
+        SecGrpToFmeTypeRelResponseDTO response = new SecGrpToFmeTypeRelResponseDTO();
+        List<SecGrpToFmeTypeRelDTO> res = new ArrayList();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GSecToFmeType> secGrpToFmeTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), GSecToFmeType.class);
+        for (GSecToFmeType gSecToFmeType : secGrpToFmeTypes) {
+            SecGrpToFmeTypeRelDTO obj = new SecGrpToFmeTypeRelDTO();
+            FmeType fmeType = fmeType = fmeTypeDAO.getFmeType(gSecToFmeType.getFmeType(), businessUnitList);
+            BeanUtils.copyProperties(gSecToFmeType, obj);
+            if (!isNull(fmeType)) {
+                obj.setFmeTypeDesc(fmeType.getTypeDesc());
+                res.add(obj);
+            }
+        }
+        response.setSecurityGrpToFmeTypeRelList(res);
+        return response;
+    }
+
 }

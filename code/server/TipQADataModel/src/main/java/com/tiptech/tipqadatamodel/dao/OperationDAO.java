@@ -1,4 +1,4 @@
-// LINT_TAG 64AD8B39DFCDCBE99C06DEC673065AF5177948AA78AE2071FED4B5228099A752
+// LINT_TAG 41FAE138638F5045D05A1270C61D81D4A359E786BD6C94E7919E70AFCD5B7FD9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1728,6 +1728,10 @@ public class OperationDAO extends BaseDAO {
             sb.append(" AND gOp.APPLIES_TO_SPC = :appliesToSpc ");
         }
 
+        if(!isNull(request.getLaunchExternalTypeList()) && request.getLaunchExternalTypeList().size() > 0) {
+            sb.append(" AND gOp.LAUNCH_EXTERNAL_TYPE IN ( :launchExternalTypeList ) ");
+        }
+
         //G_Operation_Ext fields
 
         if(!StringHelper.isNullorEmpty(request.getAppliesToTc())){
@@ -1834,6 +1838,10 @@ public class OperationDAO extends BaseDAO {
 
         if(!StringHelper.isNullorEmpty(request.getAppliesToSpc())){
             query.setParameter("appliesToSpc", request.getAppliesToSpc());
+        }
+
+        if(!isNull(request.getLaunchExternalTypeList()) && request.getLaunchExternalTypeList().size() > 0) {
+            query.setParameterList("launchExternalTypeList", request.getLaunchExternalTypeList());
         }
 
         if(!StringHelper.isNullorEmpty(request.getAppliesToTc())){

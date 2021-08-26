@@ -1,4 +1,4 @@
-// LINT_TAG 9447A58B3129E7C481654ECE7660D6CB49F3119180124A1F9D35114CC828B5C5
+// LINT_TAG ED629CDDF96D474772E4969C2D72FEDD310C0B487A5F670E31393FA29EB6C304
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -29,6 +29,9 @@ public class GStandardDisp  extends DomainBase {
      private long attachmentGrpTemplate;
     @JsonProperty("RStatus")
      private String RStatus;
+
+    // Non-db fields
+    private String standDispMtsnText;
 
     public GStandardDisp() {
     }
@@ -126,9 +129,13 @@ public class GStandardDisp  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    public String getStandDispMtsnText() {
+        return standDispMtsnText;
+    }
 
-
-
+    public void setStandDispMtsnText(String standDispMtsnText) {
+        this.standDispMtsnText = standDispMtsnText;
+    }
 }
 
 

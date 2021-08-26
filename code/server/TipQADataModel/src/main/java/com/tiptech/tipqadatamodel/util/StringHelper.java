@@ -493,7 +493,7 @@ public final class StringHelper {
 
     public static Clob stringToClob(String str) throws Exception {
         Clob clobObject = null;
-        if (str != null) {
+        if (!isNullorEmpty(str)) {
             clobObject = new javax.sql.rowset.serial.SerialClob(str.toCharArray());
         }
         return clobObject;

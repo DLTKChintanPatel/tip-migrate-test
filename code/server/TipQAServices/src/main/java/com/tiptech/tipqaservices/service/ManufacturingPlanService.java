@@ -1,4 +1,4 @@
-// LINT_TAG 7623A70BE6B4208E2B2E7508C56C776028656B586D3CB6D07AAD99EB3F484F7F
+// LINT_TAG 6966AE3C638396536C4878CFB874642E87A1A6773EB13F1A569AE5DBD5964FDD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2545,7 +2545,8 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<Long, SnSpecInstructions> instructionRelList = new HashMap<>();
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             
             tx = session.beginTransaction(); 
             tx.setTimeout(3000); 
@@ -2836,6 +2837,10 @@ public class ManufacturingPlanService {
                 tx.rollback();
             }
             
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
 
         if(response.getgWorkOrderResponse() != null) {
@@ -2867,7 +2872,8 @@ public class ManufacturingPlanService {
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
 
             tx = session.beginTransaction();
             tx.setTimeout(3000);
@@ -2985,6 +2991,10 @@ public class ManufacturingPlanService {
                 }
                 throw e;
             }
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         response.setApprovedWorkOrders(approvedWorkOrders);
 
@@ -2996,7 +3006,8 @@ public class ManufacturingPlanService {
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
 
             tx = session.beginTransaction();
             tx.setTimeout(3000);
@@ -3096,6 +3107,10 @@ public class ManufacturingPlanService {
                     tx.rollback();
                 }
                 throw e;
+            }
+        } finally {
+            if (session != null) {
+                session.close();
             }
         }
 

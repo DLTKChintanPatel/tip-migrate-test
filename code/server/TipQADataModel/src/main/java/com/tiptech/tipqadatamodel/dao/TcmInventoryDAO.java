@@ -1,4 +1,4 @@
-// LINT_TAG 1C6C8D588479A9EAD13CA7D95EDAA87AB8B55E19121CA135808C2E7F576BDE94
+// LINT_TAG EB4E4071914020256504AB71202817F0977390133CADFD2B38286476CD7C2D8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1494,7 +1494,8 @@ public class TcmInventoryDAO extends BaseDAO{
         List<String> response = null;
 
         Transaction tx = null;
-        try( Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
 
             tx = session.beginTransaction();
             tx.setTimeout(10000);
@@ -1519,6 +1520,10 @@ public class TcmInventoryDAO extends BaseDAO{
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
 
         if(response == null) {

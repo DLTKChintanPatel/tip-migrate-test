@@ -1,4 +1,4 @@
-// LINT_TAG 34C44D6CC4958C0DECF7699CFB0B6CA90CFC6A1AFC2B5A4A3C53F80B55A37BBB
+// LINT_TAG 96DA12C87CCA043FE643360B93F56ABAD3EDDAF367A53B097DDD51DDAC3DFC36
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -72,6 +72,13 @@ public class NcProcessReport  extends DomainBase {
      private String suppressSubassy;
      private String groupReportBy;
      private String dfltCustomerReportable;
+
+     // Non-db fields
+    private String introMtsnText;
+    private String closeMtsnText;
+    private String pageHeaderMtsnText;
+    private String pageFooterMtsnText;
+
 
     public NcProcessReport() {
     }
@@ -618,6 +625,38 @@ public class NcProcessReport  extends DomainBase {
 
     public void setDfltCustomerReportable(String dfltCustomerReportable) {
         this.dfltCustomerReportable = dfltCustomerReportable;
+    }
+
+    public String getIntroMtsnText() {
+        return introMtsnText;
+    }
+
+    public void setIntroMtsnText(String introMtsnText) {
+        this.introMtsnText = introMtsnText;
+    }
+
+    public String getCloseMtsnText() {
+        return closeMtsnText;
+    }
+
+    public void setCloseMtsnText(String closeMtsnText) {
+        this.closeMtsnText = closeMtsnText;
+    }
+
+    public String getPageHeaderMtsnText() {
+        return pageHeaderMtsnText;
+    }
+
+    public void setPageHeaderMtsnText(String pageHeaderMtsnText) {
+        this.pageHeaderMtsnText = pageHeaderMtsnText;
+    }
+
+    public String getPageFooterMtsnText() {
+        return pageFooterMtsnText;
+    }
+
+    public void setPageFooterMtsnText(String pageFooterMtsnText) {
+        this.pageFooterMtsnText = pageFooterMtsnText;
     }
 }
 

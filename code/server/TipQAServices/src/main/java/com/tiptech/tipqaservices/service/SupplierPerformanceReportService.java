@@ -281,7 +281,7 @@ public class SupplierPerformanceReportService {
         
         Calendar cal = Calendar.getInstance();
         cal.clear();
-        cal.set(startYear, startMonth-1, 1); //Year, month and day of month
+        cal.set(startYear, startMonth, 1); //Year, month and day of month
         Date toDate = cal.getTime();
 
         //calculcate fromDate for PO Details

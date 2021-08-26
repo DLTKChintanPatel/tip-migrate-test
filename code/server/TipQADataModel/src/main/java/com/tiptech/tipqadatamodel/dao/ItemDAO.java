@@ -1,4 +1,4 @@
-// LINT_TAG 13F6801ADE713BFFC7D744841CA7D27C89963821C5A73CD397DDFA6CEE635937
+// LINT_TAG 29B56BECB56D5871B267171A61ED4689F4EF20FDE6E539356DE6D9657CA3F0C2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3338,7 +3338,8 @@ public class ItemDAO extends BaseDAO {
     
     public void massUpdateItemMsater(List<GItemMaster> itemMasterList){
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(10000);
             
@@ -3352,6 +3353,10 @@ public class ItemDAO extends BaseDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
     }
     

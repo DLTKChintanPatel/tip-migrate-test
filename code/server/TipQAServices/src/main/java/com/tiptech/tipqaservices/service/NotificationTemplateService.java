@@ -1,4 +1,4 @@
-// LINT_TAG F6891A070B3E09F4BC5D9F41364C7A88A6A7522FAEFA49809048B932BCC45D06
+// LINT_TAG CDC1C49851580726630BB2054C25E41A6023228E7740AD03541F3AB13F1AD8CE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -164,7 +164,10 @@ public class NotificationTemplateService {
     private NcTypeDAO ncTypeDAO;
 
     @Autowired
-    MemoService memoService;
+    private MemoService memoService;
+
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -335,7 +338,8 @@ public class NotificationTemplateService {
                                               String successMessage, TEmailOptions emailOptions) {
         Boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -344,6 +348,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -596,7 +604,8 @@ public class NotificationTemplateService {
                                          String ncTaskPlanAssignTo, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -606,6 +615,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1044,7 +1057,8 @@ public class NotificationTemplateService {
                                          List<String> toIds, String subject, boolean escalation) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1053,6 +1067,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1063,7 +1081,8 @@ public class NotificationTemplateService {
                                          boolean isProcessing, CaTaskPlan caTaskPlan, boolean doNotCcAssignee, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1072,6 +1091,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1081,13 +1104,18 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, String ccLoginId, boolean forApprovalRow) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForDm(session, dmRecord, templateDescription, comments, escalation, toId, ccLoginId, forApprovalRow);
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -1720,12 +1748,19 @@ public class NotificationTemplateService {
             String memoText = memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn() ),caTaskPlan.getBusinessUnit()).getText();
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(memoText));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(String.valueOf(caTaskPlan.getTaskSequence())));
+            text = text.replace(generateKeyForFields("Task Assigned To"),
+                    sanitizeString(caTaskPlan.getAssignTo()));
+            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+                    getLoginIdDetailsString(caTaskPlan.getAssignTo()));
         } else {
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(""));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(""));
+            text = text.replace(generateKeyForFields("Task Assigned To"),
+                    sanitizeString(""));
+            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+                    sanitizeString(""));
         }
-
-
+        
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("CORRECT.CA_WHO_RESP"), sanitizeString(caRecord.getCaWhoResp()));
@@ -2226,7 +2261,8 @@ public class NotificationTemplateService {
                                          boolean escalation, String toId, AcIds acIds, String ccLoginId, boolean forApprovalRow, boolean isProcessing) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -2235,6 +2271,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -3024,7 +3064,8 @@ public class NotificationTemplateService {
                                          List<String> ccLoginIdList, String customerNumber) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(ccLoginIdList == null) {
@@ -3037,6 +3078,10 @@ public class NotificationTemplateService {
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -3683,7 +3728,7 @@ public class NotificationTemplateService {
             rtype = "G";
         } else {
             AcIds acIds = businessUnitDAO.getAcIds(session, recipientId);
-            if (shouldAcIdReceiveEmail(acIds, "T")) {
+            if (!isNull(acIds) && shouldAcIdReceiveEmail(acIds, !isNull(approvalGroupService.getLoginIdToNotify(session, moduleName, recipientId)) ? "T" : "F")) {
                 if (forCC) {
                     ccLogins.add(recipientId);
                 } else {
@@ -4044,7 +4089,355 @@ public class NotificationTemplateService {
         return emailResponse;
     }
 
-    public Pair<Boolean,Set<String>>    writeEmailRecordForFme(FmeRecord fmeRecord, String templateDescription, String comments,
+    public Pair<Boolean,Set<String>> writeEmailRecordForSpc(String toId, String identifier, long sessionSn, String loginId, List<String> events, String businessUnit) {
+        Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            res = writeEmailRecordForSpc(session, toId, identifier, sessionSn, loginId, events, businessUnit);
+
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+        return res;
+    }
+
+    public Pair<Boolean,Set<String>> writeEmailRecordForSpc(Session session, String toId, String identifier, long sessionSn,
+                                                            String loginId, List<String> events, String businessUnit) throws Exception {
+        boolean result;
+        Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
+        String templateDescription = "Default Event Template";
+
+        TEmailOptions emailOptions = this.getEmailOptions(session, businessUnit);
+
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(businessUnit);
+
+//        GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+//                templateDescription, "SPC", businessUnitList);
+        GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+//        if (notificationTemplateDb != null) {
+//            BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+//        } else {
+//            notificationTemplate = null;
+//        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("SPC criterion ");
+        sb.append("&lt;Identifier&gt;");
+        sb.append(" and SPC session ");
+        sb.append("&lt;Session SN&gt;");
+        sb.append(" in Business Unit ");
+        sb.append("&lt;Business Unit&gt;");
+        sb.append(" had the following control failures in response to data point(s) entered by ");
+        sb.append("&lt;Login ID&gt;");
+        sb.append(" (");
+        sb.append("&lt;Login ID Details&gt;");
+        sb.append("):");
+        sb.append("<br><br>");
+        sb.append("&lt;Events&gt;");
+        notificationTemplate.setContentText(sb.toString());
+        notificationTemplate.setSubject("Control failure(s) for SPC criterion <Identifier> and SPC session <Session SN> in Business Unit <Business Unit>");
+        notificationTemplate.setModuleType("SPC");
+        notificationTemplate.setBusinessUnit(businessUnit);
+
+        Map<String, String> emailByLogin = new HashMap<>();
+        Map<String, String> nameByLogin = new HashMap<>();
+        Set<String> primaryLogins = new HashSet<>();
+
+        String rtype = processRecipientIdForEmail(session, toId, businessUnit, emailByLogin, nameByLogin, primaryLogins, new HashSet<String>(), MODULE_NAME.SPC, false, false);
+
+        result = sendSpcEmail(session, notificationTemplate, templateDescription, toId,
+                identifier, sessionSn, loginId, events, businessUnit, emailOptions, rtype,
+                primaryLogins, new HashSet<String>(), emailByLogin);
+        response = new Pair<>(result, primaryLogins);
+
+        session.flush();
+        return response;
+    }
+
+    private boolean sendSpcEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription, //NOPMD
+                                 String toId, String identifier, long sessionSn,
+                                 String loginId, List<String> events, String businessUnit,
+                                 TEmailOptions emailOptions, String rtype,
+                                 Set<String> primaryLogins, Set<String> ccLogins,
+                                 Map<String, String> emailByLogin){
+        if (!primaryLogins.isEmpty() && !isNull(notificationTemplate)) {
+            //Format assigned to
+//            String formattedWhoResp = "";
+//            Set<String> assignedToLogin = new HashSet<>();
+//            Map<String, String> assignedToEmailByLogin = new HashMap<>();
+//            Map<String, String> assignedNameByLogin = new HashMap<>();
+//            processRecipientIdForEmail(session, toId, businessUnit,
+//                    assignedToEmailByLogin, assignedToEmailByLogin,
+//                    new HashSet<>(), new HashSet<>(),
+//                    MODULE_NAME.SPC, false, false);
+//            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
+//            //Format assigned to ends
+
+            populateTemplateFieldsForSpc(notificationTemplate, identifier, sessionSn, loginId, events, businessUnit, emailOptions);
+
+            return sendCommonRecordEmail(notificationTemplate, templateDescription,
+                    primaryLogins, ccLogins, emailByLogin,
+                    "Statistical Process Control", toId, rtype, ((Long)sessionSn).toString(),
+                    emailOptions, false);
+        } else {
+            return true;
+        }
+    }
+
+    public void populateTemplateFieldsForSpc(GNotificationTemplate template, String identifier, long sessionSn,
+                                             String loginId, List<String> events, String businessUnit,
+                                             TEmailOptions emailOptions) {
+
+        template.setContentText(populateFieldsForSpc(template.getContentText(), identifier, sessionSn, loginId, events,
+                businessUnit, emailOptions, false));
+        template.setSubject(populateFieldsForSpc(template.getSubject(), identifier, sessionSn, loginId, events,
+                businessUnit, emailOptions, true));
+        // to handle default notifications
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
+    public String populateFieldsForSpc(String text, String identifier, long sessionSn, String loginId, List<String> events, String businessUnit,
+                                       TEmailOptions emailOptions, boolean forSubject) {
+        StringBuilder sb = new StringBuilder();
+
+        if (events.contains("XBAR_WECO_1_OUTSIDE_ZONE_A")) {
+            sb.append("1 X bar subgroup outside Zone A<br>");
+        }
+        if (events.contains("XBAR_WECO_2_OF_3_SUCC_IN_ZONE_A")) {
+            sb.append("2 out of 3 successive X bar subgroups in or beyond Zone A<br>");
+        }
+        if (events.contains("XBAR_WECO_4_OF_5_SUCC_IN_ZONE_B")) {
+            sb.append("4 out of 5 successive X bar subgroups in or beyond Zone B<br>");
+        }
+        if (events.contains("XBAR_WECO_8_SUCC_IN_ZONE_C")) {
+            sb.append("8 successive X bar subgroups on one side of Zone C<br>");
+        }
+        if (events.contains("XBAR_WECO_6_CONS_TREND")) {
+            sb.append("6 consecutive X bar subgroups trending up or down<br>");
+        }
+        if (events.contains("XBAR_WECO_14_CONS_ALT")) {
+            sb.append("14 consecutive X bar subgroups on alternating sides<br>");
+        }
+        if (events.contains("XBAR_WECO_8_CONS_NOT_IN_ZONE_C")) {
+            sb.append("8 consecutive X bar subgroups not in Zone C<br>");
+        }
+        if (events.contains("XBAR_WECO_15_CONS_IN_ZONE_C")) {
+            sb.append("15 consecutive X bar subgroups in Zone C<br>");
+        }
+        if (events.contains("RANGE_WECO_1_OUTSIDE_ZONE_A")) {
+            sb.append("1 range subgroup outside Zone A<br>");
+        }
+        if (events.contains("RANGE_WECO_2_OF_3_SUCC_IN_ZONE_A")) {
+            sb.append("2 out of 3 successive range subgroups in or beyond Zone A<br>");
+        }
+        if (events.contains("RANGE_WECO_4_OF_5_SUCC_IN_ZONE_B")) {
+            sb.append("4 out of 5 successive range subgroups in or beyond Zone B<br>");
+        }
+        if (events.contains("RANGE_WECO_8_SUCC_IN_ZONE_C")) {
+            sb.append("8 successive range subgroups on one side of Zone C<br>");
+        }
+        if (events.contains("RANGE_WECO_6_CONS_TREND")) {
+            sb.append("6 consecutive range subgroups trending up or down<br>");
+        }
+        if (events.contains("RANGE_WECO_14_CONS_ALT")) {
+            sb.append("14 consecutive range subgroups on alternating sides<br>");
+        }
+        if (events.contains("RANGE_WECO_8_CONS_NOT_IN_ZONE_C")) {
+            sb.append("8 consecutive range subgroups not in Zone C<br>");
+        }
+        if (events.contains("RANGE_WECO_15_CONS_IN_ZONE_C")) {
+            sb.append("15 consecutive range subgroups in Zone C<br>");
+        }
+
+        text = text.replace(generateKeyForFields(forSubject, "Identifier"), sanitizeString(identifier));
+        text = text.replace(generateKeyForFields(forSubject, "Session SN"), ((Long)sessionSn).toString());
+        text = text.replace(generateKeyForFields(forSubject, "Events"), sb.toString());
+        text = text.replace(generateKeyForFields(forSubject, "Login ID"), sanitizeString(loginId));
+        text = text.replace(generateKeyForFields(forSubject, "Login ID Details"), getLoginIdDetailsString(loginId));
+        text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(businessUnit));
+        return text;
+    }
+
+    private void getFmeSubscriptions(Session session, long fmesn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+        List<FmeSubscriptionInfoDTO> subscriptions = subscriptionDAO.getFmeSubscriptionListByFmesn(session, fmesn, bu, true);
+        for (FmeSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginid();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+        }
+    }
+
+    public void populateTemplateFieldsForApq(GNotificationTemplate template, ApqRecord apqRecord, String comments,
+                                                  TEmailOptions emailOptions, String formattedWhoResp, ApqTaskPlan taskPlanRecord) {
+
+        template.setContentText(populateFieldsForApq(template.getContentText(), apqRecord, false, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        template.setSubject(populateFieldsForApq(template.getSubject(), apqRecord, true, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        // to handle default notifications
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
+    public void populateTemplateFieldsForRsk(GNotificationTemplate template, RskRecord rskRecord, String comments,
+                                             TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlan taskPlanRecord) {
+
+        template.setContentText(populateFieldsForRsk(template.getContentText(), rskRecord, false, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        template.setSubject(populateFieldsForRsk(template.getSubject(), rskRecord, true, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        // to handle default notifications
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
+
+    public String populateFieldsForRsk(String text, RskRecord rskRecord, boolean forSubject, String comments,
+                                       TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlan taskPlanRecord) {
+
+//        if (text.contains(generateKeyForFields("Record Link"))) {
+//            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
+//                String recordLink = " <baseUrl>?state=app.correctiveaction" +
+//                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
+//                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+//                recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
+//                recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
+//                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+//            } else {
+//                text = text.replace(generateKeyForFields("Record Link"), "");
+//            }
+//        }
+        text = text.replace(generateKeyForFields("RSK Number"), rskRecord.getRsknumber());
+        text = text.replace(generateKeyForFields("RSK Type"), rskRecord.getRskType());
+        text = text.replace(generateKeyForFields("RSK Status"), rskRecord.getRskStatus());
+        text = text.replace(generateKeyForFields("Date Created"),
+                sanitizeString(getDateString(rskRecord.getRskDateCreat())));
+        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(rskRecord.getRskSupplier()));
+        String supplierName = "";
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(rskRecord.getBusinessUnit());
+        GVendor vendor = supplierDAO.getSupplier(rskRecord.getRskSupplier(), rskRecord.getBusinessUnit(),
+                businessUnit.getParentBu());
+        if (vendor != null) {
+            supplierName = vendor.getVName();
+        }
+        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(rskRecord.getRskPn()));
+        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(rskRecord.getRskPo()));
+        text = text.replace(generateKeyForFields("Project"), sanitizeString(rskRecord.getRskProject()));
+        text = text.replace(generateKeyForFields("Owner"), sanitizeString(rskRecord.getOwner()));
+        text = text.replace(generateKeyForFields("Date Due"), getDateString(rskRecord.getDueDate()));
+        text = text.replace(generateKeyForFields("Date Extended"), getDateString(rskRecord.getRskExtension()));
+        text = text.replace(generateKeyForFields("Date Modified"), getDateString(rskRecord.getDateModified()));
+        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(rskRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(rskRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("RSK Who Resp"), sanitizeString(rskRecord.getRskWhoResp()));
+        text = text.replace(generateKeyForFields("RSK Who Resp Details"), getLoginIdDetailsString(rskRecord.getRskWhoResp()));
+       // text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
+      //  text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskDesc() : null));
+        text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
+        text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(rskRecord.getBusinessUnit()));
+        text = text.replace(generateKeyForFields("RSK Summary"), sanitizeString(rskRecord.getRskSummary()));
+        text = text.replace(generateKeyForFields("DATE_MODIFIED"), getDateString(rskRecord.getDateModified()));
+
+
+        if (!forSubject) {
+            // Extra fields to support default Notifications
+            text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
+            if (isNullorEmpty(comments)) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+            } else {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            }
+        }
+        return text;
+    }
+
+    public String populateFieldsForApq(String text, ApqRecord apqRecord, boolean forSubject, String comments,
+                                       TEmailOptions emailOptions, String formattedWhoResp, ApqTaskPlan taskPlanRecord) {
+
+        if (text.contains(generateKeyForFields("Record Link"))) {
+            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
+                String recordLink = " <baseUrl>?state=app.advproductquality" +
+                        ".apqidentification&apqsn=<apqsn>&businessUnit=<businessUnit> ";
+                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
+                recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
+                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+            } else {
+                text = text.replace(generateKeyForFields("Record Link"), "");
+            }
+        }
+        text = text.replace(generateKeyForFields("APQ Number"), apqRecord.getApqnumber());
+        text = text.replace(generateKeyForFields("APQ Type"), apqRecord.getApqType());
+        text = text.replace(generateKeyForFields("APQ Status"), apqRecord.getApqStatus());
+        text = text.replace(generateKeyForFields("Date Created"),
+                sanitizeString(getDateString(apqRecord.getApqDateCreat())));
+        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(apqRecord.getApqSupplier()));
+        String supplierName = "";
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(apqRecord.getBusinessUnit());
+        GVendor vendor = supplierDAO.getSupplier(apqRecord.getApqSupplier(), apqRecord.getBusinessUnit(),
+                businessUnit.getParentBu());
+        if (vendor != null) {
+            supplierName = vendor.getVName();
+        }
+        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(apqRecord.getApqPn()));
+        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(apqRecord.getApqPo()));
+        text = text.replace(generateKeyForFields("Project"), sanitizeString(apqRecord.getApqProject()));
+        text = text.replace(generateKeyForFields("Owner"), sanitizeString(apqRecord.getOwner()));
+        text = text.replace(generateKeyForFields("Date Due"), getDateString(apqRecord.getDueDate()));
+        text = text.replace(generateKeyForFields("Date Extended"), getDateString(apqRecord.getApqExtension()));
+        text = text.replace(generateKeyForFields("Date Modified"), getDateString(apqRecord.getDateModified()));
+        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(apqRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(apqRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("APQ Who Resp"), sanitizeString(apqRecord.getApqWhoResp()));
+        text = text.replace(generateKeyForFields("APQ Who Resp Details"), getLoginIdDetailsString(apqRecord.getApqWhoResp()));
+        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
+        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskDesc() : null));
+        text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
+
+        text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(apqRecord.getBusinessUnit()));
+        text = text.replace(generateKeyForFields("APQ Summary"), sanitizeString(apqRecord.getApqSummary()));
+        text = text.replace(generateKeyForFields("DATE_MODIFIED"), getDateString(apqRecord.getDateModified()));
+
+
+        if (!forSubject) {
+            // Extra fields to support default Notifications
+            text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
+            if (isNullorEmpty(comments)) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+            } else {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            }
+        }
+        return text;
+    }
+
+    private void getApqSubscriptions(Session session, long apqsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+        List<ApqSubscriptionInfoDTO> subscriptions = subscriptionDAO.getApqSubscriptionListByApqsn(session, apqsn, bu, true);
+        for (ApqSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginid();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+        }
+    }
+
+    public Pair<Boolean,Set<String>> writeEmailRecordForFme(FmeRecord fmeRecord, String templateDescription, String comments,
                                                             String toId, String ccLoginId, boolean escalation,
                                                             boolean isTaskAssignee, FmeTaskPlanDTO taskPlanRecord, boolean forApprovals) {
         Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
@@ -4286,24 +4679,24 @@ public class NotificationTemplateService {
     public String populateFieldsForFme(String text, FmeRecord fmeRecord, boolean forSubject, String comments,
                                        TEmailOptions emailOptions, String formattedWhoResp, FmeTaskPlanDTO taskPlanRecord) {
 
-//        if (text.contains(generateKeyForFields("Record Link"))) {
+        if (text.contains(generateKeyForFields("Record Link"))) {
 //            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-//                String recordLink = " <baseUrl>?state=app.correctiveaction" +
-//                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
+//                String recordLink = " <baseUrl>?state=app.failuremodeeffects" +
+//                        ".fmeidentification&fmesn=<fmesn>&businessUnit=<businessUnit> ";
 //                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
 //                recordLink = recordLink.replace("<fmesn>", String.valueOf(fmeRecord.getFmesn()));
 //                recordLink = recordLink.replace("<businessUnit>", fmeRecord.getBusinessUnit());
 //                text = text.replace(generateKeyForFields("Record Link"), recordLink);
 //            } else {
-//                text = text.replace(generateKeyForFields("Record Link"), "");
+                text = text.replaceAll(generateKeyForFields(forSubject, "Record Link"), "");
 //            }
-//        }
-        text = text.replace(generateKeyForFields("FME Number"), fmeRecord.getFmenumber());
-        text = text.replace(generateKeyForFields("FME Type"), fmeRecord.getFmeType());
-        text = text.replace(generateKeyForFields("FME Status"), fmeRecord.getFmeStatus());
-        text = text.replace(generateKeyForFields("Date Created"),
+        }
+        text = text.replace(generateKeyForFields(forSubject, "FME Number"), fmeRecord.getFmenumber());
+        text = text.replace(generateKeyForFields(forSubject, "FME Type"), fmeRecord.getFmeType());
+        text = text.replace(generateKeyForFields(forSubject, "FME Status"), fmeRecord.getFmeStatus());
+        text = text.replace(generateKeyForFields(forSubject, "Date Created"),
                 sanitizeString(getDateString(fmeRecord.getFmeDateCreat())));
-        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(fmeRecord.getFmeSupplier()));
+        text = text.replace(generateKeyForFields(forSubject, "Supplier Number"), sanitizeString(fmeRecord.getFmeSupplier()));
         String supplierName = "";
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(fmeRecord.getBusinessUnit());
         GVendor vendor = supplierDAO.getSupplier(fmeRecord.getFmeSupplier(), fmeRecord.getBusinessUnit(),
@@ -4311,227 +4704,60 @@ public class NotificationTemplateService {
         if (vendor != null) {
             supplierName = vendor.getVName();
         }
-        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
-        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(fmeRecord.getFmePn()));
-        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(fmeRecord.getFmePo()));
-        text = text.replace(generateKeyForFields("Project"), sanitizeString(fmeRecord.getFmeProject()));
-        text = text.replace(generateKeyForFields("Owner"), sanitizeString(fmeRecord.getOwner()));
-        text = text.replace(generateKeyForFields("Date Due"), getDateString(fmeRecord.getDueDate()));
-        text = text.replace(generateKeyForFields("Date Extended"), getDateString(fmeRecord.getFmeExtension()));
-        text = text.replace(generateKeyForFields("Date Modified"), getDateString(fmeRecord.getDateModified()));
-        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(fmeRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(fmeRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("FME Who Resp"), sanitizeString(fmeRecord.getFmeWhoResp()));
-        text = text.replace(generateKeyForFields("FME Who Resp Details"), getLoginIdDetailsString(fmeRecord.getFmeWhoResp()));
-        text = text.replace(generateKeyForFields("Task Item"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getItem() : null));
-        text = text.replace(generateKeyForFields("Task Functions"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getFunctions() : null));
-        text = text.replace(generateKeyForFields("Task Requirements"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRequirements() : null));
-        text = text.replace(generateKeyForFields("Task Failure Mode"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getFailureMode() : null));
-        text = text.replace(generateKeyForFields("Task Effects"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getEffects() : null));
-        text = text.replace(generateKeyForFields("Task Severity"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getSeverity() != null ? taskPlanRecord.getSeverity().toString() : null) : null));
-        text = text.replace(generateKeyForFields("Task Class"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getKlass() : null));
-        text = text.replace(generateKeyForFields("Task Causes"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCauses() : null));
-        text = text.replace(generateKeyForFields("Task Prevention Control"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getPreventionControl() : null));
-        text = text.replace(generateKeyForFields("Task Occurrence"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getOccurrence() != null ? taskPlanRecord.getOccurrence().toString() : null) : null));
-        text = text.replace(generateKeyForFields("Task Detection Control"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getDetectionControl() : null));
-        text = text.replace(generateKeyForFields("Task Detection"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getDetection() != null ? taskPlanRecord.getDetection().toString() : null) : null));
-        text = text.replace(generateKeyForFields("Task CA Required"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaRequired() : null));
-        text = text.replace(generateKeyForFields("Task CA Number"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCanumber() : null));
-        text = text.replace(generateKeyForFields("Task CA Status"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaStatus() : null));
-        text = text.replace(generateKeyForFields("Task RPN"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRpn().toString() : null));
-        text = text.replace(generateKeyForFields("Task Action"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAction() : null));
-        text = text.replace(generateKeyForFields("Task Assigned To"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
-        text = text.replace(generateKeyForFields("Task Assigned To Details"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
-        text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
-        text = text.replace(generateKeyForFields("Task Date Extended"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateExtended() : null));
-        text = text.replace(generateKeyForFields("Task Re-Evaluation Severity"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalSeverity() != null ? taskPlanRecord.getReEvalSeverity().toString() : null) : null));
-        text = text.replace(generateKeyForFields("Task Re-Evaluation Occurrence"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalOccurrence() != null ? taskPlanRecord.getReEvalOccurrence().toString() : null) : null));
-        text = text.replace(generateKeyForFields("Task Re-Evaluation Detection"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalDetection() != null ? taskPlanRecord.getReEvalDetection().toString() : null) : null));
-        text = text.replace(generateKeyForFields("Task Next Escalation Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getNextEscDate() : null));
-        text = text.replace(generateKeyForFields("Task Last Escalation ID"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getLastEscLoginid() : null));
-        text = text.replace(generateKeyForFields("Task Date Completed"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateCompleted() : null));
-        text = text.replace(generateKeyForFields("Task Completed By"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getCompletedBy() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields(forSubject, "Part Number"), sanitizeString(fmeRecord.getFmePn()));
+        text = text.replace(generateKeyForFields(forSubject, "PO Number"), sanitizeString(fmeRecord.getFmePo()));
+        text = text.replace(generateKeyForFields(forSubject, "Project"), sanitizeString(fmeRecord.getFmeProject()));
+        text = text.replace(generateKeyForFields(forSubject, "Owner"), sanitizeString(fmeRecord.getOwner()));
+        text = text.replace(generateKeyForFields(forSubject, "Date Due"), getDateString(fmeRecord.getDueDate()));
+        text = text.replace(generateKeyForFields(forSubject, "Date Extended"), getDateString(fmeRecord.getFmeExtension()));
+        text = text.replace(generateKeyForFields(forSubject, "Date Modified"), getDateString(fmeRecord.getDateModified()));
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified"), sanitizeString(fmeRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified Details"), getLoginIdDetailsString(fmeRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields(forSubject, "FME Who Resp"), sanitizeString(fmeRecord.getFmeWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "FME Who Resp Details"), getLoginIdDetailsString(fmeRecord.getFmeWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "Task Item"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getItem() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Functions"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getFunctions() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Requirements"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRequirements() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Failure Mode"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getFailureMode() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Effects"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getEffects() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Severity"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getSeverity() != null ? taskPlanRecord.getSeverity().toString() : null) : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Class"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getKlass() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Causes"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCauses() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Prevention Control"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getPreventionControl() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Occurrence"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getOccurrence() != null ? taskPlanRecord.getOccurrence().toString() : null) : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Detection Control"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getDetectionControl() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Detection"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getDetection() != null ? taskPlanRecord.getDetection().toString() : null) : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task CA Required"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaRequired() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task CA Number"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCanumber() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task CA Status"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaStatus() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task RPN"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRpn().toString() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Action"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAction() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Assigned To"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Assigned To Details"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Date Extended"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateExtended() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Re-Evaluation Severity"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalSeverity() != null ? taskPlanRecord.getReEvalSeverity().toString() : null) : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Re-Evaluation Occurrence"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalOccurrence() != null ? taskPlanRecord.getReEvalOccurrence().toString() : null) : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Re-Evaluation Detection"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalDetection() != null ? taskPlanRecord.getReEvalDetection().toString() : null) : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Next Escalation Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getNextEscDate() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Last Escalation ID"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getLastEscLoginid() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Date Completed"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateCompleted() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Completed By"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getCompletedBy() : null));
 
-        text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(fmeRecord.getBusinessUnit()));
-        text = text.replace(generateKeyForFields("FME Summary"), sanitizeString(fmeRecord.getFmeSummary()));
-        text = text.replace(generateKeyForFields("DATE_MODIFIED"), getDateString(fmeRecord.getDateModified()));
-
-
-        if (!forSubject) {
-            // Extra fields to support default Notifications
-            text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
-            if (isNullorEmpty(comments)) {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
-            } else {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
-            }
-        }
-        return text;
-    }
-
-    private void getFmeSubscriptions(Session session, long fmesn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
-        List<FmeSubscriptionInfoDTO> subscriptions = subscriptionDAO.getFmeSubscriptionListByFmesn(session, fmesn, bu, true);
-        for (FmeSubscriptionInfoDTO dto : subscriptions) {
-            String login = dto.getLoginid();
-            subLogins.add(login);
-            emailByLogin.put(login, dto.getEmail());
-        }
-    }
-
-    public void populateTemplateFieldsForApq(GNotificationTemplate template, ApqRecord apqRecord, String comments,
-                                                  TEmailOptions emailOptions, String formattedWhoResp, ApqTaskPlan taskPlanRecord) {
-
-        template.setContentText(populateFieldsForApq(template.getContentText(), apqRecord, false, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        template.setSubject(populateFieldsForApq(template.getSubject(), apqRecord, true, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        // to handle default notifications
-        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
-            template.setFromEmail(emailOptions.smtpUserName);
-        }
-    }
-
-    public void populateTemplateFieldsForRsk(GNotificationTemplate template, RskRecord rskRecord, String comments,
-                                             TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlan taskPlanRecord) {
-
-        template.setContentText(populateFieldsForRsk(template.getContentText(), rskRecord, false, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        template.setSubject(populateFieldsForRsk(template.getSubject(), rskRecord, true, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        // to handle default notifications
-        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
-            template.setFromEmail(emailOptions.smtpUserName);
-        }
-    }
-
-
-    public String populateFieldsForRsk(String text, RskRecord rskRecord, boolean forSubject, String comments,
-                                       TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlan taskPlanRecord) {
-
-//        if (text.contains(generateKeyForFields("Record Link"))) {
-//            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-//                String recordLink = " <baseUrl>?state=app.correctiveaction" +
-//                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
-//                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
-//                recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
-//                recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
-//                text = text.replace(generateKeyForFields("Record Link"), recordLink);
-//            } else {
-//                text = text.replace(generateKeyForFields("Record Link"), "");
-//            }
-//        }
-        text = text.replace(generateKeyForFields("RSK Number"), rskRecord.getRsknumber());
-        text = text.replace(generateKeyForFields("RSK Type"), rskRecord.getRskType());
-        text = text.replace(generateKeyForFields("RSK Status"), rskRecord.getRskStatus());
-        text = text.replace(generateKeyForFields("Date Created"),
-                sanitizeString(getDateString(rskRecord.getRskDateCreat())));
-        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(rskRecord.getRskSupplier()));
-        String supplierName = "";
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(rskRecord.getBusinessUnit());
-        GVendor vendor = supplierDAO.getSupplier(rskRecord.getRskSupplier(), rskRecord.getBusinessUnit(),
-                businessUnit.getParentBu());
-        if (vendor != null) {
-            supplierName = vendor.getVName();
-        }
-        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
-        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(rskRecord.getRskPn()));
-        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(rskRecord.getRskPo()));
-        text = text.replace(generateKeyForFields("Project"), sanitizeString(rskRecord.getRskProject()));
-        text = text.replace(generateKeyForFields("Owner"), sanitizeString(rskRecord.getOwner()));
-        text = text.replace(generateKeyForFields("Date Due"), getDateString(rskRecord.getDueDate()));
-        text = text.replace(generateKeyForFields("Date Extended"), getDateString(rskRecord.getRskExtension()));
-        text = text.replace(generateKeyForFields("Date Modified"), getDateString(rskRecord.getDateModified()));
-        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(rskRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(rskRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("RSK Who Resp"), sanitizeString(rskRecord.getRskWhoResp()));
-        text = text.replace(generateKeyForFields("RSK Who Resp Details"), getLoginIdDetailsString(rskRecord.getRskWhoResp()));
-       // text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
-      //  text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskDesc() : null));
-        text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
-        text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(rskRecord.getBusinessUnit()));
-        text = text.replace(generateKeyForFields("RSK Summary"), sanitizeString(rskRecord.getRskSummary()));
-        text = text.replace(generateKeyForFields("DATE_MODIFIED"), getDateString(rskRecord.getDateModified()));
+        text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(fmeRecord.getBusinessUnit()));
+        text = text.replace(generateKeyForFields(forSubject, "FME Summary"), sanitizeString(fmeRecord.getFmeSummary()));
 
 
         if (!forSubject) {
             // Extra fields to support default Notifications
-            text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
+            text = text.replace(generateKeyForFields(forSubject, "AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
             if (isNullorEmpty(comments)) {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+                text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "without comment");
             } else {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+                text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "with comment: " + comments);
             }
         }
         return text;
-    }
-
-    public String populateFieldsForApq(String text, ApqRecord apqRecord, boolean forSubject, String comments,
-                                       TEmailOptions emailOptions, String formattedWhoResp, ApqTaskPlan taskPlanRecord) {
-
-        if (text.contains(generateKeyForFields("Record Link"))) {
-            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-                String recordLink = " <baseUrl>?state=app.advproductquality" +
-                        ".apqidentification&apqsn=<apqsn>&businessUnit=<businessUnit> ";
-                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
-                recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
-                recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
-                text = text.replace(generateKeyForFields("Record Link"), recordLink);
-            } else {
-                text = text.replace(generateKeyForFields("Record Link"), "");
-            }
-        }
-        text = text.replace(generateKeyForFields("APQ Number"), apqRecord.getApqnumber());
-        text = text.replace(generateKeyForFields("APQ Type"), apqRecord.getApqType());
-        text = text.replace(generateKeyForFields("APQ Status"), apqRecord.getApqStatus());
-        text = text.replace(generateKeyForFields("Date Created"),
-                sanitizeString(getDateString(apqRecord.getApqDateCreat())));
-        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(apqRecord.getApqSupplier()));
-        String supplierName = "";
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(apqRecord.getBusinessUnit());
-        GVendor vendor = supplierDAO.getSupplier(apqRecord.getApqSupplier(), apqRecord.getBusinessUnit(),
-                businessUnit.getParentBu());
-        if (vendor != null) {
-            supplierName = vendor.getVName();
-        }
-        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
-        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(apqRecord.getApqPn()));
-        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(apqRecord.getApqPo()));
-        text = text.replace(generateKeyForFields("Project"), sanitizeString(apqRecord.getApqProject()));
-        text = text.replace(generateKeyForFields("Owner"), sanitizeString(apqRecord.getOwner()));
-        text = text.replace(generateKeyForFields("Date Due"), getDateString(apqRecord.getDueDate()));
-        text = text.replace(generateKeyForFields("Date Extended"), getDateString(apqRecord.getApqExtension()));
-        text = text.replace(generateKeyForFields("Date Modified"), getDateString(apqRecord.getDateModified()));
-        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(apqRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(apqRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("APQ Who Resp"), sanitizeString(apqRecord.getApqWhoResp()));
-        text = text.replace(generateKeyForFields("APQ Who Resp Details"), getLoginIdDetailsString(apqRecord.getApqWhoResp()));
-        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
-        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskDesc() : null));
-        text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
-
-        text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(apqRecord.getBusinessUnit()));
-        text = text.replace(generateKeyForFields("APQ Summary"), sanitizeString(apqRecord.getApqSummary()));
-        text = text.replace(generateKeyForFields("DATE_MODIFIED"), getDateString(apqRecord.getDateModified()));
-
-
-        if (!forSubject) {
-            // Extra fields to support default Notifications
-            text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
-            if (isNullorEmpty(comments)) {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
-            } else {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
-            }
-        }
-        return text;
-    }
-
-    private void getApqSubscriptions(Session session, long apqsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
-        List<ApqSubscriptionInfoDTO> subscriptions = subscriptionDAO.getApqSubscriptionListByApqsn(session, apqsn, bu, true);
-        for (ApqSubscriptionInfoDTO dto : subscriptions) {
-            String login = dto.getLoginid();
-            subLogins.add(login);
-            emailByLogin.put(login, dto.getEmail());
-        }
     }
 }
