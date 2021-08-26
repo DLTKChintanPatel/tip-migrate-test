@@ -1762,7 +1762,7 @@ public class AttachmentsDAO extends BaseDAO {
             for ( GrpToAttach oldGrp : rlist) {
                 AttachmentResponseDTO oldAt = getAttachment(session, module.toUpperCase(), oldGrp.getBusinessUnit(), oldGrp.getAtSn(), oldGrp.getAtRev());
 
-                if (oldAt != null) {
+                if (oldAt != null && oldAt.getMessage().startsWith("Success")) {
 
                     AttachmentUpdateRequestDTO ur = new AttachmentUpdateRequestDTO();
                     ur.setBusinessUnit(busUnit);
@@ -1793,6 +1793,8 @@ public class AttachmentsDAO extends BaseDAO {
                     newGrp.setAtSn(res.getAtSn());
                     newGrp.setAtRev(res.getAtRev());
                     session.save(newGrp);
+                } else if ( oldAt != null ){
+                    logger.debug(" instantiateAttachments[1743]" + oldAt.getMessage()) ;
                 }
             }
         }
