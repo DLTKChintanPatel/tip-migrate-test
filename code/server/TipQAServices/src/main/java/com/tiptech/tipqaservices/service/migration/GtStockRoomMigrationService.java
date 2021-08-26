@@ -1,4 +1,4 @@
-// LINT_TAG 2F1256B53FEC259CD9F0CBEFF32EF55976F9B28C9E6AD6BA29822367C942CB68
+// LINT_TAG 83248C50B0AFED23B2B27FD25DDF190E8F95FFE2CDB823DF86FDAC47BE98E2B2
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
@@ -6,7 +6,9 @@ import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -70,6 +72,7 @@ public class GtStockRoomMigrationService extends BaseMigrationService {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Map<String, GtStockRoom> existingStockRoomMap = getExistingStockRoomMap(resultantMigrationDTO.getGtStockRoomList(), businessUnitList);
             for (GtStockRoom gtStockRoom : resultantMigrationDTO.getGtStockRoomList()) {
+                RecordAndStatus<GtStockRoom> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getGtStockRoomMap(), gtStockRoom.getStockRoom(), gtStockRoom);
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStockRoomMap.get(gtStockRoom.getStockRoom()) != null, importTracker);
                 if (!isNull(operationType)) {
                     try {
@@ -83,9 +86,14 @@ public class GtStockRoomMigrationService extends BaseMigrationService {
                         }
                         gtStockRoomDAO.saveOrUpdate(gtStockRoom);
                         importTracker.logSaveSuccessful(recordType, gtStockRoom.getStockRoom(), operationType);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gtStockRoom.getStockRoom(), operationType, ex);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
+                } else {
+                    importTracker.logDuplicate(recordType, gtStockRoom.getStockRoom());
+                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
         }

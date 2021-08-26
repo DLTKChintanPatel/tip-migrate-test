@@ -1,4 +1,4 @@
-// LINT_TAG 307E69179FD553F00979BE6661C9BA83C3A841194E507C1E5ACE289EEF8D1408
+// LINT_TAG 6C148EE9790C1001E8152668803D6E695B5F4A3B26DFE3C0166B9D4BDC3A52A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -689,7 +689,7 @@ public class ImportExportBuSettingsService {
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GStandardText, GStandardText.class, ResultantMigrationDTO::setgStandardTextList, RecordMapForImport::setStandardTextMap, GStandardText::getShortDesc);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CaTaskPlanTemplateUpper, CaTaskPlanTemplateUpper.class, ResultantMigrationDTO::setCaTaskPlanTemplateUpperList, RecordMapForImport::setCaTaskPlanTempMap, CaTaskPlanTemplateUpper::getTemplateName);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtToolFamily, GtToolFamily.class, ResultantMigrationDTO::setGtToolFamilyList, RecordMapForImport::setGtToolFamilyMap, GtToolFamilyMigrationService::getKey);
-        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom, GtStockRoom.class, ResultantMigrationDTO::setGtStockRoomList, null, null);
+        setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.GtStockRoom, GtStockRoom.class, ResultantMigrationDTO::setGtStockRoomList, RecordMapForImport::setGtStockRoomMap, GtStockRoom::getStockRoom);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.CaProcessReport, CaProcessReport.class, ResultantMigrationDTO::setCaProcessReportList, RecordMapForImport::setCaProcessReportMap, CaProcessReport::getCaRptType);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.AttachmentRequestDTO, MigrationAttachmentDTO.class, ResultantMigrationDTO::setAttachments, null, null);
         setMigrationObjectListForImport(migrationDTO, importTracker, MigrationEnums.BU_MIGRATION_OBJECTS.ApqProcessReport, ApqProcessReport.class, ResultantMigrationDTO::setApqProcessReportList, RecordMapForImport::setApqProcessRptMap, ApqProcessReport::getApqRptType);

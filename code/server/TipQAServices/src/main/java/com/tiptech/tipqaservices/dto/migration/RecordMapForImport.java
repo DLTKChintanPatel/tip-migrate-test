@@ -1,4 +1,4 @@
-// LINT_TAG C32B26CDEB228AD02EFA9872C30681F4289F7500F78F831A969EC2E296692EC
+// LINT_TAG 369FE126EB018ED936A6E315F18CF842D43A11780825AD66CC0B666751388A48
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -124,6 +125,7 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<SrCategoryMigrationDTO>> srCategoryMap = new HashMap<>();
     private Map<String, RecordAndStatus<IpSetupUpdateRequestDTO>> ipParameterMap = new HashMap<>();
     private Map<String, RecordAndStatus<SnSetupDTO>> snSetupMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GtStockRoom>> gtStockRoomMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -667,5 +669,13 @@ public class RecordMapForImport {
 
     public void setSnSetupMap(Map<String, RecordAndStatus<SnSetupDTO>> snSetupMap) {
         this.snSetupMap = snSetupMap;
+    }
+
+    public Map<String, RecordAndStatus<GtStockRoom>> getGtStockRoomMap() {
+        return gtStockRoomMap;
+    }
+
+    public void setGtStockRoomMap(Map<String, RecordAndStatus<GtStockRoom>> gtStockRoomMap) {
+        this.gtStockRoomMap = gtStockRoomMap;
     }
 }
