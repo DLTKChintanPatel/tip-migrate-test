@@ -12,6 +12,10 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   cnt NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o210824a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -83,14 +87,7 @@ BEGIN
 		  WHEN column_not_exists THEN
 			NULL;
 		END;
-		
-		BEGIN
-		  Execute Immediate 'ALTER TABLE RSK_TASK_PLAN DROP COLUMN OCCURRENCE';
-		EXCEPTION
-		  WHEN column_not_exists THEN
-			NULL;
-		END;
-		
+			
 		BEGIN
 		  Execute Immediate 'ALTER TABLE RSK_TASK_PLAN DROP COLUMN RPN';
 		EXCEPTION
@@ -208,6 +205,20 @@ BEGIN
 		EXCEPTION
 			WHEN column_exists THEN
 				NULL;
+		END;
+		
+		BEGIN
+		  Execute Immediate 'ALTER TABLE RSK_TASK_PLAN DROP COLUMN PREVENTION_CONTROL';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
+		
+		BEGIN
+		  Execute Immediate 'ALTER TABLE RSK_TASK_PLAN DROP COLUMN OCCURRENCE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
 		END;
 		
 		-- History 
@@ -388,11 +399,19 @@ BEGIN
 		END;
 		
 		BEGIN
+		  Execute Immediate 'ALTER TABLE RSK_TASK_PLAN_HIST DROP COLUMN PREVENTION_CONTROL';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
+		
+		BEGIN
 			EXECUTE IMMEDIATE 'ALTER TABLE RSK_TASK_PLAN_HIST ADD OWNER VARCHAR2(8 CHAR)';
 		EXCEPTION
 			WHEN column_exists THEN
 				NULL;
 		END;
+		
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
