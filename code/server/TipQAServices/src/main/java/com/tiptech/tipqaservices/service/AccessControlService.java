@@ -1,4 +1,4 @@
-// LINT_TAG E41FDBADA5E47E2843C92E7B35A72B9BE4F250946214DF9EF0ED22FE13AEB7BB
+// LINT_TAG 8430966713DB73C0B4C39D26ED52ADF48A00DE10C46274404957CC4B18A3DEA1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -723,6 +723,7 @@ public class AccessControlService {
         tmPersonnelDTO.setFirstname(acIdsDTO.getFirstname());
         tmPersonnelDTO.setLastname(acIdsDTO.getLastname());
         tmPersonnelDTO.setBusinessUnit(acIdsDTO.getDfltBusinessUnit());
+        tmPersonnelDTO.setFirstInitial(acIdsDTO.getFirstInitial());
         tmPersonnelDTO.setValidDl("F");
         tmPersonnelDTO.setDevPlanCreated("F");
 
