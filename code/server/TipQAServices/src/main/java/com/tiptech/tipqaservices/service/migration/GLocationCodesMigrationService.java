@@ -1,10 +1,11 @@
-// LINT_TAG 35A18D04EF29C1A681E5363B57783D317928B72CA57288A5C7FD377FC728FC45
+// LINT_TAG 8305DA0E514C0C924524F104C10F277B46D7E4097ADF3BE28BBE53B3AAB665C5
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class GLocationCodesMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> locationCodes, List<String> businessUnitList) {
-        Set<String> newLocationCodes = locationCodes.stream().filter(code -> !exportTracker.getLocationCodeSet().contains(code)).collect(Collectors.toSet());
+        Set<String> newLocationCodes = locationCodes.stream().filter(code -> !exportTracker.getLocationCodeSet().contains(code) && !StringHelper.isNullorEmpty(code)).collect(Collectors.toSet());
         if (!newLocationCodes.isEmpty()) {
             try {
                 List<GLocationCodes> locationCodeObjList = gLocationCodeDAO.getGLocationCodesList(new ArrayList<>(newLocationCodes), businessUnitList);
