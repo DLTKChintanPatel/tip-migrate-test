@@ -1,4 +1,4 @@
-// LINT_TAG 2943A45B30228697016BF46B8AE7DF4B3C3A554D3EB3EEC4F22539F8848207D0
+// LINT_TAG 7A0454F89C3356D717E7ACDB3B6C2DCCA0C144B0C00F815083C910BB1FB1406E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -551,7 +551,8 @@ public class BusinessUnitService {
         String lData = request.getStrReportHeaderImage();
         
         Session session = sessionFactory.getCurrentSession();
-        
+
+        businessUnit.setIpTypeCodeDefault(getDefaultIpTypeCode());
         businessUnit.setDateRevised(utilDAO.getDBCurrentDate(session));
         businessUnit.setBusinessUnitRev(1);
         businessUnit.setRevisedBy(userInfo.getLoginId());
@@ -999,7 +1000,7 @@ public class BusinessUnitService {
         ipType.setProcessGrpOrd(Long.valueOf(1));
         ipType.setDfltNewInspType("L");
         ipType.setCountry("USA");
-        ipType.setTypeCode("DEFAULT");
+        ipType.setTypeCode(getDefaultIpTypeCode());
         ipType.setBusinessUnit(businessUnit);
         ipType.setTypeRev(1);
         ipType.setTypeDesc("Default Inspection Type");
@@ -1008,6 +1009,10 @@ public class BusinessUnitService {
         ipType.setRevisedBy("system");
         ipType.setLockManProcRef("F");
         
+    }
+
+    private String getDefaultIpTypeCode() {
+        return "DEFAULT";
     }
     
     
