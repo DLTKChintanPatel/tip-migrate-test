@@ -1,4 +1,4 @@
-// LINT_TAG DDC2CE2A31D1585BF6CEBAFCE3FF181A50D8FF1B1E74FCDF473CC2A17C9C0D0D
+// LINT_TAG 4ED7AEF1ACA601FF83DF456CD08928CCA98815F011CD4D55CECB077873423104
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -100,7 +100,6 @@ public class TmParameterMigrationService extends BaseMigrationService {
         tmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", userInfo.getBusinessUnit(), tmSetup.getCommentsText(), 0L));
         tmSetup.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, tmSetup.getAttachmentGrp(), "TM", tmSetup.getBusinessUnit(), userInfo.getBusinessUnit()));
 
-        tmSetup.setTmsetupSn(0L);
         tmSetup.setBusinessUnit(userInfo.getBusinessUnit());
         tmSetup.setRevisionDate(currentDate);
         tmSetup.setRevisedBy(userInfo.getLoginId());

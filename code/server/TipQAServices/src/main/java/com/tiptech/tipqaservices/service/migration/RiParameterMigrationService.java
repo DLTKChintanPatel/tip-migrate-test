@@ -1,4 +1,4 @@
-// LINT_TAG 133A1AA488ED9070AAC87A58DD47EF94A18F6FF47056796C32976280B3A0397D
+// LINT_TAG AB3E902B77CD85DF1EC0196EC41018197E8CAC622C0AF43934E46ED3C5D8BD4D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -145,7 +145,6 @@ public class RiParameterMigrationService extends BaseMigrationService {
         sampleLevels.add(riSetup.getInitMajorSampLvl1916());
         sampleLevels.add(riSetup.getInspLevelDflt());
         sampleLevels.add(riSetup.getRiDfltInspLevel());
-        sampleLevels.add(riSetup.getRiDfltInspLevel());
         gSampleLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, sampleLevels, businessUnitList);
 
         samplePlans.add(riSetup.getSampMthdDflt());
@@ -240,16 +239,14 @@ public class RiParameterMigrationService extends BaseMigrationService {
         riSetup.setApprovalGroup(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), riSetup.getApprovalGroup(), importTracker));
         riSetup.setSkipLotEmailTo(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), riSetup.getSkipLotEmailTo(), importTracker));
 
+
         BusinessUnitOnlyRequestDTO request = new BusinessUnitOnlyRequestDTO();
         request.setBusinessUnit(userInfo.getBusinessUnit());
-        RiSetupResponseDTO riSetupResponseDTO = receivingInspectionService.getRiSetup(request);
-        RiSetup riSetupCurr = riSetupResponseDTO.getRiSetup();
+        RiSetup riSetupCurr = receivingInspectionService.getRiSetup(request).getRiSetup();
         copyProperties(riSetup, riSetupCurr, getRiSetupIgnoreProperties());
 
-        RISetupRequestDTO modifiedRiSetupDTO = new RISetupRequestDTO();
         riSetupDTO.setRiSetup(riSetupCurr);
-        copyProperties(riSetupDTO, modifiedRiSetupDTO);
-        receivingInspectionService.saveRiSetup(modifiedRiSetupDTO);
+        receivingInspectionService.saveRiSetup(riSetupDTO);
 
         Date currentDate = dateUtils.getCurrentDBDate();
         long sn = receivingDAO.getMaxRisetupSn(userInfo.getBusinessUnit());

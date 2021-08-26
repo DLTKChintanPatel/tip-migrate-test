@@ -1,4 +1,4 @@
-// LINT_TAG 15CB3D9DEB69FA2F39514F4F09965AEAA2C95C81E098888B19E8E5A91118F73C
+// LINT_TAG 41B1F085704658D8D14ECAE83AFCEBE404D4324C83D9CEF74C7893D8B7EF7AFE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -21,7 +21,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 @Service(value = "TcmParameterMigrationService")
@@ -137,16 +136,13 @@ public class TcmParameterMigrationService extends BaseMigrationService {
     private void saveOrUpdateTcmParameterMigrationData(SaveImSetupRequestDTO tcmSetupDTO, ImportTracker importTracker) throws Exception {
         ImSetup tcmSetup = tcmSetupDTO.getImSetup();
 
-
         tcmSetup.setCommentsMtsn(memoService.saveMemoHtml("TCM", userInfo.getBusinessUnit(), tcmSetupDTO.getCommentText(), 0L));
         tcmSetup.setCommentsAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, tcmSetup.getCommentsAttachmentGrp(),
                 "TCM", tcmSetup.getBusinessUnit(), userInfo.getBusinessUnit()));
 
         tcmSetup.setBusinessUnit(userInfo.getBusinessUnit());
-        SaveImSetupRequestDTO modifiedTcmSetupDTO = new SaveImSetupRequestDTO();
-        copyProperties(tcmSetupDTO, modifiedTcmSetupDTO);
-        modifiedTcmSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());
-        modifiedTcmSetupDTO.setImSetup(tcmSetup);
-        temperatureControlledMaterialService.saveImSetup(modifiedTcmSetupDTO);
+        tcmSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());
+        tcmSetupDTO.setImSetup(tcmSetup);
+        temperatureControlledMaterialService.saveImSetup(tcmSetupDTO);
     }
 }
