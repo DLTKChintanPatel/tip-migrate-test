@@ -1,4 +1,4 @@
-// LINT_TAG ADCD3A5E1BEBD5483D3266EEFA3C1152973D40AE6858FE338A281BB109E0CBBF
+// LINT_TAG 1864B94AFE4AB5A5C4437111CCC07675749C5CBE6007C605EF538D0F2F8A1E7A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -76,7 +77,7 @@ public class SrCategoryMigrationService extends BaseMigrationService {
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> srCategory, List<String> businessUnitList) throws SQLException {
-        Set<String> newSrCategories = srCategory.stream().filter(x -> !exportTracker.getSrCategorySet().contains(x) && !isNull(x)).collect(Collectors.toSet());
+        Set<String> newSrCategories = srCategory.stream().filter(x -> !exportTracker.getSrCategorySet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newSrCategories.isEmpty()) {
             try {
                 List<String> newSrCategoryList = new ArrayList<>(newSrCategories);

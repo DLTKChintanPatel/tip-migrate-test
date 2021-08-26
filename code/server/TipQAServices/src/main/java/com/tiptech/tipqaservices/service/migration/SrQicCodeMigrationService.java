@@ -1,10 +1,11 @@
-// LINT_TAG C108196A413D4F53440DFBFE65E2515CDE426E592C30079CA613B870B333389E
+// LINT_TAG 3AB78CBEBFB8289F23BE125D6941D97321A49E873ACD1289078068424CCFBBBF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.SrQICCodesDAO;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class SrQicCodeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> srQicCodeList, List<String> businessUnitList) {
-        srQicCodeList = srQicCodeList.stream().filter(srQicCode -> !exportTracker.getSrQicCodeSet().contains(srQicCode)).collect(Collectors.toSet());
+        srQicCodeList = srQicCodeList.stream().filter(srQicCode -> !exportTracker.getSrQicCodeSet().contains(srQicCode) && !StringHelper.isNullorEmpty(srQicCode)).collect(Collectors.toSet());
         if (!srQicCodeList.isEmpty()) {
             try {
                 List<SrQICCodes> sqQicCodeObjList = srQICCodesDAO.getSrQicCodeList(new ArrayList<>(srQicCodeList), businessUnitList);
