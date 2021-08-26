@@ -1,4 +1,4 @@
-// LINT_TAG A5EBCA0FE5170F89F7FFCAEA13F68CBEE35F2F6D4E75D79484FF054DECF041D1
+// LINT_TAG C3B628A0E77093F7858F7B1C973115D0AD85A8CC69D1DD1C993424A81C4077C7
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
@@ -127,6 +128,7 @@ public class ResultantMigrationDTO {
     private RiParameterMigrationDTO riParameters;
     private List<SrCategoryMigrationDTO> srCategoryList = new ArrayList<>();
     private IpSetupUpdateRequestDTO ipParameters;
+    private SnSetupDTO snSetup;
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -678,5 +680,13 @@ public class ResultantMigrationDTO {
 
     public void setIpParameters(IpSetupUpdateRequestDTO ipParameters) {
         this.ipParameters = ipParameters;
+    }
+
+    public SnSetupDTO getSnSetup() {
+        return snSetup;
+    }
+
+    public void setSnSetup(SnSetupDTO snSetup) {
+        this.snSetup = snSetup;
     }
 }
