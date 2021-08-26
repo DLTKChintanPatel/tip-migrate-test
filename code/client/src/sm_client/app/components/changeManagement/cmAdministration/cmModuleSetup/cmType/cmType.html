@@ -1,9 +1,9 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-8">
-            <div class="col-md-8 col-sm-8">
+            <div class="col-md-12 col-sm-12">
                 <div class="row" style="margin-bottom: 10px !important;">
-                    <div class="col-sm-2">
+                    <div class="col-sm-1">
                         <label>{{vm.vari[0].CM_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
@@ -15,13 +15,13 @@
                     <div class="col-sm-2">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-3">
                         <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit')" />
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-2">
+                    <div class="col-sm-1">
                         <label>{{vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-sm-2">
@@ -38,7 +38,7 @@
                     <div class="col-sm-2">
                         <label>{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-3">
                         <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed')" />
                     </div>
@@ -55,7 +55,7 @@
                 <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disablePrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disableNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.disableNextRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly  || vm.domain.showHistory" ng-click="vm.createNewCmType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.userData.menuAccessMap.CMfrmCmType1135.accessType != 'E'  || vm.domain.showHistory" ng-click="vm.createNewCmType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory || !vm.domain.currentSelectedRecord" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>

@@ -1,4 +1,4 @@
-// LINT_TAG 9FF8E1E5745E4FF6EB165014AF021AFE1FBAF34DDD428A566C6D45BCBCC12062
+// LINT_TAG 497CA657CDD47DD9A347470C824EFF2CD4F867D6B427E754872BFC1C19513886
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -638,6 +638,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             if (selectedRow[0].project) {
                 this.fmeRecord.fmeProject = selectedRow[0].project;
             }
+            this.fmeRecord.fmePriority = selectedRow[0].priorityRating;
             this.dataModified();
             this.focusId = "fmeContract";
             this.doFocus();
@@ -868,7 +869,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "isReadOnly":              false,
                 "isRequired":              true,
                 "drawRedBorder":           false,
-                "maxlength":               '255',
+                "maxlength":               255,
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "fmeSummary",
                 "ngChangeEventName":       "dataModified",
@@ -912,6 +913,8 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "fmeLn",
                 "ngChangeEventName":       "dataModified",
+                "minimum":                 0,
+                "maxlength":               10,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -930,6 +933,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "bindValue":               "releaseNum",
                 "ngChangeEventName":       "dataModified",
                 "minimum":                 0,
+                "maxlength":               10,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -990,6 +994,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "bindValue":               "siteCode",
                 "dropdownselection":       "siteCodeList",
                 "ngChangeEventName":       "dataModified",
+                "maxlength":               15,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1141,6 +1146,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "fmePartCriticality",
+                "maxlength":               15,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1158,6 +1164,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "fmeMslLevel",
+                "maxlength":               2,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1213,7 +1220,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "dataSourceName":          "fmeRecord",
                 "bindValue":               "alternate",
                 "ngChangeEventName":       "dataModified",
-                "maxlength":               50,
+                "maxlength":               60,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1234,6 +1241,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "bindValue":               "fmeContract",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openContractFindForm",
+                "ngBlurEventName":         "getContractData",
                 "maxlength":               130,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1254,6 +1262,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
                 "bindValue":               "fmeProject",
                 "ngClickEventName":        "projectFindForm",
                 "ngChangeEventName":       "dataModified",
+                "ngBlurEventName":         "getProjectData",
                 "maxlength":               50,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1382,7 +1391,7 @@ class FmeIdentificationController extends FailureModeEffectsController {
             },
             {
                 "id":                      "fmeInspector",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "AUTHOR",
                 "isVisible":               true,
                 "isReadOnly":              true, //WR-TWJ-783JMW0006.07
@@ -1506,6 +1515,50 @@ class FmeIdentificationController extends FailureModeEffectsController {
     fmeDrawNumModified () {
         this.fmeRecord.fmeDrawRev = null;
         this.dataModified();
+    }
+
+    getProjectData() {
+        if (!this.isNullOrEmpty(this.fmeRecord.fmeProject)) {
+            let params = {
+                "project":      this.fmeRecord.fmeProject,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].contract) {
+                            this.fmeRecord.fmeContract = projectList[0].contract;
+                        }
+                        this.fmeRecord.fmePriority = projectList[0].priorityRating;
+                    }
+                }
+            });
+        }
+    }
+
+    getContractData() {
+        if (!this.isNullOrEmpty(this.fmeRecord.fmeContract)) {
+            let params = {
+                "contract":     this.fmeRecord.fmeContract,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let projectList = data.data.projectList;
+                    if (projectList && projectList.length > 0) {
+                        if (projectList[0].project) {
+                            this.fmeRecord.fmeProject = projectList[0].project;
+                        }
+                        this.fmeRecord.fmePriority = projectList[0].priorityRating;
+                    }
+                }
+            });
+        }
     }
 }
 

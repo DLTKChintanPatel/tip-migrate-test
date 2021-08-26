@@ -1,4 +1,4 @@
-// LINT_TAG 4E0A5975295456DCCDFA18A6E18BDD33FA0C3934490E7248ED1AE45B392FE7AA
+// LINT_TAG 991698CBBE388AEE3CFCEAD548D964532802231E22E56BCBA1BD0E4B5BA84D93
 'use strict';
 
 class FmeTypeRelApprovalGroupService {
@@ -23,6 +23,7 @@ class FmeTypeRelApprovalGroupService {
             {
                 "alignment": 'center',
                 "dataField": 'groupId',
+                "dataType":  'string',
                 "caption":   lang.APPROVAL_GROUP
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 864803B59394CAACED6A6F44934D95600C1AC6B5A5457E7CEC55698F1403C097
+// LINT_TAG EE6D98BA123C8CB1CC53E50F83C51E6EDC2A08F2DC055D54B37D47DDD18A0702
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -146,7 +146,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
-            if (e.fmeTaskPlanGridData.length > 0) {
+            if (self.fmeTaskPlanGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && self.selectedFmeTaskPlanRowIndex < 1) {
                     self.selectedFmeTaskPlanRowIndex = 0;
@@ -197,8 +197,12 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         };
         gridConfig.onEditingStart = ( e ) => {
             if ( e.data ) {
-                e.component.selectRows(e.key, false);
+                // e.component.selectRows(e.key, false);
                 if (e.column.dataField == 'dateExtended' && !e.data.dateActionDue) {
+                    e.cancel = true;
+                }
+                let fmeType = this.domain.getFmeType();
+                if (e.column.dataField == 'dateCompleted' && fmeType && fmeType.editTaskPlanDateComplete != 'T') {
                     e.cancel = true;
                 }
             }
@@ -243,20 +247,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data) {
-                // $log.info( 'onCellClick', e );
-                let fmeType = this.domain.getFmeType();
-                if (fmeType) {
-                    if (fmeType.editTaskPlanDateComplete == 'T') {
-                        e.component.columnOption("dateCompleted", "allowEditing", true);
-                    } else {
-                        e.component.columnOption("dateCompleted", "allowEditing", false);
-                    }
-                } else {
-                    e.component.columnOption("dateCompleted", "allowEditing", false);
-                }
-            }
-            e.component.selectRowsByIndexes(e.rowIndex, false);
+            e.component.selectRowsByIndexes(e.rowIndex);
         };
 
         gridConfig.onRowUpdated = ( e ) =>{
@@ -311,6 +302,9 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         // gridConfig.onRowUpdated(e => {
         //     this.saveTaskPlans();
         // });
+        gridConfig.customizeColumns = (columns) => {
+            // Do nothing on purpose; this is to override the default grid behavior which breaks bands.
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.fmeTaskPlanGridContainer, self.fmeTaskPlanGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.fmeTaskPlanGridContainer, self.fmeTaskPlanGridGenericName, self.gridConfigList, self.vari[0]);
@@ -1026,7 +1020,7 @@ class FmeTaskPlanController extends FailureModeEffectsController {
         this.selectedFmeTaskPlanRowIndex = this.fmeTaskPlanGridData.length - 1;
         this.timeout(() => {
             getGridInstance(this.fmeTaskPlanGridContainer).selectRowsByIndexes(this.selectedFmeTaskPlanRowIndex);
-        }, 0);
+        }, 100);
 
         // this.saveTaskPlans();
     }

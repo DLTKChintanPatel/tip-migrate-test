@@ -1,4 +1,4 @@
-// LINT_TAG 614897CB68CF722550D8B769BB1630057EC511566280D150A48E13C7702AA543
+// LINT_TAG 64E38C1AB5B6D21F0C94932FFE5ACE793BC7B04DC58F9595BAAFCEB04F6F28D5
 'use strict';
 
 import $log from 'hlog';
@@ -209,9 +209,10 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value.toUpperCase());
                                     self.domain.relationDataEdited = true;
-                                }
+                                },
+                                "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
@@ -221,12 +222,6 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
-                    col.validationRules = [
-                        {
-                            "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
-                        },
-                    ];
                 } else if (col.dataField === 'locateCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.locateCode) {
@@ -247,7 +242,7 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value.toUpperCase());
                                     self.domain.relationDataEdited = true;
                                 }
                             });
@@ -270,11 +265,13 @@ class FmeTypeRelApprovalGroupController extends FmeTypeController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == 'asmntOrder') {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.asmntOrder = args.value;
-                    self.domain.relationDataEdited = true;
-                };
+            if (e.parentType == "dataRow") {
+                if (e.dataField == 'asmntOrder') {
+                    e.editorOptions.onValueChanged = function (args) {
+                        e.row.data.asmntOrder = args.value >= 0 ? (args.value <= 9999999999 ? args.value : 9999999999) : 0;
+                        self.domain.relationDataEdited = true;
+                    };
+                }
             }
         };
 

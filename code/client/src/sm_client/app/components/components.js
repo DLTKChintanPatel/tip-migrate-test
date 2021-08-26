@@ -1,4 +1,4 @@
-// LINT_TAG 1FF98A745A893CEF56C8DCD57AC045788823D43AF27B4AB3D5F8B22B8CB49A75
+// LINT_TAG 3C131E116E9CBABD5A8C902AD52FF8CF529C1CA9CC2C7DE31EA6A7CE670E936
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -214,6 +214,7 @@ import fmeProcessReportType from './failureModeEffects/fmeAdministration/moduleS
 import detectionControl from './codeMaintenance/detectionControl/detectionControl';
 import preventionControl from './codeMaintenance/preventionControl/preventionControl';
 import failureMode from './codeMaintenance/failureMode/failureMode';
+import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -431,6 +432,7 @@ export default angular.module('app.components', [
     fmeProcessReportType.name,
     detectionControl.name,
     preventionControl.name,
-    failureMode.name
+    failureMode.name,
+    cmType.name
 ])
     .controller('ComponentController', ComponentController);
