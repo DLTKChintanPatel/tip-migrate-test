@@ -1,4 +1,4 @@
-// LINT_TAG E6DE1D1517AB9C15550DAC834310AD796AFFCBC62D6A48E703DF138D48EC61E3
+// LINT_TAG 4BB495335D51000E3D1385FDC8A366685CEECEC8EEEFAB2E344E67631E322949
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -255,6 +255,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.skillLevelChanged();
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
             this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
@@ -367,12 +368,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     enableDisableMeasurmentReq () {
+        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
 
     changeMeasurementReq () {
-        if ( this.critRecord.measurementReq == "T" ) {
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
@@ -385,7 +388,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
-                this.critRecord.allowAttributeSpecs = 'F';
                 this.critRecord.machineCapable = 'F';
                 this.resetMachineData(this.critRecord);
             }
@@ -914,6 +916,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.emptyDescriptionFields();
         this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );

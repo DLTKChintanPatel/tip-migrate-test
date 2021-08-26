@@ -1,4 +1,4 @@
-// LINT_TAG 1E32865BFB7E4FE13C494B772C478C0706BCAD77C0CE8813B0AD4F6655169FCC
+// LINT_TAG 48D89CDB1A73D699CF36E4E29C9A05B5BB400FF26EF30D61FA75B0AD024D448D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -324,6 +324,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.skillLevelChanged();
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
             this.pepareCharDimProperties();
             this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
@@ -433,12 +434,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     enableDisableMeasurmentReq () {
+        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
 
     changeMeasurementReq () {
-        if ( this.critRecord.measurementReq == "T" ) {
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
@@ -923,6 +926,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.emptyDescriptionFields();
         this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );
