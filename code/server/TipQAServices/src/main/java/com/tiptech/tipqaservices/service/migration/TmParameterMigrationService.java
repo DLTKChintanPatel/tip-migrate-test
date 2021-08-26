@@ -1,4 +1,4 @@
-// LINT_TAG EB41309AAC5EAE0228FD9F5467BF0B4700FC6A33CA4BEDD5508B78EE06F54F50
+// LINT_TAG DDC2CE2A31D1585BF6CEBAFCE3FF181A50D8FF1B1E74FCDF473CC2A17C9C0D0D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.TmCodeMaintService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -48,7 +49,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
     TmPersonnelDAO tmPersonnelDAO;
 
     public static String getKey(TmSetup dto) {
-        return dto.getTmsetupSn() + "_" + dto.getBusinessUnit();
+        return MigrationEnums.BU_MIGRATION_OBJECTS.TmParameters.getFileName() + "_" + dto.getBusinessUnit();
     }
 
     public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker) throws SQLException {

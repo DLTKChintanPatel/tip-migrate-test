@@ -1,4 +1,4 @@
-// LINT_TAG B80CF6073A54F6BF2EBD0E277C6E4F7977EDA78EC026CA097B3981A57C19DBF5
+// LINT_TAG 15CB3D9DEB69FA2F39514F4F09965AEAA2C95C81E098888B19E8E5A91118F73C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -8,6 +8,7 @@ import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
@@ -56,7 +57,7 @@ public class TcmParameterMigrationService extends BaseMigrationService {
     TemperatureControlledMaterialService temperatureControlledMaterialService;
 
     public static String getKey(SaveImSetupRequestDTO dto) {
-        return dto.getImSetup().getImSetupPk() + "_" + dto.getBusinessUnit();
+        return MigrationEnums.BU_MIGRATION_OBJECTS.TcmParameters.getFileName() + "_" + dto.getBusinessUnit();
     }
 
     public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws SQLException {

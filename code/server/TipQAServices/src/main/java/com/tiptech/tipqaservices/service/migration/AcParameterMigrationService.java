@@ -1,4 +1,4 @@
-// LINT_TAG C945E592111C3C731531C640DEA67C683B823AA91130D88620B6EB498AAD92D9
+// LINT_TAG 41E3B16A4662160406366FDF9A7F1A6CD65A0C678B1C6CEEBC6122B79CB2482C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -39,7 +39,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
     GlobalProductSetupService globalProductSetupService;
 
     public static String getKey(GSetupDTO dto) {
-        return String.valueOf(dto.getGsetupSn());
+        return MigrationEnums.BU_MIGRATION_OBJECTS.AcParameters.getFileName() + "_" + MigrationEnums.BU_STRING.DFLT_AC;
     }
 
     public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker) throws Exception {

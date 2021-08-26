@@ -1,4 +1,4 @@
-// LINT_TAG F36605562B6CE3FE59CF8FCF10CA82A67BB8ACC9E68A9D284A22B3603DA82AC0
+// LINT_TAG E42AAB10CBDB28588F86162807A8EBA3125E8E33D0718A49DFE8AA616440B132
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.IpSetupDAO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.IpGlobalParamsSetupService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -61,7 +62,7 @@ public class IpParameterMigrationService extends BaseMigrationService {
     IpGlobalParamsSetupService ipGlobalParamsSetupService;
 
     public static String getKey(IpSetupUpdateRequestDTO dto) {
-        return dto.getIpSetup().getIpsetupSn() + "_" + dto.getIpSetup().getBusinessUnit();
+        return MigrationEnums.BU_MIGRATION_OBJECTS.IpParameters.getFileName() + "_" + dto.getIpSetup().getBusinessUnit();
     }
 
     public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws Exception {

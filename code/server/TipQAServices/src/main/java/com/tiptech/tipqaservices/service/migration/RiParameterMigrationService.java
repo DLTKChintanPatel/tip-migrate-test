@@ -1,4 +1,4 @@
-// LINT_TAG 6AE10DEE4A3E892A049F91F865E9EBF420C5E8E5D73C101B0973D35FAD10D73B
+// LINT_TAG 133A1AA488ED9070AAC87A58DD47EF94A18F6FF47056796C32976280B3A0397D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -13,6 +13,7 @@ import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.RiParameterMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
@@ -80,7 +81,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
     ReceivingDAO receivingDAO;
 
     public static String getKey(RiParameterMigrationDTO dto) {
-        return dto.getRiSetupDTO().getRiSetup().getRisetupSn() + "_" + dto.getRiSetupDTO().getRiSetup().getBusinessUnit();
+        return MigrationEnums.BU_MIGRATION_OBJECTS.RiParameters.getFileName() + "_" + dto.getRiSetupDTO().getRiSetup().getBusinessUnit();
     }
 
     public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws Exception {
