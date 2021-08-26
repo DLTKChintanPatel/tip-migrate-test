@@ -1,4 +1,4 @@
-// LINT_TAG 6DB7FC1C09A31A71076B61868EE414E9E35E0E10634AAFAB758E56622F7D4B31
+// LINT_TAG E8E6343DF288BDE28C642E233EEE2DE5143C8D7B81843BE5A393EFFBD0F066EE
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
@@ -50,10 +51,8 @@ import org.springframework.stereotype.Service;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service(value = "TimeZoneConvertService")
@@ -368,9 +367,9 @@ public class TimeZoneConvertService {
         List<Method> sourceMethod = Arrays.stream(source.getClass().getMethods())
                 .filter(s -> s.getReturnType().equals(Date.class) || (s.getParameterCount() == 1 && s.getParameterTypes()[0].equals(Date.class)))
                 .collect(Collectors.toList());
-        Map<String, Method> mapSourcePropToGetterMethod = getPropToMethod(fieldNames, sourceMethod,
+        Map<String, Method> mapSourcePropToGetterMethod = PropertyUtil.getPropertyToMethodMap(fieldNames, sourceMethod,
                 "get");
-        Map<String, Method> mapTargetPropToSetterMethod = getPropToMethod(fieldNames, sourceMethod,
+        Map<String, Method> mapTargetPropToSetterMethod = PropertyUtil.getPropertyToMethodMap(fieldNames, sourceMethod,
                 "set");
         for(String fieldName : fieldNames) {
             Date date = (Date) mapSourcePropToGetterMethod.get(fieldName).invoke(source);
@@ -379,24 +378,5 @@ public class TimeZoneConvertService {
         }
     }
 
-    public Map<String, Method> getPropToMethod(String [] properties, List<Method> methods, String methodType) {
-        Map<String, Method> result = new HashMap<>();
-        try {
-            String methodName;
-            methodType = methodType.substring(0, 3);
-            for (String prop : properties) {
-                for (Method method : methods) {
-                    methodName = method.getName();
-                    if (Objects.equals((methodType + prop).toLowerCase(), methodName.toLowerCase())) {
-                        result.put(prop, method);
-                        break;
-                    }
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return result;
-    }
 
 }
