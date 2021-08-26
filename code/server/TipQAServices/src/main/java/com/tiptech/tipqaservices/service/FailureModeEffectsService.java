@@ -1,4 +1,4 @@
-// LINT_TAG 7BD9839B62981655C9030F51989055FAEBCCA61E1B01AF4FA9E3BEAD3AA6C266
+// LINT_TAG 2F9CF73D83D6874750A45115B7EB398148BCF486F8D0D3908DAB120AD5AEDFD6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -957,7 +957,11 @@ public class FailureModeEffectsService extends BaseDAO {
 
     private List<String> getUnclosedCaList(Session session, List<FmeTaskPlan> fmeTaskPlanList, String businessUnit) {
         List<String> canumberList = fmeTaskPlanList.stream().map(item -> item.getCanumber()).collect(Collectors.toList());
-        return correctiveActionDAO.getUnclosedCaList(session, canumberList, businessUnit);
+        if (!canumberList.isEmpty()) {
+            return correctiveActionDAO.getUnclosedCaList(session, canumberList, businessUnit);
+        } else {
+            return new ArrayList<>();
+        }
     }
 
     @Transactional
@@ -977,10 +981,10 @@ public class FailureModeEffectsService extends BaseDAO {
         String nextStatus = getNextStatusForFme(fmeRecord.getFmeStatus());
         List<FmeTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
         List<FmeTaskPlan> fmeTaskPlanList = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(session, req.getBusinessUnit(), req.getFmesn());
+        List<String> canumberList = getUnclosedCaList(session, fmeTaskPlanList, req.getBusinessUnit());
         if(!isTaskPlansComplete(fmeTaskPlanList)) {
             response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
-        } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls())) {
-            List<String> canumberList = getUnclosedCaList(session, fmeTaskPlanList, req.getBusinessUnit());
+        } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls()) && !canumberList.isEmpty()) {
             response.setMessage(PropertyUtil.getString("THE_FME_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_FME_RECORD").replace("%1%", String.join(", ", canumberList)));
         } else {
             if ("WA".equals(nextStatus)) {
