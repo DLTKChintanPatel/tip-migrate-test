@@ -35,6 +35,9 @@
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                             <input type="text" validate-number id="maxRecordCount" class="form-control"  onKeyPress="if(this.value.length==5) return false;" min="-1" max="9999" ng-disabled="vm.domain.viewOnly " ng-change="vm.domain.recordIsEdited()" ng-blur="vm.validateMaxRecordCount()" ng-model="vm.domain.currentSelectedRecord.maxRecordCount" ng-focus="vm.helpModalListener(vm.vari[0].MAX_RECORD_COUNT, 'Max_Record_Count', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:2')">
                         </div>
+                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                            <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].SUGGESTED_5000_MAX}}</label>
+                        </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-7 col-md-7 text-right">
