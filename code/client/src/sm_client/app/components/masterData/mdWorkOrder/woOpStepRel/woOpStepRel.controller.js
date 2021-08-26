@@ -1,4 +1,4 @@
-// LINT_TAG 2837FBA45963E46C25B32ED3DBC18D7BF68EC4E39DB0306522D6695B639A236E
+// LINT_TAG F78A2F17EC9B9D4B347E1E6DAE41C9E5208DF09594B7345B1683DAAE36242916
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1232,7 +1232,7 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     canEditSteps() {
-        return this.domain.sfeSetup.alwEditWorkOrder == 'T' && this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS';
+        return this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS';
     }
 }
 
