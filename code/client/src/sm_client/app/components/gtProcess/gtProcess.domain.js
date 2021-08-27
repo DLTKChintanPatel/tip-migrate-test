@@ -1,4 +1,4 @@
-// LINT_TAG 47A0F70D761C9BD83C8FD745B4173673D162204906E637D5682F6212A343D8B6
+// LINT_TAG 924FEC5A3D7B6640951546B54D421C1EF6CF6858F4FBC62EDEBB6FA14C228E3C
 'use strict';
 import $log from 'hlog';
 
@@ -24,6 +24,7 @@ class GtProcessDomain {
         this.listOfPreventStatusCode = [];
         this.statusList = [];
         this.currentGtGridResults = [];
+        this.allAttachmentBarSettings = [];
     }
 
     createRecord() {

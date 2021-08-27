@@ -1,4 +1,4 @@
-// LINT_TAG 4D515B85A4A35C688DE9DA3B97081789D32B61B984B18A0E06BDD9FF5651B289
+// LINT_TAG 232CDFC88C62C61DA7116CFC20845278DF4C093CCFAE2D6F7D7E93D33D7505DD
 'use strict';
 
 import $log from 'hlog';
@@ -193,7 +193,7 @@ class FmeTypeController extends ComponentController {
                 angular.merge(this.domain.currentSelectedRecord, data);
                 this.domain.newRecord = false;
                 this.domain.isCommentsUpdated = false;
-                this.saveChanges();
+                this.saveChanges(true);
             }
         });
     }
@@ -204,12 +204,12 @@ class FmeTypeController extends ComponentController {
                 this.domain.currentSelectedRecord.typeRev = data.typeRev;
                 this.domain.newRecord = false;
                 this.domain.isCommentsUpdated = false;
-                this.saveChanges();
+                this.saveChanges(true);
             }
         });
     }
 
-    saveChanges() {
+    saveChanges(forceAdd = false) {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.convertDataForServer(this.domain.currentSelectedRecord);
             let params = {
@@ -237,7 +237,7 @@ class FmeTypeController extends ComponentController {
                         this.domain.currentSelectedRecordOriginalData = data.fmeType;
                         this.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                        this.updateFmeTypeGridData();
+                        this.updateFmeTypeGridData(forceAdd);
                         this.domain.clearFlags();
                         this.setScreenReadOnly();
                         this.scope.$broadcast("FME_TYPE_RECORD_CHANGED", true);
@@ -249,8 +249,8 @@ class FmeTypeController extends ComponentController {
         });
     }
 
-    updateFmeTypeGridData() {
-        if (this.domain.currentSelectedRecordOriginalData.typeRev > 1) {
+    updateFmeTypeGridData(forceAdd = false) {
+        if (this.domain.currentSelectedRecordOriginalData.typeRev > 1 && !forceAdd) {
             if (this.domain.fmeTypeGridOriginalData && this.domain.fmeTypeGridOriginalData.length > 0) {
                 let rowIndex = this.domain.fmeTypeGridOriginalData.findIndex(item => item.type == this.domain.currentSelectedRecordOriginalData.type);
                 if (rowIndex != -1) {

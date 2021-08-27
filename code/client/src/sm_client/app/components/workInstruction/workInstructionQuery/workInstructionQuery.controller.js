@@ -1,4 +1,4 @@
-// LINT_TAG 8403EEF13ECFC3A88299B58A18F48C3C1E4D5439F0A9471EFF1C0BF9607F3C5C
+// LINT_TAG E97070BC03118CF291E6548FD007646B5590239555928DB2EE5AC255AFE89A63
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -89,33 +89,34 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
         this.domain.selectedRouting = null;
         let params = {
-            "businessUnit":     this.userData.businessUnit,
-            "routeCode":        this.domain.queryData.routeCode ? this.domain.queryData.routeCode.toUpperCase() : "",
-            "description":      this.domain.queryData.description,
-            "routingNumber":    this.domain.queryData.routingNumber,
-            "routingReleased":  this.domain.queryData.routingReleased,
-            "routeRev":         this.domain.queryData.routeRev,
-            "mrpRevision":      this.domain.queryData.mrpRevision,
-            "alternate":        this.domain.queryData.alternate,
-            "hostOrganization": this.domain.queryData.hostOrganization,
-            "orgRouteCode":     this.domain.queryData.orgRouteCode,
-            "ncNumber":         this.domain.queryData.ncNumber,
-            "dateRevisedFrom":  this.domain.queryData.dateRevisedFrom ? this.dateToFrmtDate(this.domain.queryData.dateRevisedFrom) : null,
-            "dateRevisedTo":    this.domain.queryData.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryData.dateRevisedTo) : null,
-            "whoModified":      this.domain.queryData.whoModifiedwhoModified,
-            "routingType":      this.domain.queryData.routingType, //routeType
-            "operationCode":    this.domain.queryData.operationCode,
-            "workCenter":       this.domain.queryData.workCenter,
-            "departmentCode":   this.domain.queryData.departmentCode,
-            "processCode":      this.domain.queryData.processCode,
-            "toolNumber":       this.domain.queryData.toolNumber,
-            "skillLevel":       this.domain.queryData.skillLevel,
-            "rStatus":          "A",
+            "businessUnit":         this.userData.businessUnit,
+            "routeCode":            this.domain.queryData.routeCode ? this.domain.queryData.routeCode.toUpperCase() : "",
+            "description":          this.domain.queryData.description,
+            "routingNumber":        this.domain.queryData.routingNumber,
+            "routingReleased":      this.domain.queryData.routingReleased,
+            "routeRev":             this.domain.queryData.routeRev,
+            "mrpRevision":          this.domain.queryData.mrpRevision,
+            "alternate":            this.domain.queryData.alternate,
+            "hostOrganization":     this.domain.queryData.hostOrganization,
+            "orgRouteCode":         this.domain.queryData.orgRouteCode,
+            "ncNumber":             this.domain.queryData.ncNumber,
+            "dateRevisedFrom":      this.domain.queryData.dateRevisedFrom ? this.dateToFrmtDate(this.domain.queryData.dateRevisedFrom) : null,
+            "dateRevisedTo":        this.domain.queryData.dateRevisedTo ? this.dateToFrmtDate(this.domain.queryData.dateRevisedTo) : null,
+            "whoModified":          this.domain.queryData.whoModifiedwhoModified,
+            "routingType":          this.domain.queryData.routingType, //routeType
+            "operationCode":        this.domain.queryData.operationCode,
+            "workCenter":           this.domain.queryData.workCenter,
+            "departmentCode":       this.domain.queryData.departmentCode,
+            "processCode":          this.domain.queryData.processCode,
+            "toolNumber":           this.domain.queryData.toolNumber,
+            "skillLevel":           this.domain.queryData.skillLevel,
+            "rStatus":              "A",
+            "allowMaxRecordsLimit": true
         };
         this.dataService.getRoutingList(params)
             .then(data => {
                 $log.info('routingList: ', data);
-                if (data.data.message) {
+                if (data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
                     this.domain.workInstructions.disallowApprove = true;
                     this.warningMessage = data.data.message;
                     angular.element('#generalWorkInstructionQueryWarningModal').modal('show');
@@ -246,7 +247,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
         this.dataService.getWOQueryResult( params ).then( data => {
             $log.info( "getWOQueryResult: ", data );
-            if ( data.data.message ) {
+            if ( data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
                 this.domain.workInstructions.disallowApprove = true;
                 this.warningMessage = this.getVariMessage( data.data.message );
                 angular.element( '#generalWorkInstructionQueryWarningModal' ).modal( 'show' );

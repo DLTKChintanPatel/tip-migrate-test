@@ -1,4 +1,4 @@
-// LINT_TAG 70C4E893BF15CD02334EE79413D7CBAC26A21BAD976C774FC68D035551027042
+// LINT_TAG B8E5544855371EE30675D2D04E30E0CA362DE4F9591AB23657DC5106498A2CC
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -10,6 +10,7 @@ import { openAssetStatusFindForm } from '../../common/assetStatusFindForm/assetS
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class gtCalibrationScheduleController extends CodeMaintenanceController {
     constructor(gtcalibrationhistoryservice, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -69,40 +70,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
-    }
-
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'gt/gtCalibrationHistory';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-
-        return form;
-    }
-
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
-
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
-
-            form.appendChild( hiddenField );
-        } );
+        downloadFileFromServer('POST', 'gt/gtCalibrationHistory', this.prepParamsForReport());
     }
 
     prepParamsForReport () {
