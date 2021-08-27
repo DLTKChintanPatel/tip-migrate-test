@@ -11,7 +11,7 @@
       </generator>
     </id>
     <property name="changeDisposition" type="string">
-      <column length="255" name="CHANGE_DISPOSITION" not-null="true">
+      <column length="20" name="CHANGE_DISPOSITION" not-null="true">
         <comment>Change Disposition: An alpha numeric uppercase Change Disposition code </comment>
       </column>
     </property>

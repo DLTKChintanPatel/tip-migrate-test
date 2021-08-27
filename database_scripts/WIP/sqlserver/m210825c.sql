@@ -4,7 +4,7 @@
     mods by: Enosis
        date:08/25/2021
    versions: 10.0.0.16
-      issue: TWJ-2332
+      issue: TWJ-5857
        desc: New Table CM_CHANGE_DISPOSITION
 */
 
@@ -31,7 +31,7 @@ Begin
 	begin
 
         CREATE TABLE CM_CHANGE_DISPOSITION (
-			CHANGE_DISPOSITION nvarchar(255) NOT NULL,
+			CHANGE_DISPOSITION nvarchar(20) NOT NULL,
 			CHANGE_DISPOSITION_DESC nvarchar(255),
 			REVISED_BY nvarchar(8),
 			DATE_REVISED datetime,
