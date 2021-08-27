@@ -1,4 +1,4 @@
-// LINT_TAG 5BC7CA17686E31B7019D9F38F962D060FA1EC93CB7AD7F7F40F952592CE9C929
+// LINT_TAG AD91C1936AB7DC23F644EA3BB68E0ECDB4C3C2441A81C6098EEB8976137ACF45
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7760,15 +7760,15 @@ class ShopFloorExecutionController extends ComponentController {
         // this.groupNoToAssetVal = [];
         if (this.customElementData) {
             for (var key1 in this.customElementData) {
-                if (key1.includes('ev2') && !this.customElementData[key1.replace('ev2', '')]) {
+                if (key1.includes('ev2') && (!this.customElementData[key1.replace('ev2', '')] && this.customElementData[key1.replace('ev2', '')] != 0)) {
                     let newKey = key1.replace('ev2', '');
                     this.customElementData[newKey] = "";
                 }
-                if (key1.includes('ev3') && !this.customElementData[key1.replace('ev3', '')]) {
+                if (key1.includes('ev3') && (!this.customElementData[key1.replace('ev3', '')] && this.customElementData[key1.replace('ev3', '')] != 0)) {
                     let newKey = key1.replace('ev3', '');
                     this.customElementData[newKey] = "";
                 }
-                if (key1.includes('oven') && !this.customElementData[key1.replace('oven', '')]) {
+                if (key1.includes('oven') && (!this.customElementData[key1.replace('oven', '')] && this.customElementData[key1.replace('oven', '')] != 0)) {
                     let newKey = key1.replace('oven', '');
                     this.customElementData[newKey] = "";
                 }
