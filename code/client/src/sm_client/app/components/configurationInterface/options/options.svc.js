@@ -1,4 +1,4 @@
-// LINT_TAG C25CAE240440E3B6657270AA03CCB14854DE391A7A61E7E8B7C0BB2A14B93692
+// LINT_TAG 1FC63E322BF2378FB51E28D157F515C542DE829B8A56455B902913790221161C
 'use strict';
 import $log from 'hlog';
 
@@ -122,13 +122,24 @@ class optionsService {
                 "allowEditing": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ActiveDirectoryField',
-                "caption":   lang.ACTIVE_DIRECTORY_FIELD,
-                "lookup":    {
-                    "dataSource": [ "THIS", "TEST" ] //To-do Populate with AD Field list..
-                },
-                "allowEditing": allowEdit
+                "alignment":        'center',
+                "dataField":        'ActiveDirectoryField',
+                "caption":          lang.ACTIVE_DIRECTORY_FIELD,
+                "allowEditing":     allowEdit,
+                "editCellTemplate": (cellElement, cellInfo) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxSelectBox({
+                            "dataSource":        self.activeDirectoryAttributesList,
+                            "readOnly":          false,
+                            "value":             cellInfo.data.ActiveDirectoryField,
+                            "searchEnabled":     true,
+                            "acceptCustomValue": true,
+                            "onValueChanged":    (e) => {
+                                cellInfo.setValue(e.value);
+                            }
+                        });
+                }
             },
         ];
         return columns;

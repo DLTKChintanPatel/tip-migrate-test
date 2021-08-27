@@ -1,4 +1,4 @@
-// LINT_TAG CF649BB12C380C9873688EFEFA9C19134AA144582ACC031AE73CA9AC83B81B94
+// LINT_TAG 30E39F37E33FDAD0502321C9EDBA99B1648DBCFA7EA9D0FE1AE5ADC95E04B517
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -72,6 +72,10 @@ class optionsController extends configurationInterface {
             this.formatPropertiesForUI();
             if (this.queryData.mrpType == 'TIPQA' && this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel == null) {
                 this.populateActiveDirectoryDatabaseMapping();
+                this.getActiveDirectoryAttributesList();
+            }
+            if (this.queryData.mrpType == 'TIPQA') {
+                this.getActiveDirectoryAttributesList();
             }
             //this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = null;
         }
@@ -450,6 +454,21 @@ class optionsController extends configurationInterface {
             }
         });
     } // TO-DO Move to Service
+
+    getActiveDirectoryAttributesList() {
+        const params = {
+            "activeDirectoryConfigurationObj": this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj
+        };
+
+        this.dataService.getActiveDirectoryAttributesList(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.activeDirectoryAttributesList = data.data.activeDirectoryAttributesList;
+            }
+        });
+    }
 }
 
 export default optionsController;

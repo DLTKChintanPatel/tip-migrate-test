@@ -1,4 +1,4 @@
-// LINT_TAG 6B900F81E8135511F2795BE9E49B192B755E5220BA5EB384ACD9A67FCB49F85C
+// LINT_TAG 973731C5AC51ACAD170D328934A5E6F97C5C3265CA8D90FAB0E193132F40CD3F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10473,6 +10473,10 @@ class DataService {
 
     testActiveDirectoryConnection(params) {
         return this.doPut('interface/testActiveDirectoryConnection', params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.doPut('interface/getActiveDirectoryAttributesList', params);
     }
 
     static factory($q, $http, restService) {
