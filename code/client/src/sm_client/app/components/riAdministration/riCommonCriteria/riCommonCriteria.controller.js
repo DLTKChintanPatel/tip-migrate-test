@@ -1,4 +1,4 @@
-// LINT_TAG 585B950A3E182C8D5966E84BED2B91E4C15BE4D72CFF0D044EA8E9A82653F47D
+// LINT_TAG BA4EAC6B8EAA8B192E045B168AF7A7BDEE84C045952BA240D6C50ED9C52885AD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -267,7 +267,7 @@ class RiCommonCriteriaController extends ComponentController {
                         self.warningMessage = self.vari[0][data.data.message];
                         angular.element("#riCommCriteriaParentWarningModal").modal("show");
                     } else if (data.data.message == "DEACTIVE_RI_COMM_CRIT_EXIST") {
-                        self.warningMessage = self.vari[0][data.data.message];
+                        self.warningYesNoCancelMessage = self.vari[0][data.data.message];
                         angular.element("#reactivateRiCommCriteriaParentWarningModal").modal("show");
                     } else if (data.data.message == "RI_COMMON_CRIT_NOT_FOUND") {
                         self.warningMessage = self.vari[0][data.data.message];
