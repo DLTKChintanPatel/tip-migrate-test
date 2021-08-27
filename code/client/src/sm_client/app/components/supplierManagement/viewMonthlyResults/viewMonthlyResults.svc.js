@@ -1,4 +1,4 @@
-// LINT_TAG 2B5BB5C3DDAE6422F687A40A0E4861AADDCB8BAE5A45A65D1FF39AFAAF4AEEA7
+// LINT_TAG 5E8745AE2CA50A743B8AFC48CEEB938949EE7BDD6AD811BA0788DD71CE6E2BDA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -95,11 +95,15 @@ class ViewMonthlyResultsService {
         if (params) {
             this.dataService.getMonthlyResultsLists(params).then(data => {
                 let message = data.data.message;
-                if (message) {
+                if (message && data.data.messageType != "INFO") {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     // angular.element('#tabSupplierGridView').trigger('click');
                     angular.element('#warningMess').modal('show');
                 } else {
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMess').modal('show');
+                    }
                     this.monthlyResultList = data.data.monthlyResultList;
                     this.monthlyResultBySupplier = data.data.monthlyResultBySupplier;
                     this.monthlyResultByPart = data.data.monthlyResultByPart;

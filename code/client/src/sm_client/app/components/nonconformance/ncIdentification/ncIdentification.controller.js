@@ -1,4 +1,4 @@
-// LINT_TAG EBB303DDF5E27062A70E03FB98EFAC84D769B487A0C87CC5B48032A0E826CBD
+// LINT_TAG A8623A36F5F6B235C59E1932BE383DD72395D28068FD9F37D28FE1325B9C37C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1895,7 +1895,7 @@ class NcIdentificationController extends NonconformanceController {
             this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
             angular.element( '#warningMessYesNoTwoPaneModal' ).modal( 'show' );
             return;
-        } 
+        }
 
         if (!this.disSerial) {
             this.domain.isNcUpdating = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 3EF3969E3989DADDE88FD8C847AD00D348546941093446538A0F6BB8D6AA4503
+// LINT_TAG E7AC839183783F8AE181F145C3E2A8159B5FDA78F8E7ADF89655AAA62AD4E3EB
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -113,7 +113,7 @@ class InventoryMasterListController extends InventoryMasterController {
         this.dataService.getTcmInventoryList(params)
             .then(data => {
                 self.domain.isDataLoading = false;
-                if (data.data.message) {
+                if (data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
                     this.warningMessage = data.data.message;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

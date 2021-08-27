@@ -1,4 +1,4 @@
-// LINT_TAG AF663496A58948D12D2D30C0972668638E34FB5D5A2A7A5C6D5A315F483EEEB4
+// LINT_TAG 62BD0D2E3B8D8685E767BC14EB2DB001062D3A837AE5CD22E95A54CC5ED3DE18
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -6,8 +6,8 @@ import { openLocationFindForm } from '../../../../common/locationFindForm/locati
 import { openWarehouseFindForm } from '../../../../common/warehouseFindForm/warehouseFindForm.controller';
 
 class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectionController {
-    constructor(riMaintainLocByInspectionDetailService, dataService, $state, rimaintainlocbyinspectiondomain, $stateParams, $q, $scope, $location, $timeout, rimaintainlocbyinspectionservice) {
-        super('riMaintainLocByInspectionDetail', dataService, rimaintainlocbyinspectiondomain, riMaintainLocByInspectionDetailService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(riMaintainLocByInspectionDetailService, dataService, $state, rimaintainlocbyinspectiondomain, $stateParams, $q, $scope, $location, $timeout, rimaintainlocbyinspectionservice, messageDialogBoxService) {
+        super('riMaintainLocByInspectionDetail', dataService, rimaintainlocbyinspectiondomain, riMaintainLocByInspectionDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
