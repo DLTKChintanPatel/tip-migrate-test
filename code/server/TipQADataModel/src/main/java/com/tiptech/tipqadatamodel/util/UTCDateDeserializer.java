@@ -1,4 +1,4 @@
-// LINT_TAG 7ADB699F1140F2D767C0D5A5A10F4DABCB060B3F44B9CD9F542AF1CE7646526A
+// LINT_TAG 6BADFDF66293268998094EAD317381A583AFDF3114D5E645565212136D5160A1
 package com.tiptech.tipqadatamodel.util;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonParser;
@@ -26,12 +26,12 @@ public class UTCDateDeserializer extends JsonDeserializer<Date> {
         try {
             Date date = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").parse(jsonParser.getText());
             return dateUtils.convertTimeZone(date, timeZoneInfo.getTimeZone(), "UTC");
-        } catch (Exception e) {
+        } catch (Exception ex) {
             try {
                 Date date = new SimpleDateFormat("MM/dd/yyyy").parse(jsonParser.getText());
                 return dateUtils.convertTimeZone(date, timeZoneInfo.getTimeZone(), "UTC");
-            } catch (Exception e1) {
-                throw new JsonParseException("Could not parse date", jsonParser.getCurrentLocation(), e1);
+            } catch (Exception nextedException) {
+                throw new JsonParseException("Could not parse date", jsonParser.getCurrentLocation(), nextedException);
             }
         }
     }
