@@ -1,4 +1,4 @@
-// LINT_TAG F3912D80AB084D7A5C9D62B3BB505C68CCD234EF9953095CBB1522D759CBF3B5
+// LINT_TAG E635E0C511928EA26B0B48406BE27E521B42F4FB02CB7AD0375E106AE81C9E86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ import com.tiptech.tipqaservices.dto.ValidateInventoryForSingleUseItemNumberResp
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -86,7 +87,10 @@ public class TCMInventoryMasterController {
         } catch (Throwable e) {
             response = new TCMInventoryListResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
         }
         return response;
     }
@@ -376,7 +380,8 @@ public class TCMInventoryMasterController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -391,7 +396,8 @@ public class TCMInventoryMasterController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

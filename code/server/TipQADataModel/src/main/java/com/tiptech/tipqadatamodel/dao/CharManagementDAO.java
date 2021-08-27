@@ -1,4 +1,4 @@
-// LINT_TAG 7AC42D2F9C4B24786C757807CF65D22C42FFB9CAC88D974C67CC3B65841BD42F
+// LINT_TAG 53E0FE67FCD3A87B892CAD32DA99DEB7843F9C4747609D4299D89EFAD2612C0D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
@@ -67,7 +67,7 @@ public class CharManagementDAO extends BaseDAO {
     }
 
     public List<GCharManagement> getCharManagementList(String drawingNo, String drawingRev, String partNumber, String rStatus,
-                                                       String businessUnit) {
+                                                       String businessUnit, int limit) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> queryConditionList = new ArrayList<>();
         if(!StringHelper.isNullorEmpty(drawingNo)){
@@ -93,7 +93,11 @@ public class CharManagementDAO extends BaseDAO {
         }
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         queryConditionList.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
-        return queryList(GCharManagement.class, queryConditionList, session);
+        if (limit > 0) {
+            return queryList(GCharManagement.class, queryConditionList, session, limit);
+        } else {
+            return queryList(GCharManagement.class, queryConditionList, session);
+        }
     }
 }
 

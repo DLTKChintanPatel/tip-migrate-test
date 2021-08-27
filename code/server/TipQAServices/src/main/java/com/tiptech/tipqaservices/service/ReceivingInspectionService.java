@@ -1,4 +1,4 @@
-// LINT_TAG 68667242E2362AC293DDD41D84C2BFC48906B051AFC2B46BF4504E1C1C5D0003
+// LINT_TAG B4E440F4813500EE0FAD9923A995151CA615CC21EAEBDE851889C2DBB03B3229
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4839,11 +4839,24 @@ public class ReceivingInspectionService {
 
     public RiMaintainLocByInspListResponseDTO getRiMaintainLocByInspList(RiMaintainLocByInspListRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(request, businessUnitList);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(request, businessUnitList, maxplus);
+        RiMaintainLocByInspListResponseDTO response = new RiMaintainLocByInspListResponseDTO();
+        if (records != null && max > 0 && records.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         List<RiMaintainLocByInspDTO> result = records.stream()
                 .filter(record -> !exportLicenseSvc.exportRestricted(record.getPartNumber(), "", Boolean.TRUE))
                 .collect(Collectors.toList());
-        RiMaintainLocByInspListResponseDTO response = new RiMaintainLocByInspListResponseDTO();
+        if (max > 0 && result.size() > max) {
+            result.subList(max, result.size()).clear();
+        }
         response.setRiMaintainLocByInspList(result);
         return response;
     }
@@ -4860,7 +4873,7 @@ public class ReceivingInspectionService {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(request.getBusinessUnit());
             listRequest.setRisn(request.getRisn());
-            List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(listRequest, businessUnitList);
+            List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(listRequest, businessUnitList, 0);
             if(!isNull(records) && !records.isEmpty() && !exportLicenseSvc.exportRestricted(records.get(0).getPartNumber(), "", Boolean.TRUE)) {
                 response.setRiMaintainLocByInsp(records.get(0));
             }
