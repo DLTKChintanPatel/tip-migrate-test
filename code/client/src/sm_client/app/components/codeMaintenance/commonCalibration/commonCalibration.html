@@ -7,16 +7,16 @@
             <div class="col-md-4 col-sm-4">
             </div>
             <div id="buttonbar" class="col-md-4 col-sm-4">
-                <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">
+                <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="!vm.domain.saveDataDisable || (vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true)">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">
+                <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="!vm.domain.saveDataDisable || (vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true)">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true">
+                <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="!vm.domain.saveDataDisable || (vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true)">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" title="End" ng-click="vm.lastRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true">
+                <button class="btn" title="End" ng-click="vm.lastRecord()" ng-disabled="!vm.domain.saveDataDisable || (vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex >= vm.domain.currentGridResults.length - 1 : true)">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button class="btn" id="createNewCritButton" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable">

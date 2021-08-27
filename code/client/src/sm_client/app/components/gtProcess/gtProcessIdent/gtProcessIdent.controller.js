@@ -1,4 +1,4 @@
-// LINT_TAG EFC8B422AAD72E83DB24C3B864E2FBFD586E75D1EBA09B02C8C4E04EA76891CB
+// LINT_TAG 3ADC8E902DFA49CA0F0D8976B6C23496EABDFFE3CA45DC515549145A5375D133
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -117,7 +117,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "SEQUENCE_NUMBER"
+                "helpdoc_key":             "SEQUENCE_NUMBER"
 
             },
             {
@@ -135,7 +135,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ASSET_NUMBER"
+                "helpdoc_key":             "ASSET_NUMBER"
 
             },
             {
@@ -153,7 +153,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DESCRIPTION"
+                "helpdoc_key":             "DESCRIPTION"
 
             },
             {
@@ -171,7 +171,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CATEGORY_CODE"
+                "helpdoc_key":             "CATEGORY_CODE"
 
             },
             {
@@ -192,7 +192,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "STOCK_ROOM_LOCATION"
+                "helpdoc_key":             "STOCK_ROOM_LOCATION"
             },
             {
                 "id":                      "locationCode",
@@ -209,7 +209,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "LOCATION_CODE"
+                "helpdoc_key":             "LOCATION_CODE"
             },
             {
                 "id":                      "calDueDate",
@@ -226,7 +226,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_DUE"
+                "helpdoc_key":             "DATE_DUE"
             },
             {
                 "id":                      "commRefNum",
@@ -243,8 +243,8 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PROCEDURE_CODE" 
-             },
+                "helpdoc_key":             "PROCEDURE_CODE"
+            },
             {
                 "id":                      "custodian",
                 "elementType":             "input",
@@ -260,7 +260,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CUSTODIAN"
+                "helpdoc_key":             "CUSTODIAN"
 
             },
             {
@@ -278,7 +278,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "TOOL_FAMILY"
+                "helpdoc_key":             "TOOL_FAMILY"
             },
             {
                 "id":                      "modelNum",
@@ -295,7 +295,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "MODEL_NUMBER"
+                "helpdoc_key":             "MODEL_NUMBER"
             },
             {
                 "id":                      "owningDepartment",
@@ -312,7 +312,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "OWNING_DEPARTMENT"
+                "helpdoc_key":             "OWNING_DEPARTMENT"
             },
             {
                 "id":                      "temperature",
@@ -330,7 +330,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "TEMPERATURE"
+                "helpdoc_key":             "TEMPERATURE"
             },
             {
                 "id":                      "humidity",
@@ -348,7 +348,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "HUMIDITY"
+                "helpdoc_key":             "HUMIDITY"
             },
             {
                 "id":                      "gtStatusCode",
@@ -365,7 +365,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "ASSET_STATUS"
+                "helpdoc_key":             "ASSET_STATUS"
             },
             {
                 "id":                      "toolCriticalityCode",
@@ -382,7 +382,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CRITICALITY_CODE"
+                "helpdoc_key":             "CRITICALITY_CODE"
             },
             {
                 "id":                      "priority",
@@ -399,7 +399,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "PRIORITY"
+                "helpdoc_key":             "PRIORITY"
             },
         ];
 
@@ -424,7 +424,7 @@ class GtProcessIdentController extends GtProcessController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "COMMENTS_GLOBAL"
+                "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
     }
@@ -489,6 +489,7 @@ class GtProcessIdentController extends GtProcessController {
         let combinedArrayOfAllSection = [ self.criticalView, self.commentsView ];
         self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         self.commentAttachSettings.attachmentGrp = self.domain.gtProcessIdent.attachmentGrp;
+        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         $("#commentText").attr('contenteditable', false);
         setTimeout(function () {
             self.dataLoading = false;
@@ -517,6 +518,13 @@ class GtProcessIdentController extends GtProcessController {
                 });
             }
         }
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.commentsView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     cleanup(eventType, event) {
