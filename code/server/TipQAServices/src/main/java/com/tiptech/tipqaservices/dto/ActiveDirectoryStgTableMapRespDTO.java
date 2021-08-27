@@ -1,4 +1,4 @@
-// LINT_TAG C4296298A5958F1279E3DCDF175F05A7241A9DB90B22A54C3C8E82002AC411EB
+// LINT_TAG 8385D77A0F2AF3330A6307F2CAF7E41A90D32A7EF93FD8F6A2AF0E6836306B5E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.ActiveDirectoryAndDatabaseFieldMap;
@@ -8,6 +8,7 @@ import java.util.List;
 
 public class ActiveDirectoryStgTableMapRespDTO extends BaseDTO {
     private List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMapList;
+    private List<String> activeDirectoryAttributesList;
 
     public List<ActiveDirectoryAndDatabaseFieldMap> getActiveDirectoryAndDatabaseFieldMapList() {
         return activeDirectoryAndDatabaseFieldMapList;
@@ -15,5 +16,13 @@ public class ActiveDirectoryStgTableMapRespDTO extends BaseDTO {
 
     public void setActiveDirectoryAndDatabaseFieldMapList(List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMapList) {
         this.activeDirectoryAndDatabaseFieldMapList = activeDirectoryAndDatabaseFieldMapList;
+    }
+
+    public List<String> getActiveDirectoryAttributesList() {
+        return activeDirectoryAttributesList;
+    }
+
+    public void setActiveDirectoryAttributesList(List<String> activeDirectoryAttributesList) {
+        this.activeDirectoryAttributesList = activeDirectoryAttributesList;
     }
 }

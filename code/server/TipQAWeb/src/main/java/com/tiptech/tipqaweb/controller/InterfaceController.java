@@ -1,4 +1,4 @@
-// LINT_TAG 445B5068FAD10B512981427CA80F8AA0E9380453FC530E94E7B5CD535E7C0F90
+// LINT_TAG 9E6221418E51CAFA25D49CA710F121A85F4C9758642FF9DA6AFF0CCDD575F002
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -697,10 +697,10 @@ public class InterfaceController {
             if (request != null && request.validate()) {
                 response = interfaceService.getActiveDirMappingObjectForAgent(request);
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
             response = new ActiveDirectoryStgTableMapRespDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
@@ -713,10 +713,26 @@ public class InterfaceController {
             if (request != null) {
                 response = interfaceService.connectToActiveDirectory(request.getActiveDirectoryConfigurationObj(), null);
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
             response = new BaseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getActiveDirectoryAttributesList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ActiveDirectoryStgTableMapRespDTO getActiveDirectoryAttributesList(@RequestBody ActiveDirectoryConnectionTestReqDTO request) {
+        ActiveDirectoryStgTableMapRespDTO response = null;
+        try {
+            if (request != null) {
+                response = interfaceService.getActiveDirectoryAttributesList(request.getActiveDirectoryConfigurationObj());
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new ActiveDirectoryStgTableMapRespDTO();
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

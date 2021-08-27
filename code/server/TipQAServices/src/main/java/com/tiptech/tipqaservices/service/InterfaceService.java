@@ -1,4 +1,4 @@
-// LINT_TAG 8C970C8F63CD87AC0A17A536973BCFBA21CD536E705890CF369797B124A5B2F1
+// LINT_TAG 1634CB0947250477488B124172AE7FAB0723A4E53BECAF109D3313B432DD417F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +135,6 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.service.activedirectory.ActiveDirectory;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -154,7 +153,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpStatusCodeException;
 
+import javax.naming.NamingEnumeration;
 import javax.naming.NamingException;
+import javax.naming.directory.Attribute;
 import javax.naming.directory.Attributes;
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -164,6 +165,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -3098,7 +3100,6 @@ public class InterfaceService {
         ignoredColumns.add("BUSINESS_UNIT");
         ignoredColumns.add("R_STATUS");
         ignoredColumns.add("TRANS_TYPE");
-        ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
         ignoredColumns.add("HOST_LAST_IMPORT_DATE");
         ignoredColumns.add("HOST_MRP_TYPE");
         ignoredColumns.add("HOST_ORGANIZATION");
@@ -3109,6 +3110,8 @@ public class InterfaceService {
         ignoredColumns.add("MODIFIED_DATE");
         ignoredColumns.add("DATE_REVISED");
         ignoredColumns.add("REVISED_BY");
+        ignoredColumns.add("ERROR_MSG");
+        ignoredColumns.add("ERROR_CODE");
 
         return ignoredColumns;
     }
@@ -3166,13 +3169,75 @@ public class InterfaceService {
         ctxSrc.afterPropertiesSet(); // this method should be called.
 
         LdapTemplate tmpl = new LdapTemplate(ctxSrc);
-        tmpl.setDefaultCountLimit(1);
         tmpl.setIgnorePartialResultException(true);
 
         return tmpl;
     }
 
-    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) throws Exception {
+    public ActiveDirectoryStgTableMapRespDTO getActiveDirectoryAttributesList(ActiveDirectoryConfigurationObj configuration) throws Exception {
+        ActiveDirectoryStgTableMapRespDTO response = new ActiveDirectoryStgTableMapRespDTO();
+        LdapTemplate activeDirContext = createActiveDirectoryContext(configuration);
+        response.setActiveDirectoryAttributesList(populateActiveDirectoryAttributeList(activeDirContext, configuration.activeDirectoryUserSchemaDn));
+        return response;
+    }
+
+    private List<String> getActiveDirDefaultAttributes() {
+        List<String> defaultActiveDirFields = new ArrayList<>();
+        defaultActiveDirFields.add("sAMAccountName");
+        defaultActiveDirFields.add("whenCreated");
+        defaultActiveDirFields.add("memberOf");
+        defaultActiveDirFields.add("name");
+        defaultActiveDirFields.add("sn");
+        defaultActiveDirFields.add("telephoneNumber");
+        defaultActiveDirFields.add("accountExpires");
+        defaultActiveDirFields.add("uSNChanged");
+        defaultActiveDirFields.add("cn");
+        defaultActiveDirFields.add("sAMAccountType");
+        defaultActiveDirFields.add("userPrincipalName");
+        defaultActiveDirFields.add("whenChanged");
+        defaultActiveDirFields.add("lastLogonTimestamp");
+        defaultActiveDirFields.add("department");
+        defaultActiveDirFields.add("countryCode");
+        // Already found in the User schema. But Hard coded it, so it will not be missed
+        defaultActiveDirFields.add("displayName");
+
+        return defaultActiveDirFields;
+    }
+
+    public List<String> populateActiveDirectoryAttributeList(LdapTemplate activeDirContext, String userSchemaBase) throws Exception {
+        List<String> activeDirectoryAttributes = getActiveDirDefaultAttributes();
+        List<Attributes> activeDirAttrListObject = activeDirContext.search(
+                query()
+                        .attributes("mustContain", "mayContain", "systemMayContain", "systemMustContain")
+                        .base(userSchemaBase)
+                        .where("objectclass").isPresent()
+                ,
+                new AttributesMapper<Attributes>() {
+                    public Attributes mapFromAttributes(Attributes attrs)
+                            throws org.springframework.ldap.NamingException {
+                        return attrs;
+                    }
+                });
+
+
+        for(Attributes a: activeDirAttrListObject) {
+            NamingEnumeration<? extends Attribute> all = a.getAll();
+            while(all.hasMoreElements()) {
+                Attribute attr = all.next();
+                for(int i=0; i<attr.size();i++) {
+                    String attribute = attr.get(i).toString();
+                    if(!activeDirectoryAttributes.contains(attribute)) {
+                        activeDirectoryAttributes.add(attribute);
+                    }
+                }
+            }
+        }
+
+        Collections.sort(activeDirectoryAttributes);
+        return activeDirectoryAttributes;
+    }
+
+    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) {
         BaseDTO response = new BaseDTO();
         if(activeDirContext == null) {
             activeDirContext = createActiveDirectoryContext(configuration);
@@ -3184,7 +3249,7 @@ public class InterfaceService {
                             .where("objectclass").isPresent(),
                     new AttributesMapper<Attributes>() {
                         public Attributes mapFromAttributes(Attributes attrs)
-                                throws org.springframework.ldap.NamingException, javax.naming.NamingException {
+                                throws org.springframework.ldap.NamingException {
                             return attrs;
                         }
                     });

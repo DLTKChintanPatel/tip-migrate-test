@@ -1,6 +1,8 @@
-// LINT_TAG E7D77034885AC36493FC689786D4A41E799EA47D56C860DB99DBB55F4C88BAE2
+// LINT_TAG 2F15C69C43373F2C836BC6FA38A4C1F34328E1A716CB5719568119BD917E5705
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
+import com.tiptech.tipqadatamodel.domain.ActiveDirectoryAndDatabaseFieldMap;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
@@ -19,9 +21,12 @@ import org.springframework.stereotype.Repository;
 import javax.naming.NamingEnumeration;
 import javax.naming.directory.Attribute;
 import javax.naming.directory.Attributes;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static org.springframework.ldap.query.LdapQueryBuilder.query;
@@ -39,14 +44,17 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     @Autowired
     private InterfaceService interfaceService;
 
+    @Autowired
+    private StgPersonnelDAO stgPersonnelDAO;
+
     private static final String separatorOfSecurityGroup = ",";
 
     Boolean integrateActiveDirectoryIntoPersonnelAgent(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
         try {
-
             HostToQAOptions hostToQAOptions = agentInfo.getInterfaceOptions().hostToQAOptions;
+            Map<String, String> activeDirToStgTableMap = getActiveDirToStgTableMap(hostToQAOptions.activeDirDatabaseFieldMapForPersonnel);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Integrating Active Directory into Personnel Agent");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PERSONNEL");
             Date lastRan = hostDateObj.getDateModified();
@@ -54,7 +62,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
             Date hostLastImportDate = dateUtils.getCurrentDBDate();
             LdapTemplate activeDirectoryContext = interfaceService.createActiveDirectoryContext(hostToQAOptions.activeDirectoryConfigurationObj);
             try {
-                populateStgPersonnel(activeDirectoryContext, agentInfo, logId, hostLastImportDate);
+                currentDate = populateStgPersonnel(activeDirectoryContext, activeDirToStgTableMap, agentInfo, logId, hostLastImportDate, logDTO, lastRan);
             }  finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
@@ -67,10 +75,22 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         return response;
     }
 
-    public List<Attributes> getUserFromActiveDirectory(LdapTemplate activeDirectoryContext) {
+    public Map<String, String> getActiveDirToStgTableMap(List<ActiveDirectoryAndDatabaseFieldMap> userInterfaceMapping) {
+        Map<String,String> activeDirToStgTableMap = new HashMap<>();
+        for(ActiveDirectoryAndDatabaseFieldMap activeDirectoryAndDbMap : userInterfaceMapping) {
+            activeDirToStgTableMap.put(activeDirectoryAndDbMap.databaseField, activeDirectoryAndDbMap.activeDirectoryField);
+        }
+        return activeDirToStgTableMap;
+    }
+
+    public List<Attributes> getUserFromActiveDirectory(LdapTemplate activeDirectoryContext, Date lastRanDate) throws Exception {
+//        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMddHHmmss");
+ //       SimpleDateFormat dateFormat2 = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
         return activeDirectoryContext.search(
                 query()
+                        .base("cn=users")
                         .where("objectclass").is("person").and("givenName").isPresent()
+                        //.and("whenChanged").gte(dateFormat2.parse(lastRanDate.toString()).toString())//gte(lastRanDate.toString())
                 ,
                 new AttributesMapper<Attributes>() {
                     public Attributes mapFromAttributes(Attributes attrs)
@@ -80,54 +100,91 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
                 });
     }
 
-    public void populateStgPersonnel(LdapTemplate activeDirectoryContext, AgentInfoDTO agentInfo, long logId, Date hostLastImportDate) throws Exception {
-        List<Attributes> userInfoFromActiveDirectory = getUserFromActiveDirectory(activeDirectoryContext);
-        List<StgPersonnel> tempList = new ArrayList<>();
+    public Date populateStgPersonnel(LdapTemplate activeDirectoryContext, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo,
+                                            long logId, Date hostLastImportDate, InterfaceAgentLogDTO logDTO, Date lastRanDate) throws Exception {
+        List<Attributes> userInfoFromActiveDirectory = getUserFromActiveDirectory(activeDirectoryContext, lastRanDate);
+        Map<String, String> securityGrpNameAndDnMap = getSecurityGrpNameAndDnMap(activeDirectoryContext);
+        Date currentDate = null;
         for(Attributes userInfo : userInfoFromActiveDirectory) {
-            StgPersonnel stgPersonnel = populateStgPersonnelFromActiveDir(userInfo, activeDirectoryContext, agentInfo);
+            StgPersonnel stgPersonnel = populateStgPersonnelFromActiveDir(userInfo, activeDirToStgTableMap, activeDirectoryContext, agentInfo, securityGrpNameAndDnMap);
             stgPersonnel.setHostLastImportDate(hostLastImportDate);
-            tempList.add(stgPersonnel);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Personnel :" + stgPersonnel.getLoginid());
+            stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+            Date hostRecordDate = stgPersonnel.getHostLastModifiedDate();
+            if (hostRecordDate != null) {
+                currentDate = hostRecordDate;
+            }
         }
-        //int x = 10; // debug
+        return currentDate;
     }
 
-    StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, LdapTemplate activeDirectoryContext, AgentInfoDTO agentInfo) throws Exception {
+    private String getValueFromActiveDirectoryAttribute(Attributes userInfo, String activeDirKeyword) throws Exception{
+        if(activeDirKeyword == null || userInfo.get(activeDirKeyword) == null) {
+            return null;
+        }
+        return (String)userInfo.get(activeDirKeyword).get();
+
+    }
+
+    private Date stringToDate(String date) throws Exception{
+        return  date != null ?
+                new SimpleDateFormat("dd-MMM-yyyy HH:mm:ss").parse(date) : null ;
+    }
+
+
+    StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, Map<String,String> activeDirToStgTableMap, LdapTemplate activeDirectoryContext, AgentInfoDTO agentInfo, Map<String, String> securityGrpNameAndDnMap) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
-        personnel.setPersonnelId("");
-        personnel.setWorkCenter("");
-        personnel.setFirstname((String)userInfo.get("cn").get()); /// TODO Add using Map
-        personnel.setMiddleInitial("");
-        personnel.setLastname((String)userInfo.get("sn").get());
-        personnel.setPhone((String)userInfo.get("homephone").get()); //homephone
-        personnel.setPhoneExtension("");
-        personnel.setEmail((String)userInfo.get("mail").get());
-        personnel.setLoginidAlias("");
-        personnel.setTmAcRecord("");
-        //personnel.setHostLastModifiedDate("");
-        personnel.setValidDl("F");
-        personnel.setDevPlanCreated("F");
-        personnel.setShowStatus("F");
-        personnel.setReceiveAmEmail("F");
-        personnel.setReceiveCaEmail("F");
-        personnel.setReceiveChEmail("F");
-        personnel.setReceiveDmEmail("F");
-        personnel.setReceiveNcEmail("F");
-        personnel.setReceiveTmEmail("F");
-        personnel.setReceiveSprEmail("F");
-        personnel.setReceiveRiEmail("F");
-        personnel.setReceiveGtEmail("F");
+        personnel.setPersonnelId(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_ID")));
+        personnel.setLoginid(stgPersonnelDAO.generateLoginId(agentInfo.getBusinessUnit(), 7));
+        personnel.setLoginidAlias(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("LOGINID")));
+        personnel.setFirstname(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("FIRSTNAME")));
+        personnel.setMiddleInitial(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("MIDDLE_INITIAL")));
+        personnel.setLastname(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("LASTNAME")));
+        personnel.setPhone(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PHONE")));
+        personnel.setPhoneExtension(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PHONE_EXTENSION")));
+        personnel.setEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("EMAIL")));
+        personnel.setPersonnelType(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_TYPE")));
+        personnel.setPersonnelClass(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_CLASS")));
+        personnel.setDateHired(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_HIRED"))));
+        personnel.setDateAssessed(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_ASSIGNED"))));
+        personnel.setInspStampId(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("INSP_STAMP_ID")));
+        personnel.setWorkCenter(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("WORK_CENTER")));
+        personnel.setPartBuyer(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PART_BUYER")));
+        personnel.setPartPlanner(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PART_PLANNER")));
+        personnel.setHostLastModifiedDate(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("HOST_LAST_MODIFIED_DATE"))));
+        personnel.setDateAssessed(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_ASSESSED"))));
+        personnel.setNextAssessmentDate(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("NEXT_ASSESSMENT_DATE"))));
+        personnel.setReceiveFmeEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_FME_EMAIL")));
+        personnel.setTmAcRecord(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("TM_AC_RECORD")));
+        personnel.setValidDl(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("VALID_DL")));
+        personnel.setDevPlanCreated(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DEV_PLAN_CREATED")));
+        personnel.setShowStatus(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("SHOW_STATUS")));
+        personnel.setReceiveAmEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_AM_EMAIL")));
+        personnel.setReceiveCaEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_CA_EMAIL")));
+        personnel.setReceiveChEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_CH_EMAIL")));
+        personnel.setReceiveDmEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_DM_EMAIL")));
+        personnel.setReceiveNcEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_NC_EMAIL")));
+        personnel.setReceiveTmEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_TM_EMAIL")));
+        personnel.setReceiveSprEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_SPR_EMAIL")));
+        personnel.setReceiveRiEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_RI_EMAIL")));
+        personnel.setReceiveGtEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_GT_EMAIL")));
+
+        //personnel.setApprovalGroup(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_ID")));
         populateDefaultValuesForPersonnel(personnel, agentInfo);
-        populateSecurityGroup(userInfo, activeDirectoryContext, personnel);
+        populateSecurityGroup(userInfo, personnel, securityGrpNameAndDnMap);
         return personnel;
     }
 
 
-    private void populateSecurityGroup(Attributes userInfo, LdapTemplate activeDirectoryContext, StgPersonnel personnel) throws Exception {
+    private void populateSecurityGroup(Attributes userInfo, StgPersonnel personnel, Map<String, String> securityGrpNameAndDnMap) throws Exception {
         List<String> groupNamesForTheUser = getUserSecurityGrpDn(userInfo);
-        personnel.setSecurityGroups(getSecurityGrpName(groupNamesForTheUser, activeDirectoryContext));
+        personnel.setSecurityGroups(getSecurityGrpName(groupNamesForTheUser, securityGrpNameAndDnMap));
     }
 
     private void populateDefaultValuesForPersonnel(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo) throws Exception {
+        if(isNullorEmpty(stgPersonnel.getTmAcRecord())) {
+            stgPersonnel.setTmAcRecord("T");
+        }
         if(isNullorEmpty(stgPersonnel.getValidDl())) {
             stgPersonnel.setValidDl("F");
         }
@@ -164,6 +221,9 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         if(isNullorEmpty(stgPersonnel.getReceiveGtEmail())) {
             stgPersonnel.setReceiveGtEmail("F");
         }
+        if(isNullorEmpty(stgPersonnel.getReceiveFmeEmail())) {
+            stgPersonnel.setReceiveFmeEmail("F");
+        }
         stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
         stgPersonnel.generateDefaultValues(agentInfo);
     }
@@ -180,25 +240,38 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
             }
         }
         return groups;
-
     }
 
-    public String getSecurityGrpName(List<String> groups, LdapTemplate activeDirectoryContext) throws Exception{
+    public Map<String,String> getSecurityGrpNameAndDnMap(LdapTemplate activeDirectoryContext) throws Exception{
+        Map<String, String> securityGrpNameAndDnMap = new HashMap<>();
+        List<Attributes> groupNameAndDnList = activeDirectoryContext.search(
+                query()
+                        .attributes("displayName","distinguishedName")
+                        .where("objectclass").is("group")
+                        .and("distinguishedName").isPresent(),
+                new AttributesMapper<Attributes>() {
+                    public Attributes mapFromAttributes(Attributes attrs)
+                            throws NamingException {
+                        return attrs;
+                    }
+                });
+
+            for(Attributes groupNameAndDn: groupNameAndDnList) {
+                if(groupNameAndDn.get("displayName")!=null && groupNameAndDn.get("distinguishedName") != null
+                        && (String)groupNameAndDn.get("displayName").get() != null && (String)groupNameAndDn.get("distinguishedName").get() != null) {
+                   securityGrpNameAndDnMap.put((String)groupNameAndDn.get("distinguishedName").get(), (String)groupNameAndDn.get("displayName").get());
+                }
+            }
+
+        return securityGrpNameAndDnMap;
+    }
+
+    public String getSecurityGrpName(List<String> groups, Map<String, String> securityGrpNameAndDnMap) throws Exception{
         StringBuilder securityGrpName =  new StringBuilder();
+        boolean appendSeparator = false;
         for(String group: groups) {
-            List<Attributes> g = activeDirectoryContext.search(
-                    query()
-                            .where("objectclass").is("group")
-                            .and("distinguishedName").is(group),
-                    new AttributesMapper<Attributes>() {
-                        public Attributes mapFromAttributes(Attributes attrs)
-                                throws NamingException {
-                            return attrs;
-                        }
-                    });
-            boolean appendSeparator = false;
-            for(Attributes a: g) {
-                securityGrpName.append(appendSeparator ? separatorOfSecurityGroup : "" + (String) a.get("displayName").get());
+            if(securityGrpNameAndDnMap.get(group) != null && (!isNullorEmpty(securityGrpNameAndDnMap.get(group))) ) {
+                securityGrpName.append(appendSeparator ? separatorOfSecurityGroup : "" + securityGrpNameAndDnMap.get(group));
                 appendSeparator = true;
             }
         }
