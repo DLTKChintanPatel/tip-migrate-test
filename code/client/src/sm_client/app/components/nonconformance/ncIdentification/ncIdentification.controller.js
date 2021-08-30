@@ -1,4 +1,4 @@
-// LINT_TAG 134D509BD9EA5E4E2DEB246347A793A6A499E572C3789B288D5DEF6880E90C80
+// LINT_TAG CE911E726C629D84D85314CCF48F8C3F633A55623407B6B0C8ED1FC1F6922CA0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -981,7 +981,7 @@ class NcIdentificationController extends NonconformanceController {
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
         };
-
+        this.isNcUpdating = data.isNcUpdating;
         return this.ncIdentificationService.getNcRecord(reqParams)
             .then(ncData => {
                 $log.info("getNcRecord: ", ncData);
