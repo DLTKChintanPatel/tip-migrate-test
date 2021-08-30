@@ -1,4 +1,4 @@
-// LINT_TAG A7429871400E1A26D8F823A105399B54C2345579982927156146D9E36976757C
+// LINT_TAG 1F203D8E62BCA49BBD5A792C9A43E0996A07137C7C88968F6B5011C66A1172CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6340,12 +6340,10 @@ public class InterfaceToTipQaDataService {
             isCombined = false;
         }
 
-        if (riRecord == null) {
             previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
                     stgReceiver.getHostOrderNumber());
-        }
 
-        if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()))) {
+        if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()) && !previouslyCombined )) {
 
             if (isNull(riRecord)) {
                 riRecord = new RiRecord();
