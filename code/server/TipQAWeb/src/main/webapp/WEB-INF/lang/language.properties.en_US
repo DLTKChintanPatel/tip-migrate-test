@@ -10925,3 +10925,4 @@ ALLOW_VISIBILITY_TO_THE_PO_DISTRIBUTION_LIST=Allow Visibility to the PO Distribu
 PO_DISTRIBUTION=PO Distribution
 SUGGESTED_5000_MAX = Suggested 5000 Max
 INSP_QTY_GREATER_THAN_LOT_QTY = Inspection Quantity cannot be greater than Lot Quantity.
+SELECT_FME_TYPE = Select FME Type
