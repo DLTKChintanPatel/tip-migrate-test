@@ -1,4 +1,4 @@
-// LINT_TAG DA2151258747DF342AFB86D08114D6871038CC507ADB2CCF73343469FA2B191E
+// LINT_TAG F4A8025810D4FE6F0624C93ECBC34FCC07ACA418EFAC4574FB54AE1FA7EAF7DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6353,7 +6353,9 @@ public class CommonCodeMaintService {
 
     public GPlanApprTypeApprGrpListResponseDTO getGPlanApprovalGroupList(GPlanApprTypeApprGrpListRequestDTO request){
         GPlanApprTypeApprGrpListResponseDTO response = new GPlanApprTypeApprGrpListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+       // List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
         response.setGPlanApprTypeApprGrpList(approvalGroupDAO.getGPlanApprTypeApprGrpListByPlanningApprType(request.getPlanningApprovalType(), businessUnitList));
         return response;
     }
