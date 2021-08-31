@@ -1,4 +1,4 @@
-// LINT_TAG 87D349D7C1B4FCF3A28B7C21BB3359A04F8C8B927C42B61739252456D671C8B7
+// LINT_TAG D274903E08E396E75C0542F4A506F6A6C5E1FA5D98136441253AEBE39EECF34B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,7 +35,7 @@ class ChangeClassificationController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
         $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
+            $log.info("ChangeClassificationController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -55,9 +55,9 @@ class ChangeClassificationController extends ComponentController {
 
     saveData(record) {
         let params = {
-            "isNew":                   this.domain.newRecord,
+            "isNew":                      this.domain.newRecord,
             "changeClassificationRecord": record,
-            "businessUnit":            this.userData.businessUnit
+            "businessUnit":               this.userData.businessUnit
         };
 
         this.changeClassificationService.saveUpdateChangeClassification( params )
@@ -129,9 +129,9 @@ class ChangeClassificationController extends ComponentController {
 
     deleteReactivateSegment(isReactive) {
         let params = {
-            "isNew":                   false,
+            "isNew":                      false,
             "changeClassificationRecord": this.domain.currentSelectedRecord,
-            "businessUnit":            this.userData.businessUnit
+            "businessUnit":               this.userData.businessUnit
         };
         if (isReactive) {
             params.changeClassificationRecord.RStatus = "A";
