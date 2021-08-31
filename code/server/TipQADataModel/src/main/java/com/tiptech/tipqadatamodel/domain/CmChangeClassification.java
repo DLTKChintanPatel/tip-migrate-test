@@ -1,6 +1,5 @@
-// LINT_TAG 708C79691AAA6641C9519471B1F242205DDAC8BDE039CDD01231462C42634B1B
+// LINT_TAG 29118BA1B67D3406EDE3EE8FF6930DA2CD5924EEAB77EAB8090323AAD7724945
 package com.tiptech.tipqadatamodel.domain;
-// Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
