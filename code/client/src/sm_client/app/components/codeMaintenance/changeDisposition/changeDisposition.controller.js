@@ -1,4 +1,4 @@
-// LINT_TAG 87D349D7C1B4FCF3A28B7C21BB3359A04F8C8B927C42B61739252456D671C8B7
+// LINT_TAG 7722A705E994570F5A2BE6311C7EE0D74183DE6D66627510CEF435A6B0227FEF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,7 +35,7 @@ class ChangeDispositionController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
         $scope.$on('tip:logout', (event) => {
-            $log.info("OperationCodeController tip:logout");
+            $log.info("ChangeClassificationController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
