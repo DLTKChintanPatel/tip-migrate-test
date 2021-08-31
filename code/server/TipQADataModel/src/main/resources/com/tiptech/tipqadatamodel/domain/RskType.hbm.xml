@@ -1316,6 +1316,12 @@
                 <comment>This parameter indicates the Risk Priority Specific Ratio.</comment>
             </column>
         </property>
+
+        <property name="usingCaTrace" type="string">
+            <column length="1" name="USING_CA_TRACE" not-null="true" default="'F'">
+                <comment>Allow generation of CA documents from within RSK Task Plan.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

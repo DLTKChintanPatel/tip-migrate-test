@@ -1,4 +1,4 @@
-// LINT_TAG B401DE09A64D6A94F1BA22487ECC0FDB80AF3F6439648AA2CF3CB7559385361E
+// LINT_TAG 6B399315816B07308CD4D98D009CE32CD72999CFC89B83C6D83F7B8982C6DF39
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
+import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -506,4 +507,35 @@ public class RskTypeDAO extends BaseDAO {
 
         return rskProcessReport;
     }
+
+    public List<caRelationDTO> getRskTypeCaRelation(List<String> businessUnitList, String rskType) throws Exception{
+        List<caRelationDTO> response = new ArrayList<>();
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
+                " FROM  CA_TYPE_HIST ca \n" +
+                " INNER JOIN  \n" +
+                "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
+                "     FROM CA_TYPE_HIST \n" +
+                "     WHERE BUSINESS_UNIT in :businessUnitList \n"+
+                "     GROUP BY TYPE ) cc \n" +
+                " ON ca.TYPE = cc.TYPE \n" +
+                " AND ca.TYPE_REV = cc.max_rev \n" +
+                " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
+                " AND ca.TYPE IN ( SELECT CA_TYPE FROM RSK_TYPE_CA_TYPE_REL WHERE RSK_TYPE = :rskType AND BUSINESS_UNIT in :businessUnitList) \n" );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("rskType", rskType);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResponse = query.list();
+        for (Object item[] : queryResponse) {
+            caRelationDTO temp = new caRelationDTO();
+            temp.setType((String) item[0]);
+            temp.setTypeDesc((String) item[1]);
+            temp.setBusinessUnit((String) item[2]);
+            response.add(temp);
+        }
+        return response;
+    }
+
 }

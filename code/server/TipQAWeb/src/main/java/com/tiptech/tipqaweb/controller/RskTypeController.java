@@ -1,5 +1,5 @@
-// LINT_TAG 2F5C529A01E6619DA7B0EC49C3B8E7F1E96E708F817AA260E70408CE6B837665
-// LINT_TAG 68B42027E4613763E2E3E5FBB5B9FC641A509FFA3312E300E4B10F3F255BB773
+// LINT_TAG E4836837E85D01F90B5665C681D3837A4AFFFE17ACCAC8776331326441D535B2
+// LINT_TAG EF588FB448E0CC26F6AD314CC09AA76CBD26DFFA9775F2891D027254270EF136
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateRequestDTO;
@@ -86,7 +88,7 @@ public class RskTypeController {
         return response;
     }
 
-    @RequestMapping(value = "rsk/deleteFmeType", method = RequestMethod.PUT)
+    @RequestMapping(value = "rsk/deleteRskType", method = RequestMethod.PUT)
     public BaseDTO deleteRskType(@RequestBody RskTypeDeleteRequestDTO request) {
         BaseDTO response = null;
         try {
@@ -309,4 +311,22 @@ public class RskTypeController {
         return response;
     }
 
+    @RequestMapping(value = "rsk/getRskTypeCaRelation", method = RequestMethod.PUT)
+    public @ResponseBody
+    RskTypeCaRelationResponseDTO getRskTypeCaRelation(@RequestBody RskTypeCaRelationRequestDTO aRequest) {
+        RskTypeCaRelationResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = rskTypeService.getRskTypeCaRelation(aRequest);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeCaRelationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

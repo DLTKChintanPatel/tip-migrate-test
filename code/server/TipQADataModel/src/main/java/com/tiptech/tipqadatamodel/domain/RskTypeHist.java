@@ -1,4 +1,4 @@
-// LINT_TAG A9FB7ED1691279BCD60ADC66AA54A66444B52678E71844A779090DE051BE7CFA
+// LINT_TAG D280CD0B7A535C24987A8389D60507146F8D6E329AFFFF3D971290A0EC9CDE19
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -267,7 +267,15 @@ public class RskTypeHist  extends DomainBase {
     private Long riskEvalPossible;
     private Long riskEvalProbable;
     private Long riskPrioritySpecRatio;
+    private String usingCaTrace;
 
+    public String getUsingCaTrace() {
+        return usingCaTrace;
+    }
+
+    public void setUsingCaTrace(String usingCaTrace) {
+        this.usingCaTrace = usingCaTrace;
+    }
 
     public long getRskTypePk() {
         return rskTypePk;

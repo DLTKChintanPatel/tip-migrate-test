@@ -1,4 +1,4 @@
-// LINT_TAG E9ACC87C903D3901744CFD8F3576C9C4A7432B13909A891A7A1312857C1E05E9
+// LINT_TAG 19A1777F778470B7BC7CE9DFA6B31861EEF0BEA147DE4F644DCAD2258EB7DF20
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -261,10 +261,19 @@ public class RskType extends DomainBase {
     private Long riskEvalPossible;
     private Long riskEvalProbable;
     private Long riskPrioritySpecRatio;
+    private String usingCaTrace;
 
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date nextRunDate;
+
+    public String getUsingCaTrace() {
+        return usingCaTrace;
+    }
+
+    public void setUsingCaTrace(String usingCaTrace) {
+        this.usingCaTrace = usingCaTrace;
+    }
 
     public String getCustDueDateValidate() {
         return custDueDateValidate;

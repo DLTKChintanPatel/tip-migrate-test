@@ -10933,3 +10933,5 @@ RSK_TYPE_ALREADY_EXISTS_IN_HISTORY = This RSK Type already exists in the history
 RSK_TYPE_ALREADY_EXISTS_IN_ANOTHER_BU = This RSK Type already exists in a parent or child Business Unit.
 NON_CLS_NON_VD_RSK_RECORDS_BELONG_TO_RSK_TYPE = Non-CLS, non-VD status RSK records belong to this RSK Type. Do you wish to continue?
 THE_RSK_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_RSK_RECORD = The RSK Type requires that all linked CA (%1%) be closed prior to closing the RSK Record
+RISK = Risk
+POTENTIAL_AREA_OF_IMPACT = Potential Area of Impact
