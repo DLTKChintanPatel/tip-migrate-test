@@ -1,7 +1,6 @@
-// LINT_TAG 63B55D1A1124F4997778A57C7A2DE1FC7BCE545C6CCB765BDDEB35BADA7C4AF0
+// LINT_TAG E3B1E470BA2740B99D3B38282C3C57B36D90C32795903E0728E84FC15DD667DA
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt;
@@ -24,11 +23,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
-import java.sql.Date;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -481,10 +480,14 @@ public class RskTypeDAO extends BaseDAO {
     }
 
     public List<RskType> getRskTypeList(List<String> rskTypes, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.IN, "type", rskTypes));
-        return queryList(RskType.class, conditions);
+        if (!rskTypes.isEmpty()) {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.IN, "type", rskTypes));
+            return queryList(RskType.class, conditions);
+        } else {
+            return new ArrayList<>();
+        }
     }
 
 

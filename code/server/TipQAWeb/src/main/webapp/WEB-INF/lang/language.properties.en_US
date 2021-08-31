@@ -10926,3 +10926,5 @@ PO_DISTRIBUTION=PO Distribution
 SUGGESTED_5000_MAX = Suggested 5000 Max
 INSP_QTY_GREATER_THAN_LOT_QTY = Inspection Quantity cannot be greater than Lot Quantity.
 SELECT_RSK_TYPE = Select RSK Type
+THE_RE_EVALUATION_RISK_RATIO_VALUE_IS_GREATER_THAN_SPECIFIED_AND_THE_TASK_ROW_CANNOT_BE_COMPLETED = The Re-Evaluation Risk Ratio Value is greater than specified and the Task Row Cannot be Completed
+THE_TASK_PLAN_ROW_RE_EVALUATION_RISK_RATIO_IS_GREATER_THAN_SPECIFIED_DO_YOU_WISH_TO_CONTINUE = The Task Plan Row Re-Evaluation Risk Ratio is Greater than Specified. Do you wish to continue?

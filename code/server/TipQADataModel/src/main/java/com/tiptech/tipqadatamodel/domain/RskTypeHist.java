@@ -1,9 +1,8 @@
-// LINT_TAG 37871502E1FBBD9B6A60F2EE1C643BEB6C7550ED664FA1D7C579679DD7643057
+// LINT_TAG A9FB7ED1691279BCD60ADC66AA54A66444B52678E71844A779090DE051BE7CFA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
@@ -250,15 +249,6 @@ public class RskTypeHist  extends DomainBase {
     private String riskPriorityHighCaReq;
     private String riskPriorityExtrCaReq;
     private String limitTaskPlanComplete;
-    private Long specifiedRpn;
-    private String riskEvaluationAcceptable;
-    private String riskEvaluationTolerable;
-    private String riskEvaluationUndesirable;
-    private String riskEvaluationIntolerable;
-    private String riskEvaluationRare;
-    private String riskEvaluationImprobable;
-    private String riskEvaluationPossible;
-    private String riskEvaluationProbable;
     private String reqAllLinkedCaCls;
     private String alwTaskPlanCompleteWoCa;
     private String reqClsCaForTaskPlanComp;
@@ -2141,78 +2131,6 @@ public class RskTypeHist  extends DomainBase {
 
     public void setLimitTaskPlanComplete(String limitTaskPlanComplete) {
         this.limitTaskPlanComplete = limitTaskPlanComplete;
-    }
-
-    public Long getSpecifiedRpn() {
-        return specifiedRpn;
-    }
-
-    public void setSpecifiedRpn(Long specifiedRpn) {
-        this.specifiedRpn = specifiedRpn;
-    }
-
-    public String getRiskEvaluationAcceptable() {
-        return riskEvaluationAcceptable;
-    }
-
-    public void setRiskEvaluationAcceptable(String riskEvaluationAcceptable) {
-        this.riskEvaluationAcceptable = riskEvaluationAcceptable;
-    }
-
-    public String getRiskEvaluationTolerable() {
-        return riskEvaluationTolerable;
-    }
-
-    public void setRiskEvaluationTolerable(String riskEvaluationTolerable) {
-        this.riskEvaluationTolerable = riskEvaluationTolerable;
-    }
-
-    public String getRiskEvaluationUndesirable() {
-        return riskEvaluationUndesirable;
-    }
-
-    public void setRiskEvaluationUndesirable(String riskEvaluationUndesirable) {
-        this.riskEvaluationUndesirable = riskEvaluationUndesirable;
-    }
-
-    public String getRiskEvaluationIntolerable() {
-        return riskEvaluationIntolerable;
-    }
-
-    public void setRiskEvaluationIntolerable(String riskEvaluationIntolerable) {
-        this.riskEvaluationIntolerable = riskEvaluationIntolerable;
-    }
-
-    public String getRiskEvaluationRare() {
-        return riskEvaluationRare;
-    }
-
-    public void setRiskEvaluationRare(String riskEvaluationRare) {
-        this.riskEvaluationRare = riskEvaluationRare;
-    }
-
-    public String getRiskEvaluationImprobable() {
-        return riskEvaluationImprobable;
-    }
-
-    public void setRiskEvaluationImprobable(String riskEvaluationImprobable) {
-        this.riskEvaluationImprobable = riskEvaluationImprobable;
-    }
-
-    public String getRiskEvaluationPossible() {
-        return riskEvaluationPossible;
-    }
-
-    public void setRiskEvaluationPossible(String riskEvaluationPossible) {
-        this.riskEvaluationPossible = riskEvaluationPossible;
-    }
-
-    public String getRiskEvaluationProbable() {
-        return riskEvaluationProbable;
-    }
-
-    public void setRiskEvaluationProbable(String riskEvaluationProbable) {
-        this.riskEvaluationProbable = riskEvaluationProbable;
     }
 
     public String getReqAllLinkedCaCls() {
