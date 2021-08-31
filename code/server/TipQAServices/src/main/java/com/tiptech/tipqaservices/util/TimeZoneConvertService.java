@@ -1,4 +1,4 @@
-// LINT_TAG D19205876935C5CD7202BBB756B2FBA77A8BC6AC1C25C23F237C1EE5545B308
+// LINT_TAG ED1E34C23AEB66B27CF13BDD877FB3D56DF4034BB91F17A7C206E4276F41E463
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -78,7 +78,7 @@ public class TimeZoneConvertService {
 
     public void convertTimeZoneForApqRecord(ApqRecord record) throws Exception {
         String targetTimeZone = getBusinessUnitTimeZoneID();
-        String [] fields = {"apqDateCreat", "dateModified", "dateRiskCompleted", "procwessDateWp", "processDateAppr",
+        String [] fields = {"apqDateCreat", "dateModified", "dateRiskCompleted", "processDateWp", "processDateAppr",
                 "processDateWcl", "processDateCls"};
         convertTimeZoneForObject(record, fields, targetTimeZone);
     }

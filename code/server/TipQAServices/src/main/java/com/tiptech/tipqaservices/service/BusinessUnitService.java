@@ -1,4 +1,4 @@
-// LINT_TAG AB4DED0B110BEADF0D6FA54A42ADB69DD30B60406025D87FB2433212C7B8ACDF
+// LINT_TAG 36461ADAC0FED4B014B3021C01E71B934B88D30344A951BDE0830AB116E93D87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -441,7 +441,6 @@ public class BusinessUnitService {
             GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(reqBuObj.getBusinessUnit(), session);
             
             buFromDb = new GBusinessUnit();
-            GBusinessUnitExt buExtFromDb = new GBusinessUnitExt();
             String[] ignoreProperties = {"reportHeaderImage"};
             BeanUtils.copyProperties(buFromDbOld, buFromDb, ignoreProperties);
             
@@ -461,12 +460,7 @@ public class BusinessUnitService {
             buFromDb.setRevisedBy(userInfo.getLoginId());
             buFromDb.setDateRevised(utilDAO.getCurrentUTCDate());
             buFromDb.setGBusinessUnitPk(0);
-            if(reqBuObj.getgBusinessUnitExt() != null) {
-                BeanUtils.copyProperties(reqBuObj.getgBusinessUnitExt(), buExtFromDb);
-            }
-            BeanUtils.copyProperties(buFromDb, buExtFromDb);
-            buExtFromDb.setgBusinessUnit(buFromDb);
-            buFromDb.setgBusinessUnitExt(buExtFromDb);
+            addBusinessUnitExtension(reqBuObj, buFromDb);
             if("T".equals(reqBuObj.getIsCommentRevised())){
                 buFromDb.setHomescreenCommentsMtsn(memoService.saveMemoHtml("AC", reqBuObj.getBusinessUnit(), reqBuObj.getCommentText(), buFromDb.getHomescreenCommentsMtsn()));
             }
@@ -480,7 +474,6 @@ public class BusinessUnitService {
                     for (GBusinessUnit oldChildBu : childBusinessUnitList) {
                         if (!oldChildBu.getBusinessUnit().equals(buFromDb.getBusinessUnit())) {
                             GBusinessUnit newChildBu = new GBusinessUnit();
-                            GBusinessUnitExt newChildBuExt = new GBusinessUnitExt();
                             BeanUtils.copyProperties(oldChildBu, newChildBu);
                             newChildBu.setControlInspectionsAtMbu(buFromDb.getControlInspectionsAtMbu());
                             newChildBu.setBusinessUnitRev(newChildBu.getBusinessUnitRev() + 1);
@@ -488,13 +481,7 @@ public class BusinessUnitService {
                             newChildBu.setDateRevised(utilDAO.getCurrentUTCDate());
                             newChildBu.setGBusinessUnitPk(0);
                             oldChildBu.setRStatus("I");
-                            BeanUtils.copyProperties(newChildBu, newChildBuExt);
-                            if(oldChildBu.getgBusinessUnitExt() != null) {
-                                newChildBuExt.setTimeZoneId(oldChildBu.getgBusinessUnitExt().getTimeZoneId());
-                            }
-                            newChildBu.setgBusinessUnitExt(newChildBuExt);
-                            newChildBuExt.setgBusinessUnit(newChildBu);
-                            businessUnitDao.updateBusinessUnit(session, newChildBu, null, oldChildBu);
+                            addBusinessUnitExtension(oldChildBu, newChildBu);
                         }
                     }
                 }
@@ -554,6 +541,17 @@ public class BusinessUnitService {
         }
         return response;        
     }
+
+    public void addBusinessUnitExtension(GBusinessUnit requestBusinessUnit, GBusinessUnit currentBusinessUnit) {
+        GBusinessUnitExt businessUnitExt = new GBusinessUnitExt();
+        if(requestBusinessUnit.getgBusinessUnitExt() != null) {
+            BeanUtils.copyProperties(requestBusinessUnit.getgBusinessUnitExt(), businessUnitExt);
+        }
+        BeanUtils.copyProperties(currentBusinessUnit, businessUnitExt);
+        currentBusinessUnit.setgBusinessUnitExt(businessUnitExt);
+        businessUnitExt.setgBusinessUnit(currentBusinessUnit);
+
+    }
     
     public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){
         getToolForBuCreateRequestDTO response = new getToolForBuCreateRequestDTO();
@@ -570,13 +568,7 @@ public class BusinessUnitService {
         businessUnit.setDateRevised(utilDAO.getCurrentUTCDate());
         businessUnit.setBusinessUnitRev(1);
         businessUnit.setRevisedBy(userInfo.getLoginId());
-        GBusinessUnitExt businessUnitExt = new GBusinessUnitExt();
-        if(businessUnit.getgBusinessUnitExt() != null) {
-            BeanUtils.copyProperties(businessUnit.getgBusinessUnitExt(), businessUnitExt);
-        }
-        BeanUtils.copyProperties(businessUnit, businessUnitExt);
-        businessUnit.setgBusinessUnitExt(businessUnitExt);
-        businessUnitExt.setgBusinessUnit(businessUnit);
+        addBusinessUnitExtension(request.getBusinessUnitObj(), businessUnit);
 
 
         if ("T".equals(businessUnit.getBuIsMasterBu())) {

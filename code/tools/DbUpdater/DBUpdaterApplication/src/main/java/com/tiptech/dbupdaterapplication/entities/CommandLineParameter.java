@@ -1,25 +1,25 @@
 package com.tiptech.dbupdaterapplication.entities;
 
 public class CommandLineParameter {
-    private String varibaleName;
+    private String variableName;
     private String dataType;
     private String value;
 
     public CommandLineParameter() {
     }
 
-    public CommandLineParameter(String varibaleName, String dataType, String value) {
-        this.varibaleName = varibaleName;
+    public CommandLineParameter(String variableName, String dataType, String value) {
+        this.variableName = variableName;
         this.dataType = dataType;
         this.value = value;
     }
 
-    public String getVaribaleName() {
-        return varibaleName;
+    public String getVariableName() {
+        return variableName;
     }
 
-    public void setVaribaleName(String varibaleName) {
-        this.varibaleName = varibaleName;
+    public void setVariableName(String variableName) {
+        this.variableName = variableName;
     }
 
     public String getDataType() {

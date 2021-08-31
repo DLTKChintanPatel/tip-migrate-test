@@ -1,4 +1,4 @@
-// LINT_TAG D417712039AA731EFBBB5087FA9B4738895C0205ECCAAFB2B35BD39D175EA9C8
+// LINT_TAG E972168691845A5A3AD3A35630E58E39FA77063734BE34DB2754ABFF18608F4F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -32,14 +32,14 @@ public class UtilDAO extends BaseDAO {
      * @return 
      * @throws java.sql.SQLException
      */
-    //this method is deprecated. please use getCurrentUTCdate.
-    public Date getDBCurrentDate() {
+    public Date getDatabaseDateTime() {
+        //this method is deprecated. please use getCurrentUTCDate.
         Session session = sessionFactory.getCurrentSession();
         return getDatabaseDateTime(session);
     }
 
-    //this method is deprecated. please use getCurrentUTCdate.
     public Date getDatabaseDateTime(Session session) {
+        //this method is deprecated. please use getCurrentUTCDate.
         String tsString = null;
         Date currentDate = null;
         try {

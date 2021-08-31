@@ -411,10 +411,10 @@ public class DatabaseConnection {
         writer.newLine();
         writer.flush();
 
-        writer.write("var " + parameter.getVaribaleName() +" " + parameter.getDataType() + ";");
+        writer.write("var " + parameter.getVariableName() +" " + parameter.getDataType() + ";");
         writer.newLine();
         writer.flush();
-        writer.write("exec :" + parameter.getVaribaleName() + " := '" + parameter.getValue() + "';");
+        writer.write("exec :" + parameter.getVariableName() + " := '" + parameter.getValue() + "';");
         writer.newLine();
         writer.flush();
 
