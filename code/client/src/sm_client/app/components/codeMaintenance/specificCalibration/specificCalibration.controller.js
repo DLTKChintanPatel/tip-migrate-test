@@ -1,9 +1,10 @@
-// LINT_TAG 91E50E116CB60E1F3DF26192A33B0CD25C114360679F53E9E5CC4581664C1F46
+// LINT_TAG 812E42F023D0A190BB1D7F67F17B02050840D4FB2094532DCC047CF3F638DB63
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class SpecificCalibrationController extends ComponentController {
     constructor ( name, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -22,6 +23,7 @@ class SpecificCalibrationController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.domain.allowCopyHeader = false;
         this.domain.allowCopyWizardInCurrentScreen = true;
+        this.domain.allAttachmentBarSettings = [];
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
@@ -192,14 +194,16 @@ class SpecificCalibrationController extends ComponentController {
     }
 
     cancelRecordChanges () {
-        this.domain.modifiedCritRecord = null;
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.recordCreationInProcess = false;
-        this.updateButtons();
-        this.updateTextRevision();
-        this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.modifiedCritRecord = null;
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.recordCreationInProcess = false;
+            this.updateButtons();
+            this.updateTextRevision();
+            this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     copyCommonCriterion ( commonCriterion ) {
@@ -230,26 +234,28 @@ class SpecificCalibrationController extends ComponentController {
     }
 
     saveRecord () {
-        this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-        if ( this.domain.modifiedCritRecord ) {
-            this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
-            this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
-            if ( this.domain.recordCreationInProcess ) {
-                this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
-                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '') {
-                    this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                    angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
-                    return;
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
+            if ( this.domain.modifiedCritRecord ) {
+                this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
+                this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
+                if ( this.domain.recordCreationInProcess ) {
+                    this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
+                    if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '') {
+                        this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                        angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
+                        return;
+                    }
+                    if (!this.domain.modifiedCritRecord.toolNum || this.domain.modifiedCritRecord.toolNum.trim() == '' ) {
+                        this.warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
+                        angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
+                        return;
+                    }
                 }
-                if (!this.domain.modifiedCritRecord.toolNum || this.domain.modifiedCritRecord.toolNum.trim() == '' ) {
-                    this.warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
-                    angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
-                    return;
-                }
+                this.domain.userAcceptedWarnings = [];
+                this.saveDataToDb();
             }
-            this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
-        }
+        });
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {

@@ -1,4 +1,4 @@
-// LINT_TAG ADA41C79CFD1C507823648288B2A7855407CBACC83E8B17341733829A472F7D5
+// LINT_TAG A6FC26545FD08352855C2328B5CD66EA3D12EC39C2EED855ED2CB49693CF2F9E
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -10,6 +10,7 @@ import { openWorkOrderFindForm } from '../../../../../common/workOrderFindForm/w
 import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../../common/workCenterFind/workCenterFind.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, gridSelectAll } from './../../../../../grid/grid.controller';
+import { downloadFileFromServer } from '../../../../../common/downloadFile/downloadFile.controller';
 import GridController from './../../../../../grid/grid.controller';
 
 class OutByEmployeeController extends CheckOutTransactionController {
@@ -292,19 +293,22 @@ class OutByEmployeeController extends CheckOutTransactionController {
             selectedRows = this.domain.employeeCheckedOutTempList;
         }
         if (this.userData.businessUnitObj.printCsvLblFile == "P") {
-            // for (var i = 0; i < selectedRows.length;i++) {
-            // setTimeout(() => {
             if (selectedRows.length > 0) {
-                let form = self.constructDownloadForm(selectedRows);
-                form.submit();
-                document.body.removeChild( form );
+                let params = {
+                    "data": JSON.stringify(this.prepParamsForReportCvs(selectedRows))
+                };
+                downloadFileFromServer('POST', 'gt/downloadTransactionOutPDF', params);
             }
-            // }, 500);
-            //}
         } else if (this.userData.businessUnitObj.printCsvLblFile == "C") {
-            let form = this.constructDownloadCvsForm(selectedRows);
-            form.submit();
-            document.body.removeChild( form );
+            let params = {
+                "data": JSON.stringify(this.prepParamsForReportCvs(selectedRows))
+            };
+            downloadFileFromServer('POST', 'gt/downloadTransactionOutCSV', params).then(success => {
+                if (success) {
+                    this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+                    angular.element('#warningMess').modal('show');
+                }
+            });
         } else {
             if (selectedRows.length > 0) {
                 this.saveLabelData(selectedRows);
@@ -315,7 +319,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
     }
 
     saveLabelData(selectedRows) {
-        let gtTransactionCSVData = this.prepParamsForReportCvs(selectedRows);
+        let gtTransactionCSVData = this.cParamsForReportCvs(selectedRows);
         let params = {
             "businessUnit":         this.userData.businessUnit,
             "gtTransactionCSVData": gtTransactionCSVData
@@ -328,34 +332,6 @@ class OutByEmployeeController extends CheckOutTransactionController {
                 this.messageDialogBoxService.show(this.vari[0].CHECKED_OUT_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-    }
-
-    constructDownloadCvsForm (rows) {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + 'gt/downloadTransactionOutCSV';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadCvsForm( form, rows );
-
-        document.body.appendChild( form );
-        this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
-        angular.element('#warningMess').modal('show');
-        // this.warningMessage = this.vari[0].CSV_CREATED;
-        // angular.element( '#warningMess' ).modal( 'show' );
-
-        return form;
-    }
-
-    addFieldsToDownloadCvsForm ( form, rows ) {
-        let data = JSON.stringify( this.prepParamsForReportCvs(rows) );
-        let hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "data" );
-        hiddenField.setAttribute( "value", data );
-        form.appendChild( hiddenField );
     }
 
     prepParamsForReportCvs (rows) {
