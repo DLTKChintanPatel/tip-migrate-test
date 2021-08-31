@@ -1,4 +1,4 @@
-// LINT_TAG E8D8FC31905B3239483FAD132577E1BE52799E058B0DFC49DA61F840A5A43BBC
+// LINT_TAG 14B6C9D6491181BDD63B70880C4D45F7A5AF57C12D95E35DD45D5CB9A2226D0A
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -107,7 +107,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
             "mrpRouteRev":       routeData.mrpRouteRev,
-            "rStatus":           "A"
+            "rStatus":           "A",
+            "launchExternalTypeList": this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null
         };
         return this.dataService.getRoutingData(params)
             .then(data => {
