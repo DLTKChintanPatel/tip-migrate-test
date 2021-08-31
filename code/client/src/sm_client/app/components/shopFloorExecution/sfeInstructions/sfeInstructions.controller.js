@@ -1,4 +1,4 @@
-// LINT_TAG 78176AE5006F0FD5B3BDE6B69D8B6CE52457FD386A9BA4FEE056B5B1736974FB
+// LINT_TAG 463872F2DC03010EDE668DCC58EB14D7D4F6BD124003C99B155EC98EE1BE5075
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1891,10 +1891,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 for (let key in identifierValues) {
                     currentFormula = currentFormula.split(key).join(identifierValues[key]);
                 }
-                this.customDataCalcGridData[id][item].measure = eval(currentFormula);
+                this.timeout(() => {
+                    this.customDataCalcGridData[id][item].measure = eval(currentFormula);
+                }, 100);
             }
         }
-        getGridInstance(this.customDataCalcGridContainer + id).refresh();
+        //getGridInstance(this.customDataCalcGridContainer + id).refresh();
     }
 
     machine(element) {
