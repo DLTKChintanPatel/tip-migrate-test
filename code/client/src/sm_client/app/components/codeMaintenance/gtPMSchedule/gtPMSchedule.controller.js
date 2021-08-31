@@ -1,4 +1,4 @@
-// LINT_TAG 66531A9330C4888E410D50D9C1EA4D35FD8885086F28669D3A80DEA01DC4C360
+// LINT_TAG 3DA18946BDCCE0DB92D868A5043D7132EC1CB9A9933029B012C4E236C6C8AAA0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -11,6 +11,7 @@ import { openAssetStatusFindForm } from '../../common/assetStatusFindForm/assetS
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class gtPMScheduleController extends CodeMaintenanceController {
     constructor(gtPMScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -87,40 +88,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
-    }
-
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'gt/gtPmSchedule';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-
-        return form;
-    }
-
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
-
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
-
-            form.appendChild( hiddenField );
-        } );
+        downloadFileFromServer('POST', 'gt/gtPmSchedule', this.prepParamsForReport());
     }
 
     prepParamsForReport () {

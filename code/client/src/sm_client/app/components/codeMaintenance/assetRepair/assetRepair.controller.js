@@ -1,6 +1,7 @@
-// LINT_TAG 575491BD0092DF09B6D3B66C9369EB6D839A94876869A9966DE0D34F4CEB6E91
+// LINT_TAG E31B4367EF1907015F2870C4515DB1684151D660409FBF2B07C0C4F8B2291F44
 'use strict';
 import $log from 'hlog';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class AssetRepairController extends CodeMaintenanceController {
@@ -16,6 +17,7 @@ class AssetRepairController extends CodeMaintenanceController {
         if (messageDialogBoxService) {
             this.domain.messageDialogBoxService = messageDialogBoxService;
         }
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -51,22 +53,26 @@ class AssetRepairController extends CodeMaintenanceController {
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.segmentScope.$broadcast('SAVE_DATA');
+        });
     }
 
     cancelData() {
-        if (this.domain.newRecord) {
-            if (this.domain.currentSelectedRecord) {
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.newRecord) {
+                if (this.domain.currentSelectedRecord) {
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('CANCEL_DATA');
+                } else {
+                    this.domain.saveCancel();
+                    this.navToQueryTab();
+                }
             } else {
                 this.domain.saveCancel();
-                this.navToQueryTab();
+                this.segmentScope.$broadcast('CANCEL_DATA');
             }
-        } else {
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-        }
+        });
     }
 
     createNewSegment() {

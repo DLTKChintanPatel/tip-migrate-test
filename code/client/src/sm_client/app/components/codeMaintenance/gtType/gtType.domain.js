@@ -1,4 +1,4 @@
-// LINT_TAG 90EA98DE8F552139DFF3FF2BA72A8A873D17AF52397795910EBA84D631EA3DF4
+// LINT_TAG 58D3CA8065B43A40507DFF11E829EF04CD2A48EDB9D4FF07546520CACEAE42E
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -22,6 +22,7 @@ class gtTypeDomain {
         this.disCodeList = [];
         this.originalGridData = [];
         this.gtTypeListGridData = [];
+        this.allAttachmentBarSettings = [];
     }
 
     /**Call on new DM Type creation */
