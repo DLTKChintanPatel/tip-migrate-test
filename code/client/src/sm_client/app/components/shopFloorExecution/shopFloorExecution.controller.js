@@ -1,4 +1,4 @@
-// LINT_TAG AD91C1936AB7DC23F644EA3BB68E0ECDB4C3C2441A81C6098EEB8976137ACF45
+// LINT_TAG 805C471401759CE93858E371962F24F3B9769B5BD81518283DEB63492E0DE96A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11798,14 +11798,14 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
-                if (this.currentLowerRecord.traceBySerialNumber && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
+                if (this.currentLowerRecord.traceBySerialNumber == "T" && this.currentLowerRecord.llSerialNumber && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
                     result.snTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = false;
                         element.transactionType = "P";
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
-                } else if (this.currentLowerRecord.traceByLotCode && result.gLotTransactMaterialGridDataList && result.gLotTransactMaterialGridDataList.length > 0) {
+                } else if (this.currentLowerRecord.traceByLotCode == "T" && this.currentLowerRecord.lotCode && result.gLotTransactMaterialGridDataList && result.gLotTransactMaterialGridDataList.length > 0) {
                     result.gLotTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = true;
                         element.transactionType = "P";
@@ -12905,13 +12905,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $('#selectedTransactMaterialSerialNumber').focus();
                 }, 100);
             });
-        } else if (!this.selectedLotCode && this.currentLowerRecord && this.currentLowerRecord.traceByLotCode == 'T') {
-            this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_LOT_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.timeout(() => {
-                    $('#selectedTransactMaterialSerialLotCode').focus();
-                }, 100);
-            });
-        } else {
+        }  else {
             let rowdata = this.currentLowerRecord;
             let savedLlSerialNumber = rowdata.llSerialNumber;
             rowdata.llSerialNumber = this.selectedSerialNumber;

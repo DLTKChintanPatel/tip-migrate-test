@@ -1,4 +1,4 @@
-// LINT_TAG B24CE6D7F399C4DFBFE0F6A29A44DCEB88ECED5EB284F5972898A15F4102AF5A
+// LINT_TAG 1D1FF8D7A4D7194AA9845F4FBB1A7948B47CCD597B54E446C11453FCC2FD8C30
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2650,14 +2650,15 @@ class tcDetailService {
         if ( ( thisScope.snSetupObj.allowDupLl == "F" && dups.length > 1 ) || dups.length + dupCheckCount.duplicateCount > maxDups ) {
             thisScope.warningMessage = '';
             if ( dupCheckCount.ulSerialNumber || dupCheckCount.ulPartNumber ) {
-                thisScope.warningMessage = "This serial number / part number already exists in the configuration identified by: Serial number: ".concat( dupCheckCount.ulSerialNumber ).concat( " Part number: " ).concat( dupCheckCount.ulPartNumber ).concat( " Revision: " ).concat( dupCheckCount.ulRev )
-                    .concat( ".  \n" );
+                thisScope.warningMessage = thisScope.vari[0].WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST;
+                thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckCount.ulSerialNumber).replace("(%2%)", dupCheckCount.ulPartNumber).replace("(%3%)", dupCheckCount.ulRev);
             }
             if ( thisScope.snSetupObj.allowDupLl != "F" ) {
-                thisScope.warningMessage = thisScope.warningMessage.concat( "This serial number " ).concat( rowdata.llSerialNumber ).concat( " / part number " ).concat( rowdata.llPartNumber )
-                    .concat( " combination exceeded the maximum allowed of " ).concat( maxDups ).concat( ".  \n" );
+                let errorMessage = thisScope.vari[0].WARN_PART_NUMBER_SERIAL_NUMBER_COMBINATION_EXCEEDS_MAX_ALLOWED;
+                errorMessage = errorMessage.replace("(%1%)",  rowdata.llSerialNumbe).replace("(%2%)", rowdata.llPartNumber).replace("(%3%)", maxDups);
+                thisScope.warningMessage = thisScope.warningMessage.concat("\n" + errorMessage );
             }
-            thisScope.warningMessage = thisScope.warningMessage.concat( "Please re-enter the correct data on the selected row." );
+            thisScope.warningMessage = thisScope.warningMessage.concat( thisScope.vari[0].REENTER_CORRECT_DATA_ON_SELECTED_ROW );
 
             let grid = getGridInstance( thisScope.tcLowerLevelGridContainer );
             let key = grid.keyOf( rowdata );
