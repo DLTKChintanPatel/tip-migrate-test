@@ -1,4 +1,4 @@
-// LINT_TAG 98C1CFE4D74CFE13D165ECB155C86BACF3152649A9361BD5D99A4871640A2B17
+// LINT_TAG F6115B11FBABE53D35B5466A3E939AC956D240FE1CCD15F1E931F5BE7658728C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
@@ -13,9 +13,9 @@ import java.util.List;
 @Transactional
 public class RskProcessReportDAO extends BaseDAO{
     
-    public List<RskProcessReport> getRskProcessReportTypeRecordsList(String businessUnit) {
+    public List<RskProcessReport> getRskProcessReportTypeRecordsList(List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         return queryList(RskProcessReport.class, conditions);
     }
 
@@ -24,5 +24,12 @@ public class RskProcessReportDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rskRptType", rskRptType));
         return querySingle(RskProcessReport.class, conditions);
+    }
+
+    public List<RskProcessReport> getRskProcessReportList(List<String> reportTypeList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "rskRptType", reportTypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(RskProcessReport.class, conditions);
     }
 }

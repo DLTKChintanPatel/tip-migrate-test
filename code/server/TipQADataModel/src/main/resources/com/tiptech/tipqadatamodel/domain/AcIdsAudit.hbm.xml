@@ -213,6 +213,11 @@
         <comment>Receive FME Email: In order for this user (Login ID) to Messages</comment>
       </column>
     </property>
+    <property name="receiveRskEmail" type="string">
+      <column length="1" name="RECEIVE_RSK_EMAIL" default="'F'">
+        <comment>Receive RSK Email: In order for this user (Login ID) to Messages</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

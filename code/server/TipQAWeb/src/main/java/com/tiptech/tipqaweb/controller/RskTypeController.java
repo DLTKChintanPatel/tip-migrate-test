@@ -1,5 +1,5 @@
-// LINT_TAG 4051143ED947E4061279CFCD806F61AF35BE1DABBDAFCC866879B3A76A860B71
-// LINT_TAG 7C83B9454F009B9B17363E54344BE9F9956FB8B41571C7F794A3AA3AFFC2C6D6
+// LINT_TAG 2F5C529A01E6619DA7B0EC49C3B8E7F1E96E708F817AA260E70408CE6B837665
+// LINT_TAG 68B42027E4613763E2E3E5FBB5B9FC641A509FFA3312E300E4B10F3F255BB773
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,16 +15,14 @@ import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RskReportTypeRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeRelCaTypeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeRelCaTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRelProcessReportTypeDeleteRequestDTO;
@@ -82,6 +80,22 @@ public class RskTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskTypeSaveOrUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/deleteFmeType", method = RequestMethod.PUT)
+    public BaseDTO deleteRskType(@RequestBody RskTypeDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = rskTypeService.deleteRskType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

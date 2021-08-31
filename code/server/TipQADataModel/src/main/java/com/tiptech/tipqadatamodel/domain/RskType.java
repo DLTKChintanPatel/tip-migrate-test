@@ -1,4 +1,4 @@
-// LINT_TAG 36C9E1174659AF62AB5A9C4D20E213622D1DAA067300A8A89489DB6AD7962758
+// LINT_TAG E9ACC87C903D3901744CFD8F3576C9C4A7432B13909A891A7A1312857C1E05E9
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -265,14 +265,6 @@ public class RskType extends DomainBase {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date nextRunDate;
-
-    public long getSpecifiedRatio() {
-        return specifiedRatio;
-    }
-
-    public void setSpecifiedRatio(long specifiedRatio) {
-        this.specifiedRatio = specifiedRatio;
-    }
 
     public String getCustDueDateValidate() {
         return custDueDateValidate;

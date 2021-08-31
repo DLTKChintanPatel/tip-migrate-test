@@ -1,18 +1,17 @@
-// LINT_TAG E3B1E470BA2740B99D3B38282C3C57B36D90C32795903E0728E84FC15DD667DA
+// LINT_TAG B401DE09A64D6A94F1BA22487ECC0FDB80AF3F6439648AA2CF3CB7559385361E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
-import com.tiptech.tipqadatamodel.domain.RskTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
@@ -166,78 +165,12 @@ public class RskTypeDAO extends BaseDAO {
         return querySingle(RskApprovals.class, conditions);
     }
 
-    public List<RskTypeProcessCdRelDTO> getRskTypeProcessCdRelList(String rskType, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT RSK_TYPE_PROCESS_CD_REL.RSK_TYPE, ");
-        sql.append(" RSK_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODES.PROCESS_DESC, ");
-        sql.append(" RSK_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" RSK_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" RSK_TYPE_PROCESS_CD_REL.RSK_TYPE_PROCESS_CD_REL_PK ");
-        sql.append(" FROM RSK_TYPE_PROCESS_CD_REL RSK_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON RSK_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE ");
-        sql.append(" WHERE RSK_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND RSK_TYPE_PROCESS_CD_REL.RSK_TYPE = (:rskType) ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("rskType", rskType);
-
-        List<Object[]> queryResponse = query.list();
-        List<RskTypeProcessCdRelDTO> response = new ArrayList<>();
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] entry : queryResponse) {
-                RskTypeProcessCdRelDTO dto = new RskTypeProcessCdRelDTO();
-                dto.setRskType((String)entry[0]);
-                dto.setProcessCode((String)entry[1]);
-                dto.setProcessDesc((String)entry[2]);
-                dto.setBusinessUnit((String)entry[3]);
-                dto.setOrigBusinessUnit((String)entry[4]);
-                dto.setRskTypeProcessCdRelPk(Long.parseLong(((Number)entry[5]).toString()));
-                response.add(dto);
-            }
-        }
-        return response;
-    }
-
-    public RskTypeProcessCdRelDTO getRskTypeProcessCdRel(String rskType, String processCode, List<String> businessUnits){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT RSK_TYPE_PROCESS_CD_REL.RSK_TYPE, ");
-        sql.append(" RSK_TYPE_PROCESS_CD_REL.PROCESS_CODE, ");
-        sql.append(" G_PROCESS_CODES.PROCESS_DESC, ");
-        sql.append(" RSK_TYPE_PROCESS_CD_REL.BUSINESS_UNIT, ");
-        sql.append(" RSK_TYPE_PROCESS_CD_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" RSK_TYPE_PROCESS_CD_REL.RSK_TYPE_PROCESS_CD_REL_PK ");
-        sql.append(" FROM RSK_TYPE_PROCESS_CD_REL RSK_TYPE_PROCESS_CD_REL LEFT JOIN G_PROCESS_CODES G_PROCESS_CODES ON RSK_TYPE_PROCESS_CD_REL.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE ");
-        sql.append(" WHERE RSK_TYPE_PROCESS_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND G_PROCESS_CODES.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND RSK_TYPE_PROCESS_CD_REL.RSK_TYPE = (:caType) ");
-        sql.append(" AND RSK_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("rskType", rskType);
-        query.setParameter("processCode", processCode);
-
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        if(queryResponse != null) {
-            RskTypeProcessCdRelDTO dto = new RskTypeProcessCdRelDTO();
-            dto.setRskType((String) queryResponse[0]);
-            dto.setProcessCode((String) queryResponse[1]);
-            dto.setProcessDesc((String) queryResponse[2]);
-            dto.setBusinessUnit((String) queryResponse[3]);
-            dto.setOrigBusinessUnit((String) queryResponse[4]);
-            dto.setRskTypeProcessCdRelPk(Long.parseLong(((Number) queryResponse[5]).toString()));
-            return dto;
-        }
-        return null;
-    }
-
     public List<RskTypeApprGroupRelDTO> getRskTypeApprGroupRelList(String type, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRskTypeApprGroupRelList(session, type, businessUnitList);
+    }
+
+    public List<RskTypeApprGroupRelDTO> getRskTypeApprGroupRelList(Session session, String type, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT RSK_APPROVALS.RSK_TYPE, ");
         sql.append(" RSK_APPROVALS.GROUP_ID, ");
@@ -255,7 +188,6 @@ public class RskTypeDAO extends BaseDAO {
         sql.append(" AND RSK_APPROVALS.RSK_TYPE = :type ");
         sql.append(" ORDER BY RSK_APPROVALS.ASMNT_ORDER \n");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("type", type);
@@ -315,24 +247,6 @@ public class RskTypeDAO extends BaseDAO {
         return queryResponse == null ? null : new RskTypeApprGroupRelDTO(queryResponse);
     }
 
-    public Boolean deleteRskTypeProcessCdRelRecord(String rskType, String processCode, String businessUnit) {
-        StringBuilder sb = new StringBuilder(2048);
-        sb.append("DELETE \n");
-        sb.append(" FROM RSK_TYPE_PROCESS_CD_REL\n");
-        sb.append(" WHERE RSK_TYPE_PROCESS_CD_REL.RSK_TYPE = (:caType) \n");
-        sb.append(" AND RSK_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) \n");
-        sb.append(" AND RSK_TYPE_PROCESS_CD_REL.BUSINESS_UNIT = (:businessUnit) \n");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sb.toString());
-
-        query.setParameter("rskType", rskType);
-        query.setParameter("processCode", processCode);
-        query.setParameter("businessUnit", businessUnit);
-        query.executeUpdate();
-        return true;
-    }
-
     public List<RskTypeCaTypeRel> getRskTypeRelCaTypeList(String rskType, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
@@ -340,39 +254,11 @@ public class RskTypeDAO extends BaseDAO {
         return queryList(RskTypeCaTypeRel.class, conditions);
     }
 
-//    public void updateSaveRskTypeProcessCdRelRecord(RskTypeProcessCdRel rskTypeProcessCdRel, boolean isNew) {
-//        Session session = sessionFactory.getCurrentSession();
-//
-//        if(isNew) {
-//            session.save(rskTypeProcessCdRel);
-//        } else {
-//            session.update(rskTypeProcessCdRel);
-//        }
-//    }
-
     public List<RskTypeRptTypeRel> getRskTypeRelProcessReportList(String rskType, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(RskTypeRptTypeRel.class, conditions);
-    }
-
-    public void updateSaveRskTypeProcessCdRelRecord(RskTypeProcessCdRel rskTypeProcessCdRel, boolean isNew) {
-        Session session = sessionFactory.getCurrentSession();
-
-        if(isNew) {
-            session.save(rskTypeProcessCdRel);
-        } else {
-            session.update(rskTypeProcessCdRel);
-        }
-    }
-
-    public boolean verifyRskTypeProcessCdRelRecord(RskTypeProcessCdRel rskTypeProcessCdRel) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria rsk = session.createCriteria(RskTypeProcessCdRel.class);
-        rsk.add(Restrictions.eq("rskTypeProcessCdRelPk", rskTypeProcessCdRel.getRskTypeProcessCdRelPk()));
-        List<RskTypeProcessCdRel> items = (List<RskTypeProcessCdRel>)rsk.list();
-        return !items.isEmpty();
     }
 
     public List<RskTypeRptTypeRel> getRskReportTypeList(List<String> businessUnitList, List<String> caTypes ){
@@ -530,6 +416,17 @@ public class RskTypeDAO extends BaseDAO {
         } else {
             session.update(rskType);
         }
+    }
+
+    public List<RskRecord> getNonVdNonClsRskRecordsForRskType(String type, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<String> rskStatuses = new ArrayList<>();
+        rskStatuses.add("CLS");
+        rskStatuses.add("VD");
+        conditions.add(new QueryCondition(ConditionType.EQ, "rskType", type));
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "rskStatus", rskStatuses));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(RskRecord.class, conditions);
     }
 
     public RskType getRskType(List<String> businessUnitList, String type ){
