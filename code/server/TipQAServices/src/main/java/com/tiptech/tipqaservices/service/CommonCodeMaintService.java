@@ -1,4 +1,4 @@
-// LINT_TAG BBB1088D6518C625B88F3F93D6630BA0D2982107341966BC4150A162774AA5A5
+// LINT_TAG 83735691AF892C0830DCC3D69C25A8CEFF301A2614607F057619A2445A0A0278
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1073,6 +1073,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CaTypeDAO caTypeDao;
+    
+    @Autowired
+    private UtilService utilService;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -1456,7 +1459,7 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_CHANGE_DISPOSITION");
         } else {
             request.getChangeDispositionRecord().setDateRevised(dateUtils.getCurrentDBDate());
-            request.getChangeDispositionRecord().setRevisedBy(userInfo.getLoginId());
+            request.getChangeDispositionRecord().setRevisedBy(utilService.getCurrentLoginId());
             if(request.isIsNew()) {
                 request.getChangeDispositionRecord().setRStatus("A");
             }
