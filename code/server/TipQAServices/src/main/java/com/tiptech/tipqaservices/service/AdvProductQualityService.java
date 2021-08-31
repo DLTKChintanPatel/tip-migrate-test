@@ -1,4 +1,4 @@
-// LINT_TAG 57EC322A0468B700D14B0EE43775054BBDF99B7AD720A9B956EC9ECD5D3FF541
+// LINT_TAG DCD6584FD7A132FAFCD2E004785074FCAB0E532603BFD257E264A2DEAA72714D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -242,6 +242,7 @@ public class AdvProductQualityService extends BaseDAO {
         if (!apqRecords.isEmpty() && max > 0 && apqRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            apqRecords.subList(max, apqRecords.size()).clear();
         }
 
         HashMap<String, String> apqTypesAvailableToViewOnly = new HashMap<>();

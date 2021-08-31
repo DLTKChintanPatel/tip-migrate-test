@@ -1,10 +1,11 @@
-// LINT_TAG F60D7B257BAC4AC71F492694BF3A6B2B407E84A44EBC059BA786C8A0752F881F
+// LINT_TAG B077837C56296EA50CB79E3E6A2FAE5A85B49410F99D48612B02DDD576CAE436
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -48,7 +49,10 @@ public class GStandardTextMigrationService extends BaseMigrationService {
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType,
                             Set<String> descriptions, List<String> businessUnitList) throws SQLException {
-        Set<String> filteredDescriptions = descriptions.stream().filter(description -> !exportTracker.getStandardTextDescriptionSet().contains(description)).collect(Collectors.toSet());
+        Set<String> filteredDescriptions = descriptions.stream().
+                filter(description -> !exportTracker.getStandardTextDescriptionSet().contains(description) && !StringHelper.isNullorEmpty(description)).
+                collect(Collectors.toSet());
+
         if (!filteredDescriptions.isEmpty()) {
             try {
                 exportTracker.getStandardTextDescriptionSet().addAll(filteredDescriptions);

@@ -1,4 +1,4 @@
-// LINT_TAG 6AC4C553C56C89B5D023ED72619A50A82FDC6B2E30FD89745BA839EAC40C7755
+// LINT_TAG EB4E4071914020256504AB71202817F0977390133CADFD2B38286476CD7C2D8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -75,7 +75,7 @@ public class TcmInventoryDAO extends BaseDAO{
     private DateUtils dateUtils;
     
     @Transactional
-    public List<TCMInventoryRecordDTO> queryTcmInventoryList(List<String> buList, QueryOptionsDTO qOptions, String businessUnit, String rStatus, String containerOpened) throws Exception {
+    public List<TCMInventoryRecordDTO> queryTcmInventoryList(List<String> buList, QueryOptionsDTO qOptions, String businessUnit, String rStatus, String containerOpened, int limit) throws Exception {
         List<SelectDTO> selects = qOptions.getSelects();
         StringBuilder sql = new StringBuilder(6144);
         
@@ -176,7 +176,9 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("busUnit", businessUnit);
         query.setParameter("rStatus", rStatus);
         query.setParameterList("buList", buList);
-        
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));
@@ -889,7 +891,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<ViewTransactionDTO> getViewTransactionQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
+    public List<ViewTransactionDTO> getViewTransactionQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit) {
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT TCM_TRANSACTION.TCM_TRANSACTION_PK, ");
         sql.append("        TCM_TRANSACTION.LOT_CODE, ");
@@ -975,6 +977,9 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         //query.setParameter("rStatus", rStatus);
         query.setParameterList("businessUnitList", businessUnitList);
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
@@ -998,7 +1003,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<ViewAllocationDTO> getViewAllocationQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
+    public List<ViewAllocationDTO> getViewAllocationQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, int limit) {
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("        IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
@@ -1094,7 +1099,9 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         //query.setParameter("rStatus", rStatus);
         query.setParameterList("businessUnitList", businessUnitList);
-        
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));
