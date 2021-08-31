@@ -1,10 +1,11 @@
-// LINT_TAG 5F287577198907E99A55A20D944105B3F9FA758783B850827268C0182E58CC88
+// LINT_TAG E7B6FB635CBED9FBFF9FB1FD41FA02B97779BE2726A0889916EFB80DD4C23398
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.GManufacturerMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
@@ -46,7 +47,7 @@ public class GManufacturerMigrationService extends BaseMigrationService {
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType,
                             Set<String> manufacturers, List<String> businessUnitList) {
 
-        Set<String> newManufacturers = manufacturers.stream().filter(x -> !exportTracker.getManufacturerSet().contains(x) && !isNull(x)).collect(Collectors.toSet());
+        Set<String> newManufacturers = manufacturers.stream().filter(x -> !exportTracker.getManufacturerSet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newManufacturers.isEmpty()) {
             try {
                 Set<String> countryCodeSet = new HashSet<>();

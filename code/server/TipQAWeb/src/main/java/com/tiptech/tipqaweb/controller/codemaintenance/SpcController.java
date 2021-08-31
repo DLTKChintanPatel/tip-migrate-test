@@ -1,4 +1,4 @@
-// LINT_TAG D2CCC17E65F32E53392203D6596C7AF53DCF3845FDA07BF51E7707DA24272E5A
+// LINT_TAG 595B6A03A8976AC44E3B92C5DA8D38D6172E55197CB19AF494D8387DF2EBD0AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqaservices.dto.SpcSetupSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSetupSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSubgroupListResponseDTO;
 import com.tiptech.tipqaservices.service.SpcService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -185,7 +186,8 @@ public class SpcController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new SpcSubgroupListResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

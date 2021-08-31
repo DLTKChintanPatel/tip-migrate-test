@@ -1,9 +1,10 @@
-// LINT_TAG 33EC93FA82512C548DD878AE72AFD6F578AFAB2AEC308135FC5326C5BCAFF62D
+// LINT_TAG 537804E9092B8F3B1D75A49BD1EE105A99EE600714089DDAFBE81FC4C9C9497F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class NcProcessReportMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> types, List<String> businessUnitList) {
-        Set<String> newTypes = types.stream().filter(x -> !exportTracker.getNcProcessReportSet().contains(x)).collect(Collectors.toSet());
+        Set<String> newTypes = types.stream().filter(x -> !exportTracker.getNcProcessReportSet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newTypes.isEmpty()) {
             try {
                 List<NcProcessReport> ncProcessReportList = ncProcessReportDAO.getNcProcessReportList(new ArrayList<>(newTypes), businessUnitList);

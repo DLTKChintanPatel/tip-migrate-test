@@ -911,7 +911,7 @@ public class RiRecordDAO extends BaseDAO{
                     + " AND SR.RECEIVER_NUM = RI.RECEIVER_NUM \n"
                     + " AND SR.BUSINESS_UNIT = :BUSINESS_UNIT \n"
                     + " AND SR.HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER \n"
-                    + " AND RI.RECEIVER_NUM <> :RECEIVER_NUM");
+                    + " AND (RI.RECEIVER_NUM <> :RECEIVER_NUM OR RI.RECEIVER_NUM = :RECEIVER_NUM )");
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());

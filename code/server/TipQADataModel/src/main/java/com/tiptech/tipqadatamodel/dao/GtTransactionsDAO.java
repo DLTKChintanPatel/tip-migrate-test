@@ -1,4 +1,4 @@
-// LINT_TAG C0F8AD3EBE9B687440D6A5BED1A3426EFE21D730FA390C5004D886FC504CE331
+// LINT_TAG B795E0891FE1DA774F8998C2F87E45DF58BD086DA256B52081DD32BD12FC6142
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.GtTransRecordDTO;
@@ -149,7 +149,7 @@ public class GtTransactionsDAO extends BaseDAO {
         return i;
     }
     
-    public List<GtTransRecordDTO> queryGtToolUse(List<String> buList, QueryOptionsDTO qOptions, String extras) {
+    public List<GtTransRecordDTO> queryGtToolUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(4096);
@@ -194,6 +194,9 @@ public class GtTransactionsDAO extends BaseDAO {
         query.setParameter("busUnit", buList.get(0));
         if(sql.indexOf("buList") > 0) {
             query.setParameterList("buList", buList);
+        }
+        if (limit > 0L) {
+            query.setMaxResults(limit);
         }
         
         Map<String, List> vars = qOptions.getLists();
@@ -243,7 +246,7 @@ public class GtTransactionsDAO extends BaseDAO {
         return records;
     }
     
-    public List<GtTransRecordDTO> queryGtTransUse(List<String> buList, QueryOptionsDTO qOptions, String extras) {
+    public List<GtTransRecordDTO> queryGtTransUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(4096);
@@ -284,7 +287,10 @@ public class GtTransactionsDAO extends BaseDAO {
         if(sql.indexOf("buList") > 0) {
             query.setParameterList("buList", buList);
         }
-        
+        if (limit > 0L) {
+            query.setMaxResults(limit);
+        }
+
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));
@@ -320,7 +326,7 @@ public class GtTransactionsDAO extends BaseDAO {
         return records;
     }
     
-    public List<GtTransRecordDTO> queryGtCustTrans(List<String> buList, QueryOptionsDTO qOptions, String extras) {
+    public List<GtTransRecordDTO> queryGtCustTrans(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(4096);
@@ -368,7 +374,10 @@ public class GtTransactionsDAO extends BaseDAO {
         if(sql.indexOf("buList") > 0) {
             query.setParameterList("buList", buList);
         }
-        
+        if (limit > 0L) {
+            query.setMaxResults(limit);
+        }
+
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));
@@ -424,7 +433,7 @@ public class GtTransactionsDAO extends BaseDAO {
         return records;
     }
     
-    public List<GtTransRecordDTO> queryGtVendUse(List<String> buList, QueryOptionsDTO qOptions, String extras) {
+    public List<GtTransRecordDTO> queryGtVendUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(4096);
@@ -469,6 +478,9 @@ public class GtTransactionsDAO extends BaseDAO {
         query.setParameter("busUnit", buList.get(0));
         if(sql.indexOf("buList") > 0) {
             query.setParameterList("buList", buList);
+        }
+        if (limit > 0L) {
+            query.setMaxResults(limit);
         }
         
         Map<String, List> vars = qOptions.getLists();

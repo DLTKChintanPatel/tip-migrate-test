@@ -10923,6 +10923,9 @@ FME_TYPE_ALREADY_EXISTS_IN_ANOTHER_BU = This FME Type already exists in a parent
 NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE = Non-CLS, non-VD status FME records belong to this FME Type. Do you wish to continue?
 ALLOW_VISIBILITY_TO_THE_PO_DISTRIBUTION_LIST=Allow Visibility to the PO Distribution List
 PO_DISTRIBUTION=PO Distribution
+SUGGESTED_5000_MAX = Suggested 5000 Max
+INSP_QTY_GREATER_THAN_LOT_QTY = Inspection Quantity cannot be greater than Lot Quantity.
+SELECT_RSK_TYPE = Select RSK Type
 INTEGRATE_WITH_ACTIVE_DIRECTORY = Integrate with Active Directory
 HOST_URL = Host URL
 USER_CONTEXT = User Context
@@ -10932,4 +10935,3 @@ ACTIVE_DIRECTORY_CONFIGURATION = Active Directory Configuration
 ACTIVE_DIRECTORY_AGENT_MAPPING = Active Directory and Agent Database field Mapping.
 DATABASE_FIELD = Database Field
 ACTIVE_DIRECTORY_FIELD = Active Directory Field
-
