@@ -1,4 +1,4 @@
-// LINT_TAG AD0652BA90F2890ECEB35BF0769B5DAE404CC7F735D29B13629356901A77B86B
+// LINT_TAG 1CA399A35DB8102FBEA312862D9AE46C7E893B2B02D5A43BA5D46710CC6A3576
 'use strict';
 
 class Enums {
@@ -1811,6 +1811,10 @@ class Enums {
         //RSK Potential Areas Of Impact
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer';
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName';
+
+        //Change Classification grid
+        this.CM_CHANGE_CLASSIFICATION_LIST_GRID_CONTAINER = 'cmChangeClassificationListGridContainer';
+        this.CM_CHANGE_CLASSIFICATION_LIST_GENERIC_NAME = 'cmChangeClassificationListGenericName';
 
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',

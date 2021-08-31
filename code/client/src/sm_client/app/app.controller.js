@@ -1,4 +1,4 @@
-// LINT_TAG E133B76263D169C819E87E613E0CA092E37658BC262CCA3D6BDDFE2ACEBC8833
+// LINT_TAG 4B1B94CA54C7C75DDDC058EA7CBFCC67B8FB61813F9E0B1EF9D021E4F5525D5E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6024,8 +6024,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangeClassification1133'),
                                         "name":       lang.CHANGE_CLASSIFICATION,
-                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
-                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "url":        "app.codemaintenance.changeclassification.changeclassificationquery",
+                                        "parentName": "app.codemaintenance.changeclassification",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangeClassification1133 ? this.userData.menuAccessMap.CMfrmChangeClassification1133.accessType : "N",
                                         "module":     "CM"
                                     },
