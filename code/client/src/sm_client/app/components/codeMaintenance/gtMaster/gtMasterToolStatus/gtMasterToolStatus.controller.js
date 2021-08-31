@@ -1,4 +1,4 @@
-// LINT_TAG C263428258179A4FCEA7A45B2554358503034515E977E74D1AECF33E2788E041
+// LINT_TAG DAF070664F6E93776AABC6B754F2B9C6BB5F4018209153E79DFA589A3C6BABF2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -445,8 +445,17 @@ class GTMasterToolStatusController extends GTMasterController {
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.calibrationDueView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.commentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setAccess() {

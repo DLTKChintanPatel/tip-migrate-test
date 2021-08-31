@@ -1,4 +1,4 @@
-// LINT_TAG E41BB5A9197547EF2C39518560AC85163FDB6A3F5DF797E9C7751AEC467DA77B
+// LINT_TAG ABE3831AE4AC9FEF4E6BB0B0FDAC57DE09CB5267C19C32EA77E5A880D32FE9FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -1029,7 +1029,7 @@ class LoginIdController extends ComponentController {
     performQuery(params) {
         let self = this;
         this.loginIdService.getLoginIdQueryResult(params).then(data => {
-            if (data.message) {
+            if (data.message && !self.isMessageTypeInfo(data.message, data.messageType, self.messageDialogBoxService)) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

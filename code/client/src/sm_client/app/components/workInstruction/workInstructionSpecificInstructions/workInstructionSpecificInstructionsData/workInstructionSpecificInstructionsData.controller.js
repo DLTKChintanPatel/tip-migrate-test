@@ -1,4 +1,4 @@
-// LINT_TAG 87236B3144E7BCAFE752D095238E1DB5E87FDADBAD0115C9AD711F45C11729C1
+// LINT_TAG 965F1640157292C7BD7AC5434EC70D475ED750362F7988AF650DBE8CF1C16D61
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -43,15 +43,16 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         };
 
         this.specificAttachSettings = {
-            "isViewOnly":          !this.canEditOrDeleteSpecificInstruction(),
-            "moduleType":          "SN",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
-            "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
-            "viewingDoc":          false
+            "isViewOnly":              !this.canEditOrDeleteSpecificInstruction(),
+            "moduleType":              "SN",
+            "canInsertAttachment":     true,
+            "maxAttachmentSize":       0,
+            "allowProprietary":        false,
+            "canShowProprietary":      false,
+            "businessUnit":            this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            "attachmentGrp":           this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
+            "viewingDoc":              false,
+            "requirePagesForPdfFiles": true
         };
 
         this.auditTrailVisibleAttachmentSettings = {

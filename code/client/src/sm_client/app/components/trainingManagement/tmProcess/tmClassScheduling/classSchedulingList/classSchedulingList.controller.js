@@ -1,4 +1,4 @@
-// LINT_TAG AAEFDDF69ED6375EB6C92A82C64C8795BDC0E12D34577EF2951F3C0CD213CEAF
+// LINT_TAG C4AD338A488FA4847BA1C1750A5275005F4644B3C9A04314B33B3B6CA371924A
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -204,7 +204,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         this.classSchedulingListService.queryClassSchedule( params ).then( data => {
             $log.info(`queryClassSchedule received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'queryClassSchedule: ', data );
-            if ( data.message ) {
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessClassScheduleList').modal('show');
             } else {

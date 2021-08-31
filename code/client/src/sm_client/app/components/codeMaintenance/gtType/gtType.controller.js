@@ -1,9 +1,10 @@
-// LINT_TAG DB337E9B93E5C12A13175D4AB694DEF744FE3EBFFD7AADB4D693BC46D6796614
+// LINT_TAG 96074BB76D8D4CBA84D15C5A616F843F61D0CD1C77CE0715AC58FFCBF742D663
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class GTTypeController extends ComponentController {
     constructor ( name, dataService, gttypedomain, gttypeservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
@@ -17,6 +18,7 @@ class GTTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.useHistory = null;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -96,69 +98,72 @@ class GTTypeController extends ComponentController {
         //     useHistory:     this.useHistory
         // }
 
-        let params = this.domain.gtType;
-        params.gtTypePk = this.domain.gtType.gtTypePk ? this.domain.gtType.gtTypePk : 0;
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let params = this.domain.gtType;
+            params.gtTypePk = this.domain.gtType.gtTypePk ? this.domain.gtType.gtTypePk : 0;
 
-        //set comments text
-        params.commentsTextEdited = this.domain.gtType.commentsTextEdited;
-        if (this.domain.gtType && this.domain.gtType.commentsTextEdited) {
-            params.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.commentText);
-        }
-        params.certReportTextEdited = this.domain.gtType.certReportTextEdited;
-        if (this.domain.gtType && this.domain.gtType.certReportTextEdited) {
-            params.certReportText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.certReportText);
-        }
-        params.useHistory = this.useHistory;
-        params.isNew = this.domain.gtType.gtTypePk == 0 ? true : false;
-
-        this.dataService.saveOrUpdateGTType(params).then(data =>{
-            if (data.data.message == "DUPLICATE_GT_TYPE_USE_HISTORY") {
-                let warningMessage = this.vari[0].DUPLICATE_GT_TYPE_USE_HISTORY;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                    .then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.useHistory = true;
-                            this.saveData();
-                        } else {
-                            this.useHistory = false;
-                            this.saveData();
-                        }
-                        
-                    });
-            } else if (data.data.message == "DUPLICATE_GT_TYPE") {
-                let warningMessage = this.vari[0].DUPLICATE_GT_TYPE;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.data.message) {
-                let warningMessage = data.data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.data.gtType) {
-                    this.useHistory = null;
-                    this.domain.gtType = angular.copy(data.data.gtType);
-                    this.domain.gtType.commentsTextEdited = false;
-                    this.domain.gtType.certReportTextEdited = false;
-                    this.domain.originalGTType = angular.copy(this.domain.gtType);
-                    if ( !params.isNew ) {
-                        this.domain.gttypelistGridData[this.domain.currentRecordIndex] = data.data.gtType;
-                    } else {
-                        this.domain.gttypelistGridData.push( data.data.gtType );
-                        this.domain.currentRecordIndex = this.domain.gttypelistGridData.length - 1;
-                    }
-                    this.domain.currentSelectedRecord = data.data.gtType;
-                    this.domain.saveDataDisable = true;
-                    this.domain.createNewDisable = false;
-                    this.dmscope.$broadcast('SAVE_DATA_GT_TYPE');
-                }
+            //set comments text
+            params.commentsTextEdited = this.domain.gtType.commentsTextEdited;
+            if (this.domain.gtType && this.domain.gtType.commentsTextEdited) {
+                params.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.commentText);
             }
-            // this.dmscope.$broadcast('SAVE_DATA_GT_TYPE');
+            params.certReportTextEdited = this.domain.gtType.certReportTextEdited;
+            if (this.domain.gtType && this.domain.gtType.certReportTextEdited) {
+                params.certReportText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.certReportText);
+            }
+            params.useHistory = this.useHistory;
+            params.isNew = this.domain.gtType.gtTypePk == 0 ? true : false;
+
+            this.dataService.saveOrUpdateGTType(params).then(data =>{
+                if (data.data.message == "DUPLICATE_GT_TYPE_USE_HISTORY") {
+                    let warningMessage = this.vari[0].DUPLICATE_GT_TYPE_USE_HISTORY;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.useHistory = true;
+                                this.saveData();
+                            } else {
+                                this.useHistory = false;
+                                this.saveData();
+                            }
+                        });
+                } else if (data.data.message == "DUPLICATE_GT_TYPE") {
+                    let warningMessage = this.vari[0].DUPLICATE_GT_TYPE;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.gtType) {
+                        this.useHistory = null;
+                        this.domain.gtType = angular.copy(data.data.gtType);
+                        this.domain.gtType.commentsTextEdited = false;
+                        this.domain.gtType.certReportTextEdited = false;
+                        this.domain.originalGTType = angular.copy(this.domain.gtType);
+                        if ( !params.isNew ) {
+                            this.domain.gttypelistGridData[this.domain.currentRecordIndex] = data.data.gtType;
+                        } else {
+                            this.domain.gttypelistGridData.push( data.data.gtType );
+                            this.domain.currentRecordIndex = this.domain.gttypelistGridData.length - 1;
+                        }
+                        this.domain.currentSelectedRecord = data.data.gtType;
+                        this.domain.saveDataDisable = true;
+                        this.domain.createNewDisable = false;
+                        this.dmscope.$broadcast('SAVE_DATA_GT_TYPE');
+                    }
+                }
+                // this.dmscope.$broadcast('SAVE_DATA_GT_TYPE');
+            });
         });
     }
 
     cancelData() {
-        this.domain.resetGTType();
-        this.isGTTypeModuleViewOnly();
-        this.dmscope.$broadcast('CANCEL_DATA');
-        this.dmscope.$broadcast('CANCEL_DATA_CHILD');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.resetGTType();
+            this.isGTTypeModuleViewOnly();
+            this.dmscope.$broadcast('CANCEL_DATA');
+            this.dmscope.$broadcast('CANCEL_DATA_CHILD');
+        });
     }
 
     createNewGTType() {
@@ -180,7 +185,7 @@ class GTTypeController extends ComponentController {
     deleteGTType() {
         let params = {
             "businessUnit": this.domain.gtType.businessUnit,
-            "gtype":     this.domain.currentSelectedRecord.gtype,
+            "gtype":        this.domain.currentSelectedRecord.gtype,
         };
         this.dataService.deleteGtType(params).then(data =>{
             if (data.data.message) {

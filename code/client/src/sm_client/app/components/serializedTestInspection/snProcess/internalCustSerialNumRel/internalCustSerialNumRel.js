@@ -1,4 +1,4 @@
-// LINT_TAG 2406C76EBF942FF1AEEE5CB5909513F11BFB0F087446D6976F16084061CFE932
+// LINT_TAG AD176637E0DEEF4F1F0C71801F0DF5B5F03939D586815C8C7445C6B6F3903E1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,7 +11,7 @@ import 'angular-ui-sortable';
 import internalCustSerialNumRelQuery from './internalCustSerialNumRelQuery/internalCustSerialNumRelQuery.js';
 import internalCustSerialNumRelList from './internalCustSerialNumRelList/internalCustSerialNumRelList.js';
 import internalCustSerialNumRelFormView from './internalCustSerialNumRelFormView/internalCustSerialNumRelFormView.js';
-
+import messageDialogBox from '../../../messageDialogBox/messageDialogBox';
 
 let internalCustSerialNumRel = angular.module( 'app.internalcustserialnumrel', [
     'ui.router',
@@ -19,6 +19,7 @@ let internalCustSerialNumRel = angular.module( 'app.internalcustserialnumrel', [
     internalCustSerialNumRelQuery.name,
     internalCustSerialNumRelList.name,
     internalCustSerialNumRelFormView.name,
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

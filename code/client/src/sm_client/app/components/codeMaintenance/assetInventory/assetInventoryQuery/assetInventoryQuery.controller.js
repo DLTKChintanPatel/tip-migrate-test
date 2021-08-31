@@ -1,4 +1,4 @@
-// LINT_TAG 3FFFB3389C203CCEA323B7A4EA1B05AF2461551E696F258CA320A5181B0A5F8
+// LINT_TAG B80EDF0D889B2952BCD880D63B7B327748977F3CB55052CCE0FD17BF19F5D0A2
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../assetInventory.controller';
@@ -56,10 +56,15 @@ class AssetInventoryQueryController extends AssetInventoryController {
         this.dataService.listAssetInventory( params )
             .then( data => {
                 $log.info( 'listAssetInventory: ', data );
-                if ( data.data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMesslistAssetInventoryQuery').modal('show');
+                let message = data.data.message;
+                if (message && data.data.messageType != "INFO") {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#warningMessAssetInventory').modal('show');
                 } else {
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMessAssetInventory').modal('show');
+                    }
                     this.domain.originalGridData = data.data.inventoryList;
                     for (let item of this.domain.originalGridData) {
                         item.invDate = this.frmtDateToDate(item.invDate);
