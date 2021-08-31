@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/26/2021
+       date: 08/31/2021
    versions: 10.0.0.16
       issue: TWJ-2370
        desc: Changing position of Middle Initial between First and Last Name in the Query Builder dropdown
@@ -12,7 +12,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o210826a';
+  filename := 'o210831a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
