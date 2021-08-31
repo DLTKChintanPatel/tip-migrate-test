@@ -1,4 +1,4 @@
-// LINT_TAG 917329ED40DB559CB4D50F552F85EE78EEDB1CCFBE26069579D4810B22F3A752
+// LINT_TAG 5EFBA8F24E6DB68C1A58BFE25D5704DD0BBE90D6172044B7A2A27F8B111D9E59
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -216,9 +216,12 @@ class DataSegmentDetailController extends DataSegmentController {
         this.screenIsViewOnly = true;
         if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
+            if (this.segmentRecord.rstatus == 'I') {
+                this.screenIsViewOnly = true;
+            }
         }
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
+        // this.domain.createNewDisable = false;
+        // this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         this.domain.saveDataDisable = true;
     }
 
