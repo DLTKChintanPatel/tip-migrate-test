@@ -4,10 +4,10 @@ package com.tiptech.tipqaservices.service;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
+import javax.ws.rs.core.MediaType;
 import java.util.Base64;
 
 public class InterfaceRestService {
@@ -20,8 +20,8 @@ public class InterfaceRestService {
     public InterfaceRestService() {
         restTemplate = new RestTemplate();
         httpHeaders = new HttpHeaders();
-        httpHeaders.add("Content-Type", String.valueOf(MediaType.APPLICATION_JSON));
-        httpHeaders.add("Accept", String.valueOf(MediaType.APPLICATION_JSON));
+        httpHeaders.add("Content-Type", MediaType.APPLICATION_JSON);
+        httpHeaders.add("Accept", MediaType.APPLICATION_JSON);
         httpHeaders.add(_SAP_AIR_KEY, _SAP_AIR_TIPWEB_KEY_VALUE);
     }
 

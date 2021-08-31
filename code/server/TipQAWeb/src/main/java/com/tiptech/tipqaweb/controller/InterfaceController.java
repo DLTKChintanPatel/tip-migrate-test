@@ -54,7 +54,7 @@ import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceTipQaToSAPService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
-//import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
+import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
 import com.tiptech.tipqaservices.service.InterfaceCronsService;
 import com.tiptech.tipqaservices.service.InterfaceERPService;
 import com.tiptech.tipqaservices.service.ProcessAgentService;
@@ -103,9 +103,9 @@ public class InterfaceController {
     
     @Autowired
     private InterfaceReportsService interfaceReportsService;
-//
-//    @Autowired
-//    private TipQaCommodityAgent tipQaCommodityAgent;
+
+    @Autowired
+    private TipQaCommodityAgent tipQaCommodityAgent;
 
     @Autowired
     private AgentLog agentLog;
@@ -505,29 +505,29 @@ public class InterfaceController {
     }
 
     //for debugging only!
-//    @RequestMapping(value = "/interface/processAgentSAP", method = RequestMethod.PUT)
-//    public @ResponseBody
-//    BaseDTO processAgentSAP(@RequestBody SAPAgentProcessRequestDTO request) {
-//        BaseDTO response = new BaseDTO();
-//        Boolean result = true;
-//        try {
-//            if (request != null && request.validate()) {
-//                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
-//                    result = (tipQaCommodityAgent.processCommodity(request));
-//                }
-//                if (result) {
-//                    response.setMessage("processed Agent successfully!");
-//                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-//                } else {
-//                    response.setMessage("Error processing agent " + request.getAgentType());
-//                }
-//            }
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response.setMessage("Error processing agent " + request.getAgentType() + ": "+ e.getMessage());
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "/interface/processAgentSAP", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO processAgentSAP(@RequestBody SAPAgentProcessRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        Boolean result = true;
+        try {
+            if (request != null && request.validate()) { 
+                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                    result = (tipQaCommodityAgent.processCommodity(request));
+                }    
+                if (result) {
+                    response.setMessage("processed Agent successfully!");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                } else {
+                    response.setMessage("Error processing agent " + request.getAgentType());
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Error processing agent " + request.getAgentType() + ": "+ e.getMessage());
+        }
+        return response;
+    }
 
     //for debugging
     @RequestMapping(value = "/interface/getProfileBu", method = RequestMethod.PUT)
