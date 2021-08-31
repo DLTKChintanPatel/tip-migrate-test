@@ -1,4 +1,4 @@
-// LINT_TAG 2943A45B30228697016BF46B8AE7DF4B3C3A554D3EB3EEC4F22539F8848207D0
+// LINT_TAG CF4662E44FD165E11835BC9ED8FE442E724DA0834A35F1598C22129D4B586627
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
+import com.tiptech.tipqadatamodel.domain.RskPwadmin;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
@@ -666,7 +667,8 @@ public class BusinessUnitService {
         //TcmPwadmin tcmPwadmin = new TcmPwadmin();
         ApqPwadmin apqPwadmin = new ApqPwadmin();
         FmePwadmin fmePwadmin = new FmePwadmin();
-        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, ADMIN_GROUP, businessUnit);
+        RskPwadmin rskPwadmin = new RskPwadmin();
+        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, rskPwadmin, ADMIN_GROUP, businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "F", "F");
         businessUnitHelperDao.saveOrUpdateObjectInDb(secGroup, session);
@@ -689,6 +691,7 @@ public class BusinessUnitService {
         businessUnitHelperDao.saveOrUpdateObjectInDb(gtPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(apqPwadmin, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(fmePwadmin, session);
+        businessUnitHelperDao.saveOrUpdateObjectInDb(rskPwadmin, session);
     }
     
     private void handleSamplingDefaultData(GBusinessUnit businessUnit, Session session) throws SQLException,Exception{
