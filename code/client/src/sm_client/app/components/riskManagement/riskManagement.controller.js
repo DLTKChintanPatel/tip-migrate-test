@@ -1,4 +1,4 @@
-// LINT_TAG F006CACFDDD01BB6C5242EF0E608E6FD606ACFE51C5F14C472B957D522B83A5
+// LINT_TAG 333DA1118955CADFAB9CB6046A9B7598D05EBAA68E693115D81606440299D677
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -420,7 +420,8 @@ class RiskManagementController extends ComponentController {
     prepParamsForReport() {
         let params = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'reportBusinessUnit': this.rskProcessReport.businessUnit,
+            'businessUnit':       this.userData.businessUnit
         };
         if (this.processReport.reportOption == "selectedCurRsk") {
             params.rsksnList = [];

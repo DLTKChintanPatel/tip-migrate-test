@@ -1,4 +1,4 @@
-// LINT_TAG B1440B6221667EC76E1DCF948D3DF4764BA9C8886612013F162F15222CE02ED1
+// LINT_TAG 8727E4848FAF66F08FCE29D0F25CAE0420F3EAD5574A3826F7C0EDABD2535D0F
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -343,28 +343,7 @@ class RskProcessingController extends RiskManagementController {
     }
 
     getScheduleStatusList() {
-        this.rskRecord.scheduleStatusList = [
-            {
-                "id":       'Green',
-                "name":     'Green',
-                "disabled": this.domain.getRskType().scheduleAutomation == "A"
-            },
-            {
-                "id":       'Red',
-                "name":     'Red',
-                "disabled": this.domain.getRskType().scheduleAutomation == "A"
-            },
-            {
-                "id":       'Suspended',
-                "name":     'Suspended',
-                "disabled": false
-            },
-            {
-                "id":       'Yellow',
-                "name":     'Yellow',
-                "disabled": false
-            }
-        ];
+        this.rskRecord.scheduleStatusList = [ 'Green', 'Yellow', 'Red' ];
     }
 
     getCategoryList() {
