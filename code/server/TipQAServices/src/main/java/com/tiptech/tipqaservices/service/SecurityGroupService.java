@@ -1,4 +1,4 @@
-// LINT_TAG F9BF5A32B7753BE6BB67E58E22DB31A63C77ECDD7DDD51D58BEF9C9A887B1C13
+// LINT_TAG 565E6076BEA1C03BD68E00FA3D70BE04E352BC6161373551BDE40C020F24165
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -294,7 +294,7 @@ public class SecurityGroupService {
         //        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
         apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F");
         fmePwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "T", "T");
-        rskPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T");
+        rskPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T");
 
         //setExtension Table properties
         NcPwadminExt ncPwadminExt = new NcPwadminExt();

@@ -1,4 +1,4 @@
-// LINT_TAG B4E440F4813500EE0FAD9923A995151CA615CC21EAEBDE851889C2DBB03B3229
+// LINT_TAG C30C8CAFC623E886CB984AEEDB4DBEA909F732DBF0C43946F7E33F4CD0032A65
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7856,7 +7856,7 @@ public class ReceivingInspectionService {
         }
         gHostTrans.setLocationAccept(riRecord.getLocationAccept());
 
-        if (riRecord.getHostMrpType().equals(MRP_TYPE.SAP.getValue())) {
+        if (MRP_TYPE.SAP.getValue().equals(riRecord.getHostMrpType())) {
             Long hostPoKey = Long.valueOf(riRecord.getPoNumber());
             gHostTrans.setHostPoKey(hostPoKey);
             String inventoryUom = !isNullorEmpty(riRecord.getInventoryUom()) ? riRecord.getInventoryUom() : riRecord.getUnitOfMeasure();
