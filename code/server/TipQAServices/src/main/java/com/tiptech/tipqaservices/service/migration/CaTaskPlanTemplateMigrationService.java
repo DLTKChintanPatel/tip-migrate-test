@@ -1,4 +1,4 @@
-// LINT_TAG 64DC911C8EF1C2B459D76BF7271DF57E9DABB4F6217B85C3216004F5976C070E
+// LINT_TAG 200F97BDF7471FB98AE842D0D5B8B2C2CA5C712F66D0FCA882966C63CC87A769
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -51,7 +52,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getCaTaskPlanTemplateSet().contains(template) && !isNull(template)).collect(Collectors.toSet());
+        Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getCaTaskPlanTemplateSet().contains(template) && !StringHelper.isNullorEmpty(template)).collect(Collectors.toSet());
         if (!filteredTemplateNames.isEmpty()) {
             try {
                 List<CaTaskPlanTemplateUpper> caTaskPlanTemplateUpperList = correctiveActionDAO.getCaTaskPlanTemplateUpperList(new ArrayList<>(filteredTemplateNames), businessUnitList);

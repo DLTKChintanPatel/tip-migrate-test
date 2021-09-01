@@ -1,4 +1,4 @@
-// LINT_TAG 905D017D185DB251C2A8A233E1601A0E2D22B6FCAB4A6D715D358E32DC17F449
+// LINT_TAG 9781FEC4B8F4AC485A3728CACC0C347A86B658A46154DDC802B79AA1918B435B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,8 @@ public class GDepartmentsDAO {
     
     public boolean saveGDepartments(GDepartments gDepartments, boolean isNew) throws Throwable {
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(isNew) {
@@ -58,6 +59,10 @@ public class GDepartmentsDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

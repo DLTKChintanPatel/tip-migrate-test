@@ -1,4 +1,4 @@
-// LINT_TAG 2C94C7C862B5E47B1EB7EB848B3A46B6F4C879993D9D824F7BEFA66BB1721848
+// LINT_TAG FBCA1ABAE2EF6DAFBB4C2913714342AD7F33734C9048172E2A1F00D1D86C8AFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -655,7 +655,8 @@ public class EmailService {
     public boolean writeEmailRecordForReports(ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForReports(session, reportResponse, req);
@@ -663,6 +664,10 @@ public class EmailService {
             session.close();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -722,7 +727,8 @@ public class EmailService {
     public boolean writeEmailRecordForSmLetterDistribution(ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForSmLetterDistribution(session, reportResponse, req);
@@ -730,6 +736,10 @@ public class EmailService {
             session.close();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }

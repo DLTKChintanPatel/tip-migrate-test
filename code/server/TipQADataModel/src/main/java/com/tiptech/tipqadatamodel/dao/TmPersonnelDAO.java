@@ -1,4 +1,4 @@
-// LINT_TAG 630F486394901FD50590F529D21269E3D0DC2D7A0DF782567AEC2A4E4FBA0766
+// LINT_TAG 3C10C66E6511A4B91EA922A305EEDBFA1C55392DECBBD3900BB0DDB55610C054
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,7 @@ public class TmPersonnelDAO {
     private DateUtils dateUtils;
     
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(String businessUnit, QueryOptionsDTO qOptions, List<String> addCrit) {
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(String businessUnit, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
         StringBuilder sql = new StringBuilder( 1024 );
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -111,7 +111,9 @@ public class TmPersonnelDAO {
         if(qStr.contains("businessUnit")) {
             query.setParameter("businessUnit", businessUnit);
         }
-        
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         Map<String, List> vars = qOptions.getLists();
         for (String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));

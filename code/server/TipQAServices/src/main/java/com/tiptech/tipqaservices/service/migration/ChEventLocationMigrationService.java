@@ -1,10 +1,11 @@
-// LINT_TAG 1D92251043AE569FB4A82F01E1A7920FC09D0FE7E7A3259B428C3C1306DCC0F
+// LINT_TAG 7538218CB992209E498794EB759510E2A4C31DFE084D03FECA3C67F293E952AE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class ChEventLocationMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> eventLocations, List<String> businessUnitList) {
-        Set<String> newEventLocations = eventLocations.stream().filter(loc -> !exportTracker.getChEventLocationSet().contains(loc)).collect(Collectors.toSet());
+        Set<String> newEventLocations = eventLocations.stream().filter(loc -> !exportTracker.getChEventLocationSet().contains(loc)  && !StringHelper.isNullorEmpty(loc)).collect(Collectors.toSet());
         if (!newEventLocations.isEmpty()) {
             try {
                 List<ChEventLocation> eventLocationList = complaintHandlingDAO.getChTypeRelData(

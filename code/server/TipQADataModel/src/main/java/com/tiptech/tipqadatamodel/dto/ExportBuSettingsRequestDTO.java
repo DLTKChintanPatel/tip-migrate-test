@@ -1,4 +1,4 @@
-// LINT_TAG DA4EF86B860468037F2E4017A4799F9B7DE558B5264AFBE3968E7EBA273F3042
+// LINT_TAG 8CC8D1D5BD01B0982DC4D17A569A33F19FF4AC6F5DE91DF2331757D569FA3957
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
     private List<String> ncTypeList;
     private List<String> rskTypeList;
     private List<String> srCategoryList;
+    private List<String> fmeTypeList;
 
     public String getExportAcParameters() {
         return exportAcParameters;
@@ -274,5 +275,13 @@ public class ExportBuSettingsRequestDTO extends BaseRequestDTO {
 
     public void setSrCategoryList(List<String> srCategoryList) {
         this.srCategoryList = srCategoryList;
+    }
+
+    public List<String> getFmeTypeList() {
+        return fmeTypeList;
+    }
+
+    public void setFmeTypeList(List<String> fmeTypeList) {
+        this.fmeTypeList = fmeTypeList;
     }
 }

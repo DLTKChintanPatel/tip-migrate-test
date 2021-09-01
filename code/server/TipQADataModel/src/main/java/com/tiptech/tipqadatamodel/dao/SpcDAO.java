@@ -1,4 +1,4 @@
-// LINT_TAG C81D96BA79E0193DFC7CDA09D9A5997AF673F0D62297E2630E7E45E516A3805A
+// LINT_TAG 96B748C87634172D9E41594BE8DCC5A851CB52AE150460EC6480C00B9FCCD9E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -764,7 +764,7 @@ public class SpcDAO extends BaseDAO {
         }
     }
 
-    public List<SpcSubgroupDTO> listSubgroups(List<String> businessUnits, SpcSubgroupListRequestDTO request) {
+    public List<SpcSubgroupDTO> listSubgroups(List<String> businessUnits, SpcSubgroupListRequestDTO request, int limit) {
         Session session = sessionFactory.getCurrentSession();
         String eitherOr;
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
@@ -974,6 +974,9 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNull(request.getStepOrderSub())) {
             query.setParameter("stepOrderSub", request.getStepOrderSub());
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         List<Object[]> results = query.list();
