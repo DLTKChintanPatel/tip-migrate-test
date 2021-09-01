@@ -1,4 +1,4 @@
-// LINT_TAG 1634CB0947250477488B124172AE7FAB0723A4E53BECAF109D3313B432DD417F
+// LINT_TAG 32961A9CD07C3E13B59A8C488B85B85729AD61141DC419872197AAA79D4F27EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3159,17 +3159,22 @@ public class InterfaceService {
         return  response;
     }
 
-    public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration) {
-        LdapContextSource ctxSrc = new LdapContextSource();
-        ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
-        ctxSrc.setBase(configuration.activeDirectoryUserContext);
-        ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
-        ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
-        ctxSrc.setReferral("follow");
-        ctxSrc.afterPropertiesSet(); // this method should be called.
+    public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration) throws Exception {
+        LdapTemplate tmpl = null;
+        try {
+            LdapContextSource ctxSrc = new LdapContextSource();
+            ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
+            ctxSrc.setBase(configuration.activeDirectoryUserContext);
+            ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
+            ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
+            ctxSrc.setReferral("follow");
+            ctxSrc.afterPropertiesSet(); // this method should be called.
 
-        LdapTemplate tmpl = new LdapTemplate(ctxSrc);
-        tmpl.setIgnorePartialResultException(true);
+            tmpl = new LdapTemplate(ctxSrc);
+            tmpl.setIgnorePartialResultException(true);
+        } catch (Throwable e) {
+            System.out.println(e.toString());
+        }
 
         return tmpl;
     }
@@ -3237,7 +3242,7 @@ public class InterfaceService {
         return activeDirectoryAttributes;
     }
 
-    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) {
+    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) throws Exception {
         BaseDTO response = new BaseDTO();
         if(activeDirContext == null) {
             activeDirContext = createActiveDirectoryContext(configuration);

@@ -1,4 +1,4 @@
-// LINT_TAG 568EAA74B3B87F1D39BEFD8DAD4FAAB6ADC3590F8204A70A5C36F54B2A4D0BB
+// LINT_TAG 38EE0FF21E71376F3382790F4038D051EB2BCAF50385DA033600F83447A254A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     private String RStatus;
     private String module;
     private boolean approval;
+    private boolean beingUpdatedFormAgent;
     
     public ApprGroupsRequestDTO() {}
 
@@ -88,7 +89,15 @@ public class ApprGroupsRequestDTO extends RequestDTO {
     public void setApproval(boolean approval) {
         this.approval = approval;
     }
-    
+
+    public boolean getBeingUpdatedFormAgent() {
+        return beingUpdatedFormAgent;
+    }
+
+    public void setBeingUpdatedFormAgent(boolean beingUpdatedFormAgent) {
+        this.beingUpdatedFormAgent = beingUpdatedFormAgent;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;

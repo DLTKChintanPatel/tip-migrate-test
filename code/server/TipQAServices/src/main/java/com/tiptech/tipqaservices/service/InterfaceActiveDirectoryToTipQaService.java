@@ -1,4 +1,4 @@
-// LINT_TAG 2F15C69C43373F2C836BC6FA38A4C1F34328E1A716CB5719568119BD917E5705
+// LINT_TAG C6F70F3628A50BDBC9C5F67D94B02C762437BAB6EC1CA6E765351A3873C865A3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
@@ -126,11 +126,10 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
 
     }
 
-    private Date stringToDate(String date) throws Exception{
+    private Date stringToDateForGmtFormat(String date) throws Exception{
         return  date != null ?
-                new SimpleDateFormat("dd-MMM-yyyy HH:mm:ss").parse(date) : null ;
+                new SimpleDateFormat("YYYYMMDDHHMMSS").parse(date) : null;
     }
-
 
     StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, Map<String,String> activeDirToStgTableMap, LdapTemplate activeDirectoryContext, AgentInfoDTO agentInfo, Map<String, String> securityGrpNameAndDnMap) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
@@ -145,15 +144,15 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         personnel.setEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("EMAIL")));
         personnel.setPersonnelType(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_TYPE")));
         personnel.setPersonnelClass(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_CLASS")));
-        personnel.setDateHired(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_HIRED"))));
-        personnel.setDateAssessed(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_ASSIGNED"))));
+        personnel.setDateHired(stringToDateForGmtFormat(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_HIRED"))));
+        personnel.setDateAssessed(stringToDateForGmtFormat(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_ASSIGNED"))));
         personnel.setInspStampId(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("INSP_STAMP_ID")));
         personnel.setWorkCenter(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("WORK_CENTER")));
         personnel.setPartBuyer(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PART_BUYER")));
         personnel.setPartPlanner(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PART_PLANNER")));
-        personnel.setHostLastModifiedDate(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("HOST_LAST_MODIFIED_DATE"))));
-        personnel.setDateAssessed(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_ASSESSED"))));
-        personnel.setNextAssessmentDate(stringToDate(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("NEXT_ASSESSMENT_DATE"))));
+        personnel.setHostLastModifiedDate(stringToDateForGmtFormat((String)getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("HOST_LAST_MODIFIED_DATE"))));
+        personnel.setDateAssessed(stringToDateForGmtFormat(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_ASSESSED"))));
+        personnel.setNextAssessmentDate(stringToDateForGmtFormat(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("NEXT_ASSESSMENT_DATE"))));
         personnel.setReceiveFmeEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_FME_EMAIL")));
         personnel.setTmAcRecord(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("TM_AC_RECORD")));
         personnel.setValidDl(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("VALID_DL")));
@@ -168,8 +167,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         personnel.setReceiveSprEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_SPR_EMAIL")));
         personnel.setReceiveRiEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_RI_EMAIL")));
         personnel.setReceiveGtEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_GT_EMAIL")));
-
-        //personnel.setApprovalGroup(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_ID")));
+        personnel.setApprovalGroup(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("APPROVAL_GROUP")));
         populateDefaultValuesForPersonnel(personnel, agentInfo);
         populateSecurityGroup(userInfo, personnel, securityGrpNameAndDnMap);
         return personnel;
@@ -271,7 +269,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         boolean appendSeparator = false;
         for(String group: groups) {
             if(securityGrpNameAndDnMap.get(group) != null && (!isNullorEmpty(securityGrpNameAndDnMap.get(group))) ) {
-                securityGrpName.append(appendSeparator ? separatorOfSecurityGroup : "" + securityGrpNameAndDnMap.get(group));
+                securityGrpName.append(appendSeparator ? separatorOfSecurityGroup + securityGrpNameAndDnMap.get(group) : securityGrpNameAndDnMap.get(group));
                 appendSeparator = true;
             }
         }
