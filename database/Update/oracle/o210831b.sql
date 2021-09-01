@@ -5,12 +5,10 @@
        date: 08/31/2021
    versions: 10.0.0.16
       issue: TWJ-4668
-       desc: New column USING_CA_TRACE in tables RSK_TYPE and RSK_TYPE_HIST
+       desc: Adding RECEIVE_RSK_EMAIL to AC_IDS, AC_IDS_AUDIT, and STG_PERSONNEL
 */
 
-set serveroutput on;
-
-DECLARE
+DECLARE 
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
@@ -29,29 +27,36 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-	  BEGIN
-		Execute Immediate 'ALTER TABLE RSK_TYPE ADD USING_CA_TRACE VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-      
-      BEGIN
-		Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD USING_CA_TRACE VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-
-	  -- ----------------------------------------------------------------------
+		
+		BEGIN
+	      Execute Immediate 'alter table AC_IDS add RECEIVE_RSK_EMAIL varchar2(1 char) default ''F''';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+        
+        BEGIN
+	      Execute Immediate 'alter table AC_IDS_AUDIT add RECEIVE_RSK_EMAIL varchar2(1 char) default ''F''';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+        
+        BEGIN
+	      Execute Immediate 'alter table STG_PERSONNEL add RECEIVE_RSK_EMAIL varchar2(1 char) default ''F''';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+	    
+		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-
+	  
     end;
-  End If;
+  End If;	 
 END;
 /
-Exit;
+EXIT;

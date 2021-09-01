@@ -5,7 +5,7 @@
        date: 08/31/2021
    versions: 10.0.0.16
       issue: TWJ-4668
-       desc: New columns ALW_OVERRIDE_CA_REQ and ALLOW_CA_DOCUMENT_CREATION in tables RSK_PWADMIN
+       desc: New column USING_CA_TRACE in tables RSK_TYPE and RSK_TYPE_HIST
 */
 
 set serveroutput on;
@@ -29,16 +29,16 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-        
-      BEGIN
-		Execute Immediate 'ALTER TABLE RSK_PWADMIN ADD ALW_OVERRIDE_CA_REQ VARCHAR2(1 CHAR) DEFAULT ''T'' NOT NULL';
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE RSK_TYPE ADD USING_CA_TRACE VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
       
-	  BEGIN
-		Execute Immediate 'ALTER TABLE RSK_PWADMIN ADD ALLOW_CA_DOCUMENT_CREATION VARCHAR2(1 CHAR) DEFAULT ''T'' NOT NULL';
+      BEGIN
+		Execute Immediate 'ALTER TABLE RSK_TYPE_HIST ADD USING_CA_TRACE VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;

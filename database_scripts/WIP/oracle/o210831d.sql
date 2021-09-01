@@ -5,16 +5,18 @@
        date: 08/31/2021
    versions: 10.0.0.16
       issue: TWJ-4668
-       desc: Adding RECEIVE_RSK_EMAIL to AC_IDS, AC_IDS_AUDIT, and STG_PERSONNEL
+       desc: New columns ALW_OVERRIDE_CA_REQ and ALLOW_CA_DOCUMENT_CREATION in tables RSK_PWADMIN
 */
 
-DECLARE 
+set serveroutput on;
+
+DECLARE
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210831a';
+  filename := 'o210831d';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -27,36 +29,29 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		
-		BEGIN
-	      Execute Immediate 'alter table AC_IDS add RECEIVE_RSK_EMAIL varchar2(1 char) default ''F''';
-	    EXCEPTION
-	      WHEN column_exists THEN
-	        NULL;
-	    END;
         
-        BEGIN
-	      Execute Immediate 'alter table AC_IDS_AUDIT add RECEIVE_RSK_EMAIL varchar2(1 char) default ''F''';
-	    EXCEPTION
-	      WHEN column_exists THEN
-	        NULL;
-	    END;
-        
-        BEGIN
-	      Execute Immediate 'alter table STG_PERSONNEL add RECEIVE_RSK_EMAIL varchar2(1 char) default ''F''';
-	    EXCEPTION
-	      WHEN column_exists THEN
-	        NULL;
-	    END;
-	    
-		-- ----------------------------------------------------------------------
+      BEGIN
+		Execute Immediate 'ALTER TABLE RSK_PWADMIN ADD ALW_OVERRIDE_CA_REQ VARCHAR2(1 CHAR) DEFAULT ''T'' NOT NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+      
+	  BEGIN
+		Execute Immediate 'ALTER TABLE RSK_PWADMIN ADD ALLOW_CA_DOCUMENT_CREATION VARCHAR2(1 CHAR) DEFAULT ''T'' NOT NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-	  
+
     end;
-  End If;	 
+  End If;
 END;
 /
-EXIT;
+Exit;
