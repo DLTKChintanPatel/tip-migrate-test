@@ -1,4 +1,4 @@
-// LINT_TAG 9B10393E5F07E7463725208DBA397695951BD5BF8BAAA326BC47794D4CCC75A8
+// LINT_TAG 6D968A3009B389FABDA84A3D01B2902FDEB3CC194DB2D5463661FC82BB0E52CC
 package com.tiptech.tipqaservices.enums;
 
 public final class MigrationEnums {
@@ -73,7 +73,8 @@ public final class MigrationEnums {
         RiParameters("riParameters"),
         SrCategory("srcategorylist"),
         IpParameters("ipParameters"),
-        SnParameters("snparameters");
+        SnParameters("snparameters"),
+        SpcParameters("spcParameters");
 
         private final String fileName;
         BU_MIGRATION_OBJECTS (String fileName) {
