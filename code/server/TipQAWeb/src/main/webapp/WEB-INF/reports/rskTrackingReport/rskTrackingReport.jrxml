@@ -17,9 +17,8 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="fmePn" class="java.lang.String"/>
-	<field name="fmenumber" class="java.lang.String"/>
-	<field name="fmeStatus" class="java.lang.String"/>
+	<field name="rsknumber" class="java.lang.String"/>
+	<field name="rskStatus" class="java.lang.String"/>
 	<field name="owner" class="java.lang.String"/>
 	<field name="risk" class="java.lang.String"/>
 	<field name="taskSequence" class="java.lang.Long"/>
@@ -47,7 +46,7 @@
 					<textElement textAlignment="Center">
 						<font fontName="Times New Roman" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["FME Number / Status"]]></textFieldExpression>
+					<textFieldExpression><![CDATA["RSK Number / Status"]]></textFieldExpression>
 				</textField>
 				<textField textAdjust="StretchHeight">
 					<reportElement x="112" y="20" width="51" height="13" uuid="cf37d45e-023a-449f-84ad-269adf5b8f8c">
@@ -247,7 +246,7 @@
 				<textElement textAlignment="Center">
 					<font fontName="Times New Roman"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{fmenumber} + " / " + $F{fmeStatus}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{rsknumber} + " / " + $F{rskStatus}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="112" y="1" width="51" height="13" uuid="b2c303a7-d00e-40ef-a6d4-1a7293491fa6">
@@ -305,7 +304,7 @@
 				<textElement textAlignment="Center">
 					<font fontName="Times New Roman"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{fmePn}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{riskRatio}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="649" y="1" width="108" height="13" uuid="3dee187b-f646-49c6-a492-9215a233aeb8">
