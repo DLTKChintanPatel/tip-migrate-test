@@ -1,4 +1,4 @@
-// LINT_TAG 12C0E6CBFFB60640C32F91020793207C1E52789199DBE59A36191EC54E323578
+// LINT_TAG EA32359F6476E038480A5E191D75913D7E90DE9152FB685EFE7750DC8E7629A3
 'use strict';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
@@ -7,6 +7,7 @@ import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stoc
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class gtOverdueAssetsController extends CodeMaintenanceController {
     constructor(gtOverdueAssetsService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -56,19 +57,9 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
             }
             if (days >= 0) {
                 let params = this.prepParamsForReport();
-                this.gtOverdueAssetsService.printgtOverdueAssetsReport(params).then(result => {
-                    let contentDispositionHeader = result.headers('Content-Disposition');
-                    let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                    let file = new Blob([ result.data ], { "type": 'octet/stream' });
-                    let dllink = document.createElement('a');
-                    dllink.href = window.URL.createObjectURL(file);
-                    dllink.setAttribute("download", fileName);
-                    document.body.appendChild(dllink);
-                    dllink.click();
-                    document.body.removeChild(dllink);
-                    this.domain.downloadReportScope = undefined;
-                    angular.element('#downloadCommentsModel').modal('hide');
-                });
+                this.domain.downloadReportScope = undefined;
+                angular.element('#downloadCommentsModel').modal('hide');
+                downloadFileFromServer('PUT', 'gt/generateOverdueAssetsReport', params);
             } else {
                 this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
                 angular.element('#warningMess').modal('show');

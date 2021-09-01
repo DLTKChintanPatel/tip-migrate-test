@@ -1,4 +1,4 @@
-// LINT_TAG 479239B78FBCD10E0C9DACF67DDA28FBF1F46885341B9850C314BA7F14FCAE85
+// LINT_TAG 35DCF000FF1E8763019305F486765AC214150F49A1EDE2E35E86D55767891392
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -7,6 +7,7 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import GridController, { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import GtProcessController from '../gtProcess.controller';
 
@@ -615,6 +616,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
+        this.domain.allAttachmentBarSettings = [ this.resultRemarksAttachSettings ];
     }
 
     checkPassFail() {
@@ -918,54 +920,56 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     saveCritRows ( ) {
-        let saveToolCriteriaRowRequestDTO = {
-            "assetNumber":  this.domain.gtSelectRow.toolNum,
-            "businessUnit": this.domain.gtSelectRow.businessUnit,
-            "isInit":       false,
-            "toolCriteria": [],
-        };
-        for (var i = 0; i < this.gtToolCriteriaGridData.length; i++) {
-            var saveChecks = {
-                "isNewCriteriaRow":    false,
-                "isNewMeasurement":    false,
-                "isResultTextRevised": false
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            let saveToolCriteriaRowRequestDTO = {
+                "assetNumber":  this.domain.gtSelectRow.toolNum,
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
+                "isInit":       false,
+                "toolCriteria": [],
             };
-            if ( !this.gtToolCriteriaGridData[i].isNewCriteriaRow ) {
-                this.gtToolCriteriaGridData[i].isNewCriteriaRow = false;
-            }
-            if ( !this.gtToolCriteriaGridData[i].isNewMeasurement ) {
-                this.gtToolCriteriaGridData[i].isNewMeasurement = false;
-            }
-            if ( !this.gtToolCriteriaGridData[i].isResultTextRevised ) {
-                this.gtToolCriteriaGridData[i].isResultTextRevised = false;
-            }
-
-            this.processResultsRemarks( this.gtToolCriteriaGridData[i] );
-
-            this.gtToolCriteriaGridData[i] = angular.merge( {}, saveChecks, this.gtToolCriteriaGridData[i] ); //set some defaults.
-            $log.info( "rowData: ", this.gtToolCriteriaGridData[i] );
-            saveToolCriteriaRowRequestDTO.toolCriteria.push( this.gtToolCriteriaGridData[i] );
-        }
-        $log.info( 'saveToolCriteriaRowRequestDTO', saveToolCriteriaRowRequestDTO );
-        return this.dataService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO ).then( data =>{
-            data = data.data;
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#gToolCriteriatWarn').modal('show');
-            } else {
-                this.domain.setToolCriteria(data.toolCriteria);
-                //this.domain.toolCriteria = data.toolCriteria;
-                this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                if (!this.selectedRowIndex) {
-                    this.selectedRowIndex = 0;
+            for (var i = 0; i < this.gtToolCriteriaGridData.length; i++) {
+                var saveChecks = {
+                    "isNewCriteriaRow":    false,
+                    "isNewMeasurement":    false,
+                    "isResultTextRevised": false
+                };
+                if ( !this.gtToolCriteriaGridData[i].isNewCriteriaRow ) {
+                    this.gtToolCriteriaGridData[i].isNewCriteriaRow = false;
                 }
-                this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-                this.domain.recordEdited = false;
-                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                if ( !this.gtToolCriteriaGridData[i].isNewMeasurement ) {
+                    this.gtToolCriteriaGridData[i].isNewMeasurement = false;
                 }
+                if ( !this.gtToolCriteriaGridData[i].isResultTextRevised ) {
+                    this.gtToolCriteriaGridData[i].isResultTextRevised = false;
+                }
+
+                this.processResultsRemarks( this.gtToolCriteriaGridData[i] );
+
+                this.gtToolCriteriaGridData[i] = angular.merge( {}, saveChecks, this.gtToolCriteriaGridData[i] ); //set some defaults.
+                $log.info( "rowData: ", this.gtToolCriteriaGridData[i] );
+                saveToolCriteriaRowRequestDTO.toolCriteria.push( this.gtToolCriteriaGridData[i] );
             }
-        } );
+            $log.info( 'saveToolCriteriaRowRequestDTO', saveToolCriteriaRowRequestDTO );
+            return this.dataService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO ).then( data =>{
+                data = data.data;
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#gToolCriteriatWarn').modal('show');
+                } else {
+                    this.domain.setToolCriteria(data.toolCriteria);
+                    //this.domain.toolCriteria = data.toolCriteria;
+                    this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                    if (!this.selectedRowIndex) {
+                        this.selectedRowIndex = 0;
+                    }
+                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                    this.domain.recordEdited = false;
+                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                        super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    }
+                }
+            } );
+        });
     }
 
     gtRecordToolsClick () {
@@ -1315,124 +1319,130 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     insertCriteriaDone () {
-        if ( this.insertCriteriaObj.commonCriteria) {
-            let params = {
-                "critCode":         this.insertCriteriaObj.commonCriteria,
-                "isNewCriteriaRow": true,
-                "gtsn":             this.domain.gtSelectRow.gtsn,
-                "businessUnit":     this.userData.businessUnit,
-                "critType":         "I",
-            };
-            let insert = {
-                "isInit":       false,
-                "assetNumber":  this.domain.gtSelectRow.toolNum,
-                "toolCriteria": [],
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-            };
+        saveAttachmentBars([ this.instructionEditAttachSettings ]).then(() => {
+            if ( this.insertCriteriaObj.commonCriteria) {
+                let params = {
+                    "critCode":         this.insertCriteriaObj.commonCriteria,
+                    "isNewCriteriaRow": true,
+                    "gtsn":             this.domain.gtSelectRow.gtsn,
+                    "businessUnit":     this.userData.businessUnit,
+                    "critType":         "I",
+                };
+                let insert = {
+                    "isInit":       false,
+                    "assetNumber":  this.domain.gtSelectRow.toolNum,
+                    "toolCriteria": [],
+                    "businessUnit": this.domain.gtSelectRow.businessUnit,
+                };
 
-            insert.toolCriteria.push(params);
+                insert.toolCriteria.push(params);
 
-            this.dataService.saveUpdateGtProcess( insert ).then( data =>{
-                data = data.data;
-                if ( data.message ) {
-                    this.domain.ipInspectMessage = data.message;
-                    angular.element( "#gToolCriteriatWarn" ).modal( "show" );
-                } else {
-                    //let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
-                    this.domain.setToolCriteria(data.toolCriteria);
-                    //this.domain.toolCriteria = data.toolCriteria;
-                    this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                    if (!this.selectedRowIndex) {
-                        this.selectedRowIndex = 0;
+                this.dataService.saveUpdateGtProcess( insert ).then( data =>{
+                    data = data.data;
+                    if ( data.message ) {
+                        this.domain.ipInspectMessage = data.message;
+                        angular.element( "#gToolCriteriatWarn" ).modal( "show" );
+                    } else {
+                        //let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
+                        this.domain.setToolCriteria(data.toolCriteria);
+                        //this.domain.toolCriteria = data.toolCriteria;
+                        this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                        if (!this.selectedRowIndex) {
+                            this.selectedRowIndex = 0;
+                        }
+                        this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
                     }
-                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                } );
+            } else if ( this.insertCriteriaObj.insertBlank ) {
+                angular.element( "#gtInsertCriteria" ).modal( "hide" );
+                //save blank criteria
+                let blankCriteria = {
+                    "critCode":         this.selectedCriteria.critCode,
+                    "critDesc":         this.insertCriteriaObj.blankCriteria,
+                    "isNewCriteriaRow": true,
+                    "gtsn":             this.domain.gtSelectRow.gtsn,
+                    "businessUnit":     this.userData.businessUnit,
+                    "critType":         "X",
+                    "measurementType":  this.selectedCriteria.measurementType,
+                };
+                let insert = {
+                    "isInit":       false,
+                    "assetNumber":  this.domain.gtSelectRow.toolNum,
+                    "toolCriteria": [],
+                    "businessUnit": this.domain.gtSelectRow.businessUnit,
+                };
+                insert.toolCriteria.push(blankCriteria);
+                this.dataService.saveUpdateGtProcess( insert ).then( data =>{
+                    data = data.data;
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( "#gToolCriteriatWarn" ).modal( "show" );
+                    } else {
+                        // let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
+                        this.domain.setToolCriteria(data.toolCriteria);
+                        //this.domain.toolCriteria = data.toolCriteria;
+                        this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                        this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                    }
+                } );
+            } else if ( this.insertCriteriaObj.editBlank ) {
+                angular.element( "#gtInsertCriteria" ).modal( "hide" );
+                this.gtToolCriteriaGridData[this.selectedRowIndex].critDesc = this.insertCriteriaObj.blankDescription;
+                this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
+                this.InstructionEditUpdate( this.gtToolCriteriaGridData[this.selectedRowIndex] );
+                let insert = {
+                    "isInit":       false,
+                    "assetNumber":  this.domain.gtSelectRow.toolNum,
+                    "toolCriteria": this.gtToolCriteriaGridData,
+                    "businessUnit": this.domain.gtSelectRow.businessUnit,
+                };
+                this.dataService.saveUpdateGtProcess( insert ).then( data =>{
+                    data = data.data;
+                    if ( data.message ) {
+                        this.domain.ipInspectMessage = data.message;
+                        angular.element( "#gToolCriteriatWarn" ).modal( "show" );
+                    } else {
+                        // let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
+                        this.domain.setToolCriteria(data.toolCriteria);
+                        //this.domain.toolCriteria = data.toolCriteria;
+                        this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                        this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                    }
+                } );
+            } else if ( this.insertCriteriaObj.editInstructions ) {
+                angular.element( "#gtInsertCriteria" ).modal( "hide" );
+                this.gtToolCriteriaGridData[this.selectedRowIndex].instAttachmentGrp = this.insertCriteriaObj.attachmentGroup;
+                if (this.insertCriteriaObj.isInstTextRevised) {
+                    this.gtToolCriteriaGridData[this.selectedRowIndex].instructionText = this.instructionsEditMemo;
+                    this.gtToolCriteriaGridData[this.selectedRowIndex].isInstTextRevised = true;
                 }
-            } );
-        } else if ( this.insertCriteriaObj.insertBlank ) {
-            angular.element( "#gtInsertCriteria" ).modal( "hide" );
-            //save blank criteria
-            let blankCriteria = {
-                "critCode":         this.selectedCriteria.critCode,
-                "critDesc":         this.insertCriteriaObj.blankCriteria,
-                "isNewCriteriaRow": true,
-                "gtsn":             this.domain.gtSelectRow.gtsn,
-                "businessUnit":     this.userData.businessUnit,
-                "critType":         "X",
-                "measurementType":  this.selectedCriteria.measurementType,
-            };
-            let insert = {
-                "isInit":       false,
-                "assetNumber":  this.domain.gtSelectRow.toolNum,
-                "toolCriteria": [],
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-            };
-            insert.toolCriteria.push(blankCriteria);
-            this.dataService.saveUpdateGtProcess( insert ).then( data =>{
-                data = data.data;
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( "#gToolCriteriatWarn" ).modal( "show" );
-                } else {
-                    // let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
-                    this.domain.setToolCriteria(data.toolCriteria);
-                    //this.domain.toolCriteria = data.toolCriteria;
-                    this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-                }
-            } );
-        } else if ( this.insertCriteriaObj.editBlank ) {
-            angular.element( "#gtInsertCriteria" ).modal( "hide" );
-            this.gtToolCriteriaGridData[this.selectedRowIndex].critDesc = this.insertCriteriaObj.blankDescription;
-            this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
-            this.InstructionEditUpdate( this.gtToolCriteriaGridData[this.selectedRowIndex] );
-            let insert = {
-                "isInit":       false,
-                "assetNumber":  this.domain.gtSelectRow.toolNum,
-                "toolCriteria": this.gtToolCriteriaGridData,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-            };
-            this.dataService.saveUpdateGtProcess( insert ).then( data =>{
-                data = data.data;
-                if ( data.message ) {
-                    this.domain.ipInspectMessage = data.message;
-                    angular.element( "#gToolCriteriatWarn" ).modal( "show" );
-                } else {
-                    // let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
-                    this.domain.setToolCriteria(data.toolCriteria);
-                    //this.domain.toolCriteria = data.toolCriteria;
-                    this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-                }
-            } );
-        } else if ( this.insertCriteriaObj.editInstructions ) {
-            angular.element( "#gtInsertCriteria" ).modal( "hide" );
-            this.gtToolCriteriaGridData[this.selectedRowIndex].instAttachmentGrp = this.insertCriteriaObj.attachmentGroup;
-            if (this.insertCriteriaObj.isInstTextRevised) {
-                this.gtToolCriteriaGridData[this.selectedRowIndex].instructionText = this.instructionsEditMemo;
-                this.gtToolCriteriaGridData[this.selectedRowIndex].isInstTextRevised = true;
+                this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
+                this.InstructionEditUpdate( this.gtToolCriteriaGridData[this.selectedRowIndex] );
+                let insert = {
+                    "isInit":       false,
+                    "assetNumber":  this.domain.gtSelectRow.toolNum,
+                    "toolCriteria": this.gtToolCriteriaGridData,
+                    "businessUnit": this.domain.gtSelectRow.businessUnit,
+                };
+                this.dataService.saveUpdateGtProcess( insert ).then( data =>{
+                    data = data.data;
+                    if ( data.message ) {
+                        this.domain.ipInspectMessage = data.message;
+                        angular.element( "#gToolCriteriatWarn" ).modal( "show" );
+                    } else {
+                        // let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
+                        this.domain.setToolCriteria(data.toolCriteria);
+                        //this.domain.toolCriteria = data.toolCriteria;
+                        this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
+                        this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                    }
+                } );
             }
-            this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
-            this.InstructionEditUpdate( this.gtToolCriteriaGridData[this.selectedRowIndex] );
-            let insert = {
-                "isInit":       false,
-                "assetNumber":  this.domain.gtSelectRow.toolNum,
-                "toolCriteria": this.gtToolCriteriaGridData,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-            };
-            this.dataService.saveUpdateGtProcess( insert ).then( data =>{
-                data = data.data;
-                if ( data.message ) {
-                    this.domain.ipInspectMessage = data.message;
-                    angular.element( "#gToolCriteriatWarn" ).modal( "show" );
-                } else {
-                    // let toolCriteria = this.removeDuplicateCriteria(data.toolCriteria);
-                    this.domain.setToolCriteria(data.toolCriteria);
-                    //this.domain.toolCriteria = data.toolCriteria;
-                    this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                    this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-                }
-            } );
-        }
+        });
+    }
+
+    insertCriteriaCancel () {
+        cancelAttachmentBars([ this.instructionEditAttachSettings ]);
     }
 
     changedInstText() {

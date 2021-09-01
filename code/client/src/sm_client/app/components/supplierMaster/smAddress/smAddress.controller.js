@@ -1,4 +1,4 @@
-// LINT_TAG 74535475CA6A536C33A9A62D7F3F2FD08E9C7FCB9E72AD58D19E8D5BA5C4F5FF
+// LINT_TAG 8806FCA9D67443A2056E560D3FA748D90E82CE6C1DE1C8E546D066B04428899A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -96,7 +96,7 @@ class SmAddressController extends SupplierMasterController {
                 self.smRecord.isSmCreating = "F";
                 self.assignViewDataSources(self.criticalView, self.adminDrawerView);
             }
-            
+
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();

@@ -1,4 +1,4 @@
-// LINT_TAG 4760E87FF6FBF379DE5679D0F51010D380C1AF03AED91730AAFE6DA6A12DD8D7
+// LINT_TAG 6ABD79F1727F082B4F2CCC606274533E6E673A8BCB4F6D1CD61DA7416A77EDB4
 'use strict';
 
 var parentScope = {};
@@ -34,12 +34,17 @@ class RiskManagementModuleController {
             "allowProcWcl",
             "allowSubscribeOwnLogin",
             "allowSubscribeAllLogin",
+            "allowReassignEmailCc",
             "allowUserOverrideRsk"
         ];
     }
 
     processDataFromResponse(data) {
-        this.dataToConvert.forEach(x => data.rskPwadmin[x] = data.rskPwadmin[x] == "T");
+        this.dataToConvert.forEach(x => {
+            if (data.rskPwadmin[x]) {
+                data.rskPwadmin[x] = data.rskPwadmin[x] == "T";
+            }
+        });
         return data;
     }
 
@@ -64,8 +69,10 @@ class RiskManagementModuleController {
         this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
             if (data) {
-                data = this.processDataFromResponse(data);
-                this.riskManagement = data.rskPwadmin;
+                if (data && data.rskPwadmin) {
+                    data = this.processDataFromResponse(data);
+                    this.riskManagement = data.rskPwadmin;
+                }
                 angular.element("#riskManagementModule").modal("show");
             }
         });
@@ -84,14 +91,14 @@ class RiskManagementModuleController {
     }
 
     allowSubscribeAllLoginUpdated() {
-        if (this.vm && this.vm.riskManagement) {
-            this.vm.riskManagement.allowSubscribeOwnLogin = this.vm.riskManagement.allowSubscribeAllLogin ? false : this.vm.riskManagement.allowSubscribeOwnLogin;
+        if (this.riskManagement) {
+            this.riskManagement.allowSubscribeOwnLogin = this.riskManagement.allowSubscribeAllLogin ? false : this.riskManagement.allowSubscribeOwnLogin;
         }
     }
 
     allowSubscribeOwnLoginUpdated() {
-        if (this.vm && this.vm.riskManagement) {
-            this.vm.riskManagement.allowSubscribeAllLogin = this.vm.riskManagement.allowSubscribeOwnLogin ? false : this.vm.riskManagement.allowSubscribeAllLogin;
+        if (this.riskManagement) {
+            this.riskManagement.allowSubscribeAllLogin = this.riskManagement.allowSubscribeOwnLogin ? false : this.riskManagement.allowSubscribeAllLogin;
         }
     }
 }

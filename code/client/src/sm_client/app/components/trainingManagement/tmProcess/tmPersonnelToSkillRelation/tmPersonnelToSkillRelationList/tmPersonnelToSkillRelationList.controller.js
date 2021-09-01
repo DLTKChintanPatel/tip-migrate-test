@@ -1,4 +1,4 @@
-// LINT_TAG 434044F27653B2ECEBB854EFE2BDB202D109A65A5B9345B493F202201611B6B5
+// LINT_TAG 365F7CA6E5BEE2F345C3953D095EBCE324175A5A76F96FBFC7460BBB6B1F94E3
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -217,7 +217,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         $log.info(`queryPersonnelToSkillRel start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmPersonnelToSkillRelationListService.queryPersonnelToSkillRel(params).then(data =>{
             $log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = data.message;
                 angular.element("#tmPersonnelToSkillRelationListWarningModal").modal("show");
             } else {

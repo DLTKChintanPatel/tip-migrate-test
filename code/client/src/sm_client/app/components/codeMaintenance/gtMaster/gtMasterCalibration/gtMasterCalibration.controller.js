@@ -1,4 +1,4 @@
-// LINT_TAG 575FB43BDCC925857CC9542F1A6B9DBDCCA470A6AD487A560266D83E847DBFF6
+// LINT_TAG 7BE06D8B6758963CB81B78E4EA7325354362957E51B7E60A75C0786C89C076DD
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -363,8 +363,15 @@ class GTMasterCalibrationController extends GTMasterController {
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setAccess() {

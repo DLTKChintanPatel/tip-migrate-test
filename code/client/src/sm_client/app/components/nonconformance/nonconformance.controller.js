@@ -1,4 +1,4 @@
-// LINT_TAG DDC91EB472C7D32FF26AC750046237D92641AD0C84C81F69329CA6A8447FF229
+// LINT_TAG 46597A8CE0B885EB5A2BA764997D8328DBCF87698B8F2E12E43AF124402D6B8E
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -1709,7 +1709,7 @@ class NonconformanceController extends ComponentController {
     ncTypeSelectCreate() {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer);
         let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
-        let modLinkFrom = "NC"; //while we are not linking from NC, we need to set this query parameter to correctly filter the NC Type list 
+        let modLinkFrom = "NC"; //while we are not linking from NC, we need to set this query parameter to correctly filter the NC Type list
 
         this.nonconformanceservice.getNcTypeList(modLinkFrom, typeSrClass)
             .then(data => {

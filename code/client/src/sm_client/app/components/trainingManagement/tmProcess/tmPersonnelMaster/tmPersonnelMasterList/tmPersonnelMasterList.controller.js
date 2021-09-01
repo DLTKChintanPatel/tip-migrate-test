@@ -1,4 +1,4 @@
-// LINT_TAG 4D79D53ACCDF540721E28213DBFF430FFD71499FF1B8EEA6E8DDCD935236200
+// LINT_TAG DB13BD67275B378DF2B8756A7081CCF57919A280ADFA818A2B3CBBCE8BCA5AB4
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -182,7 +182,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         this.tmPersonnelMasterListService.listPersonnelMaster( params ).then( data => {
             $log.info(`listPersonnelMaster received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'listPersonnelMaster: ', data );
-            if ( data.message ) {
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessPersonnelMasterQuery').modal('show');
             } else {

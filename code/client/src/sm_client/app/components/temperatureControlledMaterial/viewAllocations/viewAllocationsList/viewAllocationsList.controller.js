@@ -1,4 +1,4 @@
-// LINT_TAG 419721AAB3C6985EE72C35BA67C284CEBEF73A54B02C495DECC75B2848E3ADA7
+// LINT_TAG 8CC3E809F3632082AF0783A12E81AEB61201967ED4C5BC77D940E289B576A198
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -8,8 +8,8 @@ import { setupConditionFormat, openConditionFormat } from "../../../common/condi
 import moment from 'moment';
 
 class ViewAllocationsListController extends ViewAllocationsController {
-    constructor ( viewAllocationsListService, dataService, $state, viewAllocationsDomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'viewAllocationsList', dataService, viewAllocationsDomain, viewAllocationsListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( viewAllocationsListService, dataService, $state, viewAllocationsDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'viewAllocationsList', dataService, viewAllocationsDomain, viewAllocationsListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -271,7 +271,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.domain.lastQuery = angular.copy(params);
         this.viewAllocationsListService.getViewAllocationQueryList(params).then(data => {
             $log.info('getViewAllocationQueryList: ', data);
-            if ( data.message ) {
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessViewAllocationsList').modal('show');
             } else {

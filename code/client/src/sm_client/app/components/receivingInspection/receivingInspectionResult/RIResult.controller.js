@@ -1,4 +1,4 @@
-// LINT_TAG 3A7E9DC1BD5D52DB7E5C594FAB2B812530FA436B3441AFE7D73C9C1B202DB096
+// LINT_TAG 22DDDC37F716F887DC5039E35CE1A4925C3615DE3977F44648B4F22407AAEF43
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1871,7 +1871,7 @@ class RIResultController extends ReceivingInspectionController {
             isValid = false;
             let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } 
+        }
 
         return isValid;
     }
