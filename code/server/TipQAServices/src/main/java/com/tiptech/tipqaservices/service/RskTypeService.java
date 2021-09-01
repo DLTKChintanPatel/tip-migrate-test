@@ -1,4 +1,4 @@
-// LINT_TAG 2036C8406C789899B1CC0F50D2007A5024A5095533F1F71E07277F08B1E75D70
+// LINT_TAG A5D651555E998F7F3E6EF9B14FF9ACA833CAA9D0C20586176723186B9627E5C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRelProcessReportTypeDeleteRequestDTO;
@@ -122,6 +123,14 @@ public class RskTypeService {
 
         List<RskType> rskTypes = rskTypeDAO.getRskTypeList(rskTypesCreate, request.getBusinessUnit());
         response.setRskTypeList(rskTypes);
+        return response;
+    }
+    
+    public RskTypeHistListResponseDTO getRskTypeHistList(RskTypeRequestDTO request) {
+        RskTypeHistListResponseDTO response = new RskTypeHistListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<RskTypeHist> rskTypeHistList = rskTypeDAO.getRskTypeHistList(request.getType(), businessUnitList);
+        response.setRskTypeHistList(rskTypeHistList);
         return response;
     }
 
