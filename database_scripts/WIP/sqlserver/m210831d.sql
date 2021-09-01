@@ -5,7 +5,7 @@
        date: 08/31/2021
    versions: 10.0.0.16
       issue: TWJ-4668
-       desc: New column ALLOW_CA_DOCUMENT_CREATION in tables RSK_PWADMIN
+       desc: New columns ALW_OVERRIDE_CA_REQ and ALLOW_CA_DOCUMENT_CREATION in tables RSK_PWADMIN
 */
 
 DECLARE @filename varchar(10)
@@ -26,7 +26,13 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    set @ex = dbo.columnExists('RSK_PWADMIN', 'ALLOW_CA_DOCUMENT_CREATION');
+    set @ex = dbo.columnExists('RSK_PWADMIN', 'ALW_OVERRIDE_CA_REQ');
+	if @ex < 1
+	begin
+		ALTER TABLE RSK_PWADMIN ADD ALW_OVERRIDE_CA_REQ NVARCHAR(1) NOT NULL DEFAULT ('T') WITH VALUES;
+	end;
+	
+	set @ex = dbo.columnExists('RSK_PWADMIN', 'ALLOW_CA_DOCUMENT_CREATION');
 	if @ex < 1
 	begin
 		ALTER TABLE RSK_PWADMIN ADD ALLOW_CA_DOCUMENT_CREATION NVARCHAR(1) NOT NULL DEFAULT ('T') WITH VALUES;
