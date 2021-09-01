@@ -10935,3 +10935,4 @@ NON_CLS_NON_VD_RSK_RECORDS_BELONG_TO_RSK_TYPE = Non-CLS, non-VD status RSK recor
 THE_RSK_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_RSK_RECORD = The RSK Type requires that all linked CA (%1%) be closed prior to closing the RSK Record
 RISK = Risk
 POTENTIAL_AREA_OF_IMPACT = Potential Area of Impact
+BY_RSK_TYPE=By RSK Type
