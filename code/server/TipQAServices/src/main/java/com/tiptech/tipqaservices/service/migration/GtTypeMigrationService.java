@@ -1,4 +1,4 @@
-// LINT_TAG B93771CD2495FC8C9B5ADC6F631F31C003EC9FB988E145683DBD3071568C255F
+// LINT_TAG 9B2518D6BAE2D299CFEF5CA12BE33FD2685174F239CD245FD24187F6B5D6AED5
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
@@ -87,7 +87,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
         if (types != null) {
             for (String type : types) {
                 String key = getKey(type);
-                if (!exportTracker.getGtTypeSet().contains(key)) {
+                if (!exportTracker.getGtTypeSet().contains(key) && !StringHelper.isNullorEmpty(key)) {
                     filteredSet.add(type);
                 }
             }

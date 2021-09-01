@@ -1,4 +1,4 @@
-// LINT_TAG 156FED3B5AA6D1B6363B0C727165E553C2CEC212201AC5623B87548CCAA23577
+// LINT_TAG 6081E9F3C29CAEE793E175034183B5501D6F2E652AF1005E31FBB048C85EDE5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcPwadminExt;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
+import com.tiptech.tipqadatamodel.domain.RskPwadmin;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -276,7 +277,8 @@ public class SecurityGroupService {
     
     public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin,
                                    NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin,
-                                   SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, ApqPwadmin apqPwadmin, FmePwadmin fmePwadmin, CmPwadmin cmPwadmin, String securityGroup, String businessUnit) {
+                                   SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, ApqPwadmin apqPwadmin,
+                                   FmePwadmin fmePwadmin, RskPwadmin rskPwadmin, CmPwadmin cmPwadmin, String securityGroup, String businessUnit) {
         acPwadmin.update(0, securityGroup, businessUnit, 1, "F", "F", "F", "F", "F", "F");
         chPwadmin.update(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
         ipPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F", "F","F");
@@ -293,6 +295,7 @@ public class SecurityGroupService {
         //        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
         apqPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F");
         fmePwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "T", "T");
+        rskPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T");
         cmPwadmin.update(0, securityGroup, businessUnit, "F", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T" );
 
         //setExtension Table properties
@@ -319,8 +322,9 @@ public class SecurityGroupService {
         DmPwadmin dmPwadmin = new DmPwadmin();
         ApqPwadmin apqPwadmin = new ApqPwadmin();
         FmePwadmin fmePwadmin = new FmePwadmin();
+        RskPwadmin rskPwadmin = new RskPwadmin();
         CmPwadmin cmPwadmin = new CmPwadmin();
-        this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, cmPwadmin, securityGroup, businessUnit);
+        this.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, rskPwadmin, cmPwadmin, securityGroup, businessUnit);
         securityDao.saveOrUpdate(caPwadmin);
         securityDao.saveOrUpdate(acPwadmin);
         securityDao.saveOrUpdate(chPwadmin);
@@ -336,6 +340,7 @@ public class SecurityGroupService {
         securityDao.saveOrUpdate(dmPwadmin);
         securityDao.saveOrUpdate(apqPwadmin);
         securityDao.saveOrUpdate(fmePwadmin);
+        securityDao.saveOrUpdate(rskPwadmin);
     }
     
     public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {

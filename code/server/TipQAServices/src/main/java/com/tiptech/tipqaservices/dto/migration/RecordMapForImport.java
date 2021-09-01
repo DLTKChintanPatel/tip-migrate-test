@@ -1,4 +1,4 @@
-// LINT_TAG 8895DB94E6386BE103DF32247EEC2C58B0D96A4E8C53BC6F7E631AD3CA6DD2BD
+// LINT_TAG F63B812A9C395284E5ED6F4EF24B52E4243318612A205693DAD53E51C64264C
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -48,7 +49,9 @@ import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
+import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 
 import java.util.HashMap;
@@ -117,6 +120,12 @@ public class RecordMapForImport {
     private Map<String, RecordAndStatus<GSetupDTO>> gSetupTypeMap = new HashMap<>();
     private Map<String, RecordAndStatus<TmSetup>> tmParameterMap = new HashMap<>();
     private Map<String, RecordAndStatus<SaveImSetupRequestDTO>> tcmParameterMap = new HashMap<>();
+    private Map<String, RecordAndStatus<FmeTypeMigrationDTO>> fmeTypeMap = new HashMap<>();
+    private Map<String, RecordAndStatus<RiParameterMigrationDTO>> riParameterMap = new HashMap<>();
+    private Map<String, RecordAndStatus<SrCategoryMigrationDTO>> srCategoryMap = new HashMap<>();
+    private Map<String, RecordAndStatus<IpSetupUpdateRequestDTO>> ipParameterMap = new HashMap<>();
+    private Map<String, RecordAndStatus<SnSetupDTO>> snSetupMap = new HashMap<>();
+    private Map<String, RecordAndStatus<GtStockRoom>> gtStockRoomMap = new HashMap<>();
 
     private static <T> RecordAndStatus<T> getDefaultRecordValue(T record) {
         return new RecordAndStatus<>(record);
@@ -620,5 +629,53 @@ public class RecordMapForImport {
 
     public void setTcmParameterMap(Map<String, RecordAndStatus<SaveImSetupRequestDTO>> tcmParameterMap) {
         this.tcmParameterMap = tcmParameterMap;
+    }
+
+    public Map<String, RecordAndStatus<FmeTypeMigrationDTO>> getFmeTypeMap() {
+        return fmeTypeMap;
+    }
+
+    public void setFmeTypeMap(Map<String, RecordAndStatus<FmeTypeMigrationDTO>> fmeTypeMap) {
+        this.fmeTypeMap = fmeTypeMap;
+    }
+
+    public Map<String, RecordAndStatus<RiParameterMigrationDTO>> getRiParameterMap() {
+        return riParameterMap;
+    }
+
+    public void setRiParameterMap(Map<String, RecordAndStatus<RiParameterMigrationDTO>> riParameterMap) {
+        this.riParameterMap = riParameterMap;
+    }
+
+    public Map<String, RecordAndStatus<SrCategoryMigrationDTO>> getSrCategoryMap() {
+        return srCategoryMap;
+    }
+
+    public void setSrCategoryMap(Map<String, RecordAndStatus<SrCategoryMigrationDTO>> srCategoryMap) {
+        this.srCategoryMap = srCategoryMap;
+    }
+
+    public Map<String, RecordAndStatus<IpSetupUpdateRequestDTO>> getIpParameterMap() {
+        return ipParameterMap;
+    }
+
+    public void setIpParameterMap(Map<String, RecordAndStatus<IpSetupUpdateRequestDTO>> ipParameterMap) {
+        this.ipParameterMap = ipParameterMap;
+    }
+
+    public Map<String, RecordAndStatus<SnSetupDTO>> getSnSetupMap() {
+        return snSetupMap;
+    }
+
+    public void setSnSetupMap(Map<String, RecordAndStatus<SnSetupDTO>> snSetupMap) {
+        this.snSetupMap = snSetupMap;
+    }
+
+    public Map<String, RecordAndStatus<GtStockRoom>> getGtStockRoomMap() {
+        return gtStockRoomMap;
+    }
+
+    public void setGtStockRoomMap(Map<String, RecordAndStatus<GtStockRoom>> gtStockRoomMap) {
+        this.gtStockRoomMap = gtStockRoomMap;
     }
 }

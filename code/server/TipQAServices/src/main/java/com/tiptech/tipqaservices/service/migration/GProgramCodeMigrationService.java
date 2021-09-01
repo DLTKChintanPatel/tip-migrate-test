@@ -1,10 +1,11 @@
-// LINT_TAG FF5FE2A494DD256FDF41D77290408E3C2E2DA99FBA6036E3C27A24B2D9716323
+// LINT_TAG 23412B6C08AC67B8912BF552C5796E5C48E5388C9E3F9E068A9800CF160DEA0F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class GProgramCodeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> programCodes, List<String> businessUnitList) {
-        Set<String> newProgramCodes = programCodes.stream().filter(programCode -> !exportTracker.getProgramCodeSet().contains(programCode)).collect(Collectors.toSet());
+        Set<String> newProgramCodes = programCodes.stream().filter(programCode -> !exportTracker.getProgramCodeSet().contains(programCode) && !StringHelper.isNullorEmpty(programCode)).collect(Collectors.toSet());
         if (!newProgramCodes.isEmpty()) {
             try {
                 List<GProgramCode> programCodeObjList = programDAO.getGProgramCodeList(new ArrayList<>(newProgramCodes), businessUnitList);

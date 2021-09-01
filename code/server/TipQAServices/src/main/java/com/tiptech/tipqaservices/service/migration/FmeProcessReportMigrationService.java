@@ -1,9 +1,10 @@
-// LINT_TAG 9F7A2D16A124728ACF9CE19D5D1C0FD158EA9D7CB9202A1154970FFECDD4CF9C
+// LINT_TAG 7D7F6E780DA4996A0EEF0021D7949F9265169D48EBA0DE1EA52406127B1FFBDB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FmeProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class FmeProcessReportMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> types, List<String> businessUnitList) {
-        Set<String> newTypes = types.stream().filter(x -> !exportTracker.getFmeProcessReportSet().contains(x)).collect(Collectors.toSet());
+        Set<String> newTypes = types.stream().filter(x -> !exportTracker.getFmeProcessReportSet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newTypes.isEmpty()) {
             try {
                 List<FmeProcessReport> fmeProcessReportList = fmeProcessReportDAO.getFmeProcessReportList(new ArrayList<>(newTypes), businessUnitList);

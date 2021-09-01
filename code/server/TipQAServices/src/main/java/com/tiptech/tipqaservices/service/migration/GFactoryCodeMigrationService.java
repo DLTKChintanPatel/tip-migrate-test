@@ -1,10 +1,11 @@
-// LINT_TAG 43636FD614B2360B77C90BFE4AE8DEE36885E1C0D7A07FEE56B1AA77EE674425
+// LINT_TAG 1F2FFEF2BBE59432D36ECA16BD01A29B3A12EF5B295A2FC5B2B1A8551D63DA9F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> factoryCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredFactoryCodes = factoryCodes.stream().filter(factoryCode -> !exportTracker.getFactoryCodeSet().contains(factoryCode)).collect(Collectors.toSet());
+        Set<String> filteredFactoryCodes = factoryCodes.stream().filter(factoryCode -> !exportTracker.getFactoryCodeSet().contains(factoryCode) && !StringHelper.isNullorEmpty(factoryCode)).collect(Collectors.toSet());
         if (!filteredFactoryCodes.isEmpty()) {
             try {
                 List<GFactoryCode> gFactoryCodeList = factoryDAO.getFactoryCodeList(new ArrayList<>(filteredFactoryCodes), businessUnitList);

@@ -1,4 +1,4 @@
-// LINT_TAG A8164F27CBFCF5DE1AFBDDF6179CB52159F84D9A6729E85FF49044903EFA36D
+// LINT_TAG DCB0378AF28B713CB2ED8B4EA048BCE204332A185B8891A40B562D1FE99FF266
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
@@ -85,7 +85,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
         if (types != null) {
             for (String type : types) {
                 String key = getKey(type);
-                if (!exportTracker.getIpTypeSet().contains(key)) {
+                if (!exportTracker.getIpTypeSet().contains(key) && !StringHelper.isNullorEmpty(key)) {
                     filteredSet.add(type);
                 }
             }

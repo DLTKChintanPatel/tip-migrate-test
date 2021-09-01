@@ -1,4 +1,4 @@
-// LINT_TAG 839A12ECD0D95B7170D49C89D415E988F086D91B5E1B3D59DE0349E4C8583256
+// LINT_TAG D9EE643A7A50A8B654D2EE0B7C66F70B1914936C71856EBDB1A2993B8A2A2E5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,7 +132,7 @@ public class GInspSkillLevelDAO extends BaseDAO{
         return response;
     }
     
-    public List<GInspSkillLevel> getSkillLevelQueryResult ( List<String> businessUnits, String preSkillLevel, String skillLevel, String skillDesc, String appliesToAm, String appliesToCa, String appliesToGt, String appliesToIp, String appliesToRi, String appliesToSn, String appliesToTm, String appliesToNc, String rStatus ) {
+    public List<GInspSkillLevel> getSkillLevelQueryResult ( List<String> businessUnits, String preSkillLevel, String skillLevel, String skillDesc, String appliesToAm, String appliesToCa, String appliesToGt, String appliesToIp, String appliesToRi, String appliesToSn, String appliesToTm, String appliesToNc, String rStatus, int limit ) {
         StringBuilder sb = new StringBuilder( 1024 );
         sb.append("SELECT SL.SKILL_LEVEL, ");
         sb.append("SL.SKILL_DESC, ");
@@ -264,7 +264,11 @@ public class GInspSkillLevelDAO extends BaseDAO{
         } 
         if(!isNullorEmpty(appliesToNc)){
             query.setParameter( "appliesToNc", appliesToNc );
-        } 
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
+
         List<GInspSkillLevel> response = new ArrayList<>();
         
         List<Object[]> result = query.list();

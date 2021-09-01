@@ -1,4 +1,4 @@
-// LINT_TAG 32CCEDE8132F672C84D25646F9EA0E3F00E2B6D6CBE1CC4BA51C6F2A361A666C
+// LINT_TAG A20D85BB57FBF03AAA4BF556CD36B42AFA193123EB314CB0E9C7781F025CAA54
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -51,7 +52,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, String moduleType, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getDmTaskPlanTemplateSet().contains(template) && !isNull(template)).collect(Collectors.toSet());
+        Set<String> filteredTemplateNames = templateNames.stream().filter(template -> !exportTracker.getDmTaskPlanTemplateSet().contains(template) && !StringHelper.isNullorEmpty(template)).collect(Collectors.toSet());
         if (!filteredTemplateNames.isEmpty()) {
             try {
                 List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(new ArrayList<>(filteredTemplateNames), businessUnitList);

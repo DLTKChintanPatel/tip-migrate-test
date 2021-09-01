@@ -1,4 +1,4 @@
-// LINT_TAG AC6F755B255B8DCDD7208A051C9F28A5B3029053FF03AB49315355FCE8B8DBD4
+// LINT_TAG C77F992576B5A5FBF4D7D12AED3DC1C20958F87FE72706A30018E5A4519EBFD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,7 +170,7 @@ public class SupplierMasterDAO {
 //
 //    }
     
-    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO qOptions, QueryRequestDTO req){
+    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO qOptions, QueryRequestDTO req, int limit){
         
         List<SelectDTO> selects = qOptions.getSelects();
         List<String> buList = new ArrayList<>();
@@ -364,6 +364,9 @@ public class SupplierMasterDAO {
         }
        
         query.setParameterList("buList", buList);
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         
         if(qOptions.getLists() != null && !qOptions.getLists().isEmpty()) {
             Map<String, List> vars = qOptions.getLists();

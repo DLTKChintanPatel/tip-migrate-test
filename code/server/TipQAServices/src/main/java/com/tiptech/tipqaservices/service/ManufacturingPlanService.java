@@ -1,4 +1,4 @@
-// LINT_TAG A93605F41801A373F58C3DFC46ADEC104EF0C0C4A00FD4B44720E51F24AB3675
+// LINT_TAG CA5C1A296BB0A64516C62BE1B49C732D6493461F4CC410C38BFB437CB952C80F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GdProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GPlanningType;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -73,8 +75,10 @@ import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
@@ -285,6 +289,9 @@ public class ManufacturingPlanService {
 
     @Autowired
     private SpecInstructionService specInstructionService;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -1727,7 +1734,19 @@ public class ManufacturingPlanService {
         ManufacturingPlanQueryListResponseDTO response = new ManufacturingPlanQueryListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        List<ManufacturingPlanDTO> manufacturinPlanList = manufacturingPlanDAO.getManufacturingPlanQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, request.getRadioChoice());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        List<ManufacturingPlanDTO> manufacturinPlanList = manufacturingPlanDAO.getManufacturingPlanQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, request.getRadioChoice(), maxplus);
+        if (manufacturinPlanList != null && max > 0 && manufacturinPlanList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            manufacturinPlanList.subList(max, manufacturinPlanList.size()).clear();
+        }
         response.setManufacturingPlanList(manufacturinPlanList);
         return response;
     }

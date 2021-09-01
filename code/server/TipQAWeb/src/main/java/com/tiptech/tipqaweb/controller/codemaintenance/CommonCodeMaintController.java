@@ -1,4 +1,4 @@
-// LINT_TAG AD674E04D8AFD6EE2A70454B5F6439C4711AA145FE0440BD72C518B1988FC22A
+// LINT_TAG 27CFB6CB067C81A4DDFC19994FACCA6A9F8E4BFAE7EC22F0B1B5EFC7B2038942
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2632,7 +2632,8 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtMasterResponseListDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2670,7 +2671,8 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtProcessResponseListDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2702,7 +2704,8 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtRepairResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2872,7 +2875,8 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtAssetinventoryResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

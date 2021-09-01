@@ -1,4 +1,4 @@
-// LINT_TAG 7ADB577AA6D105786A014BC3344EF422B70E332EEF53D01606BD6E961D8E64F1
+// LINT_TAG 6FAC7A0F93EF02599ED0381C415E1FD43EAF4963B61915540462556E202A5019
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.NcTypeMigrationDTO;
@@ -108,7 +109,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> ncTypes, List<String> businessUnitList) throws SQLException {
 
-        Set<String> newNcTypes = ncTypes.stream().filter(type -> !exportTracker.getNcTypeSet().contains(type)).collect(Collectors.toSet());
+        Set<String> newNcTypes = ncTypes.stream().filter(type -> !exportTracker.getNcTypeSet().contains(type) && !StringHelper.isNullorEmpty(type)).collect(Collectors.toSet());
         if (!newNcTypes.isEmpty()) {
             try {
                 List<String> newNcTypesList = new ArrayList<>(newNcTypes);

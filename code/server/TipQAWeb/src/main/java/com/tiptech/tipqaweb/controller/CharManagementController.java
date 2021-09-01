@@ -1,4 +1,4 @@
-// LINT_TAG D3B8A45848F0AE4750A2F27D0216C98F02B6B8983D9D504B254CE5D029F60AD7
+// LINT_TAG F385B214F4E82B35360A90609F4A637F6B445886503E32D431CBB1318B74407B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -13,6 +13,7 @@ import com.tiptech.tipqaservices.dto.CriteriaSaveListRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.service.CharManagementService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,7 +77,8 @@ public class CharManagementController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

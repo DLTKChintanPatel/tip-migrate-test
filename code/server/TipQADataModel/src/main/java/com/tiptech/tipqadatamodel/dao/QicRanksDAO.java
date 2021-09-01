@@ -1,4 +1,4 @@
-// LINT_TAG E492A23D87F4D0F81AD1A3FE8FCBF9D99D9413A616155BFFB043F376C7CA5E3
+// LINT_TAG 8F65419834C57F33F99B92B8B7C8F0F7625510416E513FC792E70D89E083DE29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,8 +88,8 @@ public class QicRanksDAO extends BaseDAO{
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.save(rrQicRanksRecord);
-            session.save(srQicRanksAudit);
+            session.saveOrUpdate(rrQicRanksRecord);
+            session.saveOrUpdate(srQicRanksAudit);
             tx.commit();
             session.close();
         } catch (Exception e) {

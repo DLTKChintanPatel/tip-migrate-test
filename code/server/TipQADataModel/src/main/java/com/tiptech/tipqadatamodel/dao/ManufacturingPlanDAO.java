@@ -1,4 +1,4 @@
-// LINT_TAG B4608BF35BC4A251E2434FC6AAFADA4CD402EE862C4170ACA6E3993488EF4B4F
+// LINT_TAG A742A8473D7B1A10EB7B33B42A33BED480DA2E32548C87E6D418B93E51481CE8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -74,7 +74,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     @Autowired
     private ShopFloorDAO shopFloorDAO;
     
-    public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, String radio) {
+    public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList, String radio, int limit) {
         StringBuilder sql = new StringBuilder(4096);
         addManufacturingPlanQuerySelectString(sql);
         
@@ -118,6 +118,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("rStatus", rStatus);
         query.setParameterList("businessUnitList", businessUnitList);
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {

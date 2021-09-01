@@ -1,4 +1,4 @@
-// LINT_TAG E485415750BE217473B26C4D1C859A8844F8F7EB8EDFFB25759FA4235112A9B8
+// LINT_TAG 9ABBC11CD8108FA7193043B260ED97699328B05CBD403882F85A2DCDC509D27D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,7 @@ import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import com.tiptech.tipqaservices.service.SupplierSiteMigrationService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -174,7 +175,9 @@ public class SupplierMasterController {
         } catch ( Throwable e ) {
             logger.error( e.getMessage(), e );
             response = new SupplierListResponseDTO();
-            response.setMessage( e.getMessage() );
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -318,7 +321,9 @@ public class SupplierMasterController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SupplierRecoveryList();
-            response.setMessage( e.getMessage() );
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

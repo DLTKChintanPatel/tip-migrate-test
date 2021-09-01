@@ -1,4 +1,4 @@
-// LINT_TAG 2C0D7A4F7667EE08C12C180E2333838D26ACA7236109FCDA049088373E7F5FA0
+// LINT_TAG EB9FBCD398125811699BCD478966438D454548647F8385E26EA5EDB556F78BB0
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -79,7 +79,7 @@ public class TrainingManagementDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit) {
+    public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
         StringBuilder sql = new StringBuilder(1024);
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -162,7 +162,9 @@ public class TrainingManagementDAO extends BaseDAO {
                 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(qStr);
-        
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         query.setParameter("status", active);
         query.setParameterList("buList", buList);
         
@@ -936,7 +938,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return tmClassSchedule;        
     }
     
-    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit) {
+    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit, int limit) {
         
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -1019,6 +1021,9 @@ public class TrainingManagementDAO extends BaseDAO {
         query.setParameter("bu", buList.get(0));
         if(qStr.contains("buList")) {
             query.setParameterList("buList", buList);
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         Map<String, List> vars = qOptions.getLists();

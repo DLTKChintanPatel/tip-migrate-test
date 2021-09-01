@@ -1,4 +1,4 @@
-// LINT_TAG B247C6F5FE77E82CA1D0DFFB210713750C00A560F4DFE9600D9714789688A254
+// LINT_TAG 525F737933B141C4037ECC0D6BBE602691213AEFF8C4E95121CDC3569C4591AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -289,7 +289,20 @@ public class StgWoPickListDAO {
         } 
         catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage(), logs);
+                    "Saved Work order: " + gWoPickList.getWorkOrder() +
+                    "; Sequence No: " + gWoPickList.getPicklistSeqNo() +
+                    "; Business Unit: " + gWoPickList.getBusinessUnit() +
+                    "; Component: " + gWoPickList.getComponent() +
+                    "; Component Rev: " + gWoPickList.getComponentRev() +
+                    "; Operation: " + gWoPickList.getOperation() +
+                    "; Warehouse: " + gWoPickList.getWarehouse() +
+                    "; Receiver Number: " + gWoPickList.getReceiverNumber() +
+                    "; Serial Number: " + gWoPickList.getSerialNumber() +
+                    "; Batch Lot Code: " + gWoPickList.getBatchLotCode() +
+                    "; Date Code: " + gWoPickList.getDateCode() +
+                    "; Heat Code: " + gWoPickList.getHeatCode() +
+                    "; Exception: " + e.getMessage(),
+                    logs);
             if (tx != null) {
                 tx.rollback();
             }

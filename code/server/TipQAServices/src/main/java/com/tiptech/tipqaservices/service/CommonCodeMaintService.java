@@ -1,4 +1,4 @@
-// LINT_TAG 83735691AF892C0830DCC3D69C25A8CEFF301A2614607F057619A2445A0A0278
+// LINT_TAG 388392E5547F0807EEE30B56BC5541C15CE80240DB40A73B3E25F6884615A5EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3876,15 +3876,23 @@ public class CommonCodeMaintService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
-
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
         List<String> securityGroups = userInfo.getSecurityGroups();
 
         String active = "A";
         if(StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes());
-
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes(), maxplus);
+        if (tlist != null && max > 0 && tlist.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 
         for(GtMasterDTO rec : tlist) {
@@ -3894,7 +3902,9 @@ public class CommonCodeMaintService {
                 reslist.add(dto);
             }
         }
-
+        if (max > 0 && reslist.size() > max) {
+            reslist.subList(max, reslist.size()).clear();
+        }
         response.setGtMasterResponseList(reslist);
 
         return response;
@@ -4215,6 +4225,13 @@ public class CommonCodeMaintService {
             specialHandling(qOptions);
         }
 
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
+
         StringBuilder sb = new StringBuilder(256);
         if("C".equals(req.getRadioChoice())) {
             switch(req.getStatus()) {
@@ -4301,7 +4318,7 @@ public class CommonCodeMaintService {
             sb.append(temp);
         }
 
-        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice(), req);
+        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice(), req, maxplus);
         for(GtProcessItemDTO item : tlist) {
             item.setInspStatus(req.getStatus());
             if ("P".equals(req.getRadioChoice())) {
@@ -4309,6 +4326,12 @@ public class CommonCodeMaintService {
             } else {
                 item.setProcedureCodeToDisplay(item.getCommRefNum());
             }
+        }
+
+        if (tlist != null && max > 0 && tlist.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            tlist.subList(max, tlist.size()).clear();
         }
 
         response.setRecords(tlist);
@@ -4348,7 +4371,13 @@ public class CommonCodeMaintService {
     public GtRepairResponseDTO getToolRepair(GtRepairRequestDTO req) {
         GtRepairResponseDTO response = new GtRepairResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GtRepair> repair = gtRepairDAO.getToolRepairList(businessUnits, req);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        List<GtRepair> repair = gtRepairDAO.getToolRepairList(businessUnits, req, maxplus);
         List<GtRepair> repairList = new ArrayList<GtRepair>();
         for(GtRepair cc : repair) {
             GtRepair gtRepair = new GtRepair();
@@ -4366,6 +4395,11 @@ public class CommonCodeMaintService {
             }
             cc.setIsCommentModified("F");
             repairList.add(gtRepair);
+        }
+        if (max > 0 && repairList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            repairList.subList(max, repairList.size()).clear();
         }
         response.setGtRepairList(repairList);
         return response;
@@ -4668,7 +4702,19 @@ public class CommonCodeMaintService {
     public GtAssetinventoryResponseDTO getInventory(GtInventoryRequestDTO req) {
         GtAssetinventoryResponseDTO response = new GtAssetinventoryResponseDTO();
         List<String> businessUnit = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<assetInventoryDTO> inventory = gtInventoryDAO.getAssetInventoryList(businessUnit, req);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        List<assetInventoryDTO> inventory = gtInventoryDAO.getAssetInventoryList(businessUnit, req, maxplus);
+
+        if (inventory != null && max > 0 && inventory.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            inventory.subList(max, inventory.size()).clear();
+        }
         response.setInventoryList(inventory);
         return response;
     }
@@ -6345,7 +6391,9 @@ public class CommonCodeMaintService {
 
     public GPlanApprTypeApprGrpListResponseDTO getGPlanApprovalGroupList(GPlanApprTypeApprGrpListRequestDTO request){
         GPlanApprTypeApprGrpListResponseDTO response = new GPlanApprTypeApprGrpListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+       // List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
         response.setGPlanApprTypeApprGrpList(approvalGroupDAO.getGPlanApprTypeApprGrpListByPlanningApprType(request.getPlanningApprovalType(), businessUnitList));
         return response;
     }

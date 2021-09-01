@@ -1,4 +1,4 @@
-// LINT_TAG 9FE6CB4BE932CF5E68FBFD6FCEEE198D75C0F8310F2543B5226362D11B4723D3
+// LINT_TAG C1C9591569F73DBC06709BF614E69661A0B43EDD379BDE1079240B6450396818
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -316,6 +316,11 @@ public class DMCategoryService {
                     break;
                 case FME:
                     if ("T".equals(acidsRec.getReceiveFmeEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case RSK:
+                    if ("T".equals(acidsRec.getReceiveRskEmail())) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;

@@ -201,6 +201,11 @@
                 <comment>Receive FME E-mail: When set (T)rue, allows the user to receive email from FME.</comment>
             </column>
         </property>
+        <property name="receiveRskEmail" type="string">
+            <column length="1" name="RECEIVE_RSK_EMAIL" default="'F'">
+                <comment>Receive FME E-mail: When set (T)rue, allows the user to receive email from RSK.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

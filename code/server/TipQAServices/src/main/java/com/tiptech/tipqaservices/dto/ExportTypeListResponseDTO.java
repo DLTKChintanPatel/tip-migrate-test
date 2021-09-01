@@ -1,4 +1,4 @@
-// LINT_TAG B7B1E65C430ABEDED197F496074673EA2FB87E1644FEC819B8758A51A919EDFF
+// LINT_TAG 15B47BD90E4F1321A51EB2C15EBD29B02276AAD7E6056AFF5D7441DFE201829
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ public class ExportTypeListResponseDTO extends BaseDTO {
     private List<String> ncTypeList;
     private List<String> rskTypeList;
     private List<String> srCategoryList;
+    private List<String> fmeTypeList;
 
     public List<String> getAmTypeList() {
         return amTypeList;
@@ -102,5 +103,13 @@ public class ExportTypeListResponseDTO extends BaseDTO {
 
     public void setSrCategoryList(List<String> srCategoryList) {
         this.srCategoryList = srCategoryList;
+    }
+
+    public List<String> getFmeTypeList() {
+        return fmeTypeList;
+    }
+
+    public void setFmeTypeList(List<String> fmeTypeList) {
+        this.fmeTypeList = fmeTypeList;
     }
 }
