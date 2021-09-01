@@ -1,10 +1,11 @@
-// LINT_TAG 5DC32F3C543FB88F6997E00EA3D06F882B1DBDC445D9755445C6B0A8DA3EB53A
+// LINT_TAG 7FFAE1EC81F2716299155AA7F0D93B9BDC3F10212429106BB766400FE4002B07
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GDefectLocationMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> defectLocations, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredDefectLocations = defectLocations.stream().filter(defectLocation -> !exportTracker.getDefectLocationSet().contains(defectLocation)).collect(Collectors.toSet());
+        Set<String> filteredDefectLocations = defectLocations.stream().filter(defectLocation -> !exportTracker.getDefectLocationSet().contains(defectLocation) && !StringHelper.isNullorEmpty(defectLocation)).collect(Collectors.toSet());
         if (!filteredDefectLocations.isEmpty()) {
             try {
                 List<GDefectLocation> gDefectLocationList = defectLocationDAO.getGDefectLocationList(new ArrayList<>(filteredDefectLocations), businessUnitList, null);

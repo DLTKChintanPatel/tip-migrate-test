@@ -1,4 +1,4 @@
-// LINT_TAG CD39E26D1A8F99C1A446B361EB9A389150BCBD3101221CFBA2A285B22D6AF8A9
+// LINT_TAG 148688B208EA7A1B8D25E855DF5734F2C2244D1CE4FFEBCB99240C27029A8214
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -39,7 +39,7 @@ public class ChCustomerTypeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> customerTypes, List<String> businessUnitList) {
-        Set<String> newCustomerTypes = customerTypes.stream().filter(type -> !exportTracker.getChCustomerTypeSet().contains(type)).collect(Collectors.toSet());
+        Set<String> newCustomerTypes = customerTypes.stream().filter(type -> !exportTracker.getChCustomerTypeSet().contains(type) ).collect(Collectors.toSet());
         if (!newCustomerTypes.isEmpty()) {
             try {
                 List<ChCustomerType> customerTypeList = complaintHandlingDAO.getChTypeRelData(

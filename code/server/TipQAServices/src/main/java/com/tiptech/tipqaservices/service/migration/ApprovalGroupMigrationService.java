@@ -1,4 +1,4 @@
-// LINT_TAG 9F2D1B8B9970444B879444337D9FE73208039E426414D7D4CC03BFE22C535408
+// LINT_TAG C7E6AF57A4E69D6E24D72DF8E67A5D013081E043BBC5D1DB6947EABA652B9DF3
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
@@ -48,7 +49,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                                       List<String> apprGrps, List<String> businessUnitList) {
         boolean isSuccess = true;
         Set<String> newApprGrps = apprGrps.stream()
-                .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item) && !isNull(item))
+                .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item) && !StringHelper.isNullorEmpty(item))
                 .collect(Collectors.toSet());
 
         if (!newApprGrps.isEmpty()) {

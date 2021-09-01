@@ -1,4 +1,4 @@
-// LINT_TAG 9195C77CDCAA3BC9B0C131C0E93874E4EE9C33F976BF20876E963EDF72FCCD27
+// LINT_TAG B1363E127A542459F01F74CFE828647237F16DDCF348C36793486A45ED63FCCF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDpmResultsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -30,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
@@ -59,6 +61,7 @@ import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
@@ -219,6 +222,9 @@ public class TestInspectService {
 
     @Autowired
     OperationCodeService operationCodeService;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     final static Logger logger = LogManager.getLogger(TestInspectService.class);
 
@@ -622,13 +628,27 @@ public class TestInspectService {
         ViewDpmResultsQueryResponseDTO response = null;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        response = gDpmResultsDAO.getDpmResultList(buList, request.getPartNumber(), request.getPartGrp(), request.getOperationCode(), request.getOpportunities(), request.getDefects(), request.getOnePointDpm(), request.getThreePointDpm(), request.getDateCalculatedFrom(), request.getDateCalculatedTo(), request.getAppliesToAll(), request.getAppliesToIp(), request.getAppliesToSn(), gBuObj.getActivateProjAccs(), userInfo.getLoginId(), request.getBusinessUnit());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        response = gDpmResultsDAO.getDpmResultList(buList, request.getPartNumber(), request.getPartGrp(), request.getOperationCode(), request.getOpportunities(), request.getDefects(), request.getOnePointDpm(), request.getThreePointDpm(), request.getDateCalculatedFrom(), request.getDateCalculatedTo(), request.getAppliesToAll(), request.getAppliesToIp(), request.getAppliesToSn(), gBuObj.getActivateProjAccs(), userInfo.getLoginId(), request.getBusinessUnit(), maxplus);
         List<ViewDpmResultsResponse> viewDpmResultsList = new ArrayList<>();
         if(response != null && response.getViewDpmResultsList() != null) {
+            if (max > 0 && response.getViewDpmResultsList().size() > max) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            }
             for(ViewDpmResultsResponse record : response.getViewDpmResultsList()) {
                 if(!exportLicenseSvc.exportRestricted(record.getPartNumber(), "", Boolean.TRUE)) { // DDD: After talking to NJP, no need to pass record.getCountryCode()
                     viewDpmResultsList.add(record);
                 }
+            }
+            if (max > 0 && viewDpmResultsList.size() > max) {
+                viewDpmResultsList.subList(max, viewDpmResultsList.size()).clear();
             }
             response.setViewDpmResultsList(viewDpmResultsList);
         }
@@ -869,14 +889,29 @@ public class TestInspectService {
         InternalCustSerialNumRelQueryResultListResponseDTO response = null;
         GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response = gSerialAssignDAO.getInternalCustSerialNumRelQueryResult(businessUnitList, request.getBusinessUnit(), request.getOperator(), request.getInternalSerialNumber(), request.getAssignRevision(), request.getPartNumber(), request.getEndUsePartModelNumber(), request.getWorkOrder(), request.getCustomerSerialNumber(), request.getSalesOrderNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getAssetIdentifier(), request.getAssetNumber(), request.getProject(), request.getContract(), request.getContractLine(), request.getCustomer(), request.getLastOperation(), request.getLocationCode(), gBuObj.getActivateProjAccs(), userInfo.getLoginId());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        response = gSerialAssignDAO.getInternalCustSerialNumRelQueryResult(businessUnitList, request.getBusinessUnit(), request.getOperator(), request.getInternalSerialNumber(), request.getAssignRevision(), request.getPartNumber(), request.getEndUsePartModelNumber(), request.getWorkOrder(), request.getCustomerSerialNumber(), request.getSalesOrderNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getAssetIdentifier(), request.getAssetNumber(), request.getProject(), request.getContract(), request.getContractLine(), request.getCustomer(), request.getLastOperation(), request.getLocationCode(), gBuObj.getActivateProjAccs(), userInfo.getLoginId(), maxplus);
         if(response != null && response.getInternalCustSnRelList() != null) {
             List<InternalCustSerialNumRelQueryResponseObj> internalCustSnRelListTemp = response.getInternalCustSnRelList();
+            if (max > 0 && internalCustSnRelListTemp.size() > max) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            }
+
             List<InternalCustSerialNumRelQueryResponseObj> internalCustSnRelList = new ArrayList<>();
             for(InternalCustSerialNumRelQueryResponseObj internalCustSnRelObj : internalCustSnRelListTemp) {
                 if(!exportLicenseSvc.exportRestricted(internalCustSnRelObj.getPartNumber(), "", Boolean.TRUE)) {
                     internalCustSnRelList.add(internalCustSnRelObj);
                 }
+            }
+            if (max > 0 && internalCustSnRelList.size() > max) {
+                internalCustSnRelList.subList(max, internalCustSnRelList.size()).clear();
             }
             response.setInternalCustSnRelList(internalCustSnRelList);
         }

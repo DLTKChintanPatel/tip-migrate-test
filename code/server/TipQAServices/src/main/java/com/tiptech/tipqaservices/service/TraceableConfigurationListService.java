@@ -1,4 +1,4 @@
-// LINT_TAG 95D988511AEA2D14F6834D52E57F7005041C57F61D7C419ADA3BEE5DE9D11F26
+// LINT_TAG 5D400A0CBDEEEB485B93D7F8737BB4010F54BB4B50FDFABABCC177A7ADBD628C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -94,6 +96,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
@@ -371,6 +374,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private ItemMasterService itemMasterService;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -2113,9 +2119,15 @@ public class TraceableConfigurationListService {
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
 
         // no special handling yet.
-        List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.queryTraceableConfigurationList(buList.get(0), buList, qOptions);
+        List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.queryTraceableConfigurationList(buList.get(0), buList, qOptions, maxplus);
         if(tcTempList != null) {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
@@ -2127,6 +2139,11 @@ public class TraceableConfigurationListService {
                     handleSnUpperLevelDTOConfigEffDate(traceableConfigurationItem);
                     tcList.add(traceableConfigurationItem);
                 }
+            }
+            if (!tcList.isEmpty() && max > 0 && tcList.size() > max) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+                tcList.subList(max, tcList.size()).clear();
             }
             response.setTcList(tcList);
         }
@@ -2510,7 +2527,22 @@ public class TraceableConfigurationListService {
     public TcBOMUpperResponseDTO getTraceableBOMUpperList(TcBOMUpperQueryRequestDTO req) {
         TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setSnBOMUpperList(itemDAO.getBOMUpperLevelQueryList(req, businessUnits));
+        int max = 0;
+        int maxplus = 0;
+        if (req.isAllowMaxRecordsLimit()) {
+            GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            max = (int) setup.getMaxRecordCount();
+            if (max > 0) {
+                maxplus = max + 1;
+            }
+        }
+        List<SnBomUpper> snBomUpperList = itemDAO.getBOMUpperLevelQueryList(req, businessUnits, maxplus);
+        if (req.isAllowMaxRecordsLimit() && snBomUpperList != null && max > 0 && snBomUpperList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            snBomUpperList.subList(max, snBomUpperList.size()).clear();
+        }
+        response.setSnBOMUpperList(snBomUpperList);
         return response;
     }
 

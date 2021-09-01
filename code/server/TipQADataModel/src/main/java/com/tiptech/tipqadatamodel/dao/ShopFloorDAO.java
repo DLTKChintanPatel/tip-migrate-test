@@ -1,4 +1,4 @@
-// LINT_TAG 6C26637DBF10C8F8B4ADF407E6AF6FE632B74702506A8E44C34B2123392B3762
+// LINT_TAG 8169187EFA0A631F6728DF31F7CE88FFD42F20A32C6F39266E17F7B315A48307
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,7 +126,7 @@ public class ShopFloorDAO extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
-    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus ) {
+    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus, int limit ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         String busUnit = businessUnitList.get( 0 );
@@ -245,8 +245,10 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
-
         query.setParameterList( "buList", businessUnitList );
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
         }
@@ -376,7 +378,7 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFETraceableItemDTO> getTraceableItemList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+    public List<SFETraceableItemDTO> getTraceableItemList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, int limit ) {
         List<SFETraceableItemDTO> response = new ArrayList<>();
 
         String busUnit = businessUnitList.get( 0 );
@@ -475,6 +477,9 @@ public class ShopFloorDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( projectsql ) ) {
             query.setParameter( "loginId", loginId );
             query.setParameter( "businessUnit", busUnit );
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {

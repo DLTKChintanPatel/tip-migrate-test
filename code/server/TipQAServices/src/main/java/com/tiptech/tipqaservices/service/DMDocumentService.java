@@ -1,4 +1,4 @@
-// LINT_TAG F3EC87FB5261DE06D5D9BC404F77BD5D0AD2F9D46F300EEB8370C8DEAC98D903
+// LINT_TAG 583714FF9721892AE425FECB95F60722DA89762051C585CA91DB7520BB9F5EFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -994,7 +994,7 @@ public class DMDocumentService {
         DmTypeToCatRel dmTypeToCatRels =null;
        
         for(DmTypeToCatRel dmTypeToCatRel:req.getDmTypeToCatRelList()){
-             dmTypeToCatRels = dmTypeDAO.getDmTypeToCatRel(req.getDmTypeCode(), dmTypeToCatRel.getDmCategory());
+             dmTypeToCatRels = dmTypeDAO.getDmTypeToCatRel(req.getDmTypeCode(), dmTypeToCatRel.getDmCategory(), req.getBusinessUnit());
             if (dmTypeToCatRels != null && dmTypeToCatRel.getDmTypeToCatRelPk() == 0) {
              response.setMessage("DUPLICATE_DMCATEGORY_CODE");
              return response;

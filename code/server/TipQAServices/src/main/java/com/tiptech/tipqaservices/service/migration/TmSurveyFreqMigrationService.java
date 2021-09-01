@@ -1,10 +1,11 @@
-// LINT_TAG A895320101D09591975F9509E797222014A09163D04F5B63C6117F75863C4F20
+// LINT_TAG CF2E0779F711E46D972FD2A6988F5FC82F3B15DE0611E4F2EE1EE01CC092F788
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class TmSurveyFreqMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> surveyFreqs, List<String> businessUnitList) {
-        Set<String> newSurveyFreqs = surveyFreqs.stream().filter(surveyFreq -> !exportTracker.getSurveyFreqSet().contains(surveyFreq)).collect(Collectors.toSet());
+        Set<String> newSurveyFreqs = surveyFreqs.stream().filter(surveyFreq -> !exportTracker.getSurveyFreqSet().contains(surveyFreq) && !StringHelper.isNullorEmpty(surveyFreq)).collect(Collectors.toSet());
         if (!newSurveyFreqs.isEmpty()) {
             try {
                 List<TmSurveyFreq> surveyFreqObjList = tmCodeMaintDAO.getTmSurveyFreqList(new ArrayList<>(newSurveyFreqs), businessUnitList);

@@ -1,4 +1,4 @@
-// LINT_TAG 7C9076AFBFA016EC497C766740AD14423C92005904E30F14D0D8F6F953148EC5
+// LINT_TAG B2732D9C48A54E85702FE70C29047F66790B24FC0D0BC80F914A150E8FAC5347
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
@@ -55,6 +55,8 @@ import com.tiptech.tipqaservices.dto.SnTransHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.SnTransHistUpdateDelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElemTransactionsQueryRequestDTO;
 import java.util.Random;
+
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -317,7 +319,9 @@ public class TestInspectController {
         } catch (Exception e) {
             response = new ViewDpmResultsQueryResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -437,7 +441,9 @@ public class TestInspectController {
         } catch (Exception e) {
             response = new InternalCustSerialNumRelQueryResultListResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 30C90188A2CE36C11926E606075E15A5FF5EEAC998791ADEF14DB346116743E9
+// LINT_TAG E3F89DE3C43FCCAF2D115422421EFBE828A9381E3C54259E21386450E0E8E99D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,10 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -39,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.InspectionPlanResponseDTO;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -82,12 +85,21 @@ public class PurchasingDetailService {
     
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
         List<PurchasingDetailListResponseDTO> purchasingDetailList;
         HashSet<String> buList = new HashSet<>();
         List<String> businessUList = new ArrayList<>();
-        
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());   
         buList.addAll(businessUnits);
         
@@ -103,7 +115,7 @@ public class PurchasingDetailService {
         businessUList.addAll(buList);
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), businessUnits);
 
-        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary, businessUList);
+        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary, businessUList, maxplus);
 
         //Filtering with export license
         List<PurchasingDetailListResponseDTO> resultList = new ArrayList<>();
@@ -111,6 +123,12 @@ public class PurchasingDetailService {
             if(!exportLicenseSvc.exportRestricted(poDetail.getPartNumber(), "", Boolean.TRUE)){
                 resultList.add(poDetail);
             }
+        }
+
+        if (max > 0 && resultList.size() > max) {
+            resultList.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            resultList.get(0).setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            resultList.subList(max, resultList.size()).clear();
         }
 
         return resultList;
@@ -283,7 +301,7 @@ public class PurchasingDetailService {
         
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), businessUnits);
         
-        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request.getQueryBuilderRequest(), allowProprietary, businessUnits); 
+        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request.getQueryBuilderRequest(), allowProprietary, businessUnits, 0);
         
         //Filtering with export license
         List<PurchasingDetailListResponseDTO> resultList = new ArrayList<>();
