@@ -1,4 +1,4 @@
-// LINT_TAG 9882554EAAAA99F5F9700F85BBF973887CC74D9BBC968892E1BFA8FB3E66F5B4
+// LINT_TAG AFB3F0A40607B629D0DFC9809AF667455ABDD247DF3471817870D603ACD376D4
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -51,6 +51,7 @@ public class AcIdsDTO {
     private long attachmentGrpSignature;
     private String primarySecGroup;
     private String receiveFmeEmail;
+    private String receiveRskEmail;
     
     //Properties not in AcIds domain
     private String acIdsCommentText;
@@ -383,5 +384,13 @@ public class AcIdsDTO {
 
     public void setReceiveFmeEmail(String receiveFmeEmail) {
         this.receiveFmeEmail = receiveFmeEmail;
+    }
+
+    public String getReceiveRskEmail() {
+        return receiveRskEmail;
+    }
+
+    public void setReceiveRskEmail(String receiveRskEmail) {
+        this.receiveRskEmail = receiveRskEmail;
     }
 }
