@@ -1,4 +1,4 @@
-// LINT_TAG 1695656CA7B9E0839BE9BBCC466B5572378D8E5DD99E30CA45BD85AC14A230D3
+// LINT_TAG C39F84B0E8CFAAC78C4F30BB0D8B7BD7D110FFC98B23113DF1A06AD8A0B98D36
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -261,6 +261,22 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
 
     isEditableBasedOnOpStep() {
         return !this.domain.alwEditRouteInspStepOnly || this.domain.allowedOpMethods.includes(lodash.get(this.domain, "workInstructions.selectedOperationStep.launchExternalType", ""));
+    }
+
+    isSpecificInstructionCreateDisabled() {
+        return this.domain.workInstructions.recordEdited
+                 || this.domain.accessType != 'E'
+                 || (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus != 'W' && this.domain.workInstructions.selectedOperationStep.operationStatus != null && this.domain.workInstructions.selectedOperationStep.operationStatus != 'A'))
+                 || (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T' && this.domain.workInstructions.selectedWo.planApprovalStatus == 'APPROVED'))
+                 || (this.domain.workInstructions.specificInstructionsHeader && (this.domain.workInstructions.specificInstructionsHeader.workOrder && this.domain.workInstructions.specificInstructionsHeader.workOrder != 'N/A' && this.domain.workInstructions.queryType != 'routing'))
+                 || (this.domain.workInstructions.queryType == 'routing' && this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.planNumber !== 0)
+                 || this.hasChangeEventParent()
+                 || !this.isEditableBasedOnHoldStep()
+                 || !this.isEditableBasedOnOpStep();
+    }
+
+    isSpecificInstructionDeleteDisabled() {
+        return this.domain.workInstructions.recordEdited || this.domain.accessType != 'E' || !this.canEditOrDeleteSpecificInstruction() || this.hasChangeEventParent();
     }
 
     concatenateAllSpecificInstructions() {

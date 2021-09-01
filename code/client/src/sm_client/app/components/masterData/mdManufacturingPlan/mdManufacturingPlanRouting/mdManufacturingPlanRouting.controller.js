@@ -1,4 +1,4 @@
-// LINT_TAG E8D8FC31905B3239483FAD132577E1BE52799E058B0DFC49DA61F840A5A43BBC
+// LINT_TAG B19693975B35F3AD6BB04DB28B6214B220E0548AE4990B91BE0BAB6ECD2F6CEE
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -98,16 +98,17 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     getRouteCodeData(routeData) {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         routeData.routeCode,
-            "alternate":         routeData.alternate,
-            "routingSequenceId": routeData.routingSequenceId,
-            "routeRev":          routeData.routeRev,
-            "routeNumber":       routeData.routeNumber,
-            "planNumber":        routeData.planNumber,
-            "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
-            "rStatus":           "A"
+            "businessUnit":           this.userData.businessUnit,
+            "routeCode":              routeData.routeCode,
+            "alternate":              routeData.alternate,
+            "routingSequenceId":      routeData.routingSequenceId,
+            "routeRev":               routeData.routeRev,
+            "routeNumber":            routeData.routeNumber,
+            "planNumber":             routeData.planNumber,
+            "planRevision":           routeData.planRevision,
+            "mrpRouteRev":            routeData.mrpRouteRev,
+            "rStatus":                "A",
+            "launchExternalTypeList": this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null
         };
         return this.dataService.getRoutingData(params)
             .then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG FC5C5E9A13AE61F6A27EEF53A0E43E7D9EAEC6A1F097ED662D03FA45F59D12EB
+// LINT_TAG 3BCB4CB2D2D70620B97DE9A781EA55E234DC5E6CEA72EDC44B33F71BDD0B91F0
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -83,7 +83,14 @@ class RskClosureController extends RiskManagementController {
             if (this.isClosureViewOnly()) {
                 this.setScreenViewOnly();
             }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isClosureViewOnly() {
