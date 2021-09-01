@@ -1210,11 +1210,6 @@
                 <comment>The parameter indicates an NMP value for whether to prevent Task Plan Row Completion when the Re-Evaluation RPN value is Greater Than Specified.</comment>
             </column>
         </property>
-        <property name="specifiedRpn" type="long">
-            <column name="SPECIFIED_RPN" precision="10" scale="0" not-null="true" default="0">
-                <comment>This parameter indicates the Specified RPN for preventing Task Plan Row Completion.</comment>
-            </column>
-        </property>
         <property name="reqAllLinkedCaCls" type="string">
             <column length="1" name="REQ_ALL_LINKED_CA_CLS" not-null="true" default="'F'">
                 <comment>The parameter indicates whether all linked CA's are required to be Closed before completing an RSK Record.</comment>
@@ -1323,6 +1318,11 @@
         <property name="riskPrioritySpecRatio" type="java.lang.Long">
             <column name="RISK_PRIORITY_SPEC_RATIO" precision="10" scale="0">
                 <comment>This parameter indicates the Risk Priority Specific Ratio.</comment>
+            </column>
+        </property>
+        <property name="usingCaTrace" type="string">
+            <column length="1" name="USING_CA_TRACE" not-null="true" default="'F'">
+                <comment>Allow generation of CA documents from within RSK Task Plan.</comment>
             </column>
         </property>
     </class>

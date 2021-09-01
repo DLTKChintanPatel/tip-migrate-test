@@ -2632,7 +2632,8 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtMasterResponseListDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2670,7 +2671,8 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtProcessResponseListDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2702,7 +2704,8 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtRepairResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2872,7 +2875,8 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtAssetinventoryResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

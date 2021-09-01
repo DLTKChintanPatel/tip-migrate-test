@@ -1,4 +1,4 @@
-// LINT_TAG 17112395AADB0E386E43948CB7D2B65DFBD2B6C793D7694CEDA6313257A352F3
+// LINT_TAG C27ACA6BB160E2C9632C0714E3572681978005EA33A49330C5CB62AE1992AB3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2908,7 +2908,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<RiMaintainLocByInspDTO> getRiMaintainLocByInspList(RiMaintainLocByInspListRequestDTO request, List<String> businessUnitList) {
+    public List<RiMaintainLocByInspDTO> getRiMaintainLocByInspList(RiMaintainLocByInspListRequestDTO request, List<String> businessUnitList, int limit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(2048);
 
@@ -3036,6 +3036,9 @@ public class ReceivingDAO extends BaseDAO {
         }
         if(!isNull(request.getRisn())) {
             query.setParameter("risn", request.getRisn());
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
 
         List<Object[]> results = query.list();

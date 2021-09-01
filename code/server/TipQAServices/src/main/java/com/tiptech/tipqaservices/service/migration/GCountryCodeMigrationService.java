@@ -1,10 +1,11 @@
-// LINT_TAG 7471F2CE16284255A99221C21C0A1FF42B5BF9AE47F0014A89F3A3D59F4EE1BB
+// LINT_TAG FCB3E1A711448B887C1B426539AEA6AC1D53F88BCA97EF89EA5006155F9DE1D1
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class GCountryCodeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> countryCodes) {
-        Set<String> newCountryCodes = countryCodes.stream().filter(countryCode -> !exportTracker.getCountryCodeSet().contains(countryCode)).collect(Collectors.toSet());
+        Set<String> newCountryCodes = countryCodes.stream().filter(countryCode -> !exportTracker.getCountryCodeSet().contains(countryCode) && !StringHelper.isNullorEmpty(countryCode)).collect(Collectors.toSet());
         if (!newCountryCodes.isEmpty()) {
             try {
                 List<GCountryCode> gCountryCodeList = countryCodeDAO.getGCountryCodeList(new ArrayList<>(newCountryCodes));

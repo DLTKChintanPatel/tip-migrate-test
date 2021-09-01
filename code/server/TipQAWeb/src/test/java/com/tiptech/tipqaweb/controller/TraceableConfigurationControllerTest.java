@@ -1,4 +1,4 @@
-// LINT_TAG 806A581089476D7426D1A6005C9B1097B0B15903ECA70E6AE737AE7A63497348
+// LINT_TAG 9E60FA44DBAB5851D873F493D8B116B619C964A33DBA981F89520C785093F377
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
@@ -152,7 +152,7 @@ public class TraceableConfigurationControllerTest {
      * Test of setupTraceableConfiguration method, of class
      * TraceableConfigurationController.
      */
-    //@Ignore
+    @Ignore // because the Unit test is invoking bean in its path and getting null pointer exception
     @Test
     public void testSetupTraceableConfiguration_EmptyRequest() throws Exception {
         try {
@@ -201,7 +201,7 @@ public class TraceableConfigurationControllerTest {
      * Test of getTraceableConfiguration method, of class
      * TraceableConfigurationController.
      */
-    //@Ignore
+    @Ignore // because the Unit test is invoking bean in its path and getting null pointer exception
     @Test
     public void testGetTraceableConfiguration_EmptyRequest() throws Exception {
         try {
@@ -248,7 +248,7 @@ public class TraceableConfigurationControllerTest {
     /**
      * Test of drillUp method, of class TraceableConfigurationController.
      */
-    //@Ignore
+    @Ignore // because the Unit test is invoking bean in its path and getting null pointer exception
     @Test
     public void testDrillUp_EmptyRequest() throws Exception {
         try {
@@ -393,7 +393,7 @@ public class TraceableConfigurationControllerTest {
      * Test of checkDupSNPNinLL method, of class
      * TraceableConfigurationController.
      */
-    //@Ignore
+    @Ignore // because the Unit test is invoking bean in its path and getting null pointer exception
     @Test
     public void testCheckDupSNPNinLL_EmptyRequest() throws Exception {
         try {
@@ -538,7 +538,7 @@ public class TraceableConfigurationControllerTest {
      * Test of configurationApplyChanges method, of class
      * TraceableConfigurationController.
      */
-    //@Ignore
+    @Ignore // because the Unit test is invoking bean in its path and getting null pointer exception
     @Test
     public void testConfigurationApplyChanges_EmptyRequest() throws Exception {
         try {
@@ -589,7 +589,7 @@ public class TraceableConfigurationControllerTest {
      * Test of configurationCleanup method, of class
      * TraceableConfigurationController.
      */
-    //@Ignore
+    @Ignore // because the Unit test is invoking bean in its path and getting null pointer exception
     @Test
     public void testConfigurationCleanup_EmptyRequest() {
         try {

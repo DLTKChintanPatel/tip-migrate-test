@@ -1,4 +1,4 @@
-// LINT_TAG 387C351CB034392723EE1072557A200E2420277EA8D626A5BB027E7031F34E37
+// LINT_TAG 1F7759A09143044A7BDAC0D9ED39F3C960F3F7035612859ACB1FC210F45327C9
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GAutoLevelExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -47,7 +48,7 @@ public class GAutoLevelMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> autoLevelList, List<String> businessUnitList) {
-        autoLevelList = autoLevelList.stream().filter(autoLevel -> !exportTracker.getgAutoLevelSet().contains(autoLevel)).collect(Collectors.toSet());
+        autoLevelList = autoLevelList.stream().filter(autoLevel -> !exportTracker.getgAutoLevelSet().contains(autoLevel) && !StringHelper.isNullorEmpty(autoLevel)).collect(Collectors.toSet());
         if (!autoLevelList.isEmpty()) {
             try {
                 Set<String> sampleMethods = new HashSet<>();

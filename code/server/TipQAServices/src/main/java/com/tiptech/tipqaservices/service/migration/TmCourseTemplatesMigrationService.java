@@ -1,4 +1,4 @@
-// LINT_TAG 6F18A5E188AEB91F2BF72534F73141C0B3F8004634F7B6C3841EEC491E74EC08
+// LINT_TAG 88F4F92931F031A0D2A9D49D393D3273947120D3BCBE0ABE3090DFA68FC5CB6F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -61,7 +62,7 @@ public class TmCourseTemplatesMigrationService extends BaseMigrationService {
     TmSurveyFreqMigrationService tmSurveyFreqMigrationService;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> courseTemplates, List<String> businessUnitList) throws SQLException {
-        Set<String> newCourseTemplates = courseTemplates.stream().filter(temp -> !exportTracker.getCourseTemplateSet().contains(temp)).collect(Collectors.toSet());
+        Set<String> newCourseTemplates = courseTemplates.stream().filter(temp -> !exportTracker.getCourseTemplateSet().contains(temp) && !StringHelper.isNullorEmpty(temp)).collect(Collectors.toSet());
         if (!newCourseTemplates.isEmpty()) {
             try {
                 List<TmCourseTemplates> courseTemplateObjList = tmCodeMaintDAO.getTmCourseTemplatesList(new ArrayList<>(newCourseTemplates), businessUnitList);

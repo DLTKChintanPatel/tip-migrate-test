@@ -1,10 +1,11 @@
-// LINT_TAG 7DF98F0F2D336B38B63C87A1747AB13093F6B066EC3D02A72322C1C99193922C
+// LINT_TAG 4B6C19C5308AA1B585B7882B1516D9F5BD8CEF6ED519C7A6665D637417948968
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -44,7 +45,7 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
     
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> toolFamily, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredToolFamily = toolFamily.stream().filter(tool -> !exportTracker.getGtToolFamilySet().contains(tool)).collect(Collectors.toSet());
+        Set<String> filteredToolFamily = toolFamily.stream().filter(tool -> !exportTracker.getGtToolFamilySet().contains(tool) && !StringHelper.isNullorEmpty(tool)).collect(Collectors.toSet());
         if (!filteredToolFamily.isEmpty()) {
             try {
                 List<GtToolFamily> gtToolFamilyList = gtToolFamilyDAO.getGtToolFamilyList(new ArrayList<>(filteredToolFamily), businessUnitList, null);

@@ -1,4 +1,4 @@
-// LINT_TAG A7429871400E1A26D8F823A105399B54C2345579982927156146D9E36976757C
+// LINT_TAG 89A16B50395E83FD7821A183C44EF2AF2577EAD082465B747D7BEF09924F3830
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3020,6 +3020,12 @@ public class InterfaceToTipQaDataService {
                         saveResult = false;
                         ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrderRouteHeader);
                         logger.error(e);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "Saved Work order: " + gWorkOrder.getWorkOrder() +
+                                "; Business Unit: " + gWorkOrder.getBusinessUnit() +
+                                "; Route Rev: " + gWorkOrder.getRouteRev() +
+                                "; Exception: " + e.getMessage(),
+                                logs);
                     }
 
                 stgWorkOrderRouteHeader.setrStatus(saveResult ? "C" : "E");
@@ -6377,12 +6383,10 @@ public class InterfaceToTipQaDataService {
             isCombined = false;
         }
 
-        if (riRecord == null) {
-            previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
+        previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
                     stgReceiver.getHostOrderNumber());
-        }
 
-        if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()))) {
+        if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()) && !previouslyCombined )) {
 
             if (isNull(riRecord)) {
                 riRecord = new RiRecord();

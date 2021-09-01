@@ -1,10 +1,11 @@
-// LINT_TAG FE29B9F6ED97245C2D32745983A69F1D2186202384CE7FF4B897A25861B5572F
+// LINT_TAG 8D6587AA26ACDB0B62205597908A66553AC596D2ED180965DF09F4CBEB99CEE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class GDispCodesMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> dispCodes, List<String> businessUnitList) {
-        Set<String> newDispCodes = dispCodes.stream().filter(dispCode -> !exportTracker.getDispCodeSet().contains(dispCode)).collect(Collectors.toSet());
+        Set<String> newDispCodes = dispCodes.stream().filter(dispCode -> !exportTracker.getDispCodeSet().contains(dispCode) && !StringHelper.isNullorEmpty(dispCode)).collect(Collectors.toSet());
         if (!newDispCodes.isEmpty()) {
             try {
                 List<GDispCodes> dispCodeObjList = dispositionCodesDAO.getGDispCodesList(new ArrayList<>(newDispCodes), businessUnitList);

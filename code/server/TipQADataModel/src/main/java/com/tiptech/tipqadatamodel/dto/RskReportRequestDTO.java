@@ -1,4 +1,4 @@
-// LINT_TAG 3E8D1B8BD2C4AEA602A5C622E88B6CA7857661F323DDAA5BE1262B841EEE7FE1
+// LINT_TAG 6543794B989560ECA7A62C12A3B552BCE46A853205D9067FE82852060724E57B
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -8,6 +8,7 @@ public class RskReportRequestDTO extends BaseRequestDTO{
     private long rsksn;
     private List<Long> rsksnList;
     private String reportType;
+    private String reportBusinessUnit;
     private String reportOption;
     private boolean printRelatedAttachments;
     private boolean headerImage;
@@ -35,6 +36,14 @@ public class RskReportRequestDTO extends BaseRequestDTO{
 
     public void setReportType(String reportType) {
         this.reportType = reportType;
+    }
+
+    public String getReportBusinessUnit() {
+        return reportBusinessUnit;
+    }
+
+    public void setReportBusinessUnit(String reportBusinessUnit) {
+        this.reportBusinessUnit = reportBusinessUnit;
     }
 
     public String getReportOption() {

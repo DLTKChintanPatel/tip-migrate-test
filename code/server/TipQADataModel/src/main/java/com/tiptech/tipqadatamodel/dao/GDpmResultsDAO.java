@@ -1,4 +1,4 @@
-// LINT_TAG 9D1A2DD35A165BE9393DE682A6CF47D68E269AE1EFF6B22A9060F6C39116F384
+// LINT_TAG F9F704923E0B1E37A51F63F4DD0D2A6BAF55FD7921DBE694273AE4125AFABBCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GDpmResultsDAO extends BaseDAO{
 
-     public ViewDpmResultsQueryResponseDTO getDpmResultList(List<String> businessUnitList, String partNumber, String partGroup, String operationCode, Long opportunities, Long defectsm, Long onePointDpm, Long threePointDpm, Date dateCalculatedFrom, Date dateCalculatedTo, String appliesToAll, String appliesToIp, String appliesToSn, String activateProjAccs, String loginId, String businessUnit){
+     public ViewDpmResultsQueryResponseDTO getDpmResultList(List<String> businessUnitList, String partNumber, String partGroup, String operationCode, Long opportunities, Long defectsm, Long onePointDpm, Long threePointDpm, Date dateCalculatedFrom, Date dateCalculatedTo, String appliesToAll, String appliesToIp, String appliesToSn, String activateProjAccs, String loginId, String businessUnit, int limit) {
         ViewDpmResultsQueryResponseDTO response = new ViewDpmResultsQueryResponseDTO();
         List<String> appliesTo = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -135,6 +135,9 @@ public class GDpmResultsDAO extends BaseDAO{
         }
         if(dateCalculatedTo != null){
             query.setParameter( "dateCalculatedTo", dateCalculatedTo);
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         List<Object[]> resultList = query.list();

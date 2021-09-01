@@ -1,4 +1,4 @@
-// LINT_TAG 8D0ECC583154125DEDE5A9A3B4C2AF9F3977540A9C07707EB219252B9D4F854A
+// LINT_TAG FDA6FF2AB5A445819AA9CE39483F1D943C8FD3169D6B327EA47122818DC74123
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3500,7 +3500,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req, List<String> businessUnitList){
+    public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req, List<String> businessUnitList, int limit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION, \n " +
@@ -3550,6 +3550,9 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("rStatus", "I");
         }else{
             query.setParameter("rStatus", "A");
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         List<Object[]> queryResult = query.list();

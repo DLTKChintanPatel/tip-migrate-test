@@ -1,10 +1,11 @@
-// LINT_TAG 746963666D23E2B7D0A34680F19D26C2FA5EE1DF28E0C691FF2B98F74F75092E
+// LINT_TAG C840CF8C86F0FC4C8DDF76BEA7DE2C681E290E2D82ABE1EFFD901F32D138DD37
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -52,7 +53,7 @@ public class NcTaskCodeMigrationService extends BaseMigrationService {
     GInspSkillLevelMigrationService gInspSkillLevelMigrationService;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> taskCodes, List<String> businessUnitList) throws SQLException {
-        Set<String> newTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getNcTaskCodeSet().contains(taskCode)).collect(Collectors.toSet());
+        Set<String> newTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getNcTaskCodeSet().contains(taskCode) && !StringHelper.isNullorEmpty(taskCode)).collect(Collectors.toSet());
         if (!newTaskCodes.isEmpty()) {
             try {
                 Set<String> skillLevels = new HashSet<>();
