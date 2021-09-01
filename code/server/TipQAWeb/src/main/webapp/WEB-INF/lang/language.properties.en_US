@@ -10937,3 +10937,7 @@ RISK = Risk
 POTENTIAL_AREA_OF_IMPACT = Potential Area of Impact
 BY_RSK_TYPE=By RSK Type
 RSK_PLANNING_TRACKING=Risk Management Tracking
+PRINT_CURRENTLY_SELECTED_RSK_RECORD = Print Currently Selected RSK Record
+PRINT_LIST_OF_ALL_RSK_RECORDS_IN_CURRENT_QUERY = Print List of all RSK Records in Current Query
+PRINT_ALL_RSK_RECORDS_IN_CURRENT_QUERY = Print all RSK Records in Current Query
+PRINT_SELECTED_RSK_RECORDS = Print selected RSK Records
