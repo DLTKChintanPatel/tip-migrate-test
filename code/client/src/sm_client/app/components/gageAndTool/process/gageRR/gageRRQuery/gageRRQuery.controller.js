@@ -1,4 +1,4 @@
-// LINT_TAG BD5522AA3BB8AEC2D4EC555F5E367451ED9926809C8BB01300B9530969C14A3B
+// LINT_TAG CD5676B45D3E1A51385C2FFA93ACFF07BB45BF1058F513D358A853FF7ED83AFC
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -79,7 +79,7 @@ class GageRRQueryController extends GageRRController {
         let self = this;
         this.gageRRQueryService.getGageRrQueryResult(params).then(data =>{
             $log.info("getGageRrQueryResult: ", data);
-            if (data.message) {
+            if (data.message && !self.isMessageTypeInfo(data.message, data.messageType, self.dialogBoxService)) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.dialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

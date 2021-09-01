@@ -1,4 +1,4 @@
-// LINT_TAG 510EA1B4A83F4C0D36971B0D054E83E224C75997FB453F43C68BDFD667234401
+// LINT_TAG 42F32F24BF2061431134F37AA043F7E8467D544AC88154019E354E4C643683B4
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -8,7 +8,7 @@ import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindF
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 
 class SupplierRecoveryController extends SupplierManagementController {
-    constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+    constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super('supplierRecovery', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.domain = suppliermanagementdomain;
         this.supplierMasterDomain = suppliermasterdomain;
@@ -16,6 +16,7 @@ class SupplierRecoveryController extends SupplierManagementController {
         this.dataService = dataService;
         this.parent = SupplierManagementController;
         this.supplierRecoveryService = supplierRecoveryService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.supplier = "";
         this.canumber = "";
@@ -271,15 +272,16 @@ class SupplierRecoveryController extends SupplierManagementController {
         this.supplierRecoveryService.getSQMData(params)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
+                if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                     this.$state.go('error', { "data": data.message });
+                } else {
+                    this.sqmData = data.supplierRecovery;
+                    this.originalGridData = data.supplierRecovery;
+                    this.currentRecordIndex = -1;
+                    this.currentSelectedRecord = null;
+                    this.gridSettings = {};
+                    this.activate();
                 }
-                this.sqmData = data.supplierRecovery;
-                this.originalGridData = data.supplierRecovery;
-                this.currentRecordIndex = -1;
-                this.currentSelectedRecord = null;
-                this.gridSettings = {};
-                this.activate();
             });
     }
 

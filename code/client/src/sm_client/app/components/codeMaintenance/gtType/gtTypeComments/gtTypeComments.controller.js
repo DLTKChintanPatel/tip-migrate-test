@@ -1,7 +1,8 @@
-// LINT_TAG 8F7182D04109E346397B275FCC094CC27CFE37AF3A2EDFABE0C8DB6BAC2FED45
+// LINT_TAG 660CB2D61148AAEAE7AE6D2464291423E9024EFA4CEBC99FA8DB916990150563
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class gtTypeCommentsController extends gtTypeController {
     constructor(gtTypeCommentsService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -16,6 +17,7 @@ class gtTypeCommentsController extends gtTypeController {
         this.manageScreenAccess();
         this.initAttachmentBars();
         this.loadCommentData(this.domain.gtType);
+        this.hasSavedAttachmentBars = false;
         let self = this;
 
         $scope.$on( 'LANGUAGE_READY', function () {
@@ -65,6 +67,7 @@ class gtTypeCommentsController extends gtTypeController {
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
+        this.domain.allAttachmentBarSettings = [ this.commentAttachmentSetting ];
     }
 
     loadCommentData (gtType) {
@@ -112,6 +115,14 @@ class gtTypeCommentsController extends gtTypeController {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#commentWarningMess' ).modal( 'show' );
+                } else if (!this.hasSavedAttachmentBars) {
+                    event.preventDefault();
+                    let goingToState = super.getGoingToState();
+                    let goingToStateParams = super.getGoingToStateParams();
+                    saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        this.hasSavedAttachmentBars = true;
+                        this.$state.go(goingToState, goingToStateParams);
+                    });
                 }
                 doLogout = false;
 

@@ -1,4 +1,4 @@
-// LINT_TAG D708352F5E9D8F5CFC0D999A7CDFAF440DAFE480B55F2D6CC8913B3E9AE5B2C8
+// LINT_TAG CE911E726C629D84D85314CCF48F8C3F633A55623407B6B0C8ED1FC1F6922CA0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -981,7 +981,7 @@ class NcIdentificationController extends NonconformanceController {
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
         };
-
+        this.isNcUpdating = data.isNcUpdating;
         return this.ncIdentificationService.getNcRecord(reqParams)
             .then(ncData => {
                 $log.info("getNcRecord: ", ncData);
@@ -1187,6 +1187,17 @@ class NcIdentificationController extends NonconformanceController {
             self.lookUpUIElementById.ncLotQty.drawRedBorder = true;
             self.warningMessage = self.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
             self.focusId = 'ncQtyNc';
+            angular.element('#warningMessNcIdent').modal('show');
+            defer.resolve(false);
+        } else {
+            self.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
+        }
+
+        if (self.ncRecord.ncQtyInsp > self.ncRecord.ncLotQty) {
+            self.lookUpUIElementById.ncQtyInsp.drawRedBorder = true;
+            self.lookUpUIElementById.ncLotQty.drawRedBorder = true;
+            self.warningMessage = self.vari[0].INSP_QTY_GREATER_THAN_LOT_QTY;
+            self.focusId = 'ncQtyInsp';
             angular.element('#warningMessNcIdent').modal('show');
             defer.resolve(false);
         } else {

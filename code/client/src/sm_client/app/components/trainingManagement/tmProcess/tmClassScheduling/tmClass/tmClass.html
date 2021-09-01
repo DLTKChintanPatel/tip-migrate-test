@@ -14,7 +14,7 @@
                     <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.courseDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2">
-                    <button class="btn btn-primary form-control" style="margin-top: 19px;" ng-click="vm.clearData()" ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit) || !vm.record.courseId || (vm.record.courseId && vm.record.courseId == null)">{{vm.vari[0].CLEAR}}</button>
+                    <button class="btn btn-primary form-control" style="margin-top: 19px;" ng-click="vm.clearData()" ng-disabled="vm.isScreenReadOnly() || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit) || !vm.record.courseId || (vm.record.courseId && vm.record.courseId == null)">{{vm.vari[0].CLEAR}}</button>
                 </div>
             </fieldset>
         </div>

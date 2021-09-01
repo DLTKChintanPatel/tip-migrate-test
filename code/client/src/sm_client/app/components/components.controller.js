@@ -1,4 +1,4 @@
-// LINT_TAG 8B4D525095BA311105BA8B31455004249309EF5BE13BBEF3CC8FD93193E0302F
+// LINT_TAG E631A16AF5CF17BAE1E956C18B3B0B87AF4685A8B99549C8D97A4E1F7092A6BF
 /**
  * Base controller class
  */
@@ -2881,6 +2881,14 @@ class ComponentController {
             record[fromField] = new Date();
             record[fromField] = !this.isNullOrEmpty(record[toField]) && record[toField] < record[fromField] ? record[toField] : record[fromField];
         }
+    }
+
+    isMessageTypeInfo(message, messageType, messageDialogBoxService) {
+        if (messageType == "INFO") {
+            messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 }
 

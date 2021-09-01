@@ -1,4 +1,4 @@
-// LINT_TAG B2E548B0E1DF5382F576C6C1D38F3ED2C505AA50AFD5528F894F4AA327D108A4
+// LINT_TAG 4DF8DA025811BC66001A9F027E0D2664B7F3FBF9E3B8198930D2B40123D84F75
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9794,6 +9794,14 @@ class DataService {
 
     saveCustomElementDataForFme(params) {
         return this.doPut('fme/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/saveData', params);
     }
 
     getSecGrpToFmeTypeRelList(params) {

@@ -1,10 +1,11 @@
-// LINT_TAG 8DB029398BB630E4166B954122DCA09559D458736013FEF35CD0DDD557681CE8
+// LINT_TAG AA057D8ECA5545D87EDA44737572FE28513CB6196A08FD8373C5F32ED483ADB6
 'use strict';
 
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import AdvProductQualityController from '../advProductQuality.controller';
 
 class ApqApprovalsController extends AdvProductQualityController {
@@ -223,26 +224,30 @@ class ApqApprovalsController extends AdvProductQualityController {
     }
 
     saveCommentsAndAttach() {
-        if (this.updateCommentsAttachSettings.attachGrpAppr != this.previousAttachmentGrp || this.apqData.descriptionText != this.previousDescriptionText) {
-            let params = {
-                "apqsn":        this.apqRecord.apqsn,
-                "commentsText": this.apqData.descriptionText != this.previousDescriptionText ? this.apqData.descriptionText : null,
-                "commentsMtsn": this.apqRecord.approvalMtsn,
-                "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp : null,
-                "businessUnit": this.apqRecord.businessUnit,
-            };
-            this.apqApprovalsService.updateApqApprovalCommentsAndAttach(params).then(data => {
-                this.setApqRecordAndHeader(data.apqRecord);
-                this.unlockApq(this.apqRecord.apqsn);
-                this.commentsAttachSettings.attachmentGrp = this.apqRecord.attachGrpAppr;
-                angular.element('#approvalCommentsModal').modal('hide');
-            });
-        }
+        saveAttachmentBars([ this.updateCommentsAttachSettings ]).then(() => {
+            if (this.updateCommentsAttachSettings.attachGrpAppr != this.previousAttachmentGrp || this.apqData.descriptionText != this.previousDescriptionText) {
+                let params = {
+                    "apqsn":        this.apqRecord.apqsn,
+                    "commentsText": this.apqData.descriptionText != this.previousDescriptionText ? this.apqData.descriptionText : null,
+                    "commentsMtsn": this.apqRecord.approvalMtsn,
+                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp : null,
+                    "businessUnit": this.apqRecord.businessUnit,
+                };
+                this.apqApprovalsService.updateApqApprovalCommentsAndAttach(params).then(data => {
+                    this.setApqRecordAndHeader(data.apqRecord);
+                    this.unlockApq(this.apqRecord.apqsn);
+                    this.commentsAttachSettings.attachmentGrp = this.apqRecord.attachGrpAppr;
+                    angular.element('#approvalCommentsModal').modal('hide');
+                });
+            }
+        });
     }
 
     clearCommentsAndAttach() {
-        this.apqData.descriptionText = this.previousDescriptionText;
-        this.unlockApq(this.apqRecord.apqsn);
+        cancelAttachmentBars([ this.updateCommentsAttachSettings ]).then(() => {
+            this.apqData.descriptionText = this.previousDescriptionText;
+            this.unlockApq(this.apqRecord.apqsn);
+        });
     }
 
     getReassignTo() {

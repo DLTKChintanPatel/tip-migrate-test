@@ -1,4 +1,4 @@
-// LINT_TAG F9868C8BD2BBA5AF94BE4423B29F5D2D055765FE13E4A60E07A0628FF3A933C1
+// LINT_TAG 53A6D4C5DBCDBE1BF4DEDE444D8A571CCB9D00737A9B06520E3216A9D5D6A61F
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -50,7 +50,8 @@ class TraceableBOMQueryController extends TraceableBOMController {
     performQuery() {
         let params = {
             ...this.domain.query,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit":         this.userData.businessUnit,
+            "allowMaxRecordsLimit": true
         };
 
         params.ulDateRevised = this.dateToFrmtDate(this.domain.query.ulDateRevised);
@@ -58,7 +59,7 @@ class TraceableBOMQueryController extends TraceableBOMController {
         this.transformTraceCodeStates(params);
 
         return this.traceableBOMQueryService.getTraceableBOMList(params).then(data => {
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
                 angular.element('#traceableBOMQueryWarningMessage').modal('show');
             } else {
