@@ -1,4 +1,4 @@
-// LINT_TAG 5D51AEE4CC1A9CFE1C3FC41588EF2655551A1B0FE50E613B13FE6F1533E98AB7
+// LINT_TAG 731B31E1D6EB05219DD82FC71908B44478F853C72153E8C47F46A9308322D185
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2047,7 +2047,7 @@ class IpInspectInspectController extends IpInspectController {
                                 milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
                             } else {
                                 milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
-                            }    
+                            }
                         }
                         if (result.passedCritList && result.passedCritList.length > 0) {
                             if (milStd1916Message.length > 0) {

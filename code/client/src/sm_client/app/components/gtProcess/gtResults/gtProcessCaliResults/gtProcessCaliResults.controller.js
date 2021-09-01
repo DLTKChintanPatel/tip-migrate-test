@@ -1,4 +1,4 @@
-// LINT_TAG 408980EDD38495ACD6D0BC40CA292F70EB4A889187C4C4140C1677082FE46F99
+// LINT_TAG 474FDC13A54F15A24CF8032D1B8D35AFC50105D294373076E192138845D46B61
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -269,6 +269,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "helpdoc_key":         "INSPECTORS_REMARKS"
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
+        this.domain.allAttachmentBarSettings = [ this.inspectorsRemarksSettings ];
     }
 
     loadResultRemarks() {

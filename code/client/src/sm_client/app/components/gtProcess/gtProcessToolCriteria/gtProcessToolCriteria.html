@@ -221,7 +221,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" >{{vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.insertCriteriaCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" >{{vm.vari[0].CANCEL }}</div></button>
                 <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription && !vm.updateBlankCriteria" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
             </div>
         </div>

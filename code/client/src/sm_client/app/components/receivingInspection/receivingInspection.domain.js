@@ -1,4 +1,4 @@
-// LINT_TAG 5E1DBC6CC988041683D1403E8A4853CA322AFFA5E91300D2D0FFDF27ACA2A5AB
+// LINT_TAG 229EACECCBF75A0451B3B7AE0A8E59B5BE093CDD06499738750DABC11A727025
 'use strict';
 import $log from 'hlog';
 
@@ -111,7 +111,11 @@ class ReceivingInspectionDomain {
         this.isIdentificationTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.savedDataConfirmMsgs = [];
-        this.modifiedRiIdentRec = angular.copy(this.riIdentRec);
+        if (this.modifiedRiIdentRec) {
+            angular.merge(this.modifiedRiIdentRec, angular.copy(this.riIdentRec));
+        } else {
+            this.modifiedRiIdentRec = angular.copy(this.riIdentRec);
+        }
     }
 
     clearCriteriaTab() {

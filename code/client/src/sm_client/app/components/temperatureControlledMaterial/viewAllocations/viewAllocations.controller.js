@@ -1,11 +1,11 @@
-// LINT_TAG 4CC9BF6AC2A0400C4A28CA404C3A0D23B2A7DE341586C5F55C613C863CABD541
+// LINT_TAG FF9802785BE5BFB34AA3904C44C5FB0E6036E48A7BA49B6CB1E26B25A3C48F6
 'use strict';
 import $log from 'hlog';
 import JsBarcode from 'jsbarcode';
 import ComponentController from './../../components.controller';
 
 class ViewAllocationsController extends ComponentController {
-    constructor ( name, dataService, viewAllocationsDomain, viewAllocationsService, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, viewAllocationsDomain, viewAllocationsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = viewAllocationsDomain;
         this.Scope = $scope.vm;
@@ -13,6 +13,7 @@ class ViewAllocationsController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.viewAllocationsService = viewAllocationsService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
         if ( !this.vari ) {

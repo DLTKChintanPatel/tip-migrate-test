@@ -1,4 +1,4 @@
-// LINT_TAG 8AE3AED8F1D21B9B082FC2ED66461596896E8D0AE38C23015A0819EC1A7D6EDF
+// LINT_TAG A1C84BE96F6AA297445AD8C24A8DC9DE285359DD3CBF39A40D5BD5F7D5247BC8
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1138,15 +1138,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         let customElementDataDTO = [];
         if (this.customElementInstData) {
             for (var key1 in this.customElementInstData) {
-                if (key1.includes('ev2') && !this.customElementInstData[key1.replace('ev2', '')]) {
+                if (key1.includes('ev2') && (!this.customElementInstData[key1.replace('ev2', '')] && this.customElementInstData[key1.replace('ev2', '')] != 0)) {
                     let newKey = key1.replace('ev2', '');
                     this.customElementInstData[newKey] = "";
                 }
-                if (key1.includes('ev3') && !this.customElementInstData[key1.replace('ev3', '')]) {
+                if (key1.includes('ev3') && (!this.customElementInstData[key1.replace('ev3', '')] && this.customElementInstData[key1.replace('ev3', '')] != 0)) {
                     let newKey = key1.replace('ev3', '');
                     this.customElementInstData[newKey] = "";
                 }
-                if (key1.includes('oven') && !this.customElementInstData[key1.replace('oven', '')]) {
+                if (key1.includes('oven') && (!this.customElementInstData[key1.replace('oven', '')] && this.customElementInstData[key1.replace('oven', '')] != 0)) {
                     let newKey = key1.replace('oven', '');
                     this.customElementInstData[newKey] = "";
                 }
@@ -2159,15 +2159,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         // this.groupNoToAssetVal = [];
         if (this.customElementInstData) {
             for (var key1 in this.customElementInstData) {
-                if (key1.includes('ev2') && !this.customElementInstData[key1.replace('ev2', '')]) {
+                if (key1.includes('ev2') && (!this.customElementInstData[key1.replace('ev2', '')] && this.customElementInstData[key1.replace('ev2', '')] != 0)) {
                     let newKey = key1.replace('ev2', '');
                     this.customElementInstData[newKey] = "";
                 }
-                if (key1.includes('ev3') && !this.customElementInstData[key1.replace('ev3', '')]) {
+                if (key1.includes('ev3') && (!this.customElementInstData[key1.replace('ev3', '')] && this.customElementInstData[key1.replace('ev3', '')] != 0)) {
                     let newKey = key1.replace('ev3', '');
                     this.customElementInstData[newKey] = "";
                 }
-                if (key1.includes('oven') && !this.customElementInstData[key1.replace('oven', '')]) {
+                if (key1.includes('oven') && (!this.customElementInstData[key1.replace('oven', '')] && this.customElementInstData[key1.replace('oven', '')] != 0)) {
                     let newKey = key1.replace('oven', '');
                     this.customElementInstData[newKey] = "";
                 }

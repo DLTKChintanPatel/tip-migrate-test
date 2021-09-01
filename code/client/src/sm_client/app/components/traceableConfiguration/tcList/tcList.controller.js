@@ -1,4 +1,4 @@
-// LINT_TAG 8692EC41528B6C12ED25CE61AD515DE9F8B9078836DF115CD897FD3968C04B84
+// LINT_TAG 8614711508411D88B0D7A946781AEF87095B7DF5C52AECED271053737DF0651
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -397,7 +397,7 @@ class TcListController extends TraceableConfigurationController {
             if (params) {
                 this.tcListService.queryTraceableList(params).then(data => {
                     let message = data.message;
-                    if (message) {
+                    if (message && !this.isMessageTypeInfo(message, data.messageType, this.messageDialogBoxService)) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element('#warningMessageTcList').modal('show');
                     } else {
@@ -873,11 +873,11 @@ class TcListController extends TraceableConfigurationController {
             case "stateChange":
                 this.goingToStateWithoutSaving = super.getGoingToState();
                 this.goingToStateParam = super.getGoingToStateParams();
-                if (event && this.domain.isShopFloorTc && 
-                !this.alreadyWarnedForClockOn && 
+                if (event && this.domain.isShopFloorTc &&
+                !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                        this.alreadyWarnedForClockOn = true
+                        this.alreadyWarnedForClockOn = true;
                         if ( result.clockedOn ) {
                             this.getClockState();
                         }

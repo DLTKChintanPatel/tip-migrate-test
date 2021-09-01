@@ -1,9 +1,10 @@
-// LINT_TAG B441B1A62F2EAD21291B3D9A63A5069D1A9EF0DED9C6BAC976845ECA7973B7D6
+// LINT_TAG 2D05FFE07111A8D34BE8D5EC96B48E2925C1DE9320F6D32385EAA5C12D603A35
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class gtInactiveToolsController extends CodeMaintenanceController {
     constructor(gtInactiveToolsService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -49,22 +50,10 @@ class gtInactiveToolsController extends CodeMaintenanceController {
     }
 
     downloadReport () {
-        var params = this.prepParamsForReport();
-        if (params) {
-            this.dataService.printInactiveTools(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-                this.domain.downloadReportScope = undefined;
-                angular.element('#downloadCommentsModel').modal('hide');
-            });
-        }
+        let params = this.prepParamsForReport();
+        this.domain.downloadReportScope = undefined;
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'gt/gtInactiveTools', params);
     }
 
     prepParamsForReport () {

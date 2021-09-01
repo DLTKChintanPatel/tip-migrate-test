@@ -1,4 +1,4 @@
-// LINT_TAG 5DCF5B8D14BC6A5A21961A6F58084CB2A82C79D9B72D3481DB53CC942DABF229
+// LINT_TAG C8E79A30B788556A7662B35926D864110DC1B96454FF8B4D5F1128F3D6463036
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -34,8 +34,8 @@ class CharManagementQueryController extends CharManagementController {
         };
 
         this.charManagementQueryService.queryCharManagement(params).then(data => {
-            if (data.message) {
-                self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.charManagementList ? data.charManagementList : [];
                 this.navigateToList();
