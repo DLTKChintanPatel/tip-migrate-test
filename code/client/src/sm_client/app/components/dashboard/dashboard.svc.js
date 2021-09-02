@@ -1,4 +1,4 @@
-// LINT_TAG AF6215BD14445B43641655F6B6A04B09E39560BEF429D7848D46D5E5313D567E
+// LINT_TAG F84BA2E2041EA449EB5DFC65C1A78FF455D511023E803602C161029DAED68CC4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -308,18 +308,19 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    77,
+                                            "columnValue":    144,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    81,
-                                            "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    297,
-                                            "operationValue": "5"
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -351,19 +352,18 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    144,
+                                            "columnValue":    77,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    497,
-                                            "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "columnValue":    81,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    497,
-                                            "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "columnValue":    297,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -753,26 +753,25 @@ class DashboardService {
                                 let params = {
                                     "queryType": "APQ"
                                 };
-                                // let cond = {
-                                //     "relation":   "AND",
-                                //     "conditions": [
-                                //         {
-                                //             "columnValue":    950,
-                                //             "operationValue": "31",
-                                //             "criteriaValue":  [ options.data.loginid ]
-                                //         },
-                                //         {
-                                //             "columnValue":    910,
-                                //             "operationValue": "20",
-                                //             "criteriaValue":  [ "VD" ]
-                                //         },
-                                //         {
-                                //             "columnValue":    910,
-                                //             "operationValue": "20",
-                                //             "criteriaValue":  [ "CLS" ]
-                                //         }
-                                //     ]
-                                // };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1255,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    910,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    945,
+                                            "operationValue": "5"
+                                        }
+                                    ]
+                                };
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
                                 params.menuAccessMap = 'APQfrmApqProcess1075';
@@ -1153,18 +1152,19 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    958,
+                                            "columnValue":    652,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
                                         {
                                             "columnValue":    440,
-                                            "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    508,
-                                            "operationValue": "5"
+                                            "columnValue":    440,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1196,19 +1196,18 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    652,
+                                            "columnValue":    958,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
                                         {
                                             "columnValue":    440,
-                                            "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    440,
-                                            "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "columnValue":    508,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -1488,22 +1487,22 @@ class DashboardService {
                                 };
                                 let cond = {
                                     "relation": "AND",
-                                    // "conditions": [
-                                    //     {
-                                    //         "columnValue":    422,
-                                    //         "operationValue": "1",
-                                    //         "criteriaValue":  [ options.data.approvalGroup ]
-                                    //     },
-                                    //     {
-                                    //         "columnValue":    424,
-                                    //         "operationValue": "1",
-                                    //         "criteriaValue":  [ "WA" ]
-                                    //     },
-                                    //     {
-                                    //         "columnValue":    425,
-                                    //         "operationValue": "5"
-                                    //     }
-                                    // ]
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1255,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    910,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    945,
+                                            "operationValue": "5"
+                                        }
+                                    ]
                                 };
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
