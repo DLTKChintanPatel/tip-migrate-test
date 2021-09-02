@@ -1,4 +1,4 @@
-// LINT_TAG 965F1640157292C7BD7AC5434EC70D475ED750362F7988AF650DBE8CF1C16D61
+// LINT_TAG 49EC319426F2E446EF8A72F32D71FDD8E7D349104D26479F0B8986F4D17E2973
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -263,8 +263,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         && (record.workOrder == header.workOrder))
         && (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && self.domain.canEditCurrentOperationStep)
         && (self.domain.workInstructions.selectedWo && (self.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || self.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
-        ) && this.isEditableBasedOnHoldStep()
-        && this.isEditableBasedOnOpStep();
+        ) && self.isEditableBasedOnHoldStep()
+        && self.isEditableBasedOnOpStep();
     }
 
     saveTimeLapseEventChanges (operationTimeLapseDataList) {

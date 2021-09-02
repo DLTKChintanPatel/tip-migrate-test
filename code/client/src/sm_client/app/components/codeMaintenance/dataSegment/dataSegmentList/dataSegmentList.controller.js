@@ -1,4 +1,4 @@
-// LINT_TAG 1919DFA9F77E31450C0EE8A6D74A4E1CE41B1A6BE25F0DCBA2DCB88D58E59E46
+// LINT_TAG 4283EBF673F36CD1DAD0D14D2EB088831F6E167F1777F026B354CEC91482A0B
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -19,7 +19,7 @@ class DataSegmentListController extends DataSegmentController {
         this.dataSegmentGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = false;
-        this.domain.deleteDisable = true;
+        this.domain.deleteDisable = false;
         this.domain.saveDataDisable = true;
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();

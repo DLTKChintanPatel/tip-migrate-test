@@ -1,4 +1,4 @@
-// LINT_TAG E835BD25DB80923973B2D0300C92839DEA7B7810DE4A9D253471627BAED8A186
+// LINT_TAG 1EC85E3D2F478C7F808CED02966D9CA7877CC5F7CDB59C93F0DA18B14E5C889D
 'use strict';
 import $log from 'hlog';
 
@@ -54,8 +54,6 @@ class RskTrackingReportController extends RskReportsController {
             this.record.rskType = angular.copy(this.rskTypes);
             this.includeExcludeInactiveRskTypes();
         });
-
-        this.getRiskAssessmentLevelList();
 
         this.rskStatuses = [
             { "value": 'NEW', "text": this.vari[0].RSK_NEW_MULTI_SELECT },
@@ -138,7 +136,7 @@ class RskTrackingReportController extends RskReportsController {
         }
 
         let upperCaseFields = [
-            "partBuyer", "planner", "partNumber", "modelNumber", "customer", "supplierNumber", "siteCode", "poNumber", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "rskDrawNum", "riskAssessmentLevel"
+            "partBuyer", "planner", "partNumber", "modelNumber", "customer", "supplierNumber", "siteCode", "poNumber", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "rskDrawNum"
         ];
 
         let dateFields = [
@@ -167,7 +165,7 @@ class RskTrackingReportController extends RskReportsController {
 
     resetFields() {
         let nullableFields = [
-            "rskType", "partBuyer", "planner", "partNumber", "modelNumber", "whoModified", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "riskAssessmentLevel", "rskDrawNum"
+            "rskType", "partBuyer", "planner", "partNumber", "modelNumber", "whoModified", "customer", "supplierNumber", "siteCode", "poNumber", "dateCreatedFrom", "dateCreatedTo", "dateDueFrom", "dateDueTo", "partCriticalityCode", "commRefNum", "productGroup", "programCode", "salesOrder", "project", "contract", "poLine", "rskDrawNum"
         ];
 
         nullableFields.forEach(fieldName => {
@@ -211,29 +209,6 @@ class RskTrackingReportController extends RskReportsController {
                 }
             } else {
                 this.record.siteCode = "";
-            }
-        });
-    }
-
-    getRiskAssessmentLevelList() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "RStatus":      "A"
-        };
-        this.rskTrackingReportService.getRiskAssessmentLevelList(params).then(data => {
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.riskAssessmentLevelList && data.riskAssessmentLevelList.length > 0) {
-                    this.riskAssessmentLevelList = [ "" ];
-                    data.riskAssessmentLevelList.forEach(element => {
-                        this.riskAssessmentLevelList.push(element.riskAssessmentLevel);
-                    });
-                    this.record.riskAssessmentLevel = this.riskAssessmentLevelList[0];
-                } else {
-                    this.riskAssessmentLevelList = [];
-                }
             }
         });
     }

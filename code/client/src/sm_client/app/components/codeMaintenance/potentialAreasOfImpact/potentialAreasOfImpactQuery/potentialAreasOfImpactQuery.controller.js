@@ -1,4 +1,4 @@
-// LINT_TAG 97A25E598A78E9FDBEE239C85130F4BC2E9345965775F82E7C669A90734CBE4E
+// LINT_TAG 43DB8B6669B9C3A3A9D59858F6A2916E98E122C9648486E65D3FE9D4E0B52E59
 'use strict';
 import $log from 'hlog';
 import PotentialAreasOfImpactController from '../potentialAreasOfImpact.controller';
@@ -30,7 +30,7 @@ class PotentialAreasOfImpactQueryController extends PotentialAreasOfImpactContro
 
     initializeVariables() {
         this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
     }
 

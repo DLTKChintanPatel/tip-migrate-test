@@ -1,4 +1,4 @@
-// LINT_TAG E2FD7685C9F2DF76D79D257A095CEC4F60CA993F81B48C7E4E4D19A76FC75E98
+// LINT_TAG 5D684E77A0278E226541AA4D9D227E78110733FB3F14D3EB79EA9265F914F96E
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -111,7 +111,16 @@ class RskIdentificationController extends RiskManagementController {
                 this.setScreenViewOnly();
             }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.rskSupplier.isReadOnly", false));
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isIdentificationViewOnly() {

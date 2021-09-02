@@ -1,6 +1,7 @@
-// LINT_TAG F43C7AFB7FC66C79C7727674BF4E181AE0B340B7CE8C15AE9800FE542775FE55
+// LINT_TAG 488D369DA5E5311687E92629AE6B013A520C2C2DA2A692B3ACDE94FD78E7ADDF
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import OperationCodeController from '../operationCode.controller';
 import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
@@ -524,6 +525,29 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             }
             elementToView.subElements = subElements;
         }
+
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            if (this.objectIsEmpty(lodash.get(elementToView, "attachmentSettings", null))) {
+                elementToView.attachmentSettings = this.getAttachmentSettings();
+            }
+            elementToView.attachmentSettings.isViewOnly = this.screenIsViewOnly;
+        }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          this.screenIsViewOnly,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
     }
 
     dataModified () {

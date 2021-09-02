@@ -1,4 +1,4 @@
-// LINT_TAG 6277FC40120778A33EF45B4E104D571BEC4436D5A07FD07F4575FF88F308CB33
+// LINT_TAG D114B55874ABB3FF49819BFEE925B32579694E2C56AA415995B1F3C06999FE13
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +36,7 @@ class RiskManagementDomain {
         this.subscribedRecords = [];
         this.showTaskPlanningDetail = false;
         this.rskTaskPlanGridData = [];
+        this.allAttachmentBarSettings = [];
     }
     getProcessEnabled () {
         return this.processEnabled && !this.lockedByOther;

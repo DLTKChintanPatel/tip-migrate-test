@@ -96,7 +96,8 @@ class CriteriaStatusService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
+                format   : 'MM/dd/yyyy HH:mm:ss',
+                caption  : lang.DATE_REVISED,
                 dataType : 'date'
             },
             {
