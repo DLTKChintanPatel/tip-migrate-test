@@ -1,4 +1,4 @@
-// LINT_TAG F86B94872D05865670D7A1E8B906598E1068473699075A02749AACDA72E0312B
+// LINT_TAG 17E0C83141605BDF14FEB54712007A84F934C2BB5418B545B5303C599E3591DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,7 +110,8 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
 
     public boolean saveOrUpdateGTaskPlanTemplate(GTaskPlanTemplateUpper gTaskPlanTemplateUpper) {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             ZNextId gTaskPlanTemplateUpperNext = null;
@@ -145,13 +146,16 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                 }
             }
             tx.commit();
-            session.close();
         } catch (Throwable e) {
             if (tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

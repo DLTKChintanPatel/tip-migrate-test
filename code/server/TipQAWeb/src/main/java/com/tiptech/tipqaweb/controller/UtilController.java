@@ -38,7 +38,7 @@ public class UtilController {
     CurrentDateResponseDTO getCurrentDBTime(){
         CurrentDateResponseDTO response = new CurrentDateResponseDTO();
         try {
-            response = utilService.getCurrentDbDate();
+            response = utilService.getCurrentUTCDate();
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CurrentDateResponseDTO();

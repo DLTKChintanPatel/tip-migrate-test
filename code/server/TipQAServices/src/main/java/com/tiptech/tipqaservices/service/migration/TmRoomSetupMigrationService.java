@@ -1,10 +1,11 @@
-// LINT_TAG 23A7A0F219C76C0224315D2E79E4EBD8CE8EB7A8914CE4B7D28A7DB4814AF320
+// LINT_TAG 72B490199D80930F486B1DCBAE9D186D18FC87DD2FC2FD2CFADA8D4726562FF6
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class TmRoomSetupMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> roomSetups, List<String> businessUnitList) {
-        Set<String> newRoomSetups = roomSetups.stream().filter(roomSetup -> !exportTracker.getRoomSetupSet().contains(roomSetup)).collect(Collectors.toSet());
+        Set<String> newRoomSetups = roomSetups.stream().filter(roomSetup -> !exportTracker.getRoomSetupSet().contains(roomSetup) && !StringHelper.isNullorEmpty(roomSetup)).collect(Collectors.toSet());
         if (!newRoomSetups.isEmpty()) {
             try {
                 List<TmRoomSetup> roomSetupObjList = tmCodeMaintDAO.getTmRoomSetupList(new ArrayList<>(newRoomSetups), businessUnitList);

@@ -1,4 +1,4 @@
-// LINT_TAG AD7B496522C3E89446C65B34FB6B8D60AE948F4D74F4E4AC8D31501B289AA739
+// LINT_TAG D8B97BE712B111E780C6E137B823D1B9B6C8ADC8777E7BA44FDD38FAEBBFDA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -393,7 +393,7 @@ order by V.V_NUMBER;
         return record;
     }
 
-    public List<SrLetterDistribution> getSrLetterDistributionList(List<String> businessUnitList, SrLetterDistributionListRequestDTO req){
+    public List<SrLetterDistribution> getSrLetterDistributionList(List<String> businessUnitList, SrLetterDistributionListRequestDTO req, int limit){
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(SrLetterDistribution.class);
@@ -458,6 +458,10 @@ order by V.V_NUMBER;
 
         if (!StringHelper.isNullorEmpty(req.getAutomateDistribution())) {
             cr.add(Restrictions.eq("automateDistribution", req.getAutomateDistribution()));
+        }
+
+        if (limit > 0) {
+            cr.setMaxResults(limit);
         }
 
         List<SrLetterDistribution> srLetterDistributionList = cr.list();

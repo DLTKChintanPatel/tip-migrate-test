@@ -1,4 +1,4 @@
-// LINT_TAG 4B27C398F04149D23C76DF79638EB326AF94C511F959291E7848F88803F65810
+// LINT_TAG CB815FB72CAC64EEA600E74CEB3CC625CAE6DA54AD257E2FA23F232F8FF80503
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,7 @@ public class GtRepairDAO extends BaseDAO{
      @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GtRepair> getToolRepairList(List<String> businessUnits, GtRepairRequestDTO req) {
+    public List<GtRepair> getToolRepairList(List<String> businessUnits, GtRepairRequestDTO req, int limit) {
 
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
@@ -217,6 +217,9 @@ public class GtRepairDAO extends BaseDAO{
         }
         if (!StringHelper.isNullorEmpty(req.getRStatus())) {
             query.setParameter("rStatus", req.getRStatus());
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
 
         List<Object[]> qlist = query.list();

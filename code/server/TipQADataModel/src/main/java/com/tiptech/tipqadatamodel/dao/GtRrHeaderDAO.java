@@ -1,4 +1,4 @@
-// LINT_TAG 8231551EC8C469CEBE3E5441E6C0C6AAE8BEFDC863EDC1E512DA4035260AD149
+// LINT_TAG E4A9E62AB297CDE508A1A8F34277A3B907506A38A1BD8792759D92732BCA7141
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,7 @@ public class GtRrHeaderDAO extends BaseDAO{
     
     public List<GageRRAnalysisObj> getGageRRAnalysisObjBySessionNumber(long gtrrsn, String businessUnit) {
         GageRRAnalysisQueryResonseDTO response = getGageRRAnalysisQueryResult(businessUnit, gtrrsn,
-                null, null, null, null, null, null, null, null, null, null);
+                null, null, null, null, null, null, null, null, null, null, 0);
         if(response != null) {
             List<GageRRAnalysisObj> gageRRAnalysisObjList = response.getGageRRAnalysisList();
             if(gageRRAnalysisObjList != null && !gageRRAnalysisObjList.isEmpty()) {
@@ -47,7 +47,7 @@ public class GtRrHeaderDAO extends BaseDAO{
         return null;
     }
     
-    public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(String businessUnit, Number sessionNumber, String customer, String partNumber, BigDecimal nominal, BigDecimal tolerancePlus, BigDecimal toleranceMinus, String toolNum, Date dateStartedFrom, Date dateStartedTo, String performedBy, String toolFamily ){
+    public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(String businessUnit, Number sessionNumber, String customer, String partNumber, BigDecimal nominal, BigDecimal tolerancePlus, BigDecimal toleranceMinus, String toolNum, Date dateStartedFrom, Date dateStartedTo, String performedBy, String toolFamily, int limit){
         StringBuilder sql = new StringBuilder(256);
         sql.append("SELECT HEADER.GTRRSN, HEADER.BUSINESS_UNIT, HEADER.CUSTOMER_NAME, HEADER.PART_NUMBER, ");
         sql.append("HEADER.TOOL_NUM, HEADER.CHARACTERISTIC, HEADER.NOMINAL, HEADER.TOLERANCE_PLUS, ");
@@ -165,6 +165,10 @@ public class GtRrHeaderDAO extends BaseDAO{
         if(!isNull(dateStartedTo)){
             query.setParameter("dateStartedTo", dateStartedTo);
         }
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
+
         GageRRAnalysisQueryResonseDTO response = new GageRRAnalysisQueryResonseDTO();
         List<Object[]> queryResponse = query.list();
         List<GageRRAnalysisObj> recList = new ArrayList();

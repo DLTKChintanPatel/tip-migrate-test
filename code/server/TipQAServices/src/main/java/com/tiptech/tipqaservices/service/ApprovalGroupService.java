@@ -1,4 +1,4 @@
-// LINT_TAG 4771F6930107963E183623F26EF5FBB29C5AA28775831065B7AC22B64E3B3665
+// LINT_TAG A633E99EA971C29A6845CD02FF8BA803ECAC9C873F4C1A2E3A39DD674C2F2951
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,7 +329,7 @@ public class ApprovalGroupService {
         return emailAddressesToNotify;
     }
 
-    private String getLoginIdToNotify (Session session, EnumTypes.MODULE_NAME moduleName, String loginIdToCheckForNotification ) {
+    public String getLoginIdToNotify (Session session, EnumTypes.MODULE_NAME moduleName, String loginIdToCheckForNotification ) {
         AcIds acidsRec = null;
         if(session == null){
             acidsRec = businessUnitDAO.getAcIds(loginIdToCheckForNotification );
@@ -383,7 +383,14 @@ public class ApprovalGroupService {
                     }
                     break;
                 case FME:
-                    loginIdToNotify = loginIdToCheckForNotification;
+                    if ( "T".equals( acidsRec.getReceiveFmeEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case RSK:
+                    if ( "T".equals( acidsRec.getReceiveRskEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
                     break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
@@ -574,10 +581,10 @@ public class ApprovalGroupService {
                 result = "T";
                 break;
             case "RSK":
-                result = "T";
+                result = loginIdObj.getReceiveRskEmail();
                 break;
             case "FME":
-                result = "T";
+                result = loginIdObj.getReceiveFmeEmail();
                 break;
             default:
                 break;

@@ -1,4 +1,4 @@
-// LINT_TAG 4703A985BE13A6C4EA588F524AB962042A617B33716733B6E8987F1169224E66
+// LINT_TAG 30B0A4F34DA7051AE9E446B95525125412656D8CCAD0545D037BD37BB9DF79E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -561,10 +561,23 @@ public class ShopFloorService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
-        List<SFEWorkOrderDTO> res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus() );
-            
+        List<SFEWorkOrderDTO> res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus(), maxplus );
+
+        SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
+        if (res != null && max > 0 && res.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
+
         List<SFEWorkOrderDTO> pass = new ArrayList<>();
 
         for ( SFEWorkOrderDTO rec : res ) {
@@ -572,10 +585,11 @@ public class ShopFloorService {
                 pass.add( rec );
             }
         }
+        if (max > 0 && pass.size() > max) {
+            pass.subList(max, pass.size()).clear();
+        }
         // TODO handle project control here??
-        
-        SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
-        
+
         if(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp())) {
             this.updateRouteOperation(pass, response, req.getShowGroupOp());
         } else {
@@ -909,9 +923,22 @@ public class ShopFloorService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
-        List<SFETraceableItemDTO> res = shopFloorDAO.getTraceableItemList( userInfo.getLoginId(), buList, customer, qOptions );
+        List<SFETraceableItemDTO> res = shopFloorDAO.getTraceableItemList( userInfo.getLoginId(), buList, customer, qOptions, maxplus );
+        SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
+
+        if (res != null && max > 0 && res.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
 
         List<SFETraceableItemDTO> pass = new ArrayList<>();
 
@@ -923,7 +950,9 @@ public class ShopFloorService {
 
         // TODO handle project control here??
         // Done, send the result
-        SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
+        if (max > 0 && pass.size() > max) {
+            pass.subList(max, pass.size()).clear();
+        }
         response.setList( pass );
         return response;
     }
@@ -2246,7 +2275,8 @@ public class ShopFloorService {
         int ssize = slist.size();
 
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             // get gCustomerParts
@@ -2336,6 +2366,10 @@ public class ShopFloorService {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

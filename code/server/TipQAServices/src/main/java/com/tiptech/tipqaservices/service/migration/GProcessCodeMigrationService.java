@@ -1,10 +1,11 @@
-// LINT_TAG 3FD46F91815910C9EDC3D29E7AD2C030D33C3870399CC9F62467CD2D3AACF161
+// LINT_TAG DF6AAE8D259B815B5FA4F060C1155D40F51465A4B93CDDE4EBE3D9B73BFB91FC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> processCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredProcessCodes = processCodes.stream().filter(processCode -> !exportTracker.getProcessCodeSet().contains(processCode)).collect(Collectors.toSet());
+        Set<String> filteredProcessCodes = processCodes.stream().filter(processCode -> !exportTracker.getProcessCodeSet().contains(processCode) && !StringHelper.isNullorEmpty(processCode)).collect(Collectors.toSet());
         if (!filteredProcessCodes.isEmpty()) {
             try {
                 exportTracker.getProcessCodeSet().addAll(filteredProcessCodes);

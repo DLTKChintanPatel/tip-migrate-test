@@ -1,10 +1,11 @@
-// LINT_TAG FB852399BD985ED95DE63BCC13C072B77B31FAFDF636638B695CE171F8443965
+// LINT_TAG E5EA841440F8B702A0EFFD7A912A8889FA7115A6A7CB7090B79A0BA06F95A6C7
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GCaCodeMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> correctCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredCorrectCodes = correctCodes.stream().filter(correctCode -> !exportTracker.getCorrectCodeSet().contains(correctCode)).collect(Collectors.toSet());
+        Set<String> filteredCorrectCodes = correctCodes.stream().filter(correctCode -> !exportTracker.getCorrectCodeSet().contains(correctCode) && !StringHelper.isNullorEmpty(correctCode)).collect(Collectors.toSet());
         if (!filteredCorrectCodes.isEmpty()) {
             try {
                 List<GCaCode> gCaCodeList = gCaCodeDAO.getGCaCodeList(new ArrayList<>(filteredCorrectCodes), businessUnitList, null);

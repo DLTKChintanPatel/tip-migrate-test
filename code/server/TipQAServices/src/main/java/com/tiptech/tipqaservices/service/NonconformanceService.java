@@ -1,4 +1,4 @@
-// LINT_TAG C4BD475F93615313DCCAAC53F39D5E9D2693BA9B0DA217E730C65FBA219C943A
+// LINT_TAG C49DC61A12BE081D341C0F8BD949FFDC74E49F1B11F2B5C9C76A49261E9433E9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7892,7 +7892,8 @@ public class NonconformanceService {
         long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
 
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -7927,6 +7928,9 @@ public class NonconformanceService {
             logger.error(e.getMessage());
             throw (e);
         } finally {
+            if (session != null) {
+                session.close();
+            }
             if(lock.isSuccess()) {
                 recordLockingService.unLockRecord(req.getNcsn(), "NC", userInfo.getLoginId(), req.getBusinessUnit());
             }

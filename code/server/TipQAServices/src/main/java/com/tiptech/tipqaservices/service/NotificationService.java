@@ -1,4 +1,4 @@
-// LINT_TAG BCD941DAE7E460B344FDBA3FC4FAEE664FCC729BD41171932534CCE889833CFD
+// LINT_TAG 7901209AC9752641B15719606332235B563FB2AFCC8060D7A9C2D46B34EFB9F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -462,6 +462,7 @@ public class NotificationService {
                 msg.setRecipients(Message.RecipientType.CC, InternetAddress.parse(ccEmail, false));
             }
             Transport.send(msg);
+
         } catch (SendFailedException ex) {
             ex.printStackTrace();
             logger.error(ex);

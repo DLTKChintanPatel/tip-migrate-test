@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLockFile;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -90,6 +92,7 @@ import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGLotTransRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGLotTransResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -267,13 +270,26 @@ public class TCMInventoryMasterService {
     @Autowired
     private ReceivingDAO receivingDAO;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
-        
-        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened());
-        
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        List<TCMInventoryRecordDTO> tList = tcmInventoryDAO.queryTcmInventoryList(buList, qOptions, req.getBusinessUnit(), req.getrStatus(), req.getContainerOpened(), maxplus);
+        if (tList != null && max > 0 && tList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            tList.subList(max, tList.size()).clear();
+        }
         response.setInventoryRecords(tList);
         return response;
     }
@@ -1338,7 +1354,20 @@ public class TCMInventoryMasterService {
         ViewTransactionQueryResponseDTO response = new ViewTransactionQueryResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        List<ViewTransactionDTO> transactionList = tcmInventoryDAO.getViewTransactionQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        List<ViewTransactionDTO> transactionList = tcmInventoryDAO.getViewTransactionQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, maxplus);
+        if (transactionList != null && max > 0 && transactionList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            transactionList.subList(max, transactionList.size()).clear();
+        }
+
         response.setTransactionList(transactionList);
         return response;
     }
@@ -1347,7 +1376,21 @@ public class TCMInventoryMasterService {
         ViewAllocationQueryResponseDTO response = new ViewAllocationQueryResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        response.setViewAllocationList(tcmInventoryDAO.getViewAllocationQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList));
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        List<ViewAllocationDTO> viewAllocationList = tcmInventoryDAO.getViewAllocationQueryList(qOptions, request.getrStatus(), userInfo.getBusinessUnit(), businessUnitList, maxplus);
+        if (viewAllocationList != null && max > 0 && viewAllocationList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            viewAllocationList.subList(max, viewAllocationList.size()).clear();
+        }
+
+        response.setViewAllocationList(viewAllocationList);
         return response;
     }
     
@@ -1517,7 +1560,8 @@ public class TCMInventoryMasterService {
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
                 .add(" AND TCM_TRANSACTION.BUSINESS_UNIT = :businessUnit ");
         MaterialInfoResponseDTO response = new MaterialInfoResponseDTO();
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             NativeQuery query = session.createNativeQuery(sql.toString());
 
             query.setParameter("transactionId", transactionId);
@@ -1526,6 +1570,10 @@ public class TCMInventoryMasterService {
 
             Object[] rawQResult = (Object[]) query.getSingleResult();
             response = new MaterialInfoResponseDTO(rawQResult);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return response;
     }

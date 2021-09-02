@@ -1,4 +1,4 @@
-// LINT_TAG DCC3A55390E34A76DE1C19DC9FD70E300D7782DF4062C0BC5C36E98214988E7
+// LINT_TAG 6ABBE0B4C794BC29E27D8EFAB97CBEAE861FE72D949F5BE5205ADFEB933DA7B5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -42,6 +42,7 @@ import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,7 +67,8 @@ public class AccountController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdQueryResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

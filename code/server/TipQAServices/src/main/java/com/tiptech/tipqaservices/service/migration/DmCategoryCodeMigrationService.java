@@ -1,4 +1,4 @@
-// LINT_TAG C8BDD0A0CFC135DC3A5B9B3DA3DAE0A2E6AA23A7E11D5CDF4465B4FC55DFE823
+// LINT_TAG 54C81DB4F80135FFE990210E4D8542D73BA2BDB857ADF13B4DB231440ECA5D8B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -55,7 +56,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
         }
 
         Set<String> newDmCategoryCodes = dmCategoryCodes.stream()
-                .filter(item -> !exportTracker.getDmCategoryCodeSet().contains(item) && !isNull(item))
+                .filter(item -> !exportTracker.getDmCategoryCodeSet().contains(item)  && !StringHelper.isNullorEmpty(item))
                 .collect(Collectors.toSet());
 
         try {

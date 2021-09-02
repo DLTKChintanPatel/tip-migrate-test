@@ -1,4 +1,4 @@
-// LINT_TAG A62A744A6214AD854C5282609A246F294E6E604AF6321194DDD93219E441CF08
+// LINT_TAG 70DC5E74D9876CD72755D767105CA69BD31B9E4F56B364C8B41D744C8DC47ECA
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -22,14 +22,14 @@ public class BaseMigrationService {
             return null;
         }
         RecordAndStatus<T> status = map.getOrDefault(key, new RecordAndStatus<>(null, MigrationEnums.MigrationStatus.FAIL));
-        return status.getStatus() == MigrationEnums.MigrationStatus.PASS ? value: null;
+        return (status != null && status.getStatus() == MigrationEnums.MigrationStatus.PASS) ? value: null;
     }
     protected <T> boolean importedRecordPassed(Map<String, RecordAndStatus<T>> map, String key) {
         if (key == null) {
             return false;
         } else {
             RecordAndStatus<T> status = map.getOrDefault(key, new RecordAndStatus<>(null, MigrationEnums.MigrationStatus.FAIL));
-            return status.getStatus() != MigrationEnums.MigrationStatus.FAIL;
+            return status != null && status.getStatus() != MigrationEnums.MigrationStatus.FAIL;
         }
     }
     protected <T> boolean isRecordStatusPassed(RecordAndStatus<T> recordAndStatus) {
@@ -45,7 +45,7 @@ public class BaseMigrationService {
             return null;
         } else if (TipUtils.isApprovalGroup(value)) {
             RecordAndStatus<GApprGroups> status = recordAndStatusMap.get(value);
-            return status.getStatus() != MigrationEnums.MigrationStatus.FAIL ? value : null;
+            return (status != null && status.getStatus() != MigrationEnums.MigrationStatus.FAIL) ? value : null;
         } else {
             return importTracker.getLoginIdMap().get(value) != null ? value : null;
         }

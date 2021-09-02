@@ -1,4 +1,4 @@
-// LINT_TAG B7F2D4BBB4431EBCD83607B9D89CDF5EE265760A8E9F2181F62F8B2F14D00984
+// LINT_TAG 5DAF9EBFEC537E39FD7D8C745B9A01F4C3C682996CCD542BEDEB3C5DC20F7611
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -78,11 +78,11 @@ public class TrainingManagementDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-
+    
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
-    public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit) {
+
+    public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
         StringBuilder sql = new StringBuilder(1024);
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -165,7 +165,9 @@ public class TrainingManagementDAO extends BaseDAO {
                 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(qStr);
-        
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         query.setParameter("status", active);
         query.setParameterList("buList", buList);
         
@@ -939,7 +941,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return tmClassSchedule;        
     }
     
-    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit) {
+    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit, int limit) {
         
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -1022,6 +1024,9 @@ public class TrainingManagementDAO extends BaseDAO {
         query.setParameter("bu", buList.get(0));
         if(qStr.contains("buList")) {
             query.setParameterList("buList", buList);
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         Map<String, List> vars = qOptions.getLists();

@@ -1,10 +1,11 @@
-// LINT_TAG 8FE578631310EE0C59DCE06F6D5E7E1982363B43A42A9CF1D7AB95A5F0F15599
+// LINT_TAG 97607E4A9884E222192D0E0304E72599D7147B85DBCEA552B9A4D7B3F982E616
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class ChProductSubgroupMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> productSubgroups, List<String> businessUnitList) {
-        Set<String> newProductSubgroups = productSubgroups.stream().filter(group -> !exportTracker.getChProductSubgroupSet().contains(group)).collect(Collectors.toSet());
+        Set<String> newProductSubgroups = productSubgroups.stream().filter(group -> !exportTracker.getChProductSubgroupSet().contains(group) && !StringHelper.isNullorEmpty(group)).collect(Collectors.toSet());
         if (!newProductSubgroups.isEmpty()) {
             try {
                 List<ChProductSubgroup> productSubgroupList = complaintHandlingDAO.getChTypeRelData(

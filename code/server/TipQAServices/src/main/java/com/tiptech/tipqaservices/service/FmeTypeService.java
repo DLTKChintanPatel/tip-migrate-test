@@ -1,4 +1,4 @@
-// LINT_TAG C44436EFE4940D3FEF01552FAC7B4AFABB037D6B3164201D48868F555B4BFBD
+// LINT_TAG 130A6D410BE694A56F1557E0EE587D097D3EBC6A82209E8B1F057362749CDECF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -226,13 +226,17 @@ public class FmeTypeService {
     public FmeProcessReportTypeRelSaveUpdateResponseDTO updateSaveFmeReportTypeRelRecord(FmeProcessReportTypeRelSaveUpdateRequestDTO request) {
         FmeProcessReportTypeRelSaveUpdateResponseDTO response = new FmeProcessReportTypeRelSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        FmeTypeRptTypeRel esistingRecord = fmeTypeDAO.getFmeReportType(request.getFmeTypeReportTypeRelRecord().getFmeType(), request.getFmeTypeReportTypeRelRecord().getFmeRptType(), businessUnitList);
-        if (esistingRecord != null){
+        FmeTypeRptTypeRel record = request.getFmeTypeReportTypeRelRecord();
+        FmeTypeRptTypeRel existingRecord = fmeTypeDAO.getFmeReportType(record.getFmeType(), record.getFmeRptType(), businessUnitList);
+        if (existingRecord != null){
             response.setMessage("DUPLICATE");
             return response;
         }
+        Date now = dateUtils.getCurrentUTCDate();
+        record.setDateModified(now);
+        record.setWhoModified(userInfo.getLoginId());
         fmeTypeDAO.saveOrUpdate(request.getFmeTypeReportTypeRelRecord());
-        response.setFmeTypeReportTypeRelRecord(fmeTypeDAO.getFmeReportType(request.getFmeTypeReportTypeRelRecord().getFmeType(), request.getFmeTypeReportTypeRelRecord().getFmeRptType(), businessUnitList));
+        response.setFmeTypeReportTypeRelRecord(fmeTypeDAO.getFmeReportType(record.getFmeType(), record.getFmeRptType(), businessUnitList));
         return response;
     }
 
@@ -257,13 +261,17 @@ public class FmeTypeService {
     public FmeCaTypeRelSaveUpdateResponseDTO updateSaveFmeCaTypeRelRecord(FmeCaTypeRelSaveUpdateRequestDTO request) {
         FmeCaTypeRelSaveUpdateResponseDTO response = new FmeCaTypeRelSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        FmeTypeCaTypeRel existingRecord = fmeTypeDAO.getFmeCaType(request.getFmeTypeCaTypeRelRecord().getFmeType(), request.getFmeTypeCaTypeRelRecord().getCaType(), businessUnitList);
+        FmeTypeCaTypeRel record = request.getFmeTypeCaTypeRelRecord();
+        FmeTypeCaTypeRel existingRecord = fmeTypeDAO.getFmeCaType(record.getFmeType(), record.getCaType(), businessUnitList);
         if (existingRecord != null){
             response.setMessage("DUPLICATE");
             return response;
         }
+        Date now = dateUtils.getCurrentUTCDate();
+        record.setDateModified(now);
+        record.setWhoModified(userInfo.getLoginId());
         fmeTypeDAO.saveOrUpdate(request.getFmeTypeCaTypeRelRecord());
-        response.setFmeTypeCaTypeRelRecord(fmeTypeDAO.getFmeCaType(request.getFmeTypeCaTypeRelRecord().getFmeType(), request.getFmeTypeCaTypeRelRecord().getCaType(), businessUnitList));
+        response.setFmeTypeCaTypeRelRecord(fmeTypeDAO.getFmeCaType(record.getFmeType(), record.getCaType(), businessUnitList));
         return response;
     }
 

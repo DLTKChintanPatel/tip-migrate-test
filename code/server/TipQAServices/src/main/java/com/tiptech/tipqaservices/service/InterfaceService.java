@@ -1,4 +1,4 @@
-// LINT_TAG B15D0831CD3E4A08CEC069AD3DE91B2BC6074CEFD00C69F2A00DD8B40459B4D1
+// LINT_TAG 8C970C8F63CD87AC0A17A536973BCFBA21CD536E705890CF369797B124A5B2F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2844,12 +2844,15 @@ public class InterfaceService {
         String[] missingColumns = {};
         //personnel agent is not for ORACLE ERP
         switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case ORACLE:
+                missingColumns = new String[]{"RECEIVE_FME_EMAIL"};
+                break;
             case DELTEK:
                 missingColumns = new String[]{"LOGINID_ALIAS", "DATE_ASSIGNED", "INSP_STAMP_ID", "WORK_CENTER",
                         "DEV_PLAN_CREATED", "SHOW_STATUS", "PART_BUYER", "PART_PLANNER", "DATE_ASSESSED",
                         "NEXT_ASSESSMENT_DATE", "RECEIVE_AM_EMAIL", "RECEIVE_CA_EMAIL", "RECEIVE_CH_EMAIL", "RECEIVE_DM_EMAIL",
                         "RECEIVE_GT_EMAIL", "RECEIVE_NC_EMAIL", "RECEIVE_RI_EMAIL", "RECEIVE_SPR_EMAIL", "RECEIVE_TM_EMAIL",
-                        "TM_AC_RECORD", "VALID_DL", "DEV_PLAN_CREATED" };
+                        "TM_AC_RECORD", "VALID_DL", "DEV_PLAN_CREATED", "RECEIVE_FME_EMAIL" };
                 break;
             case SAP:
                 missingColumns = new String[]{"DATE_ASSIGNED", "INSP_STAMP_ID",
@@ -2857,7 +2860,7 @@ public class InterfaceService {
                         "NEXT_ASSESSMENT_DATE", "RECEIVE_AM_EMAIL", "RECEIVE_CA_EMAIL", "RECEIVE_CH_EMAIL", "RECEIVE_DM_EMAIL",
                         "RECEIVE_GT_EMAIL", "RECEIVE_NC_EMAIL", "RECEIVE_RI_EMAIL", "RECEIVE_SPR_EMAIL", "RECEIVE_TM_EMAIL",
                         "TM_AC_RECORD", "VALID_DL", "DEV_PLAN_CREATED", "PHONE_EXTENSION", "EMAIL", "PERSONNEL_CLASS", "PERSONNEL_TYPE",
-                        "DATE_HIRED", "DATE_ASSIGNED", "INSP_STAMP_ID", "NEXT_ASSESSMENT_DATE"};
+                        "DATE_HIRED", "DATE_ASSIGNED", "INSP_STAMP_ID", "NEXT_ASSESSMENT_DATE", "RECEIVE_FME_EMAIL"};
 
                 break;
             default:

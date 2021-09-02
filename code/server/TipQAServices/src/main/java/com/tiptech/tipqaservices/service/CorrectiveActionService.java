@@ -1,4 +1,4 @@
-// LINT_TAG B67B0170E057A743643C4EFF00F13A40E413FF1DB17638BA9587121D8970BB01
+// LINT_TAG C1B6D25E3F44D4BE4E698866C2C1AC5D86906725B9AE915D3A7F9C86689AE3B1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3609,7 +3609,8 @@ public class CorrectiveActionService extends BaseDAO {
         long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
 
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -3676,6 +3677,9 @@ public class CorrectiveActionService extends BaseDAO {
             logger.error(e.getMessage());
             throw (e);
         } finally {
+            if (session != null) {
+                session.close();
+            }
             if (lock.isSuccess()) {
                 recordLockingService.unLockRecord(req.getCasn(), "CA", userInfo.getLoginId(), req.getBusinessUnit());
             }

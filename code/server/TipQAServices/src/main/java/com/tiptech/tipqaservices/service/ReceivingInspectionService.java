@@ -1,4 +1,4 @@
-// LINT_TAG D49D7029CA682839A29E7AEE5E73598C39B5D95951EBC753E9622017FF3CDAEC
+// LINT_TAG C30C8CAFC623E886CB984AEEDB4DBEA909F732DBF0C43946F7E33F4CD0032A65
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4843,11 +4843,24 @@ public class ReceivingInspectionService {
 
     public RiMaintainLocByInspListResponseDTO getRiMaintainLocByInspList(RiMaintainLocByInspListRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(request, businessUnitList);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(request, businessUnitList, maxplus);
+        RiMaintainLocByInspListResponseDTO response = new RiMaintainLocByInspListResponseDTO();
+        if (records != null && max > 0 && records.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         List<RiMaintainLocByInspDTO> result = records.stream()
                 .filter(record -> !exportLicenseSvc.exportRestricted(record.getPartNumber(), "", Boolean.TRUE))
                 .collect(Collectors.toList());
-        RiMaintainLocByInspListResponseDTO response = new RiMaintainLocByInspListResponseDTO();
+        if (max > 0 && result.size() > max) {
+            result.subList(max, result.size()).clear();
+        }
         response.setRiMaintainLocByInspList(result);
         return response;
     }
@@ -4864,7 +4877,7 @@ public class ReceivingInspectionService {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(request.getBusinessUnit());
             listRequest.setRisn(request.getRisn());
-            List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(listRequest, businessUnitList);
+            List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(listRequest, businessUnitList, 0);
             if(!isNull(records) && !records.isEmpty() && !exportLicenseSvc.exportRestricted(records.get(0).getPartNumber(), "", Boolean.TRUE)) {
                 response.setRiMaintainLocByInsp(records.get(0));
             }
@@ -5348,7 +5361,8 @@ public class ReceivingInspectionService {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
         RiResult riResult = null;
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -5377,6 +5391,10 @@ public class ReceivingInspectionService {
                 tx.rollback();
             }
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
         copyProperties(riResult, dto);
@@ -5434,7 +5452,8 @@ public class ReceivingInspectionService {
         RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, riResult.getCritCode(), riResult.getCritSn(), "X", "A", null);
 
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -5450,6 +5469,10 @@ public class ReceivingInspectionService {
                 tx.rollback();
             }
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
 
         RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
@@ -5593,7 +5616,8 @@ public class ReceivingInspectionService {
         if(req.isDeleteCriteria()) {
             // remove entire criteria and all num
             Transaction tx = null;
-            try(Session session = sessionFactory.openSession()) {
+            Session session = sessionFactory.openSession();
+            try {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
                 if(!"X".equals(critType)) {
@@ -5610,6 +5634,10 @@ public class ReceivingInspectionService {
                     tx.rollback();
                 }
                 throw (e);
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
             }
         } else {
             // just remove a ri_num_result entry
@@ -7832,7 +7860,7 @@ public class ReceivingInspectionService {
         }
         gHostTrans.setLocationAccept(riRecord.getLocationAccept());
 
-        if (riRecord.getHostMrpType().equals(MRP_TYPE.SAP.getValue())) {
+        if (MRP_TYPE.SAP.getValue().equals(riRecord.getHostMrpType())) {
             Long hostPoKey = Long.valueOf(riRecord.getPoNumber());
             gHostTrans.setHostPoKey(hostPoKey);
             String inventoryUom = !isNullorEmpty(riRecord.getInventoryUom()) ? riRecord.getInventoryUom() : riRecord.getUnitOfMeasure();

@@ -128,7 +128,7 @@ public class UtilService {
         return hasAccess;
     }
     
-    public CurrentDateResponseDTO getCurrentDbDate() throws SQLException{
+    public CurrentDateResponseDTO getCurrentUTCDate() throws SQLException{
         CurrentDateResponseDTO response = new CurrentDateResponseDTO();
         response.setCurrentDate(dateUtils.getCurrentUTCDate());
         return response;

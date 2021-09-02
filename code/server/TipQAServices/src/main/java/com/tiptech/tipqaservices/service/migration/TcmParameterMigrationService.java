@@ -1,8 +1,6 @@
-// LINT_TAG 7BA250F0D90B19892161FE39C57F57F78BADA47A6D0AF49DDA917B93549E4BB
+// LINT_TAG FE27ADCA5F70CD2436FACCEA677AED682DF39CF417F78CEA57EBF354EE2B213C
 package com.tiptech.tipqaservices.service.migration;
 
-import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
-import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -10,13 +8,11 @@ import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
-import com.tiptech.tipqaservices.service.GlobalProductSetupService;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
-import com.tiptech.tipqaservices.service.TmCodeMaintService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +21,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 @Service(value = "TcmParameterMigrationService")
@@ -40,25 +35,10 @@ public class TcmParameterMigrationService extends BaseMigrationService {
     MemoService memoService;
 
     @Autowired
-    UtilService utilService;
-
-    @Autowired
     DateUtils dateUtils;
 
     @Autowired
     UserInfo userInfo;
-
-    @Autowired
-    GlobalProductSetupService globalProductSetupService;
-
-    @Autowired
-    TmCodeMaintDAO tmCodeMaintDAO;
-
-    @Autowired
-    TmCodeMaintService tmCodeMaintService;
-
-    @Autowired
-    TmPersonnelDAO tmPersonnelDAO;
 
     @Autowired
     TCMInventoryMasterService tcmInventoryMasterService;
@@ -76,7 +56,7 @@ public class TcmParameterMigrationService extends BaseMigrationService {
     TemperatureControlledMaterialService temperatureControlledMaterialService;
 
     public static String getKey(SaveImSetupRequestDTO dto) {
-        return dto.getImSetup().getImSetupPk() + "_" + dto.getBusinessUnit();
+        return MigrationEnums.BU_MIGRATION_OBJECTS.TcmParameters.getFileName() + "_" + dto.getBusinessUnit();
     }
 
     public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> businessUnitList) throws SQLException {
@@ -91,8 +71,7 @@ public class TcmParameterMigrationService extends BaseMigrationService {
                 }
                 mapAndExportChildData(resultantMigrationDTO, exportTracker, tcmSetupLatest, businessUnitList);
                 SaveImSetupRequestDTO tcmSetupDTO = new SaveImSetupRequestDTO();
-                tcmSetupDTO.setImSetup(tcmSetupLatest);
-                if (tcmSetupLatest.getCommentsMtsn() != null && tcmSetupLatest.getCommentsMtsn()  > 0) {
+                if (tcmSetupLatest.getCommentsMtsn() != null && tcmSetupLatest.getCommentsMtsn() > 0) {
                     tcmSetupDTO.setCommentText(memoService.getMemoTextHtml(tcmSetupLatest.getCommentsMtsn(), "TCM", "A", userInfo.getBusinessUnit()));
                 }
                 // Attachments
@@ -102,6 +81,7 @@ public class TcmParameterMigrationService extends BaseMigrationService {
                 tcmSetupDTO.setImSetup(tcmSetupLatest);
                 tcmSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 resultantMigrationDTO.setTcmParameters(tcmSetupDTO);
+                exportTracker.logExportSuccess(recordType, "No Record Details");
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, "No Record Details", ex);
                 throw ex;
@@ -156,16 +136,20 @@ public class TcmParameterMigrationService extends BaseMigrationService {
     private void saveOrUpdateTcmParameterMigrationData(SaveImSetupRequestDTO tcmSetupDTO, ImportTracker importTracker) throws Exception {
         ImSetup tcmSetup = tcmSetupDTO.getImSetup();
 
-
         tcmSetup.setCommentsMtsn(memoService.saveMemoHtml("TCM", userInfo.getBusinessUnit(), tcmSetupDTO.getCommentText(), 0L));
         tcmSetup.setCommentsAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, tcmSetup.getCommentsAttachmentGrp(),
                 "TCM", tcmSetup.getBusinessUnit(), userInfo.getBusinessUnit()));
 
+
+        tcmSetup.setMatlOverConsNotifTemplate(validateImportedRecord(importTracker.getRecordMapForImport().getNotificationTemplateMap(),
+                NotificationTemplateMigrationService.getKey(tcmSetup.getMatlOverConsNotifTemplate(), "TCM"),
+                tcmSetup.getMatlOverConsNotifTemplate()));
+        tcmSetup.setStockRoom(validateImportedRecord(importTracker.getRecordMapForImport().getGtStockRoomMap(), tcmSetup.getStockRoom(), tcmSetup.getStockRoom()));
+        tcmSetup.setGtype(validateImportedRecord(importTracker.getRecordMapForImport().getGtTypeMap(), tcmSetup.getGtype(), tcmSetup.getGtype()));
+
         tcmSetup.setBusinessUnit(userInfo.getBusinessUnit());
-        SaveImSetupRequestDTO modifiedTcmSetupDTO = new SaveImSetupRequestDTO();
-        copyProperties(tcmSetupDTO, modifiedTcmSetupDTO);
-        modifiedTcmSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());
-        modifiedTcmSetupDTO.setImSetup(tcmSetup);
-        temperatureControlledMaterialService.saveImSetup(modifiedTcmSetupDTO);
+        tcmSetupDTO.setBusinessUnit(userInfo.getBusinessUnit());
+        tcmSetupDTO.setImSetup(tcmSetup);
+        temperatureControlledMaterialService.saveImSetup(tcmSetupDTO);
     }
 }
