@@ -1,4 +1,4 @@
-// LINT_TAG F05EDD8AEEDAAACA9ACE5CB61878FABAA827EDDA925026E2BA7E8EC295E4CBA
+// LINT_TAG 949AA9EC6708C42330D69C97A0DAC0486AA5BBC56C2E120579C430DE370CF18
 'use strict';
 
 import $log from 'hlog';
@@ -61,14 +61,10 @@ class PotentialAreasOfImpactController extends ComponentController {
     }
 
     updateRecord(record, newStatus, deleteOrReactivate) {
-        record.appliesToCa = record.appliesToCa != null ? (record.appliesToCa ? "T" : "F") : "F";
-        record.appliesToApq = record.appliesToApq != null ? (record.appliesToApq ? "T" : "F") : "F";
-        record.appliesToFme = record.appliesToFme != null ? (record.appliesToFme ? "T" : "F") : "F";
-        record.appliesToRsk = record.appliesToRsk != null ? (record.appliesToRsk ? "T" : "F") : "F";
         record.RStatus = newStatus;
         let params = {
-            "gCategory":    angular.copy(record),
-            "businessUnit": this.userData.businessUnit
+            "rskPotAreaOfImpact": angular.copy(record),
+            "businessUnit":       this.userData.businessUnit
         };
         this.potentialAreasOfImpactService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(data => {
             $log.info("updateApprovalGroup:", data);
@@ -78,7 +74,7 @@ class PotentialAreasOfImpactController extends ComponentController {
                 if (deleteOrReactivate) {
                     this.removeFromList();
                 } else {
-                    this.updateList(data.gCategory);
+                    this.updateList(data.rskPotAreaOfImpact);
                 }
             }
         });
@@ -88,7 +84,7 @@ class PotentialAreasOfImpactController extends ComponentController {
         if (!this.domain.isNew) {
             if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
                 let rowIndex = this.domain.originalGridData.findIndex(item => {
-                    return item.category == record.category && item.businessUnit == record.businessUnit;
+                    return item.potAreaOfImpactName == record.potAreaOfImpactName && item.businessUnit == record.businessUnit;
                 });
                 if (rowIndex != -1) {
                     this.domain.originalGridData[rowIndex] = record;
@@ -104,13 +100,13 @@ class PotentialAreasOfImpactController extends ComponentController {
 
     removeFromList() {
         let index = this.domain.originalGridData.findIndex(item => {
-            return item.category == this.domain.currentSelectedRecord.category && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.potAreaOfImpactName == this.domain.currentSelectedRecord.potAreaOfImpactName && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
         });
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
         index = this.domain.potentialAreasOfImpactGridData.findIndex(item => {
-            return item.category == this.domain.currentSelectedRecord.category && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.potAreaOfImpactName == this.domain.currentSelectedRecord.potAreaOfImpactName && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
         });
         if (index != -1) {
             this.domain.potentialAreasOfImpactGridData.splice(index, 1);
@@ -152,7 +148,7 @@ class PotentialAreasOfImpactController extends ComponentController {
 
     reactivate() {
         let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
-        warningMessage = warningMessage.replace("%1%", this.getVariMessage("CATEGORY_CODE"));
+        warningMessage = warningMessage.replace("%1%", this.getVariMessage("POTENTIAL_AREAS_OF_IMPACT"));
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

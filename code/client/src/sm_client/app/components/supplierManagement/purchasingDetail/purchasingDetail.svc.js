@@ -1,4 +1,4 @@
-// LINT_TAG 4065F2984FA6BC7068E8A381E7EA99F86B7B0C2D5FA3E1AE759C63DF6E03AFAB
+// LINT_TAG 5CB256A401AE2186D6712861D21E29CCBFB8855BE15FEAE5FCD8F89C8E848184
 'use strict';
 import $log from 'hlog';
 
@@ -128,8 +128,10 @@ class PurchasingDetailService {
             params.manageSupplierBySiteCode = userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         }
         this.poLineList = this.dataService.getPurchasingDetailList(params).then(data => {
-            let message = data.message;
-            if (message) {
+            let response = data.data;
+            let message = response[0] ? response[0].message : null;
+            let messageType = response[0] ? response[0].messageType : null;
+            if (message && messageType != "INFO") {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
@@ -137,6 +139,10 @@ class PurchasingDetailService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#warningMess').modal('show');
+                }
                 this.poLineList = data.data;
                 this.listLoaded = true;
                 angular.element('#tabGridView').trigger('click');

@@ -1,4 +1,4 @@
-// LINT_TAG 29BEAD510245BBF47E6F0D26F011BD816A7F63111AA340E88C37A607BF77B66F
+// LINT_TAG 6864054C95B3137D57EB8AF2389FB60527EF9523B4DD73AF65322EF9BCDE1A28
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -13,7 +13,7 @@ class ReceiptsController extends PurchasingDetailController {
         this.receiptsService = receiptsService;
         this.vari = this.dataService.returnLanguage();
 
-        this.receiptsList = this.receiptsService.currentPOLine.receipts;
+        this.receiptsList = this.receiptsService.currentPOLine ? this.receiptsService.currentPOLine.receipts : [];
 
         this.gridContainer = 'gridContainer';
         this.purchaseReceiptsGenericName = this.enums.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;

@@ -1,4 +1,4 @@
-// LINT_TAG D57F444A63A03258342E4612BA50793BDFE0597EEDC41A14674A1B12CA2995E3
+// LINT_TAG D5F05013117FF84841126135D1B5AEE47E06227E82076B982C5F24A7F21857D9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7760,15 +7760,15 @@ class ShopFloorExecutionController extends ComponentController {
         // this.groupNoToAssetVal = [];
         if (this.customElementData) {
             for (var key1 in this.customElementData) {
-                if (key1.includes('ev2') && !this.customElementData[key1.replace('ev2', '')]) {
+                if (key1.includes('ev2') && (!this.customElementData[key1.replace('ev2', '')] && this.customElementData[key1.replace('ev2', '')] != 0)) {
                     let newKey = key1.replace('ev2', '');
                     this.customElementData[newKey] = "";
                 }
-                if (key1.includes('ev3') && !this.customElementData[key1.replace('ev3', '')]) {
+                if (key1.includes('ev3') && (!this.customElementData[key1.replace('ev3', '')] && this.customElementData[key1.replace('ev3', '')] != 0)) {
                     let newKey = key1.replace('ev3', '');
                     this.customElementData[newKey] = "";
                 }
-                if (key1.includes('oven') && !this.customElementData[key1.replace('oven', '')]) {
+                if (key1.includes('oven') && (!this.customElementData[key1.replace('oven', '')] && this.customElementData[key1.replace('oven', '')] != 0)) {
                     let newKey = key1.replace('oven', '');
                     this.customElementData[newKey] = "";
                 }
@@ -11648,7 +11648,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.customDataCalcGridData[id][item].measure = eval(currentFormula);
             }
         }
-        getGridInstance(this.customDataCalcGridContainer + id).refresh();
+        //getGridInstance(this.customDataCalcGridContainer + id).refresh();
     }
 
     validateCustomDataCalculationSegment(completeAll) {

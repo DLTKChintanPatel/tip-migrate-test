@@ -1,16 +1,17 @@
-// LINT_TAG BA7781146A2C44E6D5E65635567F561C142F921C43565B72D2D731AFD1A12C8F
+// LINT_TAG 215E1B6A20F95C2A633812622E04BE9C1146D05B10715152FEB24DB4C84E23A8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
 
 class ViewTransactionsController extends ComponentController {
-    constructor ( name, dataService, viewtransactionsdomain, viewtransactionsservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, viewtransactionsdomain, viewtransactionsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = viewtransactionsdomain;
         this.segmentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.viewTransactionsService = viewtransactionsservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         let self = this;
 

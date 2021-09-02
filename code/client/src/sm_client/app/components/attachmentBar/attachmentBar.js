@@ -1,4 +1,4 @@
-// LINT_TAG 1E059D826E5D7243DE3F0BF32FF09828F3224D8C0DCA9C25EE71BAC7C5AA2803
+// LINT_TAG 6FBF0134577067E9A4221BA440093F4D2CA1EB91EA16C41591902B7F90358761
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1110,24 +1110,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     thisScope.moduleTypeUsesLegacy = () => {
-        switch (thisScope.settings.moduleType) {
-            case 'RI':  return false;
-            case 'NC':  return false;
-            case 'CA':  return false;
-            case 'AM':  return false;
-            case 'IP':  return false;
-            case 'AC':  return false;
-            case 'SN':  return false;
-            case 'SR':  return false;
-            case 'DM':  return false;
-            case 'CH':  return false;
-            case 'TM':  return false;
-            case 'TCM': return false;
-            case 'APQ': return false;
-            case 'FME': return false;
-            case 'G':   return false;
-            default:   return !thisScope.settings.isNotLegacy;
-        }
+        return false;
     };
 
     thisScope.downloadFile = function(aFile) {

@@ -1,11 +1,11 @@
-// LINT_TAG C3939F0B9206D9CE75C84DA85014EEDE2FF26B10CB53303089844234C5700B1B
+// LINT_TAG 22A3CAFE229B855DA23D9E903308292F1F453D2E43687FED057EBE357FCF1D24
 'use strict';
 import $log from 'hlog';
 import ViewDpmResultsController from '../viewDpmResults.controller';
 
 class ViewDpmResultsFormViewController extends ViewDpmResultsController {
-    constructor(viewDpmResultsFormViewService, dataService, $state, viewdpmresultsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('viewDpmResultsFormView', dataService, viewdpmresultsdomain, viewDpmResultsFormViewService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(viewDpmResultsFormViewService, dataService, $state, viewdpmresultsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('viewDpmResultsFormView', dataService, viewdpmresultsdomain, viewDpmResultsFormViewService, $state, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -35,17 +35,15 @@ class ViewDpmResultsFormViewController extends ViewDpmResultsController {
 
         $scope.$on( 'RECORD_CHANGED', () => {
             $log.info("viewDpmResultsFormView tip:logout");
-            if(self.domain.selectedListRow){
+            if (self.domain.selectedListRow) {
                 self.domain.selectedListRow.calcDateString = self.domain.selectedListRow ? self.dateToFrmtDateDetailed(self.domain.selectedListRow.calcDate) : "";
             }
         });
 
-        if(this.domain.selectedListRow){
+        if (this.domain.selectedListRow) {
             this.domain.selectedListRow.calcDateString = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.calcDate) : "";
         }
     }
-
-  
 }
 
 export default ViewDpmResultsFormViewController;

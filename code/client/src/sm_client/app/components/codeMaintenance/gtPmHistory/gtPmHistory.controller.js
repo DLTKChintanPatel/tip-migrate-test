@@ -1,4 +1,4 @@
-// LINT_TAG 227CC19B13E649E50512E8B9150851A6B75B30A5A5DB0C421E32E12575923C8
+// LINT_TAG A9CC9DB75B32CFF6A8C09211C7B5CCD194F98DBA54982E9CCD537413DF9680F2
 'use strict';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -8,6 +8,7 @@ import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomF
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class gtPmHistoryController extends CodeMaintenanceController {
@@ -65,19 +66,9 @@ class gtPmHistoryController extends CodeMaintenanceController {
             }
             if (days >= 0) {
                 let params = this.prepParamsForReport();
-                this.gtPmHistoryService.printGtPmHistoryReport(params).then(result => {
-                    var contentDispositionHeader = result.headers('Content-Disposition');
-                    var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                    var file = new Blob([ result.data ], { "type": 'octet/stream' });
-                    let dllink = document.createElement('a');
-                    dllink.href = window.URL.createObjectURL(file);
-                    dllink.setAttribute("download", fileName);
-                    document.body.appendChild(dllink);
-                    dllink.click();
-                    document.body.removeChild(dllink);
-                    this.domain.downloadReportScope = undefined;
-                    angular.element('#downloadCommentsModel').modal('hide');
-                });
+                this.domain.downloadReportScope = undefined;
+                angular.element('#downloadCommentsModel').modal('hide');
+                downloadFileFromServer('PUT', 'gt/generatePmHistoryReport', params);
             } else {
                 if (days < 0) {
                     this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");

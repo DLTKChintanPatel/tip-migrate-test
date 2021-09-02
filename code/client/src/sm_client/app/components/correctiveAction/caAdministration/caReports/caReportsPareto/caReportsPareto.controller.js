@@ -1,4 +1,4 @@
-// LINT_TAG BCD24EB1152540731DB82D2DA835C7837FD40CE828D00C5C6560A90E910F589E
+// LINT_TAG A169C1194FFDDE9262417D63A961AE2A7CD576FA4C4E629B1570789034724913
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -57,6 +57,7 @@ class caReportsParetoController extends caReportsController {
     }
 
     triggerReport() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo, '#dateFrom')) {
             this.updateMRUs();
             this.downloadReport();

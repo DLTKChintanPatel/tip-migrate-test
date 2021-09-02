@@ -1,4 +1,4 @@
-// LINT_TAG CF3A20716FF6892AB8547638D1254C14865C6C441F26BFAEB27528B52135B10D
+// LINT_TAG 4D585CC55792DADC51BCA675C20573CA9B5C1A44199448C88A8B8AB9FF2C8CD5
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -11,8 +11,8 @@ import { openWarehouseFindForm } from '../../../../common/warehouseFindForm/ware
 import { openFactoryFindForm } from '../../../../common/factoryFindForm/factoryFindForm.controller';
 
 class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspectionController {
-    constructor(riMaintainLocByInspectionQueryService, dataService, $state, rimaintainlocbyinspectiondomain, $stateParams, $q, $scope, $location, $timeout, rimaintainlocbyinspectionservice) {
-        super('riMaintainLocByInspectionQuery', dataService, rimaintainlocbyinspectiondomain, riMaintainLocByInspectionQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(riMaintainLocByInspectionQueryService, dataService, $state, rimaintainlocbyinspectiondomain, $stateParams, $q, $scope, $location, $timeout, rimaintainlocbyinspectionservice, messageDialogBoxService) {
+        super('riMaintainLocByInspectionQuery', dataService, rimaintainlocbyinspectiondomain, riMaintainLocByInspectionQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -58,7 +58,7 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
             "dateRecTo":    this.dateToFrmtDate(this.domain.query.dateRecTo)
         };
         this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList(params).then(data =>{
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = data.message;
                 angular.element("#warningModal").modal("show");
             } else {
