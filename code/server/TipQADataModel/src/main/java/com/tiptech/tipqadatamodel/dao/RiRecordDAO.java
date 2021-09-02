@@ -1,4 +1,4 @@
-// LINT_TAG 1C8521B650383EB643C32029767AE3834CCA11801CAAB7092FA50F1854F19CCF
+// LINT_TAG 10FBA0C354D1E99E57CFC223F26BC9A9F19CF13E0A60EFA42287F44B3FA56B10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -895,6 +895,34 @@ public class RiRecordDAO extends BaseDAO{
                 + nameSpacewithDot + "USED_IN_1916_SAMP, "
                 + nameSpacewithDot + "TRACE_FROM_HOST, "
                 + nameSpacewithDot + "DATE_SOURCE_INSP_DUE";
+    }
+
+    public Boolean receiverPreviouslyCombined(String receiverNum, String businessUnit, String hostOrderNumber) {
+        Boolean response;
+        if ( isNullorEmpty(hostOrderNumber) ) {
+            response = false;
+        } else {
+            StringBuilder sql = new StringBuilder(6144);
+
+
+            sql.append("SELECT SR.RECEIVER_NUM, SR.HOST_ORDER_NUMBER \n"
+                    + "FROM SR_RECEIVER SR, RI_RECORD RI \n"
+                    + "WHERE SR.BUSINESS_UNIT = RI.BUSINESS_UNIT \n"
+                    + " AND SR.RECEIVER_NUM = RI.RECEIVER_NUM \n"
+                    + " AND SR.BUSINESS_UNIT = :BUSINESS_UNIT \n"
+                    + " AND SR.HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER \n"
+                    + " AND (RI.RECEIVER_NUM <> :RECEIVER_NUM OR RI.RECEIVER_NUM = :RECEIVER_NUM )");
+
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("HOST_ORDER_NUMBER", hostOrderNumber);
+            query.setParameter("RECEIVER_NUM", receiverNum);
+            List<Object[]> resultList = query.list();
+            response = !resultList.isEmpty();
+        }
+
+        return response;
     }
 
 }
