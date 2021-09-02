@@ -1,4 +1,4 @@
-// LINT_TAG 8F4D95C40EBD334001335C6DCE7A6A75263AC68EF53EEA90B65366E6F456E5BC
+// LINT_TAG 2BE0AA32F419916EBD82ADD810B12F2F6B54CDE4255EF0EAFD93FF7A70854C7A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7445,11 +7445,25 @@ public class InspectionService {
         return response;
     }
 
+    private BigDecimal getLinkedNcQty(IpRecord ipRecord) {
+        List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(ipRecord.getBusinessUnit(), "IP", ipRecord.getIpsn());
+        BigDecimal ncQty = BigDecimal.ZERO;
+        for(LinkedNcDTO linkedNc : linkedNcRecords) {
+            if(linkedNc.getNcStatus().equals("CLS")) {
+                ncQty = ncQty.add(BigDecimal.valueOf(linkedNc.getNcQtyNc()));
+            }
+        }
+        return ncQty;
+    }
+
     private List<IpFirstPassYieldReportDTO> getDataForFirstPassYieldReport(List<IpRecord> ipRecordForReport, IpFirstPassYieldReportRequestDTO req) throws ParseException {
         List<IpFirstPassYieldReportDTO> ipRecordsList = new ArrayList<>();
         Map<String, List<IpRecord>> ipRecordsByGroup = new HashMap<>();
         //Arrange data by group
         for(IpRecord ipRecord : ipRecordForReport) {
+            BigDecimal ncQty = ipRecord.getQtyMrb() == null ? BigDecimal.ZERO : ipRecord.getQtyMrb();
+            ncQty = ncQty.add(getLinkedNcQty(ipRecord));
+            ipRecord.setQtyMrb(ncQty);
             String groupByFieldValue = null;
             switch (req.getGroupBy()) {
                 case "partNumberOperation":
