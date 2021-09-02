@@ -1,4 +1,4 @@
-// LINT_TAG 97255D05F2DAE15F32608F4753A2D827C7C9E57E42F0F49AFF706D8C351DA260
+// LINT_TAG EB54AF19C84005846DF38650B7AEB4F290C03C552C0227FAC761CAEB5FC89B04
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1507,14 +1507,14 @@ class DataSegmentDetailController extends DataSegmentController {
             {
                 "alignment":    'center',
                 "dataField":    'displayOrder',
-                "allowEditing": !this.domain.viewOnly || !this.screenIsViewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.DISPLAY_ORDER
             },
             {
 
                 "alignment":    'center',
                 "dataField":    'testName',
-                "allowEditing": !this.domain.viewOnly || !this.screenIsViewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.TEST_NAME
             },
             {
@@ -1537,7 +1537,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 "alignment":    'center',
                 "dataField":    'valueDesc',
                 "caption":      lang.VALUE_DESCRIPTION,
-                "allowEditing": !this.domain.viewOnly || !this.screenIsViewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
             },
             {
                 "alignment": 'center',
@@ -1558,20 +1558,20 @@ class DataSegmentDetailController extends DataSegmentController {
                 "alignment":    'center',
                 "dataField":    'toleranceMin',
                 "caption":      lang.TOLERANCE_MIN,
-                "allowEditing": !this.domain.viewOnly || !this.screenIsViewOnly
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly
             },
             {
                 "alignment":    'center',
                 "dataField":    'toleranceMax',
                 "caption":      lang.TOLERANCE_MAX,
-                "allowEditing": !this.domain.viewOnly || !this.screenIsViewOnly
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly
             },
             {
                 "alignment":    'center',
                 "dataField":    'formula',
                 "caption":      lang.FORMULA,
                 "minWidth":     300,
-                "allowEditing": !this.domain.viewOnly || !this.screenIsViewOnly
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly
             }
         ];
         return columns;
@@ -1913,27 +1913,27 @@ class DataSegmentDetailController extends DataSegmentController {
             {
                 "alignment":    'center',
                 "dataField":    'groupName',
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.GROUP_NAME
             },
             {
                 "alignment":    'center',
                 "dataField":    'groupNo',
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.GROUP
             },
             {
 
                 "alignment":    'center',
                 "dataField":    'assetValue',
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.ASSET_NUMBER_TO_CAPTURE
             },
             {
                 "alignment":          'center',
                 "dataField":          'isRequired',
                 "dataType":           "boolean",
-                "allowEditing":       !this.domain.viewOnly,
+                "allowEditing":       !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":            lang.REQUIRED,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.isRequired == 'T' ? true : false;
@@ -1969,10 +1969,13 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.domain.viewOnly'
+            "dataSource": 'vm.results',
         };
-        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": self.gridCanEdit,
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -2036,7 +2039,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         } else {
                             container.append(` `);
                         }
-                        if (!self.domain.viewOnly ) {
+                        if (!self.domain.viewOnly && !self.screenIsViewOnly ) {
                             if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
                                 container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindForm(${options.data.rowId})"></i>`)(self.scope));
                             } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {
