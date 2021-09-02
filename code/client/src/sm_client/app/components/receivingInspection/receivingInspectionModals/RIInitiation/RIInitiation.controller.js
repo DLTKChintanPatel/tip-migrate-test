@@ -1,6 +1,7 @@
-// LINT_TAG CD026A783DF1BB1A4657592993ED826E8F923BCF2242DBA099E06CC9A924C45A
+// LINT_TAG F8A782A995387153E159B4A9B64854A7EDE3643D6C3BDEC39EB5726FAEE5CAB9
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
@@ -9,6 +10,7 @@ import ReceivingInspectionController from '../../receivingInspection.controller'
 import { openRISerialNumberModal } from '../RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
+import { openTraceableElementSelectModal } from './../riTraceableElementSelect/riTraceableElementSelect.controller';
 
 var riic;
 class RIInitiationController extends ReceivingInspectionController {
@@ -674,11 +676,24 @@ class RIInitiationController extends ReceivingInspectionController {
     // Other modals
 
     openAddOrRemoveSerialModal() {
-        openRISerialNumberModal();
+        if (this.isEligibleToOpenSerialModal()) {
+            let uniqueTraceableElementList = this.getUniqueTraceableElementList();
+            if (uniqueTraceableElementList.length > 0) {
+                openTraceableElementSelectModal(this, uniqueTraceableElementList);
+            } else {
+                openRISerialNumberModal();
+            }
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("SERIAL_NUMBERS_CANNOT_BE_ASSIGNED_WITH_ONLY_PARTIAL_TRACEABLE_ELEMENTS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     openRITraceabilityModal() {
-        openRITraceabilityModal(true);
+        if (this.isEligibleToOpenTraceabilityModal()) {
+            openRITraceabilityModal(true);
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     canAddOrRemoveTraceability() {
@@ -720,6 +735,27 @@ class RIInitiationController extends ReceivingInspectionController {
 
     disableAddSubTier() {
         return this.domain.riSetup.activateSupplierDetail == "D";
+    }
+
+    isEligibleToOpenSerialModal() {
+        let lotQty = lodash.get(this, 'domain.currentSelectedRI.lotQty');
+        let transactList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        transactList = transactList.filter(item => this.isNullOrEmptyString(item.beginningSn));
+        let totalQty = this.getTotalQtyOfTransactList(transactList);
+        return totalQty == 0 || totalQty == lotQty;
+    }
+
+    isEligibleToOpenTraceabilityModal() {
+        let lotQty = lodash.get(this, 'domain.currentSelectedRI.lotQty');
+        let transactList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        transactList = transactList.filter(item => item.beginningSn);
+        return transactList.length == 0 || transactList.length == lotQty;
+    }
+
+    getTotalQtyOfTransactList(transactList) {
+        let totalQty = 0;
+        transactList.forEach(item => totalQty += item.qtySn);
+        return totalQty;
     }
 }
 
