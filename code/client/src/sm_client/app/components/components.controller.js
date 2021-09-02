@@ -1353,6 +1353,9 @@ class ComponentController {
             str = "" + date.getSeconds();
             let seconds = pad.substring(0, pad.length - str.length) + str;
             let amOrPm = hours >= 12 ? ' pm' : ' am';
+            if (hours > 12) {
+                hours = hours - 12;
+            }
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             if (frmtDate.includes("NaN")) {
