@@ -1,4 +1,4 @@
-// LINT_TAG 8F915F322D699E31A8FA218B765644FAE67061F8005A799D37E3189AD128E881
+// LINT_TAG E4A817AE59919D2F7E81EC88A86BAB7771C7F1F0CABF0D79BDE9C2DF643483E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -357,12 +358,15 @@ public class InterfaceERPService extends BaseBackgroundService {
 
 
             logger.log(Level.DEBUG, "ABOUT TO PROCESS AGENT. :"+agentInfo);
-            response = processSpecificAgent(agentInfo);
+            List<InterfaceAgentNotificationDTO> agentNotifications = new ArrayList<>();
+
+            response = processSpecificAgent(agentInfo, agentNotifications);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
                 logger.log(Level.DEBUG, "CALLING INTERFACE TO QA SERVICe. :"+agentInfo);
-                response = (interfaceToTipQaService.processSpecificAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
+                response = (interfaceToTipQaService.processSpecificAgent(agentInfo, agentNotifications) && ((response != null) ? response:Boolean.FALSE));
             }
+
 
         } catch (Exception e) {
             logger.error("InterfaceERPService.processAgent Exception ", e);
@@ -426,7 +430,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
 
-    public Boolean processSpecificAgent(AgentInfoDTO agentInfo) throws Exception {
+    public Boolean processSpecificAgent(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
@@ -450,7 +454,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                     response = processAgentBom(agentInfo, logId);
                     break;
                 case COMMODITY:
-                    response = processAgentCommodity(agentInfo, logId);
+                    response = processAgentCommodity(agentInfo, logId, agentNotifications);
                     break;
                 case CONTRACT:
                     response = processAgentProject(agentInfo, logId);
@@ -588,7 +592,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         return true;
     }
 

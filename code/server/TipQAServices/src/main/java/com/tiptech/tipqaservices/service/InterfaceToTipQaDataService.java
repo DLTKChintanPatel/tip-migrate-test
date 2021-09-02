@@ -1,4 +1,4 @@
-// LINT_TAG 1F203D8E62BCA49BBD5A792C9A43E0996A07137C7C88968F6B5011C66A1172CF
+// LINT_TAG B245879514626FB03D41F9246543B075800C47AE5AD649B733EB6D5CD173B7C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +135,6 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -143,6 +142,7 @@ import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
@@ -187,6 +187,7 @@ import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -220,7 +221,6 @@ import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
 import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
-import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -263,6 +263,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
@@ -325,7 +326,17 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.StringJoiner;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -724,6 +735,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private ItemMasterService itemMasterService;
+
+    @Autowired
+    private InterfaceAgentNotificationService interfaceAgentNotificationService;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) ) {
@@ -2234,10 +2248,12 @@ public class InterfaceToTipQaDataService {
     }
 
 
-    public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId,
+                                         List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         int agentRecordProcessCount = 0;
+        HashMap<String, String> uniqueIdentifier = new HashMap<>();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Commodity");
@@ -2248,6 +2264,8 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgCommodities.size();
             }
             for (StgCommCode stgCommodity : stgCommodities) {
+                uniqueIdentifier = new HashMap<>();
+                uniqueIdentifier.put("commRefNum", stgCommodity.getCommRefNum());
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Commodity record: " + stgCommodity.getCommRefNum(), logs);
@@ -2287,14 +2305,17 @@ public class InterfaceToTipQaDataService {
 
                     stgCommodity.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgCommodity);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgCommodity, uniqueIdentifier, agentNotifications);
                     stgCommCodeDAO.saveCommodityCode(stgCommodity, false, logId, agentInfo, logs);
             }
             response = true;
-        } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            String errorMessage = "InterfaceToTipQaDAO.processAgentCommodity Exception: " + ex.getMessage();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+                    errorMessage , logs, stackTrace);
+            interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, agentNotifications);
+            logger.error(ex);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,

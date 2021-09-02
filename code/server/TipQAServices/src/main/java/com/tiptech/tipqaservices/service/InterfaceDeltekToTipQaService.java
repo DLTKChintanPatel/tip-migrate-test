@@ -1,4 +1,4 @@
-// LINT_TAG 369562AF5E6CF0523A077F2A6C93CEA7112B0C9227FA33C0E68542673380D20E
+// LINT_TAG 82AAE8311ABA2423AFF4163A23F28E4544814DFBA0C3D0A06BC019A74FA582F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -356,7 +357,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceDeltekToTipQAService.processAgentBom Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQAService.processAgentBom Exception ", e);;
+            logger.error("InterfaceDeltekToTipQAService.processAgentBom Exception ", e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom", logs);
             agentLog.pushAgentLog(logs, true);
@@ -365,7 +366,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId, List<InterfaceAgentNotificationDTO> agentNotifications)
             throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();

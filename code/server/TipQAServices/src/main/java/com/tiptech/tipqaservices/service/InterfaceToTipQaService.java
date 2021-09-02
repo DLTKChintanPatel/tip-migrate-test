@@ -1,4 +1,4 @@
-// LINT_TAG 8DD77802ED141BA24D07FCB96CA8D5881A8BD1720588EEEC6B7AB8E60E75735F
+// LINT_TAG B0BCD35A4F068CFBD95D5A83E5934D0CBC9E31D595EAB94BC36D07BC82D8E407
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,17 +8,20 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.BACKGROUND_AGENT_LOG_LEVEL;
-import java.io.IOException;
-import java.sql.SQLException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
 
 /**
  * @author mob
@@ -37,7 +40,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
     private InterfaceToTipQaDataService interfaceToTipQaDAO;
 
     @Override
-    public Boolean processSpecificAgent(AgentInfoDTO agentInfo) throws Exception {
+    public Boolean processSpecificAgent(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
 
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {
@@ -45,7 +48,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentBom(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case COMMODITY:
-                response = processAgentCommodity(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentCommodity(agentInfo.getBusinessUnit(), agentInfo, agentNotifications);
                 break;
             case CONTRACT:
                 response = processAgentProject(agentInfo.getBusinessUnit(), agentInfo);
@@ -143,14 +146,14 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentCommodity(businessUnit, agentInfo, logId);
+            response = interfaceToTipQaDAO.processAgentCommodity(businessUnit, agentInfo, logId, agentNotifications);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface staging to TipQa",true);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);

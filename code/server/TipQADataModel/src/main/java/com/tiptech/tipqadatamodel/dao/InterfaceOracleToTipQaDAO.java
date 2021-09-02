@@ -1,4 +1,4 @@
-// LINT_TAG AC4B7BFB135C6E802C6778B49D79672D3CC976F4905DBCC4F1F83C0C583FF281
+// LINT_TAG 84773F610050AE67640BA35410868F279D600D45C503B1B71AFDAC5F477DD7F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessSubAgentDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberRangeResponseDTO;
@@ -441,7 +442,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
 
-    public Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId, List<InterfaceAgentNotificationDTO> agentNotifications)
             throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
