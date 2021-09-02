@@ -1,4 +1,4 @@
-// LINT_TAG 25E13901484120CFEC86EA394FA653CE2DB236A1CD915F44EDBAE780DE761058
+// LINT_TAG BDD918F375A86C63D1EBA9DCFA92353A288E428608033A3F706DBB5333E11663
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -544,7 +544,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             "risn":                  this.domain.modifiedRiIdentRec.riRecord.risn,
             "userAcceptedWarnings":  this.domain.modifiedRiIdentRec.userAcceptedWarnings,
             "riSubTierAssociations": this.riSubTierAssociationsToSave,
-            "checkForAutomation":    checkForAutomation
+            "checkForAutomation":       checkForAutomation,
+            "selectedSourceInspection": this.selectedSIRecord.risn
         };
         this.saveFunction = this.RIInitiationClickOK;
         return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
@@ -559,14 +560,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         }
                     });
                 } else if (data.message == 'MATCHING_SOURCE_INSPECTION_FOUND') {
+                    let sourceInspection = (this.selectedSIRecord && this.selectedSIRecord.receiverNum) ? this.selectedSIRecord.receiverNum : data.sourceInspection;
                     let message = this.getVariMessage(data.message);
-                    message = message.replace("%1%", data.sourceInspection);
+                    message = message.replace("%1%", sourceInspection);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                         if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             this.actuallyDoInitiation(false);
                         } else {
                             this.skipUsingSourceInspection = true;
-                            this.sourceInspectionUsed = data.sourceInspection;
+                            this.sourceInspectionUsed = sourceInspection;
                             this.doSkipLot({}, false);
                         }
                     });
@@ -617,14 +619,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 let criteria = data.riCriteriaRecords;
                 let siCriteria = new Map();
                 for (let row of data1.riCriteriaRecords) {
-                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty });
+                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty, 'attribute': row.attribute });
                 }
                 for (let row of criteria) {
                     let key = `${row.critCode}:${row.critRev}`;
                     if (siCriteria.has(key)) {
                         let qtys = siCriteria.get(key);
-                        row.passQty = qtys.passQty;
-                        row.failQty = qtys.failQty;
+                        row.passQty = row.sampleSize < qtys.passQty ? row.sampleSize : qtys.passQty;
+                        row.failQty = row.sampleSize < qtys.failQty ? row.sampleSize : qtys.failQty;
+                        row.attribute = qtys.attribute;
                         row.operationStatus = "SOURCE";
                     }
                 }
