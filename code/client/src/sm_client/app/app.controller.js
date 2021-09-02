@@ -1,4 +1,4 @@
-// LINT_TAG 1E92FD2CA8706F8344DDA987D0CFA9B6785D5DD44BF147954840030779064407
+// LINT_TAG CDA21FA611A4C1726F21B68E3156C813D422D4F681C8498D1D492190BD9569A3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6040,8 +6040,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangePriority1133'),
                                         "name":       lang.CHANGE_PRIORITY,
-                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
-                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "url":        "app.codemaintenance.changepriority.changepriorityquery",
+                                        "parentName": "app.codemaintenance.changepriority",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangePriority1133 ? this.userData.menuAccessMap.CMfrmChangePriority1133.accessType : "N",
                                         "module":     "CM"
                                     }

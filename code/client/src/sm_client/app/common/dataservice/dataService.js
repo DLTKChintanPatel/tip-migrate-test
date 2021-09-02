@@ -1,4 +1,4 @@
-// LINT_TAG 4DF8DA025811BC66001A9F027E0D2664B7F3FBF9E3B8198930D2B40123D84F75
+// LINT_TAG 256F3C18683EF8DD5121CBFB88CFC40C26BF76FF4C0CE12D210CC88F52CA39B9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10475,7 +10475,7 @@ class DataService {
         return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
     }
 
-   // CM Type API calls
+    // CM Type API calls
     getCmTypeList(params) {
         return this.doPut('cm/getCmTypeList', params);
     }
@@ -10494,6 +10494,14 @@ class DataService {
 
     saveOrUpdateChangeManagementModule(params) {
         return this.doPut('saveOrUpdateChangeManagementModule', params);
+    }
+
+    saveUpdateChangePriority(params) {
+        return this.doPut('cm/updateSaveChangePriority', params);
+    }
+
+    getChangePriorityList(params) {
+        return this.doPut('cm/getChangePriorityList', params);
     }
 
     static factory($q, $http, restService) {
