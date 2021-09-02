@@ -1,4 +1,4 @@
-// LINT_TAG A2944963C91EB59CB41B2534838AEB10C056B04FB8FCAE194153D3D04BBD6707
+// LINT_TAG 68BABC7CE477DFEB561C1722561D294C7504B5CF4A89C6600EF7E9A73D66FEC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,12 +32,14 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.InspectionPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -90,7 +92,10 @@ public class SupplierManagementController {
             logger.error(e.getMessage(), e);
             response = new ArrayList();
             response.add(new PurchasingDetailListResponseDTO());
-            response.get(0).setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.get(0).setMessage(message);
+            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
         }
         return response;
     }

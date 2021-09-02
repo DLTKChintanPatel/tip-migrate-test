@@ -1,9 +1,10 @@
-// LINT_TAG BE54233E294660AE3A1AF7680F390AF838E1E6CB4CD2382B9A45C6FF1522411A
+// LINT_TAG 5F9763B37E442ACE99031E44037A62FE955D0C0DE0C6AC6F5F3A35FEB3698DBD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class ChProcessReportMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> reportTypes, List<String> businessUnitList) {
-        Set<String> newReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getChProcessReportSet().contains(reportType)).collect(Collectors.toSet());
+        Set<String> newReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getChProcessReportSet().contains(reportType)  && !StringHelper.isNullorEmpty(reportType)).collect(Collectors.toSet());
         if (!newReportTypes.isEmpty()) {
             try {
                 List<ChProcessReport> chProcessReportList = complaintHandlingDAO.getChTypeRelData(

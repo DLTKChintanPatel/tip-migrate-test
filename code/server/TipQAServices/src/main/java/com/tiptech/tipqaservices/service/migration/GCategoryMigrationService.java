@@ -1,10 +1,11 @@
-// LINT_TAG 55BC77F9D017DAF3335FE38737F23FA37022C5597BFC5F689C7C75CFAE37DD4
+// LINT_TAG F4D638295E975495DA8249280A9F98EDF441B8E5EBBF2EE042087807886B1D4
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> categoryCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredCategoryCodes = categoryCodes.stream().filter(categoryCode -> !exportTracker.getCategoryCodeSet().contains(categoryCode)).collect(Collectors.toSet());
+        Set<String> filteredCategoryCodes = categoryCodes.stream().filter(categoryCode -> !exportTracker.getCategoryCodeSet().contains(categoryCode) && !StringHelper.isNullorEmpty(categoryCode)).collect(Collectors.toSet());
         if (!filteredCategoryCodes.isEmpty()) {
             try {
                 List<GCategory> gCategoryList = gCategoryDAO.getGCategoryList(new ArrayList<>(filteredCategoryCodes), businessUnitList, null);

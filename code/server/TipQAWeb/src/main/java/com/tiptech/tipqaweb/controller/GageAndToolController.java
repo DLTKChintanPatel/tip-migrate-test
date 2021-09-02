@@ -1,4 +1,4 @@
-// LINT_TAG 42B47C76B0AEFAD2A886B19E471C35794AFEDBC71D81EAF82D4E5792A15CE52B
+// LINT_TAG A68F839A729B9F69D593B41AF6EF249B413223DD042F5B72BD5DF80DE75A9B4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -182,7 +182,9 @@ public class GageAndToolController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new GtAssetTransactionsResponseDTO();
-            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -436,7 +438,8 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GageRRAnalysisQueryResonseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

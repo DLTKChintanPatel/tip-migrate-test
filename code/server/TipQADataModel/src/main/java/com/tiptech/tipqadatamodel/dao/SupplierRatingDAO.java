@@ -1,4 +1,4 @@
-// LINT_TAG 584A90F700F76E059F4F3487E2FDDADB1E534E1D6A9689F1318DB5E762B23BB8
+// LINT_TAG E71B271D534BB7C9EFFAE610A67FF5A80A2A1CF4F809A62DC2357A4308DCA34D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
@@ -197,7 +197,7 @@ public class SupplierRatingDAO {
     }
 
     public List<SupplierMonthlyResult> getMonthlyResults(SupplierMonthlyResultRequestDTO request,
-            List<String> businessUnitMBUList) {
+            List<String> businessUnitMBUList, int limit) {
         StringBuilder sql = new StringBuilder(2048);
         
         sql.append(" SELECT DISTINCT V.V_NUMBER, V.V_NAME, V.V_STATUS, V.PARENT_V_NUMBER, S.APP_CLASS, S.SITE_CODE ");
@@ -362,6 +362,9 @@ public class SupplierRatingDAO {
             if (!StringHelper.isNullorEmpty(request.getRatingYear())) {
                 query.setParameter("RATE_YR", request.getRatingYear());
             }
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
 
         List<Object[]> qryResponseList = query.list();

@@ -1,4 +1,4 @@
-// LINT_TAG C7B62D1DDB6CB5C271F200D782CAB6B100F418B164D581D00F0B0E977DA497B6
+// LINT_TAG C4246453D25C84FC338F959741F0B46FB6C73FCF5653C3F56E4DEFAF08DC435E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,17 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -25,6 +16,15 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -201,7 +201,7 @@ public class GClassCodeDAO extends BaseDAO {
         sb.append(" ON G_CLASS_CODE.G_CLASS_CODE_PK = G_CLASS_CODE_EXT.G_CLASS_CODE_PK \n");
         sb.append(" AND G_CLASS_CODE.BUSINESS_UNIT = G_CLASS_CODE_EXT.BUSINESS_UNIT \n");
         sb.append(" WHERE G_CLASS_CODE.BUSINESS_UNIT IN (:businessUnits) \n");
-        sb.append(" AND G_CLASS_CODE.CLASSIFICATION IN (:classifications \n");
+        sb.append(" AND G_CLASS_CODE.CLASSIFICATION IN (:classifications) \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());

@@ -1,4 +1,4 @@
-// LINT_TAG CD3FA44A3FA00A30A3A95BB8AA1F84178321E4549181E45F93CBA3EB85A28E3B
+// LINT_TAG CF78EE06D8612211C53E188DBA28131104A4504159B5103CDC5596E1AB0B7FF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -14,15 +15,19 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.RoutingAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
@@ -79,11 +84,29 @@ public class RoutingCodeService {
     
     @Autowired
     private WorkCenterDAO workCenterDAO;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
    public RoutingListResponseDTO getRoutingList(RoutingListRequestDTO req){
        RoutingListResponseDTO response = new RoutingListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       response.setRouteList(routeCodeDAO.getRouteCodeQuery(req, businessUnitList));
+       int max = 0;
+       int maxplus = 0;
+       if (req.isAllowMaxRecordsLimit()) {
+           GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+           max = (int) setup.getMaxRecordCount();
+           if (max > 0) {
+               maxplus = max + 1;
+           }
+       }
+       List<RoutingListDTO> routingList = routeCodeDAO.getRouteCodeQuery(req, businessUnitList, maxplus);
+       if (req.isAllowMaxRecordsLimit() && routingList != null && max > 0 && routingList.size() > max) {
+           response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+           response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+           routingList.subList(max, routingList.size()).clear();
+       }
+       response.setRouteList(routingList);
        return response;
    }
    

@@ -1,4 +1,4 @@
-// LINT_TAG 67888C1DA24C6051A44F7AF76D5613011935398335244312EAD69E79AB7D743F
+// LINT_TAG 700EAF34A9EA3689D86F7B8FDD7A1ADA12784E5AE8A2A40E270493013502DDBD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -300,7 +300,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return results;
     }
 
-    public List<SnUpperLevelDTO> queryTraceableConfigurationList(String busUnit, List<String> buList, QueryOptionsDTO qOptions) {
+    public List<SnUpperLevelDTO> queryTraceableConfigurationList(String busUnit, List<String> buList, QueryOptionsDTO qOptions, int limit) {
         List<SelectDTO> selects = qOptions.getSelects();
 
         StringBuilder sql = new StringBuilder(1024);

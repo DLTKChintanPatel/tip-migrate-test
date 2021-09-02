@@ -1,10 +1,11 @@
-// LINT_TAG E250924DA850BA3F3C3847C7F41823B15437F415C702008C7CEBCA968EF41394
+// LINT_TAG 9AFF76A4D78DD2DD0B1F0F23C7A6B90588261AB011AE46592B924C3C239F4AF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class TmTrainingMethodMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> trainingMethods, List<String> businessUnitList) {
-        Set<String> newTrainingMethods = trainingMethods.stream().filter(trainingMethod -> !exportTracker.getTrainingMethodSet().contains(trainingMethod)).collect(Collectors.toSet());
+        Set<String> newTrainingMethods = trainingMethods.stream().filter(x -> !exportTracker.getTrainingMethodSet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newTrainingMethods.isEmpty()) {
             try {
                 List<TmTrainingMethod> trainingMethodObjList = tmCodeMaintDAO.getTmTrainingMethodList(new ArrayList<>(newTrainingMethods), businessUnitList);

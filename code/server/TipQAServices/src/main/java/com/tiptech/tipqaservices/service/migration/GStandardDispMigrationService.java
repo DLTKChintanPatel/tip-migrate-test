@@ -1,10 +1,11 @@
-// LINT_TAG F3A5A56B694E47854EABACCE64F7660A1CE8BCA6A0B09AD76FC8FB5558CC33C9
+// LINT_TAG 61ADEC649DF746BB5952C820E8F1A14DE7129FD8DEB6EABC2A28E71AE097DD3B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -49,7 +50,7 @@ public class GStandardDispMigrationService extends BaseMigrationService {
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> shortDescList, List<String> businessUnitList) throws SQLException {
 
-        Set<String> newShortDescs = shortDescList.stream().filter(x -> !exportTracker.getStandardDispSet().contains(x)).collect(Collectors.toSet());
+        Set<String> newShortDescs = shortDescList.stream().filter(x -> !exportTracker.getStandardDispSet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newShortDescs.isEmpty()) {
             try {
                 List<GStandardDisp> standardDispList = standardDispDAO.getGStandardDispList(new ArrayList<>(newShortDescs), businessUnitList);
