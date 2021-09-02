@@ -52,13 +52,13 @@
         <property name="hostOrganization" type="string">
             <column length="10" name="HOST_ORGANIZATION"/>
         </property>
-        <property name="oPControlInspection" type="string">
+        <property name="opControlInspection" type="string">
             <column name="OP_CONTROL_INSPECTION" length="1" default="'F'"/>
         </property>
-        <property name="oPControlManufacturing" type="string">
+        <property name="opControlManufacturing" type="string">
             <column name="OP_CONTROL_MANUFACTURING" length="1" default="'F'"/>
         </property>
-        <property name="oPControlOsp" type="string">
+        <property name="opControlOsp" type="string">
             <column name="OP_CONTROL_OSP" length="1" default="'F'"/>
         </property>
     </class>

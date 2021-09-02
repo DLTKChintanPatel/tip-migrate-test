@@ -1,4 +1,4 @@
-// LINT_TAG 4B9887F56BA1FE6E8B429A44CF222690C588DF333BACB0F80B6884019D44731A
+// LINT_TAG E1E2AA052B72E1B901085D7BFA94A94012BD19D19FEEC66123377698678F9C42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,35 +16,36 @@ public class StgOperation extends StgMasterBase {
     private String operationDesc;
     private long departmentId;
     private long standardOperationId;
-    private String oPControlInspection;
-    private String oPControlManufacturing;
-    private String oPControlOsp;
+    private String opControlInspection;
+    private String opControlManufacturing;
+    private String opControlOsp;
 
     public StgOperation() {
     }
 
-    public String getoPControlInspection() {
-        return oPControlInspection;
+
+    public String getOpControlInspection() {
+        return opControlInspection;
     }
 
-    public void setoPControlInspection(String oPControlInspection) {
-        this.oPControlInspection = oPControlInspection;
+    public void setOpControlInspection(String opControlInspection) {
+        this.opControlInspection = opControlInspection;
     }
 
-    public String getoPControlManufacturing() {
-        return oPControlManufacturing;
+    public String getOpControlManufacturing() {
+        return opControlManufacturing;
     }
 
-    public void setoPControlManufacturing(String oPControlManufacturing) {
-        this.oPControlManufacturing = oPControlManufacturing;
+    public void setOpControlManufacturing(String opControlManufacturing) {
+        this.opControlManufacturing = opControlManufacturing;
     }
 
-    public String getoPControlOsp() {
-        return oPControlOsp;
+    public String getOpControlOsp() {
+        return opControlOsp;
     }
 
-    public void setoPControlOsp(String oPControlOsp) {
-        this.oPControlOsp = oPControlOsp;
+    public void setOpControlOsp(String opControlOsp) {
+        this.opControlOsp = opControlOsp;
     }
 
     public long getOperationId() {
