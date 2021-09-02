@@ -165,9 +165,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "TipQA ASL Approval filter 'companyID' is empty");
                 return false;
             }
-
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             List<TipQaAslOut> tipQaASLRecords = srPartNumberStatusDAO
-                    .getTipQAASLRecords(agentInfo.getBusinessUnit(), deltekOptions.companyID, agentInfo.getMrpType());
+                    .getTipQAASLRecords(agentInfo.getBusinessUnit(), deltekOptions.companyID, agentInfo.getMrpType(), interfaceTimeZoneId);
 
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + tipQaASLRecords.size() + " records.", logs);
 
@@ -357,8 +357,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     private void processSingleManufacturingRecord(GHostTrans manufacturingRecord, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         boolean deltekRequestComplete = false;
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         try {
-            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.updateManufacturing(manufacturingRecord, agentInfo);
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.updateManufacturing(manufacturingRecord, agentInfo, interfaceTimeZoneId);
             switch (soapResponse.getSeverity()) {
                 case WARNING:
                     manufacturingRecord.setErrorMsg(soapResponse.getMessage());
@@ -425,8 +426,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     private void processSingleOperationRecord(GHostTrans operationInsp, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         boolean deltekRequestComplete = false;
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         try {
-            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.insertOperationInspection(operationInsp, agentInfo);
+            CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.insertOperationInspection(operationInsp, agentInfo, interfaceTimeZoneId);
             switch (soapResponse.getSeverity()) {
                 case WARNING:
                     operationInsp.setErrorMsg(soapResponse.getMessage());
@@ -669,7 +671,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 return;
             }
 
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO = new RcminspInsphdrQcinspections();
             GHostReceiverStatus ghrStatus = inspectionDAO.getGHostReceiverStatus(hostTrans.getBusinessUnit(), hostTrans.getInspId());
             boolean ghrStatusExist = ghrStatus != null;

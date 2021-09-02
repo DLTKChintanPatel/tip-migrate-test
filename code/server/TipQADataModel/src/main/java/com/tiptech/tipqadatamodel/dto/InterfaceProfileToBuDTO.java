@@ -1,4 +1,4 @@
-// LINT_TAG D47EACD147CF01A70CD9034150F81F8F5AA9D64F5A57AD9573764C42EF5BA292
+// LINT_TAG 7FFF480E67AE388306A63C60EBE264A12A4E39AAC7C0331CDF73D56C1B7CB7EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,8 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
         super.setRevisedBy((String)queryResult[8]);
         super.setDateRevised((Date)queryResult[9]);
         super.setErpPropertiesString((String) queryResult[10]);
-        super.setNotifiTemplt((String) queryResult[11]);
+        super.setTimeZoneId((String) queryResult[11]);
+        super.setNotifiTemplt((String) queryResult[12]);
     }
     
     

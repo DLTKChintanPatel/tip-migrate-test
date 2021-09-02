@@ -1,7 +1,12 @@
-// LINT_TAG EE508651BAEBF04E1575CCD72445F460A9195AFFE064E5E1C2F10E09F1618A49
+// LINT_TAG 528838492A604EFFF76AF655F66809074F8796AFDFDDC0E4492F6A2FC5B6A32C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -26,6 +31,8 @@ public class TmClassSchedule  extends DomainBase {
      private String reasonModified;
      private long revision;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String testScore;
      private Date dateTested;

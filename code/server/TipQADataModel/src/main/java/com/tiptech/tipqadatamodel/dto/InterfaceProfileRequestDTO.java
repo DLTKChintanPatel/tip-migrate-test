@@ -1,4 +1,4 @@
-// LINT_TAG 1B96D08819F89005941FA69C69172DE05135B8EA2C864DBDB24915CEB6E1857
+// LINT_TAG 11E287BA21C1A46183F864DD6DFEFE3375AC0792B75B84FAF43C4E9B3BA51898
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
     private Boolean deleteProfile;
     private boolean isCreating;
     private String erpPropertiesString;
+    private String timeZoneId;
     private String notifiTemplt;
 
     public String getBusinessUnit() {
@@ -113,6 +114,14 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
         this.erpPropertiesString = erpPropertiesString;
     }
 
+    public String getTimeZoneId() {
+        return timeZoneId;
+    }
+
+    public void setTimeZoneId(String timeZoneId) {
+        this.timeZoneId = timeZoneId;
+    }
+    
     public String getNotifiTemplt() {
         return notifiTemplt;
     }

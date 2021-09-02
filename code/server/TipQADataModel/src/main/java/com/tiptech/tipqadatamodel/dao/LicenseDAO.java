@@ -269,10 +269,10 @@ public class LicenseDAO extends BaseDAO {
                     gNewAudit.setMachine(client);
                     gNewAudit.setModuleid(moduleId);
                     gNewAudit.setOsuser(loginId);
-                    gNewAudit.setLoginTime(dateUtils.getCurrentDBDate());
+                    gNewAudit.setLoginTime(dateUtils.getCurrentUTCDate());
                     gNewAudit.setLoginid(loginId);
                     gNewAudit.setBusinessUnit(businessUnit);
-                    gNewAudit.setLastPingTime(dateUtils.getCurrentDBDate());
+                    gNewAudit.setLastPingTime(dateUtils.getCurrentUTCDate());
                     gNewAudit.setModulefrom(moduleFrom);
                     gNewAudit.setServerName(serverName);
                     gNewAudit.setSessionName(sessionId);
@@ -293,11 +293,11 @@ public class LicenseDAO extends BaseDAO {
                     //this.updateAudit(client, moduleId, loginId, businessUnit);
                     //updating just the PingTime doesn't actually updateRelation the GAudit for some reason, couldn't figure out why, may be a bug in hibernate.
                     //Updating PingTime along with another field (eg Comments) updates just fine.  So wrote a separate function updateAudit and called instead.
-                    gAudit.setLastPingTime(dateUtils.getCurrentDBDate());
+                    gAudit.setLastPingTime(dateUtils.getCurrentUTCDate());
                     gAudit.setModuleid(moduleId);
                     gAudit.setBusinessUnit(businessUnit);
                     gAudit.setSessionName(sessionId);
-                    gAudit.setComments(dateUtils.getCurrentDBDate().toString());
+                    gAudit.setComments(dateUtils.getCurrentUTCDate().toString());
                     session.update(gAudit);
                     logger.info("Syncing audit: login id "+ loginId + " updated");
                     logger.info("Syncing audit: Updated G_AUDIT_PK "+ gAudit.getGAuditPk());

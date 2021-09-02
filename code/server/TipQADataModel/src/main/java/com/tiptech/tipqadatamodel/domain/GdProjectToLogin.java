@@ -1,14 +1,15 @@
-// LINT_TAG F6C460BD51134E874D719C66216879D0EF8E52955AC45C779502C729BB5CE369
+// LINT_TAG 1CF8AE379CF22D3634D1941360D4AFE0133CA3902B643F1B76CC48D620B2E005
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.util.Date;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.Date;
 
 @Getter
 @Setter
@@ -16,8 +17,8 @@ public class GdProjectToLogin extends DomainBase{
     private long gdProjectToLoginPk;
     private String project;
     private String loginid;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String businessUnit;

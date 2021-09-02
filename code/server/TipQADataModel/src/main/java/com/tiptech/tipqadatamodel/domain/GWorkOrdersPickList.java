@@ -1,10 +1,13 @@
-// LINT_TAG 3FA66804344AA917C86FA638BE0F9BD6FAFD1D926188FB00AC52E6F4EF316D58
+// LINT_TAG F84547F3239E56DDE39E4DC6FBCCCC0A6A1AB3F99CFA0CAF8358DCFA659DC239
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -29,8 +32,8 @@ public class GWorkOrdersPickList  extends DomainBase {
      private String receiverNumber;
      private String serialNumber;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String heatCode;
      private String lowerWorkOrder;

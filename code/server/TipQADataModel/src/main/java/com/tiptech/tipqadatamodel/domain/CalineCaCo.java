@@ -1,4 +1,4 @@
-// LINT_TAG 6432491E3F9828B6D0F47C49DD598420757DF95A453C2AFEE1C809010A0ECF11
+// LINT_TAG 41FE83A68BB66B58E7CF58CFCEEB5067C44DC0C7041E7E7ADECCC79DB1C6A184
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -24,8 +27,8 @@ public class CalineCaCo  extends DomainBase {
      private String correctCode;
      private Long correctMtsn;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisedDate;
      private String popupComplete;
      private long preventMtsn;

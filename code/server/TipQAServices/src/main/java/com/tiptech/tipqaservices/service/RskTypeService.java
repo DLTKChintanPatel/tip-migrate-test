@@ -162,7 +162,7 @@ public class RskTypeService {
             request.setIsNew(true);
         }
         BeanUtils.copyProperties(request.getRskType(), rskType);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         rskType.setDateModified(now);
         rskType.setWhoModified(userInfo.getLoginId());
         rskType.setTypeRev(rskType.getTypeRev() + 1);
@@ -226,7 +226,7 @@ public class RskTypeService {
             response.setMessage("RSK_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(userInfo.getLoginId());
         rskTypeDAO.saveOrUpdate(approvalRecord);
@@ -303,7 +303,7 @@ public class RskTypeService {
 
     public RskTypeRelProcessReportTypeSaveUpdateResponseDTO updateSaveRskTypeRelProcessReportRecord(RskTypeRelProcessReportTypeSaveUpdateRequestDTO request) {
         RskTypeRelProcessReportTypeSaveUpdateResponseDTO response = new RskTypeRelProcessReportTypeSaveUpdateResponseDTO();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         RskTypeRptTypeRel rskTypeRptTypeRel = request.getRskTypeRptTypeRel();
         String businessUnit = rskTypeRptTypeRel.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);

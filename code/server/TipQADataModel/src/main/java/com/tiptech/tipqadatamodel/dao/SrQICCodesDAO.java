@@ -90,7 +90,7 @@ public class SrQICCodesDAO extends BaseDAO{
     public Boolean createOrUpdateSrQICCode(SrQICCodes srQICCode) throws SQLException{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        srQICCode.setDateRevised(dateUtils.getCurrentDBDate());
+        srQICCode.setDateRevised(dateUtils.getCurrentUTCDate());
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 

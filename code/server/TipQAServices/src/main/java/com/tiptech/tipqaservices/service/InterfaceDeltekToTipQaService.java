@@ -1,4 +1,4 @@
-// LINT_TAG 82AAE8311ABA2423AFF4163A23F28E4544814DFBA0C3D0A06BC019A74FA582F6
+// LINT_TAG 46E07A5E36C450B3A73319F84D5DE49FA1B1344EC9D2377D56F6FA7227CBA096
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,39 +71,37 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
-
 
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.ArrayList;
 import java.util.Objects;
-
 
 import static java.util.Objects.isNull;
 
@@ -247,8 +245,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
 
             String mainViewName = "TIPQA_BOM_V";
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 
-            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM");
+            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM", interfaceTimeZoneId);
             lastRan = hostDate.getDateModified();
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -278,8 +277,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     for (Object[] queryResult : hostBomList) {
 
-                        hostRecordDate = ((Date)(queryResult[0]));
-
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date)(queryResult[0]), interfaceTimeZoneId);
                         StgBomUpper stgBomUpper = new StgBomUpper();
                         stgBomUpper.generateDefaultValues(agentInfo);
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
@@ -287,7 +285,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomUpper.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[24], ""));
                         stgBomUpper.setUlPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[1]));
                         stgBomUpper.setUlPartRev(StringHelper.getStringValueFromQueryResult(queryResult[2], "N/A"));
-                        stgBomUpper.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgBomUpper.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgBomUpper.setAttachmentGrp(0);
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
@@ -312,7 +310,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(queryResult[5]));
                         stgBomLower.setLlComponentFindNumber(StringHelper.getStringValueFromQueryResult(queryResult[14]));
                         stgBomLower.setLlQuantity(queryResult[6] == null ? BigDecimal.ZERO: (BigDecimal) queryResult[6]);
-                        stgBomLower.setLlComponentReleaseDate((Date) queryResult[18]);
+                        stgBomLower.setLlComponentReleaseDate(dateUtils.convertToUTCTimezone((Date) queryResult[18],
+                                interfaceTimeZoneId));
                         stgBomLower.setLlEffectStartDate((Date) queryResult[21]);
                         stgBomLower.setLlEffectEndDate((Date) queryResult[22]);
                         stgBomLower.setLlRefDesignator(StringHelper.getStringValueFromQueryResult(queryResult[9]));
@@ -381,7 +380,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "COMMODITY");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "COMMODITY", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             Date hostRecordDate = null;
@@ -412,7 +412,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgCommodity.setCommRefNum(commRefNum);
                         stgCommodity.setCommDesc(Objects.toString(queryResult[1], null));
                         stgCommodity.setHostOrganization(Objects.toString(queryResult[2], null));
-                        hostRecordDate = (Date) queryResult[3];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[3], interfaceTimeZoneId);
 
                         stgCommodity.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgCommodity.setHostLastImportDate(dateUtils.getDateTime());
@@ -529,13 +529,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String cstTableName = "ITEM_MASTER_CST_TIME";
             Boolean deltekRevisionInControl = agentOptions.revisionControl;
 
-            GHostTableDates hostPartDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), partTableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+
+            GHostTableDates hostPartDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), partTableName, interfaceTimeZoneId);
             Date partLastRan = hostPartDateObj.getDateModified();
 
-            GHostTableDates hostItemDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), itemTableName);
+            GHostTableDates hostItemDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), itemTableName, interfaceTimeZoneId);
             Date itemLastRan = hostItemDateObj.getDateModified();
 
-            GHostTableDates hostCstDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), cstTableName);
+            GHostTableDates hostCstDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), cstTableName, interfaceTimeZoneId);
             Date cstLastRan = hostCstDateObj.getDateModified();
 
             Date hostPartRecordDate = null;
@@ -564,9 +566,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentCstDate = cstLastRan;
 
                     for (Object[] queryResult : hostItemMasters) {
-                        hostPartRecordDate = (Date) queryResult[0];
-                        hostItemRecordDate = (Date) queryResult[1];
-                        hostCstRecordDate = (Date) queryResult[2];
+                        hostPartRecordDate = dateUtils.convertTimeZone((Date) queryResult[0], interfaceTimeZoneId, "UTC");
+                        hostItemRecordDate = dateUtils.convertTimeZone((Date) queryResult[2], interfaceTimeZoneId, "UTC");
+                        hostCstRecordDate = dateUtils.convertTimeZone((Date) queryResult[3], interfaceTimeZoneId, "UTC");
                         String partNumber = (String) queryResult[3];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "ItemMaster record: " + partNumber, logs);
@@ -574,7 +576,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         populateItemMasterFromView(stgItemMaster, queryResult, deltekRevisionInControl);
                         populateDefaultValuesForItemMaster(stgItemMaster);
                         stgItemMaster.generateDefaultValues(agentInfo);
-                        stgItemMaster.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgItemMaster.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgItemMaster.setHostLastModifiedDate(hostItemRecordDate);
 
                         response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
@@ -653,7 +655,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date lastRan = null;
             Date hostRecordDate = null;
             Date currentDate = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(agentInfo.getBusinessUnit());
@@ -673,7 +676,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostWorkOrders) {
-                        hostRecordDate = (Date) queryResult[9];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[9], interfaceTimeZoneId);
                         StgWorkOrder stgWorkOrder = new StgWorkOrder();
                         populateWorkOrderFromView(stgWorkOrder, queryResult, agentInfo.getBusinessUnit());
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -737,7 +740,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
 
     private boolean populateBomUpperFormView(StgBomUpper stgBomUpper, Object[] upperQueryResult, AgentInfoDTO agentInfo,
-                                             long logId, List<AgentLogDTO> logs) {
+                                             long logId, List<AgentLogDTO> logs, String interfaceTimeZoneId) {
         boolean response = true;
         stgBomUpper.setUlPartNumber(StringHelper.getStringValueFromQueryResult(upperQueryResult[0]));
         stgBomUpper.setUlPartRev(StringHelper.getStringValueFromQueryResult(upperQueryResult[1]));
@@ -752,7 +755,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             logger.error(e);
             response = false;
         }
-        stgBomUpper.setHostLastModifiedDate((Date) upperQueryResult[5]);
+        stgBomUpper.setHostLastModifiedDate(dateUtils.convertToUTCTimezone((Date) upperQueryResult[5], interfaceTimeZoneId));
         return response;
     }
 
@@ -763,7 +766,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String mainViewName = "TIPQA_WOBOM_UPPER_V";
             String lowerViewName = "TIPQA_WOBOM_LOWER_V";
             String tableName = "WORK_ORDER_BOM";
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             Date lastRan = hostDateObj.getDateModified();
             if (agentOptions.companyID == null || agentOptions.companyID.isEmpty()) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -794,7 +798,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     Date hostRecordDate = null;
                     for (Object[] upperQueryResult : hostWoBomUpperList) {
                         StgBomUpper bomUpper = new StgBomUpper();
-                        boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs);
+                        boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs, interfaceTimeZoneId);
                         if(shouldProcessRecord) {
                             String workOrder = bomUpper.getWorkOrder();
                             boolean isWorkOrderExist = isWorkOrderExist(workOrder, agentInfo.getBusinessUnit());
@@ -807,7 +811,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                 continue;
                             }
                             bomUpper.generateDefaultValues(agentInfo);
-                            bomUpper.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                            bomUpper.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                             hostRecordDate = bomUpper.getHostLastModifiedDate();
                             stgBomDAO.saveBomUpper(bomUpper, true, logId, agentInfo, logs);
                             processWorkOrderBomLower(agentInfo, logId, agentOptions, logs, workOrder, lowerViewName, bomUpper.getBomUpperId());
@@ -835,7 +839,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
-    private void populateBomLowerIdFromView(StgBomLower stgBomLower, Object[] lowerQueryResult) {
+    private void populateBomLowerIdFromView(StgBomLower stgBomLower, Object[] lowerQueryResult, String interfaceTimeZoneId) {
         if(lowerQueryResult != null && lowerQueryResult.length > 0) {
             Number llOrder = (Number) lowerQueryResult[0];
             if(llOrder != null) {
@@ -867,7 +871,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setLlComponentFindNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[11]));
             stgBomLower.setLlComponentLnNumber(lowerQueryResult[12] == null ? null : Long.valueOf(String.valueOf(lowerQueryResult[12])));
             stgBomLower.setLlComponentType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[13]));
-            stgBomLower.setLlComponentReleaseDate((lowerQueryResult[15] != null) ? (Date) lowerQueryResult[15] : null);
+            stgBomLower.setLlComponentReleaseDate(dateUtils.convertToUTCTimezone((Date) lowerQueryResult[15], interfaceTimeZoneId));
             stgBomLower.setLlComponentBomConfigId(StringHelper.getStringValueFromQueryResult(lowerQueryResult[16]));
             stgBomLower.setLlMakeBuy(StringHelper.getStringValueFromQueryResult(lowerQueryResult[17]));
             stgBomLower.setLlEffectStartDate((lowerQueryResult[18] != null) ? (Date) lowerQueryResult[18] : null);
@@ -884,6 +888,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Started Work Order Bom Lower", logs);
         Boolean response = false;
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         try {
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             if (!isNull(sessionFactoryDeltek)) {
@@ -892,7 +897,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     StgBomLower stgBomLower = new StgBomLower();
                     stgBomLower.generateDefaultValues(agentInfo);
                     stgBomLower.setBomUpperId(bomUpperId);
-                    populateBomLowerIdFromView(stgBomLower, lowerQueryResult);
+                    populateBomLowerIdFromView(stgBomLower, lowerQueryResult, interfaceTimeZoneId);
                     response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                 }
             }
@@ -967,7 +972,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date lastRan = null;
             Date hostRecordDate = null;
             Date currentDate = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -986,7 +992,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentDate = lastRan;
                     for(Object[] queryResult: hostSnAssign) {
                         IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
-                        populateSnTranStampFromView(intSnTransTmp, queryResult);
+                        populateSnTranStampFromView(intSnTransTmp, queryResult, interfaceTimeZoneId);
                         populateSnTranStampDefaultValues(intSnTransTmp, agentInfo);
                         String partNumber = intSnTransTmp.getPartNumber();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -1010,7 +1016,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         }
                         intSnTransTmp.setHostLastImportDate(dateUtils.getDateTime());
                         businessUnitDAO.saveOrUpdateObject(intSnTransTmp);
-                        hostRecordDate = (Date) queryResult[3];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[3], interfaceTimeZoneId);
                         if(!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -1162,7 +1168,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
-            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
             newSn.setOperator("system");
             newSn.setFromHost("T");
             newSn.setBusinessUnit(workOrder.getBusinessUnit());
@@ -1217,7 +1223,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date currentDate = null;
             String mainViewName = "TIPQA_WO_PICK_LIST_V";
             String tableName = "WO_PICK_LIST";
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
@@ -1238,7 +1245,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostWoPickLists) {
-                        hostRecordDate = (Date) queryResult[15];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[15], interfaceTimeZoneId);
                         currentWorkOrder = (String) queryResult[0];
 
                         boolean workOrderExists = isWorkOrderExist(currentWorkOrder, agentInfo.getBusinessUnit());
@@ -1341,7 +1348,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date currentDate = null;
             String mainViewName = "TIPQA_WO_OPERATIONS_V";
             String tableName = "OPERATION";
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             if (!isNull(sessionFactoryDeltek)) {
@@ -1358,10 +1366,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentDate = lastRan;
                     for (Object[] queryResult : hostOperations) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[9], logs);
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                         StgOperation stgOperation = new StgOperation();
                         stgOperation.generateDefaultValues(agentInfo);
-                        stgOperation.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgOperation.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgOperation.setHostLastModifiedDate(hostRecordDate);
                         stgOperation.setHostOrganization(Objects.toString(queryResult[1], null));
                         stgOperation.setOperationCode(StringHelper.getStringValueFromQueryResult(queryResult[9]));
@@ -1386,8 +1394,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
-    private void populateRouteHeaderFromView(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, Object[] queryResult) {
-        stgWorkOrderRouteHeader.setHostLastModifiedDate((Date) queryResult[0]);
+    private void populateRouteHeaderFromView(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, Object[] queryResult, String interfaceTimeZoneId) {
+        stgWorkOrderRouteHeader.setHostLastModifiedDate(dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId));
         stgWorkOrderRouteHeader.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
         stgWorkOrderRouteHeader.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[3]));
         stgWorkOrderRouteHeader.setMrpRouteRev(StringHelper.getStringValueFromQueryResult(queryResult[5]));
@@ -1417,7 +1425,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
             stgWorkOrderOperationSteps.generateDefaultValues(agentInfo);
             populateWoOperationStepsFromView(stgWorkOrderOperationSteps, queryResult);
-            stgWorkOrderOperationSteps.setHostLastImportDate(dateUtils.getCurrentDBDate());
+            stgWorkOrderOperationSteps.setHostLastImportDate(dateUtils.getCurrentUTCDate());
             stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
             if (null != stgWorkOrderOperationSteps.getAltOperation()) {
                 stgWorkOrderOperationSteps.setOperationStatus(("Y".equals(stgWorkOrderOperationSteps.getAltOperation())) ? "A" : "W");
@@ -1437,7 +1445,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String mainViewName = "TIPQA_WO_ROUTINGS_V";
             String operationStepViewName = "TIPQA_WO_OPERATIONS_V";
             String tableName = "WO_ROUTING";
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
@@ -1471,7 +1480,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                 "Work Order Routing record: " + queryResult[3].toString(), logs);
                         StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
 
-                        populateRouteHeaderFromView(stgWoRouteHeader, queryResult);
+                        populateRouteHeaderFromView(stgWoRouteHeader, queryResult, interfaceTimeZoneId);
                         String organizationId = stgWoRouteHeader.getHostOrganization() ;
                         String routeCode = StringHelper.getStringValueFromQueryResult(queryResult[4]);
                         String workOrder = stgWoRouteHeader.getWorkOrder();
@@ -1481,7 +1490,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         curHeader[2] = workOrder;
                         if (!Arrays.equals(prevHeader, curHeader)) {
                             stgWoRouteHeader.generateDefaultValues(agentInfo);
-                            stgWoRouteHeader.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                            stgWoRouteHeader.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                             response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo, logs);
                             prevHeader = Arrays.copyOf(curHeader, curHeader.length);
                             StgWorkOrderRouteHeader savedStgRouteHeader = stgWorkOrderRouteHeaderDAO.getStgRouteHeader(organizationId, workOrder, agentInfo.getBusinessUnit());
@@ -1526,7 +1535,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String viewName = "TIPQA_APPROVED_SUPPLIER_LIST_V";
 
             agentOptions = getDeltekOptions(agentInfo);
-            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL", interfaceTimeZoneId);
             lastRan = hostDate.getDateModified();
             if(agentOptions.companyID.isEmpty()) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL filter 'companyID' is empty");
@@ -1550,6 +1560,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     for (Object[] queryResult : hostASLs) {
 
                         hostRecordDate = (Date) (queryResult[4]);
+                        hostRecordDate = dateUtils.convertTimeZone(hostRecordDate, interfaceTimeZoneId, "UTC");
                         
                         StgAsl asl = new StgAsl();
                         asl.setSupplierNumber(StringHelper.getStringValueFromQueryResult(queryResult[0]));
@@ -1558,7 +1569,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         asl.setSiteCode(StringHelper.getStringValueFromQueryResult(queryResult[3], "N/A"));
                         asl.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[5]));
                         asl.generateDefaultValues(agentInfo);
-                        asl.setHostImportedAt(dateUtils.getCurrentDBDate());
+                        asl.setHostImportedAt(dateUtils.getCurrentUTCDate());
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("ASL Record: (%s, %s, %s, %s)",
                                 asl.getSiteCode(),
@@ -1620,7 +1631,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         if(!isNull(sessionFactoryDel)) {
             
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
             Date hostRecordDate = null;
             Date currentDate = null;
@@ -1636,7 +1648,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                 currentDate = lastRan;
                 for (Object[] queryResult : hostVendor) {
-                    hostRecordDate = (Date) queryResult[0];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                     String vNumber = Objects.toString(queryResult[1], null);
                     String vType = Objects.toString(queryResult[3], null);
                     String vName = Objects.toString(queryResult[2], null);
@@ -1651,7 +1663,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     stgVendor.setSubtierType("P");
                     stgVendor.setrStatus("A");
                     stgVendor.setHostLastModifiedDate(hostRecordDate);
-                    stgVendor.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                    stgVendor.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                     stgVendor.setHostMrpType(agentInfo.getMrpType());
                     stgVendor.setHostOrganization(Objects.toString(queryResult[4], null));
                     response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
@@ -1685,7 +1697,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String deltekSupplierSiteCode =  agentOptions.siteCodeUFR;
       
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
             Date hostRecordDate = null;
             Date currentDate = null;
@@ -1703,7 +1716,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 currentDate = lastRan;
                 
                 for (Object[] queryResult : hostVendorSites) {
-                    hostRecordDate = (Date) queryResult[22];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[22], interfaceTimeZoneId);
                     StgVendorSites vendorSites = new StgVendorSites();
                     vendorSites.setTransType("A");
                     int index = 0;
@@ -1779,10 +1792,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String projTimeStampName = "PROJECT_PROJ_TIME_STAMP";
             String abbrvTimeStampName = "PROJECT_ABBRV_TIME_STAMP";
 
-            GHostTableDates hostLastProjTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), projTimeStampName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+
+            GHostTableDates hostLastProjTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), projTimeStampName, interfaceTimeZoneId);
             Date lastProjTimeStamp = hostLastProjTimeStampObj.getDateModified();
             
-            GHostTableDates hostLastAbbrvTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), abbrvTimeStampName);
+            GHostTableDates hostLastAbbrvTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), abbrvTimeStampName, interfaceTimeZoneId);
             Date lastAbbrvTimeStamp = hostLastAbbrvTimeStampObj.getDateModified();
 
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -1806,8 +1821,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentAbbrvTimeStamp = lastAbbrvTimeStamp;
                     
                     for (Object[] queryResult : hostProjects) {
-                        Date hostAbbrvTimeStamp = (Date) queryResult[0];
-                        Date hostProjTimeStamp = (Date) queryResult[1];
+                        Date hostAbbrvTimeStamp = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
+                        Date hostProjTimeStamp = dateUtils.convertToUTCTimezone((Date) queryResult[1], interfaceTimeZoneId);
                         String project = Objects.toString(queryResult[2], null);
                         
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -1864,8 +1879,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         if (!isNull(sessionFactoryDel)) {
             try {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites", logs);
-
-                hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE");
+                String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+                hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE", interfaceTimeZoneId);
                 lastRan = hostDate.getDateModified();
                 List<Object[]> hostCustomerSites = interfaceDeltekToTipQaDAO.getCustomerSiteData(customerSiteViewName, lastRan,
                         agentOptions, sessionFactoryDel, agentInfo);
@@ -1874,8 +1889,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 for (Object[] queryResult : hostCustomerSites) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[0], logs);
 
-                    hostRecordDate = (Date) (queryResult[19]);
-                    
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) (queryResult[19]), interfaceTimeZoneId);
                     StgCustomerSites stgCustomerSites = new StgCustomerSites();
                     stgCustomerSites.generateDefaultValues(agentInfo);
                     stgCustomerSites.setUseForComplaintReport("F");
@@ -1941,7 +1955,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return false;
             }
 
-            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER", interfaceTimeZoneId);
             lastRan = hostDate.getDateModified();
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -1967,7 +1982,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + queryResult[0], logs);
 
-                        hostRecordDate = (Date)queryResult[4];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date)queryResult[4], interfaceTimeZoneId);
                         
                         StgCustomer stgCustomer = new StgCustomer();
                         stgCustomer.generateDefaultValues(agentInfo);
@@ -1976,7 +1991,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgCustomer.setCustomerNumber(StringHelper.getStringValueFromQueryResult(queryResult[0], ""));
                         stgCustomer.setHostCustomerId(StringHelper.getStringValueFromQueryResult(queryResult[1], ""));
                         stgCustomer.setCustomerName(StringHelper.getStringValueFromQueryResult(queryResult[2], ""));
-                        stgCustomer.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgCustomer.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
                         response = stgCustomerDAO.saveCustomer(stgCustomer, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
@@ -2057,7 +2072,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgPoLineItem.setMfgPartNumber(Objects.toString(queryResult[24], null));
         stgPoLineItem.setTransType("A");
         stgPoLineItem.setBusinessUnit(agentInfo.getBusinessUnit());
-        stgPoLineItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgPoLineItem.setHostLastImportDate(dateUtils.getCurrentUTCDate());
         stgPoLineItem.setHostMrpType(agentInfo.getMrpType());
 
         return stgPoLineItem;
@@ -2075,14 +2090,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 String hrdNoteTable = "PO_LINE_HARD_NOTE_TABLE";
                 String lnNoteTable = "PO_LINE_LN_NOTE_TABLE";
 
-
-                GHostTableDates poLineObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineTable);
+                String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+                GHostTableDates poLineObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineTable, interfaceTimeZoneId);
                 poLineTimeStamp = poLineObj.getDateModified();
 
-                GHostTableDates hrdNoteObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), hrdNoteTable);
+                GHostTableDates hrdNoteObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), hrdNoteTable, interfaceTimeZoneId);
                 hrdNoteTimeStamp = hrdNoteObj.getDateModified();
 
-                GHostTableDates lnNoteObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), lnNoteTable);
+                GHostTableDates lnNoteObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), lnNoteTable, interfaceTimeZoneId);
                 lnNoteTimeStamp = lnNoteObj.getDateModified();
 
                 Date hostPoLineTimeStamp = null;
@@ -2117,9 +2132,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                 "Po Line Item record: " + (String) queryResult[3], logs);
                         StgPoLineItem stgPoLineItem =  getStgPoLineItemObject(queryResult, agentInfo);
 
-                        hostPoLineTimeStamp = (Date) queryResult[0];
-                        hostHrdNoteTimeStamp = (Date) queryResult[1];
-                        hostLnNoteTimeStamp = (Date) queryResult[2];
+                        hostPoLineTimeStamp = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
+                        hostHrdNoteTimeStamp = dateUtils.convertToUTCTimezone((Date) queryResult[1], interfaceTimeZoneId);
+                        hostLnNoteTimeStamp = dateUtils.convertToUTCTimezone((Date) queryResult[2], interfaceTimeZoneId);
 
                         response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo, logs);
 
@@ -2160,7 +2175,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgPoLineItemClause.setrStatus("A");
         stgPoLineItemClause.setReleaseNum((queryResults[10] != null)? ((Number)queryResults[10]).longValue() : 0L);
         stgPoLineItemClause.setShipmentNum(1);
-        stgPoLineItemClause.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgPoLineItemClause.setHostLastImportDate(dateUtils.getCurrentUTCDate());
         stgPoLineItemClause.setHostMrpType(agentInfo.getMrpType());
         stgPoLineItemClause.setHostLastModifiedDate((Date) queryResults[0]);
         stgPoLineItemClause.setHostOrganization(Objects.toString(queryResults[8], null));
@@ -2183,7 +2198,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgClauseCode.setTransType("A");
         stgClauseCode.setrStatus("A");
         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
-        stgClauseCode.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgClauseCode.setHostLastImportDate(dateUtils.getCurrentUTCDate());
         stgClauseCode.setHostLastModifiedDate((Date) queryResults[1]);
         stgClauseCode.setHostOrganization( Objects.toString(queryResults[8], null));
         stgClauseCode.setHostMrpType(agentInfo.getMrpType());
@@ -2202,10 +2217,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 String poClauseTable = "PO_Clause_CLAUSE_TABLE";
                 String poLineStdTxtTimeStampTable = "PO_Clause_STD_TXT_TABLE";
 
-                GHostTableDates poLineClauseObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poClauseTable);
+                String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+
+                GHostTableDates poLineClauseObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poClauseTable, interfaceTimeZoneId);
                 poClauseTimeStamp = poLineClauseObj.getDateModified();
 
-                GHostTableDates stdTxtTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineStdTxtTimeStampTable);
+                GHostTableDates stdTxtTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(),
+                        poLineStdTxtTimeStampTable, interfaceTimeZoneId);
                 stdTxtTimeStamp = stdTxtTimeStampObj.getDateModified();
 
                 Date hostPoClauseTimeStamp = null;
@@ -2229,8 +2247,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentStdTxtTimeStamp = stdTxtTimeStamp;
 
                     for (Object[] queryResults : hostQualityClause) {
-                        hostPoClauseTimeStamp = (Date) queryResults[0];
-                        hostStdTxtTimeStamp = (Date) queryResults[1];
+                        hostPoClauseTimeStamp = dateUtils.convertToUTCTimezone((Date) queryResults[0], interfaceTimeZoneId);
+                        hostStdTxtTimeStamp = dateUtils.convertToUTCTimezone((Date) queryResults[1], interfaceTimeZoneId);
                         String clauseCode = Objects.toString(queryResults[4], null);
 
                         GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
@@ -2328,7 +2346,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             Date hostRecordDate = null;
@@ -2363,7 +2382,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Routing record: " + (String) queryResult[4], logs);
 
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
 
                         StgRouting stgRouting = new StgRouting();
                         stgRouting.generateDefaultValues(agentInfo);
@@ -2386,7 +2405,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setSupersedePrev("F");
                         stgRouting.setLaunchExternalType("N");
                         stgRouting.setAltOperation("N");
-                        stgRouting.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgRouting.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgRouting.setStepOrderSub((queryResult[13] != null)? ((Number)queryResult[13]).longValue() : 1L);
                         stgRouting.setWorkCenter(Objects.toString(queryResult[14], null));
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
@@ -2421,11 +2440,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         Boolean response = false;
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation Subagent", logs);
-
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             String mainViewName = "TIPQA_OPERATION_V";
@@ -2459,7 +2478,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setTransType("A");
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgOperation.setHostMrpType(agentInfo.getMrpType());
-                        stgOperation.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgOperation.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgOperation.setHostLastModifiedDate(hostRecordDate);
                         stgOperation.setHostOrganization(Objects.toString(queryResult[1], null));
                         stgOperation.setOperationCode(Objects.toString(queryResult[2], null));
@@ -2495,7 +2514,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Operation", logs);
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             Date hostRecordDate = null;
@@ -2519,7 +2539,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             sessionFactoryDEL, agentInfo);
 
                     for (Object[] queryResult: hostOperations) {
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
 
                         StgOperation stgOperation = new StgOperation();
                         stgOperation.setrStatus("A");
@@ -2612,10 +2632,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
     }
 
-    private Date getMaxReceiverDate(Object [] receiverQueryResult) {
-        Date headerTimeStamp = (Date) receiverQueryResult[0];
-        Date lineTimeStamp = (Date) receiverQueryResult[1];
-        Date poLineTimeStamp = (Date) receiverQueryResult[2];
+    private Date getMaxReceiverDate(Object [] receiverQueryResult, String interfaceTimeZoneId) {
+        Date headerTimeStamp = dateUtils.convertToUTCTimezone((Date) receiverQueryResult[0], interfaceTimeZoneId);
+        Date lineTimeStamp = dateUtils.convertToUTCTimezone((Date) receiverQueryResult[1], interfaceTimeZoneId);
+        Date poLineTimeStamp = dateUtils.convertToUTCTimezone((Date) receiverQueryResult[2], interfaceTimeZoneId);
         Date maxTimeStamp = headerTimeStamp;
         if(!isNull(poLineTimeStamp) && canUpdateCurrentDate(poLineTimeStamp, maxTimeStamp)) {
             maxTimeStamp = poLineTimeStamp;
@@ -2648,7 +2668,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
            }
            Boolean unitOfMeasure = agentOptions.unitOfMeasureControl;
            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Receiver");
-           GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+           String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+           GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
            Date lastRan = hostDateObj.getDateModified();
            String startDateStr = agentOptions.startDate;
 
@@ -2688,8 +2709,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                        StgReceiver stgReceiver = new StgReceiver();
                        stgReceiver.generateDefaultValues(agentInfo);
                        populateReceiverFromView(stgReceiver, queryResult, unitOfMeasure);
-                       stgReceiver.setHostLastImportDate(dateUtils.getCurrentDBDate());
-                       hostRecordDate = getMaxReceiverDate(queryResult);
+                       stgReceiver.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+                       hostRecordDate = getMaxReceiverDate(queryResult, interfaceTimeZoneId);
                        String partNumber = stgReceiver.getPartNumber();
                        BigDecimal lotQty = stgReceiver.getLotQty();
                        if (StringUtils.isBlank(partNumber) && BigDecimal.ZERO.compareTo(lotQty) < 0) {
@@ -2796,7 +2817,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Department filter 'companyID' is empty");
                 return false;
             }
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             Date lastRan = null;
             lastRan = hostDateObj.getDateModified();
 
@@ -2820,14 +2842,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Department Record: Department Code: " + deptCode, logs);
                         StgDepartment stgDepartment = new StgDepartment();
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                         stgDepartment.generateDefaultValues(agentInfo);
                         stgDepartment.setDeptNumber(StringHelper.getStringValueFromQueryResult(queryResult[1]));
                         stgDepartment.setDeptCode(deptCode);
                         stgDepartment.setDeptName(StringHelper.getStringValueFromQueryResult(queryResult[3]));
                         stgDepartment.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[4]));
                         stgDepartment.setHostLastModifiedDate(hostRecordDate);
-                        stgDepartment.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgDepartment.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
                         response = stgDepartmentDAO.saveStgDepartment(stgDepartment, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
@@ -2863,7 +2885,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return false;
             }
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Work Center ");
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             Date lastRan = null;
             lastRan = hostDateObj.getDateModified();
 
@@ -2888,11 +2911,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     for (Object[] queryResult : hostWorkCenters) {
                         StgWorkCenter stgWorkCenter = new StgWorkCenter();
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                         stgWorkCenter.generateDefaultValues(agentInfo);
                         stgWorkCenter.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
                         stgWorkCenter.setHostLastModifiedDate(hostRecordDate);
-                        stgWorkCenter.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgWorkCenter.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgWorkCenter.setWorkCenter(StringHelper.getStringValueFromQueryResult(queryResult[4]));
                         stgWorkCenter.setWcDesc(StringHelper.getStringValueFromQueryResult(queryResult[5]));
 
@@ -2949,7 +2972,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel filter 'companyID' is empty");
                     return false;
                 }
-                hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+                String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+                hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
                 lastRan = hostDateObj.getDateModified();
                 
                 List<Object[]> hostPersonnel = interfaceDeltekToTipQaDAO.getPersonnelData(viewName, lastRan, agentOptions,
@@ -2960,7 +2984,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 for(Object[] queryResult : hostPersonnel) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Personnel Record: Personnel Id: " + (String) queryResult[4],logs);
-                    hostRecordDate = (Date) queryResult[0];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                     
                     StgPersonnel stgPersonnel = interfaceDeltekToTipQaDAO.getStgPersonnelObject(queryResult, agentInfo);
                     response = stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logId, agentInfo, logs);
@@ -2996,7 +3020,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return value.longValue();
     }
 
-    private void populateSnTranStampFromView(IntSnTransTmp intSnTransTmp, Object[] queryResult) {
+    private void populateSnTranStampFromView(IntSnTransTmp intSnTransTmp, Object[] queryResult, String interfaceTimeZoneId) {
         int fieldNo = 0;
         intSnTransTmp.setPartNumber(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setSerialnum(Objects.toString(queryResult[fieldNo++], null));
@@ -3004,7 +3028,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         fieldNo++; // timestamp
         intSnTransTmp.setOperation(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setAttachmentGrp(convertBigDecimalToLong(queryResult[fieldNo++]));
-        intSnTransTmp.setOpdatetime((Date) queryResult[fieldNo++]);
+        intSnTransTmp.setOpdatetime(dateUtils.convertToUTCTimezone((Date) queryResult[fieldNo++], interfaceTimeZoneId));
         intSnTransTmp.setOperator(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setDefectnum(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setComponent(Objects.toString(queryResult[fieldNo++], null));
@@ -3161,8 +3185,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             Date hostAltItemRecordDate = null;
             Date currentDate = null;
-
-            GHostTableDates hostAltItemDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), altItemTableName);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostAltItemDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), altItemTableName, interfaceTimeZoneId);
             Date altItemLastRan = hostAltItemDateObj.getDateModified();
 
             if (!isNull(sessionFactoryDel)) {
@@ -3208,7 +3232,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                         stgAltItem.generateDefaultValues(agentInfo);
 
-                        stgAltItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgAltItem.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                         stgAltItem.setHostLastModifiedDate(hostAltItemRecordDate);
 
                         response = stgAltItemDAO.saveAltItem(stgAltItem, true, logId, agentInfo, logs);
@@ -3245,10 +3269,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 String poLineClauseTable = "PO_LINE_CLAUSE_TABLE";
                 String poLineStdTxtTimeStampTable = "PO_LINE_STD_TXT_TABLE";
 
-                GHostTableDates poLineClauseObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineClauseTable);
+                String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+                GHostTableDates poLineClauseObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineClauseTable, interfaceTimeZoneId);
                 poLineClauseTimeStamp = poLineClauseObj.getDateModified();
 
-                GHostTableDates stdTxtTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineStdTxtTimeStampTable);
+                GHostTableDates stdTxtTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineStdTxtTimeStampTable, interfaceTimeZoneId);
                 stdTxtTimeStamp = stdTxtTimeStampObj.getDateModified();
 
                 Date hostPoLineClauseTimeStamp = null;
@@ -3274,8 +3299,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     for (Object[] queryResults : hostQualityClause) {
 
                         StgPoLineItemClause stgPoLineItemClause = getStgPoLineItemClauseObject(queryResults, agentInfo);
-                        hostPoLineClauseTimeStamp = (Date) queryResults[0];
-                        hostStdTxtTimeStamp = (Date) queryResults[1];
+                        hostPoLineClauseTimeStamp = dateUtils.convertToUTCTimezone((Date) queryResults[0], interfaceTimeZoneId);
+                        hostStdTxtTimeStamp = dateUtils.convertToUTCTimezone((Date) queryResults[1], interfaceTimeZoneId);
 
                         response = stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, true, logId, agentInfo, logs);
                         if (!isNull(hostPoLineClauseTimeStamp) && canUpdateCurrentDate(hostPoLineClauseTimeStamp, currentPoLineClauseTimeStamp)) {

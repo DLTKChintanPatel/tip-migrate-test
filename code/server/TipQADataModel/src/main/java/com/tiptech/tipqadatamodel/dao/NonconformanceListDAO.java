@@ -429,7 +429,7 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
             if(isShowLimitedRecord) {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 Date filteredDate = DateUtils.addOrSubtractMonths(currentDate, -12);
                 query.setParameter("ncDateCreat", filteredDate);
             }

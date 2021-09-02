@@ -219,7 +219,7 @@ public class PoLineItemDAO extends BaseDAO{
     public void saveOrUpdateRiPoLineItem(RiPoLineItem poLineItem, String loginId) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         try {
-            poLineItem.setDateModified(dateUtils.getCurrentDBDate());
+            poLineItem.setDateModified(dateUtils.getCurrentUTCDate());
             poLineItem.setWhoModified(loginId);
             poLineItem.setRevision(poLineItem.getRevision() + 1);
             RiPoLineItemAudit hist = new RiPoLineItemAudit();

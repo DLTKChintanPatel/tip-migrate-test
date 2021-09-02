@@ -698,7 +698,8 @@
                 <comment>Allow an user to clock on multiple operation at the same time</comment>
             </column>
         </property>
-    </class>
+        <one-to-one name="gBusinessUnitExt" cascade="all"/>
+     </class>
 
   <database-object>
     <create>

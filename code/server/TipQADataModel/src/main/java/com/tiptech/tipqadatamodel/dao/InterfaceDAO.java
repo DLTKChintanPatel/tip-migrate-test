@@ -1,4 +1,4 @@
-// LINT_TAG 55ED44A3F774DF481FBA722023B202A25210DBDB3C23ECD1E8D7336B829BA8FB
+// LINT_TAG A775E94DD01B9AB09E3D05B597067D480E867838D0762FDEDD91D003C0DA3CEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,6 +112,7 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID, ");
         sql.append("P.NOTIFI_TEMPLT ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
@@ -140,6 +141,7 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID, ");
         sql.append("P.NOTIFI_TEMPLT ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
@@ -181,6 +183,7 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID, ");
         sql.append("P.NOTIFI_TEMPLT ");
         sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
         sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
@@ -224,6 +227,7 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID, ");
         sql.append("P.NOTIFI_TEMPLT ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
@@ -286,6 +290,7 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID, ");
         sql.append("P.NOTIFI_TEMPLT ");
         sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
         sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
@@ -325,6 +330,7 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID, ");
         sql.append("P.NOTIFI_TEMPLT ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
 		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
@@ -364,14 +370,14 @@ public class InterfaceDAO {
         GInterfaceProfile interfaceProfile = new GInterfaceProfile();
         BeanUtils.copyProperties(request, interfaceProfile);
         interfaceProfile.setRevisedBy(revisedBy);
-        interfaceProfile.setDateRevised(dateUtils.getCurrentDBDate());
+        interfaceProfile.setDateRevised(dateUtils.getCurrentUTCDate());
         interfaceProfile.setErpProperties(StringHelper.stringToClob(request.getErpPropertiesString()));
         
         GInterfaceProfileBu interfaceProfileBu = new GInterfaceProfileBu();
         interfaceProfileBu.setProfileName(interfaceProfile.getProfileName());
         interfaceProfileBu.setBusinessUnit(request.getBusinessUnit());
         interfaceProfileBu.setRevisedBy(revisedBy);
-        interfaceProfileBu.setDateRevised(dateUtils.getCurrentDBDate());
+        interfaceProfileBu.setDateRevised(dateUtils.getCurrentUTCDate());
                 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -804,8 +810,12 @@ public class InterfaceDAO {
 
         return response;
     }
-    
+
     public GHostTableDates getAgentHostTableDate(String businessUnit, String tableName) {
+        return getAgentHostTableDate(businessUnit, tableName, null);
+    }
+
+    public GHostTableDates getAgentHostTableDate(String businessUnit, String tableName, String interfaceTimeZoneId) {
         
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GHostTableDates.class);
@@ -822,6 +832,8 @@ public class InterfaceDAO {
         }
         if (Objects.isNull(response.getDateModified())) {
             response.setDateModified(dateUtils.getDateForMissingGHostTableDate());
+        } else if(!StringHelper.isNullorEmpty(interfaceTimeZoneId)){
+            response.setDateModified(dateUtils.convertTimeZone(response.getDateModified(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
         }
         return response;
     }
@@ -886,7 +898,7 @@ public class InterfaceDAO {
 
 
             if (shouldUpdateNextStartTime) {
-                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate());
+                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate());
                 this.updateAgentStatusForAgent(agentStatus.getAgentStatusPk(), agentStatus.getAgentStatus(), nextStartTime);
             }
         } catch(Exception ex) {

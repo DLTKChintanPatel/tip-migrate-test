@@ -123,7 +123,7 @@ public class StgAltItemDAO extends BaseDAO{
     }
 
     private void validateAltItem(StgAltItem altItem, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(altItem, logId, agentInfo, currentTime, logs, null, null);
         altItem.validateAllStringColumns(validationDto);
     }

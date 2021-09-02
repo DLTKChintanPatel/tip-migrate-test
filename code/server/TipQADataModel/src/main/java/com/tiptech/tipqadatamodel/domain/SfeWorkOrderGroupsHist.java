@@ -1,4 +1,4 @@
-// LINT_TAG 3837C2564BF09C00F40B3513D03A18ABD1B8F4B4FC74E8589EF0CED31D82A3EC
+// LINT_TAG 53532990B6A16CF37B7C095640EDA3C765126421854B9DEED0B81F42FC0C2893
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class SfeWorkOrderGroupsHist extends DomainBase {
@@ -17,8 +18,8 @@ public class SfeWorkOrderGroupsHist extends DomainBase {
     private long sfeWorkOrderGroupsPk;
     private String groupNumber;
     private String whoModified;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
     private Long groupQuantity;
@@ -27,11 +28,11 @@ public class SfeWorkOrderGroupsHist extends DomainBase {
     private long snsn;
     private String startLoginId;
     private String stopLoginId;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date startDateTime;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date stopDateTime;
     private String batchNumber;
     private long groupNoteMtsn;
