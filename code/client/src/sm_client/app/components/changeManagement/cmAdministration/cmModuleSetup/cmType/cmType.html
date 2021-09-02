@@ -76,6 +76,22 @@
                     {{vm.vari[0].ACTIVATION}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="{active: 'app.cmtype.cmintegration.**'}" >
+                <a id="nav_tab_integration" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" ui-sref="app.cmtype.cmintegration.cmintegrationintegration"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].INTEGRATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_validation" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-label" ui-sref="app.cmtype.cmvalidation" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].VALIDATION}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_void_revision_reassingment" ng-attr-title="{{vm.vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" ui-sref="app.cmtype.cmvoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].VOID_REVISION_REASSIGNMENT}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
