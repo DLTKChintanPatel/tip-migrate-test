@@ -1,9 +1,11 @@
-// LINT_TAG 90C7811421A34F7AF57059EC78EFD7CCFA3B0045790073E22318FD3359961AAF
+// LINT_TAG B71CE9324DF76C1711115BE97DED50F341D797F9A12142B376D81130071C3249
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController from '../../../grid/grid.controller';
 let childScope;
+let importerPageScope = {};
 class RISerialNumberController extends ReceivingInspectionController {
     constructor(RISerialNumberService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("RISerialNumber", RISerialNumberService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
@@ -26,7 +28,7 @@ class RISerialNumberController extends ReceivingInspectionController {
 
     loadSerialGrid() {
         this.serialGridConfig = this.getSerialGridConfig();
-        this.RISerialData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
+        this.RISerialData = this.getRiSerialData();
         this.clearSerialFields();
     }
 
@@ -51,7 +53,7 @@ class RISerialNumberController extends ReceivingInspectionController {
     clearSerialFields() {
         this.timeout(()=>{
             this.serialNumberParams = {
-                "lotQty":         this.domain.currentSelectedRI.lotQty,
+                "lotQty":         this.getLotQuantity(),
                 "partNumber":     this.domain.currentSelectedRI.partNumber,
                 "numberOfSn":     this.RISerialData.length,
                 "serialPattern":  '',
@@ -63,7 +65,12 @@ class RISerialNumberController extends ReceivingInspectionController {
 
     clickOK() {
         if (this.validateSerialList()) {
-            this.parentscope[this.saveevent](angular.copy(this.RISerialData));
+            if (this.isFromRiTraceableElementSelectModal()) {
+                importerPageScope.serialNumberModalClickOk(angular.copy(this.RISerialData));
+                angular.element('#riserialnumber').modal('hide');
+            } else {
+                this.parentscope[this.saveevent](angular.copy(this.RISerialData));
+            }
         }
     }
 
@@ -80,7 +87,7 @@ class RISerialNumberController extends ReceivingInspectionController {
                 let params = {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.RISerialData.map(item => item.beginningSn),
-                    "quantity":              this.domain.currentSelectedRI.lotQty,
+                    "quantity":              this.getLotQuantity(),
                     "serialPattern":         this.serialNumberParams.serialPattern,
                     "moduleType":            'RI',
                     "partNumber":            this.domain.currentSelectedRI.partNumber,
@@ -162,7 +169,7 @@ class RISerialNumberController extends ReceivingInspectionController {
             "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
             "endingSerial":   this.serialNumberParams.endSerialNum,
-            "quantity":       this.domain.currentSelectedRI.lotQty - this.RISerialData.length,
+            "quantity":       this.getLotQuantity() - this.RISerialData.length,
             "moduleType":     "RI",
             "checkDupPnSn":   this.domain.riSetup.checkDupPnSn,
             "businessUnit":   this.domain.currentSelectedRI.businessUnit
@@ -210,7 +217,7 @@ class RISerialNumberController extends ReceivingInspectionController {
                 }
             } else {
                 let serialsList = data.data.serialNumbers;
-                if (serialsList.length + this.serialNumberParams.numberOfSn <= this.domain.currentSelectedRI.lotQty) {
+                if (serialsList.length + this.serialNumberParams.numberOfSn <= this.getLotQuantity()) {
                     this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
                         return {
                             "beginningSn":  row,
@@ -269,17 +276,48 @@ class RISerialNumberController extends ReceivingInspectionController {
     }
 
     validateSerialList() {
+        this.warningMessage = '';
         if (this.RISerialData.length > this.serialNumberParams.lotQty) {
-            this.warningMessage = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
+            this.warningMessage = this.getVariMessage("SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY");
+        } else if (this.isFromRiTraceableElementSelectModal() && this.RISerialData.length < this.serialNumberParams.lotQty) {
+            this.warningMessage = this.getVariMessage("MORE_SERIAL_NUMBERS_ARE_REQUIRED_FOR_THIS_RECORD_SERIAL_ENTERED_BUT_REQUIRED_MORE");
+            this.warningMessage = this.warningMessage.replace("%1%", this.RISerialData.length).replace("%2%", this.serialNumberParams.lotQty);
+        }
+        if (!this.isNullOrEmptyString(this.warningMessage)) {
             angular.element('#warningModalRiSerial').modal('show');
             return false;
         }
         return true;
     }
+
+    getRiSerialData() {
+        let riSerialData = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        if (this.isFromRiTraceableElementSelectModal()) {
+            let selectedUniqueTraceElement = importerPageScope.currentSelectedTraceableElement;
+            riSerialData = this.getSerialsForCurSelectedUniqueTrace(selectedUniqueTraceElement);
+        }
+        return riSerialData;
+    }
+
+    getSerialsForCurSelectedUniqueTrace(selectedUniqueTraceElement) {
+        let transList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        let key = this.getUniqueKeyOfTraceableElement(selectedUniqueTraceElement);
+        transList = transList.filter(item => key == this.getUniqueKeyOfTraceableElement(item) && item.beginningSn);
+        return transList;
+    }
+
+    getLotQuantity() {
+        return this.isFromRiTraceableElementSelectModal() ? importerPageScope.lotQty : this.domain.currentSelectedRI.lotQty;
+    }
+
+    isFromRiTraceableElementSelectModal() {
+        return importerPageScope && importerPageScope.name == "riTraceableElementSelect";
+    }
 }
 
-export function openRISerialNumberModal() {
+export function openRISerialNumberModal(pageScope) {
     angular.element('#riserialnumber').modal('show');
+    importerPageScope = pageScope;
     childScope.loadSerialGrid();
 }
 

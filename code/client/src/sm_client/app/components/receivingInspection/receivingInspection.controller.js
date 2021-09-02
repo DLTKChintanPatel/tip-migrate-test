@@ -1,4 +1,4 @@
-// LINT_TAG ED3821074E3230C98C6D4EB0D46AE02792EA561C45E6098D40557EDC84F74D3A
+// LINT_TAG 3318CECE5099F0F39D10E594A3ABD4C86208BEEC95DEEACDF0F74CC6F482401D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1390,6 +1390,48 @@ class ReceivingInspectionController extends ComponentController {
         this.domain.queryCheckBoxData.waitingSourceInspection = false;
         this.domain.queryCheckBoxData.startedSourceInspection = false;
         this.domain.queryCheckBoxData.completedSourceInspection = false;
+    }
+
+    getUniqueTraceableElementList() {
+        let list = this.domain.modifiedRiIdentRec.transactList ? angular.copy(this.domain.modifiedRiIdentRec.transactList) : [];
+        let traceableElementMap = new Map();
+        list.forEach(item => {
+            if (item.lotCode || item.heatCode || item.dateCode) {
+                let key = this.getUniqueKeyOfTraceableElement(item);
+                if (!traceableElementMap.has(key)) {
+                    let result = this.getQtyAndSerialsForUniqueTraceRow(key);
+                    item.qtySn = result.qty;
+                    item.serialsAdded = result.serialsAdded;
+                    traceableElementMap.set(key, item);
+                }
+            }
+        });
+        return traceableElementMap.values() ? [ ...traceableElementMap.values() ] : [];
+    }
+
+    getUniqueKeyOfTraceableElement(traceElement) {
+        let lc = traceElement.lotCode ? traceElement.lotCode : '';
+        let hc = traceElement.heatCode ? traceElement.heatCode : '';
+        let dc = traceElement.dateCode ? traceElement.dateCode : '';
+        return lc + '#' + hc + '#' + dc;
+    }
+
+    getQtyAndSerialsForUniqueTraceRow(key) {
+        let qty = 0;
+        let serialsAdded = [];
+        let list = this.domain.modifiedRiIdentRec.transactList ? angular.copy(this.domain.modifiedRiIdentRec.transactList) : [];
+        list.forEach(item => {
+            if (this.getUniqueKeyOfTraceableElement(item) == key) {
+                qty += item.qtySn;
+                if (item.beginningSn) {
+                    serialsAdded.push(item.beginningSn);
+                }
+            }
+        });
+        return {
+            'qty':          qty,
+            'serialsAdded': serialsAdded
+        };
     }
 }
 

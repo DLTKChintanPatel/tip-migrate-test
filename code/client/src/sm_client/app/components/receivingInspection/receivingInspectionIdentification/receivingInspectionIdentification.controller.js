@@ -1,4 +1,4 @@
-// LINT_TAG 7DE83F5B332F806B1DEFDED7702383B6A8F0B3FB911F61E593E1DD2608131204
+// LINT_TAG 34BF0FC1D609662E70AC17B623C7F557552A650ED6CB20B082D0F38D61C51C4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -49,6 +49,8 @@ import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupF
 import { openRISerialNumberModal } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
+import { openTraceableElementSelectModal } from '../receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.controller';
+
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
     constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, riParametersDomain, notificationService) {
         super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, !$state.current.name.includes('uiconfiguration'), notificationService);
@@ -2093,11 +2095,17 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         } else {
             this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
-                    this.findFormLoaded.riserialnumbermodal = true;
-                    this.timeout(() => {
-                        openRISerialNumberModal();
-                        this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
-                    }, 0);
+                    let uniqueTraceableElementList = this.getUniqueTraceableElementList();
+                    if (uniqueTraceableElementList.length > 0) {
+                        this.findFormLoaded.riTraceableElementSelectModal = true;
+                        openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                    } else {
+                        this.findFormLoaded.riserialnumbermodal = true;
+                        this.timeout(() => {
+                            openRISerialNumberModal();
+                            this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
+                        }, 0);
+                    }
                 } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
