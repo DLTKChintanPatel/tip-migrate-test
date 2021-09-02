@@ -1,4 +1,4 @@
-// LINT_TAG C9AA25447DFFAB9CE6B540FA20467B6F0D65F76F1950FA85501214D40933FFD4
+// LINT_TAG 5A1A111C9F246C746D984BF7CE31381E75286CB643CAC9B73404FE251C944813
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1906,7 +1906,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             critReq.setInitialize(false);
             critReq.setPreview(false);
             
-            RICriteriaListResponseDTO critResponse = receivingInspectionService.getRiCriteriaList(critReq);
+            RICriteriaListResponseDTO critResponse = receivingInspectionService.getRiCriteriaList(critReq, false);
             if(critResponse != null) {
                 measureList = critResponse.getRiCriteriaRecords();
             }
