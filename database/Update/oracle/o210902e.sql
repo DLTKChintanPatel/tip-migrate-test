@@ -8,8 +8,6 @@
        desc: Add CH Status to CH quick find
 */
 
-set serveroutput on;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
