@@ -1,11 +1,12 @@
-// LINT_TAG DB7B73E2B38671B98B8E0F319694DF5665D49DFE898BA3F3208354FE51EBED09
+// LINT_TAG 7DFB916D555B60CE8016F6C74432D131B9B9DCAE50E7FD819EB54D1B371B1648
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -23,8 +24,8 @@ public class NcTypeCcCdRel  extends DomainBase {
      private String businessUnit;
      private String origBusinessUnit;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      // Non DB Fields
      private String isNew;

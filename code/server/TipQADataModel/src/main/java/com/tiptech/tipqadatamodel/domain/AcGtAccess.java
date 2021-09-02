@@ -1,11 +1,12 @@
-// LINT_TAG E3F6BB7693CA4D84D1637BC4214E27146C04173F3699EA6E3BB1779EEF573093
+// LINT_TAG AF83C6B341A7D751C94F86F9B65ABBBCE9AF7B3367B51E33304BF1427C929D4E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -23,8 +24,8 @@ public class AcGtAccess  extends DomainBase {
      private String gtype;
      private Long acGtsn;
      private String businessUnit;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      

@@ -1,7 +1,12 @@
-// LINT_TAG 26DE8F248D042449437F0000A7C2D10EC478952C5F4F4E87215B617F425F9D6C
+// LINT_TAG AEC7DE684511B143F479810CAC52822B4378812206DD01CDE69949AA4250EF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -20,6 +25,8 @@ public class GtCalCriteria  extends DomainBase {
      private String critDesc;
      private String measurementReq;
      private String alwNumValues;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private BigDecimal specMin;

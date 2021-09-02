@@ -1,4 +1,4 @@
-// LINT_TAG 7DDCD6293CF84ECDB0108328DF0764102593D7C69873A676B7C23EB4C858176D
+// LINT_TAG E94E842AEFE6F6ABCAFFB9B575ACE533F63F83B5CC702B491F09412B01190B62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,9 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -27,8 +28,8 @@ public class GtIntervalResponseDTO extends BaseDTO {
      private String status;
     private String businessUnit;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
 
     public String getRevisedBy() {

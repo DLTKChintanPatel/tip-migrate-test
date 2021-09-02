@@ -96,7 +96,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         query.setParameter("ATTACHMENT_GRP_ACTION_NEEDED", attachmentGrpActionNeeded);
         query.setParameter("ATTACHMENT_GRP_ACTION_TAKEN", attachmentGrpActionTaken);
         query.setParameter("WHO_MODIFIED", whoModified); 
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
         query.setParameter("DATE_MODIFIED", date);
         if (disposition != null){
             query.setParameter("LINE_NUMBER", lineNumber); 
@@ -147,7 +147,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         query.setParameter("INSPECTED_BY", aRequest.getInspectedBy());
         query.setParameter("REVISION", aRequest.getRevision());
         query.setParameter("WHO_MODIFIED", aRequest.getWhoModified()); 
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
         query.setParameter("DATE_MODIFIED", date);
         query.setParameter("ATTACHMENT_GRP_ACTION_NEEDED", aRequest.getAttachmentGrpActionNeeded());
         query.setParameter("ATTACHMENT_GRP_ACTION_TAKEN", aRequest.getAttachmentGrpActionTaken());
@@ -224,7 +224,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         query.setParameter("DISPOSITION", disposition);
         query.setParameter("TASK_CODE", taskCode);
         query.setParameter("WHO_MODIFIED", whoModified); 
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
         query.setParameter("DATE_MODIFIED", date);
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
@@ -266,7 +266,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         } else {
             query.setParameter("LINE_QTY", 0);
         }
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
         query.setParameter("DATE_MODIFIED", date); 
         query.setParameter("NC_LETTER_ORD", ncLetterOrd);
         query.setParameter("POPUP_COMPLETE", "F");
@@ -373,7 +373,7 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         query.setParameter("PHYSICAL_QTY", 0);
         query.setParameter("CLOSE_MTSN", 0);
         query.setParameter("WHO_MODIFIED", whoModified);
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
         query.setParameter("DATE_MODIFIED", date); 
         query.setParameter("POPUP_LN_COMPLETE", "F");
         query.setParameter("NC_LETTER_ORD", ncLetterOrd);

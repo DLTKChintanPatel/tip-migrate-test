@@ -1,4 +1,4 @@
-// LINT_TAG E6FB81498099C595A1FC0288AD2B12B7CF3E6FD6DD93C7A44364A200B1F8A0CA
+// LINT_TAG 792E5005F170692961C434BE4DA24AFD5CC04D3F8DE8383A068D8329142ACEA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.AmCompletionReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
@@ -23,6 +24,17 @@ import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import javax.servlet.ServletContext;
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -34,15 +46,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import javax.servlet.ServletContext;
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
 
 /**
  *
@@ -74,6 +77,9 @@ public class AuditReportService {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
     public ReportResponseDTO generateAmToCaRelReport(AmToCaRelReportDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -82,7 +88,7 @@ public class AuditReportService {
         return response;
     }
     
-    public ReportResponseDTO fillAmToCaRelReport(String compiledReportFilePath, AmToCaRelReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
+    public ReportResponseDTO fillAmToCaRelReport(String compiledReportFilePath, AmToCaRelReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, Exception, SQLException {
         //set date
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getToDate());
@@ -112,12 +118,14 @@ public class AuditReportService {
    
     }
     
-    private List<AmToCaRelationDTO> fillAmToCaRelationData(AmToCaRelReportDTO request){
+    private List<AmToCaRelationDTO> fillAmToCaRelationData(AmToCaRelReportDTO request) throws Exception {
         List<AmToCaRelationDTO> relationData = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         relationData = auditDAO.AmTypesForCaRelation(request, businessUnits);
         for(AmToCaRelationDTO temp : relationData){
-            temp.setCaList(auditDAO.getCaForAmRelation(temp.getAmsn(), request.getPartNumber(), businessUnits));
+            List<Correct> caList = auditDAO.getCaForAmRelation(temp.getAmsn(), request.getPartNumber(), businessUnits);
+            timeZoneConvertService.convertTimeZoneForCorrect(caList);
+            temp.setCaList(caList);
         }
         return relationData;
     }
@@ -135,7 +143,7 @@ public class AuditReportService {
         return response;
     }
     
-    public ReportResponseDTO fillAuditCompletionDetailReport(String compiledReportFilePath, AuditCompletionReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
+    public ReportResponseDTO fillAuditCompletionDetailReport(String compiledReportFilePath, AuditCompletionReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception {
         //set date
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getToDate());
@@ -185,7 +193,7 @@ public class AuditReportService {
    
     }
     
-    private List<AuditCompletionDetailGroupsDTO>  fillCompletionDetailData(AuditCompletionReportDTO request){
+    private List<AuditCompletionDetailGroupsDTO>  fillCompletionDetailData(AuditCompletionReportDTO request) throws Exception {
         List<AuditCompletionDetailGroupsDTO>  response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
@@ -199,7 +207,7 @@ public class AuditReportService {
                 auditCompletionAmsnReport addAmsnGroup = new auditCompletionAmsnReport();
                 addAmsnGroup.setAmsn(tempAmsn);
                 List<AmCompletionReportDTO> auditList = auditDAO.auditCompletionReport(request, tempGroup.getGroupBy(), businessUnits, userInfo.getLoginId(), tempAmsn);
-                
+                timeZoneConvertService.convertTimeZoneForAmCompletionReportDTO(auditList.get(0));
                 addAmsnGroup.setDateScheduled(auditList.get(0).getScheduledDate());
                 addAmsnGroup.setDateStarted(auditList.get(0).getDateStarted());
                 addAmsnGroup.setDateCompleted(auditList.get(0).getDateCompleted());
@@ -238,7 +246,7 @@ public class AuditReportService {
         return response;
     }
     
-    public ReportResponseDTO fillAuditCompletionSummaryDetailReport(String compiledReportFilePath, AuditCompletionReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
+    public ReportResponseDTO fillAuditCompletionSummaryDetailReport(String compiledReportFilePath, AuditCompletionReportDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         //set date
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getToDate());
@@ -326,7 +334,7 @@ public class AuditReportService {
         return response;
     }
     
-    public ReportResponseDTO fillAuditScheduleReport(String compiledReportFilePath, AuditScheduleReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
+    public ReportResponseDTO fillAuditScheduleReport(String compiledReportFilePath, AuditScheduleReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception {
         //set date
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getToDate());
@@ -393,11 +401,14 @@ public class AuditReportService {
    
     }
     
-    private List<auditScheduleDataDTO> fillAuditScheduleData(AuditScheduleReportRequestDTO req){
+    private List<auditScheduleDataDTO> fillAuditScheduleData(AuditScheduleReportRequestDTO req) throws Exception {
         List<auditScheduleDataDTO> response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GBusinessUnit buInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         response = auditDAO.auditScheduleReport(req, businessUnits, userInfo.getLoginId(), buInfo);
+        for (auditScheduleDataDTO item : response) {
+            timeZoneConvertService.convertTimeZoneForAuditScheduleDataDTO(item);
+        }
         return response;
     }
     
@@ -409,7 +420,7 @@ public class AuditReportService {
         return response;
     }
     
-    public ReportResponseDTO fillAuditScheduleCalendarReport(String compiledReportFilePath, AuditScheduleCalendarReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException { 
+    public ReportResponseDTO fillAuditScheduleCalendarReport(String compiledReportFilePath, AuditScheduleCalendarReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception {
         //set date
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getToDate());
@@ -475,10 +486,13 @@ public class AuditReportService {
    
     }
     
-    private List<auditScheduleCalendarDataDTO> fillAuditScheduleCalendarData(AuditScheduleCalendarReportRequestDTO req){
+    private List<auditScheduleCalendarDataDTO> fillAuditScheduleCalendarData(AuditScheduleCalendarReportRequestDTO req) throws Exception{
         List<auditScheduleCalendarDataDTO> response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response = auditDAO.auditScheduleCalendarReport(req, businessUnits, userInfo.getLoginId());
+        for (auditScheduleCalendarDataDTO item : response) {
+            timeZoneConvertService.convertTimeZoneForAuditScheduleCalendarDataDTO(item);
+        }
         return response;
     }
 }

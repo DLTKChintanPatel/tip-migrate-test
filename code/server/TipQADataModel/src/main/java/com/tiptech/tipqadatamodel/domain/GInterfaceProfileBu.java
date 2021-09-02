@@ -1,4 +1,4 @@
-// LINT_TAG 25599AA873C767D05F0723172CB96B1F0183B61311D863E3AAF98DB7F7071012
+// LINT_TAG 736864C9404E79E7B3BB29F1042596EBCDAA7BEF5A73049418F9F1EF0E95F9CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -21,8 +22,8 @@ public class GInterfaceProfileBu extends DomainBase {
     private String profileName;
     private String businessUnit;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public String getProfileName() {

@@ -1,7 +1,12 @@
-// LINT_TAG B3FDDE12B59E3B8281F56E862BDB4D1659D9366DBB5D524B29546287063D47AF
+// LINT_TAG 28C03B2B13DEA205899C126B5D99CD3C5609956EB3BA6692A575C87533AABC23
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -17,6 +22,8 @@ public class SrCommodityStatusAudit extends DomainBase {
     private String supplierStatus;
     private String siteCode;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String businessUnit;
     private String hostMrpType;

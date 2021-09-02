@@ -72,7 +72,7 @@ public class DmTaskCodeService {
                 gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getTaskPlanText(), request.getGTaskCode().getTaskPlanMtsn()));
             }
             
-            gTaskCode.setDateModified(dateUtils.getCurrentDBDate());
+            gTaskCode.setDateModified(dateUtils.getCurrentUTCDate());
             gTaskCode.setWhoModified(userInfo.getLoginId());
             dmTaskCodeDAO.saveOrUpdate(gTaskCode);
             response.setGTaskCode(dmTaskCodeDAO.getDMTaskCode(businessUnitList, gTaskCode.getTaskCode(), gTaskCode.getRStatus()));

@@ -416,7 +416,7 @@ public class InterfaceService {
 
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
-                nextStartTime = dateUtils.getCurrentDBDate();
+                nextStartTime = dateUtils.getCurrentUTCDate();
             }
             
             if(isChangeStatus){
@@ -433,7 +433,7 @@ public class InterfaceService {
             interfaceDAO.updateAgentOptions(
                     agent.getInterfaceOptionsPk(),
                     agent.getInterfaceOptionsString(),
-                    dateUtils.getCurrentDBDate(),
+                    dateUtils.getCurrentUTCDate(),
                     userInfo.getLoginId()
             );
         }
@@ -496,7 +496,7 @@ public class InterfaceService {
             interfaceDAO.updateAgentOptions(
                     agentStatus.getAgentOptionsPk(),
                     request.getAgentOptions(),
-                    dateUtils.getCurrentDBDate(),
+                    dateUtils.getCurrentUTCDate(),
                     userInfo.getLoginId()
             );
             AgentInfoDTO agentInfoDTO = fillUpAgentInfoDTOForScheduleInfo(agentStatus.getAgentType(),
@@ -512,7 +512,7 @@ public class InterfaceService {
             interfaceDAO.updateAgentOptions(
                     agentStatus.getInterfaceOptionsPk(),
                     request.getInterfaceOptions(),
-                    dateUtils.getCurrentDBDate(),
+                    dateUtils.getCurrentUTCDate(),
                     userInfo.getLoginId()
             );
             //If Transaction Type (2) "Send Receiving DELIVER Transactions for Subinventory Locations" is selected, the force Business Unit parameter "Only Send Receiving..." to be checked
@@ -601,7 +601,7 @@ public class InterfaceService {
         if(agentsInfo != null && !agentsInfo.isEmpty()) {
             agentInfo = agentsInfo.get(0);
         }
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         if(emailMsg != null && agentInfo != null) {
             String commonMessage = "";
             if(emailMsg.getMessageText() != null) {

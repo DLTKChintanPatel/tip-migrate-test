@@ -1,12 +1,13 @@
-// LINT_TAG A5C5FA4A2AB1AF8FE40833CBDDCFEEBD4522A9488A4BB823DF0AB6D1BD158865
+// LINT_TAG 44AD057CEA912C4CFAB7BE6BD35BA23DB051789C95454B1040711B5E8884F439
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -24,14 +25,14 @@ public class IpTransact  extends DomainBase {
     private String RStatus;
     private String whoResp;
     private Long childNcsn;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateTransact;
     private long ipTransactSn;
     private String businessUnit;
     private String uidConfirmed;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateConfirmed;
     private String whoConfirmed;
     private String storedUid;

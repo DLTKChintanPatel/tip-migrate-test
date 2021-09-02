@@ -1,9 +1,10 @@
-// LINT_TAG CFFC2CD65A5958C9CCB68C1DE94B499775A6799D879103C1BD0C7A30F935A640
+// LINT_TAG 4546B48B633DCEAA18CB7E1C9E25380DA736365C27F8EA4F135D413E57F96853
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.sql.SQLException;
 import java.util.Date;
 
@@ -23,8 +24,8 @@ public class GProject extends StgMasterBase {
     private String useProjMrbAppr;
     private String appliesToFracas;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     
     

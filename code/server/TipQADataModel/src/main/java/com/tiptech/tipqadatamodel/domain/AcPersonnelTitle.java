@@ -1,11 +1,12 @@
-// LINT_TAG 7716AAC1E2FAE8AE7007860AC05703EFC9200D8A04863F90483441A0FCC3AA91
+// LINT_TAG 391E18D7CE5875FE03804E3546840322E970B23929195A565F9F65539ECEEA52
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -23,8 +24,8 @@ public class AcPersonnelTitle  extends DomainBase {
      private String businessUnit;
      private String RStatus;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
 
     public AcPersonnelTitle() {

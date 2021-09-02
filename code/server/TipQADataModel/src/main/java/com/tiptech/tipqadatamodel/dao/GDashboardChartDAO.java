@@ -75,7 +75,7 @@ public class GDashboardChartDAO extends BaseDAO {
         Query query = session.createQuery(sql.toString());
         query.setParameter("chartId", chartId);
 //        query.setParameter("loginId", loginId);
-        query.setParameter("dateModified",utilDAO.getDBCurrentDate());
+        query.setParameter("dateModified",utilDAO.getCurrentUTCDate());
         try {
             return query.executeUpdate() > 0;
         } catch (Exception e) {
@@ -153,7 +153,7 @@ public class GDashboardChartDAO extends BaseDAO {
 
         dashboardChart.setrStatus("A");
         dashboardChart.setChartName(request.getChartName());
-        dashboardChart.setDateModified(utilDAO.getDBCurrentDate());
+        dashboardChart.setDateModified(utilDAO.getCurrentUTCDate());
         dashboardChart.setWhoModified(loginId);
         dashboardChart.setQueryId(!Objects.isNull(request.getQueryId()) ? request.getQueryId() : 0 );
         dashboardChart.setInternalDashboard("T");

@@ -155,7 +155,7 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getSkillLevelList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GInspSkillLevel> existingSkillLevelMap = getExistingSkillLevelMap(resultantMigrationDTO.getSkillLevelList(), businessUnitList);
             gInspSkillClassMigrationService.importBatch(importTracker, resultantMigrationDTO);

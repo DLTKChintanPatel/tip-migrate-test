@@ -126,7 +126,7 @@ public class StgSerialNumDAO {
     }
 
     private void validateSerialNum(StgSerialNum serialNum, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs ) throws IOException, SQLException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(serialNum, logId, agentInfo, currentTime, logs);
         serialNum.validateAllStringColumns(validationDto);
     }

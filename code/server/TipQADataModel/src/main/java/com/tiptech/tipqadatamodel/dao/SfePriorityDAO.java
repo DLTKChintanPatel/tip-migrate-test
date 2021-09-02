@@ -66,7 +66,7 @@ public class SfePriorityDAO extends BaseDAO {
             String loginId,
             String businessUnit) throws SQLException {
         SfePriority sfePriority = getWorkOrderSFEPriority(workOrder, businessUnit);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         if (sfePriority == null) {
             sfePriority = new SfePriority();
             sfePriority.setBusinessUnit(businessUnit);

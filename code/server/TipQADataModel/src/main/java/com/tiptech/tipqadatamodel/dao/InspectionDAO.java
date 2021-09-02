@@ -70,6 +70,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -97,6 +98,9 @@ import static java.util.Objects.isNull;
 public class InspectionDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger( InspectionDAO.class );
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public void resaveIpRecord ( IpRecord ipRecord ) throws Exception {
         Transaction tx = null;
@@ -174,7 +178,7 @@ public class InspectionDAO extends BaseDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {  //This list should never be so big we need to commit in batches. 
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             for ( String processCode : processCodeList ) {
                 tx = session.beginTransaction();
                 tx.setTimeout( 1000 );
@@ -517,7 +521,7 @@ public class InspectionDAO extends BaseDAO {
                 gHostTransNext = getNext( "G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID" );
                 gHostTrans.setTransId( gHostTransNext.getNextId() );
             }
-            gHostTrans.setDateModified( dateUtils.getCurrentDBDate() );
+            gHostTrans.setDateModified( dateUtils.getCurrentUTCDate());
             session.saveOrUpdate( gHostTrans );
             tx.commit();
         } catch ( Exception e ) {
@@ -3694,6 +3698,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<as9102DTO> getAs9102InitialData(IpFaiReportRequestDTO req, List<String> buList) {
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
@@ -3843,7 +3848,7 @@ public class InspectionDAO extends BaseDAO {
                     dto.setCompletedByName(name);
                 }
                 if (item[18] != null) {
-                    dto.setCompletedByDate(sdf.format((Date) item[18]));
+                    dto.setCompletedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[18], buTimeZoneId)));
                 }
                 dto.setReviewedBy((String) item[19]);
                 name = StringHelper.getConcatenatedString((String) item[20], (String) item[21]);
@@ -3851,7 +3856,7 @@ public class InspectionDAO extends BaseDAO {
                     dto.setReviewedByName(name);
                 }
                 if (item[22] != null) {
-                    dto.setReviewedByDate(sdf.format((Date) item[22]));
+                    dto.setReviewedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[22], buTimeZoneId)));
                 }
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setWorkOrder((String) item[26]);

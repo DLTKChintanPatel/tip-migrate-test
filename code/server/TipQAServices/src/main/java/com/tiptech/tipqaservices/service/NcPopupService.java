@@ -86,7 +86,7 @@ public class NcPopupService {
         if(isNull(ncTracePopupHeader)){
             ncTracePopupHeader = new NcTracePopupHeader();
             ncTracePopupHeader.setBusinessUnit(request.getBusinessUnit());
-            ncTracePopupHeader.setDateModified(dateUtils.getCurrentDBDate());
+            ncTracePopupHeader.setDateModified(dateUtils.getCurrentUTCDate());
             ncTracePopupHeader.setNcTracePopupHeaderPk(0);
             ncTracePopupHeader.setNcsn(request.getNcsn());
             ncTracePopupHeader.setWhoModified(userInfo.getLoginId());
@@ -116,7 +116,7 @@ public class NcPopupService {
             if(!request.isIsDeleting()) {
                 GItemMaster itemMaster = itemDAO.getItemMaster(request.getNcTracePopupDetailInfo().get(i).getPartNumber(), businessUnits);
                 if (!isNull(itemMaster)) {
-                    request.getNcTracePopupDetailInfo().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getNcTracePopupDetailInfo().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     request.getNcTracePopupDetailInfo().get(i).setWhoModified(userInfo.getLoginId());
                     ncTracePopupDAO.saveOrUpdateNcTracePopupDetail(request.getNcTracePopupDetailInfo().get(i), request.getNcTracePopupDetailInfo().get(i).getNcTracePopupDetailPk() == 0);
                 } else {

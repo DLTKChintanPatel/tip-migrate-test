@@ -22,7 +22,7 @@ public class GTransactionAuditDAO extends BaseDAO{
     
     public Boolean insertIntoGTransactionAudit(GTransactionAudit req) throws SQLException{
        Boolean isSuccess = false;
-       req.setTransactionDate(dateUtils.getCurrentDBDate());
+       req.setTransactionDate(dateUtils.getCurrentUTCDate());
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {

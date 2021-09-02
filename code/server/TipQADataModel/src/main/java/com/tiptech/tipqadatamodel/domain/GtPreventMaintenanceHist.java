@@ -1,7 +1,12 @@
-// LINT_TAG 12FCE164476C0E386CE5CB9D47F6EE9AA57D01033A4499392FB6C9808D6D720F
+// LINT_TAG 21A8A0A9EA5B3501C4F69665FCD0615E32FE579900E85EE8E79887F1D92608FB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -22,6 +27,8 @@ public class GtPreventMaintenanceHist  extends DomainBase {
      private Date pmDueDate;
      private String certificateNum;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private Date escPmDate;
      private String escPmLoginid;

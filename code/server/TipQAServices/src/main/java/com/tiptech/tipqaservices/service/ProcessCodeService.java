@@ -136,7 +136,7 @@ public class ProcessCodeService {
 
         BeanUtils.copyProperties(request, ipProcessToCritExt);
         ipProcessToCritExt.setRevisedBy(request.getLoginId());
-        ipProcessToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+        ipProcessToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
         ipProcessToCritExt.setRStatus("A");
         if(ipProcessToCritPk == 0L){
             ipProcessToCritPk = criteriaDAO.getIpProcessToCrit(request.getProcessCode(), request.getCriteriaCode(), request.getWarehouse(), request.getBusinessUnit()).getIpProcessToCritPk();

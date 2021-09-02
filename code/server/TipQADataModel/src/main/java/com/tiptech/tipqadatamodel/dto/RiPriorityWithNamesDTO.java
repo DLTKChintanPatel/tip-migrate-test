@@ -1,10 +1,13 @@
-// LINT_TAG 541047D125A12370BEE97F023A7EB2CD0184F39C1BE661983B9E343400BD5272
+// LINT_TAG CBE4FE99CE828B247DE52C2A86D72D921B0CDA098E6D083E03B8432410AB18CB
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class RiPriorityWithNamesDTO {
@@ -14,16 +17,16 @@ public class RiPriorityWithNamesDTO {
     private String partNumber;
     private String poNumber;
     private Long lineNumber;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateAdded;
     private String addedBy;
     private String addedByName;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date clearDate;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date editDate;
     private String editBy;
     private String editByName;

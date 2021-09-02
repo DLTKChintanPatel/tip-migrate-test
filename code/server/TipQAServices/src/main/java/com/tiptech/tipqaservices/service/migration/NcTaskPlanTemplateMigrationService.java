@@ -101,7 +101,7 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && resultantMigrationDTO.getNcTaskPlanTemplateUpperList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, NcTaskPlanTemplateUpper> existingTaskPlanTemp = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getNcTaskPlanTemplateUpperList(), businessUnitList);
             ncTaskCodeMigrationService.importBatch(importTracker, resultantMigrationDTO);

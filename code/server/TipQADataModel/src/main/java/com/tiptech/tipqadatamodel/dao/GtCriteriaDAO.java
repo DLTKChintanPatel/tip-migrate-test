@@ -59,7 +59,7 @@ public class GtCriteriaDAO extends BaseDAO{
         query.setParameter("gtCalResultPk", gtCalResultPk);
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list(); 
-        Date today =  dateUtils.getCurrentDBDate();
+        Date today =  dateUtils.getCurrentUTCDate();
         List<UserSkillLevelAccessInfo> response = new ArrayList<>();
         for(Object[] element : queryResult){
             UserSkillLevelAccessInfo record = new UserSkillLevelAccessInfo(element, today);

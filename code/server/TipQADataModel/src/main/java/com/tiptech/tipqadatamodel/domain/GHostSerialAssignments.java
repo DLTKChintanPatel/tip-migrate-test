@@ -1,7 +1,12 @@
-// LINT_TAG F0DFF6A9F4CD3FB75F774F699086B82956DE49CD012B29FF554BF7D7B4A0E4FD
+// LINT_TAG 11A42161B416F949C6DE22D44442087654C57DBF8F373DA4AAFF0FED7C8A896E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -24,6 +29,8 @@ public class GHostSerialAssignments  extends DomainBase {
      private String businessUnit;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private String storedUid;
      private String rawUid;
