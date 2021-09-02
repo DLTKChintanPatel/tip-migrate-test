@@ -1,4 +1,4 @@
-// LINT_TAG 38A81316B897D2256F6BBE365C346C8B9C86C5B58E68639B586E54C7CA6CC57C
+// LINT_TAG DF6AF69B3CA0B9C5B1963AFD6DF436CC8A7E3139F5C493F30D0C8CD0402475C6
 'use strict';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
@@ -9,6 +9,7 @@ import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stoc
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
@@ -84,21 +85,9 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     downloadReport () {
         let params = this.prepParamsForReport();
-        if (params) {
-            this.dataService.printGtAssetsCurrInUseReport(params).then(result => {
-                let contentDispositionHeader = result.headers('Content-Disposition');
-                let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                let file = new Blob([ result.data ], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-                this.domain.downloadReportScope = undefined;
-                angular.element('#downloadCommentsModel').modal('hide');
-            });
-        }
+        this.domain.downloadReportScope = undefined;
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'gt/generateAssetsCurrInUseReport', params);
     }
 
     prepParamsForReport () {

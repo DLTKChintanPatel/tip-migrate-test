@@ -1,4 +1,4 @@
-// LINT_TAG B9AB05CEF17011D6221DF97F7239A1D13DA8B03378916F7466DF9AF6AA4E18B2
+// LINT_TAG 46597A8CE0B885EB5A2BA764997D8328DBCF87698B8F2E12E43AF124402D6B8E
 'use strict';
 import $log from 'hlog';
 import lodash, { defer } from 'lodash';
@@ -910,7 +910,7 @@ class NonconformanceController extends ComponentController {
         } else {
             this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer);
             let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
-            let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
+            let modLinkFrom = "NC"; //while we are not linking from NC, we need to set this query parameter to correctly filter the NC Type list
 
             this.nonconformanceservice.getNcTypeList(modLinkFrom, typeSrClass)
                 .then(data => {
@@ -1709,7 +1709,7 @@ class NonconformanceController extends ComponentController {
     ncTypeSelectCreate() {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer);
         let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
-        let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
+        let modLinkFrom = "NC"; //while we are not linking from NC, we need to set this query parameter to correctly filter the NC Type list
 
         this.nonconformanceservice.getNcTypeList(modLinkFrom, typeSrClass)
             .then(data => {

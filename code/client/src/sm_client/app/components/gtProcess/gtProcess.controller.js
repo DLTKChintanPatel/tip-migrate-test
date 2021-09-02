@@ -1,10 +1,12 @@
-// LINT_TAG 274AFA908F033D4EB70D6C58B1176608DF33F47F927F716B3D2E798628D73509
+// LINT_TAG EC525D988672804C2C376C313302A6981A9E40BF12283971549B3027C6F0631A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowsDataAll, getGridInstance } from '../grid/grid.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class GtProcessController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -25,6 +27,7 @@ class GtProcessController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
+        this.domain.allAttachmentBarSettings = [];
         this.procedureCodeGridContainer = this.enums.PROCEDURE_CODE_LIST_GRID_CONTAINER;
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
@@ -393,21 +396,23 @@ class GtProcessController extends ComponentController {
     }
 
     cancelData() {
-        if (this.domain.newRecord) {
-            if (this.domain.gtSelectRow) {
-                this.domain.saveCancel();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.newRecord) {
+                if (this.domain.gtSelectRow) {
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('CANCEL_DATA');
+                } else {
+                    this.domain.saveCancel();
+                    this.navigateToState('app.gtprocess.gtprocesslist');
+                }
             } else {
                 this.domain.saveCancel();
-                this.navigateToState('app.gtprocess.gtprocesslist');
+                this.segmentScope.$broadcast('CANCEL_DATA');
             }
-        } else {
-            this.domain.saveCancel();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-        }
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-            this.unlockRecord(this.domain.gtSelectRow.gtsn);
-        }
+            if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                this.unlockRecord(this.domain.gtSelectRow.gtsn);
+            }
+        });
     }
 
     subscribeRecordLockUpdate(gtRecord) {
@@ -422,7 +427,9 @@ class GtProcessController extends ComponentController {
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.segmentScope.$broadcast('SAVE_DATA');
+        });
     }
 
     saveGtProcessDataToDb() {
@@ -863,11 +870,10 @@ class GtProcessController extends ComponentController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let { form, allowPrint } = this.constructDownloadForm('GtProcessReport');
-            if (allowPrint) {
-                form.submit();
+            let params = this.prepParamsForReport();
+            if (params && params.toolNumList && params.toolNumList.length) {
+                downloadFileFromServer('POST', 'gt/getGtProcessReport', params);
             }
-            document.body.removeChild(form);
         }
         return;
     }
@@ -880,42 +886,8 @@ class GtProcessController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm(reportType) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "gt/get" + reportType;
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        let allowPrint = this.addFieldsToDownloadForm(form);
-
-        document.body.appendChild(form);
-
-        return {
-            form,
-            allowPrint
-        };
-    }
-
     emailReport() {
         openEmailReport(this, this.prepParamsForReport(), 'GtProcessReportRequestDTO');
-    }
-
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
-        });
-        return params && params.toolNumList && params.toolNumList.length;
     }
 
     prepParamsForReport() {

@@ -1,4 +1,4 @@
-// LINT_TAG A037AE99915D7AE5FF1B4E4CFB549AF0D872571A0BB08241165FF920BEACB4F3
+// LINT_TAG F4B2CBA14CD356CB6C0D147187DFC7E147AC0E92D67051EE7F9C6AC28FECFD96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -396,7 +396,7 @@ class GtProcessListController extends GtProcessController {
         let self = this;
         this.gtProcessListService.queryGtProcessList(params).then( data => {
             $log.info("queryGtProcess", data);
-            if ( data.message ) {
+            if ( data.message && !self.isMessageTypeInfo(data.message, data.messageType, self.messageDialogBoxService)) {
                 self.warningMessage = self.getVariMessage(data.message);
                 angular.element( '#warningMessGtList' ).modal( 'show' );
             } else {

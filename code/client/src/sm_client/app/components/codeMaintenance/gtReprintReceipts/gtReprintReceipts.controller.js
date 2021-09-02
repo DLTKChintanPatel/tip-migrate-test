@@ -1,9 +1,10 @@
-// LINT_TAG EFA8B3748C52B6AA04A9B351CE3A49B6B9E6349E30DDE27CC1C715693B3FE431
+// LINT_TAG 32ED043931485F67967E8A3B34F678E599C369418B2B3F88FF6A9BE956C96B98
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class gtReprintReceiptsController extends CodeMaintenanceController {
     constructor(gtReprintReceiptsService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -58,34 +59,7 @@ class gtReprintReceiptsController extends CodeMaintenanceController {
     }
 
     downloadReport() {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild(form);
-        return;
-    }
-
-    constructDownloadForm() {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'gt/gtReprintReceipts';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-        this.addFieldsToDownloadForm(form);
-        document.body.appendChild(form);
-        return form;
-    }
-
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-        Object.keys(params).forEach(function(key) {
-            var value = params[key];
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-            form.appendChild(hiddenField);
-        } );
+        downloadFileFromServer('POST', 'gt/gtReprintReceipts', this.prepParamsForReport());
     }
 
     prepParamsForReport() {

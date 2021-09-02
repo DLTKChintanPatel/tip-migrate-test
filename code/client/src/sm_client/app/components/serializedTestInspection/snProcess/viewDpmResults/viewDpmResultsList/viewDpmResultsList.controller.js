@@ -1,4 +1,4 @@
-// LINT_TAG A646B2D76B8798C6D82CDB46EDDB73C344B3E87CFEB1272E8BD5EB90B04D9B7A
+// LINT_TAG 7F666F57BDE4A1F07BC2C17A972046322B99AD18F0192C309E3D3C1620811412
 'use strict';
 import $log from 'hlog';
 import ViewDpmResultsController from '../viewDpmResults.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
 class ViewDpmResultsListController extends ViewDpmResultsController {
-    constructor(viewDpmResultsListService, dataService, $state, viewdpmresultsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('viewDpmResultsList', dataService, viewdpmresultsdomain, viewDpmResultsListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(viewDpmResultsListService, dataService, $state, viewdpmresultsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('viewDpmResultsList', dataService, viewdpmresultsdomain, viewDpmResultsListService, $state, $stateParams, $q, $scope, messageDialogBoxService);
 
         this.scope = $scope;
         this.location =  $location;

@@ -1,4 +1,4 @@
-// LINT_TAG 6E76DE7C96F680D05A51AFB920634C34CCF7D237C74AB8CE19C4D9902A46F038
+// LINT_TAG 81B13DC910B3A3BA61CF714E719211C8A2152BCAF6E93D7606858CAE8336CDB2
 'use strict';
 
 class Enums {
@@ -1799,6 +1799,14 @@ class Enums {
         //FME Subscription grid
         this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
         this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
+
+        //RSK LIST
+        this.RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER = 'rskProductQualityListGridContainer';
+        this.RSK_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = 'rskProductQualityListGridGenericName';
+
+        //RSK Potential Areas Of Impact
+        this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer';
+        this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName';
 
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',

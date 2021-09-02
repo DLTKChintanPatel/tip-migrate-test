@@ -1,7 +1,8 @@
-// LINT_TAG C59CB77262B79AD29F4E202273300ADC674931571FD51DC9C509B57227FF4A13
+// LINT_TAG 308A58F49D7F5807C7BEE6B90EE69CC4D3E16CAF12D8EFCD52AD8328CF17D21A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class gtCertificationLetterController extends CodeMaintenanceController {
     constructor(gtCertificationLetterService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -42,40 +43,7 @@ class gtCertificationLetterController extends CodeMaintenanceController {
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
-    }
-
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'gt/gtCertificationLetter';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-
-        return form;
-    }
-
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
-
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
-
-            form.appendChild( hiddenField );
-        } );
+        downloadFileFromServer('POST', 'gt/gtCertificationLetter', this.prepParamsForReport());
     }
 
     prepParamsForReport () {

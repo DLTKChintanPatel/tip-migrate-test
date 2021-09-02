@@ -5,6 +5,13 @@
                 <legend class="scheduler-border">{{vm.vari[0].CORRECTIVE_ACTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.usingCaTrace" >
+                        <label ng-attr-title="{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}">{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.reqAllLinkedCaCls"
                         ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_A_RSK_RECORD, 'Allow_CA_in_SR_Letters', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:0')" ></div>

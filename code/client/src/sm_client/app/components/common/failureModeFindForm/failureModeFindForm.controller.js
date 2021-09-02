@@ -1,4 +1,4 @@
-// LINT_TAG BB3C2CE73DA76D9599BF97678CBCBFFB27512742C1D9FFEB9CB19B7FBA99A79C
+// LINT_TAG ECFAC102CDE91E9ECB7BC9E8F80BAF66B08482DC1F3411811D3A2EF0D81920ED
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -61,7 +61,7 @@ class FailureModeFindFormController {
         this.failureModeListGridData = [];
         let params = {
             "failureMode":  this.findForm.failureMode,
-            "RStatus":      'A',
+            "rStatus":      'A',
             "businessUnit": this.userData.businessUnit
         };
         this.dataService.getFailureModeList( params ).then( data =>{

@@ -1,4 +1,4 @@
-// LINT_TAG D683C46FF5A209AD822FCEE0E7831188F12ACA874D3E466E6D456F753B2AB534
+// LINT_TAG BE1AE7F68FDB8BBDC761BA79C7F04109FBB0CD354852C6AF6D5F259C3251A719
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -240,7 +240,7 @@ class ApqListController extends AdvProductQualityController {
         this.dataService.queryApqList( params )
             .then( data => {
                 $log.info( 'loadApqList Received: ', data );
-                if ( data.data.message ) {
+                if ( data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
                     this.showWarningMessage(data.data.message);
                 } else {
                     $log.info( "loadApqList.messageType: " + data.data.messageType );
