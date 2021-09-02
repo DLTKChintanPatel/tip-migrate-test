@@ -10944,3 +10944,6 @@ PRINT_SELECTED_RSK_RECORDS = Print selected RSK Records
 TIMEZONE = Timezone
 INTERFACE_TIMEZONE = Interface Timezone
 TIME_ZONE_VALIDATION_WARN = Please Enter Time Zone value
+GT_LABEL_OPTION=GT Label Option
+VERSION_7_375_X_1_625_INCLUDING_LOCATION=Version 7\: .375" [3/8] x 1.625" [1-5/8] Including Location
+VERSION_9_1_X_1_5_INCLUDING_PART_NUMBER=Version 9\: 1" x 1.5" Including Part Number

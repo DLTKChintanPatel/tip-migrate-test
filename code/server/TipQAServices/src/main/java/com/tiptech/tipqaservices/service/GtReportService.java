@@ -1,4 +1,4 @@
-// LINT_TAG 4FE619370A4438117DAF518DF1CC4A3EC171345A1C2270790CA5DB1B96997F5C
+// LINT_TAG 3CAA83C5E4B7E65C53C1C259E46404BD07A6A1663627713BE1F6FA175B474FE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -611,7 +611,8 @@ public class GtReportService {
     public ReportResponseDTO downloadTransactionOutPdf(GtTransactionOutCvsDTO request) throws Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtTransactionOut" + File.separator + "gtTransactionOut.jasper";
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator
+                + "gtTransactionOut" + File.separator + ("v7".equals(request.getLabelType()) ?  "gtTransactionOut.jasper" : "gtTransactionOut_V9.jasper");
         List<ReportRequestToWriteDTO> fileListToZip = new ArrayList<>();
         for(int i=0;i<request.getCvsList().size();i++) {
             GtTransactionOutCvsDTO singleRequest = new GtTransactionOutCvsDTO();
@@ -636,7 +637,11 @@ public class GtReportService {
         for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
             Map parameters = new HashMap();
             parameters.put("toolNum", csv.getToolNum());
-            parameters.put("locationCode", csv.getLocationCode());
+            if ("v7".equals(request.getLabelType())) {
+                parameters.put("locationCode", csv.getLocationCode());
+            } else {
+                parameters.put("partNumber", csv.getPartNumber());
+            }
             parameters.put("calDueDate", csv.getCalDueDate());
 
             JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(new ArrayList<>());
