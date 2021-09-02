@@ -89,7 +89,7 @@ public class StgInventoryTransactionsDAO {
 
     private void validateInventoryTransaction(STGInventoryTransaction stgInventoryTransaction, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgInventoryTransaction, logId, agentInfo, currentTime, logs);
         stgInventoryTransaction.validateAllStringColumns(validationDto);
     }

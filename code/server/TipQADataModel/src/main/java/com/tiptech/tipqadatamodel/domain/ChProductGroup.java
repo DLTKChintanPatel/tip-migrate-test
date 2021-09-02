@@ -1,11 +1,12 @@
-// LINT_TAG 18323B07A85397DF61E9AB6A4830FB5249CC1639B5554C4D95734600F4BF5A1C
+// LINT_TAG 7A10EF6CDCC7C53EFD39D228373B0FBC78BED99F3F7E39681CD7F3FAF4C13BE6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -23,8 +24,8 @@ public class ChProductGroup  extends DomainBase {
      private String productGroupDesc;
      private String RStatus;
      private String revisedBy;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateRevised;
 
     public ChProductGroup() {

@@ -10941,3 +10941,6 @@ PRINT_CURRENTLY_SELECTED_RSK_RECORD = Print Currently Selected RSK Record
 PRINT_LIST_OF_ALL_RSK_RECORDS_IN_CURRENT_QUERY = Print List of all RSK Records in Current Query
 PRINT_ALL_RSK_RECORDS_IN_CURRENT_QUERY = Print all RSK Records in Current Query
 PRINT_SELECTED_RSK_RECORDS = Print selected RSK Records
+TIMEZONE = Timezone
+INTERFACE_TIMEZONE = Interface Timezone
+TIME_ZONE_VALIDATION_WARN = Please Enter Time Zone value

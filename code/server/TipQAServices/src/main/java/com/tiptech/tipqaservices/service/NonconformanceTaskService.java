@@ -233,7 +233,7 @@ public class NonconformanceTaskService {
 
             if (canSave) {
                 ncTaskPlan.setWhoModified(request.getLoginId());
-                ncTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
+                ncTaskPlan.setDateModified(dateUtils.getCurrentUTCDate());
                 nonconformanceTaskDAO.saveNcTaskPlan(ncTaskPlan);
 
                 //We do not need to do this here since we are already doing it in updateTaskPlan
@@ -288,7 +288,7 @@ public class NonconformanceTaskService {
                 baseDate = ncTaskPlan.getDateActionDue();
             }
             else{
-                baseDate = dateUtils.getCurrentDBDate();
+                baseDate = dateUtils.getCurrentUTCDate();
             }
             if(!isNull(baseDate)){
                 ncTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(baseDate, ncTypeHist.getTaskEscNotify(), businessUnit));
@@ -319,7 +319,7 @@ public class NonconformanceTaskService {
                             List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHist.getTypeCode(), ncTypeHist.getUseCcToTypeRel());
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord, true, ncCauseCodes, ncTypeHist);
                             ncRecord.setNcStatus("CLS");
-                            ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
+                            ncRecord.setNcDateCls(dateUtils.getCurrentUTCDate());
                             ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "", true, true);
                             // TODO: send email for NC Approved
                         }
@@ -331,7 +331,7 @@ public class NonconformanceTaskService {
 //                }else{
 //                        nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
 //                        ncRecord.setNcStatus("CLS");
-//                        ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
+//                        ncRecord.setNcDateCls(dateUtils.getCurrentUTCDate());
 //                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
 //                    }
                 }else{
@@ -379,7 +379,7 @@ public class NonconformanceTaskService {
         // Change in complete status cases
         if(ncTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("B")){
             if(ncTaskPlanDTO.getTaskComplete().equals("T") && (isNew || ncTaskPlanOrig.getTaskComplete().equals("F") )){
-                ncTaskPlanDTO.setDateCompleted(dateUtils.getCurrentDBDate());
+                ncTaskPlanDTO.setDateCompleted(dateUtils.getCurrentUTCDate());
                 ncTaskPlanDTO.setCompletedBy(request.getLoginId());
             }
             else if(ncTaskPlanDTO.getTaskComplete().equals("F") && (isNew || ncTaskPlanOrig.getTaskComplete().equals("T") )){
@@ -390,7 +390,7 @@ public class NonconformanceTaskService {
 //                ncTaskPlanDTO.setDateCompleted(null);
             }
             if(ncTaskPlanDTO.getInspectComplete().equals("T") && (isNew || ncTaskPlanOrig.getInspectComplete().equals("F") )){
-                ncTaskPlanDTO.setDateInspected(dateUtils.getCurrentDBDate());
+                ncTaskPlanDTO.setDateInspected(dateUtils.getCurrentUTCDate());
                 ncTaskPlanDTO.setInspectedBy(request.getLoginId());
             }else if(ncTaskPlanDTO.getInspectComplete().equals("F") && (isNew || ncTaskPlanOrig.getInspectComplete().equals("T"))){
                 ncTaskPlanDTO.setInspectedBy("");
@@ -406,7 +406,7 @@ public class NonconformanceTaskService {
             }
         }else if(ncTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("T") ){
             if(ncTaskPlanDTO.getTaskComplete().equals("T") && (isNew || ncTaskPlanOrig.getTaskComplete().equals("F"))){
-                ncTaskPlanDTO.setDateCompleted(dateUtils.getCurrentDBDate());
+                ncTaskPlanDTO.setDateCompleted(dateUtils.getCurrentUTCDate());
                 ncTaskPlanDTO.setCompletedBy(request.getLoginId());
                 ncTaskPlanDTO.setLastEscLoginid("");
                 ncTaskPlanDTO.setNextEscDate(null);
@@ -417,7 +417,7 @@ public class NonconformanceTaskService {
         }
         else if(ncTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("I")){
             if(ncTaskPlanDTO.getInspectComplete().equals("T") && (isNew || ncTaskPlanOrig.getInspectComplete().equals("F"))){
-                ncTaskPlanDTO.setDateInspected(dateUtils.getCurrentDBDate());
+                ncTaskPlanDTO.setDateInspected(dateUtils.getCurrentUTCDate());
                 ncTaskPlanDTO.setInspectedBy(request.getLoginId());
                 ncTaskPlanDTO.setLastEscLoginid("");
                 ncTaskPlanDTO.setNextEscDate(null);

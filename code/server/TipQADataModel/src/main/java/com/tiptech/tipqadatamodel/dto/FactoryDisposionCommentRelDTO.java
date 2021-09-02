@@ -1,11 +1,12 @@
-// LINT_TAG 1A1C96B130F153C1A9DA37E51155F5FBB4964D0C16E591C7BD8B872F34006AA8
+// LINT_TAG 7C9242D5D2F465AD499EFA6F8D40259FBF3E4C13520002B8EF4E0130A43701F2
 
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -17,8 +18,8 @@ public class FactoryDisposionCommentRelDTO {
     private long uniquesn;
     private String shortDesc;
     private String factoryCode;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String businessUnit;

@@ -98,7 +98,7 @@ public class GSampleLevelMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgSampleLevelList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GSampleLevels> existingSampleLevels = getExistingSampleLevelsMap(resultantMigrationDTO.getgSampleLevelList(), businessUnitList);
 

@@ -1,12 +1,13 @@
-// LINT_TAG B52A429A37D2D18D0B8F55BE9673494D1A3BCDDB30F796F620279B68D57C258E
+// LINT_TAG 9FC44C9102C1B2308A7E365729310D016CECBF8934BDD5768B0D6ECE810CD21B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -30,8 +31,8 @@ public class GDefectLocation  extends DomainBase {
      private String appliesToRi;
      private String appliesToSfe;
      private String revisedBy;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateRevised;
 
     public GDefectLocation() {

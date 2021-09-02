@@ -575,7 +575,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         
         SnBomUpper bomUpperLevel = null;
         responseDTO.setAskToContinue(false);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
 
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
         String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
@@ -670,7 +670,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setUidConfirmed("F");
                             snLowerLevel.setAllowRevDifference("F");
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());
-                            snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                            snLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
                             snLowerLevel.setQaConfirmed("F");
                             if (snLowerLevel.getLlQuantity() != null && snUpperLevel.getUlQuantity() != null) {
                                 snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));

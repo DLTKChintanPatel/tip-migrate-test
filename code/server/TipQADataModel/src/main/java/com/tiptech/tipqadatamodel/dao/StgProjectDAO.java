@@ -106,7 +106,7 @@ public class StgProjectDAO {
     }
 
     private void validateProject(StgProject project, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> list) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(project, logId, agentInfo, currentTime, list, null, addNotNullColumn(agentInfo));
         project.validateAllStringColumns(validationDto);
     }

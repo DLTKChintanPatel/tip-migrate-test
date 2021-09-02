@@ -1,11 +1,12 @@
-// LINT_TAG F88929D79063F201B3FF3B065E4A289FC74534703D66C374ECAA1CA2B0A59DF0
+// LINT_TAG 9BF702BA2AEB4D2584281A3F16F6457BF96D30CDC026AA38A9BF559468644039
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -25,8 +26,8 @@ public class GSecToNcType  extends DomainBase {
      private String allowEdit;
      private String allowView;
      private String allowClose;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
 

@@ -1,11 +1,11 @@
-// LINT_TAG D3F264696B687580106A9B19BCCA935B1ABF00A05996390C967C432398872C49
+// LINT_TAG 33BDAA2617D5E1EB01B79F8D11C1E6E62708848F74931AD5C21592E8318D01AB
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,8 +16,8 @@ public class FmePreventionControl extends DomainBase {
     private String RStatus;
     private String businessUnit;
     private String revisedBy;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public FmePreventionControl() {

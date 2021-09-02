@@ -440,7 +440,7 @@ public class TmCodeMaintDAO extends BaseDAO{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {  //This list should never be so big we need to commit in batches. 
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             tmSetup.setRevisionDate(currentDate);
 //            snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1); DDD: added in the service
             tx = session.beginTransaction();

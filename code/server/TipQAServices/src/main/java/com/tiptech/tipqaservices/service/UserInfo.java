@@ -1,4 +1,4 @@
-// LINT_TAG 7EE75308D0A2E72DFED2545335A9488CD51EA0AFE537F509EFF2F8B4F59AA091
+// LINT_TAG 21B355D80A8E19B78E4B6FBB544E5FC75AB96E8CB3EC01DD7E197BC62A2FFB1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,12 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Component;
@@ -26,6 +28,9 @@ import java.util.Set;
 @Component(value = "UserInfo")
 @Scope(value = "session", proxyMode = ScopedProxyMode.TARGET_CLASS)
 public class UserInfo implements Serializable {
+
+    @Autowired
+    private UserTimeZoneInfo timeZoneInfo;
 
     private boolean isAuthenticated;
     private String businessUnit;
@@ -214,6 +219,14 @@ public class UserInfo implements Serializable {
 
     public void setDefaultSiteCode(String defaultSiteCode) {
         this.defaultSiteCode = defaultSiteCode;
+    }
+
+    public UserTimeZoneInfo getTimeZoneInfo() {
+        return timeZoneInfo;
+    }
+
+    public void setTimeZoneInfo(UserTimeZoneInfo timeZoneInfo) {
+        this.timeZoneInfo = timeZoneInfo;
     }
 
     @Override

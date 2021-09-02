@@ -1,6 +1,11 @@
 // LINT_TAG 61B392FF46E6D1D1ADD8660CB18DCD70A0442EC4488A9AC855DA46B1D8BBE1F0
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -17,6 +22,8 @@ public class ApqTaskPlan extends DomainBase {
     private long attachGrpTaskPlan;
     private String isTaskPlanTextRevised;
     private String taskComplete;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCompleted;
     private String completedBy;
     private String inspectComplete;
@@ -24,11 +31,17 @@ public class ApqTaskPlan extends DomainBase {
     private String inspectedBy;
     private long revision;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private Long taskId;
     private Long predecessorId;
     private String assignTo;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateActionDue;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateExtended;
     private String extendedBy;
     private Date nextEscDate;

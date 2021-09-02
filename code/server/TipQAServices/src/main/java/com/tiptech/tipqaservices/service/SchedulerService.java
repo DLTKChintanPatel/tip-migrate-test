@@ -128,7 +128,7 @@ public class SchedulerService {
         String serverName = InetAddress.getLocalHost().getHostName();
         boolean isAgentServerUsed = agentStatusDao.isAgentServerUsed(serverName);
         if(isAgentServerUsed) {
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             currentDate.setSeconds(currentDate.getSeconds() + 5); //This is to avoid any delay of time between database and server (when it's 3 PM on server it's possible that database will have 2.59.59 PM)
             Date timeNow = dateUtils.truncateSeconds(currentDate);
             LOGGER.info("Recording hourly user count.");
@@ -157,7 +157,7 @@ public class SchedulerService {
     private boolean processJob(GDashboardConfigWeb request) {
         long delay = calculateDelay(request);
         boolean response = false;
-        Date curDate = utilDAO.getDBCurrentDate();
+        Date curDate = utilDAO.getCurrentUTCDate();
 
         LOGGER.debug("Process job at " + curDate + " for item id: " + request.getItemId());
 
@@ -240,7 +240,7 @@ public class SchedulerService {
             }
 
             BigDecimal slope;
-            Date currDate = utilDAO.getDBCurrentDate();
+            Date currDate = utilDAO.getCurrentUTCDate();
             List<GDashboardValueWeb> gDashboardValueWebList = gDashboardConfigWebDAO.getAllGDashboardValueRecordForItem(request.getItemId());
 
             if (isNull(gDashboardValueWebList) || gDashboardValueWebList.isEmpty()) {

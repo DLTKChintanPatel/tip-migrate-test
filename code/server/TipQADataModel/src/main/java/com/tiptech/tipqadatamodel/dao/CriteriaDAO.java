@@ -1408,7 +1408,7 @@ public class CriteriaDAO extends BaseDAO{
 
             opCritExt.setIpOperationToCritPk(opCrit.getIpOperationToCritPk());
             opCritExt.setRevisedBy(request.getLoginId());
-            opCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+            opCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
             opCritExt.setRStatus("A");
             session.saveOrUpdate(opCritExt);
             
@@ -1592,7 +1592,7 @@ public class CriteriaDAO extends BaseDAO{
         pGroupCrit.setBusinessUnit(request.getBusinessUnit());
         pGroupCrit.setWarehouse(request.getWarehouse());
         pGroupCrit.setRevisedBy(request.getLoginId());
-        pGroupCrit.setDateRevised(dateUtils.getCurrentDBDate());
+        pGroupCrit.setDateRevised(dateUtils.getCurrentUTCDate());
         
         try { 
             tx = session.beginTransaction(); 
@@ -1608,7 +1608,7 @@ public class CriteriaDAO extends BaseDAO{
                 pgCritExists.setOperationCode(request.getOperationCode());
                 pgCritExists.setWarehouse(request.getWarehouse());
                 pgCritExists.setRevisedBy(request.getLoginId());
-                pgCritExists.setDateRevised(dateUtils.getCurrentDBDate());
+                pgCritExists.setDateRevised(dateUtils.getCurrentUTCDate());
                 session.update(pgCritExists);
             }else{
                 session.save(pGroupCrit);
@@ -1622,7 +1622,7 @@ public class CriteriaDAO extends BaseDAO{
             
             pGroupCritExt.setIpPgrpToCritPk(newPGroupCrit.getIpPgrpToCritPk());
             pGroupCritExt.setRevisedBy(request.getLoginId());
-            pGroupCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+            pGroupCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
             pGroupCritExt.setRStatus("A");
             session.saveOrUpdate(pGroupCritExt);
             
@@ -1665,14 +1665,14 @@ public class CriteriaDAO extends BaseDAO{
             if(pGroupCritExt != null){
                 pGroupCritExt.setRStatus("I");
                 pGroupCritExt.setRevisedBy(request.getLoginId());
-                pGroupCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                pGroupCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
                 session.update(pGroupCritExt);
             }else{
                 pGroupCritExt = new IpPgrpToCritExt();
                 pGroupCritExt.setIpPgrpToCritPk(newOpCrit.getIpPgrpToCritPk());
                 pGroupCritExt.setRStatus("I");
                 pGroupCritExt.setRevisedBy(request.getLoginId());
-                pGroupCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                pGroupCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
                 session.saveOrUpdate(pGroupCritExt);
             }
             
@@ -1829,7 +1829,7 @@ public class CriteriaDAO extends BaseDAO{
             
             ipCommToCritExt.setIpCommToCritPk(newIpCommToCrit.getIpCommToCritPk());
             ipCommToCritExt.setRevisedBy(request.getLoginId());
-            ipCommToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+            ipCommToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
             ipCommToCritExt.setrStatus("A");
             session.saveOrUpdate(ipCommToCritExt);
             
@@ -1873,14 +1873,14 @@ public class CriteriaDAO extends BaseDAO{
             if(ipCommToCritExt != null){
                 ipCommToCritExt.setrStatus("I");
                 ipCommToCritExt.setRevisedBy(request.getLoginId());
-                ipCommToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                ipCommToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
                 session.update(ipCommToCritExt);
             }else{
                 ipCommToCritExt = new IpCommToCritExt();
                 ipCommToCritExt.setIpCommToCritPk(newCommCrit.getIpCommToCritPk());
                 ipCommToCritExt.setrStatus("I");
                 ipCommToCritExt.setRevisedBy(request.getLoginId());
-                ipCommToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                ipCommToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
                 session.saveOrUpdate(ipCommToCritExt);
             }
             
@@ -2032,7 +2032,7 @@ public class CriteriaDAO extends BaseDAO{
             
             processCritExt.setIpProcessToCritPk(newPGroupCrit.getIpProcessToCritPk());
             processCritExt.setRevisedBy(request.getLoginId());
-            processCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+            processCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
             processCritExt.setRStatus("A");
             session.saveOrUpdate(processCritExt);
             
@@ -2085,7 +2085,7 @@ public class CriteriaDAO extends BaseDAO{
                 ipProcessToCritExt.setRStatus("A");
                 ipProcessToCritExt.setIpProcessToCritPk(request.getIpProcessToCritPk());
             }
-            ipProcessToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+            ipProcessToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
             ipProcessToCritExt.setRevisedBy(request.getLoginId());
             session.saveOrUpdate(ipProcessToCritExt);
 
@@ -2135,14 +2135,14 @@ public class CriteriaDAO extends BaseDAO{
             if(ipProcessCritExt != null){
                 ipProcessCritExt.setRStatus("I");
                 ipProcessCritExt.setRevisedBy(request.getLoginId());
-                ipProcessCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                ipProcessCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
                 session.update(ipProcessCritExt);
             }else{
                 ipProcessCritExt = new IpProcessToCritExt();
                 ipProcessCritExt.setIpProcessToCritPk(newOpCrit.getIpProcessToCritPk());
                 ipProcessCritExt.setRStatus("I");
                 ipProcessCritExt.setRevisedBy(request.getLoginId());
-                ipProcessCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                ipProcessCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
                 session.saveOrUpdate(ipProcessCritExt);
             }
             
@@ -2240,7 +2240,7 @@ public class CriteriaDAO extends BaseDAO{
         query.setParameter("ipsn", ipsn);
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list(); 
-        Date today =  dateUtils.getCurrentDBDate();
+        Date today =  dateUtils.getCurrentUTCDate();
         List<UserSkillLevelAccessInfo> response = new ArrayList<>();
         for(Object[] element : queryResult){
             UserSkillLevelAccessInfo record = new UserSkillLevelAccessInfo(element, today);

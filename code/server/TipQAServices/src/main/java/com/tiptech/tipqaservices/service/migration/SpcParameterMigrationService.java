@@ -80,7 +80,7 @@ public class SpcParameterMigrationService extends BaseMigrationService {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             ImportTracker.OPERATION_TYPE operationType = ImportTracker.OPERATION_TYPE.OVERWRITE;
 
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             SpcSetupDTO spcSetup = resultantMigrationDTO.getSpcParameters();
             try {
                 saveOrUpdateSpcParameterMigrationData(spcSetup, currentDate, importTracker);

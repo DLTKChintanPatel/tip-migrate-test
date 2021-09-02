@@ -1028,7 +1028,7 @@ public class GtTypeDOA extends BaseDAO {
             acGtAccess.setAcGtsn(zNextId.getNextId());
         }
         acGtAccess.setWhoModified(login);
-        Date now = utilDAO.getDBCurrentDate(session);
+        Date now = utilDAO.getCurrentUTCDate();
         acGtAccess.setDateModified(now);
         session.saveOrUpdate(acGtAccess);
         return true;

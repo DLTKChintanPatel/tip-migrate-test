@@ -1,4 +1,4 @@
-// LINT_TAG D54092C554F285BC4301BAB7FF0AE311940146E504C0AADD1A998577A46156EB
+// LINT_TAG EF8578802FABAA19FB2FDFE723AFD35E71A803C33B300110317F3735C65989CB
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -6,8 +6,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -21,12 +22,12 @@ public class TCMWORelationChildDTO {
     @JsonProperty(value = "orderQuantity")
     private BigDecimal quantity;
     @JsonProperty(value = "dateReleased")
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date scheduledDate;
     @JsonProperty(value = "dateScheduled")
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date releaseDate;
     @JsonProperty(value = "rStatus")
     private String active;

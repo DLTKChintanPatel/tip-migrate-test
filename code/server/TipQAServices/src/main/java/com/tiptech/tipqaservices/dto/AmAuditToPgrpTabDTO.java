@@ -1,4 +1,4 @@
-// LINT_TAG 9D28B4E0C35FB5BECA3A9355EFD0AD18C37040654F89CBDA2991747356B641EC
+// LINT_TAG A6839F935865408696F3E8E673B43FDDBA992423C47152D23F53DF0B9A88631A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -23,8 +24,8 @@ public class AmAuditToPgrpTabDTO {
      private String partGroup;
      private String businessUnit;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String origBusinessUnit;
      private String description; 

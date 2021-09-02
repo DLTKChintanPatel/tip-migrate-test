@@ -153,7 +153,7 @@ public class TemperatureControlledMaterialService {
         imSetup.setImSetupPk(0L);
         imSetup.setBusinessUnit(req.getBusinessUnit());
         imSetup.setRevisedBy(userInfo.getLoginId());
-        imSetup.setRevisionDate(dateUtils.getCurrentDBDate());
+        imSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
         if (!isNullorEmpty(req.getCommentText())) {
             imSetup.setCommentsMtsn(memoService.saveMemoHtml("TCM", req.getBusinessUnit(), req.getCommentText(), null));
         }
@@ -268,14 +268,14 @@ public class TemperatureControlledMaterialService {
                 }
                 Calendar currentDate = Calendar.getInstance();
                 //update time to start of day because material is not expired till eod
-                currentDate.setTime(dateUtils.getCurrentDBDate());
+                currentDate.setTime(dateUtils.getCurrentUTCDate());
                 currentDate.set(Calendar.HOUR_OF_DAY, 0);
                 currentDate.set(Calendar.MINUTE, 0);
                 currentDate.set(Calendar.SECOND, 0);
                 currentDate.set(Calendar.MILLISECOND, 0);
 
                 Calendar compareDate = Calendar.getInstance();
-                compareDate.setTime(dateUtils.getCurrentDBDate());
+                compareDate.setTime(dateUtils.getCurrentUTCDate());
                 compareDate.set(Calendar.HOUR_OF_DAY, 0);
                 compareDate.set(Calendar.MINUTE, 0);
                 compareDate.set(Calendar.SECOND, 0);
@@ -325,7 +325,7 @@ public class TemperatureControlledMaterialService {
                 materialAllocation.setCoolerExpirationDate(null);
                 TcmTransaction transactionInRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventoryRecord.getTransactionSn(), buList);
                 if (transactionInRecord != null) {
-                    Date outDate = dateUtils.getCurrentDBDate();
+                    Date outDate = dateUtils.getCurrentUTCDate();
                     Date inDate = transactionInRecord.getInDate();
                     long diffInMillies = 0;
                     if (outDate != null && inDate != null) {
@@ -343,7 +343,7 @@ public class TemperatureControlledMaterialService {
                 if (inventoryRecord != null) {
                     if ("F".equals(inventoryRecord.getContainerOpened()) && "T".equals(req.getContainerTransacCB())) {
                         inventoryRecord.setContainerOpened("T");
-                        inventoryRecord.setDateContainerOpened(dateUtils.getCurrentDBDate());
+                        inventoryRecord.setDateContainerOpened(dateUtils.getCurrentUTCDate());
                         String inventoryRecordPartNumber = temperatureControlledMaterialDAO.getPartNum(inventoryRecord.getPoLine(), inventoryRecord.getPoNumber(), inventoryRecord.getPoReleaseNum(), inventoryRecord.getBusinessUnit());
                         if (inventoryRecordPartNumber != null && inventoryRecord.getShelfLifeDaysWip() != null) {
                             Date newShelfLifeExpirationDate = dateUtils.addDay(inventoryRecord.getDateContainerOpened(), inventoryRecord.getShelfLifeDaysWip().intValue());
@@ -362,11 +362,11 @@ public class TemperatureControlledMaterialService {
                     TcmTransaction transactionRecord = new TcmTransaction();
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
-                    inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
+                    inventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                     inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
                     BeanUtils.copyProperties(inventoryRecord, transactionRecord, "transactionSn");
                     Calendar roomTemperatureExpirationDate = Calendar.getInstance();
-                    roomTemperatureExpirationDate.setTime(dateUtils.getCurrentDBDate());
+                    roomTemperatureExpirationDate.setTime(dateUtils.getCurrentUTCDate());
                     if (inventoryRecord.getRemainingRoomMinutes() != null) {
                         roomTemperatureExpirationDate.add(Calendar.MINUTE, inventoryRecord.getRemainingRoomMinutes().intValue());
                     }
@@ -374,7 +374,7 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setStatusType(invStatus.getStatus());
                     transactionRecord.setTcmTransactionPk(0L);
                     transactionRecord.setAllocationStatus(req.getAllocationStatus()); // Default null for inventory
-                    transactionRecord.setOutDate(dateUtils.getCurrentDBDate());
+                    transactionRecord.setOutDate(dateUtils.getCurrentUTCDate());
                     transactionRecord.setLocationCode(req.getLocationCode());
                     transactionRecord.setRStatus("A");
                     transactionRecord.setLifeLimitExpDate(inventoryRecord.getLifeLimitExpDate());
@@ -545,9 +545,9 @@ public class TemperatureControlledMaterialService {
                     }
                 }
                 Calendar currentDate = Calendar.getInstance();
-                currentDate.setTime(dateUtils.getCurrentDBDate());
+                currentDate.setTime(dateUtils.getCurrentUTCDate());
                 Calendar compareDate = Calendar.getInstance();
-                compareDate.setTime(dateUtils.getCurrentDBDate());
+                compareDate.setTime(dateUtils.getCurrentUTCDate());
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
@@ -604,7 +604,7 @@ public class TemperatureControlledMaterialService {
                     BeanUtils.copyProperties(materialData, materialAllocationRecord);
 
                     if (materialData.getCoolerLifeMinutes() != null && materialData.getRemainingCoolerMinutes() != null) {
-                        Date updatedCoolerExpirationDate = dateUtils.getCurrentDBDate();
+                        Date updatedCoolerExpirationDate = dateUtils.getCurrentUTCDate();
                         Calendar cal = Calendar.getInstance();
                         cal.setTime(updatedCoolerExpirationDate);
                         cal.add(Calendar.MINUTE, materialData.getRemainingCoolerMinutes().intValue());
@@ -626,13 +626,13 @@ public class TemperatureControlledMaterialService {
                 if (inventoryRecord != null) {
                     inventoryRecord.setInventoryStatus(req.getInventoryStatus());
                     inventoryRecord.setRevisedBy(req.getLoginId());
-                    inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
+                    inventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                     inventoryRecord.setRevision(inventoryRecord.getRevision() + 1);
 
                     if (canOverride && record.getShelfLifeWipExpDate() != null) {
                         inventoryRecord.setShelfLifeWipExpirationDate(record.getShelfLifeWipExpDate());
                     } else if("T".equals(inventoryRecord.getContainerOpened()) && inventoryRecord.getShelfLifeDaysWip() != null) {
-                        Date newShelfLifeWipExpirationDate = dateUtils.addDay( dateUtils.getCurrentDBDate(), inventoryRecord.getShelfLifeDaysWip().intValue());
+                        Date newShelfLifeWipExpirationDate = dateUtils.addDay( dateUtils.getCurrentUTCDate(), inventoryRecord.getShelfLifeDaysWip().intValue());
                         inventoryRecord.setShelfLifeWipExpirationDate(newShelfLifeWipExpirationDate);
                     }
 
@@ -649,7 +649,7 @@ public class TemperatureControlledMaterialService {
                     transactionRecord.setStatusType(invStatus.getStatus());
                     transactionRecord.setTcmTransactionPk(0L);
                     transactionRecord.setAllocationStatus(req.getAllocationStatus()); // Default null for inventory
-                    transactionRecord.setInDate(dateUtils.getCurrentDBDate());
+                    transactionRecord.setInDate(dateUtils.getCurrentUTCDate());
                     transactionRecord.setOutDate(transactionOutRecord.getOutDate());
                     transactionRecord.setToolNum(req.getToolNum());
                     transactionRecord.setRStatus("A");
@@ -757,7 +757,7 @@ public class TemperatureControlledMaterialService {
                 IMInventoryTransactionRecordDTO iMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
                 BeanUtils.copyProperties(inventoryRecord, newInventoryRecord);
                 newInventoryRecord.setTcmInventoryPk(0L);
-                newInventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
+                newInventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
                 newInventoryRecord.setRevisedBy(userInfo.getLoginId());
                 newInventoryRecord.setContainer(newInventoryRecord.getContainer() + getContainerAppendAlphaFromNumber(i));
                 newInventoryRecord.setInventoryItemNumber(newInventoryRecord.getLotCode() + "/" + newInventoryRecord.getContainer());
@@ -778,7 +778,7 @@ public class TemperatureControlledMaterialService {
             IMInventoryTransactionRecordDTO originIMInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
             inventoryRecord.setContainer(inventoryRecord.getContainer());
             transactionOutRecord.setContainer(inventoryRecord.getContainer());
-            inventoryRecord.setDateRevised(dateUtils.getCurrentDBDate());
+            inventoryRecord.setDateRevised(dateUtils.getCurrentUTCDate());
             inventoryRecord.setRevisedBy(userInfo.getLoginId());
 
             BeanUtils.copyProperties(inventoryRecord, originIMInventoryTransactionRecord);
@@ -884,7 +884,7 @@ public class TemperatureControlledMaterialService {
         label.setExpirationDate(roomTemperatureExpirationDate);
         label.setContainer(isNullorEmpty(bondingMaterialInfo.getContainer()) ? "-" : bondingMaterialInfo.getContainer());
         label.setDescription(isNullorEmpty(bondingMaterialInfo.getPartDesc()) ? "-" : bondingMaterialInfo.getPartDesc());
-        Date printDate = dateUtils.getCurrentDBDate();
+        Date printDate = dateUtils.getCurrentUTCDate();
         label.setDate(df.format(printDate));
         label.setPreReleaseNumber(isNullorEmpty(bondingMaterialInfo.getPreReleaseNumber()) ? "-" : bondingMaterialInfo.getPreReleaseNumber());
         label.setReceiverDisposition(isNullorEmpty(bondingMaterialInfo.getReceiverDisposition()) ? "-" : bondingMaterialInfo.getReceiverDisposition());
@@ -956,7 +956,7 @@ public class TemperatureControlledMaterialService {
         ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit()), businessUnitList);
         if(!ValidationType.Off.getText().equals(imSetup.getToolNumValidate())){
             Calendar currentDate = Calendar.getInstance();
-            currentDate.setTime(dateUtils.getCurrentDBDate());
+            currentDate.setTime(dateUtils.getCurrentUTCDate());
             List<TcmValidateToolNumberDTO> tcmValidateToolNumberList = new ArrayList<>();
             tcmValidateToolNumberList = gtMasterDAO.getGtMasterWithGtPreventMaintenance(request.getToolNum(), businessUnitList);
             for(TcmValidateToolNumberDTO record : tcmValidateToolNumberList){

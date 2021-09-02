@@ -15,15 +15,15 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
-import org.hibernate.Transaction;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgWorkCenterDAO")
 @Transactional
@@ -107,7 +107,7 @@ public class StgWorkCenterDAO {
     }
 
     private void validateStgWorkCenter(StgWorkCenter stgWorkCenter, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkCenter, logId, agentInfo, currentTime, logs);
         stgWorkCenter.validateAllStringColumns(validationDto);
     }

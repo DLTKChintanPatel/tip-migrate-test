@@ -131,7 +131,7 @@ public class FracasIdentifierService {
             ident.setRStatus(req.getrStatus());
         }
         
-        ident.setDateRevised(dateUtils.getCurrentDBDate());
+        ident.setDateRevised(dateUtils.getCurrentUTCDate());
         ident.setRevisedBy(userInfo.getLoginId());
         
         session.saveOrUpdate(ident);

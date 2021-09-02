@@ -1,6 +1,11 @@
-// LINT_TAG 2F53CFC10532E0960685D6737E4111A9CF7B8E1EB7BD8BF10235B8F4A4BDD7CB
+// LINT_TAG C3D2C106574C7134B328E8CD8B548E67D10D084D7B6212A2B37BA1B387BE465D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -21,6 +26,8 @@ public class AmPgrpToCrit  extends DomainBase {
      private String origBusinessUnit;
      private String rStatus;
      private String whoModified;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private String critDesc;
 

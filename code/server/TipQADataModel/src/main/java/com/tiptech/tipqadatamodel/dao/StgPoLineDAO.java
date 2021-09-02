@@ -328,21 +328,21 @@ public class StgPoLineDAO {
 
     private void validatePoLine(StgPoLineItem poLine, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
-            Date currentTime = dateUtils.getCurrentDBDate();
+            Date currentTime = dateUtils.getCurrentUTCDate();
             ClassValidationDTO validationDto = new ClassValidationDTO(poLine, logId, agentInfo, currentTime, logs, null, addNotNullColumn(agentInfo));
             poLine.validateAllStringColumns(validationDto);
     }
 
     private void validationClauseCode(StgClauseCode clauseCode,long logId, AgentInfoDTO agentInfo,
                                       List<AgentLogDTO> logs) throws IOException, SQLException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(clauseCode, logId, agentInfo, currentTime, logs);
         clauseCode.validateAllStringColumns(validationDto);
     }
 
     private void validatePoLineItemClause(StgPoLineItemClause poLineItemClause, long logId, AgentInfoDTO agentInfo,
                                           List<AgentLogDTO> logs) throws IOException, SQLException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(poLineItemClause, logId, agentInfo, currentTime, logs);
         poLineItemClause.validateAllStringColumns(validationDto);
     }

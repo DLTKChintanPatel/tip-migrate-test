@@ -1,11 +1,12 @@
-// LINT_TAG 83036A35F29C239B25BBC3AA9E8F8CF6ED521EBB0F1028EC6981EC1C4B7679DD
+// LINT_TAG 53700D43B8B61C94C37770F3CC366100CDBFB4BF14BE059565346510B196FA9D
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class QSavedQuerySecGrpRel extends DomainBase {
@@ -15,8 +16,8 @@ public class QSavedQuerySecGrpRel extends DomainBase {
     @JsonProperty("rStatus")
     private String rStatus;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
 
     public long getqSavedQuerySecGrpRelPk() {

@@ -269,7 +269,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
             ext.setGtPrgNotifTemplt(validateNotificationTemplate(ext.getGtPrgNotifTemplt(), importTracker));
             ext.setNotiTempltWarnUser(validateNotificationTemplate(ext.getNotiTempltWarnUser(), importTracker));
         }
-        typeObj.setRevDate(dateUtils.getCurrentDBDate());
+        typeObj.setRevDate(dateUtils.getCurrentUTCDate());
         typeObj.setWhoModified(utilService.getCurrentLoginId());
         typeObj.setToolFamily(validateImportedRecord(importTracker.getRecordMapForImport().getGtToolFamilyMap(),
                 typeObj.getToolFamily(), typeObj.getToolFamily()));

@@ -125,7 +125,7 @@ public class ConfigurationService {
             capabilityCode.setRStatus("A");
             capabilityCode.setBusinessUnit(request.getBusinessUnit());
             capabilityCode.setRevisedBy(userInfo.getLoginId());
-            capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
+            capabilityCode.setDateRevised(dateUtils.getCurrentUTCDate());
         } else {//check if capability is in use
             boolean isCapabilityCodeUsed = false;
             boolean wasBusinessCapabilityCreated = false;
@@ -160,7 +160,7 @@ public class ConfigurationService {
                 capabilityCode.setRStatus("A");
                 capabilityCode.setBusinessUnit(request.getBusinessUnit());
                 capabilityCode.setRevisedBy(userInfo.getLoginId());
-                capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
+                capabilityCode.setDateRevised(dateUtils.getCurrentUTCDate());
             }
         }
 
@@ -182,7 +182,7 @@ public class ConfigurationService {
             if (capabilityCode.getBusinessUnit().equals(currentBusinessUnit)) {
                 capabilityCode.setRStatus("A");
                 capabilityCode.setRevisedBy(userInfo.getLoginId());
-                capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
+                capabilityCode.setDateRevised(dateUtils.getCurrentUTCDate());
                 boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
                 response.setIsSuccess(isSuccess);
                 response.setSrpCodeStatus(capabilityCode);
@@ -217,7 +217,7 @@ public class ConfigurationService {
             }
         }
         capabilityCode.setRevisedBy(userInfo.getLoginId());
-        capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
+        capabilityCode.setDateRevised(dateUtils.getCurrentUTCDate());
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
         if(isSuccess && !request.isDoDeleteCode()){
@@ -290,7 +290,7 @@ public class ConfigurationService {
             }
         }
         srVendorType.setRevisedBy( userInfo.getLoginId() );
-        srVendorType.setDateRevised(dateUtils.getCurrentDBDate());
+        srVendorType.setDateRevised(dateUtils.getCurrentUTCDate());
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -322,7 +322,7 @@ public class ConfigurationService {
             }
         }
         srVendorTypeObj.setRevisedBy( userInfo.getLoginId() );
-        srVendorTypeObj.setDateRevised(dateUtils.getCurrentDBDate());
+        srVendorTypeObj.setDateRevised(dateUtils.getCurrentUTCDate());
         
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorTypeObj);
         if (isSuccess) {
@@ -344,7 +344,7 @@ public class ConfigurationService {
             if (supplierType.getBusinessUnit().equals(currentBusinessUnit)) {
                 supplierType.setRStatus("A");
                 supplierType.setRevisedBy(userInfo.getLoginId());
-                supplierType.setDateRevised(dateUtils.getCurrentDBDate());
+                supplierType.setDateRevised(dateUtils.getCurrentUTCDate());
                 boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(supplierType);
                 response.setIsSuccess(isSuccess);
                 response.setSrVendorType(supplierType);
@@ -418,7 +418,7 @@ public class ConfigurationService {
             }
         }
         gAppClass.setRevisedBy(userInfo.getLoginId());
-        gAppClass.setDateRevised(dateUtils.getCurrentDBDate());
+        gAppClass.setDateRevised(dateUtils.getCurrentUTCDate());
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -439,7 +439,7 @@ public class ConfigurationService {
             if (surveyClass.getBusinessUnit().equals(currentBusinessUnit)) {
                 surveyClass.setRStatus("A");
                 surveyClass.setRevisedBy(userInfo.getLoginId());
-                surveyClass.setDateRevised(dateUtils.getCurrentDBDate());
+                surveyClass.setDateRevised(dateUtils.getCurrentUTCDate());
                 boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(surveyClass);
                 response.setIsSuccess(isSuccess);
                 response.setgAppClass(surveyClass);
@@ -474,7 +474,7 @@ public class ConfigurationService {
             }
         }
         gAppClass.setRevisedBy(userInfo.getLoginId());
-        gAppClass.setDateRevised(dateUtils.getCurrentDBDate());
+        gAppClass.setDateRevised(dateUtils.getCurrentUTCDate());
         
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
@@ -548,7 +548,7 @@ public class ConfigurationService {
 
         }
         srQICCodes.setRevisedBy(userInfo.getLoginId());
-        srQICCodes.setDateRevised(dateUtils.getCurrentDBDate());
+        srQICCodes.setDateRevised(dateUtils.getCurrentUTCDate());
         boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(srQICCodes);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -569,7 +569,7 @@ public class ConfigurationService {
             if (QICCode.getBusinessUnit().equals(currentBusinessUnit)) {
                 QICCode.setrStatus("A");
                 QICCode.setRevisedBy(userInfo.getLoginId());
-                QICCode.setDateRevised(dateUtils.getCurrentDBDate());
+                QICCode.setDateRevised(dateUtils.getCurrentUTCDate());
                 boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(QICCode);
                 response.setIsSuccess(isSuccess);
                 response.setSrQICCodes(QICCode);
@@ -612,7 +612,7 @@ public class ConfigurationService {
             }
         }
         srQICCode.setRevisedBy(userInfo.getLoginId());
-        srQICCode.setDateRevised(dateUtils.getCurrentDBDate());
+        srQICCode.setDateRevised(dateUtils.getCurrentUTCDate());
                 
         boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(srQICCode);
         if (isSuccess) {
@@ -654,7 +654,7 @@ public class ConfigurationService {
             supplierStatusCode.setRStatus("A");
             supplierStatusCode.setTipDefault("F");
             supplierStatusCode.setRevisedBy(userInfo.getLoginId());
-            Date currentDBDate = dateUtils.getCurrentDBDate();
+            Date currentDBDate = dateUtils.getCurrentUTCDate();
             supplierStatusCode.setDateRevised(currentDBDate);
             supplierStatusCode.setAppliesToSupplier(StringHelper.isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
             supplierStatusCode.setAppliesToPart(StringHelper.isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
@@ -694,7 +694,7 @@ public class ConfigurationService {
                 supplierStatusCode.setRStatus("A");
                 supplierStatusCode.setTipDefault("F");
                 supplierStatusCode.setRevisedBy(userInfo.getLoginId());
-                Date currentDBDate = dateUtils.getCurrentDBDate();
+                Date currentDBDate = dateUtils.getCurrentUTCDate();
                 supplierStatusCode.setDateRevised(currentDBDate);
                 supplierStatusCode.setAppliesToSupplier(StringHelper.isNullorEmpty(request.getAppliesToSupplier()) ? "F" : request.getAppliesToSupplier());
                 supplierStatusCode.setAppliesToPart(StringHelper.isNullorEmpty(request.getAppliesToPart()) ? "F" : request.getAppliesToPart());
@@ -721,7 +721,7 @@ public class ConfigurationService {
             if (supplierStatusCode.getBusinessUnit().equals(currentBusinessUnit)) {
                 supplierStatusCode.setRStatus("A");
                 supplierStatusCode.setRevisedBy(userInfo.getLoginId());
-                supplierStatusCode.setDateRevised(dateUtils.getCurrentDBDate());
+                supplierStatusCode.setDateRevised(dateUtils.getCurrentUTCDate());
                 boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(supplierStatusCode);
                 response.setIsSuccess(isSuccess);
                 response.setSrValidStatus(supplierStatusCode);
@@ -772,7 +772,7 @@ public class ConfigurationService {
             //}
         }
         statusCode.setRevisedBy(userInfo.getLoginId());
-        statusCode.setDateRevised(dateUtils.getCurrentDBDate());
+        statusCode.setDateRevised(dateUtils.getCurrentUTCDate());
         boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(statusCode);
         response.setIsSuccess(isSuccess);
         response.setSrValidStatus(statusCode);
