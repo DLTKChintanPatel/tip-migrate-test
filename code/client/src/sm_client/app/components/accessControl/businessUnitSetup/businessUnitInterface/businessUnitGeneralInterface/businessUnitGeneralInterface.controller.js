@@ -1,6 +1,7 @@
-// LINT_TAG 3B44D0E01C1B955DDDF93C73DA68C6513204B49D5065DDA6944A7D465D799045
+// LINT_TAG DEBFEDFF2C14FC6ED21345EADD616C258CF0B628AA1360A0776A4C9DE1E7301E
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
+import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
 
 class businessUnitGeneralInterfaceController extends BusinessUnitSetupController {
@@ -194,9 +195,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     softWarningMessageClickYes() {
         let params = angular.copy(this.queryData);
-        if(params.mrpType === 'SAP') {
+        if (params.mrpType === 'SAP') {
             let errorMessage = this.validateSapProfile(params);
-            if(errorMessage) {
+            if (errorMessage) {
                 this.warningMessage = errorMessage;
                 angular.element("#interfaceProfileWarningModal").modal("show");
                 return;
@@ -620,6 +621,30 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.getInterfaceProfile();
             }
         });
+    }
+
+    openNotificationTemplateFindForm(profileName) {
+        for (let i = 0; i < this.interfaceProfiles.length; i++) {
+            if (this.interfaceProfiles[i].profileName === profileName) {
+                this.interfaceProfileEdited = this.interfaceProfiles[i];
+                break;
+            }
+        }
+        openNotificationTemplateFindForm(this, "INTERFACE");
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.interfaceProfileEdited.notifiTemplt = template.description;
+            let params = {
+                ...this.interfaceProfileEdited
+            };
+            this.dataService.saveInterFaceProfile(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
     }
 }
 
