@@ -1,7 +1,12 @@
-// LINT_TAG F4546F6E52F69BF89E2A423933E63200507F60087FB3E59C28B36287A538CD4F
+// LINT_TAG 72B6D96D857AECE0C110215D978DE7045867A478C5EA3F2345AC75FEF14C88C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,6 +21,8 @@ public class IpRecordToProc  extends DomainBase {
      private String processCode;
      private String businessUnit;
      private String whoModified;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
 
     public IpRecordToProc() {

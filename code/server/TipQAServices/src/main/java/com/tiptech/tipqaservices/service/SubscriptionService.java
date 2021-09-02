@@ -91,7 +91,7 @@ public class SubscriptionService {
         validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(req.getRelation().getLoginid().toLowerCase());
         if(isNullorEmpty(validationResp.getMessage())){
             req.getRelation().setWhoModified(userInfo.getLoginId());
-            req.getRelation().setDateModified(utilDAO.getDBCurrentDate());
+            req.getRelation().setDateModified(utilDAO.getCurrentUTCDate());
             response = subscriptionDAO.saveNcSubscriptionRelation(req.getRelation());
         }
         else{
@@ -130,7 +130,7 @@ public class SubscriptionService {
         validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(req.getRelation().getLoginid().toLowerCase());
         if(isNullorEmpty(validationResp.getMessage())){
             req.getRelation().setWhoModified(userInfo.getLoginId());
-            req.getRelation().setDateModified(utilDAO.getDBCurrentDate());
+            req.getRelation().setDateModified(utilDAO.getCurrentUTCDate());
             response = subscriptionDAO.saveCaSubscriptionRelation(req.getRelation());
         }
         else{
@@ -166,7 +166,7 @@ public class SubscriptionService {
     
     public BaseDTO saveChSubscriptionRelation(ChSubscriptionSaveRequestDTO req) {
         req.getRelation().setWhoModified(userInfo.getLoginId());
-        req.getRelation().setDateModified(utilDAO.getDBCurrentDate());
+        req.getRelation().setDateModified(utilDAO.getCurrentUTCDate());
         return subscriptionDAO.saveChSubscriptionRelation(req.getRelation());
     }
     
@@ -197,7 +197,7 @@ public class SubscriptionService {
 
         if(isNullorEmpty(validationResp.getMessage())){
             apqSubscriptionRelation.setWhoModified(userInfo.getLoginId());
-            apqSubscriptionRelation.setDateModified(utilDAO.getDBCurrentDate());
+            apqSubscriptionRelation.setDateModified(utilDAO.getCurrentUTCDate());
             BeanUtils.copyProperties(apqSubscriptionRelation, newApqSubscriptionRelation);
             subscriptionDAO.saveOrUpdate(newApqSubscriptionRelation);
             newApqSubscriptionRelation = subscriptionDAO.getApqSubscriptionRelationByApqSnLoginId(apqSubscriptionRelation.getLoginid(),
@@ -247,7 +247,7 @@ public class SubscriptionService {
 
         if(isNullorEmpty(validationResp.getMessage())){
             fmeSubscriptionRelation.setWhoModified(userInfo.getLoginId());
-            fmeSubscriptionRelation.setDateModified(utilDAO.getDBCurrentDate());
+            fmeSubscriptionRelation.setDateModified(utilDAO.getCurrentUTCDate());
             BeanUtils.copyProperties(fmeSubscriptionRelation, newFmeSubscriptionRelation);
             subscriptionDAO.saveOrUpdate(newFmeSubscriptionRelation);
             newFmeSubscriptionRelation = subscriptionDAO.getFmeSubscriptionRelationByFmeSnLoginId(fmeSubscriptionRelation.getLoginid(),

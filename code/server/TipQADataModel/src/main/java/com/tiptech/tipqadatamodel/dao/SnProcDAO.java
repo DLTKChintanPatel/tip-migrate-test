@@ -213,7 +213,7 @@ public class SnProcDAO extends BaseDAO {
         if ( snTransCurr.getOpControlOsp() == null ) {
             snTransCurr.setOpControlOsp( "F" );
         }
-        snTransCurr.setDateModified( dateUtils.getCurrentDBDate() );
+        snTransCurr.setDateModified( dateUtils.getCurrentUTCDate() );
         snTransCurr.setOpdatetime( snTransCurr.getDateModified() );
     }
     
@@ -681,7 +681,7 @@ public class SnProcDAO extends BaseDAO {
     
     public void saveGSerialAssign( GSerialAssign gSerialAssign, boolean updateRev, Session session, String user ) throws Exception {
         gSerialAssign.setWhoModified( user );
-        gSerialAssign.setDateModified( dateUtils.getCurrentDBDate() );
+        gSerialAssign.setDateModified( dateUtils.getCurrentUTCDate() );
         gSerialAssign.setOpdatetime( gSerialAssign.getDateModified() );
         if ( gSerialAssign.getAssignRevision() == null ) {
             gSerialAssign.setAssignRevision( "A" );
@@ -711,7 +711,7 @@ public class SnProcDAO extends BaseDAO {
     public void saveGSerialAssign ( GSerialAssign gSerialAssign, boolean updateRev ) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         gSerialAssign.setWhoModified( "system" );
-        gSerialAssign.setDateModified( dateUtils.getCurrentDBDate() );
+        gSerialAssign.setDateModified( dateUtils.getCurrentUTCDate() );
         if(gSerialAssign.getOpdatetime() == null){
             gSerialAssign.setOpdatetime( gSerialAssign.getDateModified() );
         }
@@ -1722,7 +1722,7 @@ public class SnProcDAO extends BaseDAO {
             if (!isCreate) {
                 snTransHist.setRevision(snTransHist.getRevision() + 1);
             }
-            snTransHist.setDateModified(dateUtils.getCurrentDBDate());
+            snTransHist.setDateModified(dateUtils.getCurrentUTCDate());
             PropertyHelper.copyProperties( snTransHist, snTransHistAudit );
             session.saveOrUpdate(snTransHist);
             session.save(snTransHistAudit);
@@ -1981,7 +1981,7 @@ public class SnProcDAO extends BaseDAO {
             }
             serialAssign.setRevision(revision);
             serialAssign.setWhoModified("system");
-            serialAssign.setDateModified(dateUtils.getCurrentDBDate());
+            serialAssign.setDateModified(dateUtils.getCurrentUTCDate());
             serialAssign.setOperator(aRequest.getOperator());
             serialAssign.setAssetNumber(assetId);
             serialAssign.setLastOperation(aRequest.getOperationCode());

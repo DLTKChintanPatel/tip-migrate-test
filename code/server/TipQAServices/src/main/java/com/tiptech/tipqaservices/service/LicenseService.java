@@ -74,7 +74,7 @@ public class LicenseService {
         
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, dateUtils.getCurrentDBDate());
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, dateUtils.getCurrentUTCDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -89,7 +89,7 @@ public class LicenseService {
         }
                   
         //1. The application shall warn user when license has reached the expiration date.
-        if (licenseInfo.isExpired(dateUtils.getCurrentDBDate())) {  //Warning and continue
+        if (licenseInfo.isExpired(dateUtils.getCurrentUTCDate())) {  //Warning and continue
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
             resp = String.format("Warning: License is expired, Expiration date: %1s", licenseInfo.qaLicense.expiration);
             licenseResponseDTO.setMessage(resp);
@@ -171,7 +171,7 @@ public class LicenseService {
         
         //Before removing GAudit, verify License Validity by checking for matching Version and CompanyId. 
         // Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, dateUtils.getCurrentDBDate());
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, dateUtils.getCurrentUTCDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);

@@ -1,4 +1,4 @@
-// LINT_TAG ACB12CAB0D97EB352A5F9D02EACE86C8AB18832BC0CC801457E25EA89CCEAB15
+// LINT_TAG 8A9485BC2D1C978ABF33EA78A01225C6F0BAB9D6689212C59A9CA907CB1B31BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -18,8 +19,8 @@ public class SfeBatchRecordsHist extends DomainBase {
     private long sfeBatchRecordsPk;
     private String batchNumber;
     private String whoModified;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
     private Long quantity;

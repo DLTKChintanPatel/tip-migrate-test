@@ -1,4 +1,4 @@
-// LINT_TAG AC4B7BFB135C6E802C6778B49D79672D3CC976F4905DBCC4F1F83C0C583FF281
+// LINT_TAG 4E37C91FB52C6C2565ADCE3C6177B4D8D58902E4CF74D5E479E1C3994738E711
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -235,7 +235,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
 
@@ -344,7 +345,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostBomList = query.list();
                     for (Object[] queryResult : hostBomList) {
 
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                         String transType = queryResult[1] == null ? null: queryResult[1].toString();
                         String typeRecord = queryResult[2].toString();
 
@@ -377,7 +378,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
 
 
-                        StgBomLower stgBomLower = stgBomDAO.getStgBomLower(queryResult, agentInfo);
+                        StgBomLower stgBomLower = stgBomDAO.getStgBomLower(queryResult, agentInfo, interfaceTimeZoneId);
                         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
                         stgBomLower.setTransType(transType);
 
@@ -455,7 +456,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "COMMODITY");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "COMMODITY", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             String mainViewName = "TIPQA_CATEGORIES_V";
@@ -480,7 +482,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     for (Object[] queryResult : hostCommodities) {
                         String commRefNum = (String) queryResult[3];
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum, logs);
 
                         StgCommCode stgCommodity = new StgCommCode();
@@ -540,7 +542,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             
@@ -599,7 +602,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgItemMaster.setWarehouse((String) queryResult[1]);
                         stgItemMaster.setPartNumber(partNumber);
 
-                        hostRecordDate = (Date) queryResult[3];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[3], interfaceTimeZoneId);
 
                         int fieldNo = 5;
                         stgItemMaster.setPartPlanner((String) queryResult[fieldNo++]);
@@ -790,7 +793,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             String assignWoAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(agentInfo.getBusinessUnit());
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             StringBuilder sql = new StringBuilder(1024);
@@ -882,7 +886,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostWorkOrders = query.list();
                     for (Object[] queryResult : hostWorkOrders) {
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                         Long projectId = (queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null;
                         Long taskId = (queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null;
                         SQLQuery projectQuery = getProjectQuery(agentOptions, session, taskId, contractViewName);
@@ -922,8 +926,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         stgWorkOrder.setWorkOrder(queryResult[3] != null ? String.valueOf(queryResult[3]) : "");
                         stgWorkOrder.setOrderQty((BigDecimal) queryResult[5]);
-                        stgWorkOrder.setJobDate((Date) queryResult[6]);
-                        stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
+                        stgWorkOrder.setJobDate(dateUtils.convertToUTCTimezone((Date) queryResult[6], interfaceTimeZoneId));
+                        stgWorkOrder.setSchCompleteDate(dateUtils.convertToUTCTimezone((Date) queryResult[7], interfaceTimeZoneId));
                         stgWorkOrder.setProjectId(projectId);
                         stgWorkOrder.setTaskId(taskId);
                         stgWorkOrder.setPartNumber(queryResult[11] != null ? String.valueOf(queryResult[11]) : "");
@@ -1068,7 +1072,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
 
         StringBuilder woRoutingSql = new StringBuilder(1024);
@@ -1110,7 +1115,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                 for (Object[] queryResult : hostWoRouting) {
-                    hostRecordDate = (Date) queryResult[0];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
 
                     String organizationId = queryResult[2].toString();
                     String routeCode = (String) queryResult[4];
@@ -1222,7 +1227,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             StgBomUpper lastStgUpperProcessed = new StgBomUpper();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM", logs);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER_BOM");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER_BOM", interfaceTimeZoneId);
 
             Date lastRan = hostDateObj.getDateModified();
 
@@ -1330,7 +1336,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             needToValidateWoBomList.add(queryResult);
                             continue;
                         }
-                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult);
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, interfaceTimeZoneId);
                         currentDate = processAgentDTO.getCurrentDate();
                     }
 
@@ -1351,7 +1357,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             processAgentDTO.setCurrentDate(currentDate);
                             continue;
                         }
-                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult);
+                        processWorkOrderBOMRecordToStage(processAgentDTO, queryResult, interfaceTimeZoneId);
                         currentDate = processAgentDTO.getCurrentDate();
                     }
                 } finally {
@@ -1371,7 +1377,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private boolean processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult) throws Exception{
+    private boolean processWorkOrderBOMRecordToStage(ProcessSubAgentDTO processSubAgentDTO, Object[] queryResult, String interfaceTimeZoneId) throws Exception{
         boolean response = false;
         AgentInfoDTO agentInfo = processSubAgentDTO.getAgentInfo();
         List<AgentLogDTO> logs = processSubAgentDTO.getLogs();
@@ -1380,7 +1386,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         StgBomUpper lastStgUpperProcessed = processSubAgentDTO.getLastStgBomUpperProcessed();
         Date currentDate = processSubAgentDTO.getCurrentDate();
 
-        Date hostRecordDate = (Date) queryResult[0];
+        Date hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
         String transType = queryResult[1] == null ? null : queryResult[1].toString();
         String typeRecord = queryResult[2].toString();
         StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo, orgIdCodeMap);
@@ -1399,7 +1405,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             lastStgUpperProcessed = stgBomUpper;
             processSubAgentDTO.setLastStgBomUpperProcessed(stgBomUpper);
         }
-        StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
+        StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo, interfaceTimeZoneId);
         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
         stgBomLower.setTransType(transType);
 
@@ -1546,7 +1552,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_SNASSIGN_OP");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_SNASSIGN_OP", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT LAST_UPDATE_DATE, \n"
@@ -1640,7 +1647,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 newSn.setComponent((String) element[6]);
                 newSn.setrStatus("A");
                 newSn.setOperation(snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
-                newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+                newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
                 newSn.setOperator("system");
                 newSn.setFromHost("T");
                 newSn.setBusinessUnit(agentInfo.getBusinessUnit());
@@ -1665,7 +1672,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     "InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception: " + e.getMessage(), logs);
             logger.error("InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception[1454] ", e, stackTrace);
         } finally {
-            interfaceDAO.setAgentHostTableDate(hostDateObj, dateUtils.getCurrentDBDate(), lastRan);
+            interfaceDAO.setAgentHostTableDate(hostDateObj, dateUtils.getCurrentUTCDate(), lastRan);
             if (session != null) {
                 session.close();
             }
@@ -1712,7 +1719,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setComponent((String) element[3]);
             newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
-            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
             newSn.setOperator("system");
             newSn.setFromHost("T");
             newSn.setLabelPrinted("F");
@@ -1837,7 +1844,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
-            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");
             newSn.setFromHost("T".equals(buObject.getActivateOutSnAssignments())? "T":"F");
@@ -1917,7 +1924,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setrStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
-            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOpdatetime(dateUtils.getCurrentUTCDate());
             newSn.setLabelPrinted("F");
             newSn.setOperator("system");
             newSn.setFromHost("T".equals(buObject.getActivateOutSnAssignments())? "T":"F");
@@ -1948,7 +1955,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
 
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_PICK_LIST");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_PICK_LIST", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -2021,7 +2029,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<Object[]> hostWoPickLists = query.list();
                 for (Object[] queryResult : hostWoPickLists) {
                     int index = 0;
-                    hostRecordDate = (Date) queryResult[index++];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[index++], interfaceTimeZoneId);
                     currentWorkOrder = (String) queryResult[2];
                     
                     if ( !Objects.equals(prevWorkOrder, currentWorkOrder) ) {
@@ -2176,7 +2184,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 aslSql.add("OR (USING_ORGANIZATION_ID IN :orgIds)))");
             }
             String mainViewName = "TIPQA_APPROVED_SUPPLIER_LIST_V";
-            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL", interfaceTimeZoneId);
             lastRan = hostDate.getDateModified();
             aslSql.add("AND (LAST_UPDATE_DATE > :lastRan)");
 
@@ -2283,7 +2292,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                             }
 
-                            hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(aslQueryResult[4]));
+                            hostRecordDate = dateUtils.convertToUTCTimezone((Date) aslQueryResult[4], interfaceTimeZoneId);
 
                             StgAsl asl = new StgAsl();
 
@@ -2340,7 +2349,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     public Boolean processAgentASLStatus(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL_STATUS");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL_STATUS", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL_STATUS", logs);
@@ -2377,7 +2387,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if(!hostAslStatusList.isEmpty()) {
                         for(Object[] element: hostAslStatusList) {
 
-                            Date hostRecordDate = (Date) element[4];
+                            Date hostRecordDate = dateUtils.convertToUTCTimezone((Date) element[4], interfaceTimeZoneId);
                             StgAslStatus stgAslStatus = new StgAslStatus();
                             stgAslStatus.setStatusCode(element[1] != null ? ("" + element[1]): null);
                             stgAslStatus.setSupplierStatus((String) element[2]);
@@ -2476,7 +2486,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             Date hostRecordDate = null;
@@ -2514,7 +2525,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostVendor = getHostVendorsFromView(session, mainViewName, lastRan, gBusinessUnit, operatingUnits);
                     currentDate = lastRan;
                     for (Object[] queryResult : hostVendor) {
-                        hostRecordDate = (Date) queryResult[2];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[2], interfaceTimeZoneId);
                         String vNumber = (String) queryResult[4];
                         String vType = (String) queryResult[6];
                         String vName = (String) queryResult[5];
@@ -2530,7 +2541,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgVendor.setVType(vType);
                         stgVendor.setSubtierType("P");
 
-                        Date currentDbDate = dateUtils.getCurrentDBDate();
+                        Date currentDbDate = dateUtils.getCurrentUTCDate();
                         if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(currentDbDate) <=0 ) {
                             stgVendor.setTransType("D");
                         }
@@ -2617,7 +2628,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                            long logId, List<AgentLogDTO> logs, GBusinessUnit gBusinessUnit) throws IOException, SQLException {
         Boolean response = false;
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         Date hostRecordDate = null;
         Date currentDate = null;
@@ -2645,7 +2657,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostVendorSites) {
-                    hostRecordDate = (Date) queryResult[2];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[2], interfaceTimeZoneId);
                     Date endDateActive= (Date) queryResult[20];
                     StgVendorSites vendorSites = new StgVendorSites();
                     BigDecimal vendorSiteId = (BigDecimal) queryResult[5];
@@ -2671,7 +2683,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Vendor Site Record: " + vendorSiteId, logs);
-                    Date currentDbDate = dateUtils.getCurrentDBDate();
+                    Date currentDbDate = dateUtils.getCurrentUTCDate();
                     if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(currentDbDate) <=0 ) {
                         vendorSites.setTransType("D");
                     }
@@ -2724,7 +2736,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                                      long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE_CONTACT");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE_CONTACT", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
 
         Date hostRecordDate = null;
@@ -2753,7 +2766,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 currentDate = lastRan;
 
                 for(Object[] queryResult : hostVendorSitesContacts) {
-                    hostRecordDate = (Date) queryResult[8];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[8], interfaceTimeZoneId);
                     BigDecimal vendorSiteId = (BigDecimal) queryResult[0];
                     String vNumber = (String) queryResult[2];
                     String siteCode = (String) queryResult[3];
@@ -2832,7 +2845,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -2864,7 +2878,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<Object[]> hostProjects = getHostProjects(session, mainViewName, lastRan, orgIds);
                     currentDate = lastRan;
                      for (Object[] queryResult : hostProjects) {
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Project record: " + (String)queryResult[3] + "; Task: " + (String)queryResult[7], logs);
                         StgProject stgProject = new StgProject();
@@ -2970,7 +2984,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 //            }
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             String mainViewName = "TIPQA_CUSTOMER_V";
@@ -3004,7 +3019,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     for (Object[] queryResult : hostCustomer) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Customer record: " + queryResult[1], logs);
-                        hostRecordDate = (Date) queryResult[6];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[6], interfaceTimeZoneId);
 
                         StgCustomer stgCustomer = new StgCustomer();
                         stgCustomer.setTransType("A");
@@ -3092,7 +3107,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                                  List<AgentLogDTO> logs) throws SQLException {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites", logs);
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         Boolean response = false;
         String mainViewName = "TIPQA_CUSTOMER_SITES_V";
@@ -3115,7 +3131,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 for (Object[] queryResult : hostCustomerSites) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[2], logs);
 
-                    hostRecordDate = (Date) queryResult[20];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[20], interfaceTimeZoneId);
 
                     StgCustomerSites stgCustomerSites = new StgCustomerSites();
                     stgCustomerSites.setTransType("A");
@@ -3199,7 +3215,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contract", logs);
         Date lastRan = null;
         Boolean response = false;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE_CONTACT");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE_CONTACT", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         String mainViewName = "TIPQA_CUSTOMER_SITE_CONTACTS_V";
 
@@ -3223,7 +3240,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 for (Object[] queryResult : hostCustomerSiteContacts) {
 
-                    hostRecordDate = (Date) queryResult[0];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                     String viewPhoneType = (String) queryResult[12];
 
                     StgCustomerSiteContacts stgCustomerSiteContacts = new StgCustomerSiteContacts();
@@ -3410,7 +3427,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
 
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "QUALITY_CLAUSE");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "QUALITY_CLAUSE", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         String mainViewName = "TIPQA_QUALITY_CLAUSE_V";
 
@@ -3463,7 +3481,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgClauseCode.setClauseText(getClauseTextStr(queryResult[6], queryResult[7]));
                     stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
-                    hostRecordDate = (Date) queryResult[0];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                     stgClauseCode.setHostLastModifiedDate(hostRecordDate);  //or hostRecordDateSets
                     stgClauseCode.setHostOrganization(queryResult[16].toString());
 
@@ -3535,7 +3553,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             List<String> attachmentCategory = getAttachmentCategory(agentOptions.attachmentCategories.split(";"));
             List<AgentLogDTO> logs = new ArrayList<>();
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
 
@@ -3654,7 +3673,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         }
 
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
 
                         stgPoLineItem.setHostLastModifiedDate(hostRecordDate);
                         stgPoLineItem.setHostOrganization(orgId);
@@ -3678,7 +3697,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItem.setSupplierPartNumber((String) queryResult[16]);
                         stgPoLineItem.setPoLineStatus(poLineStatus);
                         stgPoLineItem.setInspRequired((String) queryResult[19]);
-                        stgPoLineItem.setProcessDate((Date) queryResult[20]);
+                        stgPoLineItem.setProcessDate(dateUtils.convertToUTCTimezone((Date) queryResult[20], interfaceTimeZoneId));
                         stgPoLineItem.setPurchaseType((String) queryResult[21]);
 
                         stgPoLineItem.setBusinessUnit(agentInfo.getBusinessUnit());
@@ -3714,7 +3733,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     private void processSubAgentPoLineItemClause(SessionFactory sessionFactoryORA, OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId)throws Exception {
         Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PO_LINE_CLAUSE");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PO_LINE_CLAUSE", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         Date hostRecordDate = null;
         Date currentDate = null;
@@ -3807,7 +3827,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     BigDecimal poLine = (BigDecimal) queryResults[7];
                     BigDecimal releaseNum = (BigDecimal) queryResults[6];
                     BigDecimal shipmentNum = (BigDecimal) queryResults[8];
-                    hostRecordDate = (Date) queryResults[0];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResults[0], interfaceTimeZoneId);
 
                     stgPoLineItemClause.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgPoLineItemClause.setPoNumber(queryResults[3] == null ? null : queryResults[3].toString());
@@ -3890,7 +3910,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             String mainViewName = "TIPQA_ROUTING_V";
@@ -3931,7 +3952,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Routing record: " + operationCodeValue, logs);
 
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                         
                         StgRouting stgRouting = new StgRouting();
                         stgRouting.setTransType(queryResult[1].toString());
@@ -4023,7 +4044,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             String mainViewName = "TIPQA_OPERATION_V";
@@ -4052,7 +4074,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     for (Object[] queryResult : hostOperations) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
 
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
 
                         StgOperation stgOperation = new StgOperation();
                         stgOperation.setTransType("A");
@@ -4098,7 +4120,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_CUSTOMER");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_CUSTOMER", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
             StringBuilder sql = new StringBuilder(1024);
@@ -4136,7 +4159,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostWoCustomer = query.list();
                     for (Object[] queryResult : hostWoCustomer) {
-                        hostRecordDate = (Date) queryResult[0];
+                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3], logs);
 
@@ -4227,7 +4250,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "REPAIR_ORDER");
+
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "REPAIR_ORDER", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
             
             String mainViewName = "TIPQA_REPAIR_ORDER_V";
@@ -4254,7 +4279,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "repairOrder record: " + (String) queryResult[1], logs);
 
-                        Date hostRecordDate = (Date)queryResult[0];
+                        Date hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
  
                         StgRepairOrder stgRepairOrder = new StgRepairOrder();                    
                         stgRepairOrder.setRepairNumber((String)queryResult[1]);
@@ -4266,10 +4291,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRepairOrder.setCustomerNumber((String)queryResult[10]);
                         stgRepairOrder.setServiceRequestNumber((String)queryResult[11]);
                         stgRepairOrder.setRequestType((String)queryResult[12]);
-                        stgRepairOrder.setDateCreated((Date)queryResult[13]);
-                        stgRepairOrder.setDateClosed((Date)queryResult[14]);
-                        stgRepairOrder.setResolveByDate((Date)queryResult[15]);
-                        stgRepairOrder.setPromiseDate((Date)queryResult[16]);
+                        stgRepairOrder.setDateCreated(dateUtils.convertToUTCTimezone((Date) queryResult[13], interfaceTimeZoneId));
+                        stgRepairOrder.setDateClosed(dateUtils.convertToUTCTimezone((Date) queryResult[14], interfaceTimeZoneId));
+                        stgRepairOrder.setResolveByDate(dateUtils.convertToUTCTimezone((Date) queryResult[15], interfaceTimeZoneId));
+                        stgRepairOrder.setPromiseDate(dateUtils.convertToUTCTimezone((Date) queryResult[16], interfaceTimeZoneId));
                         
                         stgRepairOrder.setQuantity((queryResult[17] != null) ? ((BigDecimal)queryResult[17]) : null);
                         stgRepairOrder.setUnitOfMeasure((String)queryResult[18]);
@@ -4404,7 +4429,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (!("".equals(startDateString))) {
             startDate = dateFormatter.parse(startDateString);
         }
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION");
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         if(!isNull(startDate) && startDate.compareTo(lastRan)>0) {
             lastRan = startDate;
@@ -4433,7 +4459,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<Object[]> hostLocationCodes = getHostLocationCodes(session, mainViewName, lastRan);
                 for(Object[] queryResult : hostLocationCodes) {
                     StgLocationCodes stgLocationCodes = new StgLocationCodes();
-                    hostRecordDate = (Date) queryResult[0];
+                    hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                     String hostOrganization =  queryResult[1] == null ? null: queryResult[1].toString();
                     String locationCode = (String) queryResult[2];
                     String locationDesc = (String) queryResult[3];
@@ -4495,13 +4521,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         String mainViewName = viewName;
         Date baseDate = dateUtils.getDateForMissingGHostTableDate();
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
         if(!isNull(startDate) && startDate.compareTo(lastRan)>0) {
             lastRan = startDate;
         }
         if(lastRan.compareTo(baseDate)==0) {
-            lastRan = dateUtils.getCurrentDBDate();
+            lastRan = dateUtils.getCurrentUTCDate();
         }
 
         Date hostRecordDate = null;
@@ -4562,7 +4589,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     //hostRecordDate = (Date) queryResult[0];
                     List<Date> hostRecordDateList = new ArrayList<>();
-                    hostRecordDateList.add((Date) queryResult[0]);
+                    hostRecordDateList.add(dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId));
                     if(!isSalesOrder) {
                         BigDecimal releaseNum = (BigDecimal) queryResult[6];
                         BigDecimal lineNumber = (BigDecimal) queryResult[4];
@@ -4582,7 +4609,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setLineNumber(lineNumber.longValue());
                         stgReceiver.setInspOrigin("I");
                         stgReceiver.setStepOrder(BigDecimal.ZERO.longValue());
-                        hostRecordDateList.add((Date) queryResult[9]);
+                        hostRecordDateList.add(dateUtils.convertToUTCTimezone((Date) queryResult[9], interfaceTimeZoneId));
                     }
 
                     hostRecordDate = dateUtils.getGreatestDate(hostRecordDateList);
@@ -4669,7 +4696,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         wdsProject = getWdsProjectForReceiver(sessionFactoryORA, stgReceiver.getReceiptNum(), orgIds, isSalesOrder);
                     }
 
-                    stgReceiver.setDateRec((Date) queryResult[10-salesOrderIndex]);
+                    stgReceiver.setDateRec(dateUtils.convertToUTCTimezone((Date) queryResult[10-salesOrderIndex], interfaceTimeZoneId));
                     stgReceiver.setTransactionType((String) queryResult[11-salesOrderIndex]);
                     if(isSalesOrder) {
                         salesOrderIndex = 2;
@@ -5112,6 +5139,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent PO Distribution", logs);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             StringBuilder sql = new StringBuilder(1024);
 
             sql.append("select LAST_UPDATE_DATE, ORGANIZATION_ID, HOST_ORDER_NUMBER, RECEIPT_NUM, ");
@@ -5129,7 +5157,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             for(Object[] queryResult : hostPoDistributions) {
                 StgPoDistributions stgPoDistribution = new StgPoDistributions();
                 stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
-                Date hostRecordDate  =  (Date) queryResult[0];
+                Date hostRecordDate  = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
                 stgPoDistribution.setHostLastModifiedDate(hostRecordDate);
                 BigDecimal hostOrganization = (BigDecimal) queryResult[1];
                 stgPoDistribution.setHostOrganization(hostOrganization.toString());
@@ -5149,7 +5177,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
                 stgPoDistribution.setReceiverNum(receiver.getReceiverNum());
-                stgPoDistribution.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                stgPoDistribution.setHostLastImportDate(dateUtils.getCurrentUTCDate());
                 numberValue = ((Number) queryResult[11]);
                 stgPoDistribution.setTaskId(isNull(numberValue) ? 0L : numberValue.longValue());
 
@@ -5340,7 +5368,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 return false;
             }
             Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "INVENTORY_TRANSACTION");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "INVENTORY_TRANSACTION", interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_INVENTORY_TRANSACTIONS_V";
@@ -5418,7 +5447,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgInventoryTransaction.setHostLastImportDate(dateUtils.getDateTime());
                         stgInventoryTransaction.setHostMrpType(agentInfo.getMrpType());
                         stgInventoryTransaction.setrStatus("A");
-                        stgInventoryTransaction.setHostLastModifiedDate((Date) queryResult[index++]);
+                        stgInventoryTransaction.setHostLastModifiedDate(dateUtils.convertToUTCTimezone((Date) queryResult[index++],
+                                interfaceTimeZoneId));
                         hostRecordDate = stgInventoryTransaction.getHostLastModifiedDate();
                         stgInventoryTransaction.setOrganizationId(queryResult[index++].toString());
                         stgInventoryTransaction.setWarehouse((String) queryResult[index++]);
@@ -6175,7 +6205,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             //   - compare # returned to ensure we found the correct quantity
 //            System.out.println(" Search: " + snPattern);
 
-            Triple<String, String, String> snPatternAndSns = insertDates(snPattern, startingSn, endingSn, dateUtils.getCurrentDBDate());
+            Triple<String, String, String> snPatternAndSns = insertDates(snPattern, startingSn, endingSn, dateUtils.getCurrentUTCDate());
             snPattern = snPatternAndSns.getLeft();
             startingSn = snPatternAndSns.getMiddle();
             endingSn = snPatternAndSns.getRight();

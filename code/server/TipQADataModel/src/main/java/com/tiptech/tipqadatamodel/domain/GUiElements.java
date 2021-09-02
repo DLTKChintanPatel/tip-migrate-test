@@ -1,12 +1,12 @@
-// LINT_TAG F13A5C5F4B32DE9FB4295F09665C198EB89DCA8FDE9EBFDE58913548E5BD96AC
+// LINT_TAG 7724CF6A521001E46466DA7B5F21F70B64704903A5DC6ABD6C4417DE5F251CF9
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -36,8 +36,8 @@ public class GUiElements  extends DomainBase {
      private String mruCapable;
      private String groupName;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String businessUnit;
      private String appliesToOperation;

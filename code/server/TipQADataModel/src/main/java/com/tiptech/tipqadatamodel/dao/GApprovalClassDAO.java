@@ -89,7 +89,7 @@ public class GApprovalClassDAO extends BaseDAO{
     public Boolean createOrUpdateSurveyApprovalClass(GAppClass gAppClass) throws SQLException{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        gAppClass.setDateRevised(dateUtils.getCurrentDBDate());
+        gAppClass.setDateRevised(dateUtils.getCurrentUTCDate());
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 

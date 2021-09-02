@@ -675,7 +675,7 @@ public class TmPersonnelDAO {
        
         sb.append("ORDER BY TM_PERSONNEL.PERSONNEL_ID ASC \n");
 
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter( "businessUnit", businessUnit);

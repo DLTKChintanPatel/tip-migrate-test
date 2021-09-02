@@ -1,4 +1,4 @@
-// LINT_TAG 842BC1AA14E6FE54EB237F76980C1665078D0781BBF67A7C88964CCFC93C66DC
+// LINT_TAG 311A1B5D8DEF90D43098A420039B49903722368A9C1AEDF0469566211A2431A3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -161,5 +161,10 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
 
         }
         return organizionIdCodeMap;
+    }
+
+    public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        return interfaceProfile.getTimeZoneId();
     }
 }

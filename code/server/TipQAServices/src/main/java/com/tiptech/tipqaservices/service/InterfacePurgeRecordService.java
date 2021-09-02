@@ -41,7 +41,7 @@ public class InterfacePurgeRecordService {
         if(purgeRecordOlderThanDays == null) {
             return null;
         }
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         Date purgeDate = dateUtils.addDay(currentDate, -purgeRecordOlderThanDays.intValue());
         return purgeDate;
     }

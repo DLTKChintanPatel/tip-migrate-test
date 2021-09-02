@@ -46,7 +46,7 @@ public class SFEQueryDAO {
         sm.setBusinessUnit( businessUnit );
         sm.setName( name );
         sm.setWhoModified( login );
-        sm.setDateModified( dateUtils.getCurrentDBDate() );
+        sm.setDateModified( dateUtils.getCurrentUTCDate() );
         sm.setConditions( conditions );
 
         Transaction tx = null;

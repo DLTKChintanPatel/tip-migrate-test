@@ -141,7 +141,7 @@ public class StgReceiverDAO {
     }
 
     private void validateReceiver(StgReceiver receiver, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO>logs) throws IOException, SQLException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(receiver, logId, agentInfo, currentTime, logs);
         receiver.validateAllStringColumns(validationDto);
     }
@@ -316,7 +316,7 @@ public class StgReceiverDAO {
     }
 
     public void validateReceiverDates(StgReceiverDates receiverDates, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO>logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(receiverDates, logId, agentInfo, currentTime, logs);
         receiverDates.validateAllStringColumns(validationDto);
     }

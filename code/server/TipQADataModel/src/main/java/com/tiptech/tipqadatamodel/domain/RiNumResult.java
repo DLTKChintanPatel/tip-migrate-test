@@ -1,7 +1,12 @@
-// LINT_TAG 99C8296263A8876F0B4D59301EC74F4FF727E4D340F1D320C00938A424FC5883
+// LINT_TAG B14D54741AE5764E72521435FC9D4AC548F13DE8F273DE91CFCDB879E58843D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -26,6 +31,8 @@ public class RiNumResult  extends DomainBase {
      private String attribute;
      private String measurementType;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String actionCode;
      private String findingCode;

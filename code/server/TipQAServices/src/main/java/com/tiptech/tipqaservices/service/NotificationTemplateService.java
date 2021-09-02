@@ -192,7 +192,7 @@ public class NotificationTemplateService {
         if (template.getgNotificationTemplatePk() == 0 && existingTemplate != null) {
             response.setMessage("A_DUPLICATE_NOTIFICATION_TEMPLATE_EXISTS_PLEASE_REENTER");
         } else {
-            template.setDateRevised(dateUtils.getCurrentDBDate());
+            template.setDateRevised(dateUtils.getCurrentUTCDate());
             template.setRevisedBy(userInfo.getLoginId());
             if (request.isContentEdited()) {
                 template.setContentText(request.getContent());
@@ -843,7 +843,7 @@ public class NotificationTemplateService {
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
 
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate,
                     ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, rtype, primlog, cclog,
@@ -896,7 +896,7 @@ public class NotificationTemplateService {
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
 
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, chRecord.getChWhoResp(), rtype, primlog,
                     cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -1242,7 +1242,7 @@ public class NotificationTemplateService {
                 String ccEmails1 = sb1.toString();
                 String ccEmails2 = sb2.toString();
 
-                Date today = dateUtils.getCurrentDBDate();
+                Date today = dateUtils.getCurrentUTCDate();
 
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, dmRecord.getWhoResp(), rtype, primlog,
                         cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -1489,7 +1489,7 @@ public class NotificationTemplateService {
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             // Since recipient cannot be blank or null, we are setting personnel id as recipient
             String recipientCode = isNullorEmpty(templateFieldsDTO.getPersonnelId()) ? primlog: templateFieldsDTO.getPersonnelId();
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, recipientCode, rtype, primlog,
@@ -1563,7 +1563,7 @@ public class NotificationTemplateService {
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
 
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, caRecord.getCaWhoResp(), rtype, primlog,
                     cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -1866,7 +1866,7 @@ public class NotificationTemplateService {
             if (!userLogin.equals(whoResp)) {
                 AcIds acIds = businessUnitDAO.getAcIds(whoResp);
                 if (acIds != null && "T".equals(acIds.getReceiveChEmail())) {
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
                     List<String> toEmails = new ArrayList<>();
                     toEmails.add(acIds.getEmail());
                     GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
@@ -2010,7 +2010,7 @@ public class NotificationTemplateService {
             if (!userLogin.equals(whoResp)) {
                 AcIds acIds = businessUnitDAO.getAcIds(whoResp);
                 if (acIds != null && "T".equals(acIds.getReceiveDmEmail())) {
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
                     List<String> toEmails = new ArrayList<>();
                     toEmails.add(acIds.getEmail());
                     GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
@@ -2503,7 +2503,7 @@ public class NotificationTemplateService {
                     templateDescription, "DM", businessUnitList);
             populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             List<String> toEmails = new ArrayList<>();
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
@@ -2543,7 +2543,7 @@ public class NotificationTemplateService {
             emailMsg.setMessageType(messageType);
             emailMsg.setMessageText("");
             emailMsg.setComments("");
-            emailMsg.setEnteredDate(dateUtils.getCurrentDBDate());
+            emailMsg.setEnteredDate(dateUtils.getCurrentUTCDate());
             emailMsg.setSentDate(null);
             emailMsg.setrStatus("A");
             emailMsg.setBusinessUnit(userInfo.getBusinessUnit());
@@ -2560,11 +2560,11 @@ public class NotificationTemplateService {
             String errorMessage = "No TCM 'Material Over Consumption Notification Template' exists in IM Setup. " +
              "Unable to send Over-Consumption Notification";
             emailMsg.setrStatus("E");
-            emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+            emailMsg.setSentDate(dateUtils.getCurrentUTCDate());
             emailMsg.setBothMessageText(errorMessage);
 
         } else {
-            emailMsg = createEmailMsgWeb(notificationTemplate, planner, toEmails, dateUtils.getCurrentDBDate(), false);
+            emailMsg = createEmailMsgWeb(notificationTemplate, planner, toEmails, dateUtils.getCurrentUTCDate(), false);
             try {
                 sendEmailNotificationUsingTemplate(notificationTemplate, planner);
                 //Forming success message
@@ -2584,7 +2584,7 @@ public class NotificationTemplateService {
                 successMsgDTO.setLoginId(planner.getLoginid());
                 String successMessage = formEmailNotificationSuccessOrErrorMsg(successMsgDTO, true);
                 emailMsg.setrStatus("D");
-                emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                emailMsg.setSentDate(dateUtils.getCurrentUTCDate());
                 emailMsg.setBothMessageText(successMessage);
             } catch (Exception e) {
                 String errorMessageHeader = "Error Processing TCM Material Over Consumption Notification for Work " +
@@ -2605,7 +2605,7 @@ public class NotificationTemplateService {
  snTransactionDetails.getTransactionRecord().getPartNumber() : null) : null));
                     String errorMessage = formEmailNotificationSuccessOrErrorMsg(errorMsgDTO, false);
                     emailMsg.setrStatus("E");
-                    emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                    emailMsg.setSentDate(dateUtils.getCurrentUTCDate());
                     emailMsg.setBothMessageText(errorMessage);
                 } else {
                     EmailNotificationSuccessOrErrorMessageDTO errorMsgDTO =
@@ -2621,7 +2621,7 @@ public class NotificationTemplateService {
                                       snTransactionDetails.getTransactionRecord().getPartNumber() : null) : null));
                     String errorMessage = formEmailNotificationSuccessOrErrorMsg(errorMsgDTO, false);
                     emailMsg.setrStatus("E");
-                    emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                    emailMsg.setSentDate(dateUtils.getCurrentUTCDate());
                     emailMsg.setBothMessageText(errorMessage);
                     logger.error("Email not sent", e);
                 }
@@ -2652,7 +2652,7 @@ public class NotificationTemplateService {
                         Boolean.parseBoolean(emailOptions.smtpUserAuth), Boolean.parseBoolean(emailOptions.smtpUseTLS)),
                         notificationTemplate.getFromEmail(), emailOptions.smtpUserName, email, "",
                         notificationTemplate.getSubject(), notificationTemplate.getContentText(),
-                        dateUtils.getCurrentDBDate());
+                        dateUtils.getCurrentUTCDate());
             } catch (Exception e) {
                 throw e;
             }
@@ -2949,7 +2949,7 @@ public class NotificationTemplateService {
                 String ccEmails1 = sb1.toString();
                 String ccEmails2 = sb2.toString();
 
-                Date today = dateUtils.getCurrentDBDate();
+                Date today = dateUtils.getCurrentUTCDate();
 
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, isNullorEmpty(toId) ? "": toId, rtype,
                         primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -3224,7 +3224,7 @@ public class NotificationTemplateService {
                 String ccEmails1 = sb1.toString();
                 String ccEmails2 = sb2.toString();
 
-                Date today = dateUtils.getCurrentDBDate();
+                Date today = dateUtils.getCurrentUTCDate();
 
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, record.getStatusCodeLogin(), rtype,
                         primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -3366,7 +3366,7 @@ public class NotificationTemplateService {
 
             String toEmails1 = sb1.toString();
             String toEmails2 = sb2.toString();
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, currentUser.getSupervisor(), rtype, primlog,
                     "", toEmails1, toEmails2, "", "", today, false);
 
@@ -3537,7 +3537,7 @@ public class NotificationTemplateService {
             notificationTemplate.setContentText(
                     populateFieldsForIntWoRoute(notificationTemplate.getContentText(), gWorkOrders, itemMaster,
                             emailOptions));
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             List<String> toEmails = new ArrayList<>();
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
@@ -3578,7 +3578,7 @@ public class NotificationTemplateService {
                 List<String> toEmails = new ArrayList<>();
                 toEmails.add(acIds.getEmail());
 
-                Date today = dateUtils.getCurrentDBDate();
+                Date today = dateUtils.getCurrentUTCDate();
                 String emailContent = populateFieldsForDashboard(notificationTemplate.getContentText(), trendName, value,
                         trendLimit);
                 String subject = populateFieldsForDashboard(notificationTemplate.getSubject(), trendName, value,
@@ -4617,7 +4617,7 @@ public class NotificationTemplateService {
         String ccEmails1 = sb1.toString();
         String ccEmails2 = sb2.toString();
 
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
 
 
         String recipientCode = isNullorEmpty(whoResp) ? primlog : whoResp;

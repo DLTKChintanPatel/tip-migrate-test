@@ -305,7 +305,7 @@ public class SubscriptionDAO extends BaseDAO {
             NcSubscriptionRelation relation = (NcSubscriptionRelation) cr.uniqueResult();
             relation.setLoginid(req.getLoginId());
             relation.setSubscriptionIdent(req.getSubscriptionIdent());
-            relation.setDateModified(utilDAO.getDBCurrentDate());
+            relation.setDateModified(utilDAO.getCurrentUTCDate());
             relation.setWhoModified(whoModified);
             session.update(relation);
             tx.commit();
@@ -386,7 +386,7 @@ public class SubscriptionDAO extends BaseDAO {
             CaSubscriptionRelation relation = (CaSubscriptionRelation) cr.uniqueResult();
             relation.setLoginid(req.getLoginId());
             relation.setSubscriptionIdent(req.getSubscriptionIdent());
-            relation.setDateModified(utilDAO.getDBCurrentDate());
+            relation.setDateModified(utilDAO.getCurrentUTCDate());
             relation.setWhoModified(whoModified);
             session.update(relation);
             tx.commit();
@@ -529,7 +529,7 @@ public class SubscriptionDAO extends BaseDAO {
             ChSubscriptionRelation relation = (ChSubscriptionRelation) cr.uniqueResult();
             relation.setLoginid(req.getLoginId());
             relation.setSubscriptionIdent(req.getSubscriptionIdent());
-            relation.setDateModified(utilDAO.getDBCurrentDate());
+            relation.setDateModified(utilDAO.getCurrentUTCDate());
             relation.setWhoModified(whoModified);
             session.update(relation);
             tx.commit();

@@ -237,7 +237,7 @@ public class SfeClockDAO extends BaseDAO {
         if(req.getStartDate() != null) {
             query.setParameter("startDate", req.getStartDate());
         } else {
-            Date currentDate = utilDAO.getDBCurrentDate();
+            Date currentDate = utilDAO.getCurrentUTCDate();
             LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
             localDateTime = localDateTime.minusHours(24);
             Date currentDateMinus24Hours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
@@ -265,7 +265,7 @@ public class SfeClockDAO extends BaseDAO {
             zNextIdSfeClock = getNext( "SFE_CLOCK", sfeClockRecord.getBusinessUnit(), "CLOCK_SN" );
             sfeClockRecord.setClockSn( zNextIdSfeClock.getNextId() );
         }
-        sfeClockRecord.setClockInOutTime( utilDAO.getDBCurrentDate(session));
+        sfeClockRecord.setClockInOutTime( utilDAO.getCurrentUTCDate());
         session.save( sfeClockRecord );
         return true;
     }
@@ -280,7 +280,7 @@ public class SfeClockDAO extends BaseDAO {
 
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        sfeClockRecord.setClockInOutTime( dateUtils.getCurrentDBDate() );
+        sfeClockRecord.setClockInOutTime( dateUtils.getCurrentUTCDate() );
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );

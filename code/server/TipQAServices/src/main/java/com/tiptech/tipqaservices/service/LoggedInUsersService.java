@@ -35,7 +35,7 @@ public class LoggedInUsersService {
         response.setLoggedInUsersList(loggedInUsers);
 
         String bu = request.isShowAllBu() ? "!!!" : request.getBusinessUnit();
-        Date date = utilDAO.getDBCurrentDate();
+        Date date = utilDAO.getCurrentUTCDate();
 
         Object[] countCurrent = loggedInUsersDAO.getLicenseUsageCurrent(date, bu);
         if(countCurrent != null){
@@ -87,7 +87,7 @@ public class LoggedInUsersService {
     public LoggedInUsersHistResponseDTO getLoggedInUsersHist(LoggedInUsersRequestDTO request) {
         LoggedInUsersHistResponseDTO response = new LoggedInUsersHistResponseDTO();
         String bu = request.isShowAllBu() ? "!!!" : request.getBusinessUnit();
-        Date date = utilDAO.getDBCurrentDate();
+        Date date = utilDAO.getCurrentUTCDate();
         List<LoggedInUserHistObjDTO> objList = loggedInUsersDAO.getUserHistObject(date ,bu);
         response.setLoginHistData(objList);
         return response;

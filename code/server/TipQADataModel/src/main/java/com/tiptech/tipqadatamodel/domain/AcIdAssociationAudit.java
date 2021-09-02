@@ -1,10 +1,11 @@
-// LINT_TAG FCC2AC1228DEB8E759F3D14C5E63E76D4E1C10EB2A370C9B25E30A200D13C26F
+// LINT_TAG E5D10F365469E1FF989D657C4B5F696752436D3295A8C1EDF816C5442C7C66D2
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class AcIdAssociationAudit extends DomainBase {
@@ -13,8 +14,8 @@ public class AcIdAssociationAudit extends DomainBase {
     private String loginid;
     private String association;
     private String associationType;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String recordStatus;

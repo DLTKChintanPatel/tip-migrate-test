@@ -127,7 +127,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                                     List<GNotificationTemplate> templateList,
                                     String moduleType,
                                     List<String> businessUnitList) {
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<String> descriptionList = templateList.stream().map(GNotificationTemplate::getDescription).collect(Collectors.toList());
 
         Map<String, Pair<Long, String>> existingTemplateMapForModule = notificationTemplateDAO

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GBusinessUnitExt" optimistic-lock="version" table="G_BUSINESS_UNIT_EXT">
+        <comment>Business Unit Extension Table.</comment>
+        <id name="GBusinessUnitPk" type="long">
+            <column name="G_BUSINESS_UNIT_PK" precision="10" scale="0"/>
+            <generator class="foreign">
+                <param name="property">gBusinessUnit</param>
+            </generator>
+        </id>
+        <one-to-one name="gBusinessUnit" constrained="true"/>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="businessUnitRev" type="long">
+            <column name="BUSINESS_UNIT_REV" not-null="true" precision="10" scale="0">
+                <comment>Business Unit Revision</comment>
+            </column>
+        </property>
+        <property name="timeZoneId" type="string">
+            <column name="TIME_ZONE_ID" not-null="true" length="35">
+                <comment>Time zone of current business Unit</comment>
+            </column>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_BUSINESS_UNIT_EXT_PK" ON "G_BUSINESS_UNIT_EXT" ("G_BUSINESS_UNIT_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+</hibernate-mapping>

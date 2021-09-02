@@ -1,12 +1,12 @@
-// LINT_TAG 2273047C9AEA4A498FBC2CEBB94A934AEFBE31FC9495EBA3EBD38E656DA2DD53
+// LINT_TAG 5BAE3F57869D64B1BFBD0780F34BBF961525E2879F2DB8DE1D237053100345D8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -24,8 +24,8 @@ public class GModelNumber  extends DomainBase {
      private long modelNumberMtsn;
      private long attachmentGrp;
     private String revisedBy;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public GModelNumber() {

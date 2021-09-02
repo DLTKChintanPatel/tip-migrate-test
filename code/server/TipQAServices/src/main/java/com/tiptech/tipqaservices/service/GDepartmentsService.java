@@ -278,7 +278,7 @@ public class GDepartmentsService {
                     gDepartmentToAprovalsExt.setGdepartmentToAprovalsPk(gDepartmentToAprovalsDAO.getSingleGDepartmentToApproval(req.getDeptNumber(), relation.getApprovalGroup(), buList).getGdepartmentToAprovalsPk());
                     gDepartmentToAprovalsExt.setBusinessUnit(relation.getBusinessUnit());
                     gDepartmentToAprovalsExt.setRevisedBy(userInfo.getLoginId());
-                    gDepartmentToAprovalsExt.setDateRevised(dateUtils.getCurrentDBDate());
+                    gDepartmentToAprovalsExt.setDateRevised(dateUtils.getCurrentUTCDate());
     //                gDepartmentToAprovalsExt.setOrigBusinessUnit(apprGroup.getBusinessUnit()); // TODO: add it when originating business unit there
                     gDepartmentToAprovalsDAO.saveOrUpdate(gDepartmentToAprovalsExt);
                     result.add(gDepartmentToAprovalsDAO.getSingleGDepartmentToApproval(req.getDeptNumber(), relation.getApprovalGroup(), buList));

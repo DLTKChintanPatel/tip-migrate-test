@@ -416,7 +416,7 @@ public class ComplaintHandlingService {
             }
             if(chRecord != null){
                 ChType chType;
-                Date now = dateUtils.getCurrentDBDate();
+                Date now = dateUtils.getCurrentUTCDate();
                 if (req.isIsChCreating()) {
                     chType = chTypeDAO.getChType(request.getChType(), 0, businessUnits);
                 } else {
@@ -662,7 +662,7 @@ public class ComplaintHandlingService {
             }
             PropertyHelper.copyProperties(req.getProductGroupRecord(), productGroup);
             if(productGroup != null) {
-                productGroup.setDateRevised(dateUtils.getCurrentDBDate());
+                productGroup.setDateRevised(dateUtils.getCurrentUTCDate());
                 productGroup.setRevisedBy(userInfo.getLoginId());
             }
             productGroupDAO.saveUpdateProductGroup(session, productGroup);
@@ -708,7 +708,7 @@ public class ComplaintHandlingService {
             }
             PropertyHelper.copyProperties(req.getProductSubgroupRecord(), productSubgroup);
             if(productSubgroup != null) {
-                productSubgroup.setDateRevised(dateUtils.getCurrentDBDate());
+                productSubgroup.setDateRevised(dateUtils.getCurrentUTCDate());
                 productSubgroup.setRevisedBy(userInfo.getLoginId());
             }
             productGroupDAO.saveUpdateProductSubgroup(session, productSubgroup);
@@ -1135,7 +1135,7 @@ public class ComplaintHandlingService {
     }
     
     public ChProductComplaintListDTO saveChProductComplaint(ChProductComplaintListDTO req) throws Exception {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         ChProductComplaintListDTO response = new ChProductComplaintListDTO();
 //        List<ChProductDTO> chProductList = req.getProduct();
 //        List<ChComplaintDTO> chComplaintList = req.getComplaint();
@@ -1431,7 +1431,7 @@ public class ComplaintHandlingService {
     }
     
     public ChEvaluationListDTO saveChEvaluation(ChEvaluationListDTO req) throws Exception {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         ChEvaluationListDTO response = new ChEvaluationListDTO();
         List<ChEvaluationDTO> chEvaluationList = req.getChEvaluation();
         List<ChEvaluation> chEvaluationListFromDb = complaintHandlingDAO.getChEvaluations(req.getChsn(), req.getBusinessUnit());
@@ -1557,7 +1557,7 @@ public class ComplaintHandlingService {
    }
     
    public ChCcaListDTO saveChCca(ChCcaListDTO req) throws Exception {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         ChCcaListDTO response = new ChCcaListDTO();
         List<ChCca> chCcaResponse = new ArrayList<>();
         List<ChCca> chCcaList = req.getCauseCorrectiveActions();
@@ -1642,7 +1642,7 @@ public class ComplaintHandlingService {
     }
     
     public ChClosureListDTO saveChClosure(ChClosureListDTO req) throws Exception {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         ChClosureListDTO response = new ChClosureListDTO();
         List<ChClosure> chClosureResponse = new ArrayList<>();
         List<ChClosure> chClosureList = req.getChClosures();
@@ -2974,7 +2974,7 @@ public class ComplaintHandlingService {
         fetched.setProcessDateWcl(updates.getProcessDateWcl());
 
         fetched.setRevision(revision);
-        fetched.setDateModified(dateUtils.getCurrentDBDate());
+        fetched.setDateModified(dateUtils.getCurrentUTCDate());
         fetched.setWhoModified(userInfo.getLoginId());
         if (updateEscalation) {
             if (updates.getNextEscDate() == null) {
@@ -3033,7 +3033,7 @@ public class ComplaintHandlingService {
         if(chRecord.getChDateCreat() != null && chTypeObj.getEscNotifyWe()!= null){
             chRecord.setNextEscDate(nextDateInRange.calculateNextDate(chRecord.getChDateCreat(), chTypeObj.getEscNotifyWe(), chRecord.getBusinessUnit()));
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         chRecord.setProcessDateNew(now);
         if(chRecord.getProcessDateWc() == null) {
             chRecord.setProcessDateWc(now);
@@ -3060,7 +3060,7 @@ public class ComplaintHandlingService {
             if(chRecord.getChDateCreat() != null && chTypeObj.getEscNotifyWca()!= null){
                 chRecord.setNextEscDate(nextDateInRange.calculateNextDate(chRecord.getChDateCreat(), chTypeObj.getEscNotifyWca(), chRecord.getBusinessUnit()));
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             chRecord.setProcessDateWe(now);
             if(chRecord.getProcessDateWc() == null) {
                 chRecord.setProcessDateWc(now);
@@ -3138,7 +3138,7 @@ public class ComplaintHandlingService {
                     }
                 }
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             chRecord.setProcessDateWca(now);
             if(chRecord.getProcessDateWc() == null) {
                 chRecord.setProcessDateWc(now);
@@ -3234,7 +3234,7 @@ public class ComplaintHandlingService {
         }
 
         if (escDelay != null) {
-            Date escDate = dateUtils.getCurrentDBDate();
+            Date escDate = dateUtils.getCurrentUTCDate();
             chRecord.setNextEscDate(nextDateInRange.calculateNextDate(escDate, escDelay, chRecord.getBusinessUnit()));
         } else {
             chRecord.setNextEscDate(null);
@@ -3264,7 +3264,7 @@ public class ComplaintHandlingService {
             if(chRecord.getChDateCreat() != null && chTypeObj.getEscNotifyWcl()!= null){
                 chRecord.setNextEscDate(nextDateInRange.calculateNextDate(chRecord.getChDateCreat(), chTypeObj.getEscNotifyWcl(), chRecord.getBusinessUnit()));
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             chRecord.setProcessDateWa(now);
             if(chRecord.getProcessDateWca() == null) {
                 chRecord.setProcessDateWca(now);
@@ -3301,7 +3301,7 @@ public class ComplaintHandlingService {
                         insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
                         chRecord.setChStatus("CLS");
                         chRecord.setNextEscDate(null);
-                        Date now = dateUtils.getCurrentDBDate();
+                        Date now = dateUtils.getCurrentUTCDate();
                         chRecord.setProcessDateWcl(now);
                         if(chRecord.getProcessDateWa() == null) {
                             chRecord.setProcessDateWa(now);
@@ -3515,7 +3515,7 @@ public class ComplaintHandlingService {
         chEvaluation.setDateActualReturn(chProductComplaint.getProduct().getDateActualReturn());
         chEvaluation.setEvaluationMtsn(Long.valueOf(0));
         chEvaluation.setWhoModified(userInfo.getLoginId());
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         chEvaluation.setDateModified(now);
         chEvaluation.setAttachmentGrp(0);
         chEvaluation.setPopupComplete("F");
@@ -3557,7 +3557,7 @@ public class ComplaintHandlingService {
         chCca.setRevision(1);
         chCca.setIsLetterDeleted("F");
         chCca.setWhoModified(userInfo.getLoginId());
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         chCca.setDateModified(now);
     }
     
@@ -3577,7 +3577,7 @@ public class ComplaintHandlingService {
         chClosure.setIsLetterDeleted("F");
         chClosure.setCustomerNotified("F");
         chClosure.setWhoModified(userInfo.getLoginId());
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         chClosure.setDateModified(now);
     }
     
@@ -3862,7 +3862,7 @@ public class ComplaintHandlingService {
     
     public ChEscalationUpdateResponseDTO chEscalationUpdate(ChEscalationUpdateRequestDTO request) throws IllegalAccessException, InvocationTargetException, SQLException {
         ChEscalationUpdateResponseDTO response = new ChEscalationUpdateResponseDTO();
-        request.getEscalation().setDateModified(dateUtils.getCurrentDBDate());
+        request.getEscalation().setDateModified(dateUtils.getCurrentUTCDate());
         request.getEscalation().setWhoModified(userInfo.getLoginId());
         request.getEscalation().setRevision(request.getEscalation().getRevision() + 1);
         complaintHandlingDAO.updateChRecord(request.getEscalation());
@@ -3935,7 +3935,7 @@ public class ComplaintHandlingService {
         } else {
             chRecord.setRevision(chRecord.getRevision() + 1);
             chRecord.setWhoModified(userInfo.getLoginId());
-            chRecord.setDateModified(dateUtils.getCurrentDBDate());
+            chRecord.setDateModified(dateUtils.getCurrentUTCDate());
             chRecord.setChStatus("VD");
             complaintHandlingDAO.updateChRecord(chRecord);
             agingService.saveAgingInfo("CH", chRecord.getChsn(), previousStatus, chRecord.getChStatus(),
@@ -3966,7 +3966,7 @@ public class ComplaintHandlingService {
                 oldChType.setRStatus("I");
                 chType.setChTypeKey(oldChType.getChTypeKey());
                 chType.setWhoModified(userInfo.getLoginId());
-                chType.setDateRevised(dateUtils.getCurrentDBDate());
+                chType.setDateRevised(dateUtils.getCurrentUTCDate());
                 chTypeListToSave.add(oldChType);
             } else {
                 ChType histCheck = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
@@ -3987,7 +3987,7 @@ public class ComplaintHandlingService {
             }
         }
         chType.setWhoModified(userInfo.getLoginId());
-        chType.setDateRevised(dateUtils.getCurrentDBDate());
+        chType.setDateRevised(dateUtils.getCurrentUTCDate());
         chType.setTypeRev(chType.getTypeRev() + 1);
         chType.setChTypePk(0);
         ChTypeExt chTypeExt = new ChTypeExt();
@@ -4035,7 +4035,7 @@ public class ComplaintHandlingService {
         ChType chType = complaintHandlingDAO.getChType(null, request.getChType().getChType(), businessUnit, "A");
         if(chType != null) {
             chType.setWhoModified(userInfo.getLoginId());
-            chType.setDateRevised(dateUtils.getCurrentDBDate());
+            chType.setDateRevised(dateUtils.getCurrentUTCDate());
             chType.setRStatus("I");
             complaintHandlingDAO.saveOrUpdate(chType);
         } else {
@@ -4569,7 +4569,7 @@ public class ComplaintHandlingService {
         chAppr.setPresp(req.getGroupId());
         chAppr.setRevision(isNullorEmpty(req.getRevision())? chRecord.getChRev(): req.getRevision());
         if(req.getApprovalStatus()!= null){
-            chAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+            chAppr.setDatetimeAppr(dateUtils.getCurrentUTCDate());
             isUpdate = true;
         }
         chAppr.setApprovedby(req.getChWhoResp());

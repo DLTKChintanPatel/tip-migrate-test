@@ -1008,7 +1008,7 @@ public class ValidationService {
                 GtMaster toolRecord = toolDAO.getToolNumber(req.getToolNum(), req.getBusinessUnit());
                 if(!isNull(toolRecord)) {
                     response.setToolNumDesc(toolRecord.getToolNumDesc());
-                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    Date currentDBDate = dateUtils.getCurrentUTCDate();
                     //Over due for calibration
                     boolean done = false;
                     if(toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
@@ -1841,7 +1841,7 @@ public class ValidationService {
     private List<ResultAndMessage> validateCalibrationCheckOut(AssetRequestDTO asset, GtMaster tool, GtType gtType) throws SQLException {
         ResultAndMessage resultPair = new ResultAndMessage();
         List<ResultAndMessage> resultPairs = new ArrayList();
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         Date dCalDate;
 
         if(!"N".equals(gtType.getCalDueBfCkOut())) {   //CalDue
@@ -1881,7 +1881,7 @@ public class ValidationService {
     }
 
     private List<ResultAndMessage> validateCalibrationCheckIn(AssetRequestDTO asset, GtMaster tool, GtType gtType) throws SQLException {
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         ResultAndMessage resultPair;
         List<ResultAndMessage> resultPairs = new ArrayList();
 
@@ -2355,7 +2355,7 @@ public class ValidationService {
         String masterBusinessUnit = requestDTO.getMasterBusinessUnit();
         Date shelfLifeExpiration = requestDTO.getShelfLifeExpiration();
         Date shelfLifeWipExpiration = requestDTO.getShelfLifeWipExpiration();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
 
         LowerLevelRowValidationResponseDTO responseDTO = null;
         try {

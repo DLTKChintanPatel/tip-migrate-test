@@ -83,7 +83,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
                 && !isNull(resultantMigrationDTO.getTmParameters())) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             TmSetup tmSetup = resultantMigrationDTO.getTmParameters();
             ImportTracker.OPERATION_TYPE operationType = ImportTracker.OPERATION_TYPE.OVERWRITE;
             try {

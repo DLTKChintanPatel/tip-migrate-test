@@ -1,7 +1,12 @@
-// LINT_TAG 939CCCCCCEAA2A0EBA9878B3A0FA61A51F9D5725666E4ADBE7D34CFD99B28F3F
+// LINT_TAG C01514C9F92011CB77FAF6B35FD343BB98BAB922CF24B91F94EA0F616F8D3C90
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -17,6 +22,8 @@ public class SrPartNumberStatus extends DomainBase implements Identifiable {
      private String supplierStatus;
      private String siteCode;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String hostMrpType;
      private String hostOrganization;
