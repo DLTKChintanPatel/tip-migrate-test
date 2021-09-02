@@ -10962,3 +10962,6 @@ CHANGE_MANAGEMENT_MODULE_SETUP = Change Management Module Setup
 GENERAL_CM_SETUP = General CM Setup
 ALLOW_CREATION_OF_CM_DOCUMENTS=Allow Creation of CM Documents
 CM_ACTION_PRIVILEGE_AFTER_DATA_IS_PROCESSED = CM Action Privilege After Data is Processed
+CHANGE_MANAGEMENT_RECORD_NOT_FOUND=Change Management record not found.
+CM_SUPPLIER_NOT_BE_BLANK=Change Management supplier should not be blank.
+CMTYPE_REVESION_NOT_BE_BLANK=CM type or CM Type revision should not be blank.

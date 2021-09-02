@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -887,6 +888,45 @@ public final class EnumTypes {
         private final String value;
 
         QUERY_RELATION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum CM_RECORD_STATUS {
+        NEW("NEW"),
+        WP("WP"),
+        WA("WA"),
+        WCL("WCL"),
+        CLS("CLS"),
+        VD("VD");
+        private final String value;
+
+        CM_RECORD_STATUS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static CM_RECORD_STATUS from(String value) {
+            return Arrays.stream(CM_RECORD_STATUS.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
+    }
+
+    public static enum CM_SCREEN_NAME {
+        CM_IDENTIFICATION("cmIdentification");
+
+        private final String value;
+
+        private CM_SCREEN_NAME(String value) {
             this.value = value;
         }
 

@@ -1,22 +1,71 @@
 // LINT_TAG F3B484F01FC3A8590A7B6D7E7CB7BD41CA094CCCA0739F62878F5F763755FA85
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
+import com.tiptech.tipqadatamodel.domain.CmTypeHist;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
+import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.CmAdditionalInfoDTO;
+import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.TipUtils.dateEqual;
+import static java.util.Objects.isNull;
 
 @Service(value = "ChangeManagementService")
 @Scope("singleton")
 public class ChangeManagementService {
 
     final static Logger logger = LogManager.getLogger(ChangeManagementService.class);
+    final static String moduleShortName = "CM";
+
+    final static String allowDenyMapKeyForCmView = "CMTypesView";
+    final static String allowDenyMapKeyForCmCreate = "CMTypesCreate";
+    final static String allowDenyMapKeyForCmEdit = "CMTypesEdit";
+    final static String allowDenyMapKeyForCmClose = "CMTypesClose";
 
     @Autowired
     private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private ValidationService validationService;
 
     @Autowired
     private DateUtils dateUtils;
@@ -25,5 +74,402 @@ public class ChangeManagementService {
     private UserInfo userInfo;
 
     @Autowired
+    private NextDateInRange nextDateInRange;
+
+    @Autowired
     private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private CmRecordDAO cmRecordDAO;
+
+    @Autowired
+    private AgingService agingService;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private QueryService queryService;
+
+    private boolean validateForRestrictSupplier(String supplier) {
+        return isNullorEmpty(userInfo.getRestrictSupplier()) ||  !isNullorEmpty(supplier);
+    }
+
+    private boolean isCmRecordModified(CmRecord previousVersion, CmRecord currentVersion) {
+        String[] excludedProperties = {"cmRecordPk", "whoModified", "revision", "dateModified", "isApprovalTextRevised",
+                "isClosureTextRevised", "isProcessingTextRevised", "isReasonChangeTextRevised", "isChangeDescTextRevised"};
+        return  ("T".equalsIgnoreCase(currentVersion.getIsApprovalTextRevised()))
+                || ("T".equalsIgnoreCase(currentVersion.getIsClosureTextRevised()))
+                || ("T".equalsIgnoreCase(currentVersion.getIsProcessingTextRevised()))
+                || ("T".equalsIgnoreCase(currentVersion.getIsReasonChangeTextRevised()))
+                || ("T".equalsIgnoreCase(currentVersion.getIsChangeDescTextRevised()))
+                || PropertyHelper.isModified(previousVersion, currentVersion, false, excludedProperties);
+    }
+
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        return !resultPair.isSuccessful && (validation != ValidationType.Lookup || !userAcceptedWarnings);
+    }
+
+    private void validateCmRecordIdentification(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning,
+                                                Map<String, String> fails, List<String> businessUnitList) {
+
+        String businessUnit = cmRecord.getBusinessUnit();
+        ResultAndMessage resultPair;
+        ValidationType validation;
+
+        if("T".equals(cmTypeHist.getForceCmSummary()) && isNullorEmpty(cmRecord.getCmSummary())) {
+            fails.put("cmSummary", "V");
+        }
+
+        validation = ValidationType.fromString(cmTypeHist.getPoNumberValidate());
+        resultPair = validationService.validatePO(session, cmRecord.getCmPo(), cmRecord.getCmLn(), cmRecord.getReleaseNum(),
+                cmRecord.getBusinessUnit(), "T", validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("cmPo", validation.getText());
+        }
+
+
+        // Reference comment from CA: rjw 4/26/2018: WR-II-35481-0122.04
+        //  Per discussion w/Jim on clarifying the requirements for Site Code:
+        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
+        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
+        //  Otherwise, if <businessUnit>.activateSupplierBySiteCode == 'F' then
+        //  don't validate because siteCodeValidate can only be O or D
+        validation = ValidationType.fromString(cmTypeHist.getSnValidate());
+        resultPair = validationService.validateSupplier(session, cmRecord.getCmSupplier(), cmRecord.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("cmSupplier", validation.getText());
+        }
+        // If previous check for Supplier is valid, check siteCode using Supplier validation
+        //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
+        //  we want validation to fail if it's not valid. This case might occure for bad setup
+        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+            resultPair = validationService.validateSupplierSite(session, cmRecord.getSiteCode(), cmRecord.getBusinessUnit(), validation, cmRecord.getCmSupplier());
+            if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+                fails.put("siteCode", validation.getText());
+            }
+        }
+
+        validation = ValidationType.fromString(cmTypeHist.getPnValidate());
+        resultPair = validationService.validatePart(session, cmRecord.getCmPn(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("cmPn", validation.getText());
+        }
+
+        validation = ValidationType.fromString(cmTypeHist.getProgramValidate());
+        resultPair = validationService.validateProgram(session, cmRecord.getCmProgramcode(), cmRecord.getBusinessUnit(), validation,
+                "", "", "", "");
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("cmProgramcode", validation.getText());
+        }
+
+        validation = ValidationType.fromString(cmTypeHist.getProjectValidate());
+        resultPair = validationService.validateProject(session, cmRecord.getCmProject(), cmRecord.getBusinessUnit(), validation, "", "");
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("cmProject", validation.getText());
+        }
+
+        validation = ValidationType.fromString(cmTypeHist.getContractValidate());
+        resultPair = validationService.validateContract(session, cmRecord.getCmContract(), businessUnit, businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("cmContract", validation.getText());
+        }
+
+        validation = ValidationType.fromString(cmTypeHist.getCustomerNumberValidate());
+        resultPair = validationService.validateCustomer(session, cmRecord.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerNumber", validation.getText());
+        }
+    }
+
+    private String validateCmRecord(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist,
+                                    boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+        Map<String, String> fails = new HashMap<>();
+        String businessUnit = cmRecord.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        // Reference comment from CA validation
+        //  We shouldn't be returning a static message as it won't be translated
+        //  correctly on client.  We want to return a key/value pair for each failure,
+        //  and let the client construct the warning message according to its needs.
+        //
+        //  Validation warnings that the user has already accepted can be ignored, however
+        //  an error is always an error.
+        //
+        //  Some fields can be locked. In theory, we should not do validation on those
+        //  as the user can't edit them. However, this would be a case of a bad setup
+        //  for NC Type, and should be corrected there not worked around in code
+
+        this.validateCmRecordIdentification(session, cmRecord, cmTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
+        if(!fromIdentification) { // While creating there will be no owner field in identification
+            // TODO: handle validation from other screens
+        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private Long getWarnUserDays(CmTypeHist typeHist, EnumTypes.CM_RECORD_STATUS cmStatus) {
+        return switch (cmStatus) {
+            case NEW -> typeHist.getEscNotifyNew();
+            case WP -> typeHist.getEscNotifyWp();
+            case WA -> typeHist.getEscNotifyWa();
+            case WCL -> typeHist.getEscNotifyWcl();
+            default -> null;
+        };
+    }
+
+    private void setEscalationFields(CmTypeHist typeHist, CmRecord cmRecord) {
+        Long warnDays = getWarnUserDays(typeHist, EnumTypes.CM_RECORD_STATUS.from(cmRecord.getCmStatus()));
+        if(isNull(warnDays)) {
+            resetCmEscalationFields(cmRecord);
+        } else {
+            cmRecord.setLastEscLoginid(null);
+            Date dateToConsider = getDateToConsiderForEscalationByStatus(cmRecord);
+            cmRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), cmRecord.getBusinessUnit()));
+        }
+    }
+
+    private Date getDateToConsiderForEscalationByStatus(CmRecord cmRecord) {
+        final EnumTypes.CM_RECORD_STATUS status = EnumTypes.CM_RECORD_STATUS.from(cmRecord.getCmStatus());
+        return switch (status) {
+            // TODO: add cases for other status
+            default -> dateUtils.getCurrentDBDate();
+        };
+    }
+
+    private void resetCmEscalationFields(CmRecord cmRecord) {
+        cmRecord.setLastEscLoginid(null);
+        cmRecord.setNextEscDate(null);
+    }
+
+    private boolean shouldUpdateEscalationFields(CmRecord previousCmRecord, CmRecord updatedCmRecord) {
+        return previousCmRecord == null || dateEqual(previousCmRecord.getDueDate(), updatedCmRecord.getDueDate()); // TODO: need to update the condition as per req
+    }
+
+    private void updateActionHistory(Session session, CmRecord cmRecord, String businessUnit, String loginId,
+                                     String afterStatus, String beforeStatus, String agingMemo, long attachmentGrp) throws Exception {
+        agingService.saveAgingInfo(session, moduleShortName, cmRecord.getCmsn(), beforeStatus, afterStatus, cmRecord.getCmWhoResp(), cmRecord.getCmDeptResp(),
+                cmRecord.getCmRev(), agingMemo, loginId, businessUnit, attachmentGrp);
+    }
+
+    @Transactional
+    public CmCreateOrUpdateResponseDTO createOrUpdate(CmCreateOrUpdateRequestDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        CmCreateOrUpdateResponseDTO response = new CmCreateOrUpdateResponseDTO();
+        boolean canSave;
+
+        CmRecord requestCmRecord = req.getCmRecord();
+        CmRecord originalCmRecordInDB = new CmRecord();
+        String businessUnit = req.getBusinessUnit();
+        if(isNullorEmpty(businessUnit)) {
+            businessUnit = userInfo.getBusinessUnit();
+        }
+
+        boolean invalidCmRecord = false;
+        if(requestCmRecord == null) {
+            invalidCmRecord = true;
+        } else if (!req.isIsCreating()) {
+            originalCmRecordInDB = cmRecordDAO.getCmRecordByCmsn(session, requestCmRecord.getCmsn(), businessUnit);
+            invalidCmRecord = isNull(originalCmRecordInDB);
+        }
+
+        if(invalidCmRecord) {
+            response.setMessage("CHANGE_MANAGEMENT_RECORD_NOT_FOUND");
+        } else if (!validateForRestrictSupplier(requestCmRecord.getCmSupplier())) {
+            response.setMessage("CM_SUPPLIER_NOT_BE_BLANK");
+        } else if (isNullorEmpty(requestCmRecord.getCmType()) || requestCmRecord.getTypeRev() <= 0) {
+            response.setMessage("CMTYPE_REVESION_NOT_BE_BLANK");
+        } else {
+            CmRecord cmRecordToSave = new CmRecord();
+            if (req.isIsUpdating() || req.isIsCreating()) {
+                List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+                CmTypeHist cmTypeHist = cmTypeDAO.getCmTypeHistByRevision(session, requestCmRecord.getCmType(), requestCmRecord.getTypeRev(), businessUnitList);
+                BeanUtils.copyProperties(requestCmRecord, cmRecordToSave);
+                this.initializeOrUpdateCmRecord(cmRecordToSave, businessUnit, userInfo.getLoginId(), req.isIsCreating());
+                this.updateMemoTextsForCmRecord(session, req, cmRecordToSave);
+                canSave = req.isIsCreating() || (req.isIsUpdating() && this.isCmRecordModified(originalCmRecordInDB, cmRecordToSave));
+                boolean fromIdentification = !isNullorEmpty(req.getScreenName()) && EnumTypes.CM_SCREEN_NAME.CM_IDENTIFICATION.getValue().equals(req.getScreenName());
+                String errorMsg = this.validateCmRecord(session, cmRecordToSave, cmTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification);
+                if (!isNullorEmpty(errorMsg)) {
+                    response.setMessage(errorMsg);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setValidationFailed(true);
+                } else if (canSave) {
+                    if(req.isIsCreating() || shouldUpdateEscalationFields(originalCmRecordInDB, cmRecordToSave)) {
+                        setEscalationFields(cmTypeHist, cmRecordToSave);
+                    }
+                    cmRecordDAO.saveOrUpdate(session, cmRecordToSave);
+                    if(req.isIsCreating()) {
+                        this.updateActionHistory(session, cmRecordToSave, businessUnit, userInfo.getLoginId(), cmRecordToSave.getCmStatus(),
+                                "-", "", 0);
+                        creatingCustomElementsForCmRecord(session, cmRecordToSave, cmTypeHist);
+                    }
+                    session.flush();
+                    response.setCmData(getCmDataForCmRecord(session, cmRecordToSave, cmTypeHist, businessUnitList));
+                    response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecordToSave, req.getConditions(), businessUnit, businessUnitList));
+                }
+            }
+        }
+
+        return response;
+    }
+
+    private void updateMemoTextsForCmRecord(Session session, CmCreateOrUpdateRequestDTO req, CmRecord cmRecordToSave) throws Exception {
+//        if("T".equals(cmRecordToSave.getIsProcessingTextRevised())) {
+//            cmRecordToSave.setProcessingMtsn(
+//                    memosDAO.updateMemo(session, moduleShortName, req.getProcessingCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
+//            );
+//        }
+//        if("T".equals(cmRecordToSave.getIsRiskTextRevised())) {
+//            cmRecordToSave.setRiskMtsn(
+//                    memosDAO.updateMemo(session, moduleShortName, req.getRiskAssessmentCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
+//            );
+//        }
+//        if("T".equals(cmRecordToSave.getIsClosureTextRevised())) {
+//            cmRecordToSave.setClosureMtsn(
+//                    memosDAO.updateMemo(session, moduleShortName, req.getClosureCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
+//            );
+//        }
+    }
+
+    private ChangeManagementResponseDTO getCmDataForCmRecord(Session session, CmRecord cmRecord, CmTypeHist typeHist, List<String> businessUnitList) {
+        ChangeManagementResponseDTO response = new ChangeManagementResponseDTO();
+        CmTypeHist cmType = null;
+        CmAdditionalInfoDTO additionalInfoDTO = new CmAdditionalInfoDTO();
+        boolean isCmViewOnly = true;
+        if (!isNull(cmRecord)) {
+            cmType = typeHist;
+            additionalInfoDTO = getAdditionalInfo(session, cmRecord, businessUnitList);
+            isCmViewOnly = isCmTypeViewOnly(cmType);
+        }
+
+        response.setCmRecord(cmRecord);
+        response.setCmType(cmType);
+        response.setAdditionalInfo(additionalInfoDTO);
+        response.setCmViewOnly(isCmViewOnly);
+
+        return response;
+    }
+
+    private CmListResultDTO getCmListResultDTOForCmsn(Session session, CmRecord cmRecord, String conditions, String businessUnit, List<String> businessUnitList) throws Exception {
+        QueryOptionsDTO qOptions = isNullorEmpty(conditions)
+                ? new QueryOptionsDTO()
+                : queryService.processQuery(moduleShortName, conditions);
+        List<CmListResultDTO> cmResultList = cmRecordDAO.getCmList(session, null, null,
+                businessUnit, businessUnitList, null, qOptions, 1, cmRecord.getCmsn(), null, false);
+        CmListResultDTO cmListRow = new CmListResultDTO();
+        if(cmResultList != null && !cmResultList.isEmpty()) {
+            cmListRow = cmResultList.get(0);
+        } else {
+            BeanUtils.copyProperties(cmRecord, cmListRow);
+        }
+        return cmListRow;
+    }
+
+    private void creatingCustomElementsForCmRecord(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist) throws SQLException {
+
+        //Lock custom element revisions
+        CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+        customElementRequest.setModuleFk(cmTypeHist.getCmTypePk());
+        customElementRequest.setModuleRev(cmTypeHist.getTypeRev());
+        customElementRequest.setModuleName(moduleShortName);
+        //Get all elements regardless of screen name
+        CustomElementGetResponseDTO customElementsForForOtherScreen = customDataCaptureService.getElementsByCustomRecord(session, customElementRequest);
+        if (!customElementsForForOtherScreen.getElements().isEmpty()) {
+            Set<String> gUiElementKeySet = new HashSet<>();
+            for (CustomElementDTO elementDTO: customElementsForForOtherScreen.getElements()) {
+                String key = String.valueOf(elementDTO.getElementId()) + '#' + elementDTO.getGUiElementsPk() + '#' + elementDTO.getRevision();
+                if(!gUiElementKeySet.contains(key)) {
+                    gUiElementKeySet.add(key);
+                    GUiElementsRevisions elementRev = new GUiElementsRevisions(moduleShortName,
+                            cmRecord.getCmsn(),
+                            elementDTO.getElementId(),
+                            elementDTO.getGUiElementsPk(),
+                            elementDTO.getRevision(),
+                            cmRecord.getBusinessUnit());
+                    session.saveOrUpdate(elementRev);
+                }
+            }
+        }
+    }
+
+    private void initializeOrUpdateCmRecord(CmRecord cmRecord, String businessUnit, String loginId, boolean isCreating) {
+        Date dateNow = dateUtils.getCurrentDBDate();
+        if (isCreating) {
+            cmRecord.setCmStatus(EnumTypes.CM_RECORD_STATUS.NEW.getValue());
+            cmRecord.setCmWhoResp(loginId);
+            cmRecord.setCmDateCreat(dateNow);
+            cmRecord.setCmInspector(loginId);
+            cmRecord.setCmRev("A");
+            cmRecord.setBusinessUnit(businessUnit);
+            cmRecord.setIsProcessingAttachRevised("F");
+            cmRecord.setIsProcessingTextRevised("F");
+            cmRecord.setIsApprovalAttachmentRevised("F");
+            cmRecord.setIsApprovalTextRevised("F");
+            cmRecord.setIsClosureAttachmentRevised("F");
+            cmRecord.setIsClosureTextRevised("F");
+            cmRecord.setIsReasonChangeAttachRevised("F");
+            cmRecord.setIsReasonChangeTextRevised("F");
+            cmRecord.setIsChangeDescAttachRevised("F");
+            cmRecord.setIsChangeDescTextRevised("F");
+            cmRecord.setTaskPlanComplete("F");
+            cmRecord.setCmDocumentCompleted("F");
+            cmRecord.setApprovalMtsn(0L);
+            cmRecord.setRevision(0);
+        }
+        prepareCmRecordForSaving(cmRecord, loginId, dateNow);
+    }
+
+    public CmRecord prepareCmRecordForSaving(CmRecord cmRecord, String loginId, Date currentDate) {
+        cmRecord.setWhoModified(loginId);
+        cmRecord.setDateModified(currentDate);
+        cmRecord.setRevision(cmRecord.getRevision() + 1);
+        return cmRecord;
+    }
+
+    public CmAdditionalInfoDTO getAdditionalInfo(Session session, CmRecord cmRecord, List<String> businessUnitList) {
+        CmAdditionalInfoDTO additionalInfoDTO = new CmAdditionalInfoDTO();
+        if (!isNull(cmRecord.getCmPn())) {
+            GItemMaster gItem = session == null
+                    ? itemDAO.getItemMaster(cmRecord.getCmPn(), businessUnitList)
+                    : itemDAO.getItemMaster(cmRecord.getCmPn(), businessUnitList, session);
+            if (gItem != null) {
+                additionalInfoDTO.setPartDescription(gItem.getPartDesc());
+            }
+        }
+        return additionalInfoDTO;
+    }
+
+    public boolean isCmTypeViewOnly(CmTypeHist typeHist) {
+        boolean isCmViewOnly = true;
+        if (!isNull(typeHist)) {
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> typesToView = allowDenyMap.getOrDefault(allowDenyMapKeyForCmView, new ArrayList<>());
+            List<String> typesToEdit = allowDenyMap.getOrDefault(allowDenyMapKeyForCmEdit, new ArrayList<>());
+            isCmViewOnly = typesToView.contains(typeHist.getType()) && !typesToEdit.contains(typeHist.getType());
+        }
+        return isCmViewOnly;
+    }
+
+    public ChangeManagementResponseDTO getChangeManagementData(ChangeManagementRequestDTO request) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
+        CmTypeHist cmType = null;
+        if (!isNull(cmRecord)) {
+            cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
+        }
+
+        return getCmDataForCmRecord(null, cmRecord, cmType, businessUnitList);
+    }
 }
