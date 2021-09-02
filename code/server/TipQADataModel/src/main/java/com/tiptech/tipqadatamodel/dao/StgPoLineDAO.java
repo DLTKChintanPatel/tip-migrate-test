@@ -1,4 +1,4 @@
-// LINT_TAG BE0697A972265DD50383D68DC42130E19A8032CDD1C5B436A7F1FA14D5F2F1EE
+// LINT_TAG C634F18BC2E373B3BB6D684997044FB056AA03C64B3E31FE8692AEC578786E4F
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -292,7 +292,7 @@ public class StgPoLineDAO {
         return;
     }
    
-    public RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode ) {
+    public RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode, long releaseNum ) {
         Session session = null;
         try {
             session = sessionFactory.getCurrentSession();
@@ -301,6 +301,7 @@ public class StgPoLineDAO {
             cr.add(Restrictions.eq("clauseCode", clauseCode));
             cr.add(Restrictions.eq("poNumber", poNumber));
             cr.add(Restrictions.eq("poLine", poLine));
+            cr.add(Restrictions.eq("releaseNum", releaseNum));
 
             RiPoLineItemClause riPoLineItemClause = (RiPoLineItemClause) cr.uniqueResult();
             if(Objects.isNull(riPoLineItemClause)) {

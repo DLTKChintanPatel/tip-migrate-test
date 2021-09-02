@@ -1,4 +1,4 @@
-// LINT_TAG B2065290076E269A01F0F1A2410E82D9838C4565130DB7280D41B370416AC11E
+// LINT_TAG 4861312D1A59A6CDC666EF448C79CB94FF0BEBB8D62CEAA1E869FEB22FB8027C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5198,7 +5198,7 @@ public class InterfaceToTipQaDataService {
                             "PoLineItemClause record: ID  " + stgPoLineItemClause.getPoLineItemClauseId(), logs);
                     RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit,
                             stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(),
-                            stgPoLineItemClause.getClauseCode());
+                            stgPoLineItemClause.getClauseCode(),stgPoLineItemClause.getReleaseNum());
                     Boolean saveResult = true;
                     Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
                     if ("D".equals(stgPoLineItemClause.getTransType())) {
