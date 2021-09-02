@@ -1,4 +1,4 @@
-// LINT_TAG 6FAEA75E1D611AC28F9EEE7091E112F21B3A8D0EA1998EE7F2ED00F29F082190
+// LINT_TAG 92E18DDE9E058A2FF6D57880640DC80E5117FF2DC904161F4F93468964A4DE9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ public class GInterfaceProfile extends DomainBase {
     private Date dateRevised;
     private Clob erpProperties;
     private String erpPropertiesString;
+    private String notifiTemplt;
 
     public String getProfileName() {
         return profileName;
@@ -122,6 +123,14 @@ public class GInterfaceProfile extends DomainBase {
 
     public void setErpPropertiesString(String erpPropertiesString) {
         this.erpPropertiesString = erpPropertiesString;
+    }
+
+    public String getNotifiTemplt() {
+        return notifiTemplt;
+    }
+
+    public void setNotifiTemplt(String notifiTemplt) {
+        this.notifiTemplt = notifiTemplt;
     }
 
     @Override
