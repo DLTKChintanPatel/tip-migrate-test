@@ -1,4 +1,4 @@
-// LINT_TAG C44CCAABBECE1E411996A4684325FE9C73E65356D153BC52F77336BA082DC327
+// LINT_TAG 94F4ADE36B32C67861E8CCCB282AC043540DA0377AF0A97C7E04B2A5EAF0ACCD
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -10,15 +10,20 @@ public class DashboardActionCountDTO {
     private String loginid;
     private String name;
     private String businessUnit;
-    private int ncCount;
+    private int ncApprCount;
+    private int ncAssignedCount;
     private int ncTaskCount;
-    private int caCount;
+    private int caAssignedCount;
+    private int caApprCount;
     private int caTaskCount;
-    private int chCount;
+    private int chAssignedCount;
+    private int chApprCount;
     private int amCount;
-    private int dmCount;
+    private int dmAssignedCount;
+    private int dmApprCount;
     private int dmTaskCount;
-    private int apqCount;
+    private int apqAssignedCount;
+    private int apqApprCount;
     private int apqTaskCount;
     /*private int ipCriteriaCount;
     private int ipCommCritCount;
@@ -66,12 +71,20 @@ public class DashboardActionCountDTO {
         this.businessUnit = businessUnit;
     }
 
-    public int getNcCount() {
-        return ncCount;
+    public int getNcApprCount() {
+        return ncApprCount;
     }
 
-    public void setNcCount(int ncCount) {
-        this.ncCount = ncCount;
+    public void setNcApprCount(int ncApprCount) {
+        this.ncApprCount = ncApprCount;
+    }
+
+    public int getNcAssignedCount() {
+        return ncAssignedCount;
+    }
+
+    public void setNcAssignedCount(int ncAssignedCount) {
+        this.ncAssignedCount = ncAssignedCount;
     }
 
     public int getNcTaskCount() {
@@ -82,12 +95,20 @@ public class DashboardActionCountDTO {
         this.ncTaskCount = ncTaskCount;
     }
 
-    public int getCaCount() {
-        return caCount;
+    public int getCaAssignedCount() {
+        return caAssignedCount;
     }
 
-    public void setCaCount(int caCount) {
-        this.caCount = caCount;
+    public void setCaAssignedCount(int caAssignedCount) {
+        this.caAssignedCount = caAssignedCount;
+    }
+
+    public int getCaApprCount() {
+        return caApprCount;
+    }
+
+    public void setCaApprCount(int caApprCount) {
+        this.caApprCount = caApprCount;
     }
 
     public int getCaTaskCount() {
@@ -98,12 +119,20 @@ public class DashboardActionCountDTO {
         this.caTaskCount = caTaskCount;
     }
 
-    public int getChCount() {
-        return chCount;
+    public int getChAssignedCount() {
+        return chAssignedCount;
     }
 
-    public void setChCount(int chCount) {
-        this.chCount = chCount;
+    public void setChAssignedCount(int chAssignedCount) {
+        this.chAssignedCount = chAssignedCount;
+    }
+
+    public int getChApprCount() {
+        return chApprCount;
+    }
+
+    public void setChApprCount(int chApprCount) {
+        this.chApprCount = chApprCount;
     }
 
     public int getAmCount() {
@@ -114,12 +143,20 @@ public class DashboardActionCountDTO {
         this.amCount = amCount;
     }
 
-    public int getDmCount() {
-        return dmCount;
+    public int getDmAssignedCount() {
+        return dmAssignedCount;
     }
 
-    public void setDmCount(int dmCount) {
-        this.dmCount = dmCount;
+    public void setDmAssignedCount(int dmAssignedCount) {
+        this.dmAssignedCount = dmAssignedCount;
+    }
+
+    public int getDmApprCount() {
+        return dmApprCount;
+    }
+
+    public void setDmApprCount(int dmApprCount) {
+        this.dmApprCount = dmApprCount;
     }
 
     /*public int getIpCriteriaCount() {
@@ -178,12 +215,20 @@ public class DashboardActionCountDTO {
         this.groupName = groupName;
     }*/
 
-    public int getApqCount() {
-        return apqCount;
+    public int getApqAssignedCount() {
+        return apqAssignedCount;
     }
 
-    public void setApqCount(int apqCount) {
-        this.apqCount = apqCount;
+    public void setApqAssignedCount(int apqAssignedCount) {
+        this.apqAssignedCount = apqAssignedCount;
+    }
+
+    public int getApqApprCount() {
+        return apqApprCount;
+    }
+
+    public void setApqApprCount(int apqApprCount) {
+        this.apqApprCount = apqApprCount;
     }
 
     public int getApqTaskCount() {

@@ -1,5 +1,7 @@
+// LINT_TAG CDDF6B24944C178417D3117EA9915FF86EC8D864F12565FDAB8DAB51205F6C64
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
@@ -22,6 +24,32 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         sql.append("AND (NC_STATUS <> 'VD') \n");
         sql.append("AND (NC_STATUS <> 'CLS') \n");
         sql.append("GROUP BY BUSINESS_UNIT, NC_WHO_RESP ");
+
+        LOGGER.debug("getAssignedNcCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getApprNcCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM NONCONFORM N \n");
+        sql.append("INNER JOIN NC_APPR APPR ON APPR.NCSN = N.NCSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
+        sql.append("WHERE APPR.PRESP");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
+        sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+        sql.append("AND (N.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
+        sql.append("AND N.NC_STATUS = 'WA' \n");
+        sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM NC_APPR APPR2 WHERE APPR2.NCSN = APPR.NCSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+        sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
 
         LOGGER.debug("getAssignedNcCounts: " + sql.toString());
 
@@ -56,6 +84,32 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         return result;
     }
 
+    public Map<String,Map<String,Integer>> getApprCaCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT C.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CORRECT C \n");
+        sql.append("INNER JOIN CA_APPR APPR ON APPR.CASN = C.CASN AND APPR.BUSINESS_UNIT = C.BUSINESS_UNIT \n");
+        sql.append("WHERE APPR.PRESP");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
+        sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+        sql.append("AND (C.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
+        sql.append("AND C.CA_STATUS = 'WA' \n");
+        sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CA_APPR APPR2 WHERE APPR2.CASN = APPR.CASN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+        sql.append("GROUP BY C.BUSINESS_UNIT, APPR.PRESP ");
+
+        LOGGER.debug("getAssignedCACounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
     public Map<String,Map<String,Integer>> getAssignedChCounts(Session session, List<String> whoResp) {
 
         StringBuilder sql = new StringBuilder(1024);
@@ -75,6 +129,32 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("whoRespList", whoResp);
 
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getApprChCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT C.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM CH_IDENTIFICATION C \n");
+        sql.append("INNER JOIN CH_APPR APPR ON APPR.CHSN = C.CHSN AND APPR.BUSINESS_UNIT = C.BUSINESS_UNIT \n");
+        sql.append("WHERE APPR.PRESP");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
+        sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+        sql.append("AND (C.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
+        sql.append("AND C.CH_STATUS = 'WA' \n");
+        sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM CH_APPR APPR2 WHERE APPR2.CHSN = APPR.CHSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+        sql.append("GROUP BY C.BUSINESS_UNIT, APPR.PRESP ");
+
+        LOGGER.debug("getAssignedCHCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
         List<Object[]> queryResult = query.list();
         Map<String,Map<String,Integer>> result = objListToMap(queryResult);
         return result;
@@ -123,6 +203,32 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         List<Object[]> queryResult = query.list();
         Map<String,Map<String,Integer>> result = objListToMap(queryResult);
         return result;
+    }
+
+    public Map<String,Map<String,Integer>> getApprDmCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DM.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM DM_DOCUMENT DM \n");
+        sql.append("INNER JOIN DM_APPR APPR ON APPR.DMSN = DM.DMSN AND APPR.BUSINESS_UNIT = DM.BUSINESS_UNIT AND APPR.DOC_REV = DM.DOC_REV \n");
+        sql.append("WHERE APPR.PRESP");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
+        sql.append("AND (APPR.APPROVED_BY IS NULL OR APPR.APPROVED_BY = '') \n");
+        sql.append("AND (DM.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
+        sql.append("AND DM.DM_STATUS = 'WA' \n");
+        sql.append("GROUP BY DM.BUSINESS_UNIT, APPR.PRESP ");
+
+        LOGGER.debug("getAssignedDmCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+
     }
 
     /*
@@ -265,6 +371,32 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("whoRespList", whoResp);
 
+        List<Object[]> queryResult = query.list();
+        Map<String,Map<String,Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String,Map<String,Integer>> getApprAPQCounts(Session session, List<String> whoResp) {
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT AR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM APQ_RECORD AR \n");
+        sql.append("INNER JOIN APQ_APPR APPR ON APPR.APQSN = AR.APQSN AND APPR.BUSINESS_UNIT = AR.BUSINESS_UNIT \n");
+        sql.append("WHERE APPR.PRESP");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
+        sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+        sql.append("AND (AR.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE AC_IDS_BUM.LOGINID = APPR.PRESP AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T') ) \n");
+        sql.append("AND AR.APQ_STATUS = 'WA' \n");
+        sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM APQ_APPR APPR2 WHERE APPR2.APQSN = APPR.APQSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+        sql.append("GROUP BY AR.BUSINESS_UNIT, APPR.PRESP ");
+
+        LOGGER.debug("getAssignedApqCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("whoRespList", whoResp);
         List<Object[]> queryResult = query.list();
         Map<String,Map<String,Integer>> result = objListToMap(queryResult);
         return result;
