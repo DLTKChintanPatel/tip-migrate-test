@@ -2594,10 +2594,12 @@ public class NonconformanceReportService {
                         break;
                     case "textarea":
                         dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO("NC", "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                        dataSegmentForReport.setFieldValue(utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(dataSegmentForReport.getFieldValue())));
                         dataSegmentFieldsList.add(dataSegmentForReport);
                         break;
                     case "attachmentbarWithTextarea":
                         dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO("NC", "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                        dataSegmentForReport.setFieldValue(utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(dataSegmentForReport.getFieldValue())));
                         if (!isNull(customElementData.getAttachmentGrp()) && (customElementData.getAttachmentGrp() > 0)) {
                             dataSegmentForReport.setAttachmentNames(reportService.getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", "NC"));
                             dataSegmentForReport.setAttachmentType(true);
