@@ -11,6 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
+DECLARE @ex int
 select @filename = 'm210824a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
@@ -25,8 +26,12 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-    IF COL_LENGTH('STG_WORK_ORDER_OPERATION_STEPS','OPERATION_HOURS') IS NULL
-      ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ADD OPERATION_HOURS DECIMAL(14,4);
+      set @ex = dbo.columnExists('STG_WORK_ORDER_OPERATION_STEPS', 'OPERATION_HOURS');
+	    if @ex < 1
+      begin
+        ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ADD OPERATION_HOURS DECIMAL(14,4);
+      end;
+      
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
