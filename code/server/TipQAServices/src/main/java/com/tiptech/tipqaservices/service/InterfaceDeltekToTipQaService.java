@@ -1,4 +1,4 @@
-// LINT_TAG 2D2E52C7EEFCD2CED7ABD152234B2947C2DF49DACEB076323ABD552DF0548258
+// LINT_TAG A37748B86E0E32A97A58400FC126108E0279B35CD8C52784899DD53625AF2E7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -708,18 +708,16 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     response = processSubAgentWoPicklist(agentInfo, logId, logs);
                 }
 
-                // Call Operation Agent
                 // process Operations SubAgent
-                processSubAgentOperations(agentInfo, logId, logs);
+                if(isNull(subAgentWorkOrder)) {
+                    processSubAgentOperations(agentInfo, logId, logs);
+                }
 
                 // WO Routing // this is WOOperation Subagent
                 if(isNull(subAgentWorkOrder)) {
                     processSubAgentWoRouting(agentInfo, logId, logs);
                 }
-                // WO Operations // Remove this
-                if(isNull(subAgentWorkOrder)) {
-                    processSubAgentWoOperations(agentInfo, logId, logs);
-                }
+
                 /*Work Order BOM*/
                 if(isNull(subAgentWorkOrder)) {
                     processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
@@ -2468,9 +2466,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setHostOrganization(Objects.toString(queryResult[1], null));
                         stgOperation.setOperationCode(Objects.toString(queryResult[2], null));
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
-                        stgOperation.setoPControlInspection((queryResult[4] != null) ? queryResult[4].toString() : "F");
-                        stgOperation.setoPControlManufacturing((queryResult[5] != null) ? queryResult[5].toString() : "F");
-                        stgOperation.setoPControlOsp((queryResult[6] != null) ? queryResult[6].toString() : "F");
+                        stgOperation.setOpControlInspection((queryResult[4] != null) ? queryResult[4].toString() : "F");
+                        stgOperation.setOpControlManufacturing((queryResult[5] != null) ? queryResult[5].toString() : "F");
+                        stgOperation.setOpControlOsp((queryResult[6] != null) ? queryResult[6].toString() : "F");
 
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
@@ -2538,9 +2536,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setHostOrganization((queryResult[1] != null) ? queryResult[1].toString() : "");
                         stgOperation.setOperationCode((queryResult[2] != null) ? queryResult[2].toString() : "");
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
-                        stgOperation.setoPControlInspection((queryResult[4] != null) ? queryResult[4].toString() : "F");
-                        stgOperation.setoPControlManufacturing((queryResult[5] != null) ? queryResult[5].toString() : "F");
-                        stgOperation.setoPControlOsp((queryResult[6] != null) ? queryResult[6].toString() : "F");
+                        stgOperation.setOpControlInspection((queryResult[4] != null) ? queryResult[4].toString() : "F");
+                        stgOperation.setOpControlManufacturing((queryResult[5] != null) ? queryResult[5].toString() : "F");
+                        stgOperation.setOpControlOsp((queryResult[6] != null) ? queryResult[6].toString() : "F");
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;

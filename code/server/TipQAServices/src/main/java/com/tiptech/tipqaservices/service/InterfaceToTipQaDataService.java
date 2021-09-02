@@ -1,4 +1,4 @@
-// LINT_TAG 1F203D8E62BCA49BBD5A792C9A43E0996A07137C7C88968F6B5011C66A1172CF
+// LINT_TAG CA2A471DC319BB7AD18B6BB03A9A1E4F9FC922CECD67932CBB8D84DE7B2A101F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5682,8 +5682,7 @@ public class InterfaceToTipQaDataService {
                         , "setAttachmentGrpTemplate", "setUseAsDevhistRec", "setPreventIfPriorIncomplete",
                         "setPassFail", "setWarnOfOpenNc", "setAllowProWOpennc", "setAllowModsByUsr", "setReqToolUsage"
                         , "setMinToolsRequired", "setLimitConfigAccess", "setLaunchExternalType",
-                        "setOpControlFromHost", "setOpControlInspection", "setOpControlManufacturing",
-                        "setOpControlOsp", "setRevision", "setReworkStep"};
+                        "setOpControlFromHost", "setRevision", "setReworkStep"};
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                 Arrays.stream(defaultProperties)).toArray(String[]::new);
                     }
