@@ -98,6 +98,152 @@
         <property name="defaultDateDue" type="java.lang.Long">
             <column name="DEFAULT_DATE_DUE" precision="10" scale="0"/>
         </property>
+        <property name="escNotifyNew" type="java.lang.Long">
+            <column name="ESC_NOTIFY_NEW" precision="5" scale="0">
+                <comment>Warn User: For the status of NEW, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: APQ Type AA: Status Warn User NEW = 3; Status NEW = 5, APQ Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueNew" type="java.lang.Long">
+            <column name="ESC_OVERDUE_NEW" precision="5" scale="0">
+                <comment>Escalation: For the status of NEW, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: APQ Type AA: Status Warn
+                    User NEW = 3; Status NEW = 5, APQ Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="escNotifyWp" type="java.lang.Long">
+            <column name="ESC_NOTIFY_WP" precision="5" scale="0">
+                <comment>Warn User: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: APQ Type AA: Status Warn User WP = 3; Status WP = 5, APQ Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueWp" type="java.lang.Long">
+            <column name="ESC_OVERDUE_WP" precision="5" scale="0">
+                <comment>Escalation: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: APQ Type AA: Status Warn
+                    User WP = 3; Status WP = 5, APQ Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="escNotifyWa" type="java.lang.Long">
+            <column name="ESC_NOTIFY_WA" precision="5" scale="0">
+                <comment>Warn User: For the status of WA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: APQ Type AA: Status Warn User WA = 3; Status WA = 5, APQ Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueWa" type="java.lang.Long">
+            <column name="ESC_OVERDUE_WA" precision="5" scale="0">
+                <comment>Escalation: For the status of WA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: APQ Type AA: Status Warn
+                    User WA = 3; Status WA = 5, APQ Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="escNotifyWcl" type="java.lang.Long">
+            <column name="ESC_NOTIFY_WCL" precision="5" scale="0">
+                <comment>Warn User: For the status of WCL, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: APQ Type AA: Status Warn User WCL = 3; Status WCL = 5, APQ Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueWcl" type="java.lang.Long">
+            <column name="ESC_OVERDUE_WCL" precision="5" scale="0">
+                <comment>Escalation: For the status of WCL, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: APQ Type AA: Status Warn
+                    User WCL = 3; Status WCL = 5, APQ Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="forceCmSummary" type="string">
+            <column name="FORCE_CM_SUMMARY" length="1" not-null="true">
+                <comment>Force CM Summary: When checked (T) True, the user is required to enter text into the APQ Summary.</comment>
+            </column>
+        </property>
+        <property name="poNumberValidate" type="string">
+            <column name="PO_NUMBER_VALIDATE" length="1" not-null="true">
+                <comment>PO Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="snValidate" type="string">
+            <column name="SN_VALIDATE" length="1" not-null="true">
+                <comment>Supplier Number Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="pnValidate" type="string">
+            <column name="PN_VALIDATE" length="1" not-null="true">
+                <comment>Part Number Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the Part
+                    Number field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                    the user 'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Part Number
+                    input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the Part Number
+                    field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="contractValidate" type="string">
+            <column name="CONTRACT_VALIDATE" length="1" not-null="true">
+                <comment>Contract Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    field will be accepted)L = Look up (any Contract, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                    system will query the user 'The Contract you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                    data.V = Validate (there must be a Contract and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in
+                    the Contract field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="projectValidate" type="string">
+            <column name="PROJECT_VALIDATE" length="1" not-null="true">
+                <comment>Project Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the project
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user
+                    'The project you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Project and it must be
+                    accurate when validated against the table or the user cannot continue)N = Null (if a project is in the field it must be correct as validated against the table,
+                    however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="customerNumberValidate" type="string">
+            <column name="CUSTOMER_NUMBER_VALIDATE" length="1" not-null="true">
+                <comment>Customer Number Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                    input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
+                    including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
+                    validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V = Validate (there must be an input in the data
+                    field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as
+                    validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="programValidate" type="string">
+            <column name="PROGRAM_VALIDATE" length="1" not-null="true">
+                <comment>Program code Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                    input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
+                    including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
+                    validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V = Validate (there must be an input in the data
+                    field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as
+                    validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>
