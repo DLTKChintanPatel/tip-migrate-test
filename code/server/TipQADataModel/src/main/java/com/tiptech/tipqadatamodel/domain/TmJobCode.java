@@ -1,13 +1,12 @@
-// LINT_TAG E53E1CF51D56150C1C4EA1DD925CAAA583F36FB46D17B548446C5D8FD65A70BB
+// LINT_TAG EA9229480C9DAB43E9454B9420417C68FCF4E612DFA4EFBFD0790BB3D9DF5F54
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -25,8 +24,8 @@ public class TmJobCode  extends DomainBase {
      @JsonProperty("RStatus")
      private String RStatus;
     private String revisedBy;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public TmJobCode() {

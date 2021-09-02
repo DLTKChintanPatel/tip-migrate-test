@@ -1,7 +1,12 @@
-// LINT_TAG 91B4F7468B543ADEA0BBD810BC4219A1A496AE009DCCAC6BE53A5C2FA1CCD637
+// LINT_TAG 9681BB50B09589DDFABE2CA9E676E5DA6CC151F7A57204097BA932F1580ABF2F
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,6 +21,8 @@ public class GUiElementsData  extends DomainBase {
      private String elementValue2;
      private String elementValue3;
      private String whoModified;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private long revision;
      private long moduleSn;

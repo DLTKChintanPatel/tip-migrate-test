@@ -1,9 +1,14 @@
-// LINT_TAG DDB4616ED95361CA6AB0DF0BC8A293FC60F42F93B52CF2805331B4AB7780A4B5
+// LINT_TAG 76EBD349FEA197DEF575A999F84E9E9ACE3F96A5F217A4B65C15F90C04E41FBA
 /*
  */
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -14,6 +19,8 @@ public class GAutoLevelExt {
 
     private long GAutoLevelPk;
     private String revisedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     // one-to-one

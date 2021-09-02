@@ -1,23 +1,33 @@
-// LINT_TAG F9D93661FDB940A1B1C48BF762DAECBF008777A34D58CC46BC73343DFAE2295F
+// LINT_TAG D5CD90D52FDAC44BC4CFBEBB3FBDDF387C6FCD75E6EB153AA28F8840CE1F4EFE
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.TimeZone;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -304,7 +314,7 @@ public class DateUtils {
     
 
     public Date getDateTime() throws SQLException {
-        return getCurrentDBDate();
+        return getCurrentUTCDate();
     };
 
     public Date getTime() {
@@ -347,13 +357,8 @@ public class DateUtils {
         return result;        
     }
     
-    public Date getCurrentDBDate() {
-        Date currentDBDate = utilDAO.getDBCurrentDate();
-        return currentDBDate;
-    }
-    
     public Date getTruncateDBDate() throws SQLException {
-        return DateUtils.truncate(utilDAO.getDBCurrentDate());
+        return DateUtils.truncate(utilDAO.getCurrentUTCDate());
     }
     
     public Date getCurrentDBDateForCountdown() throws SQLException {
@@ -362,7 +367,7 @@ public class DateUtils {
     }
 
     public java.sql.Date getCurrentSQLDate() throws SQLException {
-        java.sql.Date currentDBDate = new java.sql.Date(utilDAO.getDBCurrentDate().getTime());
+        java.sql.Date currentDBDate = new java.sql.Date(utilDAO.getCurrentUTCDate().getTime());
         return currentDBDate;
     }
     
@@ -662,4 +667,50 @@ public class DateUtils {
         return result;
     }
 
+    public Date convertTimeZone(Date date, String sourceTimeZoneId, String targetTimeZoneId)  {
+        if(date == null) {
+            return null;
+        }
+        ZoneId fromTimeZone = ZoneId.of(sourceTimeZoneId);
+        ZoneId toTimeZone = ZoneId.of(targetTimeZoneId);
+
+        LocalDateTime localDateTime = date.toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDateTime();
+        ZonedDateTime sourceZonedDateTime = ZonedDateTime.of(localDateTime, fromTimeZone);
+        ZonedDateTime targetZonedDateTime = sourceZonedDateTime.withZoneSameInstant(toTimeZone);
+        return Timestamp.valueOf(targetZonedDateTime.toLocalDateTime());
+    }
+
+    public Date convertToUTCTimezone(Date date, String sourceTimeZone) {
+        return convertTimeZone(date, sourceTimeZone, "UTC");
+    }
+
+    public Date convertToBuTimeZone(Date date, String targetTimeZone) {
+        return convertTimeZone(date, "UTC", targetTimeZone);
+    }
+
+
+    public List<TimeZoneInfo> getAllTimeZoneList() {
+        Set<String> timeZones = ZoneId.getAvailableZoneIds();
+        LocalDateTime localDateTime = LocalDateTime.now();
+        List<TimeZoneInfo> timeZoneInfoList = new ArrayList<>();
+
+        for(String zoneId : timeZones) {
+            TimeZoneInfo timeZoneInfo = new TimeZoneInfo();
+            ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.of(zoneId));
+            ZoneOffset zoneOffset = zonedDateTime.getOffset();
+            String offset = zoneOffset.getId().replaceAll("Z", "+00:00");
+
+            timeZoneInfo.setZoneId(zoneId);
+            timeZoneInfo.setOffset(offset);
+            timeZoneInfo.generateLabel();
+            timeZoneInfoList.add(timeZoneInfo);
+        }
+        return timeZoneInfoList;
+    }
+
+    public Date getCurrentUTCDate() {
+        return convertToUTCTimezone(Date.from(Instant.now()), TimeZone.getDefault().getID());
+    }
 }

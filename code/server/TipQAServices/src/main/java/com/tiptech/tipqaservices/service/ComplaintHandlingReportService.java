@@ -1,4 +1,4 @@
-// LINT_TAG 3472A0A102DA9CC264ADD77F5D5BE902A61126880FA20AF6552C9FFF46CD4339
+// LINT_TAG D94CA2757EAB533351DA4D631DC675190FDF7F17966E99F6103AA7A488113782
 package com.tiptech.tipqaservices.service;
 
 
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessRepSectDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -62,6 +63,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -141,6 +143,12 @@ public class ComplaintHandlingReportService {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     public ReportResponseDTO getLetterReport(ChLetterReportRequestDTO req) throws Exception {
         String webAppContextPath = context.getRealPath("");
@@ -632,8 +640,9 @@ public class ComplaintHandlingReportService {
     private ReportResponseDTO fillChToNcRelationReport(String compiledReportFilePath, ChToRelationReportRequestDTO req) throws Exception {
         SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
         Map params = new HashMap();
+        String buTimeZone = timeZoneConvertService.getBusinessUnitTimeZoneID();
 
-        params.put("reportTime", sdfLong.format(new Date()));
+        params.put("reportTime", sdfLong.format(dateUtils.convertToBuTimeZone(dateUtils.getCurrentUTCDate(), buTimeZone)));
 
         StringBuilder sb = null;
         if (req.isShowSql()) {
@@ -649,7 +658,7 @@ public class ComplaintHandlingReportService {
                     Collectors.toList());
         }
 
-        List<ChToNcResultDTO> chList = complaintHandlingDAO.getChToNcListingResults(req.getBusinessUnit(), req.getChnumber(), req.getLocation(), chTypeList, sb);
+        List<ChToNcResultDTO> chList = complaintHandlingDAO.getChToNcListingResults(req.getBusinessUnit(), req.getChnumber(), req.getLocation(), chTypeList, sb, buTimeZone);
         if (chList.isEmpty() && StringUtils.isNotEmpty(req.getChnumber())) {
             ChToNcResultDTO dto = new ChToNcResultDTO();
             dto.setChnumber(req.getChnumber());
@@ -881,6 +890,7 @@ public class ComplaintHandlingReportService {
     private JasperPrint fillChProcessReport (String compiledReportFilePath, ChProcessReportRequestDTO req,
                              Long chsn, ChProcessReportFullDTO rptTemplate, AttachmentManager attachMgr) throws Exception {
 
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         ChRecordGetRequestDTO aRequest = new ChRecordGetRequestDTO();
         aRequest.setChsn(chsn);
         aRequest.setBusinessUnit(req.getBusinessUnit());
@@ -888,6 +898,7 @@ public class ComplaintHandlingReportService {
         ComplaintHandlingDTO chData = complaintHandlingService.getChRecord(aRequest);
 
         ChIdentification chRecord = chData.getChRecord();
+        timeZoneConvertService.convertTimeZoneForChIdentification(chRecord);
 
         String webAppContextPath = context.getRealPath("");
         String fileForLabels =
@@ -978,6 +989,7 @@ public class ComplaintHandlingReportService {
 
             for (ChProductComplaintDTO pc : prodCompList) {
                 ChProductDTO prod = pc.getProduct();
+                prod.setDateModified(dateUtils.convertToBuTimeZone(prod.getDateModified(), buTimeZoneId));
 
                 List<UiElemRecDTO> prodCustRec = new ArrayList<>();
                 if (productRec != null && !productRec.isEmpty()) {
@@ -1036,6 +1048,7 @@ public class ComplaintHandlingReportService {
 
             for (ChProductComplaintDTO pc : prodCompList) {
                 ChComplaintDTO complaint = pc.getComplaint();
+                complaint.setDateModified(dateUtils.convertToBuTimeZone(complaint.getDateModified(), buTimeZoneId));
 
                 List<UiElemRecDTO> complaintCustRec = new ArrayList<>();
                 if (complaintRec != null && !complaintRec.isEmpty()) {
@@ -1088,7 +1101,7 @@ public class ComplaintHandlingReportService {
                     chRecord.getChTypeRev(), chRecord.getBusinessUnit());
 
             for (ChEvaluationDTO eval : evalList) {
-
+                eval.setDateModified(dateUtils.convertToBuTimeZone(eval.getDateModified(), buTimeZoneId));
                 List<UiElemRecDTO> evalCustRec = new ArrayList<>();
                 if ( custRec != null && !custRec.isEmpty()) {
                     List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chEvaluation".equals(item.getScreenName())).collect(Collectors.toList());
@@ -1150,7 +1163,7 @@ public class ComplaintHandlingReportService {
                     chRecord.getChTypeRev(), chRecord.getBusinessUnit());
 
             for (ChCca cca : ccaList) {
-
+                cca.setDateModified(dateUtils.convertToBuTimeZone(cca.getDateModified(), buTimeZoneId));
                 List<UiElemRecDTO> ccaCustRec = new ArrayList<>();
                 if (custRec != null && !custRec.isEmpty()) {
                     List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chCauseCorrectiveAction".equals(item.getScreenName())).collect(
@@ -1223,6 +1236,7 @@ public class ComplaintHandlingReportService {
         ProcessReportDTO approvalData = new ProcessReportDTO();
         if ("T".equals(rptTemplate.getShowApprovals())) {
             List<ChAppr> chApprList = chData.getChApprovals();
+            timeZoneConvertService.convertTimeZoneForChAppr(chApprList);
 
             ProcessRepSectDTO sect = new ProcessRepSectDTO();
             approvalData.setSectContent1(sect);
@@ -1257,7 +1271,7 @@ public class ComplaintHandlingReportService {
                     chRecord.getChTypeRev(), chRecord.getBusinessUnit());
 
             for (ChClosure close : closeList) {
-
+                close.setDateModified(dateUtils.convertToBuTimeZone(close.getDateModified(), buTimeZoneId));
                 List<UiElemRecDTO> closeCustRec = new ArrayList<>();
                 if ( custRec != null && !custRec.isEmpty()) {
                     List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chClosure".equals(item.getScreenName())).collect(Collectors.toList());
@@ -1300,6 +1314,7 @@ public class ComplaintHandlingReportService {
 
         //CH Action History Data
         List<ChAging> actionList = complaintHandlingDAO.reportActionHistory(chRecord.getChsn(), chRecord.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForChAging(actionList);
         JRBeanCollectionDataSource chActionHistoryDataSource = new JRBeanCollectionDataSource(actionList);
 
         // params for report
@@ -1443,6 +1458,10 @@ public class ComplaintHandlingReportService {
         StringBuilder sb = null;
 
         List<ChProcessListResultDTO> chList = complaintHandlingDAO.getChProcessListResults(req.getBusinessUnit(), req.getChList(), sb);
+        String buTimeZoneInfo = userInfo.getTimeZoneInfo().getTimeZone();
+        for(ChProcessListResultDTO chRecord : chList) {
+            chRecord.setDateCreate(dateUtils.convertToBuTimeZone(chRecord.getDateCreate(), buTimeZoneInfo));
+        }
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
 
         if (sb != null) {

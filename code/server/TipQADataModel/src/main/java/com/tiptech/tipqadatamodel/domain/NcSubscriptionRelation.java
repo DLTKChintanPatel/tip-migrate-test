@@ -1,12 +1,13 @@
-// LINT_TAG 5FB74373B5FA18610AE74D0C6F09F0A246483FDC8F0E9C18A43D49ACC6E21368
+// LINT_TAG 864AA7503866B2775C70F46A95CA4181A27BA00C6EA5F4888825BFD1C5725FE7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -19,8 +20,8 @@ public class NcSubscriptionRelation  extends DomainBase {
      private long ncsn;
      private String loginid;
      private String businessUnit;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String subscriptionIdent;

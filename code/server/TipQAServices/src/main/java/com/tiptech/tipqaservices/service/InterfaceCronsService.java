@@ -447,7 +447,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 logs);
         for (String ncStatus : ncStatusList) {
             List<ProcessAgentEscalationNcDTO> nonconformList = nonconformanceGeneralDAO.getNonconformanceList(ncStatus, agentInfo.getBusinessUnit());
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             if (nonconformList != null && nonconformList.size() > 0) {
                 for (ProcessAgentEscalationNcDTO record : nonconformList) {
                     Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
@@ -581,7 +581,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         List<PersonnelToSkillRelationDTO> personnelToSkillRelationRecord = gInspSkillLevelDAO.getPersonnelToSkillRelationByBu(agentInfo.getBusinessUnit());
         List<GSkillsToEmp> skillRelationsToUpdate = new ArrayList<>();
         if(personnelToSkillRelationRecord != null && personnelToSkillRelationRecord.size() > 0) {
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Date dateEscalationDue = null;
             Integer escOverdue = tmSetup.getEscOverdue();
             if (escOverdue != null && escOverdue != 0) {
@@ -934,7 +934,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         for (String amStatus : amStatusList) {
             List<AmRecord> amRecordList = auditDAO.getAmRecordList(amStatus, agentInfo.getBusinessUnit());
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             if (amRecordList != null && amRecordList.size() > 0) {
                 for (AmRecord record : amRecordList) {
                     List<String> buList = businessUnitService.getBusinessUnitList(record.getBusinessUnit());
@@ -972,7 +972,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 logs);
         List<GtMaster> selectedGtCalibrationList = gtMasterDAO.getGtMasterByStatus(gtStatusList, agentInfo.getBusinessUnit());
         List<GtPreventMaintenance> selectedGtPmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolStatus(agentInfo.getBusinessUnit(),gtStatusList);
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         if (selectedGtCalibrationList != null && selectedGtCalibrationList.size() > 0) {
             for (GtMaster record : selectedGtCalibrationList) {
                 this.processEmailNotificationByType(record, record.getEscCalibDate(), record.getEscCalibLoginid(), agentInfo, logId, logs, EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION, buList, currentDate, null);
@@ -1196,7 +1196,7 @@ public class InterfaceCronsService extends InterfaceERPService {
     
     private void processAgentEscalationForNcTaskPlanning (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
         List<NcTaskPlan> ncTaskPlanList = nonconformanceGeneralDAO.getNcTaskPlanList(agentInfo.getBusinessUnit());
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         agentLog.addAgentLogDetails(agentInfo, logId,
             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
             "Started Agent EscalationForNcTaskPlanning.",
@@ -1337,7 +1337,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         for(String caStatus : caStatusList){
             List<ProcessAgentEscalationCaDTO> correctiveList = correctiveActionDAO.getCorrectList(caStatus, agentInfo.getBusinessUnit());
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             if(correctiveList != null && correctiveList.size() > 0){
                 for (ProcessAgentEscalationCaDTO record : correctiveList) {
                     Correct correctRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(),
@@ -1472,7 +1472,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     private void processAgentEscalationForCaTaskPlanning (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
         List<CaTaskPlan> caTaskPlanList = caTaskPlanDAO.getCaTaskPlanList(agentInfo.getBusinessUnit());
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         agentLog.addAgentLogDetails(agentInfo, logId,
                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                 "Started Agent EscalationForCaTaskPlanning.",
@@ -1643,7 +1643,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         
         for(String chStatus : chStatusList){
             List<ProcessAgentEscalationChDTO> chIdentList = complaintHandlingDAO.getChIdentificationRecordsOfMaximumActionDate(chStatus, agentInfo.getBusinessUnit());
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             if (chIdentList != null && chIdentList.size() > 0) {
                 for (ProcessAgentEscalationChDTO record : chIdentList) {
                     ChIdentification chIdentRecord = complaintHandlingDAO.getChRecord(record.getChsn(), record.getBusinessUnit());
@@ -1782,7 +1782,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         for (String dmStatus : dmStatusList) {
             List<ProcessAgentEscalationDmDTO> dmDocumentList = dmDocumentDAO.getDmDocList(dmStatus,
                     agentInfo.getBusinessUnit());
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
 
             if (dmDocumentList != null && dmDocumentList.size() > 0) {
                 for (ProcessAgentEscalationDmDTO record : dmDocumentList) {
@@ -2201,7 +2201,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 logs);
 
         List<ApqRecord> apqRecordList = advProductQualityDAO.getApqRecordListForEscalation(agentInfo.getBusinessUnit());
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(agentInfo.getBusinessUnit());
 
@@ -2294,7 +2294,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 logs);
 
         List<ApqTaskPlan> taskPlanList = apqTaskPlanDAO.getApqTaskPlanListForEscalation(agentInfo.getBusinessUnit());
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<String> buList = new ArrayList<>();
         buList.add(agentInfo.getBusinessUnit());
 
@@ -2420,7 +2420,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 logs);
 
         List<FmeRecord> fmeRecordList = failureModeEffectsDAO.getFmeRecordListForEscalation(agentInfo.getBusinessUnit());
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(agentInfo.getBusinessUnit());
 
@@ -2514,7 +2514,7 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         List<FmeTaskPlanDTO> taskPlanList = fmeTaskPlanDAO.convertFmeTaskPlanDTOList(
                 fmeTaskPlanDAO.getFmeTaskPlanListForEscalation(agentInfo.getBusinessUnit()));
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<String> buList = new ArrayList<>();
         buList.add(agentInfo.getBusinessUnit());
 
@@ -2691,7 +2691,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         SupplierLetterDistributionRequestDTO supplierLetterDistributionRequestDTO = new SupplierLetterDistributionRequestDTO();
         try {
 
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             int month = DateUtils.getMonthFromDate(now);
             int year = DateUtils.getYearFromDate(now);
             supplierLetterDistributionRequestDTO.setMonth(String.valueOf(month));

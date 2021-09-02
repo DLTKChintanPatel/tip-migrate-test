@@ -1,5 +1,10 @@
-// LINT_TAG 5A2D79A151CAB50815EF7F663CF6A7CF581F937F7343BCE1334CC3D7178D1348
+// LINT_TAG 473F77425CFDC56DD52B20D285C136D00E31970A679635E248E9F9BA203F66FE
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -8,6 +13,8 @@ public class LoginIdSupplierAccessHistoryDTO {
     private String supplier;
     private String supplierName;
     private String siteCode;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String recordStatus;

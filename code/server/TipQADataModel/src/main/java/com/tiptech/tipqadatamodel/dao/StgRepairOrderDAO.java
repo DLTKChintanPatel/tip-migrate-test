@@ -78,7 +78,7 @@ public class StgRepairOrderDAO {
     }
      
     private void validateRepairOrder(StgRepairOrder repairOrder, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(repairOrder, logId, agentInfo, currentTime, logs);
         repairOrder.validateAllStringColumns(validationDto);
     }

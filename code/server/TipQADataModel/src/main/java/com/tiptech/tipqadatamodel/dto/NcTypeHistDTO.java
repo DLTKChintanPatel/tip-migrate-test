@@ -1,10 +1,11 @@
-// LINT_TAG BC33786921C0BD5E8FD596DD3EB35B585C9B28C86B7CBC6B651CEFA82F6080EE
+// LINT_TAG DFA2B232023F8B0D5D692508F89A83B81C113ABCDEDDB32214512B74A270BCC9
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -39,8 +40,8 @@ public class NcTypeHistDTO {
     private String dfltApprGrpWcl;
     private String typeSrRate;
     private String typeSpecTitle;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date revDate;
     private String whoModified;
     private String pnValidate;

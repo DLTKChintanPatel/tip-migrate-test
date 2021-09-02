@@ -1,3 +1,4 @@
+// LINT_TAG CF747DFD97267572C4FF5D0D68FDE493069A48894791BDF1D5CA5893217048AC
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -5,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -16,8 +18,8 @@ public class ContractLocationRelDTO extends BaseRequestDTO{
     private String contract;
     private String locateCode;
     private String locateCodeDesc;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String businessUnit;

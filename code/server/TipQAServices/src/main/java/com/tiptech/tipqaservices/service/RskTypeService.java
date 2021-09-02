@@ -1,4 +1,4 @@
-// LINT_TAG 2036C8406C789899B1CC0F50D2007A5024A5095533F1F71E07277F08B1E75D70
+// LINT_TAG A5D651555E998F7F3E6EF9B14FF9ACA833CAA9D0C20586176723186B9627E5C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRelProcessReportTypeDeleteRequestDTO;
@@ -124,6 +125,14 @@ public class RskTypeService {
         response.setRskTypeList(rskTypes);
         return response;
     }
+    
+    public RskTypeHistListResponseDTO getRskTypeHistList(RskTypeRequestDTO request) {
+        RskTypeHistListResponseDTO response = new RskTypeHistListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<RskTypeHist> rskTypeHistList = rskTypeDAO.getRskTypeHistList(request.getType(), businessUnitList);
+        response.setRskTypeHistList(rskTypeHistList);
+        return response;
+    }
 
     public RskTypeSaveOrUpdateResponseDTO saveOrUpdateRskType(RskTypeSaveOrUpdateRequestDTO request) {
         RskTypeSaveOrUpdateResponseDTO response = new RskTypeSaveOrUpdateResponseDTO();
@@ -153,7 +162,7 @@ public class RskTypeService {
             request.setIsNew(true);
         }
         BeanUtils.copyProperties(request.getRskType(), rskType);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         rskType.setDateModified(now);
         rskType.setWhoModified(userInfo.getLoginId());
         rskType.setTypeRev(rskType.getTypeRev() + 1);
@@ -217,7 +226,7 @@ public class RskTypeService {
             response.setMessage("RSK_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(userInfo.getLoginId());
         rskTypeDAO.saveOrUpdate(approvalRecord);
@@ -294,7 +303,7 @@ public class RskTypeService {
 
     public RskTypeRelProcessReportTypeSaveUpdateResponseDTO updateSaveRskTypeRelProcessReportRecord(RskTypeRelProcessReportTypeSaveUpdateRequestDTO request) {
         RskTypeRelProcessReportTypeSaveUpdateResponseDTO response = new RskTypeRelProcessReportTypeSaveUpdateResponseDTO();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         RskTypeRptTypeRel rskTypeRptTypeRel = request.getRskTypeRptTypeRel();
         String businessUnit = rskTypeRptTypeRel.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);

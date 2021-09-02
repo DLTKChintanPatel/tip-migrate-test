@@ -63,7 +63,7 @@ public class TmSurveyFreqMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getTmSurveyFreqList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, TmSurveyFreq> existingSurveyFreq = getExistingSurveyFreqMap(resultantMigrationDTO.getTmSurveyFreqList(), businessUnitList);
             for (TmSurveyFreq surveyFreq : resultantMigrationDTO.getTmSurveyFreqList()) {

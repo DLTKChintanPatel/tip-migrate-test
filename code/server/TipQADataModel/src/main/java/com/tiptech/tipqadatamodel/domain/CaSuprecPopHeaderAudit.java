@@ -1,4 +1,4 @@
-// LINT_TAG E3B6637A45DB278A2138B969EB13F967208AF359F0BCCBDD47585307C9C55183
+// LINT_TAG 6E80B21E518256836FF9A05D86928559868B11A18569C3A971F3CCB5E00E27D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -28,8 +31,8 @@ public class CaSuprecPopHeaderAudit extends DomainBase {
     private String businessUnit;
     private long revision;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private BigDecimal totalCostIncurred;
     private BigDecimal totalCostRecovered;

@@ -1,4 +1,4 @@
-// LINT_TAG F975EEC48C857395BD44C5F13C1D6DE61577BBCE0B13BAE8677E92CC878ED6A1
+// LINT_TAG 593B7EAAE755B39A464B17CC3A69A540D88327FCAE897A60F56557925288A3D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -27,8 +27,8 @@ public class ApqVoidDTO extends BaseRequestDTO {
     private String whoModified;
     private String businessUnit;
 
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
 
     public ApqVoidDTO() {

@@ -1,4 +1,4 @@
-// LINT_TAG C277F6BB02CD61CCB9D86AE68388797CB193889C7924760023D54CF164B8B9E9
+// LINT_TAG 52AFE6E88D84A3FC0ED0ABCED91873C5F5779E64CDCEDAC9E2FCA0FE2E7869A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.sql.Clob;
 import java.util.Date;
@@ -25,6 +30,8 @@ public class GDashboardChart extends DomainBase{
     private Long queryId;
     private String rStatus;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String internalDashboard;
     private String supplierDashboard;

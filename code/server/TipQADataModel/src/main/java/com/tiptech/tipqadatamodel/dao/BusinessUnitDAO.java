@@ -1,4 +1,4 @@
-// LINT_TAG ED291FD119296F9DA81E4E32F9A285C4336269C9926FDA6E25FBC6BEA5136EE1
+// LINT_TAG 26228383D8923A8021DC9AD8599140110D8BD68BE604164F5911A0940BD1FCE9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -267,7 +267,7 @@ public class BusinessUnitDAO extends BaseDAO {
         AcIds acIds = (AcIds) cr.uniqueResult();
         if (success) {
             acIds.setFailedLogins(0L);
-            acIds.setLastLoggedInDate(dateUtils.getCurrentDBDate());
+            acIds.setLastLoggedInDate(dateUtils.getCurrentUTCDate());
         } else {
             acIds.setFailedLogins(acIds.getFailedLogins() + 1);
         }
@@ -538,7 +538,7 @@ public class BusinessUnitDAO extends BaseDAO {
             }
         }
         this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
-        acIdsBum.setDateRevised(utilDAO.getDBCurrentDate(session));
+        acIdsBum.setDateRevised(utilDAO.getCurrentUTCDate());
         
         return acIdsBum;
     }

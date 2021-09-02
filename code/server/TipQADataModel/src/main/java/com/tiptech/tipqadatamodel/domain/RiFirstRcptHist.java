@@ -1,7 +1,12 @@
-// LINT_TAG E794AA11F3190654566407A31A1013E5A1859D641CDB5A14AF0C07E0C200F5D6
+// LINT_TAG A3FFE97AE7DD23F6606DE95DEF40F8CC39C85368596AABC646115EE9E15E9906
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -18,6 +23,8 @@ public class RiFirstRcptHist  extends DomainBase {
      private String manufacturer;
      private String businessUnit;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private long revision;
      private String useAsFirstRcpt;

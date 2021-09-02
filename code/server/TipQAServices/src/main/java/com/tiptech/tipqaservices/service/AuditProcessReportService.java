@@ -1,4 +1,4 @@
-// LINT_TAG 1103EBED9CA3629121ED3A8E828DAAB481FE291C05354204B19175E0DDCFD947
+// LINT_TAG 70947FC030464245DCA041771598890DFC583E813243FE5F663CC9A8F6DFA23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -83,6 +84,9 @@ public class AuditProcessReportService {
     @Autowired
     private ReportService reportService;
     
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
     public Map<String, String> getAuditProcessReportProperties(String filedir) throws FileNotFoundException, IOException{
         String contextPath = context.getRealPath("");
         logger.info("Language file path: "+contextPath + "WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport");
@@ -119,6 +123,7 @@ public class AuditProcessReportService {
         long start = System.currentTimeMillis();
         ReportResponseDTO response = new ReportResponseDTO();
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForAmRecord(amRecord);
         String webAppContextPath = context.getRealPath("");
         webAppContextPath = webAppContextPath + File.separator+"WEB-INF"+ File.separator+"reports"+File.separator+"amProcessReport"+File.separator + "amProcessReport.properties";
         Map<String,String> languageMap = getAuditProcessReportProperties(webAppContextPath);
@@ -275,7 +280,12 @@ public class AuditProcessReportService {
         requestForCriteria.setLockRecord(false);
         SavedCriteriaListResponseDTO responseForCriteria = new SavedCriteriaListResponseDTO();
         responseForCriteria = auditService.getCriteria(requestForCriteria);
+        timeZoneConvertService.convertTimeZoneForAmRecordAndDescriptionDTO(responseForCriteria.getAuditRecord());
+        timeZoneConvertService.convertTimeZoneForAmType(responseForCriteria.getAmType());
+        timeZoneConvertService.convertTimeZoneForCorrect(responseForCriteria.getCaRecordsList());
+
         for( CriteriaDetailsResponseDTO criteria: responseForCriteria.getCriteriaDetailsResponseListDTO()){
+            timeZoneConvertService.convertTimeZoneForAmResult(criteria.getAmResult());
             CriteriaDetailReportDTO criteriaDetailReportRow =  new CriteriaDetailReportDTO();
             if(criteria.getInstMtsn() != 0){
                 MemoRequestDTO memoRequest = new MemoRequestDTO();
@@ -414,38 +424,42 @@ public class AuditProcessReportService {
         response.add(criteriaDetailReport);
     }
     
-    private void fillProcessCodes(List<AmAuditToProcTabDTO> processCodeList, AmRecord amRecord){
+    private void fillProcessCodes(List<AmAuditToProcTabDTO> processCodeList, AmRecord amRecord) throws Exception {
         List<AmAuditToProcTabDTO> procCodeTabDataList = null;
         List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         procCodeTabDataList = auditService.loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
         for( AmAuditToProcTabDTO processCodeRecord : procCodeTabDataList){
+            timeZoneConvertService.convertTimeZoneForAmAuditToProcTabDTO(processCodeRecord);
             processCodeList.add(processCodeRecord);
         }
     }
     
-    private void fillCommodityCodes(List<AmAuditToCommCodeTabDTO> commodityCodeList, AmRecord amRecord){
+    private void fillCommodityCodes(List<AmAuditToCommCodeTabDTO> commodityCodeList, AmRecord amRecord) throws Exception {
         List<AmAuditToCommCodeTabDTO> commCodeTabDataList = null;
         List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         commCodeTabDataList = auditService.loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
         for( AmAuditToCommCodeTabDTO commCodeRecord : commCodeTabDataList){
+            timeZoneConvertService.convertTimeZoneForAmAuditToCommCodeTabDTO(commCodeRecord);
             commodityCodeList.add(commCodeRecord);
         }
     }
     
-    private void fillPartGroupList(List<AmAuditToPgrpTabDTO> partGroupList, AmRecord amRecord){
+    private void fillPartGroupList(List<AmAuditToPgrpTabDTO> partGroupList, AmRecord amRecord) throws Exception {
         List<AmAuditToPgrpTabDTO> pgrpTabDataList = null;
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         pgrpTabDataList = auditService.loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
         for( AmAuditToPgrpTabDTO partGroupRecord : pgrpTabDataList){
+            timeZoneConvertService.convertTimeZoneForAmAuditToPgrpTabDTO(partGroupRecord);
             partGroupList.add(partGroupRecord);
         }
     }
     
-    private void fillPartNumberList(List<AmAuditToPartNumTabDTO> partNumberList, AmRecord amRecord){
+    private void fillPartNumberList(List<AmAuditToPartNumTabDTO> partNumberList, AmRecord amRecord) throws Exception {
         List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
         List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         partNumTabDataList = auditService.loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
         for( AmAuditToPartNumTabDTO partNumberRecord : partNumTabDataList){
+            timeZoneConvertService.convertTimeZoneForAmAuditToPartNumTabDTO(partNumberRecord);
             partNumberList.add(partNumberRecord);
         }
     }

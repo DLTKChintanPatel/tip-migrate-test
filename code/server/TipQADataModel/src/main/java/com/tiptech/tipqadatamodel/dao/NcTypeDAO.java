@@ -655,7 +655,7 @@ public class NcTypeDAO extends BaseDAO {
         }
         BeanUtils.copyProperties(nctype, ncExt, propertiesToIgnore);
 
-        saveNcType.setRevDate(utilDAO.getDBCurrentDate(session));
+        saveNcType.setRevDate(utilDAO.getCurrentUTCDate());
         saveNcType.setTypeRev(typeRev + 1);
 
         if(isNew) {
@@ -1348,7 +1348,7 @@ public class NcTypeDAO extends BaseDAO {
             NcTypeHist hist = new NcTypeHist();
             PropertyHelper.copyProperties(ncType, hist);
             hist.setWhoModified(user);
-            hist.setRevDate(utilDAO.getDBCurrentDate(session));
+            hist.setRevDate(utilDAO.getCurrentUTCDate());
             hist.setTypeRev(ncType.getTypeRev() + 1);
             NcTypeExt ext = ncType.getNcTypeExt();
             if (ext != null) {

@@ -1,11 +1,11 @@
-// LINT_TAG 9FCEA42F46B32F962183C9F459118A744FE4F7350A302F141FE3AD6129EC5D71
+// LINT_TAG 32662C746772273CBA1BB49D542E386857D072604B6191E7855AE6A4CECB6125
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -18,8 +18,8 @@ public class GCategory extends DomainBase {
     private String businessUnit;
     private long GCategoryPk;
     private String revisedBy;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateRevised;
     private String appliesToCa;
     private String appliesToApq;

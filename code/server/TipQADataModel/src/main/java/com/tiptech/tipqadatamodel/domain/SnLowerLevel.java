@@ -1,7 +1,12 @@
-// LINT_TAG BC30C7A01538BAD83EEE594B5A73A69D279CF02D53C685A88C3B12A626C669DB
+// LINT_TAG AB9E6C23CAC565778DA045A7B3278BD475142FAAA8E7E5A1BFDA53A741A9A497
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -74,6 +79,8 @@ public class SnLowerLevel  extends DomainBase {
      private long componentId;
      private long componentRev;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String qaConfirmed;
      private Date dateQaConfirmed;

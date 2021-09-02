@@ -120,7 +120,7 @@ public class StgLocationCodesDAO {
     }
 
     private void validateLocationCode(StgLocationCodes locationCodes, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(locationCodes, logId, agentInfo, currentTime, logs);
         locationCodes.validateAllStringColumns(validationDto);
     }
