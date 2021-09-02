@@ -1,4 +1,4 @@
-// LINT_TAG 463872F2DC03010EDE668DCC58EB14D7D4F6BD124003C99B155EC98EE1BE5075
+// LINT_TAG E40D70721401661ED19108E20A3CDA4FCFC1F9B3EFCDB6A600FBE7107C48068D
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1896,7 +1896,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }, 100);
             }
         }
-        //getGridInstance(this.customDataCalcGridContainer + id).refresh();
     }
 
     machine(element) {
