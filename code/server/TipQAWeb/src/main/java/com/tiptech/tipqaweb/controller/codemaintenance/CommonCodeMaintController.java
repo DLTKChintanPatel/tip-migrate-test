@@ -1,4 +1,4 @@
-// LINT_TAG 27CFB6CB067C81A4DDFC19994FACCA6A9F8E4BFAE7EC22F0B1B5EFC7B2038942
+// LINT_TAG D8A3C224C9B1919FF818F4D3984AB66FCC881C1DC56882142880AE56E6E94A45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,10 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
@@ -1170,6 +1174,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ComplaintCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getChangePriorityList", method = RequestMethod.PUT)
+    public ChangePriorityListResponseDTO getChangePriorityList(@RequestBody ChangePriorityListRequestDTO request) {
+        ChangePriorityListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getChangePriorityList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangePriorityListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveChangePriority", method = RequestMethod.PUT)
+    public ChangePriorityUpdateResponseDTO updateSaveChangePriority(@RequestBody ChangePriorityUpdateRequestDTO request) {
+        ChangePriorityUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveChangePriority(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangePriorityUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

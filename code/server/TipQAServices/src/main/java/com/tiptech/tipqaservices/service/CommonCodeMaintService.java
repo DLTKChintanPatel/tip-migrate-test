@@ -1,4 +1,4 @@
-// LINT_TAG 388392E5547F0807EEE30B56BC5541C15CE80240DB40A73B3E25F6884615A5EE
+// LINT_TAG 80DE8A9845CBB3735A8A8E928CC7055CB8EA64D2DC8F076DBB9CBB5C1A65DA76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDllFormsDAO;
 import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
@@ -126,6 +127,7 @@ import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.CmChangePriority;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -266,6 +268,10 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
@@ -797,6 +803,9 @@ public class CommonCodeMaintService {
     private GComplaintCodeDAO gComplaintCodeDAO;
 
     @Autowired
+    private CmChangePriorityDAO cmChangePriorityDAO;
+
+    @Autowired
     private GFindingCodeDAO gFindingCodeDAO;
 
     @Autowired
@@ -1064,6 +1073,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CaTypeDAO caTypeDao;
+    
+    @Autowired
+    private UtilService utilService;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -1429,6 +1441,31 @@ public class CommonCodeMaintService {
             response.setComplaintRecord(gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits));
         }
 
+        return response;
+    }
+
+    public ChangePriorityListResponseDTO getChangePriorityList(ChangePriorityListRequestDTO request) {
+        ChangePriorityListResponseDTO response = new ChangePriorityListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setChangePriorityRecordList(cmChangePriorityDAO.getChangePrioritys(request.getChangePriority(), request.getChangePriorityDesc(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public ChangePriorityUpdateResponseDTO updateSaveChangePriority(ChangePriorityUpdateRequestDTO request) throws Exception {
+        ChangePriorityUpdateResponseDTO response = new ChangePriorityUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        CmChangePriority changePriority = cmChangePriorityDAO.getChangePriority(request.getChangePriorityRecord().getChangePriority(), businessUnits);
+        if(changePriority != null && request.isIsNew() == true) {
+            response.setMessage("DUPLICATE_CHANGE_PRIORITY");
+        } else {
+            request.getChangePriorityRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getChangePriorityRecord().setRevisedBy(utilService.getCurrentLoginId());
+            if (request.isIsNew()) {
+                request.getChangePriorityRecord().setRStatus("A");
+            }
+            cmChangePriorityDAO.updateSaveChangePriority(request.getChangePriorityRecord(), request.isIsNew());
+            response.setChangePriorityRecord(cmChangePriorityDAO.getChangePriority(request.getChangePriorityRecord().getChangePriority(), businessUnits));
+        }
         return response;
     }
 

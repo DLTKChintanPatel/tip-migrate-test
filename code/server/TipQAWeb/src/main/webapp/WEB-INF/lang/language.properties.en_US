@@ -10962,3 +10962,5 @@ CHANGE_MANAGEMENT_MODULE_SETUP = Change Management Module Setup
 GENERAL_CM_SETUP = General CM Setup
 ALLOW_CREATION_OF_CM_DOCUMENTS=Allow Creation of CM Documents
 CM_ACTION_PRIVILEGE_AFTER_DATA_IS_PROCESSED = CM Action Privilege After Data is Processed
+DUPLICATE_CHANGE_PRIORITY = A duplicate Active or Inactive Change Priority record exists. Please re-enter
+ENTER_CHANGE_PRIORITY = Please enter a Change Priority
