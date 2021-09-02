@@ -1702,7 +1702,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgBomLower.setTimeControlledItem("F");
         stgBomLower.setSoftwareRequired("F");
         stgBomLower.setItemType("F");
-        stgBomLower.setSoftwareType("F");
+        stgBomLower.setSoftwareType("N");
         stgBomLower.setAttachmentGrp(0);
         stgBomLower.generateDefaultValues(agentInfo);
     }
