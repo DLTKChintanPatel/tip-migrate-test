@@ -68,7 +68,7 @@ BEGIN
       
         BEGIN
             INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-            VALUES ('RSK', 1257, 69, 'RSK_APPR_GROUP', 'test');
+            VALUES ('RSK', 1257, 71, 'RSK_APPR_GROUP', 'test');
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 NULL;

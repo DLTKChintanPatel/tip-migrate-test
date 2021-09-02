@@ -47,7 +47,7 @@ Begin
 	  VALUES (1256, 'RESPONSIBLE_APPRO', 'FME_APPR_GROUP', 'text', 'FME_APPR.PRESP', 'F');
 	END;
 
-    select @cnt = count(1) from q_type_fields where q_type = 'APQ' and q_field_id = 1256
+    select @cnt = count(1) from q_type_fields where q_type = 'FME' and q_field_id = 1256
 	if @cnt < 1
 	BEGIN
 	  INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
@@ -61,11 +61,11 @@ Begin
 	  VALUES (1257, 'RESPONSIBLE_APPRO', 'RSK_APPR_GROUP', 'text', 'RSK_APPR.PRESP', 'F');
 	END;
 
-    select @cnt = count(1) from q_type_fields where q_type = 'APQ' and q_field_id = 1257
+    select @cnt = count(1) from q_type_fields where q_type = 'RSK' and q_field_id = 1257
 	if @cnt < 1
 	BEGIN
 	  INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-	  VALUES ('RSK', 1257, 69, 'RSK_APPR_GROUP', 'test');
+	  VALUES ('RSK', 1257, 71, 'RSK_APPR_GROUP', 'test');
 	END;
 
 
