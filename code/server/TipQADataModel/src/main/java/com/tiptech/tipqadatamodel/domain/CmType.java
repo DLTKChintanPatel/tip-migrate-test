@@ -34,6 +34,24 @@ public class CmType extends DomainBase {
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateModified;
 
+    private Long escNotifyNew;
+    private Long escOverdueNew;
+    private Long escNotifyWp;
+    private Long escOverdueWp;
+    private Long escNotifyWa;
+    private Long escOverdueWa;
+    private Long escNotifyWcl;
+    private Long escOverdueWcl;
+    // UI Configuration - Identification
+    private String forceCmSummary;
+    private String snValidate;
+    private String pnValidate;
+    private String contractValidate;
+    private String projectValidate;
+    private String poNumberValidate;
+    private String programValidate;
+    private String customerNumberValidate;
+
     // TODO: more fields are yet to be added
 
 
@@ -206,5 +224,133 @@ public class CmType extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public Long getEscNotifyNew() {
+        return escNotifyNew;
+    }
+
+    public void setEscNotifyNew(Long escNotifyNew) {
+        this.escNotifyNew = escNotifyNew;
+    }
+
+    public Long getEscOverdueNew() {
+        return escOverdueNew;
+    }
+
+    public void setEscOverdueNew(Long escOverdueNew) {
+        this.escOverdueNew = escOverdueNew;
+    }
+
+    public Long getEscNotifyWp() {
+        return escNotifyWp;
+    }
+
+    public void setEscNotifyWp(Long escNotifyWp) {
+        this.escNotifyWp = escNotifyWp;
+    }
+
+    public Long getEscOverdueWp() {
+        return escOverdueWp;
+    }
+
+    public void setEscOverdueWp(Long escOverdueWp) {
+        this.escOverdueWp = escOverdueWp;
+    }
+
+    public Long getEscNotifyWa() {
+        return escNotifyWa;
+    }
+
+    public void setEscNotifyWa(Long escNotifyWa) {
+        this.escNotifyWa = escNotifyWa;
+    }
+
+    public Long getEscOverdueWa() {
+        return escOverdueWa;
+    }
+
+    public void setEscOverdueWa(Long escOverdueWa) {
+        this.escOverdueWa = escOverdueWa;
+    }
+
+    public Long getEscNotifyWcl() {
+        return escNotifyWcl;
+    }
+
+    public void setEscNotifyWcl(Long escNotifyWcl) {
+        this.escNotifyWcl = escNotifyWcl;
+    }
+
+    public Long getEscOverdueWcl() {
+        return escOverdueWcl;
+    }
+
+    public void setEscOverdueWcl(Long escOverdueWcl) {
+        this.escOverdueWcl = escOverdueWcl;
+    }
+
+    public String getForceCmSummary() {
+        return forceCmSummary;
+    }
+
+    public void setForceCmSummary(String forceCmSummary) {
+        this.forceCmSummary = forceCmSummary;
+    }
+
+    public String getSnValidate() {
+        return snValidate;
+    }
+
+    public void setSnValidate(String snValidate) {
+        this.snValidate = snValidate;
+    }
+
+    public String getPnValidate() {
+        return pnValidate;
+    }
+
+    public void setPnValidate(String pnValidate) {
+        this.pnValidate = pnValidate;
+    }
+
+    public String getContractValidate() {
+        return contractValidate;
+    }
+
+    public void setContractValidate(String contractValidate) {
+        this.contractValidate = contractValidate;
+    }
+
+    public String getProjectValidate() {
+        return projectValidate;
+    }
+
+    public void setProjectValidate(String projectValidate) {
+        this.projectValidate = projectValidate;
+    }
+
+    public String getPoNumberValidate() {
+        return poNumberValidate;
+    }
+
+    public void setPoNumberValidate(String poNumberValidate) {
+        this.poNumberValidate = poNumberValidate;
+    }
+
+    public String getProgramValidate() {
+        return programValidate;
+    }
+
+    public void setProgramValidate(String programValidate) {
+        this.programValidate = programValidate;
+    }
+
+    public String getCustomerNumberValidate() {
+        return customerNumberValidate;
+    }
+
+    public void setCustomerNumberValidate(String customerNumberValidate) {
+        this.customerNumberValidate = customerNumberValidate;
     }
 }

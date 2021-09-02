@@ -1,11 +1,14 @@
-// LINT_TAG A26EA70360C01FB226717612AFFA5C14C036FFB9E938B997926C5D1AB052AEA4
+// LINT_TAG A032822A4620033C422CA29B4737728252D23E93D8238064CA89C17A398BF188
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
+import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -22,5 +25,19 @@ public class CmRecordDAO extends BaseDAO{
         PropertyHelper.copyProperties(cmRecord, cmRecordHist);
         objectsToBeSaved.add(cmRecordHist);
         return saveOrUpdateObjects(objectsToBeSaved);
+    }
+
+    public List<CmListResultDTO> getCmList(List<String> suppliers, String customer, String businessUnit,
+                                             List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions,
+                                             int limit, boolean showDetail) {
+        return getCmList(null, suppliers, customer, businessUnit, buList, cmTypes, qOptions, limit, 0,
+                null, showDetail);
+    }
+
+    public List<CmListResultDTO> getCmList(Session session, List<String> suppliers, String customer, String businessUnit,
+                                             List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions, int limit,
+                                             long cmsn, List<Long> cmsnList, boolean showDetail) {
+        List<CmListResultDTO> response = new ArrayList<>();
+        return response;
     }
 }
