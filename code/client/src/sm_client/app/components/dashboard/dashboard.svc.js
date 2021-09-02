@@ -1,4 +1,4 @@
-// LINT_TAG 2BA12191D308CFE54DBF2F948FFC46BA2BFC238C34FD7AD10F7FDC9E27CBA0C
+// LINT_TAG AF6215BD14445B43641655F6B6A04B09E39560BEF429D7848D46D5E5313D567E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -160,11 +160,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncCount',
-                "caption":      lang.NC_ABBR,
+                "dataField":    'ncAssignedCount',
+                "caption":      lang.NC_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.ncCount);
-                    if (options.data.ncCount > 0) {
+                    container.append(options.data.ncAssignedCount);
+                    if (options.data.ncAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -190,6 +190,49 @@ class DashboardService {
                                             "columnValue":    132,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.nonconformance.nclist';
+                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ncApprCount',
+                "caption":      lang.NC_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.ncApprCount);
+                    if (options.data.ncApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "NC"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    229,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    132,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    133,
+                                            "operationValue": "35"
                                         }
                                     ]
                                 };
@@ -248,11 +291,54 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'caCount',
-                "caption":      lang.CA_ABBR,
+                "dataField":    'caAssignedCount',
+                "caption":      lang.CA_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.caCount);
-                    if (options.data.caCount > 0) {
+                    container.append(options.data.caAssignedCount);
+                    if (options.data.caAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "CA"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    77,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    81,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    297,
+                                            "operationValue": "5"
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.correctiveaction.calist';
+                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'caApprCount',
+                "caption":      lang.CA_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.caApprCount);
+                    if (options.data.caApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -336,11 +422,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'chCount',
-                "caption":      lang.CH_ABBR,
+                "dataField":    'chAssignedCount',
+                "caption":      lang.CH_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.chCount);
-                    if (options.data.chCount > 0) {
+                    container.append(options.data.chAssignedCount);
+                    if (options.data.chAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -366,6 +452,49 @@ class DashboardService {
                                             "columnValue":    440,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.complainthandling.chlist';
+                                params.menuAccessMap = 'CHfrmChProcess502';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'chApprCount',
+                "caption":      lang.CH_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.chApprCount);
+                    if (options.data.chApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "CH"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    958,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    440,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    508,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -419,11 +548,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'dmCount',
-                "caption":      lang.DM_ABBR,
+                "dataField":    'dmAssignedCount',
+                "caption":      lang.DM_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.dmCount);
-                    if (options.data.dmCount > 0) {
+                    container.append(options.data.dmAssignedCount);
+                    if (options.data.dmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -444,6 +573,49 @@ class DashboardService {
                                             "columnValue":    424,
                                             "operationValue": "262",
                                             "criteriaValue":  [ "WE", "WA", "WR"  ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dmApprCount',
+                "caption":      lang.DM_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.dmApprCount);
+                    if (options.data.dmApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "DM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    422,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    424,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    425,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -525,11 +697,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'apqCount',
-                "caption":      lang.ADV_PRODUCT_QUALITY,
+                "dataField":    'apqAssignedCount',
+                "caption":      lang.APQ_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.apqCount);
-                    if (options.data.apqCount > 0) {
+                    container.append(options.data.apqAssignedCount);
+                    if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -557,6 +729,50 @@ class DashboardService {
                                         }
                                     ]
                                 };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.advproductquality.apqlist';
+                                params.menuAccessMap = 'APQfrmApqProcess1075';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+
+            {
+                "alignment":    'center',
+                "dataField":    'apqApprCount',
+                "caption":      lang.APQ_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.apqApprCount);
+                    if (options.data.apqApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "APQ"
+                                };
+                                // let cond = {
+                                //     "relation":   "AND",
+                                //     "conditions": [
+                                //         {
+                                //             "columnValue":    950,
+                                //             "operationValue": "31",
+                                //             "criteriaValue":  [ options.data.loginid ]
+                                //         },
+                                //         {
+                                //             "columnValue":    910,
+                                //             "operationValue": "20",
+                                //             "criteriaValue":  [ "VD" ]
+                                //         },
+                                //         {
+                                //             "columnValue":    910,
+                                //             "operationValue": "20",
+                                //             "criteriaValue":  [ "CLS" ]
+                                //         }
+                                //     ]
+                                // };
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
                                 params.menuAccessMap = 'APQfrmApqProcess1075';
@@ -658,11 +874,55 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncCount',
-                "caption":      lang.NC_ABBR,
+                "dataField":    'ncAssignedCount',
+                "caption":      lang.NC_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.ncCount);
-                    if (options.data.ncCount > 0) {
+                    container.append(options.data.ncAssignedCount);
+                    if (options.data.ncAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "NC"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    119,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    132,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    132,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.nonconformance.nclist';
+                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ncApprCount',
+                "caption":      lang.NC_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.ncApprCount);
+                    if (options.data.ncApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -745,11 +1005,55 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'caCount',
-                "caption":      lang.CA_ABBR,
+                "dataField":    'caAssignedCount',
+                "caption":      lang.CA_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.caCount);
-                    if (options.data.caCount > 0) {
+                    container.append(options.data.caAssignedCount);
+                    if (options.data.caAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "CA"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    144,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.correctiveaction.calist';
+                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'caApprCount',
+                "caption":      lang.CA_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.caApprCount);
+                    if (options.data.caApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -832,11 +1136,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'chCount',
-                "caption":      lang.CH_ABBR,
+                "dataField":    'chAssignedCount',
+                "caption":      lang.CH_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.chCount);
-                    if (options.data.chCount > 0) {
+                    container.append(options.data.chAssignedCount);
+                    if (options.data.chAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -861,6 +1165,50 @@ class DashboardService {
                                         {
                                             "columnValue":    508,
                                             "operationValue": "5"
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.complainthandling.chlist';
+                                params.menuAccessMap = 'CHfrmChProcess502';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'chApprCount',
+                "caption":      lang.CH_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.chApprCount);
+                    if (options.data.chApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "CH"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    652,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    440,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    440,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -914,11 +1262,50 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'dmCount',
-                "caption":      lang.DM_ABBR,
+                "dataField":    'dmAssignedCount',
+                "caption":      lang.DM_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.dmCount);
-                    if (options.data.dmCount > 0) {
+                    container.append(options.data.dmAssignedCount);
+                    if (options.data.dmAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "DM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    393,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    424,
+                                            "operationValue": "262",
+                                            "criteriaValue":  [ "WE", "WA", "WR"  ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dmApprCount',
+                "caption":      lang.DM_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.dmApprCount);
+                    if (options.data.dmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -1044,11 +1431,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'apqCount',
-                "caption":      lang.ADV_PRODUCT_QUALITY,
+                "dataField":    'apqAssignedCount',
+                "caption":      lang.APQ_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.apqCount);
-                    if (options.data.apqCount > 0) {
+                    container.append(options.data.apqAssignedCount);
+                    if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -1075,6 +1462,48 @@ class DashboardService {
                                             "criteriaValue":  [ "CLS" ]
                                         }
                                     ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.advproductquality.apqlist';
+                                params.menuAccessMap = 'APQfrmApqProcess1075';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'apqApprCount',
+                "caption":      lang.APQ_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.apqApprCount);
+                    if (options.data.apqApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "APQ"
+                                };
+                                let cond = {
+                                    "relation": "AND",
+                                    // "conditions": [
+                                    //     {
+                                    //         "columnValue":    422,
+                                    //         "operationValue": "1",
+                                    //         "criteriaValue":  [ options.data.approvalGroup ]
+                                    //     },
+                                    //     {
+                                    //         "columnValue":    424,
+                                    //         "operationValue": "1",
+                                    //         "criteriaValue":  [ "WA" ]
+                                    //     },
+                                    //     {
+                                    //         "columnValue":    425,
+                                    //         "operationValue": "5"
+                                    //     }
+                                    // ]
                                 };
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
@@ -1250,18 +1679,25 @@ class DashboardService {
     getColumnsForCountAssignedRecords() {
         let ara = [
             'amCount',
-            'caCount',
+            'caAssignedCount',
+            'caApprCount',
             'caTaskCount',
-            'chCount',
-            'dmCount',
+            'chAssignedCount',
+            'chApprCount',
+            'dmAssignedCount',
+            'dmApprCount',
             'ipCommCritCount',
             'ipCriteriaCount',
             'manufacturingPlanCount',
-            'ncCount',
+            'ncAssignedCount',
+            'ncApprCount',
             'ncTaskCount',
             'riCommCritCount',
             'riCriteriaCount',
-            'workOrderCount'
+            'workOrderCount',
+            'apqAssignedCount',
+            'apqApprCount',
+            'apqTaskCount'
         ];
         return ara;
     }
