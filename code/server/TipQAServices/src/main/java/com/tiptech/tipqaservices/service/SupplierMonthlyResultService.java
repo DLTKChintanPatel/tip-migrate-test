@@ -1,3 +1,4 @@
+// LINT_TAG 58AE9CC501A3F5C09A9DE4F60980E174A27D528389EFBF9C2898329BD6BAA04F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,9 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.SupplierMonthlyResult;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
@@ -16,6 +19,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import static java.util.Objects.isNull;
+
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -40,15 +45,23 @@ public class SupplierMonthlyResultService {
     BusinessUnitService businessUnitService;
     
     @Autowired
-    UserInfo userInfo;        
+    UserInfo userInfo;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     public SupplierMonthlyResultResponseDTO getMonthlyResults(SupplierMonthlyResultRequestDTO request) throws CloneNotSupportedException {
         SupplierMonthlyResultResponseDTO response = new SupplierMonthlyResultResponseDTO();
         
         List<String> businessUnitMBUList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
 
-        List<SupplierMonthlyResult> monthlyResultList = 
-                supplierRatingDAO.getMonthlyResults(request, businessUnitMBUList);
+        List<SupplierMonthlyResult> monthlyResultList = supplierRatingDAO.getMonthlyResults(request, businessUnitMBUList, maxplus);
                 
         if ("N".equals(request.getOrderBy())) {
             monthlyResultList.sort(Comparator.comparing(SupplierMonthlyResult::getSupplierName));
@@ -57,7 +70,12 @@ public class SupplierMonthlyResultService {
             monthlyResultList.sort(Comparator.comparing(SupplierMonthlyResult::getSupplier));
         }
         //monthlyResultList.sort(Comparator.comparing(SupplierMonthlyResult::("N".equals(request.getOrderBy()) ? getSupplierName : getSupplier)));
-                
+
+        if (monthlyResultList != null && max > 0 && monthlyResultList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            monthlyResultList.subList(max, monthlyResultList.size()).clear();
+        }
         response.setMonthlyResultList(monthlyResultList);
         
         if (!isNull(monthlyResultList) && !monthlyResultList.isEmpty()) {

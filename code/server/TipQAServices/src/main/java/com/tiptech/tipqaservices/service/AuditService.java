@@ -1,4 +1,4 @@
-// LINT_TAG 3E2915EF533E3EFF60F383978A14390ED3401C3A49CB029A02EE7A03865D1582
+// LINT_TAG 75E86EC2E2A3A227895E1213CDA8F9CEF05DC4161A36ACC5B3FD3DAB7628C02D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3661,7 +3661,9 @@ public class AuditService {
             response.getAmType().setAmTypeExt(amTypeExt);
         }
         
-        response.getAmType().getAmTypeExt().setAmType(null);
+        if ((response.getAmType() != null) && (response.getAmType().getAmTypeExt() != null) ) {
+            response.getAmType().getAmTypeExt().setAmType(null);
+        }
         return response;
     }
     

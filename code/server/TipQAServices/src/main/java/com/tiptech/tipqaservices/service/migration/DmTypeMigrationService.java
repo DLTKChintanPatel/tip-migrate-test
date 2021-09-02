@@ -1,4 +1,4 @@
-// LINT_TAG 2D26AA404102FE94139AFC06609C25C004B171FEB087FDD35378A797951C70E1
+// LINT_TAG 6C0A28D15C020ECF9E241B3259F8B7DE3D739687619A024FD59B9024B71EBB39
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -320,6 +320,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                 dmType.getRptHeader(), dmType.getRptHeader()));
         dmType.setCommentsMtsn(saveMemoHtml(businessUnit, dmTypeMigrationDTO.getDmTypeCommentText()));
         dmType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, dmType.getAttachmentGrp(), "DM", srcBusinessUnit, dmType.getBusinessUnit()));
+        dmType.setAutoAssignDocOwner(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), dmType.getAutoAssignDocOwner(), importTracker));
         dmTypeDAO.saveOrUpdateDmType(dmType);
         importTracker.logSaveSuccessful(recordType, getRecordDetails(dmType), operationType);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B3472B2E674077E311BF52E821109A69416E234F2CD6FE47A34DB810B740C42A
+// LINT_TAG DFD0C33954725CA2B7A522A62569522B74D01D16149FDD029F8BD0641D47F117
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GStandardDeviation;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
@@ -200,8 +201,8 @@ public class InspectionDAO extends BaseDAO {
     
     public void saveIpResult ( IpResult ipResult ) {
         Transaction tx = null;
-        
-        try (Session session = sessionFactory.openSession();) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
 
@@ -213,6 +214,10 @@ public class InspectionDAO extends BaseDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
     }
 
@@ -4170,5 +4175,17 @@ public class InspectionDAO extends BaseDAO {
             PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
             session.save(ipResultHist);
         }
+    }
+
+    public GStandardDeviation getStandardDeviation(String letter, String inspectLevel, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GStandardDeviation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("sampleCode", letter));
+        cr.add(Restrictions.eq("inspectionLevel", inspectLevel));
+        GStandardDeviation response = (GStandardDeviation)cr.uniqueResult();
+
+        return response;
     }
 }

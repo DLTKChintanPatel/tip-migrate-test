@@ -1,4 +1,4 @@
-// LINT_TAG F6609FB743E2BE1689D79B369F93915855665368D35EE02B19E32B461903BE4E
+// LINT_TAG 40FB7E79977101D332C5BC5E37CEE7126754017655D208C5F3A6E34AC3F68A68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -760,11 +760,6 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CA_CODE G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN CA_SUPREC_POP_HEADER SUPREC ON CORRECT.CASN = SUPREC.CASN AND CALINE_D.CA_LETTER = SUPREC.CA_LETTER AND SUPREC.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("WHERE (CORRECT.CA_TYPE IN (:caTypes)) \n");
-            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"CORRECT.CA_STATUS")  &&
-                 !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"CORRECT.CANUMBER =")
-            ) {
-                sql.append("AND (CORRECT.CA_STATUS <> 'VD') \n");
-            }
             sql.append("AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
             if (suppliers != null && !suppliers.isEmpty()){
                 sql.append("AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
@@ -775,7 +770,17 @@ public class CorrectiveActionDAO extends BaseDAO {
             
             for ( String crit : qOptions.getCriteria() ) {
                 if (crit.contains("CORRECT.CA_PN")) {
-                    crit = crit + "OR" + crit.replace("CORRECT.CA_PN","CA_ASSOCIATED_PARTS.PART_NUMBER");
+                    if(crit.contains(" AND ")) {
+                        String temp = "AND" + " ";
+                        crit = crit.replaceAll(temp, "");
+                        crit ="AND (" + crit + "OR" + crit.replace("CORRECT.CA_PN","CA_ASSOCIATED_PARTS.PART_NUMBER") + ")";
+                    } else if (crit.contains(" OR ")) {
+                        String temp1 = "OR" + " ";
+                        crit = crit.replaceAll(temp1, "");
+                        crit ="OR " + crit + "OR" + crit.replace("CORRECT.CA_PN","CA_ASSOCIATED_PARTS.PART_NUMBER") ;
+                    } else {
+                        crit = "(" + crit + "OR" + crit.replace("CORRECT.CA_PN","CA_ASSOCIATED_PARTS.PART_NUMBER") + ")";
+                    }
                 }
                 sql.append(crit);
                 if (!crit.isEmpty()) {
@@ -4426,7 +4431,8 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     public boolean saveOrUpdateCaTaskPlanTemplate(CaTaskPlanTemplateUpper caTaskPlanTemplateUpper) {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (caTaskPlanTemplateUpper.getTemplateUlsn() == 0) {
@@ -4446,13 +4452,16 @@ public class CorrectiveActionDAO extends BaseDAO {
                 session.saveOrUpdate(caTaskPlanTemplateLower);
             }
             tx.commit();
-            session.close();
         } catch (Throwable e) {
             if (tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

@@ -60,7 +60,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 //    private GSetupDAO gSetupDAO;
     
     @Transactional
-    public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList) {
+    public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList, int limit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select distinct RI.BUSINESS_UNIT, RI.PO_NUMBER, RI.PO_LINE, RI.PART_NUMBER, RI.PART_REVISION, ");
         sql.append("RI.SUPPLIER, RI.PO_LINE_STATUS, RI.INSP_REQUIRED, RI.PROCESS_DATE, RI.R_STATUS, ");
@@ -409,6 +409,10 @@ public class PurchasingDetailDAO extends BaseDAO {
 
         if (request.getDateMrpNeeded() != null) {
             query.setParameter("dateMrpNeeded", request.getDateMrpNeeded());
+        }
+
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
 
         List<Object[]> qryResponse = query.list();
@@ -956,7 +960,12 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n");
             sql.append(" RIC.MACHINE_DATA_DEVICE_ID, \n");
             sql.append(" RIC.MACHINE_DATA_TEST_NAME, \n");
-            sql.append(" RIC.CHAR_DIMENSION_PROPERTIES \n");
+            sql.append(" RIC.CHAR_DIMENSION_PROPERTIES, \n");
+            sql.append(" RIC.GDT_PRIMARY, \n");
+            sql.append(" RIC.GDT_DESCRIPTION, \n");
+            sql.append(" RIC.NEGATIVE_TOLERANCE, \n");
+            sql.append(" RIC.BILATERAL_TOLERANCE, \n");
+            sql.append(" RIC.POSITIVE_TOLERANCE \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT in (:businessUnits)) \n");
@@ -1129,7 +1138,12 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" COMM.MACHINE_CAPABLE, \n");
         sql.append(" COMM.MACHINE_DATA_RETRIEVAL_METHOD, \n");
         sql.append(" COMM.MACHINE_DATA_DEVICE_ID, \n");
-        sql.append(" COMM.MACHINE_DATA_TEST_NAME \n");
+        sql.append(" COMM.MACHINE_DATA_TEST_NAME, \n");
+        sql.append(" COMM.GDT_PRIMARY, \n");
+        sql.append(" COMM.GDT_DESCRIPTION, \n");
+        sql.append(" COMM.NEGATIVE_TOLERANCE, \n");
+        sql.append(" COMM.BILATERAL_TOLERANCE, \n");
+        sql.append(" COMM.POSITIVE_TOLERANCE \n");
         return sql;
     }
     

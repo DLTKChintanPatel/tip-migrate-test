@@ -1,10 +1,11 @@
-// LINT_TAG 5AE703B2C201BABE7C5AF0DDE5806169198EE4DDE020DB1193ACB46B95D5C310
+// LINT_TAG B077837C56296EA50CB79E3E6A2FAE5A85B49410F99D48612B02DDD576CAE436
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -15,6 +16,7 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -45,9 +47,12 @@ public class GStandardTextMigrationService extends BaseMigrationService {
     @Autowired
     AttachmentMigrationService attachmentMigrationService;
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> descriptions, List<String> businessUnitList) {
-        boolean success = true;
-        Set<String> filteredDescriptions = descriptions.stream().filter(description -> !exportTracker.getStandardTextDescriptionSet().contains(description)).collect(Collectors.toSet());
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType,
+                            Set<String> descriptions, List<String> businessUnitList) throws SQLException {
+        Set<String> filteredDescriptions = descriptions.stream().
+                filter(description -> !exportTracker.getStandardTextDescriptionSet().contains(description) && !StringHelper.isNullorEmpty(description)).
+                collect(Collectors.toSet());
+
         if (!filteredDescriptions.isEmpty()) {
             try {
                 exportTracker.getStandardTextDescriptionSet().addAll(filteredDescriptions);
@@ -75,10 +80,9 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDescriptions), ex);
-                success = false;
+                throw ex;
             }
         }
-        return success;
     }
 
     private Map<String, GStandardText> getExistingStandardTextMap(List<GStandardText> standardTextToExportList, List<String> businessUnitList) {

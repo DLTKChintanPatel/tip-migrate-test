@@ -3338,7 +3338,8 @@ public class ItemDAO extends BaseDAO {
     
     public void massUpdateItemMsater(List<GItemMaster> itemMasterList){
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(10000);
             
@@ -3352,6 +3353,10 @@ public class ItemDAO extends BaseDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
     }
     
@@ -3495,7 +3500,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req, List<String> businessUnitList){
+    public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req, List<String> businessUnitList, int limit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION, \n " +
@@ -3545,6 +3550,9 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("rStatus", "I");
         }else{
             query.setParameter("rStatus", "A");
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         List<Object[]> queryResult = query.list();

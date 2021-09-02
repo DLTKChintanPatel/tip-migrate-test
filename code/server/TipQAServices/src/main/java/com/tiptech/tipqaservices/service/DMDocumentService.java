@@ -1,4 +1,4 @@
-// LINT_TAG ED68AFAB8D248FF4DF4ECC60C3E9B4DAF151740F623E997CD1D194A6CB0793F
+// LINT_TAG CEE88EB3DD9065577ABDE08C49D905BDD3CE42E6DF0CF4AB39089E5DE54092C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -994,7 +994,7 @@ public class DMDocumentService {
         DmTypeToCatRel dmTypeToCatRels =null;
        
         for(DmTypeToCatRel dmTypeToCatRel:req.getDmTypeToCatRelList()){
-             dmTypeToCatRels = dmTypeDAO.getDmTypeToCatRel(req.getDmTypeCode(), dmTypeToCatRel.getDmCategory());
+             dmTypeToCatRels = dmTypeDAO.getDmTypeToCatRel(req.getDmTypeCode(), dmTypeToCatRel.getDmCategory(), req.getBusinessUnit());
             if (dmTypeToCatRels != null && dmTypeToCatRel.getDmTypeToCatRelPk() == 0) {
              response.setMessage("DUPLICATE_DMCATEGORY_CODE");
              return response;
@@ -1345,7 +1345,8 @@ public class DMDocumentService {
 
         Transaction tx = null;
         if (req.getDmChildDocsList() != null && !req.getDmChildDocsList().isEmpty()) {
-            try (Session session = sessionFactory.openSession()) {
+            Session session = sessionFactory.openSession();
+            try {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
 
@@ -1383,6 +1384,10 @@ public class DMDocumentService {
                 }
                 logger.error(e.getMessage());
                 throw (e);
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
             }
         }
 

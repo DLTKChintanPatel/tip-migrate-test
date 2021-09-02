@@ -1,10 +1,11 @@
-// LINT_TAG 2CC3BB49B7502FD406D8E57D86F6FA42EB30E80E07927A33D43DDFA54293A26
+// LINT_TAG DF6AAE8D259B815B5FA4F060C1155D40F51465A4B93CDDE4EBE3D9B73BFB91FC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> processCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredProcessCodes = processCodes.stream().filter(processCode -> !exportTracker.getProcessCodeSet().contains(processCode)).collect(Collectors.toSet());
+        Set<String> filteredProcessCodes = processCodes.stream().filter(processCode -> !exportTracker.getProcessCodeSet().contains(processCode) && !StringHelper.isNullorEmpty(processCode)).collect(Collectors.toSet());
         if (!filteredProcessCodes.isEmpty()) {
             try {
                 exportTracker.getProcessCodeSet().addAll(filteredProcessCodes);
@@ -55,7 +56,7 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredProcessCodes), ex);
-                success = false;
+                throw ex;
             }
         }
         return success;

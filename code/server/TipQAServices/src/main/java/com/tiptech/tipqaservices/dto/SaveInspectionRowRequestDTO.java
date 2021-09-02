@@ -1,4 +1,4 @@
-// LINT_TAG 3C49510D47249C9F645C5671327DE274878A0FA0A700B92E4300FE2AD075BE4D
+// LINT_TAG B3CA67404799AFAE662B9B3AF3CA0EC63391C3201034A94FB8E871EBDF6DA180
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -51,6 +51,10 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     // if the operation step related to inspection is last step and step is going to complete for this save
     // and Work order close verification failed then it will contains the failure message
     private String woCloseVerificationMsg;
+
+    private List<String> criterionFailedCritList;
+    private List<String> failedCritList;
+    private List<String> passedCritList;
 
     public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment, Date dateInsp, String country, String additionalChanges) {
         this.ipsn = ipsn;
@@ -392,5 +396,29 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
 
     public void setUpdatingOperation(boolean updatingOperation) {
         isUpdatingOperation = updatingOperation;
+    }
+
+    public List<String> getCriterionFailedCritList() {
+        return criterionFailedCritList;
+    }
+
+    public void setCriterionFailedCritList(List<String> criterionFailedCritList) {
+        this.criterionFailedCritList = criterionFailedCritList;
+    }
+
+    public List<String> getFailedCritList() {
+        return failedCritList;
+    }
+
+    public void setFailedCritList(List<String> failedCritList) {
+        this.failedCritList = failedCritList;
+    }
+
+    public List<String> getPassedCritList() {
+        return passedCritList;
+    }
+
+    public void setPassedCritList(List<String> passedCritList) {
+        this.passedCritList = passedCritList;
     }
 }

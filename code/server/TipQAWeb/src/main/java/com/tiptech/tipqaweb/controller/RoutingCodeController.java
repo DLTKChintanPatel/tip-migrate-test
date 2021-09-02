@@ -1,4 +1,4 @@
-// LINT_TAG 18FE63F3F025F64C0DB6AB30CBDA4C28271EEFEF19A12A248CF27D575CAEEF27
+// LINT_TAG F797B801A2812689335D8DF25E843CA7F39A3079CB9B2EF4E5D88CBA98ACF5F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
 import com.tiptech.tipqaservices.service.RoutingCodeService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,7 +52,8 @@ public class RoutingCodeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RoutingListResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

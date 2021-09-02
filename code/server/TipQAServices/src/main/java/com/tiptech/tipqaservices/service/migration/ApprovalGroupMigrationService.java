@@ -1,4 +1,4 @@
-// LINT_TAG 24FBE272DD551F4E6BC3EE7A8D71C6588E25FD317D10537AEAB1C2BDE79B8AB
+// LINT_TAG C909E274BB9404CB009BB1B6EF6E7420635F99248C93D99593E9FC83560BB4B7
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
@@ -48,7 +49,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                                       List<String> apprGrps, List<String> businessUnitList) {
         boolean isSuccess = true;
         Set<String> newApprGrps = apprGrps.stream()
-                .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item))
+                .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item) && !StringHelper.isNullorEmpty(item))
                 .collect(Collectors.toSet());
 
         if (!newApprGrps.isEmpty()) {
@@ -114,11 +115,13 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                                 collect(Collectors.toList());
 
                         for (GApprGroupsToLoginRel groupsToLoginRel : groupsToLoginRels) {
-                            groupsToLoginRel.setGApprGroupsToLoginRelPk(0);
-                            groupsToLoginRel.setDateModified(currentDate);
-                            groupsToLoginRel.setWhoModified(userInfo.getLoginId());
-                            groupsToLoginRel.setBusinessUnit(gApprGroups.getBusinessUnit());
-                            gApprGroupsToLoginRelDAO.saveOrUpdate(groupsToLoginRel);
+                            if (validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), groupsToLoginRel.getLoginid(), importTracker) != null) {
+                                groupsToLoginRel.setGApprGroupsToLoginRelPk(0);
+                                groupsToLoginRel.setDateModified(currentDate);
+                                groupsToLoginRel.setWhoModified(userInfo.getLoginId());
+                                groupsToLoginRel.setBusinessUnit(gApprGroups.getBusinessUnit());
+                                gApprGroupsToLoginRelDAO.saveOrUpdate(groupsToLoginRel);
+                            }
                         }
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                         importTracker.logSaveSuccessful(recordType, gApprGroups.getApprovalGroup(), operationType);

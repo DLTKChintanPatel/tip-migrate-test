@@ -1,4 +1,4 @@
-// LINT_TAG 56B45F60F2A8925ABD95C1E3691A3D07E1FCDD1C394AA2828861DC97151B650
+// LINT_TAG E48154429BB8007726D23D2D25D72EC861891B18E49411FF82A04112211F110F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -97,6 +97,16 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String faiResultTrace;
     private String charDimProperties;
     private String gdtPrimary;
+    private String gdtDescription;
+    private BigDecimal negativeTolerance;
+    private BigDecimal bilateralTolerance;
+    private BigDecimal positiveTolerance;
+    private String units2;
+    private BigDecimal kCriterion;
+    private BigDecimal fCriterion;
+    private BigDecimal kQualityIndex;
+    private BigDecimal fValue;
+    private String critIs100PctRequired;
 
     public long getIpNumResultPk() {
         return ipNumResultPk;
@@ -739,6 +749,86 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setGdtPrimary(String gdtPrimary) {
         this.gdtPrimary = gdtPrimary;
+    }
+
+    public String getGdtDescription() {
+        return gdtDescription;
+    }
+
+    public void setGdtDescription(String gdtDescription) {
+        this.gdtDescription = gdtDescription;
+    }
+
+    public BigDecimal getNegativeTolerance() {
+        return negativeTolerance;
+    }
+
+    public void setNegativeTolerance(BigDecimal negativeTolerance) {
+        this.negativeTolerance = negativeTolerance;
+    }
+
+    public BigDecimal getBilateralTolerance() {
+        return bilateralTolerance;
+    }
+
+    public void setBilateralTolerance(BigDecimal bilateralTolerance) {
+        this.bilateralTolerance = bilateralTolerance;
+    }
+
+    public BigDecimal getPositiveTolerance() {
+        return positiveTolerance;
+    }
+
+    public void setPositiveTolerance(BigDecimal positiveTolerance) {
+        this.positiveTolerance = positiveTolerance;
+    }
+
+    public String getUnits2() {
+        return units2;
+    }
+
+    public void setUnits2(String units2) {
+        this.units2 = units2;
+    }
+
+    public BigDecimal getkCriterion() {
+        return kCriterion;
+    }
+
+    public void setkCriterion(BigDecimal kCriterion) {
+        this.kCriterion = kCriterion;
+    }
+
+    public BigDecimal getfCriterion() {
+        return fCriterion;
+    }
+
+    public void setfCriterion(BigDecimal fCriterion) {
+        this.fCriterion = fCriterion;
+    }
+
+    public BigDecimal getkQualityIndex() {
+        return kQualityIndex;
+    }
+
+    public void setkQualityIndex(BigDecimal kQualityIndex) {
+        this.kQualityIndex = kQualityIndex;
+    }
+
+    public BigDecimal getfValue() {
+        return fValue;
+    }
+
+    public void setfValue(BigDecimal fValue) {
+        this.fValue = fValue;
+    }
+
+    public String getCritIs100PctRequired() {
+        return critIs100PctRequired;
+    }
+
+    public void setCritIs100PctRequired(String critIs100PctRequired) {
+        this.critIs100PctRequired = critIs100PctRequired;
     }
 
     @Override

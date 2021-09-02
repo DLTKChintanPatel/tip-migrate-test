@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -39,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
@@ -131,6 +133,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
@@ -346,6 +349,9 @@ public class WorkOrderService {
 
     @Autowired
     private CustomElementDAO customElementDao;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -678,7 +684,19 @@ public class WorkOrderService {
         String busUnit = req.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
         List<String> allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
-        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList, allowedApprovalGroupsList, req.isIgnoreWildCard());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList, allowedApprovalGroupsList, req.isIgnoreWildCard(), maxplus);
+        if (workOrderQueryResult != null && max > 0 && workOrderQueryResult.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            workOrderQueryResult.subList(max, workOrderQueryResult.size()).clear();
+        }
         response.setWorkOrderQueryResult(workOrderQueryResult);
         return response;
     }
@@ -1354,7 +1372,12 @@ public class WorkOrderService {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = true;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, null, true);
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int maxLimit = 0;
+        if (gSetup != null) {
+            maxLimit = (int) gSetup.getMaxRecordCount();
+        }
+        List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, null, true, maxLimit);
         for (WorkOrderQueryResult workOrder : workOrderTravelerReportList) {
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailList = workOrderDAO.getWorkOrderTravelerDetailRepor(workOrder.getWorkOrder(),
                     workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getRouteRev());
@@ -1463,8 +1486,12 @@ public class WorkOrderService {
         }
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-
-        List<WorkOrderQueryResult> woList = workOrderDAO.getWorkOrderQueryList(req, buList, null, true);
+        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int maxLimit = 0;
+        if (gSetup != null) {
+            maxLimit = (int) gSetup.getMaxRecordCount();
+        }
+        List<WorkOrderQueryResult> woList = workOrderDAO.getWorkOrderQueryList(req, buList, null, true, maxLimit);
 
         WorkOrderQueryResult wo = woList.get(0);
         List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(wo.getWorkOrder(), wo.getBusinessUnit());
@@ -2212,7 +2239,7 @@ public class WorkOrderService {
         routeListDTO.setBusinessUnit(gItemMaster.getBusinessUnit());
         routeListDTO.setrStatus("A");
         List<String> businessUnitList = businessUnitService.getBusinessUnitList( gItemMaster.getBusinessUnit());
-        List<RoutingListDTO> gRoutingList = routeCodeDAO.getRouteCodeQuery(routeListDTO, businessUnitList);
+        List<RoutingListDTO> gRoutingList = routeCodeDAO.getRouteCodeQuery(routeListDTO, businessUnitList, 0);
         return gRoutingList.isEmpty() ?  null : gRoutingList.get(0);
     }
 
@@ -2243,7 +2270,7 @@ public class WorkOrderService {
 
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if (!isNull(workOrderObj)) {
-            List<WoOpStepResultDTO> stepList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrderObj.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            List<WoOpStepResultDTO> stepList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrderObj.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev(), req.getLaunchExternalTypeList());
             if (stepList != null && !stepList.isEmpty()) {
                 for (WoOpStepResultDTO step : stepList) {
                     GWorkOrderOperationSteps newStep = new GWorkOrderOperationSteps();

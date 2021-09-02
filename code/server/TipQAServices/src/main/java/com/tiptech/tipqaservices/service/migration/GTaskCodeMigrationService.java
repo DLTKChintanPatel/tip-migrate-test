@@ -1,10 +1,11 @@
-// LINT_TAG 4B05F64572C93F4B97B7A227AA5FA7F09281976068C8FFADDD8AD0865231C4E1
+// LINT_TAG 759539490E23C770F797DA68F510BF2A971FA09C49609A342CDDBB2D79618D61
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -31,23 +32,23 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
     final String ImportExportKeyForList = "gTaskCodeList";
 
     @Autowired
-    private GTaskCodeDAO gTaskCodeDAO;
+    GTaskCodeDAO gTaskCodeDAO;
 
     @Autowired
-    private MemoService memoService;
+    MemoService memoService;
 
     @Autowired
-    private DateUtils dateUtils;
+    DateUtils dateUtils;
 
     @Autowired
-    private UserInfo userInfo;
+    UserInfo userInfo;
 
     @Autowired
     AttachmentMigrationService attachmentMigrationService;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> taskCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getTaskCodeSet().contains(taskCode)).collect(Collectors.toSet());
+        Set<String> filteredTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getTaskCodeSet().contains(taskCode) && !StringHelper.isNullorEmpty(taskCode)).collect(Collectors.toSet());
         if (!filteredTaskCodes.isEmpty()) {
             try {
                 List<GTaskCode> gTaskCodeList = gTaskCodeDAO.getGTaskCodeList(new ArrayList<>(filteredTaskCodes), businessUnitList, null);
@@ -121,7 +122,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, gTaskCode.getTaskCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
                 } else {
                     importTracker.logDuplicate(recordType, gTaskCode.getTaskCode());

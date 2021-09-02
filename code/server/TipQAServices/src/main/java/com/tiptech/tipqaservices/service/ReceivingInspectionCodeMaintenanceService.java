@@ -1,4 +1,4 @@
-// LINT_TAG 130556B994E9032C4563C79EF311D97D5AC8420E12C2C0BB8910B6BF6C4FAFCC
+// LINT_TAG C9AA25447DFFAB9CE6B540FA20467B6F0D65F76F1950FA85501214D40933FFD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1012,6 +1012,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 && "T".equals(req.getFaiComplete())
                 && req.getDateCompleted() == null) {
             req.setDateCompleted(utilDAO.getDBCurrentDate());
+            req.setCompletedBy(userInfo.getLoginId());
         }
 
         RiFirstArticle rec = new RiFirstArticle();
@@ -1098,6 +1099,12 @@ public class ReceivingInspectionCodeMaintenanceService {
                 && "T".equals(req.getFaiComplete())
                 && req.getDateCompleted() == null) {
             req.setDateCompleted(utilDAO.getDBCurrentDate());
+            req.setCompletedBy(userInfo.getLoginId());
+        }
+
+        if(!isNullorEmpty(req.getFaiComplete()) && "F".equals(req.getFaiComplete())) {
+            req.setDateCompleted(null);
+            req.setCompletedBy(null);
         }
 
         copyProperties( req, rec );

@@ -1,34 +1,60 @@
-// LINT_TAG 30EAB0242B418AE173D2B9859FC34E3F23863EBC8BDE052D8385EFA11A83C09F
+// LINT_TAG 50C0FE8B6ECDFA979E28AD46797463FA0621995001323852534CF87A9977A96A
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.ChCustomerType;
+import com.tiptech.tipqadatamodel.domain.ChEventLocation;
+import com.tiptech.tipqadatamodel.domain.ChProcessReport;
+import com.tiptech.tipqadatamodel.domain.ChProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
+import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
-import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
+import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
+import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
+import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
+import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
+import com.tiptech.tipqaservices.dto.GSetupDTO;
+import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +67,6 @@ public class ResultantMigrationDTO {
     private List<GCategory> gCategoryList = new ArrayList<>();
     private List<GCaCode> gCaCodeList = new ArrayList<>();
     private List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = new ArrayList<>();
-    private List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerList = new ArrayList<>();
     private List<GDefectLocation> gDefectLocationList = new ArrayList<>();
     private List<GApprGroups> apprGroupList = new ArrayList<>();
     private List<GApprGroupsToLoginRel> apprGroupsToLoginRelList = new ArrayList<>();
@@ -49,7 +74,7 @@ public class ResultantMigrationDTO {
     private List<DmProcessReport> dmProcessReportList = new ArrayList<>();
     private List<GDefectCodes> defectCodesList = new ArrayList<>();
     private List<GClassCode> classCodeList = new ArrayList<>();
-    private List<GAutoLevelMigrationDTO> gAutoLevelList = new ArrayList<>();
+    private List<GAutoLevel> gAutoLevelList = new ArrayList<>();
     private List<GSampleLevelMigrationDTO> gSampleLevelList = new ArrayList<>();
     private List<GAqlSampleMigrationDTO> gAqlSampleList = new ArrayList<>();
     private List<GSamplePlanMigrationDTO> gSamplePlanList = new ArrayList<>();
@@ -72,6 +97,40 @@ public class ResultantMigrationDTO {
     private List<GtTypeMigrationDTO> gtTypeList = new ArrayList<>();
     private List<CaTypeMigrationDTO> caTypeList = new ArrayList<>();
     private List<IpTypeMigrationDTO> ipTypeList = new ArrayList<>();
+    private List<SrValidStatus> supplierStatusList = new ArrayList<>();
+    private List<AmTypeMigrationDTO> amTypeList = new ArrayList<>();
+    private List<ChCustomerType> chCustomerTypeList = new ArrayList<>();
+    private List<ChEventLocation> chEventLocationList = new ArrayList<>();
+    private List<ChProcessReport> chProcessReportList = new ArrayList<>();
+    private List<ChProductGroup> chProductGroupList = new ArrayList<>();
+    private List<ChProductSubgroup> chProductSubgroupList = new ArrayList<>();
+    private List<GDispCodes> gDispCodesList = new ArrayList<>();
+    private List<GProgramCode> gProgramCodeList = new ArrayList<>();
+    private List<GLocationCodes> gLocationCodesList = new ArrayList<>();
+    private List<GStandardDisp> gStandardDispList = new ArrayList<>();
+    private List<NcProcessReport> ncProcessReportList = new ArrayList<>();
+    private List<FmeProcessReport> fmeProcessReportList = new ArrayList<>();
+    private List<NcTaskCode> ncTaskCodeList = new ArrayList<>();
+    private List<GInspSkillClass> skillClassList = new ArrayList<>();
+    private List<SkillLevelMigrationDTO> skillLevelList = new ArrayList<>();
+    private List<TmTrainingType> tmTrainingTypeList = new ArrayList<>();
+    private List<TmTrainingMethod> tmTrainingMethodList = new ArrayList<>();
+    private List<TmRoomSetup> tmRoomSetupList = new ArrayList<>();
+    private List<TmCourseTemplates> tmCourseTemplatesList = new ArrayList<>();
+    private List<TmSurveyFreq> tmSurveyFreqList = new ArrayList<>();
+    private List<ChTypeMigrationDTO> chTypeList = new ArrayList<>();
+    private List<GCountryCode> countryCodeList = new ArrayList<>();
+    private List<GManufacturerMigrationDTO> gManufacturerList = new ArrayList<>();
+    private List<NcTypeMigrationDTO> ncTypeList = new ArrayList<>();
+    private GSetupDTO acParameters;
+    private TmSetup tmParameters;
+    private SaveImSetupRequestDTO tcmParameters;
+    private List<FmeTypeMigrationDTO> fmeTypeList = new ArrayList<>();
+    private RiParameterMigrationDTO riParameters;
+    private List<SrCategoryMigrationDTO> srCategoryList = new ArrayList<>();
+    private IpSetupUpdateRequestDTO ipParameters;
+    private SnSetupDTO snSetup;
+    private SpcSetupDTO spcParameters;
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -127,14 +186,6 @@ public class ResultantMigrationDTO {
 
     public void setNcTaskPlanTemplateUpperList(List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList) {
         this.ncTaskPlanTemplateUpperList = ncTaskPlanTemplateUpperList;
-    }
-
-    public List<NcTaskPlanTemplateLower> getNcTaskPlanTemplateLowerList() {
-        return ncTaskPlanTemplateLowerList;
-    }
-
-    public void setNcTaskPlanTemplateLowerList(List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerList) {
-        this.ncTaskPlanTemplateLowerList = ncTaskPlanTemplateLowerList;
     }
 
     public List<GDefectLocation> getgDefectLocationList() {
@@ -193,11 +244,11 @@ public class ResultantMigrationDTO {
         this.classCodeList = classCodeList;
     }
 
-    public List<GAutoLevelMigrationDTO> getgAutoLevelList() {
+    public List<GAutoLevel> getgAutoLevelList() {
         return gAutoLevelList;
     }
 
-    public void setgAutoLevelList(List<GAutoLevelMigrationDTO> gAutoLevelList) {
+    public void setgAutoLevelList(List<GAutoLevel> gAutoLevelList) {
         this.gAutoLevelList = gAutoLevelList;
     }
 
@@ -375,5 +426,277 @@ public class ResultantMigrationDTO {
 
     public void setIpTypeList(List<IpTypeMigrationDTO> ipTypeList) {
         this.ipTypeList = ipTypeList;
+    }
+
+    public List<SrValidStatus> getSupplierStatusList() {
+        return supplierStatusList;
+    }
+
+    public void setSupplierStatusList(List<SrValidStatus> supplierStatusList) {
+        this.supplierStatusList = supplierStatusList;
+    }
+
+    public List<AmTypeMigrationDTO> getAmTypeList() {
+        return amTypeList;
+    }
+
+    public void setAmTypeList(List<AmTypeMigrationDTO> amTypeList) {
+        this.amTypeList = amTypeList;
+    }
+
+    public List<ChCustomerType> getChCustomerTypeList() {
+        return chCustomerTypeList;
+    }
+
+    public void setChCustomerTypeList(List<ChCustomerType> chCustomerTypeList) {
+        this.chCustomerTypeList = chCustomerTypeList;
+    }
+
+    public List<ChEventLocation> getChEventLocationList() {
+        return chEventLocationList;
+    }
+
+    public void setChEventLocationList(List<ChEventLocation> chEventLocationList) {
+        this.chEventLocationList = chEventLocationList;
+    }
+
+    public List<ChProcessReport> getChProcessReportList() {
+        return chProcessReportList;
+    }
+
+    public void setChProcessReportList(List<ChProcessReport> chProcessReportList) {
+        this.chProcessReportList = chProcessReportList;
+    }
+
+    public List<ChProductGroup> getChProductGroupList() {
+        return chProductGroupList;
+    }
+
+    public void setChProductGroupList(List<ChProductGroup> chProductGroupList) {
+        this.chProductGroupList = chProductGroupList;
+    }
+
+    public List<ChProductSubgroup> getChProductSubgroupList() {
+        return chProductSubgroupList;
+    }
+
+    public void setChProductSubgroupList(List<ChProductSubgroup> chProductSubgroupList) {
+        this.chProductSubgroupList = chProductSubgroupList;
+    }
+
+    public List<GDispCodes> getgDispCodesList() {
+        return gDispCodesList;
+    }
+
+    public void setgDispCodesList(List<GDispCodes> gDispCodesList) {
+        this.gDispCodesList = gDispCodesList;
+    }
+
+    public List<GProgramCode> getgProgramCodeList() {
+        return gProgramCodeList;
+    }
+
+    public void setgProgramCodeList(List<GProgramCode> gProgramCodeList) {
+        this.gProgramCodeList = gProgramCodeList;
+    }
+
+    public List<GLocationCodes> getgLocationCodesList() {
+        return gLocationCodesList;
+    }
+
+    public void setgLocationCodesList(List<GLocationCodes> gLocationCodesList) {
+        this.gLocationCodesList = gLocationCodesList;
+    }
+
+    public List<GStandardDisp> getgStandardDispList() {
+        return gStandardDispList;
+    }
+
+    public void setgStandardDispList(List<GStandardDisp> gStandardDispList) {
+        this.gStandardDispList = gStandardDispList;
+    }
+
+    public List<NcProcessReport> getNcProcessReportList() {
+        return ncProcessReportList;
+    }
+
+    public void setNcProcessReportList(List<NcProcessReport> ncProcessReportList) {
+        this.ncProcessReportList = ncProcessReportList;
+    }
+
+    public List<FmeProcessReport> getFmeProcessReportList() {
+        return fmeProcessReportList;
+    }
+
+    public void setFmeProcessReportList(List<FmeProcessReport> fmeProcessReportList) {
+        this.fmeProcessReportList = fmeProcessReportList;
+    }
+
+    public List<NcTaskCode> getNcTaskCodeList() {
+        return ncTaskCodeList;
+    }
+
+    public void setNcTaskCodeList(List<NcTaskCode> ncTaskCodeList) {
+        this.ncTaskCodeList = ncTaskCodeList;
+    }
+
+    public List<GInspSkillClass> getSkillClassList() {
+        return skillClassList;
+    }
+
+    public void setSkillClassList(List<GInspSkillClass> skillClassList) {
+        this.skillClassList = skillClassList;
+    }
+
+    public List<SkillLevelMigrationDTO> getSkillLevelList() {
+        return skillLevelList;
+    }
+
+    public void setSkillLevelList(List<SkillLevelMigrationDTO> skillLevelList) {
+        this.skillLevelList = skillLevelList;
+    }
+
+    public List<TmTrainingType> getTmTrainingTypeList() {
+        return tmTrainingTypeList;
+    }
+
+    public void setTmTrainingTypeList(List<TmTrainingType> tmTrainingTypeList) {
+        this.tmTrainingTypeList = tmTrainingTypeList;
+    }
+
+    public List<TmTrainingMethod> getTmTrainingMethodList() {
+        return tmTrainingMethodList;
+    }
+
+    public void setTmTrainingMethodList(List<TmTrainingMethod> tmTrainingMethodList) {
+        this.tmTrainingMethodList = tmTrainingMethodList;
+    }
+
+    public List<TmRoomSetup> getTmRoomSetupList() {
+        return tmRoomSetupList;
+    }
+
+    public void setTmRoomSetupList(List<TmRoomSetup> tmRoomSetupList) {
+        this.tmRoomSetupList = tmRoomSetupList;
+    }
+
+    public List<TmCourseTemplates> getTmCourseTemplatesList() {
+        return tmCourseTemplatesList;
+    }
+
+    public void setTmCourseTemplatesList(List<TmCourseTemplates> tmCourseTemplatesList) {
+        this.tmCourseTemplatesList = tmCourseTemplatesList;
+    }
+
+    public List<TmSurveyFreq> getTmSurveyFreqList() {
+        return tmSurveyFreqList;
+    }
+
+    public void setTmSurveyFreqList(List<TmSurveyFreq> tmSurveyFreqList) {
+        this.tmSurveyFreqList = tmSurveyFreqList;
+    }
+
+    public List<ChTypeMigrationDTO> getChTypeList() {
+        return chTypeList;
+    }
+
+    public void setChTypeList(List<ChTypeMigrationDTO> chTypeList) {
+        this.chTypeList = chTypeList;
+    }
+
+    public List<GCountryCode> getCountryCodeList() {
+        return countryCodeList;
+    }
+
+    public void setCountryCodeList(List<GCountryCode> countryCodeList) {
+        this.countryCodeList = countryCodeList;
+    }
+
+    public List<GManufacturerMigrationDTO> getgManufacturerList() {
+        return gManufacturerList;
+    }
+
+    public void setgManufacturerList(List<GManufacturerMigrationDTO> gManufacturerList) {
+        this.gManufacturerList = gManufacturerList;
+    }
+
+    public List<NcTypeMigrationDTO> getNcTypeList() {
+        return ncTypeList;
+    }
+
+    public void setNcTypeList(List<NcTypeMigrationDTO> ncTypeList) {
+        this.ncTypeList = ncTypeList;
+    }
+
+    public GSetupDTO getAcParameters() {
+        return acParameters;
+    }
+
+    public void setAcParameters(GSetupDTO acParameters) {
+        this.acParameters = acParameters;
+    }
+
+    public TmSetup getTmParameters() {
+        return tmParameters;
+    }
+
+    public void setTmParameters(TmSetup tmParameters) {
+        this.tmParameters = tmParameters;
+    }
+
+    public SaveImSetupRequestDTO getTcmParameters() {
+        return tcmParameters;
+    }
+
+    public void setTcmParameters(SaveImSetupRequestDTO tcmParameters) {
+        this.tcmParameters = tcmParameters;
+    }
+    
+    public List<FmeTypeMigrationDTO> getFmeTypeList() {
+        return fmeTypeList;
+    }
+
+    public void setFmeTypeList(List<FmeTypeMigrationDTO> fmeTypeList) {
+        this.fmeTypeList = fmeTypeList;
+    }
+
+    public RiParameterMigrationDTO getRiParameters() {
+        return riParameters;
+    }
+
+    public void setRiParameters(RiParameterMigrationDTO riParameters) {
+        this.riParameters = riParameters;
+    }
+    
+    public List<SrCategoryMigrationDTO> getSrCategoryList() {
+        return srCategoryList;
+    }
+
+    public void setSrCategoryList(List<SrCategoryMigrationDTO> srCategoryList) {
+        this.srCategoryList = srCategoryList;
+    }
+
+    public IpSetupUpdateRequestDTO getIpParameters() {
+        return ipParameters;
+    }
+
+    public void setIpParameters(IpSetupUpdateRequestDTO ipParameters) {
+        this.ipParameters = ipParameters;
+    }
+
+    public SnSetupDTO getSnSetup() {
+        return snSetup;
+    }
+
+    public void setSnSetup(SnSetupDTO snSetup) {
+        this.snSetup = snSetup;
+    }
+
+    public SpcSetupDTO getSpcParameters() {
+        return spcParameters;
+    }
+
+    public void setSpcParameters(SpcSetupDTO spcParameters) {
+        this.spcParameters = spcParameters;
     }
 }

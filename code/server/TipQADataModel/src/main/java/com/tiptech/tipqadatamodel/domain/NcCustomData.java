@@ -1,4 +1,4 @@
-// LINT_TAG 8F1DA860F56CBBD145E7CEA74E8146EF584DE9E21A9242052E8984E49A7734A
+// LINT_TAG 59318F822A81E3B8D09038930CB62469AE0C74E3E07A047CD35E1E08842AA71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ public class NcCustomData extends DomainBase {
     private long GUiElementsFk;
     private long elementId;
     private String businessUnit;
+    private Long docRevision;
 
     public NcCustomData() {
     }
@@ -234,4 +235,11 @@ public class NcCustomData extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public Long getDocRevision() {
+        return docRevision;
+    }
+
+    public void setDocRevision(Long docRevision) {
+        this.docRevision = docRevision;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 42D543A02D3D26647997D063C1E58B8DB4D705D156EDD3417B6AE65AA632F5AD
+// LINT_TAG 11955705BD137846AE94A44F6475872B91518403AB0D88F8D5F916292F1C2363
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -51,7 +51,8 @@ public class AttachmentMigrationService extends BaseMigrationService {
                 req.setrStatus("A");
                 List<AttachmentResponseDTO> attachmentList = attachmentsService.getAttachmentList(req);
                 exportTracker.getAttachmentSet().add(key);
-                String relativeDir = getRelativeDirForAttachment(attachmentGrp, moduleType, businessUnit);
+                String buString = "AC".equals(moduleType) ? MigrationEnums.BU_STRING.ALT_AC.getValue() : businessUnit;
+                String relativeDir = getRelativeDirForAttachment(attachmentGrp, moduleType, buString);
                 for (AttachmentResponseDTO attachment : attachmentList) {
                     MigrationAttachmentDTO migrationAttachmentDTO = new MigrationAttachmentDTO();
                     BeanUtils.copyProperties(attachment, migrationAttachmentDTO);
@@ -129,7 +130,10 @@ public class AttachmentMigrationService extends BaseMigrationService {
     }
 
     public long importAttachmentGrp(ImportTracker importTracker, long attachmentGrp, String moduleType, String srcBusinessUnit, String destinationBusinessUnit) {
-        String key = getKey(attachmentGrp, moduleType, srcBusinessUnit);
+        String dfltAcBuString = MigrationEnums.BU_STRING.DFLT_AC.getValue();
+        String buString = "AC".equals(moduleType) ? dfltAcBuString : srcBusinessUnit;
+
+        String key = getKey(attachmentGrp, moduleType, buString);
         long importedAttachmentGrp = 0;
         if (attachmentGrp > 0) {
             if (importTracker.getImportedAttachmentGrpMap().containsKey(key)) {
@@ -182,9 +186,10 @@ public class AttachmentMigrationService extends BaseMigrationService {
     }
 
     private byte[] getBytesForImportingFile(ImportTracker importTracker, MigrationAttachmentDTO attachment) throws Exception {
+        String buString = "AC".equals(attachment.getModuleType())? MigrationEnums.BU_STRING.ALT_AC.getValue() : attachment.getBusinessUnit();
         return FileUtils.getAllBytesOfFile(importTracker.getTemporaryExtractDirPath()
                 + File.separator
-                + getRelativeDirForAttachment(attachment.getAttachmentGrp(), attachment.getModuleType(), attachment.getBusinessUnit())
+                + getRelativeDirForAttachment(attachment.getAttachmentGrp(), attachment.getModuleType(), buString)
                 + File.separator
                 + getFilenameForAttachment(attachment)
         );

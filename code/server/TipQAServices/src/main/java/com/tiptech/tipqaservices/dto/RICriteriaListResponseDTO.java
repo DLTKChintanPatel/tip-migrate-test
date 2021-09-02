@@ -1,4 +1,4 @@
-// LINT_TAG 8B05DC62BE26132092A3FAA52000EF3DA591073BCF2ED035E337466E7601697B
+// LINT_TAG 5A47F8B711E22F5FC051A20E7FFFDCC847A38B1F1E6F45176BB3701F47D2663C
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -8,6 +8,10 @@ import java.util.List;
 public class RICriteriaListResponseDTO extends BaseDTO{
     private List<RICriteriaRecordDTO> riCriteriaRecords;
     private String sourceInspection;
+
+    private List<String> criterionFailedCritList;
+    private List<String> failedCritList;
+    private List<String> passedCritList;
 
     public RICriteriaListResponseDTO() {
     }
@@ -26,6 +30,30 @@ public class RICriteriaListResponseDTO extends BaseDTO{
 
     public void setSourceInspection(String sourceInspection) {
         this.sourceInspection = sourceInspection;
+    }
+
+    public List<String> getCriterionFailedCritList() {
+        return criterionFailedCritList;
+    }
+
+    public void setCriterionFailedCritList(List<String> criterionFailedCritList) {
+        this.criterionFailedCritList = criterionFailedCritList;
+    }
+
+    public List<String> getFailedCritList() {
+        return failedCritList;
+    }
+
+    public void setFailedCritList(List<String> failedCritList) {
+        this.failedCritList = failedCritList;
+    }
+
+    public List<String> getPassedCritList() {
+        return passedCritList;
+    }
+
+    public void setPassedCritList(List<String> passedCritList) {
+        this.passedCritList = passedCritList;
     }
 
     @Override

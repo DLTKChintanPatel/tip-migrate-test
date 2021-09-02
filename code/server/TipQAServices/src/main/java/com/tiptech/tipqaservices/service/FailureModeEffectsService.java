@@ -1,4 +1,4 @@
-// LINT_TAG F77497A36A543CD365543971C3A63D2CED3AAC8A6F6BD1BA92D3D438029051C8
+// LINT_TAG 2F9CF73D83D6874750A45115B7EB398148BCF486F8D0D3908DAB120AD5AEDFD6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -474,7 +474,17 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private boolean shouldUpdateEscalationFields(FmeRecord previousFmeRecord, FmeRecord updatedFmeRecord) {
-        return previousFmeRecord == null || dateEqual(previousFmeRecord.getDueDate(), updatedFmeRecord.getDueDate());
+        boolean shouldUpdateEscalation = false;
+        if (!isNull(previousFmeRecord)) {
+            if (!isNull(updatedFmeRecord)) {
+                shouldUpdateEscalation |= !isNull(previousFmeRecord.getDueDate())
+                        || !dateEqual(previousFmeRecord.getDueDate(), updatedFmeRecord.getDueDate());
+            }
+            shouldUpdateEscalation = shouldUpdateEscalation || !isNull(updatedFmeRecord.getNextEscDate());
+        } else {
+            shouldUpdateEscalation = !isNull(updatedFmeRecord.getDueDate()) && !isNullorEmpty(updatedFmeRecord.getFmeWhoResp());
+        }
+        return shouldUpdateEscalation;
     }
 
     private void updateActionHistory(Session session,FmeRecord fmeRecord, String businessUnit, String loginId,
@@ -833,7 +843,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
     public FmeListForEscResponseDTO getFmeListForEscFme(FmeListEscalationRequestDTO request) {
         FmeListForEscResponseDTO response = new FmeListForEscResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         if(request.getSelectedFMEType() == null || request.getSelectedFMEType().isEmpty()) {
             List<FmeType> types = fmeEscalationDAO.getFmeTypeListForBU(buList);
             List<String> typeList = new ArrayList<>();
@@ -947,7 +957,11 @@ public class FailureModeEffectsService extends BaseDAO {
 
     private List<String> getUnclosedCaList(Session session, List<FmeTaskPlan> fmeTaskPlanList, String businessUnit) {
         List<String> canumberList = fmeTaskPlanList.stream().map(item -> item.getCanumber()).collect(Collectors.toList());
-        return correctiveActionDAO.getUnclosedCaList(session, canumberList, businessUnit);
+        if (!canumberList.isEmpty()) {
+            return correctiveActionDAO.getUnclosedCaList(session, canumberList, businessUnit);
+        } else {
+            return new ArrayList<>();
+        }
     }
 
     @Transactional
@@ -967,10 +981,10 @@ public class FailureModeEffectsService extends BaseDAO {
         String nextStatus = getNextStatusForFme(fmeRecord.getFmeStatus());
         List<FmeTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
         List<FmeTaskPlan> fmeTaskPlanList = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(session, req.getBusinessUnit(), req.getFmesn());
+        List<String> canumberList = getUnclosedCaList(session, fmeTaskPlanList, req.getBusinessUnit());
         if(!isTaskPlansComplete(fmeTaskPlanList)) {
             response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
-        } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls())) {
-            List<String> canumberList = getUnclosedCaList(session, fmeTaskPlanList, req.getBusinessUnit());
+        } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls()) && !canumberList.isEmpty()) {
             response.setMessage(PropertyUtil.getString("THE_FME_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_FME_RECORD").replace("%1%", String.join(", ", canumberList)));
         } else {
             if ("WA".equals(nextStatus)) {

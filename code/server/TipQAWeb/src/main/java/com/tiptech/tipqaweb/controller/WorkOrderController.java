@@ -1,4 +1,4 @@
-// LINT_TAG FE53D328DBBF579339B06A9FC22485143FECFD3286637FEA00F99974AD8B2B41
+// LINT_TAG 46CCF3627E12E44E2C1A214F52B7F09523F8E9DC60DA3FA22CC1F521DBA69B4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,7 +241,8 @@ public class WorkOrderController {
             response = new WorkOrderQueryResponseDTO();
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(th.getMessage(), th);
-            response.setMessage(th.getMessage());
+            String message = StringUtils.isNotEmpty(th.getMessage()) ? th.getMessage() : th.getClass().getName();
+            response.setMessage(message);
         }
         return response;
     }

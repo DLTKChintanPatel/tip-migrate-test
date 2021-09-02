@@ -1,4 +1,4 @@
-// LINT_TAG C39D92371613BCA54C21D6E6462B7D0896B93E0F1BCDAF9702CEDCFA8610EE63
+// LINT_TAG F7A77FAD48760A6D187F2016324F55C30207DE7C36D6FFE5BB721317E2D78C0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,7 @@ import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
 import com.tiptech.tipqaservices.service.TrainingManagementReportService;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -100,7 +101,8 @@ public class TrainingManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new InspectionSkillLevelResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -153,7 +155,9 @@ public class TrainingManagementController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new TmClassListResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -248,7 +252,8 @@ public class TrainingManagementController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new PersonnelToSkillRelationQueryResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -509,7 +514,8 @@ public class TrainingManagementController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new TmPersonnelMasterQueryListResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 34871B096463087C328F4A0EEEEDE7FF0A4CC1BAA97C3D92DC58F275A5629470
+// LINT_TAG 61CA0D6B8635CB3D98554592762D9008A34AD6981BA34A67F24073B68DC9D57B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -618,7 +618,7 @@ public class GSerialAssignDAO extends BaseDAO {
     
     
     public InternalCustSerialNumRelQueryResultListResponseDTO getInternalCustSerialNumRelQueryResult(List<String> buList, String businessUnit, String operator, String internalSerialNumber, String assignRevision, String partNumber, String endUsePartModelNumber, 
-            String workOrder, String customerSerialNumber, String salesOrderNumber, Date dateOfOperationFrom, Date dateOfOperationTo, String assetIdentifier, String assetNumber, String project, String contract, Long contractLine, String customer, String lastOperation, String locationCode, String checkProjectAccess, String loginId){
+            String workOrder, String customerSerialNumber, String salesOrderNumber, Date dateOfOperationFrom, Date dateOfOperationTo, String assetIdentifier, String assetNumber, String project, String contract, Long contractLine, String customer, String lastOperation, String locationCode, String checkProjectAccess, String loginId, int limit) {
         InternalCustSerialNumRelQueryResultListResponseDTO response = new InternalCustSerialNumRelQueryResultListResponseDTO();
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "SELECT G_SERIAL_ASSIGN.*,\n" +
@@ -848,6 +848,9 @@ public class GSerialAssignDAO extends BaseDAO {
         }
         if(!isNullorEmpty(project)){
             query.setParameter("project", project);
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         List<Object[]> qlist = query.list();

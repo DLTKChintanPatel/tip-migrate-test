@@ -1,4 +1,4 @@
-// LINT_TAG A93F5360A103B384F36530C49A274458CC78805C9E14EF3779D915224DA8CD2B
+// LINT_TAG B570E5BB4471C28C772B92C2241D7307A359F9856F41CEF6A1DC5E428727C440
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
@@ -188,7 +188,8 @@ public class ConditionalFormatDAO extends BaseDAO {
     public boolean delete(String ownerId, String formatName, String moduleType) throws Throwable {
         Transaction tx = null;
         boolean result = true;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             Criteria cr = session.createCriteria(ConditionalFormat.class);
@@ -219,6 +220,10 @@ public class ConditionalFormatDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return result;
     }

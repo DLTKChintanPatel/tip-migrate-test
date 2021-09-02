@@ -1,4 +1,4 @@
-// LINT_TAG 12570D00963E44B9750A13696ABD522ED862F7F782BF26DF494B1D06EB2E94F0
+// LINT_TAG 6AB04A6EED1A92CB58D371EEC375840BCA9D5EB785CEF201215290B344FE8BD1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -282,6 +282,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         personnel.setMiddleInitial(personnelObject.get("Inits").asText());
         personnel.setLastname(personnelObject.get("Nachn").asText());
         personnel.setPhone(personnelObject.get("Telnr").asText());
+        personnel.setPhoneExtension(personnelObject.get("TelExtn").asText());
         personnel.setEmail(personnelObject.get("UsridLong").asText());
         personnel.setLoginidAlias(personnelObject.get("Usrid").asText());
         personnel.setTmAcRecord(isNullorEmpty(personnel.getLoginidAlias()) ? "T" : "B");
@@ -295,6 +296,9 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         personnel.setWorkShift(personnelObject.get("WorkshiftDesc").asText());
         personnel.setTmSupervisor(personnelObject.get("Spernr").asText());
         personnel.setPersonnelId(personnelObject.get("Pernr").asText());
+        personnel.setPersonnelTitle(personnelObject.get("PositionDesc").asText());
+
+        //personnel.setAcSupervisor(personnelObject.get("Spernr").asText()); SAP login id is 12 chars
         return personnel;
     }
 
@@ -319,6 +323,8 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         stgPersonnel.setReceiveSprEmail("F");
         stgPersonnel.setReceiveRiEmail("F");
         stgPersonnel.setReceiveGtEmail("F");
+        stgPersonnel.setReceiveFmeEmail("F");
+        stgPersonnel.setReceiveRskEmail("F");
         stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
         stgPersonnel.generateDefaultValues(agentInfo);
     }
@@ -2193,17 +2199,25 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgRepairOrder populateRepairOrderFromJSON(JsonNode hostRepairOrder, AgentInfoDTO agentInfo) {
         StgRepairOrder stgRepairOrder = new StgRepairOrder();
         stgRepairOrder.generateDefaultValues(agentInfo);
-        stgRepairOrder.setRepairNumber(hostRepairOrder.get("Aufnr").asText());
-        stgRepairOrder.setPartNumber(hostRepairOrder.get("Matnr").asText());
-        stgRepairOrder.setPartRevision(hostRepairOrder.get("Revlv").asText());
-        stgRepairOrder.setUnitOfMeasure(hostRepairOrder.get("Gmein").asText());
-        stgRepairOrder.setCustomerNumber(hostRepairOrder.get("Kunnr").asText());
-        stgRepairOrder.setSerialNumber(hostRepairOrder.get("Sernr").asText());
-        stgRepairOrder.setProblemDescription(hostRepairOrder.get("Ktext").asText());
+        stgRepairOrder.setRepairNumber(hostRepairOrder.get("Aufnr").asText().trim());
+        stgRepairOrder.setPartNumber(hostRepairOrder.get("Matnr").asText().trim());
+        stgRepairOrder.setPartRevision(hostRepairOrder.get("Revlv").asText().trim());
+        stgRepairOrder.setUnitOfMeasure(hostRepairOrder.get("Gmein").asText().trim());
+        stgRepairOrder.setCustomerNumber(hostRepairOrder.get("Kunnr").asText().trim());
+        stgRepairOrder.setSerialNumber(hostRepairOrder.get("Sernr").asText().trim());
+        stgRepairOrder.setProblemDescription(hostRepairOrder.get("Ktext").asText().trim());
         stgRepairOrder.setDateCreated(parseDateFromJSON(hostRepairOrder.get("Erdat").asText()));
+        stgRepairOrder.setPromiseDate(parseDateFromJSON(hostRepairOrder.get("Gltrs").asText()));
+        stgRepairOrder.setResolveByDate(parseDateFromJSON(hostRepairOrder.get("Gltrp").asText()));
+        stgRepairOrder.setDateClosed(parseDateFromJSON(hostRepairOrder.get("Getri").asText()));
         stgRepairOrder.setQuantity(getJsonNodeAsBigDecimal(hostRepairOrder.get("Gamng")));
-        stgRepairOrder.setWorkOrder(hostRepairOrder.get("Refnr").asText());
+        stgRepairOrder.setWorkOrder(hostRepairOrder.get("Refnr").asText().trim());
         stgRepairOrder.setHostLastModifiedDate(new Date(hostRepairOrder.get("hostLastModifiedDate").asLong()));
+
+        /**
+         *  stgRepairOrder.setRequestType(hostRepairOrder.get("XYZ").asText().trim());
+         *  stgRepairOrder.setServiceRequestNumber(hostRepairOrder.get("ZYX").asText().trim());
+         */
         return stgRepairOrder;
     }
 

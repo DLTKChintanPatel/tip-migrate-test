@@ -1,4 +1,4 @@
-// LINT_TAG EF3B2295374B14869D2C0AD7E70C910F64358592425FBE8E29BBD6F74E211847
+// LINT_TAG 4391A6BE61AD305A8913956644E8D0ED4525EBE3F97CF2FE1300D8F9C795EEEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -427,6 +429,9 @@ public class GageAndToolService {
 
     @Autowired
     private QueryDAO queryDAO;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     private void fillInStati() {
         if (inStati.size() == 0) {
@@ -876,6 +881,12 @@ public class GageAndToolService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
 
         Map<String, QueryOptionsDTO> optMap = splitHandling(qOptions);
 
@@ -887,7 +898,7 @@ public class GageAndToolService {
             Map.Entry pair = (Map.Entry)it.next();
             if("C".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtCustTrans(buList, qOpt, sb.toString());
+                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtCustTrans(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
             }
             if("E".equals(pair.getKey())) {
@@ -897,24 +908,31 @@ public class GageAndToolService {
                 String cond = projectAccess.createProjectSQL("GT_TOOL_USE.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
                 qOpt.getCriteria().add(cond);
                 
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtToolUse(buList, qOpt, sb.toString());
+                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtToolUse(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
             }
             if("S".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtVendUse(buList, qOpt, sb.toString());
+                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtVendUse(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
             }
             if("T".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtTransUse(buList, qOpt, sb.toString());
+                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtTransUse(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
             }
+        }
+        if (!interim.isEmpty() && max > 0 && interim.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
         }
         // The query result list now holds data from all transaction tables. This means if a query field is absent on a table,
         // we get all records that matches the current business unit and other join conditions.
         // Post processing based on the query field is required in such cases to properly show the query result.
         List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(interim, qOptions);
+        if (max > 0 && postProcssedResult.size() > max) {
+            postProcssedResult.subList(max, postProcssedResult.size()).clear();
+        }
         response.setRecords(postProcssedResult);
 
         return response;
@@ -2867,7 +2885,18 @@ public class GageAndToolService {
     
     public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(GageRRAnalysisQueryRequestDTO request){
         GageRRAnalysisQueryResonseDTO response = null;
-        response =  gtRrHeaderDAO.getGageRRAnalysisQueryResult(request.getBusinessUnit(), request.getSession(), request.getCustomer(), request.getPartNumber(), request.getNominal() , request.getTolerancePlus(), request.getToleranceMinus(), request.getGageNumber(), request.getDateStartedFrom(), request.getDateStartedTo(), request.getPerformedBy(), request.getToolFamily());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        response =  gtRrHeaderDAO.getGageRRAnalysisQueryResult(request.getBusinessUnit(), request.getSession(), request.getCustomer(), request.getPartNumber(), request.getNominal() , request.getTolerancePlus(), request.getToleranceMinus(), request.getGageNumber(), request.getDateStartedFrom(), request.getDateStartedTo(), request.getPerformedBy(), request.getToolFamily(), maxplus);
+        if (response != null && response.getGageRRAnalysisList() != null && max > 0 && response.getGageRRAnalysisList().size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            response.getGageRRAnalysisList().subList(max, response.getGageRRAnalysisList().size()).clear();
+        }
         return response;
     }
     

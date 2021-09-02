@@ -1,9 +1,10 @@
-// LINT_TAG 6438005314625B00666785F2292479E60B19F6CC50AE2F4B8AB43CB0ABE7CA76
+// LINT_TAG 1C5D2D098F954FD374A6A47681BD7C7948A835968B56784B76F0699B6B6AF62E
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,14 +41,14 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> reportTypes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getApqProcessReportSet().contains(reportType)).collect(Collectors.toSet());
+        Set<String> filteredReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getApqProcessReportSet().contains(reportType) && !StringHelper.isNullorEmpty(reportType)).collect(Collectors.toSet());
         if (!filteredReportTypes.isEmpty()) {
             try {
                 List<ApqProcessReport> apqProcessReportList = apqProcessReportDAO.getApqProcessReportListByReportTypes(new ArrayList<>(filteredReportTypes), businessUnitList);
-                resultantMigrationDTO.getApqProcessReportList().addAll(apqProcessReportList);
                 exportTracker.getApqProcessReportSet().addAll(filteredReportTypes);
                 for (ApqProcessReport apqProcessReport : apqProcessReportList) {
                     getAndSetAllMemoTexts(apqProcessReport);
+                    resultantMigrationDTO.getApqProcessReportList().add(apqProcessReport);
                     filteredReportTypes.remove(apqProcessReport.getApqRptType());
                     exportTracker.logExportSuccess(recordType, apqProcessReport.getApqRptType());
                 }
@@ -56,7 +57,7 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", filteredReportTypes), ex);
-                success = false;
+                throw ex;
             }
         }
         return success;
@@ -81,7 +82,7 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
 
     private void saveOrUpdateApqProcessReport(ApqProcessReport apqProcessReport,
                                               ImportTracker.OPERATION_TYPE operationType,
-                                              Map<String, ApqProcessReport> existingReportMap) throws IOException, IOException {
+                                              Map<String, ApqProcessReport> existingReportMap) throws IOException {
 
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             ApqProcessReport previousRecord = existingReportMap.get(apqProcessReport.getApqRptType());
@@ -140,7 +141,6 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
                     }
                 } else {
                     importTracker.logDuplicate(recordType, apqProcessReport.getApqRptType());
-                    recordAndStatus.setRecord(existingReportMap.get(apqProcessReport.getApqRptType()));
                     recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
             }
