@@ -1,4 +1,4 @@
-// LINT_TAG 27ECF75FBD768462955C9E9200E9F281A73EDD795C1395C68DE8BC1616091FAE
+// LINT_TAG CF9CB809435B9AF0D8BB2BAC1163904404ABC5B7CCF0B6E8E0B0A58A1F275989
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -532,7 +532,7 @@ public class NonconformanceListService {
     private void addShowTraceJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_CREATE TNSC ")) {
-            String join = "INNER JOIN NC_SERIAL_CREATE TNSC ON TNSC.NCSN = NONCONFORM.NCSN  AND TNSC.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND TNSC.NC_LETTER = NCLINE.NC_LETTER";
+            String join = "LEFT JOIN NC_SERIAL_CREATE TNSC ON TNSC.NCSN = NONCONFORM.NCSN  AND TNSC.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND TNSC.NC_LETTER = NCLINE.NC_LETTER";
             joins.add(join);
         }
         if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_MASTER ")) {
