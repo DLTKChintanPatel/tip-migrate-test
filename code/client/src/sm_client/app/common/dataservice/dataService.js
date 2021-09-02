@@ -214,6 +214,10 @@ class DataService {
         return this.doPut('getCurrentDBDate', {});
     }
 
+    getAllTimeZoneList() {
+        return this.doPut('getAllTimeZoneList', {});
+    }
+
     initStartMs() {
         this.startMs = new Date().getTime();
     }
