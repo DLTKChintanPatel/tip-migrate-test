@@ -1,11 +1,12 @@
-// LINT_TAG 98B6DAFCC596F392E076C84B32EE728123894C3050F9FBD6FE948E7E51284C0A
+// LINT_TAG FCC3C924EC47A332AEE52803842814EEED4779BD8D8630C4CC2E8E219B9A4814
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -25,8 +26,8 @@ public class AmCommToCrit  extends DomainBase {
      private String origBusinessUnit;
      private String critDesc;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String rStatus;
 

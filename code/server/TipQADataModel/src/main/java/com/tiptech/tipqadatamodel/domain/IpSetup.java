@@ -1,12 +1,13 @@
-// LINT_TAG EE67FB7EED8F19062F89295B0B6427DD85074F69C36A3E620F3DEA7600A088DB
+// LINT_TAG 7E043C2C122EA4E2E2BDC615E32713A2629BC3146EE0DDFFA968F1E8F9B92943
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -20,8 +21,8 @@ public class IpSetup  extends DomainBase {
      private long ipsetupSn;
      private String skipactive;
      private String ignorePartRev;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private String dfltKeyValue;
@@ -44,8 +45,8 @@ public class IpSetup  extends DomainBase {
      private Long ipScrapDays;
      private String ipDfltInspLevel;
      private String ipInitAutoLevel;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date autoSampRunDate;
      private String z14StopSampling;
      private int z14NumStopSamp;

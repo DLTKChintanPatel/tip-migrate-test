@@ -1,10 +1,11 @@
-// LINT_TAG 66BC6D4637A87CA8F8B5075C39AFAA9CE4A6B360F7FF434C7D875F01AD2D6838
+// LINT_TAG 442580B782E43D15A2845945B3B3CC1A7AB97993DFE133807A3B02A8E9DC8DD4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.Cpwwsgenericimport;
 import com.tiptech.tipqaservices.deltek.cpwwsgenericmoduleservice.CpwwsgenericimportResponse;
@@ -202,14 +203,14 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         return xml;
     }
 
-    public CpwwsgenericmoduleServiceClientBaseResponseDTO updateManufacturing(GHostTrans manufacturingRecord, AgentInfoDTO agentInfo) throws SQLException {
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO updateManufacturing(GHostTrans manufacturingRecord, AgentInfoDTO agentInfo, String interfaceTimeZoneId) throws SQLException {
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
 
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         request.setSystemName(deltekOptions.deltekSystem);
         request.setCompanyId(manufacturingRecord.getHostOrganization());
-        request.setDocument(processXMLStringForDocumentOfManufacturingInsert(manufacturingRecord));
+        request.setDocument(processXMLStringForDocumentOfManufacturingInsert(manufacturingRecord, interfaceTimeZoneId));
 
         log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
         CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
@@ -224,7 +225,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         return response;
     }
 
-    private String processXMLStringForDocumentOfManufacturingInsert(GHostTrans manufacturingRecord) throws SQLException {
+    private String processXMLStringForDocumentOfManufacturingInsert(GHostTrans manufacturingRecord, String interfaceTimeZoneId) throws SQLException {
         String xml = "<tipqapcmcomp2 xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcmcomp2\""
                     + " xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">"
                     + "   <PCMSFR_MOROUTLNCOMPL_HDR tranType=\"INSERT\">"
@@ -255,12 +256,12 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         xml = xml.replaceAll("%MO_OPER_STEP_NO%", stepOrderSub == null ? "0" : String.valueOf(stepOrderSub));
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
 
         String transDate = sdf.format(currentDate);
         xml = xml.replaceAll("%TRANS_DT_VAL%", transDate);
         if (operationStatus != null && operationStatus.equals("C")) {
-            Date compDate = manufacturingRecord.getDateCompleted();
+            Date compDate =dateUtils.convertTimeZone(manufacturingRecord.getDateCompleted(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
             if (compDate == null) {
                 compDate = currentDate;
             }
@@ -275,13 +276,14 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         return xml;
     }
     
-    public CpwwsgenericmoduleServiceClientBaseResponseDTO insertOperationInspection(GHostTrans operationInsp, AgentInfoDTO agentInfo) throws SQLException {
+    public CpwwsgenericmoduleServiceClientBaseResponseDTO insertOperationInspection(GHostTrans operationInsp, AgentInfoDTO agentInfo,
+                                                                                    String interfaceTimeZoneId) throws SQLException {
         CpwwsgenericmoduleServiceClientBaseResponseDTO response =  new CpwwsgenericmoduleServiceClientBaseResponseDTO();
         Cpwwsgenericimport request = new Cpwwsgenericimport();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         request.setCompanyId(operationInsp.getHostOrganization());
         request.setSystemName(deltekOptions.deltekSystem);
-        request.setDocument(processXMLStringForDocumentOfOperationInspectionInsert(operationInsp));
+        request.setDocument(processXMLStringForDocumentOfOperationInspectionInsert(operationInsp, interfaceTimeZoneId));
         log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
         CpwwsgenericimportResponse soapResponse = (CpwwsgenericimportResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
@@ -295,7 +297,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         return response;
     }
 
-    private String processXMLStringForDocumentOfOperationInspectionInsert(GHostTrans operationInsp) throws SQLException {
+    private String processXMLStringForDocumentOfOperationInspectionInsert(GHostTrans operationInsp, String interfaceTimeZoneId) throws SQLException {
         String xml = "<tipqapcminsp2 xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcminsp2\">"
                 + "<PCMSFR_MOROUTLNINSP_HDR tranType=\"INSERT\">"
                 + "    <MO_ID>%QA_ORDER_NUMBER%</MO_ID>"
@@ -324,7 +326,7 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
         String personnelId = operationInsp.getPersonnelId();
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.S");
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
         String inspDate = sdf.format(currentDate);
 
         xml = xml.replaceAll("%QA_ORDER_NUMBER%", qaOrderNumber);

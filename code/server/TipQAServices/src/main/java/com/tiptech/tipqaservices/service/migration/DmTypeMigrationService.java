@@ -314,7 +314,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
             ext.setNotiTempltReassigned(validateNotificationTemplate(ext.getNotiTempltReassigned(), importTracker));
             ext.setNotiTempltWarnUser(validateNotificationTemplate(ext.getNotiTempltWarnUser(), importTracker));
         }
-        dmType.setRevisionDate(dateUtils.getCurrentDBDate());
+        dmType.setRevisionDate(dateUtils.getCurrentUTCDate());
         dmType.setRevisedBy(utilService.getCurrentLoginId());
         dmType.setRptHeader(validateImportedRecord(importTracker.getRecordMapForImport().getDmProcessReportMap(),
                 dmType.getRptHeader(), dmType.getRptHeader()));

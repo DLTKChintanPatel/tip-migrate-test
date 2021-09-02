@@ -153,7 +153,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getCaTaskPlanTemplateUpperList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, CaTaskPlanTemplateUpper> existingTaskPlanTempMap = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getCaTaskPlanTemplateUpperList(), businessUnitList);
 
             // Child Entity import

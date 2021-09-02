@@ -1952,7 +1952,7 @@ public class ShopFloorDAO extends BaseDAO {
         //saveTrans.setSerialNum(null);
         //saveTrans.setQuantity(req.getQuantity());
         saveTrans.setWhoWitnessed( req.getWitnessId() );
-        saveTrans.setDateWitnessed( dateUtils.getCurrentDBDate() );
+        saveTrans.setDateWitnessed( dateUtils.getCurrentUTCDate() );
         saveTrans.setWitnessCommentMtsn( req.getWitnessCommentMtsn() );
         saveTrans.setRStatus( "A" );
         saveTrans.setAttachmentGrp( req.getAttachmentGroup() != null ? req.getAttachmentGroup() : 0 );
@@ -2133,7 +2133,7 @@ public class ShopFloorDAO extends BaseDAO {
             gHostTrans.setWarehouse(workOrder.getWarehouse());
             gHostTrans.setQaOrderNumber(operationStepsReq.getWorkOrder());
             gHostTrans.setTranstat("R");
-            gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
+            gHostTrans.setDateCompleted(dateUtils.getCurrentUTCDate());
             gHostTrans.setInspBy(loginId);
             gHostTrans.setPersonnelId(personnelId);
             gHostTrans.setBusinessUnit(operationStepsReq.getBusinessUnit());

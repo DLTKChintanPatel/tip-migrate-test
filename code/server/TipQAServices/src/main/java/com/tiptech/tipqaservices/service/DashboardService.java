@@ -276,7 +276,7 @@ public class DashboardService {
             chart.setSupplierDashboard("T");
         }
 
-        chart.setDateModified(utilDao.getDBCurrentDate());
+        chart.setDateModified(utilDao.getCurrentUTCDate());
         chart.setWhoModified(loginId);
         chart.setrStatus("A");
 
@@ -545,7 +545,7 @@ public class DashboardService {
         int varCnt = 0;
         Set<String> tj = new HashSet();
 
-        Date today = DateUtils.truncate(utilDao.getDBCurrentDate(), Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(utilDao.getCurrentUTCDate(), Calendar.DAY_OF_MONTH);
 
         try {
             for ( QueryCriteria crit : q.getConditions() ) {

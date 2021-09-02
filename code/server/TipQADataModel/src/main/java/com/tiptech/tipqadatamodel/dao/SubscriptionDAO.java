@@ -1,4 +1,4 @@
-// LINT_TAG DCDBA62EE81AB725A771D0DA6143B0A3BAF15291E3DA941EC9A170611EE49686
+// LINT_TAG 4ABC955E1A1A2B71FB21CCFB4F5A1446D972FF5CDB0FEE2884A98D7E5DB6C28E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
@@ -304,7 +305,7 @@ public class SubscriptionDAO extends BaseDAO {
             NcSubscriptionRelation relation = (NcSubscriptionRelation) cr.uniqueResult();
             relation.setLoginid(req.getLoginId());
             relation.setSubscriptionIdent(req.getSubscriptionIdent());
-            relation.setDateModified(utilDAO.getDBCurrentDate());
+            relation.setDateModified(utilDAO.getCurrentUTCDate());
             relation.setWhoModified(whoModified);
             session.update(relation);
             tx.commit();
@@ -385,7 +386,7 @@ public class SubscriptionDAO extends BaseDAO {
             CaSubscriptionRelation relation = (CaSubscriptionRelation) cr.uniqueResult();
             relation.setLoginid(req.getLoginId());
             relation.setSubscriptionIdent(req.getSubscriptionIdent());
-            relation.setDateModified(utilDAO.getDBCurrentDate());
+            relation.setDateModified(utilDAO.getCurrentUTCDate());
             relation.setWhoModified(whoModified);
             session.update(relation);
             tx.commit();
@@ -528,7 +529,7 @@ public class SubscriptionDAO extends BaseDAO {
             ChSubscriptionRelation relation = (ChSubscriptionRelation) cr.uniqueResult();
             relation.setLoginid(req.getLoginId());
             relation.setSubscriptionIdent(req.getSubscriptionIdent());
-            relation.setDateModified(utilDAO.getDBCurrentDate());
+            relation.setDateModified(utilDAO.getCurrentUTCDate());
             relation.setWhoModified(whoModified);
             session.update(relation);
             tx.commit();
@@ -722,6 +723,63 @@ public class SubscriptionDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
         for(Object[] element : queryResult){
             response.add(new FmeSubscriptionInfoDTO(element));
+        }
+
+        return response;
+    }
+
+    public List<RskSubscriptionInfoDTO> getRskSubscriptionListByRsksn(Session session, long rsksn, String businessUnit,
+                                                                      boolean canSendEmailOnly){
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<RskSubscriptionInfoDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT " +
+                "   RSK_SUBSCRIPTION_RELATION.RSKSN, \n"+
+                "   RSK_SUBSCRIPTION_RELATION.SUBSCRIPTION_IDENT, \n"+
+                "   RSK_SUBSCRIPTION_RELATION.loginid, \n"+
+                "   AC_IDS.firstname, \n"+
+                "   AC_IDS.lastname, \n"+
+                "   AC_IDS_BUM.DEPT_NUM, \n"+
+                "   G_DEPARTMENTS.DEPT_NAME, \n"+
+                "   AC_IDS_BUM.PERSONNEL_TITLE, \n"+
+                "   AC_IDS.phone, \n"+
+                "   AC_IDS.PHONE_EXTENSION, \n"+
+                "   AC_IDS.email, \n"+
+                "   RSK_SUBSCRIPTION_RELATION.DATE_MODIFIED, \n"+
+                "   RSK_SUBSCRIPTION_RELATION.WHO_MODIFIED, \n"+
+                "   RSK_SUBSCRIPTION_RELATION.BUSINESS_UNIT, \n"+
+                "   RSK_SUBSCRIPTION_RELATION.RSK_SUBSCRIPTION_RELATION_PK \n"+
+                " FROM RSK_SUBSCRIPTION_RELATION RSK_SUBSCRIPTION_RELATION \n" +
+                "   LEFT JOIN AC_IDS AC_IDS ON RSK_SUBSCRIPTION_RELATION.LOGINID = AC_IDS.LOGINID \n"+
+                "   LEFT JOIN AC_IDS_BUM AC_IDS_BUM \n" +
+                "       ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n" +
+                "           AND AC_IDS_BUM.BUSINESS_UNIT = RSK_SUBSCRIPTION_RELATION.BUSINESS_UNIT \n" +
+                "   LEFT JOIN G_DEPARTMENTS G_DEPARTMENTS ON AC_IDS_BUM.DEPT_NUM = G_DEPARTMENTS.DEPT_NUMBER \n"+
+                " WHERE (RSK_SUBSCRIPTION_RELATION.BUSINESS_UNIT = :businessUnit) \n"+
+                "       AND AC_IDS.R_STATUS = 'A' \n"+
+                "       AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T' \n");
+
+        if(rsksn > 0L){
+            sql.append(" AND RSK_SUBSCRIPTION_RELATION.RSKSN = :rsksn");
+        }
+
+//        if(canSendEmailOnly){
+//            sql.append(" AND AC_IDS.RECEIVE_RSK_EMAIL = 'T' ");
+//        }
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+
+        if(rsksn > 0L){
+            query.setParameter("rsksn", rsksn);
+        }
+
+        List<Object[]> queryResult = query.list();
+        for(Object[] element : queryResult){
+            response.add(new RskSubscriptionInfoDTO(element));
         }
 
         return response;

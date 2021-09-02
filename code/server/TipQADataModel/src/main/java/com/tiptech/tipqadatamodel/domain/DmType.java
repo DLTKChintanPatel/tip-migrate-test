@@ -1,12 +1,13 @@
-// LINT_TAG 1EB85085D870B062E22DA101616D6961F3339AD54271AA742AA1D36508537917
+// LINT_TAG 214F1CF25388659A0EC46D2BAC54CC9A02AD674C7AF5F5F8A766EA2867BA37D6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -38,8 +39,8 @@ public class DmType  extends DomainBase {
      private Integer escOverdueWr;
      private Integer escOverdueRel;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisionDate;
      private Long commentsMtsn;
      private String commentsStringMtsn;

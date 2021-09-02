@@ -227,14 +227,14 @@ public class StgVendorDAO {
 
     private void validateVendor(StgVendor stgVendor, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
             ClassValidationDTO validationDto = new ClassValidationDTO(stgVendor, logId, agentInfo, currentTime, logs);
             stgVendor.validateAllStringColumns(validationDto);
         }
 
     private void validateVendorSites(StgVendorSites stgVendorSites, long logId, AgentInfoDTO agentInfo,
                                      List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgVendorSites, logId, agentInfo, currentTime, logs);
         stgVendorSites.validateAllStringColumns(validationDto);
     }

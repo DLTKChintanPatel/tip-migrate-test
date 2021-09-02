@@ -1,4 +1,4 @@
-// LINT_TAG 5ED42ABFE5B2DA5C9D0421F0CB05144FF67F0A848182BD7941ECAA425B3E620B
+// LINT_TAG 581F49D95B08BDED6FE92F4E4C2DE8636681F18C7709F2FAE4B6AC6776FD2F52
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,9 +6,10 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -21,8 +22,8 @@ public class SnTransCurr  extends DomainBase {
      protected long snsn;
      protected String serialnum;
      protected String operator;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date opdatetime;
      protected String partNumber;
      protected String partRevision;
@@ -44,8 +45,8 @@ public class SnTransCurr  extends DomainBase {
      protected String lotCode;
      protected long revision;
      protected String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      protected Date dateModified;
      protected String storedUid;
      protected String rawUid;

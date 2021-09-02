@@ -223,7 +223,7 @@ public class GUserSettingsDAO extends BaseDAO{
     @Transactional
     public boolean cleanUpStaleAuditRecords() {
         int deleteCount = 0;
-        Date currentDate = utilDao.getDBCurrentDate();
+        Date currentDate = utilDao.getCurrentUTCDate();
         LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
         localDateTime = localDateTime.minusHours(9);
         Date currentDateMinus9Hours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
@@ -245,7 +245,7 @@ public class GUserSettingsDAO extends BaseDAO{
     @Transactional
     public boolean cleanUpStaleLoggedInUsersRecords() {
         int deleteCount = 0;
-        Date currentDate = utilDao.getDBCurrentDate();
+        Date currentDate = utilDao.getCurrentUTCDate();
         LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
         localDateTime = localDateTime.minusHours(9);
         Date currentDateMinus9Hours = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
@@ -267,7 +267,7 @@ public class GUserSettingsDAO extends BaseDAO{
     @Transactional
     public boolean unlockStaleRecords() {
         int deleteCount = 0;
-        Date currentDate = utilDao.getDBCurrentDate();
+        Date currentDate = utilDao.getCurrentUTCDate();
         LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
 //        localDateTime = localDateTime.minusDays(1);
         localDateTime = localDateTime.minusHours(12);

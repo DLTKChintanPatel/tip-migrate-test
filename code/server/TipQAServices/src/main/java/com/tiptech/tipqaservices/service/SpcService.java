@@ -259,7 +259,7 @@ public class SpcService {
             } else {
                 criteria.setCritRev(1);
             }
-            criteria.setCritDate(utilDAO.getDBCurrentDate());
+            criteria.setCritDate(utilDAO.getCurrentUTCDate());
             criteria.setWhoModified(userInfo.getLoginId());
             spcDAO.updateSaveCriteriaExt(criteria, request.isIsNew());
             criteriaList = spcDAO.listCriteriaExt(businessUnits, criteria.getCritSn(), null, null, null, null);
@@ -288,7 +288,7 @@ public class SpcService {
                 String[] excluded = {"spcSessionPk", "sessionSn", "employee", "sessionDate"};
                 copyProperties(request.getSpcSession(), session, excluded);
                 session.setEmployee(userInfo.getLoginId());
-                session.setSessionDate(utilDAO.getDBCurrentDate());
+                session.setSessionDate(utilDAO.getCurrentUTCDate());
             }
             spcDAO.updateSaveSession(session, request.isIsNew());
             sessionList = spcDAO.listSessions(businessUnits, session.getSessionSn(), null, null, null, 1);
@@ -1217,7 +1217,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        criterion.setCritDate(utilDAO.getCurrentUTCDate());
         long response = spcDAO.updateSaveCriteria(criterion, isNew);
         return response;
     }
@@ -1252,7 +1252,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        criterion.setCritDate(utilDAO.getCurrentUTCDate());
         long response = spcDAO.updateSaveComCriteria(criterion, isNew);
         return response;
     }
@@ -1321,7 +1321,7 @@ public class SpcService {
         }
         dto.setCritType("C");
         dto.setWhoModified(userInfo.getLoginId());
-        dto.setCritDate(utilDAO.getDBCurrentDate());
+        dto.setCritDate(utilDAO.getCurrentUTCDate());
         dto.setSpecMin(req.getMinimum());
         dto.setTarget(req.getTarget());
         dto.setSpecMax(req.getMaximum());
@@ -1369,7 +1369,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        criterion.setCritDate(utilDAO.getCurrentUTCDate());
         long response = spcDAO.updateSaveCriteria(criterion, isNew);
         return response;
     }
@@ -1404,7 +1404,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        criterion.setCritDate(utilDAO.getCurrentUTCDate());
         long response = spcDAO.updateSaveComCriteria(criterion, isNew);
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 806CE4A2A61B7FC33E70457C6A2965C76F95730309389C17DE6432CC9FEA4E9A
+// LINT_TAG 4B4B200D4A260863A8342B18CED206611274EF05D4927FCA809CD5D4323C44F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,26 +9,18 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmType;
-import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import org.hibernate.SQLQuery;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -39,6 +31,15 @@ import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -361,12 +362,15 @@ public class DMTypeDAO extends BaseDAO{
         return true;
     }
      
-     public DmTypeToCatRel getDmTypeToCatRel(String dmTypeCode,String dmCategory) {
+     public DmTypeToCatRel getDmTypeToCatRel(String dmTypeCode,String dmCategory, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmTypeToCatRel.class);
         ca.add(Restrictions.in("dmTypeCode", dmTypeCode));
         if (!StringHelper.isNullorEmpty(dmCategory)) {
            ca.add(Restrictions.eq("dmCategory", dmCategory));
+        }
+        if (!StringHelper.isNullorEmpty(businessUnit)) {
+            ca.add(Restrictions.eq("businessUnit", businessUnit));
         }
         DmTypeToCatRel dmTypeToCatRel = (DmTypeToCatRel) ca.uniqueResult();
         return dmTypeToCatRel;
@@ -388,8 +392,17 @@ public class DMTypeDAO extends BaseDAO{
      public List<DmTypeToCategoryRelRequestDTO> getDmTypeToCatRelList(String businessUnit, String typeCode) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT DMTC.DM_TYPE_TO_CAT_REL_PK,DMTC.DM_TYPE_CODE,DM.DM_CATEGORY,DMTC.BUSINESS_UNIT ,DM.DM_CATEGORY_DESC  FROM DM_TYPE_TO_CAT_REL DMTC,DM_CATEGORY DM WHERE DMTC.DM_CATEGORY=DM.DM_CATEGORY AND DMTC.DM_TYPE_CODE=:DM_TYPE_CODE");
-        sql.append(" AND DM.BUSINESS_UNIT = :businessUnit");
+        sql.append("SELECT DMTC.DM_TYPE_TO_CAT_REL_PK,");
+        sql.append("       DMTC.DM_TYPE_CODE,");
+        sql.append("       DM.DM_CATEGORY,");
+        sql.append("       DMTC.BUSINESS_UNIT,");
+        sql.append("       DM.DM_CATEGORY_DESC ");
+        sql.append("       FROM DM_TYPE_TO_CAT_REL DMTC ");
+        sql.append("       LEFT JOIN DM_CATEGORY DM ");
+        sql.append("       ON DMTC.DM_CATEGORY=DM.DM_CATEGORY ");
+        sql.append("       AND DMTC.BUSINESS_UNIT = DM.BUSINESS_UNIT ");
+        sql.append("       WHERE DMTC.DM_TYPE_CODE = :DM_TYPE_CODE ");
+        sql.append("       AND DMTC.BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
          List<DmTypeToCategoryRelRequestDTO> result = new ArrayList<>();

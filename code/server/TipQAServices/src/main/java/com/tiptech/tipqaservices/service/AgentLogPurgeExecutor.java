@@ -85,7 +85,7 @@ public class AgentLogPurgeExecutor implements Runnable {
             Long noOfDaysToPurgeLog = getNoOfDaysToPurgeLog(agent);
             
             try {
-                Date currentDate =  dateUtils.getCurrentDBDate();
+                Date currentDate =  dateUtils.getCurrentUTCDate();
                 Date removeBeforeDate = new Date(currentDate.getTime() - noOfDaysToPurgeLog * DAY_IN_MS);
                 String key = agent.getBusinessUnit() + agent.getMrpType() + agent.getInterfaceType() + agent.getAgentType();
 

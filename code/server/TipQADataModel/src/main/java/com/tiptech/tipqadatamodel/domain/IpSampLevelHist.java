@@ -1,10 +1,15 @@
-// LINT_TAG E5BBEB1268C7301D097B33509A0B44B93807EBA229111F4C40BF3EC8B9F5AD8D
+// LINT_TAG 187DC54BA0AC9159126176A84A581D9F2415DF2CFD0DA2714E1BD8881D3F41B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -14,17 +19,27 @@ public class IpSampLevelHist extends DomainBase{
     private String prevLevel;
     private String changeDirection;
     private String changeId;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date changeDate;
     private String changeSource;
     private String changeReason;
     private long currLvlRev;
     private String useAsSamp;
     private String rStatus;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date ncStartDate;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date ipStartDate;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date scrStartDate;
     private String businessUnit;
     private String discontinue;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date changeEvent;
     private long ipMasterPk;
     private Long ipsn;

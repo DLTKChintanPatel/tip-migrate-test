@@ -1,4 +1,4 @@
-// LINT_TAG 6FAEA75E1D611AC28F9EEE7091E112F21B3A8D0EA1998EE7F2ED00F29F082190
+// LINT_TAG 5C393C6AFD3267290CF68718F53E8BA982AA67B84118713345CB25A5964D52E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.sql.Clob;
 import java.util.Date;
@@ -30,11 +30,12 @@ public class GInterfaceProfile extends DomainBase {
     private String schemaName;
     private String schemaPassword;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private Clob erpProperties;
     private String erpPropertiesString;
+    private String timeZoneId;
 
     public String getProfileName() {
         return profileName;
@@ -122,6 +123,14 @@ public class GInterfaceProfile extends DomainBase {
 
     public void setErpPropertiesString(String erpPropertiesString) {
         this.erpPropertiesString = erpPropertiesString;
+    }
+
+    public String getTimeZoneId() {
+        return timeZoneId;
+    }
+
+    public void setTimeZoneId(String timeZoneId) {
+        this.timeZoneId = timeZoneId;
     }
 
     @Override

@@ -38,7 +38,7 @@ public class RiToolUsageService {
         BeanUtils.copyProperties(riResultToolUsage, req);
         riResultToolUsage.setReasonModified("I");
         riResultToolUsage.setRevision(1L);
-        riResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
+        riResultToolUsage.setDateUsed(dateUtils.getCurrentUTCDate());
         riResultToolUsage = riToolUsageDAO.saveTool(riResultToolUsage);
         BeanUtils.copyProperties(req, riResultToolUsage);   //merge back modified values.
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
@@ -56,7 +56,7 @@ public class RiToolUsageService {
         BeanUtils.copyProperties(riResultToolUsageHist, req);
         riResultToolUsageHist.setReasonModified("D");
         riResultToolUsageHist.setRevision(riResultToolUsage.getRevision() + 1L);
-        riResultToolUsageHist.setDateUsed(dateUtils.getCurrentDBDate());
+        riResultToolUsageHist.setDateUsed(dateUtils.getCurrentUTCDate());
         riToolUsageDAO.deleteTool(riResultToolUsage, riResultToolUsageHist);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C017160468F7662DC64266E787AE5764AD7CB32678A6D6B3E46504993D74F2C2
+// LINT_TAG B512DBC06AB11D7695A4EA059CFFEE4F233B49E2AC0360C44172CFD4C7685EC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,21 +8,22 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import java.sql.Clob;
-import java.util.Date;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
 import javax.persistence.Lob;
+import java.sql.Clob;
+import java.util.Date;
 
 
 public class SnCustDataCalcHist extends DomainBase{
     private long snCustDataCalcHistPk;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
     private long opCodePk;

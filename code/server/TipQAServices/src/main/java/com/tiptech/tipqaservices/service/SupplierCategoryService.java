@@ -245,7 +245,7 @@ public class SupplierCategoryService {
             srCategory.setRStatus("A");
             srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
             srCategory.setRevisedBy(userInfo.getLoginId());
-            srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
+            srCategory.setRevisionDate(dateUtils.getCurrentUTCDate());
             isSuccess = this.saveSrCategory(srCategory, request);
             if(isSuccess && (response.getMessage() == null || (response.getMessage() != null && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS")))) {
                 //Determine if the user has turned skip lot on or off 
@@ -304,7 +304,7 @@ public class SupplierCategoryService {
         if(request.isIsQicWeightsUpdating() && isSuccess){
             List<SrQicWeights> newSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
             Map<String, Long> newWeights = new HashMap<>();
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             for (SrQicWeights scale : newSrQicWeights) {
                 newWeights.put(scale.getQicCode(), scale.getQicWeight());
             }
@@ -355,7 +355,7 @@ public class SupplierCategoryService {
         
         List<SrQicWeights> newSrQicWeights = srSetupDao.getQicWeights(srCategory, businessUnit);
         Map<String, Long> newWeights = new HashMap<>();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         for (SrQicWeights scale : newSrQicWeights) {
             newWeights.put(scale.getQicCode(), scale.getQicWeight());
         }
@@ -474,7 +474,7 @@ public class SupplierCategoryService {
                     srCategory.setRStatus("I");
                     srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
                     srCategory.setRevisedBy(request.getLoginId());
-                    srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
+                    srCategory.setRevisionDate(dateUtils.getCurrentUTCDate());
                     isSuccess = srSetupDao.deleteSrCategory(srCategory);
                 }
             }else{

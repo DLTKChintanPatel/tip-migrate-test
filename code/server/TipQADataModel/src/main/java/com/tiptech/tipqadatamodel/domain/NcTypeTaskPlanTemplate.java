@@ -1,12 +1,12 @@
-// LINT_TAG 5A57F958268DB8E5FAF71D1DF6A2A5E810D7C362CBE7D53BFBC665C988B6CE82
+// LINT_TAG FC7301FB54939A0D4DFEE2359E5583B55E74624875CE3FF4FF686D6F3A8A6526
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -21,8 +21,8 @@ public class NcTypeTaskPlanTemplate  extends DomainBase {
      private String templateName;
      private String disposition;
      private String businessUnit;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4479EE3C3E4817382A35478F30227F722DC55AA27B873D589ABD6DF31F94BEC9
+// LINT_TAG A633E99EA971C29A6845CD02FF8BA803ECAC9C873F4C1A2E3A39DD674C2F2951
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -387,6 +387,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case RSK:
+                    if ( "T".equals( acidsRec.getReceiveRskEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -576,7 +581,7 @@ public class ApprovalGroupService {
                 result = "T";
                 break;
             case "RSK":
-                result = "T";
+                result = loginIdObj.getReceiveRskEmail();
                 break;
             case "FME":
                 result = loginIdObj.getReceiveFmeEmail();
@@ -593,7 +598,7 @@ public class ApprovalGroupService {
         List<String> invalidLoginIds = new ArrayList<>();
 
         String modBy = userInfo.getLoginId();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         for (int i = 0; i < req.getRelations().size(); i++) {
             AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
             if (!isNull(loginIdObj)) {

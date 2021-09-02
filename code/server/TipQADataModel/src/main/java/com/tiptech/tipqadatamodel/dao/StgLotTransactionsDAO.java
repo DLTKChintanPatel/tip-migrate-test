@@ -110,7 +110,7 @@ public class StgLotTransactionsDAO {
 
     private void validateLotTransactions(StgLotTransactions lotTransactions, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(lotTransactions, logId, agentInfo, currentTime, logs);
         lotTransactions.validateAllStringColumns(validationDto);
     }

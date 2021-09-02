@@ -89,6 +89,16 @@
         <comment>Allow user to override RSK Type CA Required Setting for the Associated Risk Impact Value</comment>
       </column>
     </property>
+    <property name="alwOverrideCaReq" type="string">
+      <column length="1" name="ALW_OVERRIDE_CA_REQ" not-null="true" default="'F'">
+        <comment>Allow User to Override FME Type CA Requirement setting for Task Plans</comment>
+      </column>
+    </property>
+    <property name="allowCaDocumentCreation" type="string">
+      <column length="1" name="ALLOW_CA_DOCUMENT_CREATION" not-null="true" default="'T'">
+        <comment>Allow User to Create CA Document. When checked (True) the user is allowed to create/generate corresponding CA documents.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

@@ -98,7 +98,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
                 && !isNull(resultantMigrationDTO.getAcParameters())) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             GSetupDTO acParameters = resultantMigrationDTO.getAcParameters();
             ImportTracker.OPERATION_TYPE operationType = ImportTracker.OPERATION_TYPE.OVERWRITE;
             try {

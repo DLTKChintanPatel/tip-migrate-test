@@ -169,7 +169,7 @@ public class CriteriaService {
 
         BeanUtils.copyProperties(ipCommToCrit, ipCommToCritExt);
         ipCommToCritExt.setRevisedBy(request.getLoginId());
-        ipCommToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+        ipCommToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
         ipCommToCritExt.setrStatus("A");
         criteriaDAO.saveOrUpdate(ipCommToCritExt);
         
@@ -273,7 +273,7 @@ public class CriteriaService {
     }
 
     private void updateAndSaveIpCommonCriteria(CreateOrUpdateIPCommonDTO request, IpCommCrit ipCommonCriteria) throws Exception {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         ipCommonCriteria.setAccountability(request.getAccountabilityType());
         ipCommonCriteria.setAllowAttributeSpecs(request.getShowMeasurementLimits());
         ipCommonCriteria.setAql(request.getAqlLevel());
@@ -437,7 +437,7 @@ public class CriteriaService {
         StringBuilder messagesToTheCaller = new StringBuilder();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
 
         List<GClauseCode> clauseCodes = gClauseCodeDAO.getClauseCodes(buList, request.getClauseCode());
         if(clauseCodes == null || clauseCodes.isEmpty()) {
@@ -507,7 +507,7 @@ public class CriteriaService {
         StringBuilder messagesToTheCaller = new StringBuilder();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         List<GCommCode> commodityCodes = gCommCodeDAO.getCommodityCodes(request.getCommodityCode(), buList);
         if(commodityCodes == null || commodityCodes.isEmpty()) {
             messagesToTheCaller.append("The commodity code specified does not exist in the system. Ignoring the erroneous code :" + request.getCommodityCode());
@@ -578,7 +578,7 @@ public class CriteriaService {
         StringBuilder messagesToTheCaller = new StringBuilder();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         GPartGroup partGroupObj = gPartGroupDAO.getPartGroup(request.getPartGroup(), buList);
         if(partGroupObj == null) {
             messagesToTheCaller.append("The part group specified does not exist in the system. Ignoring the erroneous part group :" + request.getPartGroup());
