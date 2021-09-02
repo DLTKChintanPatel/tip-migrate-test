@@ -1,4 +1,4 @@
-// LINT_TAG B71CE9324DF76C1711115BE97DED50F341D797F9A12142B376D81130071C3249
+// LINT_TAG C51EFFE3B3351B7CC718212E70E7BAD57E0AB87A896E8EDE3B515D53AA6111BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,8 +75,10 @@ class RISerialNumberController extends ReceivingInspectionController {
     }
 
     clickCancel() {
-        if (this.parentscope.cancelSerialModal) {
-            this.parentscope.cancelSerialModal();
+        if (!this.isFromRiTraceableElementSelectModal()) {
+            if (this.parentscope.cancelSerialModal) {
+                this.parentscope.cancelSerialModal();
+            }
         }
     }
 
