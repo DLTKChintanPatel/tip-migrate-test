@@ -239,16 +239,16 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSET_FAMILY_SELECT}}">{{vm.vari[0].ASSET_FAMILY_SELECT}}</legend>
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetNumber" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"
+                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetNumber" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.assetInputTypeChanged()"
                         ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:15')" />
                         <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetFamily" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"/>
+                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetFamily" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.assetInputTypeChanged()"/>
                         <label>{{vm.vari[0].ASSET_FAMILY}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="undefined" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"/>
+                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="undefined" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.assetInputTypeChanged()"/>
                         <label>{{vm.vari[0].UNDEFINED}}</label>
                     </div>
                 </fieldset>
@@ -266,6 +266,7 @@
                     <tipgrid
                         gridcontainer="vm.recordAssetGroupsGridContainer"
                         gridconfig="vm.recordAssetGroupsGridConfig"
+                        gridcanedit="vm.gridCanEdit"
                         results="vm.domain.recordAssetGroupsGridData"
                         lang= "vm.vari[0]"
                         pagescope= "vm">
