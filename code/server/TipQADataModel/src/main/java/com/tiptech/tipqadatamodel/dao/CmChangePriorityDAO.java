@@ -1,9 +1,5 @@
-// LINT_TAG BE18024B798D3B8950F48DAE62AEF8483AEF2373099FE0AB3FF78D71A245B23B
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG 96FC926C39DE71A566B5445F4BDC3F4493AC6885FFD932D53B5F45744430895D
+
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmChangePriority;
@@ -34,7 +30,6 @@ public class CmChangePriorityDAO extends BaseDAO {
     
     public List<CmChangePriority> getChangePrioritys(String changePriority, String changePriorityDesc, String RStatus, List<String> businessUnitList){
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(RStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
