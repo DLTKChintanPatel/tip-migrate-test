@@ -1,9 +1,5 @@
-// LINT_TAG DADB9F54D61B6B71F3B4DAD5229B936B4D56C2EEEC3931AA09941C9B3DFF97B7
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG 5F51A5A17C8080478193F351C0A71F9CC284DF1C3752A93FD8F1A71ED88DA3D7
+
 package com.tiptech.tipqadatamodel.dto;
 
 public class ChangeClassificationListRequestDTO extends BaseRequestDTO{

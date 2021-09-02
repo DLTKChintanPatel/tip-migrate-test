@@ -1,9 +1,5 @@
-// LINT_TAG 1EACB6456735A9DD8C3299F5C5B0F6AD05D49DA567D520F1505BC2D19B4944E8
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG 412D68AF5A2E0E2A6A61313FD154EC2034CC6D1D33209449635697EC7A3788FB
+
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
@@ -34,7 +30,6 @@ public class CmChangeClassificationDAO extends BaseDAO {
     
     public List<CmChangeClassification> getChangeClassifications(String changeClassification, String changeClassificationDesc, String RStatus, List<String> businessUnitList){
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(RStatus)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
