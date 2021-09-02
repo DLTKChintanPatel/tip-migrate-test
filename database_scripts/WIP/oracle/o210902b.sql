@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/25/2021
+       date: 09/02/2021
    versions: 10.0.0.16
       issue: TWJ-4543
        desc: Populate all exiting BusinessUnit with server timezoneId
@@ -17,7 +17,7 @@ DECLARE
   BusinessUnitRev NUMBER(10,0); 
   CURSOR business_unit_cursor is SELECT BUSINESS_UNIT, BUSINESS_UNIT_REV, G_BUSINESS_UNIT_PK FROM G_BUSINESS_UNIT;
 BEGIN
-  filename := 'o210825b';
+  filename := 'o210902b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

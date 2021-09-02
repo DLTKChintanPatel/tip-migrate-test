@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/25/2021
+       date: 09/02/2021
    versions: 10.0.0.16
       issue: TWJ-4543
        desc: Added server timezoneId for all existing business Unit
@@ -15,7 +15,7 @@ DECLARE @BusinessUnitCursor CURSOR;
 DECLARE @BusinessUnit NVARCHAR(3);
 DECLARE @BusinessUnitRev numeric(10,0);
 DECLARE @BusinessUnitPk numeric(10,0);
-select @filename = 'm210825b'
+select @filename = 'm210902b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1

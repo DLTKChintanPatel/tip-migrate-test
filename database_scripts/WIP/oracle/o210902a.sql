@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/25/2021
+       date: 09/02/2021
    versions: 10.0.0.16
       issue: TWJ-4543
        desc: Add new Business Unit Extension table And added new column to G_INTERFACE_PROFILE table 
@@ -19,7 +19,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
  
 BEGIN
-  filename := 'o210825a';
+  filename := 'o210902a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

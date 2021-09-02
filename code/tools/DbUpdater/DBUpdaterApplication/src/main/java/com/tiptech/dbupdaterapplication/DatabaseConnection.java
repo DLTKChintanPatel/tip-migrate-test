@@ -268,7 +268,7 @@ public class DatabaseConnection {
             String s = null;
 
             if(!isMsSQL){
-                if (file.getName().equals("o210825b.sql")) {
+                if (file.getName().equals("o210902b.sql")) {
                     CommandLineParameter commandLineParameter = new CommandLineParameter(
                             "timeZoneId",
                             "varchar2(35)",
