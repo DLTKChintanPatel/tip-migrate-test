@@ -10964,3 +10964,5 @@ FME_APPR = FME Approval
 FME_ASSIGNED = FME Assigned
 LOGIN_RECORDS=Login Records
 APPROVAL_GROUP_RECORDS = Approval Group Records
+TASK_OWNER = Task Owner
+RSK_OWNER = RSK Owner
