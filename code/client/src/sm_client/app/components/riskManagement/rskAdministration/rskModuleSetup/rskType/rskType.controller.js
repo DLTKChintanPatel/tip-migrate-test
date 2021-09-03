@@ -1,4 +1,4 @@
-// LINT_TAG E595B4BD4C8D3FF5061338F5AB003A971276AFB312525F63574F1B8BED17E943
+// LINT_TAG 72C9E523AB91A4702E43BA9DA75A0B165C044D74E63BF96F4B22D063352DABA6
 'use strict';
 
 import $log from 'hlog';
@@ -388,7 +388,6 @@ class RskTypeController extends ComponentController {
             "mustEnterContainmentText":    false,
             "allowPortalViewWoCause":      false,
             "frcCmpltFlwPop":              false,
-            "calcRespWWrkday":             false,
             "priorityRatingValidate":      false,
             "forceRskDateIdentified":      false,
             "requireRsknumber":            false,
@@ -494,14 +493,14 @@ class RskTypeController extends ComponentController {
             "riskPriorityMedCaReq":        'F',
             "riskPriorityHighCaReq":       'T',
             "riskPriorityExtrCaReq":       'T',
-            "riskEvaluationAcceptable":    null,
-            "riskEvaluationTolerable":     null,
-            "riskEvaluationUndesirable":   null,
-            "riskEvaluationIntolerable":   null,
-            "riskEvaluationRare":          null,
-            "riskEvaluationImprobable":    null,
-            "riskEvaluationPossible":      null,
-            "riskEvaluationProbable":      null,
+            "riskEvalAcceptable":          null,
+            "riskEvalTolerable":           null,
+            "riskEvalUndesirable":         null,
+            "riskEvalIntolerable":         null,
+            "riskEvalRare":                null,
+            "riskEvalImprobable":          null,
+            "riskEvalPossible":            null,
+            "riskEvalProbable":            null,
             "specifiedRatio":              0,
             "reqAllLinkedCaCls":           'F',
             "alwTaskPlanCompleteWoCa":     'N',
@@ -509,7 +508,7 @@ class RskTypeController extends ComponentController {
             "transferTextForCa":           'T',
             "useRskTypeToCaTypeRel":       'F',
             "limitTaskPlanComplete":       'N',
-            "specifiedRpn":                0
+            "usingCaTrace":                'F'
         };
     }
 
