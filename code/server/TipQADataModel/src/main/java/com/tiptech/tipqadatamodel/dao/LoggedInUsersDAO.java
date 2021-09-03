@@ -77,7 +77,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         try {
             Criteria cr = session.createCriteria(GLoggedInUsers.class);
-            Date date = dateUtils.getCurrentDBDate();
+            Date date = dateUtils.getCurrentUTCDate();
             cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
             cr.add(Restrictions.eq("loginid", request.getLoginid()));
             cr.add(Restrictions.eq("sessionId", request.getSessionId()));

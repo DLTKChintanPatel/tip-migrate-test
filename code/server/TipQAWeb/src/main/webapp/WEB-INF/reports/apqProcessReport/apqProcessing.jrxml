@@ -96,6 +96,7 @@
 			<textField isBlankWhenNull="true">
 				<reportElement x="140" y="38" width="148" height="18" uuid="de27b16c-3820-4fe3-8d61-d97d078e9831"/>
 				<textFieldExpression><![CDATA[$F{dueDate}]]></textFieldExpression>
+				<patternExpression><![CDATA["MM/dd/yyyy"]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="141" y="56" width="148" height="18" uuid="7ce6d87d-ce12-4f9a-9e9c-577821ff6f93"/>
@@ -108,6 +109,7 @@
 			<textField isBlankWhenNull="true">
 				<reportElement x="400" y="20" width="148" height="18" uuid="8d28106f-acdc-4187-9a05-0ebb8d914ad8"/>
 				<textFieldExpression><![CDATA[$F{apqExtension}]]></textFieldExpression>
+				<patternExpression><![CDATA["MM/dd/yyyy"]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="400" y="40" width="148" height="18" uuid="2803dc79-e9e2-4f62-b6b5-77e3feffa4e7"/>

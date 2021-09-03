@@ -93,7 +93,7 @@ public class GStandardDispMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgStandardDispList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GStandardDisp> existingStandardDisp = getExistingStandardDispMap(resultantMigrationDTO.getgStandardDispList(), businessUnitList);
 

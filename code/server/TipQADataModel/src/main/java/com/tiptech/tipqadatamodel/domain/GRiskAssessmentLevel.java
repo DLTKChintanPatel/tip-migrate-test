@@ -1,12 +1,13 @@
-// LINT_TAG 437FCDB4AA9AFC58DCB4373763F9001FF30AB62F7F1D3563B4BA98E08F42F58B
+// LINT_TAG 6CF3D3A5395831418434402B6A2138A6AC523A7FC71746684995B0ED247C3664
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -21,8 +22,8 @@ public class GRiskAssessmentLevel  extends DomainBase {
     @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String revisedBy;
 

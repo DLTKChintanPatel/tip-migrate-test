@@ -152,7 +152,7 @@ public class SrCategoryMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getSrCategoryList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<SrCategoryMigrationDTO> srSetupList = resultantMigrationDTO.getSrCategoryList();
             List<String> srCategories = srSetupList.stream().map(SrCategoryMigrationDTO::getSrSetup).map(SrSetup::getSrCategory).collect(Collectors.toList());
             Map<String, RecordIdentityInfo> pkMap = srSetupDAO.getSrSetupIdentityInfo(srCategories, importTracker.getConfiguration().getBusinessUnitList());

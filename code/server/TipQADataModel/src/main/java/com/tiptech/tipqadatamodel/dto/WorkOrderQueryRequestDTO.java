@@ -1,4 +1,4 @@
-// LINT_TAG 4F232D9A4D6A704F35464CD5CD11577DB12F4EB0C66432B50B19BF62EC1EAAF6
+// LINT_TAG 4F9E8D0D1EC824D30825E9F0D2F5B32C45F263409330241031B427880909D612
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -33,11 +35,11 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String partNumber;
     private String partRevision;
     private String snPattern;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date adddateFrom;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date adddateTo;
     private String subjobNum;
     private String customerId;
@@ -86,8 +88,8 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
      // Work Order related variables for report 
     private String serialNmber;
     private String workCenter;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date jobDate;
     @Getter
     @Setter

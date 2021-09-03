@@ -1,12 +1,12 @@
-// LINT_TAG A9603167DA617F2D384616F0A08AA7439EA33680807E536F4B84C116E80392F9
+// LINT_TAG A62C531D7C77479720F48478DBD9FB8E48A7A87E56BDBACA324F957D1B24AB7B
 
 package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -70,8 +70,8 @@ public class FmeType extends DomainBase {
     private String programValidate;
     private String ownerValidate;
     private String businessUnit;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private Long typeOrder;

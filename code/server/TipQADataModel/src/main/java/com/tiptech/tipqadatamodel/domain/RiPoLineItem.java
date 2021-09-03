@@ -1,7 +1,12 @@
-// LINT_TAG FF828579B1636CB41DE9A319003B69141ED164FD3C588F1BF36204E98AC0D503
+// LINT_TAG DFE3B205194F9F2592D5C06B2622B13A7CDB7F8089BC3D16BFDFD4038D6F6313
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -35,6 +40,8 @@ public class RiPoLineItem  extends DomainBase {
      private String priorityRating;
      private Long purchHeaderNotesMtsn;
      private long revision;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String siteCode;

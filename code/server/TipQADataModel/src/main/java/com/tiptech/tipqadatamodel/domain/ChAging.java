@@ -1,7 +1,12 @@
-// LINT_TAG E6D40849E7D423A6587DBEF09DB56ADB3B9044120DB67A16A2CC9CBBCADCE309
+// LINT_TAG 1C9F7C9EBCD0BA26C5EFB3DAEB04177399E95E60745352C465E1BE3183C24313
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -14,6 +19,8 @@ public class ChAging  extends DomainBase {
      private long chAgingPk;
      private long chsn;
      private String businessUnit;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date actionDate;
      private String beforeStat;
      private String afterStat;
@@ -21,6 +28,8 @@ public class ChAging  extends DomainBase {
      private String afterDept;
      private String actionBy;
      private String revision;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date prevActionDate;
      private Long delayMin;
      private Long agingMtsn;

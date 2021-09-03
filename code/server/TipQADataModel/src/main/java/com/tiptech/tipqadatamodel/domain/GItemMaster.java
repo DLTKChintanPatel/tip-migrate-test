@@ -1,4 +1,4 @@
-// LINT_TAG 96891949E08074A81432AEBDC9B2685FE4AB5F646D53931D91A906603457E2DA
+// LINT_TAG 8D53709097F1C5E9AD447256C2F779062C15E0E6686D53F58F0E285DC7BF1096
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -8,6 +8,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -43,8 +46,8 @@ public class GItemMaster  extends DomainBase {
     private String traceByDateCode;
     private String traceByReceiverNumber;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String unitOfMeasure;
     private String modelNumber;

@@ -1,10 +1,11 @@
-// LINT_TAG 47F9B0C7273D9DD76743093A429AD55DF5ACD66DE8607EFB160288F26017BF81
+// LINT_TAG 6492BAE56A67113A300345A2D83D08AFA8455AFBE034FD68BD101616993FF17C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -16,11 +17,11 @@ public class CaReportsActionPendingRequestDTO extends BaseRequestDTO {
     private String caSupplier;    
     private String caWhoResp;
     private BigDecimal caPartStandardCost;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCreatedFrom;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCreatedTo;
     private String caPo;
     private String caCommodity;

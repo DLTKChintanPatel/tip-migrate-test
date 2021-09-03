@@ -1,4 +1,4 @@
-// LINT_TAG B9EE6183E27C682BC24996A6A6F1772DAE98184A9F94C3C28B311355B4BC3D53
+// LINT_TAG 53CCAB856ED7C7D2EDF877B0930A27933EA5878FD1C9BA22B6D928A51217795C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,16 +8,17 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class SfeWorkOrderGroups extends DomainBase {
     private long sfeWorkOrderGroupsPk;
     private String groupNumber;
     private String whoModified;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
     private Long groupQuantity;
@@ -26,11 +27,11 @@ public class SfeWorkOrderGroups extends DomainBase {
     private long snsn;
     private String startLoginId;
     private String stopLoginId;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date startDateTime;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date stopDateTime;
     private String batchNumber;
     private long groupNoteMtsn;

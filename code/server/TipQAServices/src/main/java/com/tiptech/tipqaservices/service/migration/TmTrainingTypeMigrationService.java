@@ -63,7 +63,7 @@ public class TmTrainingTypeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getTmTrainingTypeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, TmTrainingType> existingTrainingType = getExistingTrainingTypeMap(resultantMigrationDTO.getTmTrainingTypeList(), businessUnitList);
             for (TmTrainingType tmTrainingType : resultantMigrationDTO.getTmTrainingTypeList()) {

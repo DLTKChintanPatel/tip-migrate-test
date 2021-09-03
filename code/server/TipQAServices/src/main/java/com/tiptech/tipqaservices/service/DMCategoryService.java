@@ -100,7 +100,7 @@ public class DMCategoryService {
 
     public BaseDTO deleteOrReactivateDmCategory(DmCategoryDeleteOrReactivateRequestDTO request) throws Exception{
 
-        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategoryPk(), dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategoryPk(), dateUtils.getCurrentUTCDate(), userInfo.getLoginId());
     }
 
     public DmCategoryUpdateResponseDTO updateDMCategory(DMCategoryUpdateRequestDTO request) throws Throwable {
@@ -158,7 +158,7 @@ public class DMCategoryService {
         DmCategoryExt ext = new DmCategoryExt(
                 updated.getDmCategoryPk(),
                 userInfo.getLoginId(),
-                dateUtils.getCurrentDBDate(),
+                dateUtils.getCurrentUTCDate(),
                 updated.getBusinessUnit());
         
         dmCategoryDAO.saveOrUpdate(ext);

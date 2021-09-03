@@ -1,4 +1,4 @@
-// LINT_TAG 35357C49FC18F0D3D9AD847F248D8FC996EFFBD0CF548CB0262F103BFADA3C25
+// LINT_TAG 9C3DB421122DD5B1A8B45CA712AD64265F6D932BBE1E466D6B288DA4964E2ED8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -429,7 +429,7 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
             if(isShowLimitedRecord) {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 Date filteredDate = DateUtils.addOrSubtractMonths(currentDate, -12);
                 query.setParameter("ncDateCreat", filteredDate);
             }
@@ -640,11 +640,6 @@ public class NonconformanceListDAO extends BaseDAO {
             }
             if (!isNull(customer) && !customer.isEmpty()) {
                 sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
-            }
-            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NC_STATUS") &&
-                !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NCNUMBER =")
-            ) {
-                sql.append("AND NONCONFORM.NC_STATUS IN ( 'NEW', 'SPR', 'WPD', 'WCA', 'WD', 'WA', 'WCL', 'CLS', 'DAM' ) \n");
             }
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);

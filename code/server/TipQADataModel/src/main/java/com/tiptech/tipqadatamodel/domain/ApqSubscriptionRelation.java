@@ -1,11 +1,11 @@
-// LINT_TAG ABE1197E99E0F1AF62A09EABB73A60E7CD39BCFEED38D37614E3FBBC9A8507DB
+// LINT_TAG FD62A7CAACFA1498B7B18830E7EC667F7D9B301F82B36036A907976B9D54A7D9
 package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,8 +16,8 @@ public class ApqSubscriptionRelation  extends DomainBase {
      private long apqsn;
      private String loginid;
      private String businessUnit;
-     @JsonSerialize(using= JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String subscriptionIdent;

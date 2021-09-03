@@ -1,10 +1,11 @@
-// LINT_TAG 47C0767DF6C9E300A167399F3B6BEBA290D4FB7E3F6DC1D969C1E90DE70BE48E
+// LINT_TAG 8EFBDCA4C03F9F79AA9DB49C3975B65AF8CDDDB32C1020CB23A81DC47C459A62
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.io.Serializable;
 import java.util.Date;
 
@@ -19,8 +20,8 @@ public class RiSampLevel implements Serializable {
     private String prevLevel;
     private String changeDirection;
     private String changeId;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date changeDate;
     private String changeSource;
     private String changeReason;
@@ -29,8 +30,8 @@ public class RiSampLevel implements Serializable {
     private String rStatus;
     private String businessUnit;
     private String discontinue;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date changeEvent;
     private long riMasterPk;
     //Non Db Field

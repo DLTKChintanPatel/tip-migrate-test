@@ -226,7 +226,7 @@ public class NonconformanceClosureService {
         response.setCloseMtsn(closeMtsn);
         revision++;  //JPC 4/6/16
         response.setRevision(revision);
-        Date dateRevised = dateUtils.getCurrentDBDate();  //JPC 4/6/16
+        Date dateRevised = dateUtils.getCurrentUTCDate();  //JPC 4/6/16
         boolean result = nonconformanceClosureDAO.updateNCLineCls(ncLineClsPk, closeMtsn, isTextRevised, revision, loginId, attachmentGrp, dateRevised);
         if (!result){
             response.setMessage("Memo failed to updateRelation.");
@@ -284,7 +284,7 @@ public class NonconformanceClosureService {
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
         String originalStatus = nonconformToUpdate.getNcStatus();
         nonconformToUpdate.setNcStatus("CLS");
-        nonconformToUpdate.setNcDateCls(dateUtils.getCurrentDBDate());
+        nonconformToUpdate.setNcDateCls(dateUtils.getCurrentUTCDate());
         nonconformToUpdate.setNcDeptResp(userDAO.getDeptForUser(businessUnit, loginId));
 
         nonconformanceService.doMrbUploadClose(nonconformToUpdate);
@@ -383,7 +383,7 @@ public class NonconformanceClosureService {
             //If the dispCode is M set the mrpStatus to N otherwise set it to the dispCode
             ipTransact.setMrpStatus("M".equals(dispCode) ? "N" : dispCode);
             ipTransact.setWhoResp(userInfo.getLoginId());
-            ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
+            ipTransact.setDateTransact(dateUtils.getCurrentUTCDate());
 
             nonconformanceClosureDAO.commitChanges(ipTransact);
 
@@ -519,25 +519,25 @@ public class NonconformanceClosureService {
             ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
             ipInspection.setWhoModified(loginId);
             ipInspection.setInspBy(loginId);
-            ipInspection.setDateModified(utilDAO.getDBCurrentDate());
+            ipInspection.setDateModified(utilDAO.getCurrentUTCDate());
         }else{
             //mwi 5/1/2016 #32450 - we need to updateRelation the inspected by and related
             //record modification fields for linked non-serialized inspections.
             ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
             ipInspection.setWhoModified(loginId);
             ipInspection.setInspBy(loginId);
-            ipInspection.setDateModified(utilDAO.getDBCurrentDate());
+            ipInspection.setDateModified(utilDAO.getCurrentUTCDate());
         }
         //mwi 6/9/2016 #31965 - if we can complete the inspection, set the Date Completed and the Inspection Status
         if(canCloseIP){
-            ipInspection.setDateCompleted(utilDAO.getDBCurrentDate());
+            ipInspection.setDateCompleted(utilDAO.getCurrentUTCDate());
             ipInspection.setInspStatus("C");
         }
         //Commit any changed to ipInspection.
         nonconformanceClosureDAO.commitChanges(ipInspection);
         if(canCloseIP){
             if("T".equals(ipInspection.getIsSerialized())){
-                Date currentDBDate = dateUtils.getCurrentDBDate();
+                Date currentDBDate = dateUtils.getCurrentUTCDate();
             inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                 ipInspection.getWorkOrder(),
                 businessUnit,
@@ -745,7 +745,7 @@ public class NonconformanceClosureService {
 
             }
 
-            Date currentDBDate = dateUtils.getCurrentDBDate();
+            Date currentDBDate = dateUtils.getCurrentUTCDate();
             inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                 nonconform.getWorkOrder(),
                 businessUnit,
@@ -855,7 +855,7 @@ public class NonconformanceClosureService {
 
                     }
 
-                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    Date currentDBDate = dateUtils.getCurrentUTCDate();
                     inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                         nonconform.getWorkOrder(),
                         businessUnit,

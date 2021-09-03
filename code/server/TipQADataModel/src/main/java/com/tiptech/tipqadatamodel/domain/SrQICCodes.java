@@ -1,4 +1,4 @@
-// LINT_TAG 6503C99FBCF7A8CA81A50472B7526DCDA6BF72C4FA5960162473134BD9A3E226
+// LINT_TAG FF17F47FF6F9CEFD4A8B8AD53C4A9DF74219E43AC59B970BFFA0DCC2085536DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -23,8 +24,8 @@ public class SrQICCodes extends DomainBase{
     private String businessUnit;
     private String rStatus;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     
     public SrQICCodes() {

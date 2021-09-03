@@ -1,6 +1,11 @@
-// LINT_TAG CCE1EC597DF3DF80F9F6BBD83141A9934CA12B59261339BF85CB5E22D1BA420C
+// LINT_TAG C0227532D02C35568C645ED1566489813D6B338D0736A0CD8362C91B4C49E927
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -31,6 +36,8 @@ public class GOperationStatus extends DomainBase {
     private String suppressCriteriaMeasureRi;
     private String rStatus;
     private String whoModified;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
 

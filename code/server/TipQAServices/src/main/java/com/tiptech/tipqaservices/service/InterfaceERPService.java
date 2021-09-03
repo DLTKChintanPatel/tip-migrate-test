@@ -1,4 +1,4 @@
-// LINT_TAG ADCC1DE0FCC6B2C5AF4D399A3A0E2D120178FF2C091D5A27A3A71D06C8423FE6
+// LINT_TAG 29755364E76C7AD4231D43BCCF3A002E84D9ED36B49FAD7F6A5314857A634F3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,7 +96,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             } finally {
                 status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
-                status.setLastRunTime(dateUtils.getCurrentDBDate());
+                status.setLastRunTime(dateUtils.getCurrentUTCDate());
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
                 agentStatusDAO.update(status);
 
@@ -375,9 +375,9 @@ public class InterfaceERPService extends BaseBackgroundService {
             ) {
                 String scheduleType = AgentUtil.getScheduleType(agentInfo);
                 String scheduleInterval = AgentUtil.getScheduleInterval(agentInfo);
-                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
+                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate()));
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-                status.setLastRunTime(dateUtils.getCurrentDBDate());
+                status.setLastRunTime(dateUtils.getCurrentUTCDate());
                 logger.log(Level.DEBUG, "UPDATED GAGENT Status is :"+status);
                 agentStatusDAO.update(status);
             }
@@ -568,6 +568,10 @@ public class InterfaceERPService extends BaseBackgroundService {
         agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                 functionName + " Exception: " + ex.getMessage() +"\n" + stackTrace);
         logger.error(functionName + " Exception: ", ex);
+    }
+    public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        return interfaceProfile.getTimeZoneId();
     }
 
     public void completeAgentLogForAgent(String AgentName, InterfaceAgentLogDTO logDTO) throws Exception {

@@ -724,7 +724,7 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("businessUnitList", businessUnitList);
         List<Object[]> queryResponse = query.list();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         
         List<MaterialAllocationDTO> response;
         response = queryResponse.stream().map((element) -> new MaterialAllocationDTO(element)).map((materialAllocationDTO) -> {

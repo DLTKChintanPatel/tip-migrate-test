@@ -64,7 +64,7 @@ public class MessageJobDAO {
         Session session;
 
         job.setId(UUID.randomUUID().toString());
-        job.setCreatedAt(dateUtils.getCurrentDBDate());
+        job.setCreatedAt(dateUtils.getCurrentUTCDate());
 
         session = sessionFactory.getCurrentSession();
         session.save(job);

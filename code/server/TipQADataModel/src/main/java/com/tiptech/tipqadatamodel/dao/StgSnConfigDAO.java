@@ -85,7 +85,7 @@ public class StgSnConfigDAO extends BaseDAO {
         return notNullColumn;
     }
     void validateStgSnConfig(StgSnConfig snConfig, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(snConfig, logId, agentInfo, currentTime, logs, null, addNotNullColumn());
         snConfig.validateAllStringColumns(validationDto);
     }

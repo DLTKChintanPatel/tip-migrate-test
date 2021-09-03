@@ -1,11 +1,12 @@
-// LINT_TAG 5E623F7AE8400672C5EC9F8ECECB46E99DD533F4832659220EB2DE0A1A34A2F2
+// LINT_TAG 562CA2A34A05D8B1AA8FBDB65E6AB99B3F90834A90840906B3FEE83AF5503446
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class OpTimeLapseBatchRel extends DomainBase {
@@ -14,8 +15,8 @@ public class OpTimeLapseBatchRel extends DomainBase {
     private String batchNumber;
     private String OpCollectionBatchNumber;
     private String whoModified;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String rStatus;
     private long snsn;

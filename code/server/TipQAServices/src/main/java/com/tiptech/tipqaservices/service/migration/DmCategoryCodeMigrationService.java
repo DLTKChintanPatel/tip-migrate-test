@@ -150,7 +150,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getDmCategoryList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, DmCategory> existingCategoryCodeMap = getExistingDmCategoryCodeMap(resultantMigrationDTO.getDmCategoryList(), businessUnitList);
             approvalGroupMigrationService.importBatch(importTracker, resultantMigrationDTO, businessUnitList);
             for (DmCategory dmCategory : resultantMigrationDTO.getDmCategoryList()) {

@@ -1,4 +1,4 @@
-// LINT_TAG 10173E67BFBF7444C85991795E14A6BD7D9B1589E599C2809CFA882962DD642F
+// LINT_TAG 40FB7E79977101D332C5BC5E37CEE7126754017655D208C5F3A6E34AC3F68A68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,6 +131,9 @@ public class CorrectiveActionDAO extends BaseDAO {
     
     @Autowired
     private ProjectAccess projectAccess;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
 //    @Autowired
 //    private UtilDAO utilDAO;
@@ -760,11 +763,6 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CA_CODE G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN CA_SUPREC_POP_HEADER SUPREC ON CORRECT.CASN = SUPREC.CASN AND CALINE_D.CA_LETTER = SUPREC.CA_LETTER AND SUPREC.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("WHERE (CORRECT.CA_TYPE IN (:caTypes)) \n");
-            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"CORRECT.CA_STATUS")  &&
-                 !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"CORRECT.CANUMBER =")
-            ) {
-                sql.append("AND (CORRECT.CA_STATUS <> 'VD') \n");
-            }
             sql.append("AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
             if (suppliers != null && !suppliers.isEmpty()){
                 sql.append("AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
@@ -2049,7 +2047,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
     
     public List<Correct> getCaLateLetter(CaLateLetterRequestDTO request, String businessUnit) {
-//        Date date = utilDAO.getDBCurrentDate();
+//        Date date = utilDAO.getCurrentUTCDate();
         
         List<Correct> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
@@ -2506,6 +2504,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     public List<CaListingCaTypeDTO> getCaListing(CaListingReportRequestDTO request, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         String queryString = getCaListingSql(request);
+        String businessUnitTimeZoneId = businessUnitDAO.getGBusinessUnit(businessUnits.get(0)).getgBusinessUnitExt().getTimeZoneId();
         
         NativeQuery query = session.createNativeQuery( queryString );
         if (request.getCaDateCreatFrom() != null) {
@@ -2580,7 +2579,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 correct.setCaPn((String)result[1]);
                 correct.setCaQtyNc((BigDecimal)result[2]);
                 correct.setCaSummary((String)result[3]);
-                correct.setCaDateCreat((Date)result[4]);
+                correct.setCaDateCreat(dateUtils.convertTimeZone((Date)result[4], "UTC",businessUnitTimeZoneId ));
                 correct.setCustomerDueDate((Date)result[5]);
                 correct.setCaExtension((Date)result[6]);
                 correct.setCaType((String)result[7]);
@@ -3631,6 +3630,8 @@ public class CorrectiveActionDAO extends BaseDAO {
     public List<CaToChRelationDTO> caToChRelationList(CAToCHRelationRequestDTO req, List<String> caTypes){
         List<CaToChRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
+        String businessUnitTimeZone = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit())
+                .getgBusinessUnitExt().getTimeZoneId();
 
         if (caTypes.size() == 0) {
             caTypes.add("");
@@ -3656,7 +3657,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             CaToChRelationDTO dto = new CaToChRelationDTO();
             dto.setCasn(((Number) item[0]).longValue());
             dto.setCanumber((String) item[1]);
-            dto.setChDateCreat((Date) item[2]);
+            dto.setChDateCreat(dateUtils.convertTimeZone((Date) item[2], "UTC", businessUnitTimeZone));
             dto.setBusinessUnit((String) item[3]);
             dto.setChStatus((String) item[4]);
             dto.setChWhoResp((String) item[5]);
@@ -3696,6 +3697,8 @@ public class CorrectiveActionDAO extends BaseDAO {
         String sql = getCaToNcRelationListSql(req);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
+        String businessUnitTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit())
+                .getgBusinessUnitExt().getTimeZoneId();
 
         if (caTypes.size() == 0) {
             caTypes.add("");
@@ -3722,7 +3725,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             int index = 0;
             dto.setCasn(((Number) item[index++]).longValue());
             dto.setCanumber((String)item[index++]);
-            dto.setCaDateCreat((Date) item[index++]);
+            dto.setCaDateCreat(dateUtils.convertToBuTimeZone((Date) item[index++], businessUnitTimeZoneId));
             dto.setModLinkNum((String) item[index++]);
             dto.setModLinkSn(((Number) item[index++]).longValue());
             dto.setBusinessUnit((String) item[index++]);
@@ -3876,6 +3879,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString() );
+        String userTimeZoneId = businessUnitDAO.getGBusinessUnit(businessUnit).getgBusinessUnitExt().getTimeZoneId();
         
         if(req.getDateCreatedFrom() != null) {
             query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());
@@ -3953,7 +3957,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             dto.setCaSupplier(getTrimmedOrNullHandledString((String)item[index++]));
             dto.setCaSummary((String)item[index++]);
             dto.setCaQtyNc((BigDecimal)item[index++]);
-            dto.setDateModified((Date)item[index++]);
+            dto.setDateModified(dateUtils.convertTimeZone((Date)item[index++], "UTC", userTimeZoneId));
             dto.setSupplierName((String)item[index++]);
             response.add(dto);
         }
@@ -3987,7 +3991,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(getCaResponsePendingSql(req));
         if(!req.isReportOptionResponse()) {
-            query.setParameter("today", dateUtils.getCurrentDBDate());
+            query.setParameter("today", dateUtils.getCurrentUTCDate());
         }
         if (req.getDateCreatedFrom() != null) {
             query.setParameter("dateStart", req.getDateCreatedFrom());
@@ -4272,7 +4276,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             dto.setDateActionDue((Date)item[index++]);
             dto.setAssignedTo((String)item[index++]);
             dto.setCaType((String)item[index++]);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             if(currentDate.after(dto.getDateActionDue())) {
                 dto.setLateAction("LATE");
             }

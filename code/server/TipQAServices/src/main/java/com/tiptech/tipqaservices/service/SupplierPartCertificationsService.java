@@ -133,7 +133,7 @@ public class SupplierPartCertificationsService {
         List<SupplierPartCertificationDTO> pnCertDto = req.getPartCertifications();
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplierNumber(), req.getBusinessUnit());
         String currentUser = utilService.getCurrentLoginId();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         /** Delete part certification **/
         for(int j=0; j< pnCertificationFromDb.size(); j++){
             boolean found = false;
@@ -209,7 +209,7 @@ public class SupplierPartCertificationsService {
         List<RiMaster> riMasterRecords= itemDao.getRiMaster(srPnCert.getPartNumber(), srPnCert.getSupplierNumber(), businessUnits, srPnCert.getSiteCode(), request.isManageSupplierBySiteCode());
         
         String useAsSkipLot = srPnCert.getSkipLotApproved();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         if(!riMasterRecords.isEmpty()){
             for(RiMaster riMaster : riMasterRecords){
                 riMaster.setUseAsSkipLot(useAsSkipLot);
@@ -237,14 +237,14 @@ public class SupplierPartCertificationsService {
             gHostVendorPnCert.setVNumber(srPnCert.getSupplierNumber());
         }
         BeanUtils.copyProperties(srPnCert, gHostVendorPnCert);
-        gHostVendorPnCert.setChangeDate(dateUtils.getCurrentDBDate());
+        gHostVendorPnCert.setChangeDate(dateUtils.getCurrentUTCDate());
         gHostVendorPnCert.setRStatus("A"); 
         gHostVendorPnCert.setTranstat("R");
         partCertificationsDAO.updateGHostVendorPnCert(gHostVendorPnCert);
     }
      
     private void updateSrPnCert(SrPnCert srPnCert, SupplierPartCertificationListDTO request) throws SQLException{
-        srPnCert.setChangeDate(dateUtils.getCurrentDBDate());
+        srPnCert.setChangeDate(dateUtils.getCurrentUTCDate());
         srPnCert.setBusinessUnit(StringHelper.isNullorEmpty(srPnCert.getBusinessUnit())? request.getBusinessUnit() : srPnCert.getBusinessUnit());
         srPnCert.setLoginId(request.getLoginId());
     }

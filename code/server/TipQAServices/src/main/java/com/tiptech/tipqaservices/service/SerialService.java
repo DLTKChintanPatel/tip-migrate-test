@@ -262,7 +262,7 @@ public class SerialService {
         }
 
         serialAssign.setRevision( ( req.getgSerialAssign().getRevision() + 1 ) );
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         serialAssign.setDateModified( now );
         serialAssign.setWhoModified(userInfo.getLoginId());
         

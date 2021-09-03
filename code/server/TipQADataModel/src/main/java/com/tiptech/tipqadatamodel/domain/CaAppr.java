@@ -1,12 +1,13 @@
-// LINT_TAG E6A3574799FBCBA00350D8CE5E3E2A55DBDC11A02AD850A3E0E0E7F1D59D13B5
+// LINT_TAG A926F48CE6ADAC017A0D108C24728095A3F8E3C978C587CF665FF65B26E46B79
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -19,16 +20,16 @@ public class CaAppr  extends DomainBase {
      private long casn;
      private String presp;
      private String revision;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date datetimeAppr;
      private String approvedby;
      private String approvalStatus;
      private Long asmntOrder;
      private String businessUnit;
      private String linkedApprGroup;
-    private String apprRejectReason;
-    private Long apprRejectCommentMtsn;
+     private String apprRejectReason;
+     private Long apprRejectCommentMtsn;
 
     public Long getApprRejectCommentMtsn() {
         return apprRejectCommentMtsn;
