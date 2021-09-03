@@ -1,0 +1,69 @@
+<div id="cm_validation" class="white-bk">
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
+                            ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.reqCategoryCode">
+                        </div>
+                    <label for="reqCategoryCode">{{vm.vari[0].REQUIRE_CATEGORY_CODE}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
+                        ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.reqChangeClassification">
+                    </div>
+                    <label for="reqChangeClassification">{{vm.vari[0].REQUIRE_CHANGE_CLASSIFICATION}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
+                        ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.reqChangeDesc">
+                    </div>
+                    <label for="reqChangeDesc">{{vm.vari[0].REQUIRE_CHANGE_DESC}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
+                        ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.reqChangeEffectivity">
+                    </div>
+                    <label for="reqChangeEffectivity">{{vm.vari[0].REQUIRE_CHANGE_EFFECTIVITY}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
+                        ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.reqChangePriority">
+                    </div>
+                    <label for="reqChangePriority">{{vm.vari[0].REQUIRE_CHANGE_PRIORITY}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
+                        ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.reqDmNumber">
+                    </div>
+                    <label for="reqDmNumber">{{vm.vari[0].REQUIRE_DM_NUMBER}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" 
+                        ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.reqReasonForChange">
+                    </div>
+                    <label for="reqReasonForChange">{{vm.vari[0].REQUIRE_REASON_FOR_CHANGE}}</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

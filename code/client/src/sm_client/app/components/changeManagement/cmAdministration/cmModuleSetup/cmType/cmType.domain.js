@@ -1,11 +1,18 @@
-// LINT_TAG E25117BF2B10A292ED8E37FD3DC9CD835B4B3E2E43674210335755B5C2687AF6
+// LINT_TAG 8D2E0959ADEA9AEDC009BC14FD19A3EC0B8861D2E0440EF1580D2FEC25E9E2A0
 'use strict';
 
 class CmTypeDomain {
     constructor () {
         this.clear();
 
-        this.booleanFields = [
+        this.booleanFields = this.getBooleaFields();
+        this.detailedDateFields = [
+            "dateModified",
+        ];
+    }
+
+    getBooleaFields() {
+        return [
             "autoAssignAuthorWa",
             "autoAssignAuthorWcl",
             "restrictTaskCompletion",
@@ -13,9 +20,29 @@ class CmTypeDomain {
             "activateParallelEmails",
             "loginApprWpPriInterCont",
             "loginApprWclPriInterCont",
-        ];
-        this.detailedDateFields = [
-            "dateModified",
+            "reqlinkedCaClsBefCompCm",
+            "transferTextGenCA",
+            "useCmTypeToCaTypeRel",
+            "reqCategoryCode",
+            "reqChangeClassification",
+            "reqChangeDesc",
+            "reqChangeEffectivity",
+            "reqChangePriority",
+            "reqDmNumber",
+            "reqReasonForChange",
+            "alwVdFromNew",
+            "alwVdFromWp",
+            "alwVdFromWa",
+            "alwVdFromWcl",
+            "alwVdFromCls",
+            "restrictCls",
+            "alwRvrsFromCls",
+            "rvrsCmntPrmpt",
+            "forceReverseComment",
+            "reasCmntPrmpt",
+            "forceReassignComment",
+            "resetEscIfReassign",
+            "limitReassignToAuthor",
         ];
     }
 
