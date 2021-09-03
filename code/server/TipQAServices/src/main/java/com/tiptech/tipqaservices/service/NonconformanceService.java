@@ -1,4 +1,4 @@
-// LINT_TAG 583AA018113AF97C1418B3239A35E51F01CA4E6503127B1C1C9A7E4768A3A4C
+// LINT_TAG 93F19C5C31155B02484551B6D916C5CFFE21C8F3948D74C469D532863EEDC7BD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1742,7 +1742,7 @@ public class NonconformanceService {
         }
 
         validation = ValidationType.fromString(aType.getPoNumberValidate());
-        resultPair = validationService.validatePO(aNonconformance.getNcPo(), aNonconformance.getNcLn(), aNonconformance.getReleaseNum(), businessUnit, "T", validation);
+        resultPair = validationService.validatePO(aNonconformance.getNcPo(), aNonconformance.getNcLn(), aNonconformance.getReleaseNum(), businessUnit, "T", validation, fromInterface);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncPo", validation.getText());
         }

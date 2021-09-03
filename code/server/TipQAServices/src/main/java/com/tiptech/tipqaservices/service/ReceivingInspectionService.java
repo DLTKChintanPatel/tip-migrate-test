@@ -1,4 +1,4 @@
-// LINT_TAG 55D9CA71B3A5ED1CF7CFF819AAD11BB315B1DA2A609C87131102AD9F0C6B3AAB
+// LINT_TAG DC704B4416BFB92B7D2F3F8322539560CF47874D72F0DCD72952F52FC67830F8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -638,7 +638,7 @@ public class ReceivingInspectionService {
         nr.setCritType(critType);
         nr.setMeasurementType(measureType);
         nr.setSerialNum(serial);
-        nr.setWhoModified(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());   //niraj
+        nr.setWhoModified(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
         nr.setDateModified(dateUtils.getCurrentDBDate());
 
         return nr;
@@ -2052,7 +2052,7 @@ public class ReceivingInspectionService {
         return fkey.toString();
     }
 
-    private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster) throws Exception {
+    private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster, boolean isFromInterface) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         List<String> warningsAccepted = req.getUserAcceptedWarnings();
@@ -2117,7 +2117,7 @@ public class ReceivingInspectionService {
             String usePoLine = ("O".equals(riRecord.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi())) ? "F" : "T";
             resultPair = validationService.validatePO(
                     session, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum(), businessUnit,
-                    usePoLine, validationType);
+                    usePoLine, validationType, isFromInterface);
             addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
         }
 
@@ -2463,7 +2463,7 @@ public class ReceivingInspectionService {
             long resultAttachmentGrp
                     = attachmentsService.copyDMTemplatesToModule(
                     attachmentCopyRequestDTO,
-                    gBusinessUnit.getParentBu(),   //niraj
+                    gBusinessUnit.getParentBu(),
                     isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId() );
 
             return resultAttachmentGrp;
@@ -2542,7 +2542,7 @@ public class ReceivingInspectionService {
 
             if(req.isInitialize()) {
                 //validate the values passed in
-                String message = validateInitialization(session, riSetup, riRecord, req, itemMaster);
+                String message = validateInitialization(session, riSetup, riRecord, req, itemMaster, isFromInterface);
                 if (StringUtils.isNotEmpty(message)) {
                     response.setMessage(message);
                     return response;
@@ -3676,7 +3676,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, List<String> warningsAccepted, boolean isFromNC) throws Throwable {
+    private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, List<String> warningsAccepted, boolean isFromNC, boolean isFromInterface) throws Throwable {
 
 
         ResultAndMessage resultPair;
@@ -3746,7 +3746,7 @@ public class ReceivingInspectionService {
         if(!"O".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiPoNumber())) {
             validationType = ValidationType.fromString(riSetup.getPoNumberValidate());
             String usePoLine = ((rec.getIitype() == null) || ("O".equals(rec.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi()))) ? "F" : "T";
-            resultPair = validationService.validatePO(session, rec.getPoNumber(), rec.getLineNumber(), rec.getReleaseNum(), businessUnit, usePoLine, validationType);
+            resultPair = validationService.validatePO(session, rec.getPoNumber(), rec.getLineNumber(), rec.getReleaseNum(), businessUnit, usePoLine, validationType, isFromInterface);
             addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
         }
 
@@ -3861,7 +3861,7 @@ public class ReceivingInspectionService {
 
         String message = "";
         if (!dto.isValidationNotRequired()) {
-            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
+            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false, false);
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 message = tempMessage.trim();
@@ -5468,13 +5468,13 @@ public class ReceivingInspectionService {
         return opStatMap;
     }
 
-    private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req) throws Throwable {
+    private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req, boolean isFromInterface) throws Throwable {
         ResultAndMessage resultPair;
 
         boolean isFromNC = !isNull(req.getIsFromNC()) && req.getIsFromNC();
         List<String> acceptedWarnings = req.getUserAcceptedWarnings();
         boolean userAcceptedAllWarning = !isNull(req.getUserAcceptedAllWarnings()) && req.getUserAcceptedAllWarnings();
-        Map<String, String[]> fails = userAcceptedAllWarning ? new HashMap(): validateRiRecord(session, riRecord, riSetup, acceptedWarnings, isFromNC);
+        Map<String, String[]> fails = userAcceptedAllWarning ? new HashMap(): validateRiRecord(session, riRecord, riSetup, acceptedWarnings, isFromNC, isFromInterface);
         List<GOperationStatus> opStatList = null;
         Map<String, GOperationStatus> opStatMap = null;
         List<RiResult> resList = null;
@@ -5686,7 +5686,7 @@ public class ReceivingInspectionService {
         // validate
         if(req.isCompleteInspection()) {
 
-            Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req);
+            Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req, false);
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 response.setMessage(tempMessage.trim());
@@ -6400,7 +6400,7 @@ public class ReceivingInspectionService {
         if( StringUtils.isNotEmpty(req.getLocation())) {
             riRecord.setLocation(req.getLocation());
         }
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest);
+        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false);
         if(fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
             response.setMessage(tempMessage.trim());
@@ -7774,7 +7774,7 @@ public class ReceivingInspectionService {
             for(RiSubTierAssociation record: riSubTierAssociations) {
                 RiSubTierAssociation riAssociation = receivingDAO.getRiSubTierAssociation(record.getRiRecordPk(), record.getBusinessUnit(), record.getSubTierName(), record.getSubTierNumber());
                 if( riAssociation == null ) {
-                    record.setRevisedBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId()); //niraj
+                    record.setRevisedBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
                     record.setDateRevised(currentDate);
                     record.setRiRecordRevision(request.getRiRecordRevision());
                     record.setRStatus("A");
@@ -7801,7 +7801,7 @@ public class ReceivingInspectionService {
             riSubTierAssociationsToDelete.forEach(item -> {
                 RiSubTierAssoAudit riSubTierAssoAudit = new RiSubTierAssoAudit();
                 copyProperties(item, riSubTierAssoAudit);
-                riSubTierAssoAudit.setRevisedBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId()); //niraj
+                riSubTierAssoAudit.setRevisedBy(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
                 riSubTierAssoAudit.setDateRevised(currentDate);
                 riSubTierAssoAudit.setRiRecordRevision(request.getRiRecordRevision());
                 riSubTierAssoAudit.setRStatus("I");
@@ -7885,7 +7885,7 @@ public class ReceivingInspectionService {
                 if(guiElement != null && !isNullorEmpty(guiElement.getElementType()) && guiElement.getElementType().equals("customDataCalculation")) {
                     RiNumCustDataCalcHist riNumCustom = new RiNumCustDataCalcHist();
                     riNumCustom.setRiNumCustDataCalcHistPk(0);
-                    riNumCustom.setWhoModified(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId()); //niraj
+                    riNumCustom.setWhoModified(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
                     riNumCustom.setDateModified(dateUtils.getCurrentDBDate());
                     riNumCustom.setCritFk(critPk);
                     riNumCustom.setRevision(1);
@@ -8577,7 +8577,7 @@ public class ReceivingInspectionService {
         riRequest.setTransactList(null);
         riRequest.setUpdatedQtyFromNc(false);
         riRequest.setUserAcceptedAllWarnings(false);
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest);
+        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, isFromInterface);
         if (fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
             if(tempMessage.contains("INSPECT_REMARKS_SOFT")) {   //No need to display "Do you wish to continue?"
@@ -8664,7 +8664,7 @@ public class ReceivingInspectionService {
     private void autoFillRiCriteriaUsingSi(RiRecord riRecord, List<RiTransact> tlist, long sourceRiSn, RiSetup riSetup, List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs) throws Throwable {
         if(!"N".equals(riSetup.getAutofillRcvrCrit())) {
             if(automationLogs != null) {
-                automationLogs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "SI_AUTOMATION_AUTOFILL_INITIATED"));
+                automationLogs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Source Inspection Automation - Auto-Fill Matching Criteria Initiated"));
             }
             boolean matchingCriteriaFound = false;
             //Auto fill criteria based on RI setup
@@ -8727,9 +8727,9 @@ public class ReceivingInspectionService {
                 }
             }
             if(matchingCriteriaFound && automationLogs != null) {
-                automationLogs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "AUTO_FILL_MATCH_CRIT_FOUND"));
+                automationLogs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Auto-Fill Matching Criteria Found"));
             } else if (automationLogs != null) {
-                automationLogs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "NO_AUTO_FILL_MATCH_CRIT_FOUND"));
+                automationLogs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "No Auto-Fill Matching Criteria Found"));
             }
         }
     }

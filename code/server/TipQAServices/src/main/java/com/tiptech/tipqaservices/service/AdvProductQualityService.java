@@ -1,4 +1,4 @@
-// LINT_TAG 57EC322A0468B700D14B0EE43775054BBDF99B7AD720A9B956EC9ECD5D3FF541
+// LINT_TAG 50AFEB48DA5530F276BA72B41920A588A763F9F0911999DD4C2309CBD9D41A13
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -299,7 +299,7 @@ public class AdvProductQualityService extends BaseDAO {
         }
 
         validation = ValidationType.fromString(apqTypeHist.getPoNumberValidate());
-        resultPair = validationService.validatePO(session, apqRecord.getApqPo(), apqRecord.getApqLn(), apqRecord.getReleaseNum(), apqRecord.getBusinessUnit(), "T", validation);
+        resultPair = validationService.validatePO(session, apqRecord.getApqPo(), apqRecord.getApqLn(), apqRecord.getReleaseNum(), apqRecord.getBusinessUnit(), "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("apqPo", validation.getText());
         }

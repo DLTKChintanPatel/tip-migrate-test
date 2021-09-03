@@ -1,4 +1,4 @@
-// LINT_TAG 9ED6860042F12FBAF96ABA8AECE3176F82AA4AABEDDB8BBC6BC57A822EAFAB8C
+// LINT_TAG FA55F1868705A4EDA7187473FE99E18E83F17FD06396D1216B7EDBC65595EFD0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2982,7 +2982,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         validation = ValidationType.fromString(aType.getPoNumberValidate());
-        resultPair = validationService.validatePO(aCorrect.getCaPo(), aCorrect.getCaLn(), aCorrect.getReleaseNum(), businessUnit, "T", validation);
+        resultPair = validationService.validatePO(aCorrect.getCaPo(), aCorrect.getCaLn(), aCorrect.getReleaseNum(), businessUnit, "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caPo", validation.getText());
         }
