@@ -1,4 +1,4 @@
-// LINT_TAG 17E0C83141605BDF14FEB54712007A84F934C2BB5418B545B5303C599E3591DC
+// LINT_TAG 1EAE20BD96D3D7854F6853ECE85F628F19486031B412F551FC246B97752BDD6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -194,7 +194,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         return dmTaskCodeRecord;
     }
      
-    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String rStatus, List<String> businessUnitList) {
+    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String rStatus, List<String> businessUnitList, String appliesToCm) {
         
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GTaskPlanTemplateUpper.class);
@@ -220,6 +220,9 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesToAPQ)) {
             ca.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
+        }
+        if (!StringHelper.isNullorEmpty(appliesToCm)) {
+            ca.add(Restrictions.eq("appliesToCm", appliesToCm));
         }
         List<GTaskPlanTemplateUpper> dmTaskPlanList = ca.list();
         return dmTaskPlanList;

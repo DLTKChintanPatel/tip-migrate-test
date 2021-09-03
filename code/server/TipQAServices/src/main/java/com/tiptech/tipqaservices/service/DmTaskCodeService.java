@@ -1,4 +1,4 @@
-// LINT_TAG 2950ACBF0501F880AD04B62FF2606F4B9B8DA2D8CCE84DE2EF98CEE7A571AE00
+// LINT_TAG 838AE517E8E8BB44985B78CDE2375DE5170E230439A673127FF7E696646590FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,7 +93,7 @@ public class DmTaskCodeService {
         }
         List<GTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(),
                 req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat, req.getAppliesToAPQ(), req.getHeader(),
-                req.getRiskAssesmentRequired(), req.getAlwScheduleStatImpactApq());
+                req.getRiskAssesmentRequired(), req.getAlwScheduleStatImpactApq(), req.getAppliesToCm());
         if(result.size()>0){
             for(GTaskCode gTaskCodeObj:result){
                 gTaskCodeObj.setStringTaskPlanMtsn(getConvertedTextOfMemo("G", gTaskCodeObj.getBusinessUnit(), gTaskCodeObj.getTaskPlanMtsn(), gTaskCodeObj.getRStatus()));
@@ -110,7 +110,7 @@ public class DmTaskCodeService {
     public DmTaskCodeResponseDTO getDmTaskCodeList(GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(buList, null, null, null, req.getAppliesToDM(), "A", req.getAppliesToAPQ(), null, null, null);
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(buList, null, null, null, req.getAppliesToDM(), "A", req.getAppliesToAPQ(), null, null, null, req.getAppliesToCm());
         response.setDmTaskCodeList(dmTaskCodeList);
         return response;
     }
