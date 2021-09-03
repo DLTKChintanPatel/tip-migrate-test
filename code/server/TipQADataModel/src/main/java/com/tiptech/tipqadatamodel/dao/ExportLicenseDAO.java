@@ -74,7 +74,7 @@ public class ExportLicenseDAO extends BaseDAO {
 //                builder.equal(detailToLicenseJoin.get("isLicenseDeleted"), "F")));
 //        predicates.add(builder.or(
 //                builder.isNull(detailToLicenseJoin.<Date>get("exportDateValid")),
-//                builder.greaterThanOrEqualTo(detailToLicenseJoin.<Date>get("exportDateValid"), utilDAO.getDBCurrentDate())));
+//                builder.greaterThanOrEqualTo(detailToLicenseJoin.<Date>get("exportDateValid"), utilDAO.getCurrentUTCDate())));
 //        /**
 //         * Build Predicate List Ends
 //         */
@@ -93,7 +93,7 @@ public class ExportLicenseDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
         query.setParameterList("businessUnitList", businessUnits);
-        query.setParameter("dateValid", utilDAO.getDBCurrentDate());
+        query.setParameter("dateValid", utilDAO.getCurrentUTCDate());
   //      List<String> result = new ArrayList<>();
         List<String> qryResult = query.list();
 //        for(Object[] tmp : qryResult) {
@@ -121,7 +121,7 @@ public class ExportLicenseDAO extends BaseDAO {
             query.addEntity(AcExportLicenseDetail.class);
             query.setParameterList("businessUnitList", businessUnits);
             query.setParameterList("exportLicense", exportLicense);
-            query.setParameter("dateValid", utilDAO.getDBCurrentDate());
+            query.setParameter("dateValid", utilDAO.getCurrentUTCDate());
             return query.list();        
         } else {
             return new ArrayList<>();
@@ -143,7 +143,7 @@ public class ExportLicenseDAO extends BaseDAO {
         query.setParameter("partNumber", partNumber);
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameterList("exportLicense", exportLicense);
-        query.setParameter("dateValid", utilDAO.getDBCurrentDate());
+        query.setParameter("dateValid", utilDAO.getCurrentUTCDate());
         List result = query.list();
         isExportLicenseRelationExist = (result != null && result.size() > 0);
         return isExportLicenseRelationExist;
@@ -294,7 +294,7 @@ public class ExportLicenseDAO extends BaseDAO {
         AcExportLicenseDetail tempObj = null;
         List<Object[]> templist =  query.list();  
         List<AcExportLicenseDetail> acExportLicenseDetail = new ArrayList();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
 
         for(Object[] record : templist){
             if(currentDate.before((Date) record[13])){
@@ -584,7 +584,7 @@ public class ExportLicenseDAO extends BaseDAO {
         AcExportLicense tempObj = null;
         List<Object[]> templist =  query.list();  
         List<AcExportLicense> acExportLicenseList = new ArrayList();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
 
         for(Object[] record : templist){
             if(currentDate.before((Date) record[1])){

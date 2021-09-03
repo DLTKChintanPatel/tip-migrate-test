@@ -1,4 +1,4 @@
-// LINT_TAG DD7642B415C451EA99FD42F706D9E9D316978B32E51102D82B3E98B2F8B6C5B1
+// LINT_TAG 14836CE0B383024CF7DEFD81F2F79E2B4B5916A7D5E57D3A94CC8C06C22127BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import javax.persistence.Basic;
 import javax.persistence.FetchType;
@@ -27,8 +27,8 @@ public class SnSetupDTO {
 
     private long snSetupPk;
     private long snsetupSn;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date revisionDate;
     private String revisedBy;
     private String snValidate;

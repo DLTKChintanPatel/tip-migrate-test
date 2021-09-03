@@ -143,7 +143,7 @@ public class PartGroupService {
 
         BeanUtils.copyProperties(request, ipPgrpToCritExt);
         ipPgrpToCritExt.setRevisedBy(request.getLoginId());
-        ipPgrpToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+        ipPgrpToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
         ipPgrpToCritExt.setRStatus("A");
 
         if(ipPgrpToCritPk == 0L){

@@ -790,7 +790,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         query.setParameter("dpmSn", dpmSn);
         query.setParameter("partNumber", partNumber);
         query.setParameter("operationCode", OperationCode);
-        query.setParameter("calcDate", dateUtils.getCurrentDBDate());
+        query.setParameter("calcDate", dateUtils.getCurrentUTCDate());
         query.setParameter("opportunityQty", BigDecimal.valueOf(opportunityQty));
         query.setParameter("defectQty", BigDecimal.valueOf(defectQty));
         query.setParameter("dpm1", BigDecimal.valueOf(dpm1));

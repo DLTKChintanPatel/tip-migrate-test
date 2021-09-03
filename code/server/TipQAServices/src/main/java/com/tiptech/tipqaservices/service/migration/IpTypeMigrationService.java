@@ -258,7 +258,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
             ext.setTypeRev(typeObj.getTypeRev());
             ext.setTypeCode(typeObj.getTypeCode());
         }
-        typeObj.setRevisionDate(dateUtils.getCurrentDBDate());
+        typeObj.setRevisionDate(dateUtils.getCurrentUTCDate());
         typeObj.setRevisedBy(utilService.getCurrentLoginId());
 
         typeObj.setDfltCritStatus(validateImportedRecord(importTracker.getRecordMapForImport().getgOperationStatusMap(),

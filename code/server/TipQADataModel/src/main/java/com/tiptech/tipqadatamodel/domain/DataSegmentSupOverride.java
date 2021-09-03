@@ -1,6 +1,11 @@
-// LINT_TAG F491DCAE154C04F5B16760C49D5982F7EAD8E1CF96A491866601309B5D895411
+// LINT_TAG 9D5051820D678CE1D49B253A129C3A2A49BF1DEEBFC7FD654C96C7A81178A27A
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -13,6 +18,8 @@ public class DataSegmentSupOverride {
     private long overrideMtsn;
     private long overrideAttachmentGrp;
     private String whoApproved;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateApproved;
     private String overriddenFor;
 

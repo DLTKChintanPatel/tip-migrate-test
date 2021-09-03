@@ -79,6 +79,9 @@ public class TrainingManagementDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
     public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
         StringBuilder sql = new StringBuilder(1024);
         
@@ -1508,6 +1511,7 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmSkillsExpirationReportSubGroupDTO> getSkillsExpirationRecords(TmSkillsReportRequestDTO request) {
         String sql = getSkillsExpirationReportSql(request);
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", request.getBusinessUnit());
@@ -1545,8 +1549,8 @@ public class TrainingManagementDAO extends BaseDAO {
             int index = 0;
             reportResponseDto.setSkillLevel((String) queryRecord[index++]);
             reportResponseDto.setLoginId((String) queryRecord[index++]);
-            reportResponseDto.setDateExpires((Date) queryRecord[index++]);
-            reportResponseDto.setDateExtended((Date) queryRecord[index++]);
+            reportResponseDto.setDateExpires(dateUtils.convertToBuTimeZone((Date) queryRecord[index++], buTimeZoneId));
+            reportResponseDto.setDateExtended(dateUtils.convertToBuTimeZone((Date) queryRecord[index++], buTimeZoneId));
             reportResponseDto.setName((String) queryRecord[index] + " "+ (String) queryRecord[index+1]);
             index++;
             index++;
@@ -1636,6 +1640,7 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmSkillLevelByPersonnelReportDTO> getSkillLevelByPersonnelReportData(TmSkillsReportRequestDTO request) {
         String sql = getSkillLevelByPersonnelReportSql(request);
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("loginId", request.getLoginId());
@@ -1667,7 +1672,7 @@ public class TrainingManagementDAO extends BaseDAO {
             personnelReportDTO.setSkillLevel((String) queryRecord[index++]);
             personnelReportDTO.setDateSkillObtained((Date) queryRecord[index++]);
             personnelReportDTO.setDateSkillExpires((Date) queryRecord[index++]);
-            personnelReportDTO.setDateExtended((Date)queryRecord[index++]);
+            personnelReportDTO.setDateExtended(dateUtils.convertToBuTimeZone((Date)queryRecord[index++], buTimeZoneId));
             personnelReportDTO.setReasonModified((String) queryRecord[index++]);
             personnelReportDTO.setTestScore((String) queryRecord[index++]);
             personnelReportDTO.setDateTested((Date) queryRecord[index++]);

@@ -1,5 +1,5 @@
-// LINT_TAG D0C5EBCB3A5BEB0857CF84C65598D9B33928439651765E31CD12AED9FA4A9EC1
-// LINT_TAG 16480FD0DA9B15DBB1DC7160049E09FE49C1A4A2A590291CEDA646081AAC2179
+// LINT_TAG 2A0F405255D3D6395B16D0A72676C5D64868253ECC3F3075F32ECF62BDE543D9
+// LINT_TAG E40AB9820763BF889108DE30F363E719ED7D3DE3116D5878923BEBA41D4CA909
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,14 +9,14 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskCaTypeRelSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskProcessReportTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactUpdateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -25,6 +25,7 @@ import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RskTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypePotAreaOfImpactUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskTypeRelProcessReportTypeDeleteRequestDTO;
@@ -68,6 +69,38 @@ public class RskTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskTypesToCreate", method = RequestMethod.PUT)
+    public RskTypeResponseDTO getRskTypesToCreate(@RequestBody BaseRequestDTO request) {
+        RskTypeResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = rskTypeService.getRskTypesToCreate(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskTypeHistList", method = RequestMethod.PUT)
+    public RskTypeHistListResponseDTO getRskTypeHistList(@RequestBody RskTypeRequestDTO request) {
+        RskTypeHistListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = rskTypeService.getRskTypeHistList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskTypeHistListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

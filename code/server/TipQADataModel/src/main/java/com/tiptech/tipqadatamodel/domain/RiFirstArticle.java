@@ -1,4 +1,4 @@
-// LINT_TAG 5124ABAE2762B6C3290A21BC86453C2CCCA1EF2E2A34A7E029B2EF234E9191C6
+// LINT_TAG 32EDB80CF11EDECA605879661E8FFF1DCD868A117DEE7E06EA9150C9B13C2FDA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -28,8 +31,8 @@ public class RiFirstArticle  extends DomainBase {
      private String businessUnit;
      private long revision;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String partType;
      private String faiType;
@@ -44,8 +47,8 @@ public class RiFirstArticle  extends DomainBase {
      private String poNumber;
      private String faiComplete;
      private String completedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateCompleted;
      private String hardCopy;
      private String reasonForReactivation;

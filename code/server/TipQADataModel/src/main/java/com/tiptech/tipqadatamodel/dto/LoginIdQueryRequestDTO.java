@@ -1,5 +1,10 @@
-// LINT_TAG D92B24EE7F8BC55369DE73742194895848017DBF5DBBF495060AC71645D6805A
+// LINT_TAG 7377C5F23CDFBA738F3A12AFAFAA7BDE381ABEEAEA2B59B85B437D0E8AC02348
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -13,7 +18,11 @@ public class LoginIdQueryRequestDTO {
     private String inspStampId;
     private String email;
     private String dfltBusinessUnit;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date lastLoggedInDateFrom;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date lastLoggedInDateTo;
     private Long failedLogins;
     private String departmentNumber;

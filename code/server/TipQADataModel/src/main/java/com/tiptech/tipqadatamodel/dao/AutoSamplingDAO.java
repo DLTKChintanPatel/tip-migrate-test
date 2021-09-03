@@ -431,7 +431,7 @@ public class AutoSamplingDAO extends BaseDAO {
         ExecuteZ14Samp(setupParameters);
         Execute1916Samp(setupParameters);
 
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         riSetup.setAutoSampRunDate(currentDate);
         saveOrUpdate(riSetup);
 
@@ -952,7 +952,7 @@ public class AutoSamplingDAO extends BaseDAO {
             QueryClass slGoodIP,
             QueryClass slGoodIPwTight,
             QueryClass slScrapIP) throws SQLException {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         GetIPNCRecords(slNonConform, setupParameters.businessUnit);
         GetIPRecords(setupParameters.ipDayOverrideTight, 
                 setupParameters.businessUnit, 
@@ -1492,7 +1492,7 @@ public class AutoSamplingDAO extends BaseDAO {
     }
     
     public void ProcessRI1916(SetupParameters setupParameters) throws SQLException {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         
         QueryClass qTemp = new QueryClass();
         BuildProcessRIQuery("1916",
@@ -2000,7 +2000,7 @@ public class AutoSamplingDAO extends BaseDAO {
     
     public void ProcessIP1916(SetupParameters setupParameters) throws SQLException {
         Date ChangeEvent = null;
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         
         QueryClass slNonConform = new QueryClass();
         QueryClass slGoodIP = new QueryClass();
@@ -2245,7 +2245,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 + " RIS.CHANGE_DATE, RIS.CHANGE_DIRECTION"
                 + " FROM RI_RECORD RIR INNER JOIN RI_MASTER RIM ON ";
         
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         
         QueryClass qTempl = new QueryClass();
         qTempl.append(" SELECT DISTINCT ");
@@ -2398,7 +2398,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     }
                     if("G".equals(cdsTemp.ID)) {
                         if(setupParameters.riRiGoodRcpts.intValue()>0 && setupParameters.riRiGoodRcpts.intValue() == cnt) {
-                            ChangeEvent = dateUtils.getCurrentDBDate();
+                            ChangeEvent = dateUtils.getCurrentUTCDate();
                             UpdateRI(TDirection.diRelax,
                                     PN,
                                     PR,
@@ -2418,7 +2418,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         }
                     } else {
                         if(setupParameters.riNcBadQty.intValue()>0 && setupParameters.riNcBadQty.intValue() == cnt) {
-                            ChangeEvent = dateUtils.getCurrentDBDate();
+                            ChangeEvent = dateUtils.getCurrentUTCDate();
                             UpdateRI(TDirection.diTighten,
                                     PN,
                                     PR,
@@ -2475,7 +2475,7 @@ public class AutoSamplingDAO extends BaseDAO {
             QueryClass slGoodIP,
             QueryClass slScrapIP) throws SQLException{
         
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         if(ipDayOverrideTight == null) {
             ipDayOverrideTight = 0L;
         }
@@ -2921,7 +2921,7 @@ public class AutoSamplingDAO extends BaseDAO {
                 , logs, saveLog);
             return;
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         for(IpSampLevel itrIpSampLevel: ipSampLevelList) {
             try {
                 IpSampLevel ipSampLevel = new IpSampLevel();
@@ -3183,7 +3183,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     logs, saveLog);
             return;
         }
-        Date changeDate = dateUtils.getCurrentDBDate();
+        Date changeDate = dateUtils.getCurrentUTCDate();
         for(RiSampLevel sampLevel: riSampLevelList) { 
         // Expectation: the list will contain only one record
             try {

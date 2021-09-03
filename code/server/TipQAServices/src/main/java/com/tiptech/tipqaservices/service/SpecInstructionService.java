@@ -228,7 +228,7 @@ public class SpecInstructionService {
             concatenatedInstruction.setPlanApprovalStatus("NEW");
             concatenatedInstruction.setRecordChanged("F");
             concatenatedInstruction.setWhoModified(userInfo.getLoginId());
-            concatenatedInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            concatenatedInstruction.setDateModified(dateUtils.getCurrentUTCDate());
             concatenatedInstruction.setWorkOrder(snSetup.getSubstWorkOrder());
             concatenatedInstruction.setPartNumber(isNullorEmpty(partNumber) ? snSetup.getSubstPartNumber() : partNumber);
             concatenatedInstruction.setPartRevision(isNullorEmpty(partRevision) ? snSetup.getSubstPartRev() : partRevision);

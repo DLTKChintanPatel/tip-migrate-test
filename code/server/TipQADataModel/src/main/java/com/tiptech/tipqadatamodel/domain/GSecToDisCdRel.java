@@ -1,11 +1,12 @@
-// LINT_TAG 717C7ECFABAD248B2DDFCB124E860FB3927803FE0BEC2C60A59B6336D3FE15DD
+// LINT_TAG D7F39F88C086BA6B0A6AF2D05BF8B81D200E17AF7305AEBA2C50642038F797D2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -22,8 +23,8 @@ public class GSecToDisCdRel  extends DomainBase {
      private String disCode;
      private String businessUnit;
      private String origBusinessUnit;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
 

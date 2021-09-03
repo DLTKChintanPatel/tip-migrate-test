@@ -1,12 +1,13 @@
-// LINT_TAG 8BB909DEAC78FD4D981A93B4C63D7B5B560EC1AE5CFEAD5E61FFEE47CAE9479A
+// LINT_TAG 680AE90706139A42E4BF7E0E92D2BD0665BDA0F05D0242BD9A8BAFE3BB2999E1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -25,8 +26,8 @@ public class SrVendorType  extends DomainBase {
     @JsonProperty("RStatus")
     private String RStatus;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public SrVendorType() {

@@ -1,12 +1,12 @@
-// LINT_TAG B036880F593E5DBA70D17850D47776C81323D1F48C9355F37AD4E21CFF9977DB
+// LINT_TAG 817F5EBB124BCF1A7C28C1EA614FD72E3A6C3C3868EAEC7154B7E225E288A215
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -25,8 +25,8 @@ public class SfeClock  extends DomainBase {
      private String operationCode;
      private long stepOrder;
      private String workCenter;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date clockInOutTime;
      private String businessUnit;
      private Long stepOrderSub;

@@ -1,10 +1,11 @@
-// LINT_TAG F32B23F6806F4D4428AB44B6AA473DEEE392E4115F336D4BF4DA9B502B9A0F03
+// LINT_TAG 38371992B65A8EB35B94D3B38B6BCFA4EA17ECAF745E463D22E970EC22D49D87
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class GDepartmentToAprovalRelationsDetailsDTO {
@@ -18,8 +19,8 @@ public class GDepartmentToAprovalRelationsDetailsDTO {
     private String businessUnit;
 
     private String revisedBy;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateRevised;
 //    private String origBusinessUnit;
 

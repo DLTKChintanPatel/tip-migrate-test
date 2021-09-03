@@ -1,4 +1,4 @@
-// LINT_TAG 907A87A76F4146A0A901537B4A6C1C9A5B019E97201BCC2DA381F43B4D82C84A
+// LINT_TAG 80551B41A6F7F0747C301ECCD2B5DA0A90C93D8B797272E91922011779B224B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -44,13 +44,13 @@ public class WoOpStepResultDTO {
     @JsonProperty("RStatus")
     private String RStatus;
     private String whoModifiedStep;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModifiedStep;
     private String hostMrpType;
     private String hostOrganization;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date hostLastImportDate;
     private long hostItemid;
     private long stepOrderSub;

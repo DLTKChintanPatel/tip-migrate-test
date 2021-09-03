@@ -1,12 +1,13 @@
-// LINT_TAG 6F5CAD6D627C4C5BFA9F8AD106BF2FC9C7F822C279DDB23F37BCB9261B9925A6
+// LINT_TAG 3AD29B85EBEC00856443D58A3D393BCB32058484A19BB88D0B7F6414A6007056
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -19,16 +20,16 @@ public class IpFirstReceiptAudit  extends DomainBase {
      private String partNumber;
      private String partRevision;
      private String operationCode;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date firstDate;
      private String forceFiOnNextR;
      private long ipFirstRecptId;
      private String businessUnit;
      private long revision;
      private String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateModified;
      private String partType;
      private String faiType;
@@ -36,15 +37,15 @@ public class IpFirstReceiptAudit  extends DomainBase {
      private Long ipsn;
      private String serialNum;
      private String reviewedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date reviewDate;
      private String faiOrgCode;
      private String poNumber;
      private String faiComplete;
      private String completedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateCompleted;
      private String hardCopy;
      private String reasonForReactivation;
@@ -55,8 +56,8 @@ public class IpFirstReceiptAudit  extends DomainBase {
      private long faiScopeAttachGrp;
      private String isFaiScopeTextRevised;
      private String isFaiAttachmentRevised;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date configEffectiveDate;
      private String designChange;
      private String mfgSources;

@@ -123,7 +123,7 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
 
     private void validateWoRouteHeader(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkOrderRouteHeader, logId, agentInfo, currentTime, logs);
         stgWorkOrderRouteHeader.validateAllStringColumns(validationDto);
     }

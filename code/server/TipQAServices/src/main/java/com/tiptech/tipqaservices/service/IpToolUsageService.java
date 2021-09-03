@@ -60,7 +60,7 @@ public class IpToolUsageService {
         BeanUtils.copyProperties(ipResultToolUsage, req);        
         ipResultToolUsage.setReasonModified("I");
         ipResultToolUsage.setRevision(1L);
-        ipResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
+        ipResultToolUsage.setDateUsed(dateUtils.getCurrentUTCDate());
         ipResultToolUsage = ipToolUsageDAO.saveTool(ipResultToolUsage);        
         BeanUtils.copyProperties(req, ipResultToolUsage);   //merge back modified values.
         GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
@@ -78,7 +78,7 @@ public class IpToolUsageService {
         BeanUtils.copyProperties(ipResultToolUsageHist, req);
         ipResultToolUsageHist.setReasonModified("D");
         ipResultToolUsageHist.setRevision(ipResultToolUsage.getRevision() + 1L);  
-        ipResultToolUsageHist.setDateUsed(dateUtils.getCurrentDBDate());
+        ipResultToolUsageHist.setDateUsed(dateUtils.getCurrentUTCDate());
         ipToolUsageDAO.deleteTool(ipResultToolUsage, ipResultToolUsageHist);
     }
 }

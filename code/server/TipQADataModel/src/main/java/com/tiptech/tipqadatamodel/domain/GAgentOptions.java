@@ -1,7 +1,12 @@
-// LINT_TAG 282E3F31CCBD01DC7A02355E6E3C418D876071ABFFED64F05EC3AE3F76FEBB75
+// LINT_TAG 775BCAC199E39D837E4B9C35A561B96E062230286E2A09ABC4F1F442C169EAA7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.sql.Clob;
 import java.util.Date;
@@ -17,6 +22,8 @@ public class GAgentOptions  extends DomainBase {
      private long agentOptionsPk;
      private Clob agentOptions;
      private String revisedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
      private Set GAgentStatusesForInterfaceOptionsPk = new HashSet(0);
      private Set GAgentStatusesForAgentOptionsPk = new HashSet(0);

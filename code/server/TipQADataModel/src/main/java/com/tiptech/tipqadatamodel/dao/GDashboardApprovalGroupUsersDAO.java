@@ -1,4 +1,4 @@
-// LINT_TAG 408632E116226A56D5E3F208619C8DF9340A5A456A32927DEC0FE15957296403
+// LINT_TAG C0AFC6F8A88FAA3E16DF71156FF5400207CD7DB77E57D9835CA59BE52D103E66
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -22,13 +22,52 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
             sql.append("FROM NONCONFORM N \n");
             sql.append("INNER JOIN NC_APPR APPR ON APPR.NCSN = N.NCSN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
-            sql.append("WHERE APPR.PRESP IN ( :approvers ) \n");
+            sql.append("WHERE APPR.PRESP " );
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append("IN ( :approvers ) \n");
             sql.append("AND N.NC_TYPE IN ( :typeList ) \n");
             sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
             sql.append("AND N.BUSINESS_UNIT = (:bu) \n");
             sql.append("AND N.NC_STATUS = 'WA' \n");
             sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM NC_APPR APPR2 WHERE APPR2.NCSN = APPR.NCSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
             sql.append("GROUP BY N.BUSINESS_UNIT, APPR.PRESP ");
+
+            LOGGER.debug("getApprovalGroupNCCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("approvers", approvers);
+            query.setParameter("bu", businessUnit);
+
+
+            query.setParameterList("typeList", ncTypes);
+
+            List<Object[]> queryResult = query.list();
+
+            result = objListToMap(queryResult);
+        }
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupNCAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> ncTypes) {
+
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (ncTypes != null && !ncTypes.isEmpty()) {
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT N.BUSINESS_UNIT, n.NC_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("FROM NONCONFORM N  \n");
+            sql.append("WHERE N.NC_WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :approvers ) \n");
+            sql.append("AND N.NC_TYPE IN ( :typeList )  \n");
+            sql.append("AND N.BUSINESS_UNIT = (:bu)\n");
+            sql.append("AND (N.NC_STATUS <> 'VD') \n");
+            sql.append("AND (N.NC_STATUS <> 'CLS') \n");
+            sql.append("GROUP BY N.BUSINESS_UNIT, n.NC_WHO_RESP \n");
 
             LOGGER.debug("getApprovalGroupNCCounts: " + sql.toString());
 
@@ -108,6 +147,41 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             query.setParameter("bu", businessUnit);
 
             List<Object[]> queryResult = query.list();
+            result = objListToMap(queryResult);
+        }
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupCaAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> caTypes) {
+
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (caTypes != null && !caTypes.isEmpty()) {
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT C.BUSINESS_UNIT, C.CA_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("FROM CORRECT C  \n");
+            sql.append("WHERE C.CA_WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :approvers ) \n");
+            sql.append("AND C.CA_TYPE IN ( :typeList )  \n");
+            sql.append("AND C.BUSINESS_UNIT = (:bu)\n");
+            sql.append("AND (C.CA_STATUS <> 'VD') \n");
+            sql.append("AND (C.CA_STATUS <> 'CLS') \n");
+            sql.append("GROUP BY C.BUSINESS_UNIT, C.CA_WHO_RESP \n");
+
+            LOGGER.debug("getApprovalGroupCaCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("approvers", approvers);
+            query.setParameter("bu", businessUnit);
+
+
+            query.setParameterList("typeList", caTypes);
+
+            List<Object[]> queryResult = query.list();
+
             result = objListToMap(queryResult);
         }
         return result;
@@ -212,6 +286,41 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
+    public Map<String, Map<String, Integer>> getApprovalGroupChAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> chTypes) {
+
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (chTypes != null && !chTypes.isEmpty()) {
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT C.BUSINESS_UNIT, C.CH_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("FROM CH_IDENTIFICATION C  \n");
+            sql.append("WHERE C.CH_WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :approvers ) \n");
+            sql.append("AND C.CH_TYPE IN ( :typeList )  \n");
+            sql.append("AND C.BUSINESS_UNIT = (:bu)\n");
+            sql.append("AND (C.CH_STATUS <> 'VD') \n");
+            sql.append("AND (C.CH_STATUS <> 'CLS') \n");
+            sql.append("GROUP BY C.BUSINESS_UNIT, C.CH_WHO_RESP \n");
+
+            LOGGER.debug("getApprovalGroupChCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("approvers", approvers);
+            query.setParameter("bu", businessUnit);
+
+
+            query.setParameterList("typeList", chTypes);
+
+            List<Object[]> queryResult = query.list();
+
+            result = objListToMap(queryResult);
+        }
+        return result;
+    }
+
     public Map<String, Map<String, Integer>> getApprovalGroupAmCounts(Session session, List<String> assignTO, String businessUnit, List<String> amTypes) {
 
         Map<String, Map<String, Integer>> result = new HashMap<>();
@@ -277,6 +386,41 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             query.setParameterList("typeList", dmTypes);
             List<Object[]> queryResult = query.list();
+            result = objListToMap(queryResult);
+        }
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupDmAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> dmTypes) {
+
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (dmTypes != null && !dmTypes.isEmpty()) {
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT DD.BUSINESS_UNIT, DD.WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("FROM DM_DOCUMENT DD  \n");
+            sql.append("WHERE DD.WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :approvers ) \n");
+            sql.append("AND DD.DM_TYPE_CODE IN ( :typeList )  \n");
+            sql.append("AND DD.BUSINESS_UNIT = (:bu)\n");
+            sql.append("AND (DD.DM_STATUS <> 'VD') \n");
+            sql.append("AND (DD.DM_STATUS <> 'CLS') \n");
+            sql.append("GROUP BY DD.BUSINESS_UNIT, DD.WHO_RESP \n");
+
+            LOGGER.debug("getApprovalGroupDmCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("approvers", approvers);
+            query.setParameter("bu", businessUnit);
+
+
+            query.setParameterList("typeList", dmTypes);
+
+            List<Object[]> queryResult = query.list();
+
             result = objListToMap(queryResult);
         }
         return result;
@@ -411,32 +555,79 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupApqCounts(Session session, List<String> whoResp, String businessUnit, List<String> apqTypes) {
-
+    public Map<String, Map<String, Integer>> getApprovalGroupApqCounts(Session session, List<String> approvers, String businessUnit, List<String> apqTypes) {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (apqTypes != null && !apqTypes.isEmpty()) {
             StringBuilder sql = new StringBuilder(1024);
 
-            sql.append(" SELECT BUSINESS_UNIT, APQ_WHO_RESP, COUNT(1) AS TOTCNT \n");
-            sql.append(" FROM APQ_RECORD \n");
-            sql.append(" WHERE APQ_WHO_RESP IN ( :logs ) \n");
+            sql.append("SELECT AR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+            sql.append("FROM APQ_RECORD AR \n");
+            sql.append("INNER JOIN APQ_APPR APPR ON APPR.APQSN = AR.APQSN AND APPR.BUSINESS_UNIT = AR.BUSINESS_UNIT \n");
+            sql.append("WHERE \n");
+            sql.append(" AR.APQ_TYPE IN ( :typeList ) \n");
 
-            sql.append(" AND BUSINESS_UNIT = (:bu) \n");
+            if (approvers != null && !approvers.isEmpty()) {
+                sql.append(" AND APPR.PRESP IN ( :approvers ) \n");
+            }
+            sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
 
-            sql.append(" AND APQ_TYPE IN ( :typeList ) \n");
-            sql.append(" AND (APQ_STATUS <> 'VD') \n");
-            sql.append(" AND (APQ_STATUS <> 'CLS') \n");
-            sql.append(" GROUP BY BUSINESS_UNIT, APQ_WHO_RESP ");
+
+            sql.append("AND AR.BUSINESS_UNIT = (:bu) \n");
+
+
+            sql.append("AND AR.APQ_STATUS = 'WA' \n");
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM APQ_APPR APPR2 WHERE APPR2.APQSN = APPR.APQSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+            sql.append("GROUP BY AR.BUSINESS_UNIT, APPR.PRESP ");
 
             LOGGER.debug("getApqCounts: " + sql.toString());
 
             NativeQuery query = session.createNativeQuery(sql.toString());
-            query.setParameterList("logs", whoResp);
+
+            if (approvers != null && !approvers.isEmpty()) {
+                query.setParameterList("approvers", approvers);
+            }
 
             query.setParameter("bu", businessUnit);
 
-            query.setParameterList("typeList", apqTypes);
+            if (apqTypes != null && !apqTypes.isEmpty()) {
+                query.setParameterList("typeList", apqTypes);
+            }
             List<Object[]> queryResult = query.list();
+            result = objListToMap(queryResult);
+        }
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupApqAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> ApqTypes) {
+
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (ApqTypes != null && !ApqTypes.isEmpty()) {
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT AR.BUSINESS_UNIT, AR.APQ_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("FROM APQ_RECORD AR  \n");
+            sql.append("WHERE AR.APQ_WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :approvers ) \n");
+            sql.append("AND AR.APQ_TYPE IN ( :typeList )  \n");
+            sql.append("AND AR.BUSINESS_UNIT = (:bu)\n");
+            sql.append("AND (AR.APQ_STATUS <> 'VD') \n");
+            sql.append("AND (AR.APQ_STATUS <> 'CLS') \n");
+            sql.append("GROUP BY AR.BUSINESS_UNIT, AR.APQ_WHO_RESP \n");
+
+            LOGGER.debug("getApprovalGroupApqCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("approvers", approvers);
+            query.setParameter("bu", businessUnit);
+
+
+            query.setParameterList("typeList", ApqTypes);
+
+            List<Object[]> queryResult = query.list();
+
             result = objListToMap(queryResult);
         }
         return result;
@@ -471,32 +662,80 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         return result;
     }
 
-    public Map<String, Map<String, Integer>> getApprovalGroupFmeCounts(Session session, List<String> whoResp, String businessUnit, List<String> fmeTypes) {
-
+    public Map<String, Map<String, Integer>> getApprovalGroupFmeCounts(Session session, List<String> approvers, String businessUnit, List<String> fmeTypes) {
         Map<String, Map<String, Integer>> result = new HashMap<>();
         if (fmeTypes != null && !fmeTypes.isEmpty()) {
             StringBuilder sql = new StringBuilder(1024);
 
-            sql.append(" SELECT BUSINESS_UNIT, FME_WHO_RESP, COUNT(1) AS TOTCNT \n");
-            sql.append(" FROM FME_RECORD \n");
-            sql.append(" WHERE FME_WHO_RESP IN ( :logs ) \n");
+            sql.append("SELECT FR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+            sql.append("FROM FME_RECORD FR \n");
+            sql.append("INNER JOIN FME_APPR APPR ON APPR.FMESN = FR.FMESN AND APPR.BUSINESS_UNIT = FR.BUSINESS_UNIT \n");
+            sql.append("WHERE \n");
+            sql.append(" FR.FME_TYPE IN ( :typeList ) \n");
 
-            sql.append(" AND BUSINESS_UNIT = (:bu) \n");
+            if (approvers != null && !approvers.isEmpty()) {
+                sql.append(" AND APPR.PRESP IN ( :approvers ) \n");
+            }
+            sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
 
-            sql.append(" AND FME_TYPE IN ( :typeList ) \n");
-            sql.append(" AND (FME_STATUS <> 'VD') \n");
-            sql.append(" AND (FME_STATUS <> 'CLS') \n");
-            sql.append(" GROUP BY BUSINESS_UNIT, FME_WHO_RESP ");
+
+            sql.append("AND FR.BUSINESS_UNIT = (:bu) \n");
+
+
+            sql.append("AND FR.FME_STATUS = 'WA' \n");
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM FME_APPR APPR2 WHERE APPR2.FMESN = APPR.FMESN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+            sql.append("GROUP BY FR.BUSINESS_UNIT, APPR.PRESP ");
 
             LOGGER.debug("getFmeCounts: " + sql.toString());
 
             NativeQuery query = session.createNativeQuery(sql.toString());
-            query.setParameterList("logs", whoResp);
+
+            if (approvers != null && !approvers.isEmpty()) {
+                query.setParameterList("approvers", approvers);
+            }
 
             query.setParameter("bu", businessUnit);
 
-            query.setParameterList("typeList", fmeTypes);
+            if (fmeTypes != null && !fmeTypes.isEmpty()) {
+                query.setParameterList("typeList", fmeTypes);
+            }
             List<Object[]> queryResult = query.list();
+            result = objListToMap(queryResult);
+        }
+        return result;
+
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupFmeAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> FmeTypes) {
+
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (FmeTypes != null && !FmeTypes.isEmpty()) {
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT FR.BUSINESS_UNIT, FR.FME_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("FROM FME_RECORD FR  \n");
+            sql.append("WHERE FR.FME_WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :approvers ) \n");
+            sql.append("AND FR.FME_TYPE IN ( :typeList )  \n");
+            sql.append("AND FR.BUSINESS_UNIT = (:bu)\n");
+            sql.append("AND (FR.FME_STATUS <> 'VD') \n");
+            sql.append("AND (FR.FME_STATUS <> 'CLS') \n");
+            sql.append("GROUP BY FR.BUSINESS_UNIT, FR.FME_WHO_RESP \n");
+
+            LOGGER.debug("getApprovalGroupFmeCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("approvers", approvers);
+            query.setParameter("bu", businessUnit);
+
+
+            query.setParameterList("typeList", FmeTypes);
+
+            List<Object[]> queryResult = query.list();
+
             result = objListToMap(queryResult);
         }
         return result;
@@ -519,6 +758,114 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("GROUP BY FME_RECORD.BUSINESS_UNIT, FME_TASK_PLAN.ASSIGN_TO ");
 
         LOGGER.debug("getFmeTaskCounts: " + sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("logs", assignTo);
+
+        query.setParameter("bu", businessUnit);
+
+
+        List<Object[]> queryResult = query.list();
+        Map<String, Map<String, Integer>> result = objListToMap(queryResult);
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupRskCounts(Session session, List<String> approvers, String businessUnit, List<String> rskTypes) {
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (rskTypes != null && !rskTypes.isEmpty()) {
+            StringBuilder sql = new StringBuilder(1024);
+
+            sql.append("SELECT RR.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
+            sql.append("FROM RSK_RECORD RR \n");
+            sql.append("INNER JOIN RSK_APPR APPR ON APPR.RSKSN = RR.RSKSN AND APPR.BUSINESS_UNIT = RR.BUSINESS_UNIT \n");
+            sql.append("WHERE \n");
+            sql.append(" RR.RSK_TYPE IN ( :typeList ) \n");
+
+            if (approvers != null && !approvers.isEmpty()) {
+                sql.append(" AND APPR.PRESP IN ( :approvers ) \n");
+            }
+            sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
+
+
+            sql.append("AND RR.BUSINESS_UNIT = (:bu) \n");
+
+
+            sql.append("AND RR.RSK_STATUS = 'WA' \n");
+            sql.append("AND APPR.REVISION = (SELECT MAX(REVISION) FROM RSK_APPR APPR2 WHERE APPR2.RSKSN = APPR.RSKSN AND APPR2.BUSINESS_UNIT = APPR.BUSINESS_UNIT) \n");
+            sql.append("GROUP BY RR.BUSINESS_UNIT, APPR.PRESP ");
+
+            LOGGER.debug("getRskCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+
+            if (approvers != null && !approvers.isEmpty()) {
+                query.setParameterList("approvers", approvers);
+            }
+
+            query.setParameter("bu", businessUnit);
+
+            if (rskTypes != null && !rskTypes.isEmpty()) {
+                query.setParameterList("typeList", rskTypes);
+            }
+            List<Object[]> queryResult = query.list();
+            result = objListToMap(queryResult);
+        }
+        return result;
+
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupRskAssignedCounts(Session session, List<String> approvers, String businessUnit, List<String> rskTypes) {
+
+        Map<String, Map<String, Integer>> result = new HashMap<>();
+        if (rskTypes != null && !rskTypes.isEmpty()) {
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT RR.BUSINESS_UNIT, RR.RSK_WHO_RESP, COUNT(1) AS TOTCNT  \n");
+            sql.append("FROM RSK_RECORD RR  \n");
+            sql.append("WHERE RR.RSK_WHO_RESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :approvers ) \n");
+            sql.append("AND RR.RSK_TYPE IN ( :typeList )  \n");
+            sql.append("AND RR.BUSINESS_UNIT = (:bu)\n");
+            sql.append("AND (RR.RSK_STATUS <> 'VD') \n");
+            sql.append("AND (RR.RSK_STATUS <> 'CLS') \n");
+            sql.append("GROUP BY RR.BUSINESS_UNIT, RR.RSK_WHO_RESP \n");
+
+            LOGGER.debug("getApprovalGroupRskCounts: " + sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameterList("approvers", approvers);
+            query.setParameter("bu", businessUnit);
+
+
+            query.setParameterList("typeList", rskTypes);
+
+            List<Object[]> queryResult = query.list();
+
+            result = objListToMap(queryResult);
+        }
+        return result;
+    }
+
+    public Map<String, Map<String, Integer>> getApprovalGroupRskTaskCounts(Session session, List<String> assignTo, String businessUnit) {
+
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT RSK_RECORD.BUSINESS_UNIT, RSK_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
+        sql.append("FROM RSK_RECORD \n");
+        sql.append("INNER JOIN (SELECT DISTINCT RSKSN, BUSINESS_UNIT, ASSIGN_TO FROM RSK_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) RSK_TASK_PLAN " +
+                "ON RSK_RECORD.RSKSN = RSK_TASK_PLAN.RSKSN AND RSK_RECORD.BUSINESS_UNIT = RSK_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("WHERE RSK_TASK_PLAN.ASSIGN_TO IN ( :logs ) \n");
+
+        sql.append("AND RSK_RECORD.BUSINESS_UNIT = ( :bu ) \n");
+
+        sql.append("AND (RSK_RECORD.RSK_STATUS <> 'VD') \n");
+        sql.append("AND (RSK_RECORD.RSK_STATUS <> 'CLS') \n");
+        sql.append("GROUP BY RSK_RECORD.BUSINESS_UNIT, RSK_TASK_PLAN.ASSIGN_TO ");
+
+        LOGGER.debug("getRskTaskCounts: " + sql.toString());
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("logs", assignTo);

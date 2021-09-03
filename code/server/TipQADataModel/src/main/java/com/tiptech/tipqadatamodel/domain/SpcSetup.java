@@ -1,7 +1,12 @@
-// LINT_TAG 1699B4F7050C14D472F37C74F662CA7EFDC3B0D66C11452E281EDE3453177BD3
+// LINT_TAG 63D99680F28F48FC924D429643D5A189E6FA42A91C04CC68D5E32CB4CD9C6E31
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -20,6 +25,8 @@ public class SpcSetup  extends DomainBase {
      private String machValidate;
      private Long maxMinFactor;
      private String revisedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisionDate;
      private Long defaultSubgroups;
      private String recordIpMeasure;

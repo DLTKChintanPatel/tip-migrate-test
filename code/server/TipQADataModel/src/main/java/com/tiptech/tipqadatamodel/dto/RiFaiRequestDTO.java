@@ -1,4 +1,4 @@
-// LINT_TAG FF5A86627D0BCD8FFFBA11A9439F971BAB25E09900116269342C714DD1D7B3B2
+// LINT_TAG D3EE1A3809B584569A35BB8FA33D93F56264BAE1843CE4A81721A41237C1808B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -39,8 +42,8 @@ public class RiFaiRequestDTO extends BaseDTO{
     private Long risn;
     private String faiComplete;
     private String completedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCompleted;
     private String hardCopy;
      private String businessUnit;

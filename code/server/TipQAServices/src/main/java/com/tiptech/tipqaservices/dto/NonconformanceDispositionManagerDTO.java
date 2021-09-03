@@ -1,10 +1,12 @@
+// LINT_TAG A9C4508B59F3EB01E8441CD659A3F51DCA7DAA3BDFBF1F0F98C0BF6026215792
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class NonconformanceDispositionManagerDTO extends BaseDTO{
@@ -19,13 +21,13 @@ public class NonconformanceDispositionManagerDTO extends BaseDTO{
     private String taskCode;
     private String actionComplete;
     private String actionCompletedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateActionCompleted;
     private String inspectionComplete;
     private String inspectedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateInspected;
     private Long revision;
     private Long actionNeededMtsn;
@@ -33,8 +35,8 @@ public class NonconformanceDispositionManagerDTO extends BaseDTO{
     private Long actionTakenMtsn;
     private long attachmentGrpActionTaken;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     
     public long getNcDispManagerPk() {

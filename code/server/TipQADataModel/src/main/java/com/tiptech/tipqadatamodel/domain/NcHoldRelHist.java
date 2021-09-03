@@ -1,11 +1,12 @@
-// LINT_TAG BBDB4E1E4EE753B88E8681A8016B8D95AAB244CE85957930FFDA9296CC48FFBE
+// LINT_TAG 65E9654C6AE028866D11B4113BD9DBDA64957D208C96D6E7F62DA3CAF54DDF17
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.io.Serializable;
 import java.util.Date;
 
@@ -20,8 +21,8 @@ public class NcHoldRelHist  implements Serializable{
     private String businessUnit;
     private String isOnHold;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     
     public NcHoldRelHist() {

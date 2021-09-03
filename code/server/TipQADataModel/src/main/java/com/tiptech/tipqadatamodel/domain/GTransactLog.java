@@ -1,4 +1,4 @@
-// LINT_TAG BA5FAA2713CE19A181414F067AC1C2F27A0344BC07044261D8F5C4C4F1810A7F
+// LINT_TAG D133D603232136E824CD8FB5414CACE60B8DAC076965ECD679B4652E6E461132
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,12 +8,12 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.sql.Clob;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
-import java.util.Date;
 import javax.persistence.Lob;
+import java.sql.Clob;
+import java.util.Date;
 
 /**
  *
@@ -22,8 +22,8 @@ import javax.persistence.Lob;
 public class GTransactLog extends DomainBase {
  
     private long transactId;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date transactDate;
     private String loginId;
     private String businessUnit;
