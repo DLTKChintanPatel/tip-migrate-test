@@ -1,4 +1,4 @@
-// LINT_TAG 4D31E452CE1468B5D01F08BFF743A39D347ADD918670FC0EE2FF9EDA90BD6EE1
+// LINT_TAG 8E964F9E12626064FC70EB96557A7276CA8F789B74958E021A6D9CFE3DC6A703
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4230,10 +4230,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  query.list();
     }
 
-    public Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder", logs);
@@ -4316,13 +4317,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
         }
         catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentRepairOrder Exception[3990] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentRepairOrder", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("Repair Order", interfaceAgentLogDTO);
         }
         return response;
     }

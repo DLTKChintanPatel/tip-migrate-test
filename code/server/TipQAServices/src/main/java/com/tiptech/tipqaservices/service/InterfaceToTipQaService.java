@@ -1,4 +1,4 @@
-// LINT_TAG 92E571032470B73FBFC54289B9D59924905684A8503B0C8E96352DBD6FA290CB
+// LINT_TAG C130D4C8047566BAA97A39348B7D21D68BB9B1C393282CB56595C7A6A5E3C4F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,7 +76,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentPoLine(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case REPAIR_ORDER:
-                response = processAgentRepairOrder(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentRepairOrder(agentInfo, agentNotifications);
                 break;
             case RECEIVER:
                 response = processAgentReceiver(agentInfo.getBusinessUnit(), agentInfo);
@@ -266,14 +266,14 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
     
-    private Boolean processAgentRepairOrder(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started RepairOrder interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentRepairOrder(businessUnit, agentInfo, logId);
+            response = interfaceToTipQaDAO.processAgentRepairOrder(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
             logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed RepairOrder interface staging to TipQa",true);
         }
         catch (Exception e) {

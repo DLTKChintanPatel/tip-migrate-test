@@ -1,4 +1,4 @@
-// LINT_TAG 1822AB32AB908D274E6CDAF41A4F657D4E246BDCD9AA8DDF7C2618C9348A844
+// LINT_TAG B5B05883AAB886EA751E96514DE8478C170E17F71A7843DBED283CE751E25D93
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -2244,9 +2244,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(isNullorEmpty(sapOptions.repairOrderAllowablePlants)) {

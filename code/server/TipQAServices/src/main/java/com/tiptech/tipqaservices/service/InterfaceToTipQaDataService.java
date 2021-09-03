@@ -1,4 +1,4 @@
-// LINT_TAG FDFE2EC4D3F2EECFE3A0F63BD9B84E94F98DF89800217FC9904FF0890EFD6FC7
+// LINT_TAG DB6421A502B9C9E5DB5AA9C897432384BFE60D9A7E3A1CBC149448F49FB2F667
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2449,10 +2449,15 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    public Boolean processAgentRepairOrder(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String businessUnit = agentInfo.getBusinessUnit();
+
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started RepairOrder", logs);
@@ -2462,6 +2467,7 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgRepairOrders.size();
             }
             for (StgRepairOrder stgRepairOrder : stgRepairOrders) {
+                uniqueIdentifier = "stgRepairOrder: " + stgRepairOrder.getRepairNumber();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "RepairOrder record: " + stgRepairOrder.getRepairNumber(), logs);
@@ -2491,30 +2497,20 @@ public class InterfaceToTipQaDataService {
                     try {
                         saveResult = repairOrderDAO.updateSaveRepairOrder(repairOrder, newRecord);
                     } catch (Exception ex) {
-                        String stackTrace = AgentUtil.getStackTraceMessage(ex);
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "processAgentRepairOrder Saving Exception: " + ex.getMessage(), logs, stackTrace);
-                        errorMessage = ex.getMessage();
-                        logger.error(ex);
+                        logExceptionForAgent(ex, "InterfaceToTipQaDAO.processAgentRepairOrder", uniqueIdentifier, interfaceAgentLogDTO);
                     }
 
                     stgRepairOrder.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgRepairOrder);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgRepairOrder, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     stgRepairOrderDAO.saveRepairOrder(stgRepairOrder, false, logId, agentInfo, logs);
-            }
+                }
             }
             response = true;
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentRepairOrder", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed RepairOrder", logs);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Repair Order Agent", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("Repair Order", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }
