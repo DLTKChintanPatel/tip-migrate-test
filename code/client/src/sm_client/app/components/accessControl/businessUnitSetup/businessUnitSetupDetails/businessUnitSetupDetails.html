@@ -39,6 +39,15 @@
                         ng-change="vm.dataModified()"  ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_3, 'Address', '68b1206727008a6ff19b68ca02398914a3267b4d86c76403e4ebe6d991510d0e:3')"/>
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right">{{vm.vari[0].TIMEZONE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select ng-model="vm.domain.currentBuRecord.timeZoneInfo" style="height:inherit" ng-change="vm.dataModified()"
+                                class="form-control" ng-options="x.label for x in vm.domain.allTimeZoneList"></select>
+                    </div>
+                </div>
             </fieldset>
         </div>
     </div>
