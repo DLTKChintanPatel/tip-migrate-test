@@ -5,14 +5,16 @@
        date: 09/03/2021
    versions: WEB
       issue: TWJ-3695
-       desc: Add OPERATION_HOURS field in STG_WORK_ORDER_OPERATION_STEPS 
- New Fields: OPERATION_HOURS
+       desc: Added OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP columns to STG_OPERATION
+ New Fields: OP_CONTROL_INSPECTION 
+             OP_CONTROL_MANUFACTURING 
+             OP_CONTROL_OSP 
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210903a'
+select @filename = 'm210903f'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -26,12 +28,23 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-      set @ex = dbo.columnExists('STG_WORK_ORDER_OPERATION_STEPS', 'OPERATION_HOURS');
-	    if @ex < 1
-      begin
-        ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ADD OPERATION_HOURS NUMERIC(14,4);
-      end;
-      
+    set @ex = dbo.columnExists('STG_OPERATION', 'OP_CONTROL_INSPECTION');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_OPERATION ADD OP_CONTROL_INSPECTION NVARCHAR(1) NULL DEFAULT 'F' WITH VALUES;
+	end;
+
+    set @ex = dbo.columnExists('STG_OPERATION', 'OP_CONTROL_MANUFACTURING');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_OPERATION ADD OP_CONTROL_MANUFACTURING NVARCHAR(1) NULL DEFAULT 'F' WITH VALUES;
+	end;
+
+    set @ex = dbo.columnExists('STG_OPERATION', 'OP_CONTROL_OSP');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_OPERATION ADD OP_CONTROL_OSP NVARCHAR(1) NULL DEFAULT 'F' WITH VALUES;
+	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

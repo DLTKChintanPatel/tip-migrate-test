@@ -5,17 +5,19 @@
        date: 09/03/2021
    versions: WEB
       issue: TWJ-3695
-       desc: Add OPERATION_HOURS field in STG_WORK_ORDER_OPERATION_STEPS 
- New Fields: OPERATION_HOURS
+       desc: Added OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP columns to STG_OPERATION
+ New Fields: OP_CONTROL_INSPECTION 
+             OP_CONTROL_MANUFACTURING 
+             OP_CONTROL_OSP 
 */
 
-DECLARE 
+DECLARE
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210903a';
+  filename := 'o210903f';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -29,23 +31,35 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-    BEGIN
-	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ADD OPERATION_HOURS NUMBER(14,4)';
+	  BEGIN
+		Execute Immediate 'ALTER TABLE STG_OPERATION ADD OP_CONTROL_INSPECTION VARCHAR2(1) DEFAULT ''F'' NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
-	  
-      -- ----------------------------------------------------------------------
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE STG_OPERATION ADD OP_CONTROL_MANUFACTURING VARCHAR2(1) DEFAULT ''F'' NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+    BEGIN
+		Execute Immediate 'ALTER TABLE STG_OPERATION ADD OP_CONTROL_OSP VARCHAR2(1) DEFAULT ''F'' NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-	  commit;
-	  
+      commit;
+
     end;
-  End If;	 
+  End If;
 END;
 /
-
 Exit;
