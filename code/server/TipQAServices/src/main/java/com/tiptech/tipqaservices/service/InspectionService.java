@@ -1,4 +1,4 @@
-// LINT_TAG 2BE0AA32F419916EBD82ADD810B12F2F6B54CDE4255EF0EAFD93FF7A70854C7A
+// LINT_TAG B7B1CED9CFF4892ACAD44DEB1BE6A36DC9860DE20C6315BD50E9B16BE2B838DE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7432,7 +7432,7 @@ public class InspectionService {
         params.put("reportTime", sdfLong.format(new Date()));
         params.put("reportHeader", "First Pass Yield");
 
-        List<IpRecord> ipRecordForReport = inspectionDAO.getIpRecords(req, toDate);
+        List<IpRecord> ipRecordForReport = inspectionDAO.getIpRecordsWithLinedNcQty(req, toDate);
         List<IpFirstPassYieldReportDTO> ipRecordsList = getDataForFirstPassYieldReport(ipRecordForReport, req);
 
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(ipRecordsList);
@@ -7445,25 +7445,11 @@ public class InspectionService {
         return response;
     }
 
-    private BigDecimal getLinkedNcQty(IpRecord ipRecord) {
-        List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(ipRecord.getBusinessUnit(), "IP", ipRecord.getIpsn());
-        BigDecimal ncQty = BigDecimal.ZERO;
-        for(LinkedNcDTO linkedNc : linkedNcRecords) {
-            if(linkedNc.getNcStatus().equals("CLS")) {
-                ncQty = ncQty.add(BigDecimal.valueOf(linkedNc.getNcQtyNc()));
-            }
-        }
-        return ncQty;
-    }
-
     private List<IpFirstPassYieldReportDTO> getDataForFirstPassYieldReport(List<IpRecord> ipRecordForReport, IpFirstPassYieldReportRequestDTO req) throws ParseException {
         List<IpFirstPassYieldReportDTO> ipRecordsList = new ArrayList<>();
         Map<String, List<IpRecord>> ipRecordsByGroup = new HashMap<>();
         //Arrange data by group
         for(IpRecord ipRecord : ipRecordForReport) {
-            BigDecimal ncQty = ipRecord.getQtyMrb() == null ? BigDecimal.ZERO : ipRecord.getQtyMrb();
-            ncQty = ncQty.add(getLinkedNcQty(ipRecord));
-            ipRecord.setQtyMrb(ncQty);
             String groupByFieldValue = null;
             switch (req.getGroupBy()) {
                 case "partNumberOperation":
