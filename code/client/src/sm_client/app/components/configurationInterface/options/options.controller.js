@@ -1,4 +1,4 @@
-// LINT_TAG 30E39F37E33FDAD0502321C9EDBA99B1648DBCFA7EA9D0FE1AE5ADC95E04B517
+// LINT_TAG D52B3EE23A27C3F8E8855E3B8E784424E591B2E933971EE839694142B6461D5E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -70,11 +70,8 @@ class optionsController extends configurationInterface {
                 this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
             }
             this.formatPropertiesForUI();
-            if (this.queryData.mrpType == 'TIPQA' && this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel == null) {
+            if (this.queryData.mrpType == 'TIPQA' && this.queryData.agentType == 'Personnel') {
                 this.populateActiveDirectoryDatabaseMapping();
-                this.getActiveDirectoryAttributesList();
-            }
-            if (this.queryData.mrpType == 'TIPQA') {
                 this.getActiveDirectoryAttributesList();
             }
             //this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = null;
@@ -244,6 +241,7 @@ class optionsController extends configurationInterface {
                         this.mutateCurrentBuRecord.sendOnlyCompletedReceiver = 'T';
                     }
                     this.formatPropertiesForUI();
+                    this.getActiveDirectoryAttributesList();
                 }
             });
     }
@@ -434,11 +432,18 @@ class optionsController extends configurationInterface {
 
     populateActiveDirectoryDatabaseMapping() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "agentName":    "Personnel"
+            "businessUnit":                           this.userData.businessUnit,
+            "agentName":                              "Personnel",
+            "activeDirectoryAndDatabaseFieldMapList": this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel
         };
         this.dataService.getStgTableColumnsAndActiveDirMapping(params).then((data) => {
             this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = data.data.activeDirectoryAndDatabaseFieldMapList;
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = data.data.activeDirectoryAndDatabaseFieldMapList;
+            }
         });
     } // TO-DO Move to Service
 
