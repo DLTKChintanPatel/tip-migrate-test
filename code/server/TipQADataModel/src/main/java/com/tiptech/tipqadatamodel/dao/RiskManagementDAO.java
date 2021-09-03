@@ -1,4 +1,4 @@
-// LINT_TAG 6F09F375306AF7882907246484C6581E9CA95B2F10B62DAA570A0E8223E0330A
+// LINT_TAG 68FF9BA5B4F976CC433BAE969549CE427F0A32CD8B2C44DC64C362C9620B9C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -121,7 +121,6 @@ public class RiskManagementDAO extends BaseDAO {
 
             sql.append("    RSK_TASK_PLAN.RSK_TASK_PLAN_PK, \n");
             sql.append("    RSK_TASK_PLAN.TPSN, \n");
-            sql.append("    RSK_TASK_PLAN.ITEM, \n");
             sql.append("    RSK_TASK_PLAN.RISK, \n");
             sql.append("    RSK_TASK_PLAN.PT_AREAS_OF_IMP, \n");
             sql.append("    RSK_TASK_PLAN.SEVERITY, \n");
@@ -130,6 +129,7 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_TASK_PLAN.RISK_RATIO, \n");;
             sql.append("    RSK_TASK_PLAN.CA_REQUIRED, \n");
             sql.append("    RSK_TASK_PLAN.CANUMBER, \n");
+            sql.append("    CORRECT.CA_STATUS, \n");
             sql.append("    RSK_TASK_PLAN.ACTION, \n");
             sql.append("    RSK_TASK_PLAN.RE_EVAL_SEVERITY, \n");
             sql.append("    RSK_TASK_PLAN.RE_EVAL_LIKELIHOOD, \n");
@@ -142,6 +142,7 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_TASK_PLAN.WHO_MODIFIED AS RSK_TASK_PLAN_WHO_MOD, \n");
             sql.append("    RSK_TASK_PLAN.DATE_MODIFIED AS RSK_TASK_PLAN_DATE_MOD, \n");
             sql.append("    RSK_TASK_PLAN.ASSIGN_TO, \n");
+            sql.append("    RSK_TASK_PLAN.OWNER AS RSK_TASK_PLAN_OWNER, \n");
             sql.append("    RSK_TASK_PLAN.DATE_ACTION_DUE, \n");
             sql.append("    RSK_TASK_PLAN.DATE_EXTENDED, \n");
             sql.append("    RSK_TASK_PLAN.EXTENDED_BY, \n");
@@ -188,7 +189,8 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (RSK_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+            sql.append("LEFT JOIN CORRECT ON RSK_TASK_PLAN.CANUMBER = CORRECT.CANUMBER AND RSK_TASK_PLAN.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyRsksnCondition = rsksn != 0;
             if(getRecordWithOnlyRsksnCondition) {
