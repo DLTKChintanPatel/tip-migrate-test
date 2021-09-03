@@ -13,7 +13,6 @@
 	<field name="rskExtension" class="java.util.Date"/>
 	<field name="owner" class="java.lang.String"/>
 	<field name="rskWhoResp" class="java.lang.String"/>
-	<field name="scheduleStatus" class="java.lang.String"/>
 	<field name="category" class="java.lang.String"/>
 	<field name="processingText" class="java.lang.String"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
@@ -31,7 +30,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="111" splitType="Immediate">
+		<band height="94" splitType="Immediate">
 			<textField isBlankWhenNull="true">
 				<reportElement x="141" y="0" width="148" height="18" uuid="66b223d8-68d4-4ecb-814a-36b8455c83c4"/>
 				<textFieldExpression><![CDATA[$F{owner}]]></textFieldExpression>
@@ -56,13 +55,6 @@
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Due]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="20" y="56" width="110" height="18" uuid="6d3dd233-2aba-4963-84fd-b9b339a70157"/>
-				<textElement textAlignment="Right">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Schedule Status]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="289" y="0" width="101" height="18" uuid="d3786b73-95a3-46dc-b77d-e94da0efa64b"/>
@@ -94,10 +86,6 @@
 				<textFieldExpression><![CDATA[$F{dueDate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="141" y="56" width="148" height="18" uuid="7ce6d87d-ce12-4f9a-9e9c-577821ff6f93"/>
-				<textFieldExpression><![CDATA[$F{scheduleStatus}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
 				<reportElement x="400" y="0" width="148" height="18" uuid="14d5b378-7474-4fb3-a46f-93a49ec476bc"/>
 				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
 			</textField>
@@ -110,14 +98,14 @@
 				<textFieldExpression><![CDATA[$F{category}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="21" y="74" width="109" height="18" uuid="81a8cebf-9d7c-4a87-b12a-4a10bef10965"/>
+				<reportElement x="21" y="56" width="109" height="18" uuid="81a8cebf-9d7c-4a87-b12a-4a10bef10965"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Comments]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="141" y="74" width="407" height="37" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8"/>
+				<reportElement stretchType="RelativeToTallestObject" x="141" y="56" width="407" height="37" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8"/>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{processingText}]]></textFieldExpression>
 			</textField>
