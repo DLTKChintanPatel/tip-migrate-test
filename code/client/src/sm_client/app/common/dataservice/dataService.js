@@ -1,4 +1,4 @@
-// LINT_TAG 4DF8DA025811BC66001A9F027E0D2664B7F3FBF9E3B8198930D2B40123D84F75
+// LINT_TAG 8AD3B36B79046FEB5453B851F67AE396FC97666EDB039B5EEAF1B2BC62883855
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -212,6 +212,10 @@ class DataService {
 
     getCurrentDBTime() {
         return this.doPut('getCurrentDBDate', {});
+    }
+
+    getAllTimeZoneList() {
+        return this.doPut('getAllTimeZoneList', {});
     }
 
     initStartMs() {
@@ -5966,6 +5970,10 @@ class DataService {
         return this.doPut('fme/getFmeTypeCaRelation', params);
     }
 
+    getRskTypeCaRelation(params) {
+        return this.doPut('rsk/getRskTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
@@ -9984,6 +9992,10 @@ class DataService {
         return this.doPut('fme/saveFmeTaskPlans', params);
     }
 
+    saveRskTaskPlans(params) {
+        return this.doPut('rsk/saveRskTaskPlans', params);
+    }
+
     saveOrUpdateSrLetterDistribution(params) {
         return this.doPut('SupplierPerformance/saveOrUpdateLetterDistribution', params);
     }
@@ -10086,6 +10098,10 @@ class DataService {
 
     saveLabelData(params) {
         return this.doPut('saveLabelData', params);
+    }
+
+    getRskTypeToRptTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeToRptTypeRelList', params);
     }
 
     exportGanttChart(params) {
@@ -10460,7 +10476,7 @@ class DataService {
     }
 
     processToNextRSKStatus(params) {
-        return this.doPut('rsk/processToNextRSKStatus', params);
+        return this.doPut('rsk/processToNextStatus', params);
     }
 
     getRskData(params) {

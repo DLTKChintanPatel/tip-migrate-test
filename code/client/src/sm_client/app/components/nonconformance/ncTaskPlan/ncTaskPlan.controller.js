@@ -1,4 +1,4 @@
-// LINT_TAG C7FF4BCD21AF8AC29DEF04CCC35E9F18DBD94940ABFA5BD8DC9A3A7AC3004928
+// LINT_TAG 52D9BF86F90A7500FB2EAB3A57FD43AF5AFCC0278784FF406605BB29B9DAC1D0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -271,9 +271,9 @@ class NcTaskPlanController extends NonconformanceController {
                             template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
                             template += `</i></div>`;
-                            template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
-                            template += `</i></div>`;
+                            // template += `<div class="col-sm-4"><i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            //     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                            // template += `</i></div>`;
                             cellElement.append(self1.$compile(template)(self1.ncscope));
                         }
                     };
