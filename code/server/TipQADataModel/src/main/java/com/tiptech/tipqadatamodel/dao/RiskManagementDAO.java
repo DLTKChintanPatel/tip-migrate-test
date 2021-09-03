@@ -1,4 +1,4 @@
-// LINT_TAG 3E7D31F8E7A16701A700D3F7AF61A60C1CF227057535276971E70E2EAF0628DB
+// LINT_TAG CF3D15CD0FD20A7D98328AB8DD1CF6587D68C487F95B076790FC5C41808C0C23
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -524,9 +524,9 @@ public class RiskManagementDAO extends BaseDAO {
 
         String groupBy = req.getGroupBy();
         switch (groupBy) {
-            case "rskType":
-                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
-                break;
+//            case "rskType":
+//                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
+//                break;
             case "customer":
                 sql.append("ORDER BY RSK_RECORD.CUSTOMER_NUMBER, ");
                 break;
@@ -543,7 +543,7 @@ public class RiskManagementDAO extends BaseDAO {
                 sql.append("ORDER BY RSK_RECORD.RSK_SUPPLIER, ");
                 break;
             default:
-                sql.append("ORDER BY RSK_RECORD.SCHEDULE_STATUS, ");
+                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
                 break;
         }
         sql.append("RSK_RECORD.RSKNUMBER \n");
