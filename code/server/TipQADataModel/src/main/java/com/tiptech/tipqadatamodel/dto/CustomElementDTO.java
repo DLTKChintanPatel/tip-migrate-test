@@ -1,4 +1,4 @@
-// LINT_TAG 9599D8D58A3088E35AE9D9FF382FF740E49A642181CE29F4B7963BB4CD4470A2
+// LINT_TAG 54C70C5524FD0564A778964CA940FD0B4EB336FEE7CE3434598239CAA46ADA63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,10 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class CustomElementDTO extends BaseDTO{
@@ -28,8 +29,8 @@ public class CustomElementDTO extends BaseDTO{
     private String screenName;
     private String groupName; 
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
     private String businessUnit;

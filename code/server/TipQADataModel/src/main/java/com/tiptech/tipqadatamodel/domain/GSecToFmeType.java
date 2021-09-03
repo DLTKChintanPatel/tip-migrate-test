@@ -1,11 +1,11 @@
-// LINT_TAG 7BFE3F9720617F5FE4F763E446BCD5991A569DC711C22E44916832CD29D04B59
+// LINT_TAG 166205FFAD220E72E5E12D7B01325E8B40AABFA3C09297884D7B2DD7CD4A90EA
 package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -20,8 +20,8 @@ public class GSecToFmeType extends DomainBase {
     private String allowEdit;
     private String allowView;
     private String allowClose;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
 

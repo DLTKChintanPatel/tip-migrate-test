@@ -717,7 +717,7 @@ public class NonconformSplitService {
                             newMgr.setRevision(1L);
                         }
                         newMgr.setWhoModified(userInfo.getLoginId());
-                        newMgr.setDateModified(utilDAO.getDBCurrentDate(session));
+                        newMgr.setDateModified(utilDAO.getCurrentUTCDate());
                         nonconformanceDAO.writeNcDispManager(session, newMgr);
                         if(curDispLetters.get(key).isEmpty()) {
                             nonconformanceDAO.moveNcDispManagerHist(session, busUnit, ncOrig.getNcsn(), rec.ncRec.getNcsn(), dlet, newLetter, dlineNum, didx);
@@ -873,7 +873,7 @@ public class NonconformSplitService {
         NonconformanceGetRequestDTO ncReq = null;
         List<Ncline> splitList = req.getSplitList();
         String busUnit = req.getBusinessUnit();
-        Date curDate = dateUtils.getCurrentDBDate();
+        Date curDate = dateUtils.getCurrentUTCDate();
         List<Object> toSaveList = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();

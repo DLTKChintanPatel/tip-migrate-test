@@ -1,7 +1,12 @@
-// LINT_TAG D26C09EC595B3C35BEBCF568C669367B6E20E2ED58FF8AA1A85FE3FCB6E8F5ED
+// LINT_TAG 1D13FD910BB549DAC156B851FAF542FF007080D8517E1EB951981AF61D68F104
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -16,6 +21,8 @@ public class SpcNumResult  extends DomainBase {
      private long sessionSn;
      private long critSn;
      private BigDecimal measure;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private long resultCounter;
      private String businessUnit;

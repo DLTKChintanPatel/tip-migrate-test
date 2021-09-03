@@ -1,4 +1,4 @@
-// LINT_TAG 7F7C2DB029E2BCE7FFDE6D143A738E56A60465563C8764EDCFCA94CC65EA3DE3
+// LINT_TAG 888D4FA1FC999FDEC574BE89AA957FF9D8EADBE57D6637917F9BE54D2B418FE4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -35,8 +38,8 @@ public class ChProduct  extends DomainBase {
      private Date dateActualReturn;
      private Long productMtsn;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private long attachmentGrp;
      private Long casn;

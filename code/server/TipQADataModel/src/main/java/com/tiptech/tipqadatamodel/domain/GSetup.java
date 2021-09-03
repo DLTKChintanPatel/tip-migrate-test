@@ -1,12 +1,12 @@
-// LINT_TAG 7D0EEE5FE3FCF8409F53FF65FB032EF05BA625040F997A18100E25061D6F15C
+// LINT_TAG 70BC5DE1ED3F06A5F0E381C6DD88B67BE5A38D80542A727BC4B0791117E0223B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
@@ -26,8 +26,8 @@ public class GSetup extends DomainBase {
      private String companyAdd2;
      private String companyAdd3;
      private String location;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private String dbType;

@@ -17,7 +17,9 @@
 		<field name="transactedBy" class="java.lang.String"/>
 		<field name="planApprovalStatus" class="java.lang.String"/>
 	</subDataset>
-	<parameter name="whoCompleted" class="java.lang.String"/>
+	<parameter name="whoCompleted" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
 	<parameter name="dateCompleted" class="java.util.Date"/>
 	<parameter name="approvalList" class="java.util.List"/>
 	<queryString>

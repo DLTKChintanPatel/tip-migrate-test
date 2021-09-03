@@ -1,4 +1,4 @@
-// LINT_TAG BA8D569C14B18E066DEA9FD67B89EC44FBD1D76BD9F9B44B2A1ECCD6C207F570
+// LINT_TAG 53F45CEE1920B1E50EEAE4A1FC1FE197AA9BD73BEFDA5A1D4C19AE487AD193C3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,8 +6,8 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -43,8 +43,8 @@ public class GLocationCodes  extends DomainBase {
      private String alternateLocationContact;
      private String useLocToBinLocRel;
      private String revisedBy;
-     @JsonSerialize(using= JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
 
     public GLocationCodes(long GLocationCodesPk, String locateCode, String RStatus, String locateCodeDesc, String businessUnit, String appliesToAm, String appliesToCa, String appliesToCh, String appliesToGt, String appliesToIp, String appliesToNc, String appliesToRi, String appliesToTm, String appliesToDm, String appliesToSn, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String primaryLocationContact, String secondaryLocationContact, String alternateLocationContact, String useLocToBinLocRel) {

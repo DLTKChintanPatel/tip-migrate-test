@@ -309,7 +309,7 @@ public class AgentLog {
     public Boolean addAgentLogDetails(long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
         Boolean response = true;
         try {
-            logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentDBDate()));
+            logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate()));
             if(logs.size()>100){
                pushAgentLog(logs, true);
                logs.clear();
@@ -330,7 +330,7 @@ public class AgentLog {
             Collections.reverse(logTraceList);// as we are showing logs in reverse order
 
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
-                Date currentDBDate =  dateUtils.getCurrentDBDate();
+                Date currentDBDate =  dateUtils.getCurrentUTCDate();
                 for(String subLogTrace: logTraceList) {
                     logs.add(new AgentLogDTO(logId, logLevel.getValue(), subLogTrace, currentDBDate));
                 }
@@ -356,7 +356,7 @@ public class AgentLog {
 
         try {
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
-                logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentDBDate()));
+                logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate()));
             }
             if(logs.size()>100){
                pushAgentLog(logs, true);
@@ -376,9 +376,9 @@ public class AgentLog {
         try {
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
                 if("".equals(logTraceDetailed)){
-                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentDBDate(),logTrace));
+                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(),logTrace));
                 } else{
-                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentDBDate(),logTraceDetailed));
+                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentUTCDate(),logTraceDetailed));
                 }
             }
             if(logs.size()>100){
@@ -410,7 +410,7 @@ public class AgentLog {
             SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
             Date logDate = agentLogDTO.getLogDate();
             if (logDate == null) {
-                logDate = dateUtils.getCurrentDBDate();
+                logDate = dateUtils.getCurrentUTCDate();
             }
             String logTraceToPrint = getLogTrace(agentLogDTO);
 
@@ -467,7 +467,7 @@ public class AgentLog {
         try {
 
             StringBuilder sb = new StringBuilder();
-            Date currentDbDate = dateUtils.getCurrentDBDate();
+            Date currentDbDate = dateUtils.getCurrentUTCDate();
             for (AgentLogDTO agentLogDTO : agentLogDTOs) {
                 Date logDate = agentLogDTO.getLogDate();
                 if (logDate == null) {

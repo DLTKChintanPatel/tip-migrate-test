@@ -1,12 +1,13 @@
-// LINT_TAG 4C05A992E9B665808B54116A15A378E5AEC3127144477F8196172D6A1D92075E
+// LINT_TAG B06659FEDE2EAFAEB2EAEF9C921695A6339B4867372CA615C92AB4FE7705590B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -40,8 +41,8 @@ public class NcType  extends DomainBase {
      private String dfltApprGrpWcl;
      private String typeSrRate;
      private String typeSpecTitle;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revDate;
      private String whoModified;
      private String pnValidate;

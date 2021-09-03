@@ -1,10 +1,13 @@
-// LINT_TAG 39C1B7EA66CCBF8190018A1FE791C308E3E93A2A6356CE354730E4EDFB1B7D7D
+// LINT_TAG 196FB6182A83874E3AC791F5CBC1F1FACAAFF9F93E4A0F5D55D99D98BE84B60E
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class TCMWORelation {
@@ -22,8 +25,8 @@ public class TCMWORelation {
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date releaseDate;
     private String author;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date authoredAt;
     private String active;
 

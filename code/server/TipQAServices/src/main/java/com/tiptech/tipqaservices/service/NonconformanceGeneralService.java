@@ -436,7 +436,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             ncTaskPlanTemplateUpperNext = getNext("NC_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");
             obj.setTemplateUlsn(ncTaskPlanTemplateUpperNext.getNextId());
         }
-        obj.setDateModified(dateUtils.getCurrentDBDate());
+        obj.setDateModified(dateUtils.getCurrentUTCDate());
         nonconformanceGeneralDAO.saveTaskPlanUpperData(obj);
         TemplateNameListRequestDTO res = new TemplateNameListRequestDTO();
         res.setTemplateName(request.getLastQueriedTemplateName());

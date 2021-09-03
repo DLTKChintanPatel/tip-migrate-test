@@ -1,7 +1,12 @@
-// LINT_TAG 16D3BFB044CDD32384C8258331D7553F29D49A36484637928A86F1D8017863ED
+// LINT_TAG 715576BAB797FB69B2FE81177CD9F81E9C77F73CA6EEA273CB887631D00E9617
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -58,6 +63,8 @@ public class GOperationCustomPopup  extends DomainBase {
      private String businessUnit;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private String RStatus;
 

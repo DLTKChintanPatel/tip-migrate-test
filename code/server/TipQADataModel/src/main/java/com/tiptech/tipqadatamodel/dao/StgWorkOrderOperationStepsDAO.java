@@ -150,7 +150,7 @@ public class StgWorkOrderOperationStepsDAO {
 
     private void validateWoOperationStep(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkOrderOperationSteps, logId, agentInfo, currentTime, logs);
         stgWorkOrderOperationSteps.validateAllStringColumns(validationDto);
     }

@@ -1,7 +1,12 @@
-// LINT_TAG 50D39B34613D79BF94ACFA16B6DBE2261BC7F622FB6547777E36402D7E5DD9F2
+// LINT_TAG D3F19A36D55A30A38E64AB0E8A94439410E7022C4030F92E0B770CAD03B1FD5D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -18,6 +23,8 @@ public class GtRrDetail  extends DomainBase {
      private String loginid;
      private String businessUnit;
      private String partNumber;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private BigDecimal avg1;

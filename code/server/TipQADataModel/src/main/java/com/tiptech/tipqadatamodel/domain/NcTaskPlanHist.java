@@ -1,4 +1,4 @@
-// LINT_TAG FFCECA11BAB202E37ECCA2B58C4DCF3F35B32AE41288E51C18751DF9DDE289AE
+// LINT_TAG 387E5962F3114CF1A91E40972C40E5E51EF251CBF3020A89BD5CC85E8DEA0AD9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -28,19 +31,19 @@ public class NcTaskPlanHist  extends DomainBase {
      private long attachGrpTaskPlan;
      private String isTaskPlanTextRevised;
      private String taskComplete;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateCompleted;
      private String completedBy;
      private String inspectComplete;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateInspected;
      private String inspectedBy;
      private long revision;
      private String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateModified;
      private Long taskId;
      private Long predecessorId;
@@ -53,8 +56,8 @@ public class NcTaskPlanHist  extends DomainBase {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateExtended;
      private String extendedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private Long taskSequence;

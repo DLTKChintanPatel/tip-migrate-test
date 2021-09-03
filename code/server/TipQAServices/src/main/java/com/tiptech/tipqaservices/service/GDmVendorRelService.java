@@ -78,7 +78,7 @@ public class GDmVendorRelService {
             } else {
                 gDmVendorRelObj.setDmsn(req.getDmsn());
                 gDmVendorRelObj.setWhoModified(userInfo.getLoginId());
-                gDmVendorRelObj.setDateModified(dateUtils.getCurrentDBDate());
+                gDmVendorRelObj.setDateModified(dateUtils.getCurrentUTCDate());
                 long latestRevision = gVendorDAO.getMaxSupplierRevision(vednor.getVNumber(), vednor.getBusinessUnit());
                 gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRelObj, latestRevision);
                 success = gDmVendorRelObj.getGDmVendorRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
@@ -98,7 +98,7 @@ public class GDmVendorRelService {
                 req.getSiteCode(),
                 req.getBusinessUnit() );
         long latestRevision = gVendorDAO.getMaxSupplierRevision(req.getSupplier(), req.getBusinessUnit());
-        boolean isDeleted = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentDBDate());
+        boolean isDeleted = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel, latestRevision, utilService.getCurrentLoginId(), dateUtils.getCurrentUTCDate());
         if (isDeleted) {
             response.setSuccess(isDeleted);
             response.setMessage("RECORD_DELETED");

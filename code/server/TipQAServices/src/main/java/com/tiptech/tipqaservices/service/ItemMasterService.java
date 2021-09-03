@@ -1,4 +1,4 @@
-// LINT_TAG 1657EE16FBB22471365564B4B3AF2DD51EB6FB6E67B1215CB6A083D75E003C8C
+// LINT_TAG 1A151FD41AE52467EBEE1E6F82660EB68B3A61D9A55AE2D79393FB2808F7AC52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -264,7 +264,7 @@ public class ItemMasterService {
                 if(req.isIsCreating()){
                     if(hasValidSnBasedOnSNpattern(request, response)){
                         BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
-                        itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        itemMasterRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
                         itemDAO.saveOrUpdateItemMaster(itemMasterRecord, true);
                         
@@ -285,7 +285,10 @@ public class ItemMasterService {
                 else if(req.isIsUpdating()){
                     if(hasValidSnBasedOnSNpattern(request, response)){
                         BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
-                        itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        if (isNull(request.getAllowDupLlForQty())) {
+                            itemMasterRecord.setAllowDupLlForQty(null);
+                        }
+                        itemMasterRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
                         itemDAO.saveOrUpdateItemMaster(itemMasterRecord, false);
                         request.setDateModified(itemMasterRecord.getDateModified());
@@ -349,7 +352,7 @@ public class ItemMasterService {
         
         GItemMaster im = itemDAO.getItemMasterActiveInactive(request.getPartNumber(), businessUnitList, session);
         
-        im.setDateModified(dateUtils.getCurrentDBDate());
+        im.setDateModified(dateUtils.getCurrentUTCDate());
         im.setWhoModified(userInfo.getLoginId());
         if(req.isIsActivate()){
             im.setRStatus("A");
@@ -434,7 +437,7 @@ public class ItemMasterService {
         
         for(GPnToOperation element: gPnToOperationRequestList){
             if(!isNull(element.getIsNew()) && element.getIsNew()){
-                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setDateModified(dateUtils.getCurrentUTCDate());
                 if(isNullorEmpty(element.getProcessCode())){
                     element.setProcessCode("N/A");
                 }
@@ -442,7 +445,7 @@ public class ItemMasterService {
             }
             else{
                 if(!isNull(element.getIsModified()) && element.getIsModified()){
-                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setDateModified(dateUtils.getCurrentUTCDate());
                     itemDAO.createOrUpdateGPnToOperationRecord(element, false);
                 }
             }

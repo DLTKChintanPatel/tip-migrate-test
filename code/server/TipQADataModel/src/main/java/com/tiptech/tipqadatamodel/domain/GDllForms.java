@@ -1,7 +1,12 @@
-// LINT_TAG 88777822A289584F7E4900914EBF791C17ED5A3FD87E1FD28FB35AB9EA3B1F2E
+// LINT_TAG B21ED1D4DD6CB5E2119994EC70B8D7A88D20C9E53A8482932B5370A5234D7316
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -21,6 +26,8 @@ public class GDllForms  extends DomainBase {
      private String formDesc;
      private String RStatus;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String appliesToIdn;
      private String appliesToDis;

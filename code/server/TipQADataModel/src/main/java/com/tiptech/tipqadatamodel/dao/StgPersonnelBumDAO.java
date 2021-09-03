@@ -91,7 +91,7 @@ public class StgPersonnelBumDAO {
     }
 
     private void validateStgPersonnelBum(StgPersonnelBum stgPersonnelBum, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgPersonnelBum, logId, agentInfo, currentTime, logs);
         stgPersonnelBum.validateAllStringColumns(validationDto);
     }

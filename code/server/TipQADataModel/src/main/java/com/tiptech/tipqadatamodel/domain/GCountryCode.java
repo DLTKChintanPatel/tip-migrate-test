@@ -1,7 +1,12 @@
-// LINT_TAG 161CD84D3C470E8D7B25A310803D50A7862AFC21E2B62EEFAA58844AEA486C1A
+// LINT_TAG 6A9CAF8C267650369F60C9D9D82EB96DB06BAE63D4342386F58B1FA27BC27049
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -14,6 +19,8 @@ public class GCountryCode  extends DomainBase {
      private long GCountryCodePk;
      private String countryCode;
      private String countryName;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String RStatus;

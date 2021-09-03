@@ -1,4 +1,4 @@
-// LINT_TAG 3E2915EF533E3EFF60F383978A14390ED3401C3A49CB029A02EE7A03865D1582
+// LINT_TAG 75E86EC2E2A3A227895E1213CDA8F9CEF05DC4161A36ACC5B3FD3DAB7628C02D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -550,7 +550,7 @@ public class AuditService {
                     if(amRecordPk != 0){
                         amRecord.setAmRecordPk(amRecordPk);
                     }
-                    amRecord.setDateModified(dateUtils.getCurrentDBDate());
+                    amRecord.setDateModified(dateUtils.getCurrentUTCDate());
                     if(isNull(amRecord.getWhoModified()) || !request.isIsAuditCreating() || !"system".equals(amRecord.getWhoModified())) {
                         amRecord.setWhoModified(userInfo.getLoginId());
                     }
@@ -1295,7 +1295,7 @@ public class AuditService {
         if(updated) {
             amres.setWhoModified(userInfo.getLoginId());
             amres.setRevision(amres.getRevision() + 1);
-            Date now = utilDAO.getDBCurrentDate(session);
+            Date now = utilDAO.getCurrentUTCDate();
             amres.setRevisionDate(now);
             auditDAO.updateAmResult(session, amres, false);
         }
@@ -1318,7 +1318,7 @@ public class AuditService {
             PropertyHelper.copyProperties(amres, hist);
             hist.setWhoModified(userInfo.getLoginId());
             hist.setRevision(amres.getRevision() + 1);
-            Date now = utilDAO.getDBCurrentDate(session);
+            Date now = utilDAO.getCurrentUTCDate();
             hist.setRevisionDate(now);
             session.save(hist);
             session.delete(amres);
@@ -1351,7 +1351,7 @@ public class AuditService {
         amResult.setOperationStatus(request.getOperationStatus());
         amResult.setRevision(amResult.getRevision() + 1);
         amResult.setWhoModified(userInfo.getLoginId());
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         amResult.setRevisionDate(currentDBDate);
         if(!isNullorEmpty(request.getCaNumber())){
             amResult.setCaNumber(request.getCaNumber());
@@ -1398,7 +1398,7 @@ public class AuditService {
         if ("Common".equals(req.getCritType())) {
             amres.setCritType("Inserted");
         }
-        Date now = utilDAO.getDBCurrentDate(session);
+        Date now = utilDAO.getCurrentUTCDate();
         amres.setRevisionDate(now);
         
         if(StringUtils.isNotEmpty(req.getBlankInstructions())) {
@@ -1532,7 +1532,7 @@ public class AuditService {
         amRecord.setPassFail(request.getPassFailCode());
         amRecord.setRevision(amRecord.getRevision() + 1);        
         amRecord.setWhoModified(userInfo.getLoginId());
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         amRecord.setDateModified(currentDBDate);
         
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
@@ -1593,7 +1593,7 @@ public class AuditService {
             // updateRelation audit record
             amRecord.setRevision(amRecord.getRevision() + 1);        
             amRecord.setWhoModified(userInfo.getLoginId());
-            Date currentDBDate = dateUtils.getCurrentDBDate();
+            Date currentDBDate = dateUtils.getCurrentUTCDate();
             amRecord.setDateModified(currentDBDate);
             // set escalation info
 //            amRecord.setLastEscLoginid(""); // should clear the field without checking type parameter
@@ -1606,7 +1606,7 @@ public class AuditService {
             }
             // Moved to common function
 //            if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
-//                Date dateToday = dateUtils.getCurrentDBDate();
+//                Date dateToday = dateUtils.getCurrentUTCDate();
 //                int escNotify = amType.getEscNotify().intValue();
 //                amRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotify, amRecord.getBusinessUnit())); // should not calculate with current date
 //            }
@@ -1797,7 +1797,7 @@ public class AuditService {
                 saveCrit.setRStatus("A");
                 saveCrit.setBusinessUnit(request.getBusinessUnit());
                 saveCrit.setWhoModified(userInfo.getLoginId());
-                saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+                saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
                 if (request.isMemoTextEdited()) {
                     saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
                 }
@@ -1817,7 +1817,7 @@ public class AuditService {
                         saveCrit.setCritRev(saveCrit.getCritRev() + 1);
                         saveCrit.setRStatus("A");
                         saveCrit.setWhoModified(userInfo.getLoginId());
-                        saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+                        saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
                         auditDAO.updateCommonCriteria(saveCrit, false, false, amCrit);
                         response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList)); 
                     }else{
@@ -1828,7 +1828,7 @@ public class AuditService {
                         saveCrit.setCritSn(amCrit.getCritSn());
                         saveCrit.setBusinessUnit(request.getBusinessUnit());
                         saveCrit.setWhoModified(userInfo.getLoginId());
-                        saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+                        saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
                         if (request.isMemoTextEdited()) {
                             saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
                         }
@@ -1845,7 +1845,7 @@ public class AuditService {
             BeanUtils.copyProperties(amCrit, saveCrit);
             saveCrit.setRStatus("I");
             saveCrit.setWhoModified(userInfo.getLoginId());
-            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+            saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
             auditDAO.updateCommonCriteria(saveCrit, false, true, saveCrit);
         }
         else{
@@ -1853,7 +1853,7 @@ public class AuditService {
             BeanUtils.copyProperties(request.getAuditCommonCriteria(), saveCrit);
             saveCrit.setRStatus("A");
             saveCrit.setWhoModified(userInfo.getLoginId());
-            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+            saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
             saveCrit.setCritRev(saveCrit.getCritRev() + 1);
 
             // Updating Memo Hist table and current AM Common Criteria
@@ -1890,7 +1890,7 @@ public class AuditService {
                     saveCrit.setRStatus("A");
                     saveCrit.setBusinessUnit(request.getBusinessUnit());
                     saveCrit.setWhoModified(userInfo.getLoginId());
-                    saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+                    saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
                     if (request.isMemoTextEdited()) {
                         saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
                     }
@@ -1912,7 +1912,7 @@ public class AuditService {
                             saveCrit.setCritRev(saveCrit.getCritRev() + 1);
                             saveCrit.setRStatus("A");
                             saveCrit.setWhoModified(userInfo.getLoginId());
-                            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+                            saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
                             auditDAO.updateSpecificCriteria(saveCrit, false, false, amCrit);
                             response.setAmCriteria(auditDAO.getAmSpecificCriteria(request.getAmCriteria().getCritCode(), request.getAmCriteria().getPartNumber(),
                                 request.getAmCriteria().getSupplier(), request.getAmCriteria().getSiteCode(), request.getAmCriteria().getLocation(),
@@ -1925,7 +1925,7 @@ public class AuditService {
                             saveCrit.setCritSn(amCrit.getCritSn());
                             saveCrit.setBusinessUnit(request.getBusinessUnit());
                             saveCrit.setWhoModified(userInfo.getLoginId());
-                            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+                            saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
                             if (request.isMemoTextEdited()) {
                                 saveCrit.setInstMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveCrit.getInstMtsn()));
                             }
@@ -1948,7 +1948,7 @@ public class AuditService {
             BeanUtils.copyProperties(amCrit, saveCrit);
             saveCrit.setRStatus("I");
             saveCrit.setWhoModified(userInfo.getLoginId());
-            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+            saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
             auditDAO.updateSpecificCriteria(saveCrit, false, true, saveCrit);
         }
         else{
@@ -1956,7 +1956,7 @@ public class AuditService {
             BeanUtils.copyProperties(request.getAmCriteria(), saveCrit);
             saveCrit.setRStatus("A");
             saveCrit.setWhoModified(userInfo.getLoginId());
-            saveCrit.setCritDate(dateUtils.getCurrentDBDate());
+            saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
             saveCrit.setCritRev(saveCrit.getCritRev() + 1);
 
             // Updating Memo Hist table and current AM Criteria
@@ -2068,7 +2068,7 @@ public class AuditService {
             if (!canSave) {
                 continue;
             }
-                amCommToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amCommToCritUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 amCommToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
 
@@ -2153,7 +2153,7 @@ public class AuditService {
             if (!canSave) {
                 continue;
             }
-            amProcessToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
+            amProcessToCritUpdate.setDateModified(dateUtils.getCurrentUTCDate());
             amProcessToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
                 amProcessToCritUpdate.setrStatus("A");
@@ -2232,7 +2232,7 @@ public class AuditService {
             if (!canSave) {
                 continue;
             }
-            amAuditTypeToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
+            amAuditTypeToCritUpdate.setDateModified(dateUtils.getCurrentUTCDate());
             amAuditTypeToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
                 amAuditTypeToCritUpdate.setrStatus("A");
@@ -2341,7 +2341,7 @@ public class AuditService {
             if (!canSave) {
                 continue;
             }
-            amPartGroupToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
+            amPartGroupToCritUpdate.setDateModified(dateUtils.getCurrentUTCDate());
             amPartGroupToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
                 amPartGroupToCritUpdate.setrStatus("A");
@@ -2473,7 +2473,7 @@ public class AuditService {
             }
             
             if (isNew){
-                amAuditToCommUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amAuditToCommUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 amAuditToCommUpdate.setAmsn(request.getAmsn());
                 auditDAO.saveAuditToCommodityData(amAuditToCommUpdate);
             }
@@ -2608,7 +2608,7 @@ public class AuditService {
         rec.setPfCode(req.getPfCode());
         rec.setPfCodeDesc(req.getPfCodeDesc());
         rec.setPfCodeStatus(req.getPfCodeStatus());
-        rec.setDateRevised(dateUtils.getCurrentDBDate());
+        rec.setDateRevised(dateUtils.getCurrentUTCDate());
         rec.setRevisedBy(userInfo.getLoginId());
         auditDAO.saveAmPfCode(session, rec, isNew);
 
@@ -2668,7 +2668,7 @@ public class AuditService {
 
         rec.setShortDesc(req.getShortDesc());
         rec.setWhoModified(userInfo.getLoginId());
-        Date now = utilDAO.getDBCurrentDate(session);
+        Date now = utilDAO.getCurrentUTCDate();
         rec.setDateModified(now);
 
         auditDAO.saveObjectiveComment(session, rec, isNew);
@@ -2726,7 +2726,7 @@ public class AuditService {
             }
             
             if (isNew){
-                amAuditToPnUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amAuditToPnUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 amAuditToPnUpdate.setAmsn(request.getAmsn());
                 auditDAO.saveAuditToPartNumberData(amAuditToPnUpdate);
             }
@@ -2813,7 +2813,7 @@ public class AuditService {
             }
             
             if (isNew){
-                amAuditToPgrpUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amAuditToPgrpUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 amAuditToPgrpUpdate.setAmsn(request.getAmsn());
                 auditDAO.saveAuditToPartGroupData(amAuditToPgrpUpdate);
             }
@@ -2900,7 +2900,7 @@ public class AuditService {
             }
             
             if (isNew){
-                amAuditToProcUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amAuditToProcUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 amAuditToProcUpdate.setAmsn(request.getAmsn());
                 auditDAO.saveAuditToProcessCodeData(amAuditToProcUpdate);
             }
@@ -2990,7 +2990,7 @@ public class AuditService {
                 amRecord.setAuditStatus("S");
                 amRecord.setInspBy(null);
                 amRecord.setWhoModified(userInfo.getLoginId());
-                amRecord.setDateModified(utilDAO.getDBCurrentDate(session));
+                amRecord.setDateModified(utilDAO.getCurrentUTCDate());
                 amRecord.setRevision(amRecord.getRevision() + 1);
                 amRecord.setEscsn((auditDAO.maxEscsn(session, request.getAmsn(), request.getBusinessUnit()) + 1));
 
@@ -3016,7 +3016,7 @@ public class AuditService {
                 amRecord.setTotalPosWeighted(BigDecimal.ZERO);
                 amRecord.setPcntPassed(BigDecimal.ZERO);
                 amRecord.setStartedBy(null);
-                amRecord.setDateModified(utilDAO.getDBCurrentDate(session));
+                amRecord.setDateModified(utilDAO.getCurrentUTCDate());
                 amRecord.setWhoModified(userInfo.getLoginId());
                 amRecord.setRevision(1);
                 amRecord.setEscsn((auditDAO.maxEscsn(session, request.getAmsn(), request.getBusinessUnit()) + 1));
@@ -3126,7 +3126,7 @@ public class AuditService {
                 AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
                 AmRecord oldAmRecord = new AmRecord();
                 BeanUtils.copyProperties(amRecord, oldAmRecord);
-                Date now = dateUtils.getCurrentDBDate();
+                Date now = dateUtils.getCurrentUTCDate();
                 amRecord.setAuditStatus("S");
                 amRecord.setStartedBy(userInfo.getLoginId());
                 amRecord.setWhoModified(userInfo.getLoginId());
@@ -3220,7 +3220,7 @@ public class AuditService {
            amResult.setCritRev(commonCrit.getCritRev());
            amResult.setWhoModified(userInfo.getLoginId());
            amResult.setCritType(critType);
-           amResult.setRevisionDate(dateUtils.getCurrentDBDate());
+           amResult.setRevisionDate(dateUtils.getCurrentUTCDate());
            amResult.setSkillLevel(commonCrit.getSkillLevel());
            amResult.setResultMtsn(Long.valueOf(0));
 //           amResult.setPfCode(null);
@@ -3261,7 +3261,7 @@ public class AuditService {
            amResult.setCritRev(specificCrit.getCritRev());
            amResult.setWhoModified(userInfo.getLoginId());
            amResult.setCritType(critType);
-           amResult.setRevisionDate(dateUtils.getCurrentDBDate());
+           amResult.setRevisionDate(dateUtils.getCurrentUTCDate());
            amResult.setSkillLevel(specificCrit.getSkillLevel());
            amResult.setResultMtsn(Long.valueOf(0));
 //           amResult.setPfCode(null);
@@ -3466,7 +3466,7 @@ public class AuditService {
                     crit.setrStatus("A");
                 }
                 crit.setWhoModified(userInfo.getLoginId());
-                crit.setDateModified(dateUtils.getCurrentDBDate());
+                crit.setDateModified(dateUtils.getCurrentUTCDate());
                 criteriaDAO.saveOrUpdate(crit);
             }
         }
@@ -3544,7 +3544,7 @@ public class AuditService {
                 saveType.setRStatus("A");
                 saveType.setBusinessUnit(request.getBusinessUnit());
                 saveType.setWhoModified(userInfo.getLoginId());
-                saveType.setRevDate(dateUtils.getCurrentDBDate());
+                saveType.setRevDate(dateUtils.getCurrentUTCDate());
                 
                 amTypeExt.setAuditTypeCode(saveType.getAuditTypeCode());
                 amTypeExt.setTypeRev(saveType.getTypeRev());
@@ -3584,7 +3584,7 @@ public class AuditService {
                         saveType.setTypeRev(saveType.getTypeRev() + 1);
                         saveType.setRStatus("A");
                         saveType.setWhoModified(userInfo.getLoginId());
-                        saveType.setRevDate(dateUtils.getCurrentDBDate());
+                        saveType.setRevDate(dateUtils.getCurrentUTCDate());
                         
                         amTypeExt.setTypeRev(saveType.getTypeRev());
                         saveType.setAmTypeExt(amTypeExt);
@@ -3605,7 +3605,7 @@ public class AuditService {
                         saveType.setRStatus("A");
                         saveType.setBusinessUnit(request.getBusinessUnit());
                         saveType.setWhoModified(userInfo.getLoginId());
-                        saveType.setRevDate(dateUtils.getCurrentDBDate());
+                        saveType.setRevDate(dateUtils.getCurrentUTCDate());
                         
                         amTypeExt.setAuditTypeCode(saveType.getAuditTypeCode());
                         amTypeExt.setTypeRev(saveType.getTypeRev());
@@ -3630,7 +3630,7 @@ public class AuditService {
             BeanUtils.copyProperties(amType, saveType);
             saveType.setRStatus("I");
             saveType.setWhoModified(userInfo.getLoginId());
-            saveType.setRevDate(dateUtils.getCurrentDBDate());
+            saveType.setRevDate(dateUtils.getCurrentUTCDate());
             auditDAO.updateAmType(saveType, false, true, saveType);
         }
         else{
@@ -3643,7 +3643,7 @@ public class AuditService {
             
             saveType.setRStatus("A");
             saveType.setWhoModified(userInfo.getLoginId());
-            saveType.setRevDate(dateUtils.getCurrentDBDate());
+            saveType.setRevDate(dateUtils.getCurrentUTCDate());
             saveType.setTypeRev(amType.getTypeRev()+ 1);
             
             amTypeExt.setAuditTypeCode(saveType.getAuditTypeCode());
@@ -3661,7 +3661,9 @@ public class AuditService {
             response.getAmType().setAmTypeExt(amTypeExt);
         }
         
-        response.getAmType().getAmTypeExt().setAmType(null);
+        if ((response.getAmType() != null) && (response.getAmType().getAmTypeExt() != null) ) {
+            response.getAmType().getAmTypeExt().setAmType(null);
+        }
         return response;
     }
     
@@ -3758,7 +3760,7 @@ public class AuditService {
         rec.setLastEscLoginid(req.getLastEscLoginid());
         rec.setRevision(rec.getRevision() + 1);
         rec.setWhoModified(userInfo.getLoginId());
-        rec.setDateModified(utilDAO.getDBCurrentDate(session));
+        rec.setDateModified(utilDAO.getCurrentUTCDate());
         
         boolean res = auditDAO.updateAmRecord(session, rec, false);
         
@@ -3780,7 +3782,7 @@ public class AuditService {
             return response;
         }
         
-        Date now = utilDAO.getDBCurrentDate(session);
+        Date now = utilDAO.getCurrentUTCDate();
         
         rec.setWhoModified(userInfo.getLoginId());
         rec.setDateModified(now);

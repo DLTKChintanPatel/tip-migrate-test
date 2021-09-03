@@ -1,17 +1,18 @@
-// LINT_TAG 9A2BE5AD06EF7CC9EB702CC4B3C0FCBD93F5A741662C93DDC9315223EA5D22C2
+// LINT_TAG 1B3B9BD4AE83E1E1DA83E13B395D81CCF030167024F627CFF7C1D8C1A6E14C7D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
 public class LoginIdSecurityGroupDTO {
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String securityGroup;
     private String securityDesc;

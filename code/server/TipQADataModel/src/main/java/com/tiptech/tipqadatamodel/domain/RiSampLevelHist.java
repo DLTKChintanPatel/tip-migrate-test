@@ -1,4 +1,4 @@
-// LINT_TAG 40751AAEBB6145804C7FD0C0877B8A1E5DBC9A47144D0ADFF78A2E210DB595FE
+// LINT_TAG FE9C921E5C8C691130102799E76A99D3E771AD8C2B9DD509D24C13E076837C73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -22,8 +23,8 @@ public class RiSampLevelHist extends DomainBase{
     private String prevLevel;
     private String changeDirection;
     private String changeId;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date changeDate;
     private String changeSource;
     private String changeReason;
@@ -32,8 +33,8 @@ public class RiSampLevelHist extends DomainBase{
     private String rStatus;
     private String businessUnit;
     private String discontinue;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date changeEvent;
     private long riMasterPk;
 

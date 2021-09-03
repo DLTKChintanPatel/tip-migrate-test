@@ -1,7 +1,12 @@
-// LINT_TAG 286EB8AF35C8CB76E1AC67CB60D84DECD0AB8E9D7D2E4CBB1B546A65BEF61C5E
+// LINT_TAG 3474FEFF53226752922FC44F44D07DDFEB6704B80E196026C1CF1CB8CE22B46D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -29,6 +34,8 @@ public class AcIdsBum extends DomainBase {
      private String showPartCost;
      private String projectAccess;
      private String revisedBy;
+     @JsonDeserialize(using = UTCDateDeserializer.class)
+     @JsonSerialize(using = UTCDateSerializer.class)
      private Date dateRevised;
      private String allowBuAccess;
      private int pwRevalidTime;

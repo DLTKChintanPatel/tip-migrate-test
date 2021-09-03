@@ -1,11 +1,11 @@
-// LINT_TAG 64D771FAFADBCBCD853FEDEB24BB724B21C8B16AB32AB9463AB3F2D6A8B0F142
+// LINT_TAG 511FD8CFCEB49CC603558A9A5A8D376A205853EBB27F883C26C3A0F0952D369B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -21,8 +21,8 @@ public class GUiAssetSpecData extends DomainBase {
     private String groupName;
     private String isRequired;
     private String whoModified;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
 
     public long getGUiAssetSepecDataPk() {

@@ -1,23 +1,24 @@
-// LINT_TAG 27D02F7AD995FFA2CCACDE59BF919CDCAFD45E8C98A7D7AC154690121022BA0B
+// LINT_TAG 2DBD6FCE61387074C78CAC789319C443B566ECC197A90542249B7D3166B260B2
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import java.sql.Clob;
-import java.util.Date;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
 import javax.persistence.Lob;
+import java.sql.Clob;
+import java.util.Date;
 
 public class RiNumCustDataCalcHist extends DomainBase{
     private long riNumCustDataCalcHistPk;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private long revision;
     private long critFk;

@@ -1259,7 +1259,7 @@ public class OperationDAO extends BaseDAO {
                 gOperationByPlanCheck.setRStatus("A");
                 gOperationByPlanCheck.setRevision(gOperationByPlanCheck.getRevision() + 1);
                 gOperationByPlanCheck.setWhoModified(whoModified);
-                gOperationByPlanCheck.setDateModified(dateUtils.getCurrentDBDate());
+                gOperationByPlanCheck.setDateModified(dateUtils.getCurrentUTCDate());
                 gOperationByPlanCheck.setGOperationHistPk(null); // we do not know the histPk, as we are updating
             }
             return gOperationByPlanCheck;
@@ -1285,7 +1285,7 @@ public class OperationDAO extends BaseDAO {
             newOperation.setPlanRevision(planRevision);
             newOperation.setPlanApprovalStatus("NEW");
             newOperation.setWhoModified(whoModified);
-            newOperation.setDateModified(dateUtils.getCurrentDBDate());
+            newOperation.setDateModified(dateUtils.getCurrentUTCDate());
             newOperation.setGOperationPk(0);
             newOperation.setGOperationHistPk(null); // we do not know the histPk, as we are creating
             newOperation.setRStatus("A");

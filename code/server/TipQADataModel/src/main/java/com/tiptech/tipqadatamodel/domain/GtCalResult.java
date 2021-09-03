@@ -1,7 +1,12 @@
-// LINT_TAG 78905F40D54E4DD3B3165250E43D620EC211D1D0234093ABB7440A9F3BDD10DF
+// LINT_TAG AF1B32E223FBB779432E3BF6C855C286BFBD970C8310DA577EF8FE028E942376
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -22,6 +27,8 @@ public class GtCalResult  extends DomainBase {
      private String skillLevel;
      private String operationStatus;
      private Long calResultMtsn;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisionDate;
      private String critType;
      private Long critCodeOrder;

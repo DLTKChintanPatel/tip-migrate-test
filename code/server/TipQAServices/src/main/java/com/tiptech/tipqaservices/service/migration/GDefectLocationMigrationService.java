@@ -78,7 +78,7 @@ public class GDefectLocationMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgDefectLocationList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GDefectLocation> existingDefectLocationMap = getExistingDefectLocationMap(resultantMigrationDTO.getgDefectLocationList(), businessUnitList);
             for (GDefectLocation gDefectLocation : resultantMigrationDTO.getgDefectLocationList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingDefectLocationMap.get(gDefectLocation.getDefectLocation()) != null, importTracker);

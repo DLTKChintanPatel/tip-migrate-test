@@ -1,11 +1,12 @@
-// LINT_TAG 4C29B59C2758F619AC4B63B5FBEEF67C14DAD751F07E4680AD6FEB935A73967B
+// LINT_TAG 790D319FB1F9DBC1E80DD720253607D0F3BCBCACF042E1D15DE7A50D00D4247B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -22,8 +23,8 @@ public class NcTypeRptTypeRel  extends DomainBase {
      private String ncRptType;
      private String businessUnit;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String isNew;
      private String isDelete;

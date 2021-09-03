@@ -109,7 +109,7 @@ public class StgAslStatusDAO {
         return response;
     }
     private void validateAslStatus(StgAslStatus stgAslStatus, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgAslStatus, logId, agentInfo, currentTime, logs);
         stgAslStatus.validateAllStringColumns(validationDto);
     }
