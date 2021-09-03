@@ -1,4 +1,4 @@
-// LINT_TAG E1E2E8BF849A1675102C24A004605C7F2215A966386D15D6F7129719017DC814
+// LINT_TAG 46AA55EDB1F67CAE93BBD2F7BDB92F4DABD3917C9C0A124AD6524F404F0516CD
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,7 @@ import changeManagementComponent from './changeManagement.component';
 import changeManagementDoamin from './changeManagement.domain';
 import changeManagementService from './changeManagement.svc';
 import changeManagementIdentification from './cmIdentification/cmIdentification';
+import cmList from './cmList/cmList';
 
 let changeManagement = angular.module('app.changeManagement', [
     'ui.router',
@@ -20,6 +21,7 @@ let changeManagement = angular.module('app.changeManagement', [
     tipAdminUIDrawer.name,
     tipqaUi.name,
     changeManagementIdentification.name,
+    cmList.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

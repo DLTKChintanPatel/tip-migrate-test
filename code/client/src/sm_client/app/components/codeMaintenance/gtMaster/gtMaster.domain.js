@@ -1,4 +1,4 @@
-// LINT_TAG D2C224C27560F7C65ABEEDB4A02E393C04C73D1C45BC9111352E7E0C361E15A6
+// LINT_TAG BC7BBE1B79932630788A83EEBB4A0687D8C7556996DD0249576B60B1A18145FF
 'use strict';
 import $log from 'hlog';
 
@@ -26,6 +26,7 @@ class GTMasterDomain {
         this.lockedToolNum = 0;
         this.enablePrintLable = false;
         this.gtMaster = {};
+        this.allAttachmentBarSettings = [];
         this.initLookUpElement();
     }
 

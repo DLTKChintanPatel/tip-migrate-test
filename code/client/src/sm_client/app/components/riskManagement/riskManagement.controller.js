@@ -1,4 +1,4 @@
-// LINT_TAG 6599E2228E4B7DFEEDD747A8DC9AB5F7549AF901A6D65069A12CFBA0D9AD73F1
+// LINT_TAG 333DA1118955CADFAB9CB6046A9B7598D05EBAA68E693115D81606440299D677
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -11,6 +11,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { openRskSubscriptionPrompt } from './rskSubscription/rskSubscription.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 //import { openRskStatusPresentationModal } from "./rskTaskPlan/rskStatusPresentationModal/rskStatusPresentationModal.controller";
 
 class RiskManagementController extends ComponentController {
@@ -37,6 +38,7 @@ class RiskManagementController extends ComponentController {
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createRskApprovalGroup method called in this class
         this.rskTypeToRskProcessReportList = null;
         this.rskProcessReportTypeList = null;
+        this.domain.allAttachmentBarSettings = [];
         let self = this;
 
         $scope.$on( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
@@ -136,6 +138,7 @@ class RiskManagementController extends ComponentController {
     }
 
     getRskTypeListGrid () {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.riskManagementService.getRskTypeListGridColumns( this.vari[0] );
         gridConfig.editing = {
@@ -145,10 +148,9 @@ class RiskManagementController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.rskTypeListGridContainer );
-            var keys = dataGrid.getSelectedRowKeys();
+            let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
-                if (this.rskTypeListGridData && this.rskTypeListGridData.length > 0) {
+                if (self.rskTypeListGridData && self.rskTypeListGridData.length > 0) {
                     e.component.selectRowsByIndexes( 0 );
                 }
             }
@@ -302,18 +304,22 @@ class RiskManagementController extends ComponentController {
     }
 
     saveChanges() {
-        this.scope.$broadcast( this.BROADCAST_MESSAGES.SAVE_RSK );
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.scope.$broadcast( this.BROADCAST_MESSAGES.SAVE_RSK );
+        });
     }
 
     cancelChanges() {
-        this.domain.setIsRskCreating(false);
-        this.domain.setIsRskUpdating(false);
-        if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
-            this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
-        } else {
-            this.setRskDataInScreen(this.getEmptyRskData());
-            this.$state.go('app.riskmanagement.rsklist');
-        }
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.setIsRskCreating(false);
+            this.domain.setIsRskUpdating(false);
+            if (!this.objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
+                this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
+            } else {
+                this.setRskDataInScreen(this.getEmptyRskData());
+                this.$state.go('app.riskmanagement.rsklist');
+            }
+        });
     }
 
     allowPrintReport() {
@@ -396,7 +402,7 @@ class RiskManagementController extends ComponentController {
                  || (this.processReport.reportType
                     && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
             )) {
-            this.processReport.reportType = this.reportTypeList[0];
+            // this.processReport.reportType = this.reportTypeList[0];
         }
         this.rskProcessReportTypeChanged();
     }
@@ -414,7 +420,8 @@ class RiskManagementController extends ComponentController {
     prepParamsForReport() {
         let params = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'reportBusinessUnit': this.rskProcessReport.businessUnit,
+            'businessUnit':       this.userData.businessUnit
         };
         if (this.processReport.reportOption == "selectedCurRsk") {
             params.rsksnList = [];
@@ -498,27 +505,24 @@ class RiskManagementController extends ComponentController {
     }
 
     getRskAuxiliaryData () {
-        if (this.objectIsEmpty(this.domain.rskPwadmin)) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.riskManagementService.getRskAuxiliaryData(params)
-                .then(data => {
-                    if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.categoryList = data.categoryList ? data.categoryList : [];
-                        if (data.riskAssessmentLevelList) {
-                            this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
-                                .map(item => item.riskAssessmentLevel)
-                                .sort();
-                        }
-                        if (data.rskPwadmin) {
-                            this.domain.rskPwadmin = data.rskPwadmin;
-                        }
-                    }
-                });
-        }
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.riskManagementService.getRskAuxiliaryData(params).then(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.categoryList = data.categoryList ? data.categoryList : [];
+                if (data.riskAssessmentLevelList) {
+                    this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
+                        .map(item => item.riskAssessmentLevel)
+                        .sort();
+                }
+                if (data.rskPwadmin) {
+                    this.domain.rskPwadmin = data.rskPwadmin;
+                }
+            }
+        });
     }
 
     getPotentialAreasOfImpactList() {

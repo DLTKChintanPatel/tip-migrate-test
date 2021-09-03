@@ -1,4 +1,4 @@
-// LINT_TAG EE6D98BA123C8CB1CC53E50F83C51E6EDC2A08F2DC055D54B37D47DDD18A0702
+// LINT_TAG E6132C5D0CFBF0C34A1C2C66BAAAC93E548A76028B52DB55C87C7A16338519EC
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -346,26 +346,25 @@ class FmeTaskPlanController extends FailureModeEffectsController {
 
     // Open FME Task Plan records for CA selection modal
     openFmeTaskPlanRecordsForCaModal () {
-        this.fmeTaskPlanRecordsForCaList = this.fmeTaskPlanGridData.filter(record => !record.dateCompleted && record.caRequired == 'T' && !record.canumber);
-        if (this.fmeTaskPlanRecordsForCaList.length > 1) {
-            this.enableFmeTaskPlanRecordsForCaOk = true;
-            angular.element('#fmeTaskPlanRecordsForCa').modal('show');
-            getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).selectRows(this.fmeTaskPlanRecordsForCaList, false);
-        } else if (this.fmeTaskPlanRecordsForCaList.length) {
-            this.continueCaCreation(this.fmeTaskPlanRecordsForCaList);
-        } else {
-            this.showMessageBox('THERE_ARE_NO_TASK_PLAN_RECORDS_WHERE_CA_REQUIRED_IS_CHECKED_BUT_NO_CA_IS_REFERENCED', this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
+        let dataGrid = getGridInstance(this.fmeTaskPlanGridContainer);
+        dataGrid.saveEditData().then(() => {
+            this.saveTaskPlans().then(() => {
+                this.fmeTaskPlanRecordsForCaList = this.fmeTaskPlanGridData.filter(record => !record.dateCompleted && record.caRequired == 'T' && !record.canumber);
+                if (this.fmeTaskPlanRecordsForCaList.length > 1) {
+                    this.enableFmeTaskPlanRecordsForCaOk = true;
+                    angular.element('#fmeTaskPlanRecordsForCa').modal('show');
+                    getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).selectRows(this.fmeTaskPlanRecordsForCaList, false);
+                } else if (this.fmeTaskPlanRecordsForCaList.length) {
+                    this.createCa(this.fmeTaskPlanRecordsForCaList);
+                } else {
+                    this.showMessageBox('THERE_ARE_NO_TASK_PLAN_RECORDS_WHERE_CA_REQUIRED_IS_CHECKED_BUT_NO_CA_IS_REFERENCED', this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        });
     }
 
     selectTaskPlanRecordsForCa () {
-        this.continueCaCreation(getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).getSelectedRowsData());
-    }
-
-    continueCaCreation (rows) {
-        this.saveTaskPlans().then(success => {
-            this.createCa(rows);
-        });
+        this.createCa(getGridInstance(this.fmeTaskPlanRecordsForCaGridContainer).getSelectedRowsData());
     }
 
     createLinkedCaCallback(caRecord, selectedLetters) {
@@ -1081,8 +1080,8 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 let newFmeTaskPlanGridData = this.filter('orderBy')(data.fmeTaskPlanList ? data.fmeTaskPlanList : [], 'taskSequence');
                 this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...newFmeTaskPlanGridData);
                 this.originalFmeTaskPlanGridData.splice(0, this.originalFmeTaskPlanGridData.length, ...angular.copy(newFmeTaskPlanGridData));
-                this.fmeTaskPlanGridData.forEach(this.updateRpn);
-                this.fmeTaskPlanGridData.forEach(this.updateReEvalRpn);
+                this.fmeTaskPlanGridData.forEach(row => this.updateRpn(row));
+                this.fmeTaskPlanGridData.forEach(row => this.updateReEvalRpn(row));
             }
         });
     }

@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 836AC94E86B7FCEE3988EE8464D0F8EED1B9B75E142A5776A55401CB9A176243
+// LINT_TAG 74A684FF5DB95797AF0081118D57F5AA5ACA1D5A69AE996D76F1F34F4F565F89
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -108,7 +108,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         this.domain.lastQuery = angular.copy(params);
         this.mdManufacturingPlanListService.getManufacturingPlanQueryList(params).then(data => {
             $log.info('getManufacturingPlanQueryList: ', data);
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

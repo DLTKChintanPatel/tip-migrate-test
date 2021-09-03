@@ -1,4 +1,4 @@
-// LINT_TAG B4641B6AD7853A230EC29BD954CADC8574A2EE189EDF19296264E4CF2183D59D
+// LINT_TAG 70D6F9EB5A88188A79C49EE9A0E446CA78EF6F76724BF2DDD0FCA4E17D6645B7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -93,7 +93,7 @@ class WorkInstructionController extends ComponentController {
                 if (this.isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
-                } 
+                }
             });
     }
 

@@ -323,7 +323,7 @@
                         </div>
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
-                            <input type="text" ng-model="vm.critRecord.machineDataTestName" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control"
+                            <input type="text" ng-model="vm.critRecord.machineDataTestName" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control"
                             ng-focus="vm.helpModalListener(vm.vari[0].TEST_NAME, 'TEST_NAME', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:29')"/>
                         </div>
                     </div>
@@ -353,7 +353,7 @@
                     </div>
                     <div>
                         <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
-                        <input type="text" ng-model="vm.critRecord.machineDataDeviceId" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" class="form-control"
+                        <input type="text" ng-model="vm.critRecord.machineDataDeviceId" ng-disabled="vm.isScreenReadOnly ||vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" class="form-control"
                         maxlength="40" ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:33')"/>
                     </div>
                 </div>
@@ -364,7 +364,7 @@
                         </button>
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                        <button type="button" class="btn btn-primary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.machineCapable != 'T'" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
                             {{vm.vari[0].TEST_CONNECTION}}
                         </button>
                     </div>

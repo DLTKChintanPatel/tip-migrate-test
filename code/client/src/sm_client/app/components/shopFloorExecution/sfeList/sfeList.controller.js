@@ -1,4 +1,4 @@
-// LINT_TAG 12228C216752ACE02611DC62CA4E6E8DC22E6A5FC4B4C76B5F21FD85F80D9B9
+// LINT_TAG C21FFE37EA8B9E4A8AEE7C664201C05A72BD131EEB8630B0E15761A365451BA0
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -563,7 +563,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.queryPromise = this.dataService[this.domain.current.query](params);
         this.queryResultPromise = this.queryPromise.then(data => {
             $log.info('Received: ', data);
-            if (data.data.message) {
+            if (data.data.message && !self.isMessageTypeInfo(data.data.message, data.data.messageType, self.domain.messageDialogBoxService)) {
                 self.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG ACBE58F2078A39E9EC147FFDACF6C6FCC3821F7ACEF59427F209829DBB5F765E
+// LINT_TAG 43448C8D4C1056B7608625F09A4B2884DAEDEC24114C95964A1B2C968CA068AD
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -435,15 +435,16 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             //On Editing mode, disable the filter/sort/grouping
             $log.info('onContentReady', e);
             let grid = getGridInstance(self.gridParameters.containerName);
+            let visibleItems = grid.getDataSource().items();
+            self.visibleItems = visibleItems;
             let lastSelectedRow = self.currentSelectedRecord;
             let keys = grid.getSelectedRowKeys();
-            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}) && this.gridData && this.gridData.length > 0)) {
                 e.component.selectRowsByIndexes(0);
+                self.selectRow(this.gridData[0]);
             } else if (lastSelectedRow) {
                 this.changeSelectedRow();
             }
-            let visibleItems = grid.getDataSource().items();
-            self.visibleItems = visibleItems;
         };
         return gridConfig;
     }
@@ -603,9 +604,9 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                         });
                 } else {
                     //this.curr.0
-                    this.setApprovalsBrowseModeBtnState();
                     this.domain.currentSelectedRecord.whoModified = data2.approvalType.whoModified;
                     this.domain.currentSelectedRecord.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data2.approvalType.dateModified);
+                    this.setApprovalsBrowseModeBtnState();
                     this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
                     d.resolve();
                 }
@@ -617,7 +618,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     loadApprovalsList() {
         let params = {
             "planningApprovalType": this.record.planningApprovalType,
-            "businessUnit":         this.userData.businessUnit,
+            "businessUnit":         this.record.businessUnit,
         };
 
         this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params)

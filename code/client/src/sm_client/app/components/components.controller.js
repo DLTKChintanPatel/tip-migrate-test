@@ -1,4 +1,4 @@
-// LINT_TAG B07DBBAAEC1094A0E583C66DFAFFA2D1E6CD238A0FAD08426C5619FD6E6C6554
+// LINT_TAG E631A16AF5CF17BAE1E956C18B3B0B87AF4685A8B99549C8D97A4E1F7092A6BF
 /**
  * Base controller class
  */
@@ -1353,6 +1353,9 @@ class ComponentController {
             str = "" + date.getSeconds();
             let seconds = pad.substring(0, pad.length - str.length) + str;
             let amOrPm = hours >= 12 ? ' pm' : ' am';
+            if (hours > 12) {
+                hours = hours - 12;
+            }
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             if (frmtDate.includes("NaN")) {
@@ -2881,6 +2884,14 @@ class ComponentController {
             record[fromField] = new Date();
             record[fromField] = !this.isNullOrEmpty(record[toField]) && record[toField] < record[fromField] ? record[toField] : record[fromField];
         }
+    }
+
+    isMessageTypeInfo(message, messageType, messageDialogBoxService) {
+        if (messageType == "INFO") {
+            messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 }
 

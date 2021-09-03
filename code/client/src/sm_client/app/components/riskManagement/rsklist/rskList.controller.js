@@ -1,4 +1,4 @@
-// LINT_TAG CAB976DA2B77D7D14C4456E1CCC597D38E84F429EB7B42DA917862905DB1185F
+// LINT_TAG 68932F4CF0040A6895CF88E9CA38B94F3D0DF838B799DA0359D0ED954A34A3BE
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -6,17 +6,19 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid } from '../../grid/grid.controller';
 
 class RskListController extends RiskManagementController {
-    constructor ( rskListService, riskManagementService, dataService, riskManagementDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
+    constructor ( rskListService, riskManagementService, dataService, riskManagementDomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, $compile) {
         super( 'rskList', dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);
         }
 
         this.rskListService = rskListService;
-        this.rskListGridContainer = this.enums.RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
-        this.rskListGenericName = this.enums.RSK_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
+        this.rskListGridContainer = this.enums.RISK_MANAGEMENT_LIST_GRID_CONTAINER;
+        this.rskListGenericName = this.enums.RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME;
         this.rskListgridCanEdit = false;
+        this.$compile = $compile;
         this.firstLoad = true;
         this.rskListGridData = [];
         this.rskMapSource = null;
@@ -26,15 +28,9 @@ class RskListController extends RiskManagementController {
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
-        $log.info("autoload: ", this.autoload);
-
+        // $log.info("autoload: ", this.autoload);
         this.addCol = {};
-        this.addCol.showTaskPlanningDetail = {
-            "display": true,
-            "label":   'SHOW_TASK_PLANNING_DETAIL',
-            "val":     this.domain.showTaskPlanningDetail
-        };
-
+        this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
         this.queryArg = {
             "queryType":    'RSK',
             "accessName":   '',
@@ -45,19 +41,19 @@ class RskListController extends RiskManagementController {
             "addCol":       this.addCol
         };
 
-        var self = this;
+        let self = this;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "rskList tip:logout" );
-            self.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
             if ( doLogout ) {
-                self.logout( true );
+                this.logout( true );
             } else {
-                self.springlogout();
+                this.springlogout();
             }
         } );
 
@@ -74,28 +70,27 @@ class RskListController extends RiskManagementController {
             this.loadRskList(this.passedQuery);
             this.passedQuery = null;
         } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
-            this.rskListGridData = this.domain.originalRskGridData;
+            this.rskListGridData = angular.copy(this.domain.originalRskGridData);
             this.rskMapSource = new DevExpress.data.DataSource( {
-                "store":    this.rskListGridData,
+                "store":    this.rskListGridData.slice(),
                 "paginate": false,
                 "pageSize": 8
             } );
             setTimeout(() => {
-                self.buildAdditionalGridColumns(self);
-                self.addOrRemoveTaskPlanColumns(self);
+                this.buildAdditionalGridColumns(this);
             }, 0);
             this.domain.currentGridResults = this.rskListGridData;
         } else {
             this.refreshData();
         }
 
-        $scope.$on( 'SEND_QB_PREP', function () {
+        $scope.$on( 'SEND_QB_PREP', () => {
             $log.info( "Broadcast for prep_querybuilder" );
-            $scope.$broadcast( "PREP_QUERYBUILDER", self.queryArg );
+            $scope.$broadcast( "PREP_QUERYBUILDER", this.queryArg );
         } );
 
         $scope.$on( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
-            self.changeSelectedRow(false);
+            this.changeSelectedRow(false);
             this.subscribeForRecordLockNotification();
         } );
 
@@ -108,7 +103,7 @@ class RskListController extends RiskManagementController {
     getListGridConfig ( vari ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.rskListService.getListGridColumns( vari[0] );
+        gridConfig.columns = this.rskListService.getListGridColumns( vari[0], this, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -117,12 +112,12 @@ class RskListController extends RiskManagementController {
             "dataSource": 'vm.results'
         };
 
-        gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 8
-        };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.paging = {
+        //     "enabled":  false,
+        //     "pageSize": 8
+        // };
+        // gridConfig.scrolling.columnRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -227,7 +222,6 @@ class RskListController extends RiskManagementController {
                 this.domain.currentRskRecordIndex = this.domain.currentGridResults.indexOf( source );
                 this.domain.selectedRskListRow = this.domain.currentGridResults[this.domain.currentRskRecordIndex];
                 this.setRskDataInScreen(data);
-                this.getPotentialAreasOfImpactList();
                 this.navigateToIdentification();
             }
         } );
@@ -236,7 +230,6 @@ class RskListController extends RiskManagementController {
     loadRskList (params) {
         this.domain.currentRskRecordIndex = 0;
         this.domain.query = params;
-        params.showTaskPlanningDetail = this.queryArg.addCol.showTaskPlanningDetail.val;
         this.dataService.queryRskList( params )
             .then( data => {
                 $log.info( 'loadRskList Received: ', data );
@@ -257,15 +250,30 @@ class RskListController extends RiskManagementController {
                     this.domain.currentRskRecordIndex = 0;
                     this.domain.selectedRskListRow = this.rskListGridData[0];
                     this.domain.setHeaderInfo(this.domain.selectedRskListRow);
+                    this.updateColumns(params.showLine, this.vari);
                     if (this.rskListGridData && this.rskListGridData.length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedRskListRow);
                     }
                 }
-                if (params.showTaskPlanningDetail != this.domain.showTaskPlanningDetail) {
-                    this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
-                    this.addOrRemoveTaskPlanColumns(this);
-                }
             } );
+    }
+
+    updateColumns(showDetailed, vari) {
+        this.domain.showDetailed = showDetailed;
+        let datagrid = getGridInstance(this.rskListGridContainer);
+        datagrid.beginUpdate();
+        let detailedColumns = this.rskListService.getDetailedPartListGridColumns(vari[0], this, this.$compile);
+        if (this.rskListGridConfig && this.rskListGridConfig.columns) {
+            for (let column of this.rskListGridConfig.columns) {
+                for (let detailedColumn of detailedColumns) {
+                    if (column.dataField == detailedColumn.dataField) {
+                        datagrid.columnOption(column.dataField, 'visible', this.domain.showDetailed);
+                        break;
+                    }
+                }
+            }
+        }
+        datagrid.endUpdate();
     }
 
     refreshData () {
@@ -306,7 +314,7 @@ class RskListController extends RiskManagementController {
             addon = self.rskListGridData[0].additionalFields;
         }
 
-        let columns = self.rskListService.getListGridColumns(this.vari[0], self);
+        let columns = self.rskListService.getListGridColumns(this.vari[0], this, this.$compile);
         let state = dataGrid.state();
 
         dataGrid.beginUpdate();
@@ -348,20 +356,38 @@ class RskListController extends RiskManagementController {
         dataGrid.endUpdate();
     }
 
-    addOrRemoveTaskPlanColumns(self) {
-        let dataGrid = getGridInstance(self.rskListGridContainer);
-        let columns = self.rskListService.getListGridColumns(self.vari[0]);
-        if (this.domain.showTaskPlanningDetail) {
-            columns = columns.concat(self.rskListService.getTaskPlanColumns(self.vari[0], self));
+    getRiskRatioColor(row, rpn) {
+        if (row && row.riskPriorityExtrThres && row.riskPriorityHighThres
+                && row.riskPriorityMedThres
+                && row.riskPriorityExtrColor && row.riskPriorityHighColor
+                && row.riskPriorityMedColor && row.riskPriorityLowColor) {
+            if (rpn >= row.riskPriorityExtrThres) {
+                return row.riskPriorityExtrColor;
+            } else if (rpn >= row.riskPriorityHighThres && rpn < row.riskPriorityExtrThres) {
+                return row.riskPriorityHighColor;
+            } else if (rpn >= row.riskPriorityMedThres && rpn < row.riskPriorityHighThres) {
+                return row.riskPriorityMedColor;
+            } else if (rpn < row.riskPriorityMedThres) {
+                return row.riskPriorityLowColor;
+            } else {
+                return '#00ff00';
+            }
+        } else {
+            return '#00ff00';
         }
+    }
 
-        let state = dataGrid.state();
-
-        dataGrid.option("columns", columns);
-
-        dataGrid.state(state);
-
-        dataGrid.refresh();
+    setBackgroundColorForScheduleStatus(scheduleStatus) {
+        switch (scheduleStatus) {
+            case 'Green':
+                return 'tip-green-background rsk-schedule-status';
+            case 'Yellow':
+                return 'tip-yellow-background rsk-schedule-status';
+            case 'Red':
+                return 'tip-red-background-dropdown rsk-schedule-status';
+            default:
+                return 'rsk-schedule-status';
+        }
     }
 }
 

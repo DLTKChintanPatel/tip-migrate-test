@@ -1,4 +1,4 @@
-// LINT_TAG ACC3ABE5283396AA772CA827A83FF30567E442D2CAA0FEEFFA7868382189B5E4
+// LINT_TAG EA40758F71CE0A6A20B0D262653616C8B11693A3FE9ED6D5B0D5EA66A7E220D1
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -285,6 +285,7 @@ class GtProcessPmResultsController extends GtResultController {
             "viewingDoc":          false,
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
+        this.domain.allAttachmentBarSettings = [ this.inspectorsRemarksSettings ];
     }
 
     loadResultRemarks() {

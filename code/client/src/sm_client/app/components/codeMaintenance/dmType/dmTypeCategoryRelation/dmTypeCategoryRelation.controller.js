@@ -1,4 +1,4 @@
-// LINT_TAG 627D9D05FD5B67BB5A47EC0BF6D7ED766A665B39A897376A0723E9C1FA40F23
+// LINT_TAG 321F2B5A4564C5C9E2B40250D5A0F325E3ABFB1A5583F5E6DC138B935586544B
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -162,7 +162,7 @@ class dmCategoryController extends dmTypeController {
             if ( keys.length == 0 && !this.newRecIndex) {
                 self.selectedRelationIndex = 0;
                 e.component.selectRowsByIndexes( 0 );
-            } else {
+            } else if (this.newRecIndex) {
                 e.component.selectRowsByIndexes(this.newRecIndex);
             }
         };
@@ -194,8 +194,8 @@ class dmCategoryController extends dmTypeController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
-                                    e.row.data.isEdited = "T";
-                                    this.dataChangedInGrid();
+                                    options.data.isEdited = "T";
+                                    self.dataChangedInGrid();
                                 }
                             });
                         if (self.domain.dmType.businessUnit == self.userData.businessUnit && !self.isScreenReadOnlyGrid) {
@@ -227,7 +227,7 @@ class dmCategoryController extends dmTypeController {
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             let index = self.categoryDmTypeList.indexOf(e.data);
-            if (index != self.selectedRelationIndex || this.domain.ncType.businessUnit != this.userData.businessUnit) {
+            if ((self.isGridDataModified && index != self.selectedRelationIndex) || this.domain.dmType.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             }
         };
@@ -364,6 +364,7 @@ class dmCategoryController extends dmTypeController {
         this.categoryDmTypeList = angular.copy(this.orignalGridData);
         getGridInstance(this.dmcategoryTypeListGridContainer).refresh();
         this.isGridDataModified = false;
+        this.newRecIndex = 0;
     }
 
     addRow() {
@@ -440,6 +441,20 @@ class dmCategoryController extends dmTypeController {
         //         }
         //     }
         // }  dmTypeToCatRelPk: 0,
+        let exist = false;
+        this.categoryDmTypeList.forEach(row => {
+            if (row.isEdited == "T") {
+                let findIndex = this.orignalGridData.findIndex(orig => orig.dmCategory == row.dmCategory);
+                if (findIndex > -1) {
+                    exist = true;
+                }
+            }
+        });
+        if (exist) {
+            this.warningMessage = this.vari[0].DUPLICATE_DMCATEGORY_CODE;
+            angular.element( "#warningMess" ).modal( "show" );
+            return ;
+        }
         let categorylist = [];
         for (let i = 0;i < this.categoryDmTypeList.length;i++) {
             let category = {
@@ -475,6 +490,7 @@ class dmCategoryController extends dmTypeController {
                     this.getDmTypeCategoryListData();
                     getGridInstance( this.dmcategoryTypeListGridContainer ).refresh();
                     this.isGridDataModified = false;
+                    this.newRecIndex = 0;
                 }
             } );
         }
@@ -536,6 +552,7 @@ class dmCategoryController extends dmTypeController {
             if (selectedRows != null && selectedRows[0] != null) {
                 this.categoryDmTypeList[this.selectedRelationIndex].dmCategory = selectedRows[0].dmCategory;
                 this.categoryDmTypeList[this.selectedRelationIndex].categoryDesc = selectedRows[0].dmCategoryDesc;
+                this.dataChangedInGrid();
             }
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_DMCATEGORY_CODE;

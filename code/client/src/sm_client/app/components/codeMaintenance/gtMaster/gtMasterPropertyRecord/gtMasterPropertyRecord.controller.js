@@ -1,4 +1,4 @@
-// LINT_TAG F80C55277B7946A1E6910DA00AAD790D2AFC9293B9E4228172E8998197B3B1C0
+// LINT_TAG D8017E0EC75034C174A7F583FF53272FBF39D55C5E1CBCBA5A5F21F9FD9237FE
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -394,8 +394,17 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             });
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.contractView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.inventoryView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     setAccess() {

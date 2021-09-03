@@ -1,4 +1,4 @@
-// LINT_TAG 3EB1AE2C393048C8438A564012128D7B3C433F0807C4B23B2D38C0B50F948892
+// LINT_TAG 9FF786C5847FCB2B273695AF56D599E699A6896FAA7BBF9BA1C99088B768D49B
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -95,7 +95,7 @@ class mdRoutingController extends masterDataController {
                 if (this.isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
-                } 
+                }
             });
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D499F6C077A3FD6E5C7A7C10B80EBEA4DEA2660345B1DC6F93B7DC55E0597886
+// LINT_TAG A8134E30DB1874ECF43728F23CECEB655F57572EEA27463765F02D76B778B257
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -132,10 +132,14 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             this.dataService.queryGtAssetTrans(params).then(result => {
                 $log.info("queryGtAssetTrans result: ", result);
                 let data = result.data;
-                if (data.message) {
+                if (data.message && data.messageType != "INFO") {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningAssetTransList').modal('show');
                 } else {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningAssetTransList').modal('show');
+                    }
                     this.domain.originalGridData = data.records;
                     for (let item of this.domain.originalGridData) {
                         item.outDate = this.frmtDateToDate(item.outDate);

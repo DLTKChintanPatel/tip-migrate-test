@@ -1,4 +1,4 @@
-// LINT_TAG 6A753BEB40E457ECD53B768B4D7BB1AF439EBF8B0AEBB1A72AE549BEE58D663E
+// LINT_TAG 720CF6774EAFB5A5949DFE9E1927834F389CEDCA80712AB01ACF22B37A8E7EF1
 'use strict';
 import $log from 'hlog';
 
@@ -23,6 +23,7 @@ class ChangeManagementDomain {
         this.cmData = {};
         this.categoryList = [];
         this.currentTab = "";
+        this.gridSettings = {};
         this.clear ();
     }
 
@@ -33,9 +34,10 @@ class ChangeManagementDomain {
         this.processEnabled = false;
         this.userHasEditAccess = false;
         this.subscribedRecords = [];
-        this.showTaskPlanningDetail = false;
+        this.showDetail = false;
         this.cmTaskPlanGridData = [];
         this.allAttachmentBarSettings = [];
+        this.gridSettings = {};
     }
 
     getProcessEnabled () {

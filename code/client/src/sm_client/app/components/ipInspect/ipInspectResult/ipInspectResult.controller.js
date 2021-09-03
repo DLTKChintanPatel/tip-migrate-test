@@ -1,4 +1,4 @@
-// LINT_TAG 362E550ECCECD6937F1BD58547D1CA0E607B63A29B5CFE38FB78FE3915DB5B10
+// LINT_TAG 4A5AA036C3F1501B95F29D753E70FC8EFFCA79CBE2AF80C0C8E5D36FC05D37A6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1016,7 +1016,7 @@ class IpInspectResultController extends IpInspectController {
             isValid = false;
             let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } 
+        }
 
         return isValid;
     }

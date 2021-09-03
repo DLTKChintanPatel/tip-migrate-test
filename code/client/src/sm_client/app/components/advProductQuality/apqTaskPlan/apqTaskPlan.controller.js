@@ -1,4 +1,4 @@
-// LINT_TAG D75F2F66886C39BDD440247EF0E279B6400710F8486B30315228256EC0CE4886
+// LINT_TAG D622986A490FB072EF91D9D5675BE8B13D526A237272B2442AAC19DB491FBC4
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -9,6 +9,7 @@ import { getGridInstance, gridGetSelectedRowsData, initGridStateStoring, getTool
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openDmTaskCodeFindForm } from '../../common/dmTaskCodeFindForm/dmTaskCodeFindForm.controller';
 import { openApqStatusPresentationModal } from "./apqStatusPresentationModal/apqStatusPresentationModal.controller";
+import { saveAttachmentBars, cancelAttachmentBars } from "../../attachmentBar/attachmentBar";
 import lodash from 'lodash';
 
 class ApqTaskPlanController extends AdvProductQualityController {
@@ -28,6 +29,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.taskPlanTemplateUpper = [];
         this.apqTypeTaskPlanTempRelList = [];
         this.currentSelectedRecordApqType = null;
+        this.allAttachmentBarSettings = [];
         this.activate(false);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
@@ -403,24 +405,26 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 deferred.resolve(false);
             });
         } else {
-            let request = {
-                "apqsn":              this.apqRecord.apqsn,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "recordBusinessUnit": this.apqRecord.businessUnit,
-                "apqTaskPlans":       this.apqTaskPlanGridData,
-            };
+            saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+                let request = {
+                    "apqsn":              this.apqRecord.apqsn,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "recordBusinessUnit": this.apqRecord.businessUnit,
+                    "apqTaskPlans":       this.apqTaskPlanGridData,
+                };
 
-            this.apqTaskPlanService.saveApqTaskPlans(request).then(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    deferred.resolve(false);
-                } else {
-                    this.isModified = false;
-                    this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
-                    this.prepareApqTaskPlanGridData();
-                    deferred.resolve(true);
-                }
+                this.apqTaskPlanService.saveApqTaskPlans(request).then(data => {
+                    if (data.message) {
+                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        deferred.resolve(false);
+                    } else {
+                        this.isModified = false;
+                        this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                        this.prepareApqTaskPlanGridData();
+                        deferred.resolve(true);
+                    }
+                });
             });
         }
         return deferred.promise;
@@ -556,6 +560,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.setupAttachBars(this.taskResultsAttachSettings);
         this.setupAttachBars(this.apqTaskCodeAttachSettings);
         this.setupAttachBars(this.apqTaskTemplateAttachSettings);
+        this.allAttachmentBarSettings = [
+            this.taskDescriptionAttachSettings,
+            this.taskResultsAttachSettings
+        ];
     }
 
     saveTaskDescriptionAttachments(attachmentGrp) {
@@ -656,8 +664,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     cancelAndNavBack() {
-        this.isModified = false;
-        this.navBackToApqProcessing();
+        cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            this.isModified = false;
+            this.navBackToApqProcessing();
+        });
     }
 
     loadApqTaskCodeMemoText(e) {
