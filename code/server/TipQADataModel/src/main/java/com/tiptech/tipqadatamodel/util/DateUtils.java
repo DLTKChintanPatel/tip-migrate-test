@@ -1,4 +1,4 @@
-// LINT_TAG 8F2BD89EB5E53A50A18E2744B5FCFBE7710591EB3135073266D064E15A7D4E5B
+// LINT_TAG D5CD90D52FDAC44BC4CFBEBB3FBDDF387C6FCD75E6EB153AA28F8840CE1F4EFE
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -355,11 +355,6 @@ public class DateUtils {
         cal.add(Calendar.DAY_OF_YEAR, days);
         Date result = cal.getTime();
         return result;        
-    }
-    
-    public Date getCurrentDBDate() {
-        Date currentDBDate = utilDAO.getCurrentUTCDate();
-        return currentDBDate;
     }
     
     public Date getTruncateDBDate() throws SQLException {

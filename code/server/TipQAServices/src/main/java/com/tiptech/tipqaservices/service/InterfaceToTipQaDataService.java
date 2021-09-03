@@ -5247,7 +5247,7 @@ public class InterfaceToTipQaDataService {
                             "PoLineItemClause record: ID  " + stgPoLineItemClause.getPoLineItemClauseId(), logs);
                     RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit,
                             stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(),
-                            stgPoLineItemClause.getClauseCode());
+                            stgPoLineItemClause.getClauseCode(),stgPoLineItemClause.getReleaseNum());
                     Boolean saveResult = true;
                     Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
                     if ("D".equals(stgPoLineItemClause.getTransType())) {
