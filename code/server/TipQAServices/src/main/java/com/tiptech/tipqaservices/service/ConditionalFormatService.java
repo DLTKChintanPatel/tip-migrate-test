@@ -177,7 +177,7 @@ public class ConditionalFormatService {
         List<ConditionalFormatEmailRecipient> list = request.getRecipientList();
 
         for (ConditionalFormatEmailRecipient object : list) {
-            object.setDateRevised(dateUtils.getCurrentDBDate());
+            object.setDateRevised(dateUtils.getCurrentUTCDate());
             object.setRevisedBy(userId);
             object.setModuleType(request.getModuleType());
             object.setFormatName(request.getFormatName());

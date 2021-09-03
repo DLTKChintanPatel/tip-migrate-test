@@ -64,7 +64,7 @@ public class GClassCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getClassCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GClassCode> existingClassCode = getExistingClassCodeMap(resultantMigrationDTO.getClassCodeList(), businessUnitList);
             for (GClassCode classCode : resultantMigrationDTO.getClassCodeList()) {

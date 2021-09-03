@@ -1,14 +1,14 @@
-// LINT_TAG EB246C79689C08664FD3ACFA7E5EFC8E09B33C3B917D1C4B9AE43313CE366802
+// LINT_TAG 74BD416D8CFD0BBA84BAF541FEADF2EC8112FAF738C227EC8B33CAA8B0F7B460
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FmeProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -46,6 +46,7 @@ import com.tiptech.tipqaservices.dto.FmeProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -57,7 +58,6 @@ import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
 import java.io.File;
-import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -114,6 +114,9 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     public BaseDTO deleteFmeProcessReportRecord(FmeProcessReportDeleteRequestDTO request){
         BaseDTO response = new BaseDTO();
@@ -238,9 +241,10 @@ public class FailureModeEffectsReportService extends BaseDAO {
         return response;
     }
 
-    private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, FmeReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, SQLException {
+    private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, FmeReportRequestDTO request, List<Long> attachmentList) throws Exception {
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(request.getFmesn(), request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForFME(fmeRecord);
         FmeListResultDTO fmeData = new FmeListResultDTO();
 
         copyProperties(fmeRecord, fmeData);
@@ -299,6 +303,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
         //FME Approval
         fillApprovalData(approvalRows, fmeRecord, "T".equals(fmeProcessReport.getShowBlankApproval()),
                 approvalComments, approvalAttachments, attachmentList);
+        timeZoneConvertService.convertTimeZoneForFMEApprovals(approvalRows);
         JRBeanCollectionDataSource fmeApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
 
         //FME Closure Data
@@ -308,6 +313,7 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
         //FME Action History Data
         fillFmeActionHistory(fmeHistoryData, fmeRecord, attachmentList);
+        timeZoneConvertService.convertTimeZoneForFMEAging(fmeHistoryData);
         JRBeanCollectionDataSource fmeActionHistoryDataSource = new JRBeanCollectionDataSource(fmeHistoryData);
 
         Map parameters = new HashMap();

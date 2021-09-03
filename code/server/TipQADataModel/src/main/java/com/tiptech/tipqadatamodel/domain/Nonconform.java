@@ -1,4 +1,4 @@
-// LINT_TAG 9AD13DB4A15F479D1568B097F00F7B388443FCCC0DE5300001B618499D3540DC
+// LINT_TAG 899E0B821196C966A5910FD18BB4418CEDEE71769A0E47F629F60CB2ECAC08CB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,8 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -37,8 +38,8 @@ public class Nonconform  extends DomainBase {
      private BigDecimal ncQtyNc;
      private BigDecimal ncLotQty;
      private BigDecimal ncQtyInsp;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
      private Date ncDateCreat;
      private String ncPo;
      private Long ncLn;
@@ -47,11 +48,11 @@ public class Nonconform  extends DomainBase {
      private String ncSupPn;
      private String ncDrawNum;
      private String ncDrawRev;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date ncDatePre;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)     
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date ncDateCls;
      private String ncSerials;
      private String ncBuyer;
@@ -64,8 +65,8 @@ public class Nonconform  extends DomainBase {
      private String ncProgramcode;
      private String ncLocation;
      private String patternFormat;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)     
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date ncDateCca;
      private String ncFactoryCode;
      private String ncPnRev;
@@ -75,12 +76,12 @@ public class Nonconform  extends DomainBase {
      private Long ncFailChainLvl;
      private String ncReferenceDoc;
      private String editSerials;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)     
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date ncDateAppr;
      private String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)     
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String operationCode;
      private String manufacturer;
@@ -127,14 +128,14 @@ public class Nonconform  extends DomainBase {
      private String productSubgroup;
      private Long escsn;
      private String workSupervisor;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateCheckedIn;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateCheckedOut;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)     
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateReleased;
      private String checkedInBy;
      private String checkedOutBy;
@@ -160,8 +161,8 @@ public class Nonconform  extends DomainBase {
      private String hostOrganization;
      private String splitFromNc;
      private String hostMrpType;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class) 
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date hostLastImportDate;
      // non-db fields
      private String ncPnDesc;

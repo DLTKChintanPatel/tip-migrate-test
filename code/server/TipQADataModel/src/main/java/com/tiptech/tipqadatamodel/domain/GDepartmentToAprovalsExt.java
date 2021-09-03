@@ -1,4 +1,4 @@
-// LINT_TAG DF745C820BD5F0C4FFBC995EE9C86B5112BA8F84BE5F9B22991CD434DFBC70FA
+// LINT_TAG 15A6E61F0C87A3731BF96D06497FC4FDD39AD67BA6D8ECE5625B1E7ACF94015D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -19,8 +20,8 @@ import java.util.Date;
 public class GDepartmentToAprovalsExt extends DomainBase {
     private long gdepartmentToAprovalsPk;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String businessUnit;
 

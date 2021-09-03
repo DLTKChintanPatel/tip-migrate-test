@@ -1,4 +1,4 @@
-// LINT_TAG 1DF742DAB43BCBF18E87FBCE20E54B71AB8782BCC457C0917069BA7FB76861AB
+// LINT_TAG 63B64522483A0013E8564A12BC22CCF4737ED52DD140AC7FB5C7228DEED99FEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,10 +12,19 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
+import com.tiptech.tipqadatamodel.dto.TimeZoneListDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
 
-import java.awt.Image;
-import java.awt.Graphics2D;
+import javax.imageio.ImageIO;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -33,19 +42,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
+import java.util.TimeZone;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import org.apache.maven.shared.utils.StringUtils;
-
-import javax.imageio.ImageIO;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
@@ -128,9 +128,9 @@ public class UtilService {
         return hasAccess;
     }
     
-    public CurrentDateResponseDTO getCurrentDbDate() throws SQLException{
+    public CurrentDateResponseDTO getCurrentUTCDate() throws SQLException{
         CurrentDateResponseDTO response = new CurrentDateResponseDTO();
-        response.setCurrentDate(dateUtils.getCurrentDBDate());
+        response.setCurrentDate(dateUtils.getCurrentUTCDate());
         return response;
     }
 
@@ -393,5 +393,15 @@ public class UtilService {
 
     private boolean isSelfClosingTag(String tag, String tagName) {
         return selfClosingHtmlElements.contains(tagName) || tag.contains("/>");
+    }
+
+    public TimeZoneListDTO getAllTimeZoneInfo() {
+        TimeZoneListDTO timeZoneListDTO = new TimeZoneListDTO();
+        List<TimeZoneInfo> timeZoneInfos = dateUtils.getAllTimeZoneList();
+        timeZoneInfos.sort(TimeZoneInfo.timeZoneInfoComparator);
+
+        timeZoneListDTO.setTimeZoneList(timeZoneInfos);
+        timeZoneListDTO.setCurrentServerTimeZone(TimeZone.getDefault().getID());
+        return timeZoneListDTO;
     }
 }

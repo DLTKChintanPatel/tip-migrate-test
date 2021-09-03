@@ -127,7 +127,7 @@ public class RecordLockingService {
                 //chek record already created and end date is not null
                 if((isNull(startDate)) || (!isNull(startDate) && !isNull(EndDate))){
                     TimeTrackingDTO timeTrackingDTO = new TimeTrackingDTO();
-                    timeTrackingDTO.setStartDateTime(dateUtils.getCurrentDBDate());
+                    timeTrackingDTO.setStartDateTime(dateUtils.getCurrentUTCDate());
                     timeTrackingDTO.setBusinessUnit(businessUnit);
                     timeTrackingDTO.setUserId(loginId);
                     timeTrackingDTO.setPk(pk);
@@ -205,7 +205,7 @@ public class RecordLockingService {
                 //chek record already created and end date is not null
                 if((isNull(startDate)) || (!isNull(startDate) && !isNull(EndDate))){
                     TimeTrackingDTO timeTrackingDTO = new TimeTrackingDTO();
-                    timeTrackingDTO.setStartDateTime(dateUtils.getCurrentDBDate());
+                    timeTrackingDTO.setStartDateTime(dateUtils.getCurrentUTCDate());
                     timeTrackingDTO.setBusinessUnit(businessUnit);
                     timeTrackingDTO.setUserId(loginId);
                     timeTrackingDTO.setPk(pk);
@@ -286,7 +286,7 @@ public class RecordLockingService {
             TimeTrackingDTO timeTrackingDTO = new TimeTrackingDTO();
             SimpleDateFormat localDateFormat = new SimpleDateFormat("HH:mm:ss");
             String startTime = null;
-            String EndTime = localDateFormat.format(dateUtils.getCurrentDBDate());
+            String EndTime = localDateFormat.format(dateUtils.getCurrentUTCDate());
             if(("IP").equals(moduleCode)){
                 IpTime ipTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, IpTime.class );
                 if(!isNull(ipTime)){
@@ -310,7 +310,7 @@ public class RecordLockingService {
                 Date date2 = localDateFormat.parse(EndTime);
                 Long difference = date2.getTime() - date1.getTime();
                 timeTrackingDTO.setSn(lockSN);
-                timeTrackingDTO.setEndDateTime(dateUtils.getCurrentDBDate());
+                timeTrackingDTO.setEndDateTime(dateUtils.getCurrentUTCDate());
                 timeTrackingDTO.setDuration(difference);
                 timeTrackingDTO.setModuleType(moduleCode);
                 timeTrackingDTO.setIsSave(false);
@@ -335,7 +335,7 @@ public class RecordLockingService {
             TimeTrackingDTO timeTrackingDTO = new TimeTrackingDTO();
             SimpleDateFormat localDateFormat = new SimpleDateFormat("HH:mm:ss");
             String startTime = null;
-            String EndTime = localDateFormat.format(dateUtils.getCurrentDBDate());
+            String EndTime = localDateFormat.format(dateUtils.getCurrentUTCDate());
             if(("IP").equals(moduleCode)){
                 IpTime ipTime = timeTrackingDAO.getTimeTrack( lockSN, moduleCode, businessUnit, IpTime.class );
                 if(!isNull(ipTime)){
@@ -359,7 +359,7 @@ public class RecordLockingService {
                 Date date2 = localDateFormat.parse(EndTime);
                 Long difference = date2.getTime() - date1.getTime();
                 timeTrackingDTO.setSn(lockSN);
-                timeTrackingDTO.setEndDateTime(dateUtils.getCurrentDBDate());
+                timeTrackingDTO.setEndDateTime(dateUtils.getCurrentUTCDate());
                 timeTrackingDTO.setDuration(difference);
                 timeTrackingDTO.setModuleType(moduleCode);
                 timeTrackingDTO.setIsSave(false);
@@ -390,7 +390,7 @@ public class RecordLockingService {
         GLockFile gLockFileToSave = request.getRecordLock();
         if(gLockFileToSave != null) {
             gLockFileToSave.setLockBy(userInfo.getLoginId());
-            gLockFileToSave.setLockDate(dateUtils.getCurrentDBDate());
+            gLockFileToSave.setLockDate(dateUtils.getCurrentUTCDate());
             gLockFileToSave.setSessionId(session.getId());
             response.setSuccess(recordLockingDAO.saveOrUpdateRecordLock(request.getRecordLock(), false));
             response.setRecordLock(gLockFileToSave);
@@ -463,7 +463,7 @@ public class RecordLockingService {
         if (!gLockFiles.isEmpty()) {
             GLockFile gLockFileToSave = gLockFiles.get(0);
             gLockFileToSave.setLockBy(req.getLoginId());
-            gLockFileToSave.setLockDate(dateUtils.getCurrentDBDate());
+            gLockFileToSave.setLockDate(dateUtils.getCurrentUTCDate());
             gLockFileToSave.setSessionId(session.getId());
             response.setSuccess(recordLockingDAO.saveOrUpdateRecordLock(gLockFileToSave, false));
             response.setRecordLock(gLockFileToSave);

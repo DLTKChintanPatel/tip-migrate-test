@@ -1,6 +1,11 @@
-// LINT_TAG 6A7BAC7941886F47C56D409787EB5288F03645D2F1A327FC675906E0E74A928C
+// LINT_TAG B67FAC50EA38C0A0FC54E425485C5FA0B05C58949138E045B05730542E9F3C49
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -11,6 +16,8 @@ public class GPlanningApprovalType extends DomainBase {
     private String rStatus;
     private String businessUnit;
     private String whoModified;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
 
     public GPlanningApprovalType() {

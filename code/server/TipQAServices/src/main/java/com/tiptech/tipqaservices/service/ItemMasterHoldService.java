@@ -157,7 +157,7 @@ public class ItemMasterHoldService {
                     BeanUtils.copyProperties(request, itemMasterHoldRecord, PropertyHelper.getNullPropertyNames(request));
                     this.initializeOrUpdateItemMasterHold(itemMasterHoldRecord);
                     req.getgItemMaster().setPartIsOnHold("T");
-                    req.getgItemMaster().setDateModified(dateUtils.getCurrentDBDate());
+                    req.getgItemMaster().setDateModified(dateUtils.getCurrentUTCDate());
                     req.getgItemMaster().setWhoModified(userInfo.getLoginId());
                     this.updateHoldMemoText(itemMasterHoldRecord);
                     itemMasterHoldDAO.saveOrUpdateItemMasterHold(itemMasterHoldRecord, true);
@@ -170,15 +170,15 @@ public class ItemMasterHoldService {
                     }
                     if(req.getOperationType().equals("RELEASE")){
                         itemMasterHoldRecord.setWhoReleased(userInfo.getLoginId());
-                        itemMasterHoldRecord.setDateReleased(dateUtils.getCurrentDBDate());
+                        itemMasterHoldRecord.setDateReleased(dateUtils.getCurrentUTCDate());
                         itemMasterHoldRecord.setActiveHold("F");
                         itemMasterHoldRecord.setPartIsOnHold("F");
                         itemMasterHoldRecord.setRevision(itemMasterHoldRecord.getRevision() + 1);
-                        itemMasterHoldRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        itemMasterHoldRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         itemMasterHoldRecord.setWhoModified(userInfo.getLoginId());
                         itemMasterHoldDAO.saveOrUpdateItemMasterHold(itemMasterHoldRecord, false);
                         req.getgItemMaster().setPartIsOnHold("F");
-                        req.getgItemMaster().setDateModified(dateUtils.getCurrentDBDate());
+                        req.getgItemMaster().setDateModified(dateUtils.getCurrentUTCDate());
                         req.getgItemMaster().setWhoModified(userInfo.getLoginId());
                         itemDAO.saveOrUpdateItemMaster(req.getgItemMaster(), false);
                         response.setgItemMaster(req.getgItemMaster());
@@ -190,7 +190,7 @@ public class ItemMasterHoldService {
                         if(canSave){
                             BeanUtils.copyProperties(request, itemMasterHoldRecord, PropertyHelper.getNullPropertyNames(request));
                             itemMasterHoldRecord.setRevision(itemMasterHoldRecord.getRevision() + 1);
-                            itemMasterHoldRecord.setDateModified(dateUtils.getCurrentDBDate());
+                            itemMasterHoldRecord.setDateModified(dateUtils.getCurrentUTCDate());
                             itemMasterHoldRecord.setWhoModified(userInfo.getLoginId());
                             this.updateHoldMemoText(itemMasterHoldRecord);
                             itemMasterHoldDAO.saveOrUpdateItemMasterHold(itemMasterHoldRecord, false);
@@ -209,10 +209,10 @@ public class ItemMasterHoldService {
     }
     
     private void initializeOrUpdateItemMasterHold(GItemMasterHold gItemMasterHold) throws SQLException{
-        gItemMasterHold.setDateModified(dateUtils.getCurrentDBDate());
+        gItemMasterHold.setDateModified(dateUtils.getCurrentUTCDate());
         gItemMasterHold.setWhoModified(userInfo.getLoginId());
         gItemMasterHold.setWhoHeld(userInfo.getLoginId());
-        gItemMasterHold.setDateHeld(dateUtils.getCurrentDBDate());
+        gItemMasterHold.setDateHeld(dateUtils.getCurrentUTCDate());
         gItemMasterHold.setRevision(1);
         gItemMasterHold.setActiveHold("T");
         gItemMasterHold.setPartIsOnHold("T");

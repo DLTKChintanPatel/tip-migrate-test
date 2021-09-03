@@ -129,7 +129,7 @@ public class AssetManagementService {
         String validationResult = "";
         boolean doContinue = true;
         GtMaster tool = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         if (isNull(tool)) {
             validationResult = String.format("Tool number %s doesn't exist in GT Master.", req.getToolNum());
             doContinue = false;
@@ -535,7 +535,7 @@ public class AssetManagementService {
     }
 
     private void updateGtMaster(AssetSaveRequestDTO asset, String toolType, String stockRoom, ASSET_TRANSACTION_TYPE assetTranType, GtType gtType) throws SQLException, Exception {
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), toolType, stockRoom);
         //PropertyHelper.copyProperties(asset, gtMaster);
 
@@ -663,7 +663,7 @@ public class AssetManagementService {
         if(gtMaster == null){}
         int defaultNumDays = 0;
         Date dueDate = null;
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         if (!isNull(gtType)) {
             Long defaultNumDaysToReturn = gtType.getDfltNumDysCkO();
             if(defaultNumDaysToReturn != null) {
@@ -680,7 +680,7 @@ public class AssetManagementService {
         return dueDate;
     }
     private void insertOrUpdateGtToolUse(AssetSaveRequestDTO asset, String toolType, String stockRoom, ASSET_TRANSACTION_TYPE assetTranType) throws SQLException, Exception {
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         GtToolUse gtToolUse = null; //new GtToolUse();
         Long mtsn;
 
@@ -733,7 +733,7 @@ public class AssetManagementService {
     }
 
     private void updateIntervals(AssetSaveRequestDTO asset) throws SQLException, Exception {
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         //Reading GT Intevals for a Tool
         List<GtIntervalResult> gtIntervalResults = toolDAO.getGtIntervalResults(asset.getToolNum(), asset.getBusinessUnit());
 
@@ -751,7 +751,7 @@ public class AssetManagementService {
     }
 
     private Date calculateDueDate(GtPreventMaintenance pm) throws SQLException {
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         Date resultDueDate = pm.getPmDueDate();
 
         if (pm.getIntervalsQtyToDate().compareTo(pm.getPmIntervalFrequency().add(pm.getPmLastIntervalCompleted())) >= 0 &&

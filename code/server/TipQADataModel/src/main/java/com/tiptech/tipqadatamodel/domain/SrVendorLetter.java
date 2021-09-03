@@ -1,7 +1,12 @@
-// LINT_TAG F27C7B06AEEF25CD8B6438A5F43AF9A975B2ABF2F41D468445D02BE718D2337B
+// LINT_TAG 3C181D60C7DE74B89751B78DFAA45688007173AA2CFC0E1BDF44780106AB1ED6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -56,6 +61,8 @@ public class SrVendorLetter  extends DomainBase {
      private Long dfltLinesFooter;
      private String allowSign;
      private String revisedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisionDate;
      private String prfmChartAvgLbl;
      private String showDelvryWindow;

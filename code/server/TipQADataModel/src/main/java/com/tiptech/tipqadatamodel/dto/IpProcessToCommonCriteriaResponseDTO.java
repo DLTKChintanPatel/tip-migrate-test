@@ -1,4 +1,4 @@
-// LINT_TAG 3BE1AA1FA058308873CDFA6BD32B303EC9568BC5EF82C3A0121603D1A90990A2
+// LINT_TAG 2CB8EC29D3C1ED4C6C309A420E1D3575439EC990C37CB2ACF5B8EF8DBC22290D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -22,8 +23,8 @@ public class IpProcessToCommonCriteriaResponseDTO extends BaseDTO{
     private Long critCodeOrder;
     private String operationCode;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String originatingBusinessUnit;
     private String businessUnit;

@@ -1,5 +1,10 @@
-// LINT_TAG 9EAE112A0B8793148EE4F93DCAC2DBB9FE07381FD959C8AD707949A4BBD32DD3
+// LINT_TAG 36E88B28006E04054A9CFB4DDE962D6323B9E4A38E5B139D862DCCAF4165B733
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -25,6 +30,8 @@ public class NcDispManagerHist extends DomainBase {
      private Long actionTakenMtsn;
      private long attachmentGrpActionTaken;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      
     public NcDispManagerHist() {

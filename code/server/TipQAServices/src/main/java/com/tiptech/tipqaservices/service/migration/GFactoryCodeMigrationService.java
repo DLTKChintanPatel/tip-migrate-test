@@ -78,7 +78,7 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgFactoryCodeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GFactoryCode> existingFactoryCodeMap = getExistingFactoryCodeMap(resultantMigrationDTO.getgFactoryCodeList(), businessUnitList);
 
             for (GFactoryCode gFactoryCode : resultantMigrationDTO.getgFactoryCodeList()) {

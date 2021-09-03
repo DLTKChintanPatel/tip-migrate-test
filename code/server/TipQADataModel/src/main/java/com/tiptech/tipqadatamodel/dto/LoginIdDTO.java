@@ -1,5 +1,10 @@
-// LINT_TAG ACB524BE56911512278680DB9F100D8CB92C8C4CB29486407DEFEACB220DD016
+// LINT_TAG C9AC7A8ADDCF8C5BE588DE6E7BA08512462EACCBF7C22812DA17B1B1A6D45038
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,6 +21,8 @@ public class LoginIdDTO {
     private String inspStampId;
     private String restrictAccessToCustomer;
     private String customerName;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date lastLoggedInDate;
     private long failedLogins;
     private boolean forceChangeNextLogin;

@@ -326,7 +326,7 @@ public class SupplierPerformancePoService {
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate);
         
         if (!StringHelper.isNullorEmpty(srSetup.getPoRateMethod()) && (srSetup.getPoEarlyShipDays() != null || srSetup.getPoLateShipDays() != null)) {
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             for (SupplierPORecord po : poRecords) {
                 
                 Date dateDeadline = null;

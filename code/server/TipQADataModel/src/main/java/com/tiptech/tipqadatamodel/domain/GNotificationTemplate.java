@@ -1,5 +1,10 @@
-// LINT_TAG 7A85200241BEF5B9F04B907039590FBB84935E5662103F3CEFC31FCFEC76AD2C
+// LINT_TAG CE4AAD44339C3989D71F647659B95A54A95E27DA9EF4C93FA1734D0B6A67EDC5
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -12,6 +17,8 @@ public class GNotificationTemplate extends DomainBase {
     private String subject;
     private String fromEmail;
     private String revisedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String content;
     

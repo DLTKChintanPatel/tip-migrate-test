@@ -87,7 +87,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgTaskCodeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GTaskCode> existingTaskCodeMap = getExistingTaskCodeMap(resultantMigrationDTO.getgTaskCodeList(), businessUnitList);
 
             for (GTaskCode gTaskCode : resultantMigrationDTO.getgTaskCodeList()) {

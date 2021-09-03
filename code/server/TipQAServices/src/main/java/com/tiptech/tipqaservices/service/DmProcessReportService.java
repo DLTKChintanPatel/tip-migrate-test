@@ -80,7 +80,7 @@ public class DmProcessReportService {
             response.setDmProcessReport(dmProcessReport);
             
             DmProcessReportExt ext = new DmProcessReportExt();
-            ext.setDateRevised(dateUtils.getCurrentDBDate());
+            ext.setDateRevised(dateUtils.getCurrentUTCDate());
             ext.setRevisedBy(userInfo.getLoginId());
             ext.setRptHeader(dmProcessReport.getRptHeader());
             ext.setBusinessUnit(dmProcessReport.getBusinessUnit());
@@ -101,7 +101,7 @@ public class DmProcessReportService {
         isDeleted = dmProcessReportDAO.deleteDmProcessReport(req);
         
         DmProcessReportExt ext = new DmProcessReportExt(req.getRptHeader(), 
-                req.getBusinessUnit(), dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+                req.getBusinessUnit(), dateUtils.getCurrentUTCDate(), userInfo.getLoginId());
         isDeleted = dmProcessReportExtDAO.deleteDmProcessReportExt(ext);
         
         if (isDeleted) {

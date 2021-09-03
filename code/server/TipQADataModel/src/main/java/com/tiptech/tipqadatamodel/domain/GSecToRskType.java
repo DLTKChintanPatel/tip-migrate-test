@@ -1,11 +1,11 @@
-// LINT_TAG A59E2596800DA43997FE68DEDD483A307F4BA3CF6247AA5D9A97C0B46EFFCA43
+// LINT_TAG 8851E8B8253D4F8952D90523865E77D2CAFF383E38E577F6D45BA53C1D90934D
 package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -20,8 +20,8 @@ public class GSecToRskType extends DomainBase {
     private String allowEdit;
     private String allowView;
     private String allowClose;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
 

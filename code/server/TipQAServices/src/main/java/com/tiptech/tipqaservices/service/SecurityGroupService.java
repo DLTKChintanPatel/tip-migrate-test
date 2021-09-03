@@ -387,7 +387,7 @@ public class SecurityGroupService {
             if(!request.isIsDeleting()) {
                 GApprGroups apprGroup = gApprovalGroupDao.getGApprovalGroups(businessUnits, request.getSecGrpToApprRelList().get(i).getApprovalGroup());
                 if (!isNull(apprGroup)) {
-                    request.getSecGrpToApprRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getSecGrpToApprRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     securityDao.saveOrUpdate(request.getSecGrpToApprRelList().get(i));
                 } else {
                     response.setMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP");
@@ -442,7 +442,7 @@ public class SecurityGroupService {
             if(!request.isIsDeleting()) {
                 NcType ncType = ncTypeDao.getNcType( request.getSecGrpToNcTypeRelList().get(i).getNcType(), 0, request.getBusinessUnit());
                 if (!isNull(ncType)) {
-                    request.getSecGrpToNcTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getSecGrpToNcTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     securityDao.saveOrUpdate(request.getSecGrpToNcTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_NC_TYPE");
@@ -557,7 +557,7 @@ public class SecurityGroupService {
             if(!request.isIsDeleting()) {
                 AmType amType = auditDAO.getAmType(request.getSecGrpToAmTypeRelList().get(i).getAuditTypeCode(), 0, businessUnits);
                 if (!isNull(amType)) {
-                    request.getSecGrpToAmTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getSecGrpToAmTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     securityDao.saveOrUpdate(request.getSecGrpToAmTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_AM_TYPE");
@@ -606,7 +606,7 @@ public class SecurityGroupService {
             if(!request.isIsDeleting()) {
                 CaType caType = caTypeDAO.getCaType(businessUnits, request.getSecGrpToCaTypeRelList().get(i).getCaType());
                 if (!isNull(caType)) {
-                    request.getSecGrpToCaTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getSecGrpToCaTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     securityDao.saveOrUpdate(request.getSecGrpToCaTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_CA_TYPE");
@@ -654,7 +654,7 @@ public class SecurityGroupService {
             if(!request.isIsDeleting()) {
                 ChType chType = chTypeDAO.getChType(request.getSecGrpToChTypeRelList().get(i).getChType(), 0, businessUnits);
                 if (!isNull(chType)) {
-                    request.getSecGrpToChTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getSecGrpToChTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     securityDao.saveOrUpdate(request.getSecGrpToChTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_CH_TYPE");
@@ -702,7 +702,7 @@ public class SecurityGroupService {
             if(!request.isIsDeleting()) {
                 DmType dmType = dmTypeDAO.getDmType(businessUnits, request.getSecGrpToDmTypeRelList().get(i).getDmTypeCode());
                 if (!isNull(dmType)) {
-                    request.getSecGrpToDmTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getSecGrpToDmTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     securityDao.saveOrUpdate(request.getSecGrpToDmTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_DM_TYPE");
@@ -751,7 +751,7 @@ public class SecurityGroupService {
             if(!request.isIsDeleting()) {
                 SprType SprType = sprTypeDAO.getSprType(request.getSecGrpToSprTypeRelList().get(i).getSprType(),businessUnits);
                 if (!isNull(SprType)) {
-                    request.getSecGrpToSprTypeRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getSecGrpToSprTypeRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     securityDao.saveOrUpdate(request.getSecGrpToSprTypeRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_SPR_TYPE");
@@ -800,7 +800,7 @@ public class SecurityGroupService {
             if(!request.isIsDeleting()) {
                 GDispCodes gDispCodes = nonconformanceGeneralDAO.getDispCode(businessUnits, request.getSecGrpToDispCdRelList().get(i).getDisCode());
                 if (!isNull(gDispCodes)) {
-                    request.getSecGrpToDispCdRelList().get(i).setDateModified(dateUtils.getCurrentDBDate());
+                    request.getSecGrpToDispCdRelList().get(i).setDateModified(dateUtils.getCurrentUTCDate());
                     securityDao.saveOrUpdate(request.getSecGrpToDispCdRelList().get(i));
                 } else {
                     response.setMessage("ENTER_VALID_DISP_CD");
@@ -819,7 +819,7 @@ public class SecurityGroupService {
     }
 
     public SecGrpToApqTypeRelResponseDTO saveUpdateSecToApqTypeRel(SecGrpToApqTypeRelSaveRequestDTO request) {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         SecGrpToApqTypeRelResponseDTO response = new SecGrpToApqTypeRelResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (GSecToApqType gSecToApqType : request.getSecGrpToApqTypeRelList()) {
@@ -882,7 +882,7 @@ public class SecurityGroupService {
     }
 
     public SecGrpToRskTypeRelResponseDTO saveUpdateSecToRskTypeRel(SecGrpToRskTypeRelSaveRequestDTO request) {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         SecGrpToRskTypeRelResponseDTO response = new SecGrpToRskTypeRelResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (GSecToRskType gSecToRskType : request.getSecGrpToRskTypeRelList()) {
@@ -909,7 +909,7 @@ public class SecurityGroupService {
     }
 
     public SecGrpToFmeTypeRelResponseDTO saveUpdateSecToFmeTypeRel(SecGrpToFmeTypeRelSaveRequestDTO request) {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         SecGrpToFmeTypeRelResponseDTO response = new SecGrpToFmeTypeRelResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (GSecToFmeType gSecToFmeType : request.getSecGrpToFmeTypeRelList()) {

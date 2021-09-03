@@ -1,4 +1,4 @@
-// LINT_TAG BA92A4561A67BE6100B9F64CFFB58EF4CE26E9206587A0B469EBC46812BA0AA9
+// LINT_TAG B600648EFBA19DC114BD90EE4EA3FEA1332347AC7048F2C534A70FDB36E1CE04
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -17,8 +17,8 @@ public class GContractLocationRel  extends DomainBase {
      private long GContractLocationRelPk;
      private String contract;
      private String locateCode;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateSerializer.class)
+     @JsonDeserialize(using= JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String businessUnit;

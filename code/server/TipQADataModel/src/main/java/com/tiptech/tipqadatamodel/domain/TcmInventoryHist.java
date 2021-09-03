@@ -1,4 +1,4 @@
-// LINT_TAG 8170D4A22503A524C5A28DE25656271D955C4BE90C54FCC254BAAD01927FCE96
+// LINT_TAG 9ACEFD8162728FC54E4D4730D8D4B5FD0F8F8B19E59E965A8F78979362D12F36
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -7,6 +7,9 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class TcmInventoryHist extends DomainBase {
@@ -28,8 +31,8 @@ public class TcmInventoryHist extends DomainBase {
     private Long attachmentGrp;
     private Long revision;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String receiverDisposition;
     private String certificateNumber;
@@ -69,8 +72,8 @@ public class TcmInventoryHist extends DomainBase {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
     private String supplier;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private Long lifeLimitDays;
     @JsonSerialize(using= JsonDateDetailedSerializer.class)

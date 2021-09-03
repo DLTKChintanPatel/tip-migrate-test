@@ -1,7 +1,12 @@
-// LINT_TAG E70F77687DE0942D2294683DF839ABFEC140CB4C83E039FDAF81448E830B947E
+// LINT_TAG D8A097C229FB3D5C29F6ECB4F289E28D425FF144675047FA6645BA9D3B623FA1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,6 +21,8 @@ public class GSerialAssignAudit  extends DomainBase {
      private String partNumber;
      private String workOrder;
      private String operator;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date opdatetime;
      private String assignRevision;
      private String lastOperation;
@@ -24,6 +31,8 @@ public class GSerialAssignAudit  extends DomainBase {
      private String businessUnit;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String storedUid;
      private String rawUid;
