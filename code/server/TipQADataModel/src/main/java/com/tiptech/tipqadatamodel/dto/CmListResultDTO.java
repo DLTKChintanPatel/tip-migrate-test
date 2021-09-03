@@ -1,4 +1,4 @@
-// LINT_TAG DD4ABB439706CB146391F9CF1B663F23B6CED85BDC568901923FB8564123FA46
+// LINT_TAG 6005564558C611525DEAFC4CEC7C603E4D8DC71547E31022F9E98F40313733C3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -6,8 +6,10 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -57,6 +59,95 @@ public class CmListResultDTO extends CmRecord {
     private String taskPlanScheduleStatus;
 
     public CmListResultDTO() {
+    }
+
+    public CmListResultDTO(Object [] item, List<SelectDTO> selects, boolean showDetail) {
+        int index = 0;
+        this.setCmsn(((BigDecimal) item[index++]).longValue());
+        this.setCmnumber((String) item[index++]);
+        this.setCmStatus((String) item[index++]);
+        this.setCmSummary((String) item[index++]);
+        this.setCmDateCreat((Date) item[index++]);
+        this.setCmInspector((String) item[index++]);
+        this.setAuthorName(StringHelper.getConcatenatedString((String) item[index++], (String) item[index++]));
+        this.setCmWhoResp((String) item[index++]);
+        this.setAssignedToName(StringHelper.getConcatenatedString((String) item[index++], (String) item[index++]));
+        this.setCmPn((String) item[index++]);
+        this.setPartDescription((String) item[index++]);
+        this.setCmPnRev((String) item[index++]);
+        this.setCmModelNumber((String) item[index++]);
+        this.setCustomerNumber((String) item[index++]);
+        this.setCustomerName((String) item[index++]);
+        this.setSalesOrderNumber((String) item[index++]);
+        this.setSalesOrderLineNumber((String) item[index++]);
+        this.setCmSupplier((String) item[index++]);
+        this.setSupplierName((String) item[index++]);
+        this.setSiteCode((String) item[index++]);
+        this.setCmSupPn((String) item[index++]);
+        this.setCmPo((String) item[index++]);
+        this.setCmLn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setReleaseNum((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setCmDrawNum((String) item[index++]);
+        this.setCmDrawRev((String) item[index++]);
+        this.setCmContract((String) item[index++]);
+        this.setCmProject((String) item[index++]);
+        this.setCmPriority((String) item[index++]);
+        this.setCmProgramcode((String) item[index++]);
+        this.setCmPartCriticality((String) item[index++]);
+        this.setProductGroup((String) item[index++]);
+        this.setProductSubgroup((String) item[index++]);
+        this.setMfgPartNumber((String) item[index++]);
+        this.setPlanner((String) item[index++]);
+        this.setCmBuyer((String) item[index++]);
+        this.setNextEscDate((Date) item[index++]);
+        this.setLastEscLoginid((String) item[index++]);
+        this.setCmRev((String) item[index++]);
+        this.setCmType((String) item[index++]);
+        this.setTypeRev((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+        this.setRevision(((BigDecimal) item[index++]).longValue());
+        this.setWhoModified((String) item[index++]);
+        this.setDateModified((Date) item[index++]);
+        this.setBusinessUnit((String) item[index++]);
+        this.setDueDate((Date) item[index++]);
+        this.setOwner((String) item[index++]);
+        this.setCmExtension((Date) item[index++]);
+        this.setAlternate((String) item[index++]);
+        this.setCmCommodity((String) item[index++]);
+        this.setCmDocumentCompleted((String) item[index++]);
+        this.setCmMslLevel((String) item[index++]);
+        this.setRefDocModuleCode((String) item[index++]);
+        this.setRefDocSequence((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+        index++;
+
+        if (showDetail) {
+            this.setCategory((String) item[index++]);
+            this.setCaNum((String) item[index++]);
+            this.setChNum((String) item[index++]);
+            this.setDmNum((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+            index++;
+            this.setNcNum((String) item[index++]);
+            this.setChangeClassification((String) item[index++]);
+            this.setChangeDisposition((String) item[index++]);
+            this.setChangePriority((String) item[index++]);
+            this.setDateCompleted((Date) item[index++]);
+            this.setDateExtended((Date) item[index++]);
+            this.setTaskPlanNextEscDate((Date) item[index++]);
+            this.setTaskPlanLastEscLoginid((String) item[index++]);
+        }
+
+        if ( selects.size() > 0 ) {
+            this.additionalFields = new ArrayList<>();
+            for ( SelectDTO s : selects ) {
+                CustomDataDTO data = new CustomDataDTO();
+                data.setName(s.getSelectAs());
+                data.setDisplayName(s.getDisplayKey());
+                data.setCustomValue(item[index++]);
+                additionalFields.add(data);
+            }
+        }
     }
 
     public String getAssignedToName() {
