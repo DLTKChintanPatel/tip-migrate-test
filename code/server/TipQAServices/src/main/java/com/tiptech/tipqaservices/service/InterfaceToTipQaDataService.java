@@ -1,4 +1,4 @@
-// LINT_TAG CA2A471DC319BB7AD18B6BB03A9A1E4F9FC922CECD67932CBB8D84DE7B2A101F
+// LINT_TAG B92EE49D4BD82ED98E87562664DA29BAA57232679B8AE94AB151419A2BDE3930
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5675,6 +5675,7 @@ public class InterfaceToTipQaDataService {
                         gOperation.setPlanNumber(0L);
                         gOperation.setPlanRevision(0L);
                         gOperation.setCommonOperation("T");
+                        propertiesToSkip = nullPropertyNames;
                     } else {
                         gOperation.setRevision(gOperation.getRevision() + 1L);
                         String[] defaultProperties = {"reqSfeWitness", "setRouteCode", "setDefectPopupSn",

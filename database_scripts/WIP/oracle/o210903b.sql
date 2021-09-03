@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/25/2021
+       date: 09/03/2021
    versions: WEB
       issue: TWJ-3695
        desc: Added OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP columns to STG_OPERATION
@@ -17,7 +17,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210825b';
+  filename := 'o210903b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

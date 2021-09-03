@@ -1,4 +1,4 @@
-// LINT_TAG E1E2AA052B72E1B901085D7BFA94A94012BD19D19FEEC66123377698678F9C42
+// LINT_TAG 47609C6EF258D2100120B6F100CA013442596E6FA07332CC6DE47A2DEB8626EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,31 +21,6 @@ public class StgOperation extends StgMasterBase {
     private String opControlOsp;
 
     public StgOperation() {
-    }
-
-
-    public String getOpControlInspection() {
-        return opControlInspection;
-    }
-
-    public void setOpControlInspection(String opControlInspection) {
-        this.opControlInspection = opControlInspection;
-    }
-
-    public String getOpControlManufacturing() {
-        return opControlManufacturing;
-    }
-
-    public void setOpControlManufacturing(String opControlManufacturing) {
-        this.opControlManufacturing = opControlManufacturing;
-    }
-
-    public String getOpControlOsp() {
-        return opControlOsp;
-    }
-
-    public void setOpControlOsp(String opControlOsp) {
-        this.opControlOsp = opControlOsp;
     }
 
     public long getOperationId() {
@@ -94,5 +69,29 @@ public class StgOperation extends StgMasterBase {
 
     public void setStandardOperationId(long standardOperationId) {
         this.standardOperationId = standardOperationId;
+    }
+
+    public String getOpControlInspection() {
+        return opControlInspection;
+    }
+
+    public void setOpControlInspection(String opControlInspection) {
+        this.opControlInspection = opControlInspection;
+    }
+
+    public String getOpControlManufacturing() {
+        return opControlManufacturing;
+    }
+
+    public void setOpControlManufacturing(String opControlManufacturing) {
+        this.opControlManufacturing = opControlManufacturing;
+    }
+
+    public String getOpControlOsp() {
+        return opControlOsp;
+    }
+
+    public void setOpControlOsp(String opControlOsp) {
+        this.opControlOsp = opControlOsp;
     }
 }

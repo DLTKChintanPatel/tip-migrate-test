@@ -91,7 +91,9 @@
         </property>
 
         <property name="operationHours" type="big_decimal">
-            <column name="OPERATION_HOURS" precision="14" scale="4"/>
+            <column name="OPERATION_HOURS" precision="14" scale="4">
+                <comment>The standard time that it takes to perform this routing operation</comment>
+            </column>
         </property>
         
     </class>
