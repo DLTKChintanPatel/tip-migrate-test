@@ -1,4 +1,4 @@
-// LINT_TAG DB6421A502B9C9E5DB5AA9C897432384BFE60D9A7E3A1CBC149448F49FB2F667
+// LINT_TAG E11BFB5BB01E5127E52A88B75610CCED8620364AB93EB50D2D066154BBA6423A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2320,10 +2320,15 @@ public class InterfaceToTipQaDataService {
     }
 
 
-    public Boolean processAgentProject(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String businessUnit = agentInfo.getBusinessUnit();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Project");
@@ -2334,6 +2339,7 @@ public class InterfaceToTipQaDataService {
             }
             List<String> projectList = new ArrayList<>();
             for (StgProject stgProject : stgProjects) {
+                uniqueIdentifier = "project: " + stgProject.getProject();
                 String errorMessage = null;
                 boolean errorFound = false;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -2378,6 +2384,7 @@ public class InterfaceToTipQaDataService {
 
                     stgProject.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgProject);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgProject, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     errorFound = !saveResult;
                     stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
 
@@ -2421,8 +2428,10 @@ public class InterfaceToTipQaDataService {
                              errorMessage == null ? stgProject.getErrorMsg() :
                               stgProject.getErrorMsg() + errorSeparator + errorMessage;
                             ErrorHandler.handleError(ErrorHandler.getStat(false), joinedErrorMessage, stgProject);
+                            interfaceAgentNotificationService.handleAgentNotifications(stgProject, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         } else {
                             ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgProject);
+                            interfaceAgentNotificationService.handleAgentNotifications(stgProject, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         }
                         try {
                             stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
@@ -2435,16 +2444,9 @@ public class InterfaceToTipQaDataService {
             }
             response = true;
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentProject", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Project");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Project Agent");
+            completeAgentLogForAgent("Project", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }

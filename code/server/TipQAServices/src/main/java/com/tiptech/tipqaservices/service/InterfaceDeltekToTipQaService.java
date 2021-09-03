@@ -1,4 +1,4 @@
-// LINT_TAG B3C1E4A5E352A93EB1D147F096E7F5581179C4C15BA743F464C5B142E1E56FBD
+// LINT_TAG 3FB67A0CBA62936D22EBFE270E54331077F8721BB52A589BF39F9FB6603283D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1771,10 +1771,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentProject(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
 
@@ -1855,13 +1856,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
         }
         catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQAService.processAgentProject Exception: " + e.getMessage(), logs, stackTrace);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processAgentProject", interfaceAgentLogDTO);
         }
         finally{
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
+            completeAgentLogForAgent("Project", interfaceAgentLogDTO);
         }
         return response;
     }

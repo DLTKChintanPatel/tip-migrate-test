@@ -1,4 +1,4 @@
-// LINT_TAG 8E964F9E12626064FC70EB96557A7276CA8F789B74958E021A6D9CFE3DC6A703
+// LINT_TAG 320F7EA1B577F1A1F3193739C52CE60F3473271258CA10E29D6FDF2A0D6F4BD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2829,10 +2829,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
 
-    public Boolean processAgentProject(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             Date lastRan = null;
@@ -2897,10 +2898,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     }
                 } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs,stackTrace);
-                    logger.error("InterfaceOracleToTipQaDAO.processAgentProject Exception[2765] ", e);
+                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentProject", interfaceAgentLogDTO);
                 }
                 finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -2912,14 +2910,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
              
         }
         catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentProject Exception[2777] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentProject", interfaceAgentLogDTO);
         }
         finally{
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
+            completeAgentLogForAgent("Project", interfaceAgentLogDTO);
         }
         return response;
     }
