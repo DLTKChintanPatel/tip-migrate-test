@@ -1,4 +1,4 @@
-// LINT_TAG 5D9DF8E981F842F29DF115BDCED2B6B5D820FDB1C0708ED5C1328419C165F52
+// LINT_TAG E6132C5D0CFBF0C34A1C2C66BAAAC93E548A76028B52DB55C87C7A16338519EC
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -1080,8 +1080,8 @@ class FmeTaskPlanController extends FailureModeEffectsController {
                 let newFmeTaskPlanGridData = this.filter('orderBy')(data.fmeTaskPlanList ? data.fmeTaskPlanList : [], 'taskSequence');
                 this.fmeTaskPlanGridData.splice(0, this.fmeTaskPlanGridData.length, ...newFmeTaskPlanGridData);
                 this.originalFmeTaskPlanGridData.splice(0, this.originalFmeTaskPlanGridData.length, ...angular.copy(newFmeTaskPlanGridData));
-                this.fmeTaskPlanGridData.forEach(this.updateRpn);
-                this.fmeTaskPlanGridData.forEach(this.updateReEvalRpn);
+                this.fmeTaskPlanGridData.forEach(row => this.updateRpn(row));
+                this.fmeTaskPlanGridData.forEach(row => this.updateReEvalRpn(row));
             }
         });
     }
