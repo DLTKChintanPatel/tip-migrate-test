@@ -1,4 +1,4 @@
-// LINT_TAG 3B44D0E01C1B955DDDF93C73DA68C6513204B49D5065DDA6944A7D465D799045
+// LINT_TAG F2236B58EC9D909A68052861609CD065C2A3A3BD42C213E1949DD986851AE1DC
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -34,7 +34,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             self.changeState(event);
         });
-
+        this.loadAllTimeZoneList();
         this.activate();
     }
 
@@ -109,6 +109,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 }
                 if (this.interfaceProfiles) {
                     this.interfaceProfiles = this.interfaceProfiles.map(row => {
+                        this.updateTimeZone(row);
                         row.erpProperties = JSON.parse(row.erpPropertiesString);
                         if (row.mrpType === 'SAP' && !row.erpProperties) {
                             row.erpProperties = {
@@ -173,6 +174,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     addInterfaceProfile() {
         this.queryData = {};
         this.isProfileEditable = true;
+        this.queryData.timeZoneId = this.domain.currentBuRecord.gBusinessUnitExt.timeZoneId;
+        this.updateTimeZone(this.queryData);
         this.changeInterfaceConfigurationLabel();
         this.getMrpTypes();
         angular.element("#interfaceProfileModal").modal("show");
@@ -192,15 +195,26 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         return errorMessage;
     }
 
+    validateInterfaceProfile(params) {
+        let errorMessage = null;
+        if (!params.timeZoneInfo && params.mrpType !== "TIPQA") {
+            errorMessage = "TIME_ZONE_VALIDATION_WARN";
+        }
+        if (params.mrpType === 'SAP') {
+            errorMessage = this.validateSapProfile(params);
+        }
+        if (errorMessage) {
+            this.warningMessage = errorMessage;
+            angular.element("#interfaceProfileWarningModal").modal("show");
+            return false;
+        }
+        return true;
+    }
+
     softWarningMessageClickYes() {
         let params = angular.copy(this.queryData);
-        if(params.mrpType === 'SAP') {
-            let errorMessage = this.validateSapProfile(params);
-            if(errorMessage) {
-                this.warningMessage = errorMessage;
-                angular.element("#interfaceProfileWarningModal").modal("show");
-                return;
-            }
+        if (!this.validateInterfaceProfile(params)) {
+            return;
         }
         if (params.erpProperties) {
             params.erpPropertiesString = JSON.stringify(params.erpProperties);
@@ -218,6 +232,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 params.mrpVersion = "N/A";
             } else if (params.mrpType === 'SAP') {
                 params.interfaceDbType = "N/A";
+            }
+            if (params.timeZoneInfo) {
+                params.timeZoneId = params.timeZoneInfo.zoneId;
             }
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
@@ -620,6 +637,13 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.getInterfaceProfile();
             }
         });
+    }
+
+    updateTimeZone(queryData) {
+        if (!queryData) {
+            return;
+        }
+        queryData.timeZoneInfo = this.domain.allTimeZoneList.find(timezone => timezone.zoneId === queryData.timeZoneId);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
+// LINT_TAG 710C6B4F33BF4C33B1017888868F38B8D7E6568171118A5D56BC89CA59FBDD73
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -212,6 +212,10 @@ class DataService {
 
     getCurrentDBTime() {
         return this.doPut('getCurrentDBDate', {});
+    }
+
+    getAllTimeZoneList() {
+        return this.doPut('getAllTimeZoneList', {});
     }
 
     initStartMs() {
@@ -5966,6 +5970,10 @@ class DataService {
         return this.doPut('fme/getFmeTypeCaRelation', params);
     }
 
+    getRskTypeCaRelation(params) {
+        return this.doPut('rsk/getRskTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
@@ -9796,6 +9804,14 @@ class DataService {
         return this.doPut('fme/dataCapture/saveData', params);
     }
 
+    getSavedCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/saveData', params);
+    }
+
     getSecGrpToFmeTypeRelList(params) {
         return this.doPut("securityGroup/fmeTypeRel/list", params);
     }
@@ -9976,6 +9992,10 @@ class DataService {
         return this.doPut('fme/saveFmeTaskPlans', params);
     }
 
+    saveRskTaskPlans(params) {
+        return this.doPut('rsk/saveRskTaskPlans', params);
+    }
+
     saveOrUpdateSrLetterDistribution(params) {
         return this.doPut('SupplierPerformance/saveOrUpdateLetterDistribution', params);
     }
@@ -10078,6 +10098,10 @@ class DataService {
 
     saveLabelData(params) {
         return this.doPut('saveLabelData', params);
+    }
+
+    getRskTypeToRptTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeToRptTypeRelList', params);
     }
 
     exportGanttChart(params) {
@@ -10452,7 +10476,7 @@ class DataService {
     }
 
     processToNextRSKStatus(params) {
-        return this.doPut('rsk/processToNextRSKStatus', params);
+        return this.doPut('rsk/processToNextStatus', params);
     }
 
     getRskData(params) {
@@ -10467,7 +10491,7 @@ class DataService {
         return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
     }
 
-   // CM Type API calls
+    // CM Type API calls
     getCmTypeList(params) {
         return this.doPut('cm/getCmTypeList', params);
     }
@@ -10486,6 +10510,10 @@ class DataService {
 
     saveOrUpdateChangeManagementModule(params) {
         return this.doPut('saveOrUpdateChangeManagementModule', params);
+    }
+
+    queryCmList(params) {
+        return this.doPut('cm/queryCmList', params);
     }
 
     static factory($q, $http, restService) {

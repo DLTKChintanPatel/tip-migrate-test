@@ -1,4 +1,4 @@
-// LINT_TAG 3C131E116E9CBABD5A8C902AD52FF8CF529C1CA9CC2C7DE31EA6A7CE670E936
+// LINT_TAG 9C14A15D18124908F5798D20EAFE4BD9756583A4D81A9E67C3F38B0F8A1BCF16
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -215,6 +215,7 @@ import detectionControl from './codeMaintenance/detectionControl/detectionContro
 import preventionControl from './codeMaintenance/preventionControl/preventionControl';
 import failureMode from './codeMaintenance/failureMode/failureMode';
 import cmType from './changeManagement/cmAdministration/cmModuleSetup/cmType/cmType';
+import changeManagement from './changeManagement/changeManagement';
 
 import './dataSegmentExport/dataSegmentExport';
 import './bubble/bubble';
@@ -433,6 +434,7 @@ export default angular.module('app.components', [
     detectionControl.name,
     preventionControl.name,
     failureMode.name,
-    cmType.name
+    cmType.name,
+    changeManagement.name
 ])
     .controller('ComponentController', ComponentController);

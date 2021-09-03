@@ -1,4 +1,4 @@
-// LINT_TAG B83F9C613C13D528BAE4AAD9BAFBF212FC9AA79368CBF296E76E97DC9948FAFC
+// LINT_TAG DA2C7CAB7883E621E5FC199F3CE0F8BBCA4FF5A93F2EC60C244ABE55491C37B2
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -81,7 +81,7 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
         $log.info(`getTmSkillLevelQueryResult start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmSkillLevelQueryService.getTmSkillLevelQueryResult(params).then(data =>{
             $log.info(`getTmSkillLevelQueryResult received: ${new Date().getTime() - this.domain.startMs}`);
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = data.message;
                 angular.element("#tmSkillLevelQueryWarningModal").modal("show");
             } else {
