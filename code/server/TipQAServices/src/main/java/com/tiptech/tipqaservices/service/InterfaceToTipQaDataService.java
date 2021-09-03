@@ -5675,6 +5675,7 @@ public class InterfaceToTipQaDataService {
                         gOperation.setPlanNumber(0L);
                         gOperation.setPlanRevision(0L);
                         gOperation.setCommonOperation("T");
+                        propertiesToSkip = nullPropertyNames;
                     } else {
                         gOperation.setRevision(gOperation.getRevision() + 1L);
                         String[] defaultProperties = {"reqSfeWitness", "setRouteCode", "setDefectPopupSn",
@@ -5682,8 +5683,7 @@ public class InterfaceToTipQaDataService {
                         , "setAttachmentGrpTemplate", "setUseAsDevhistRec", "setPreventIfPriorIncomplete",
                         "setPassFail", "setWarnOfOpenNc", "setAllowProWOpennc", "setAllowModsByUsr", "setReqToolUsage"
                         , "setMinToolsRequired", "setLimitConfigAccess", "setLaunchExternalType",
-                        "setOpControlFromHost", "setOpControlInspection", "setOpControlManufacturing",
-                        "setOpControlOsp", "setRevision", "setReworkStep"};
+                        "setOpControlFromHost", "setRevision", "setReworkStep"};
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                 Arrays.stream(defaultProperties)).toArray(String[]::new);
                     }

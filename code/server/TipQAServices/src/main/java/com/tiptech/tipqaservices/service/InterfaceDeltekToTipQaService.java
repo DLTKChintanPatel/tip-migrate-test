@@ -711,14 +711,16 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     response = processSubAgentWoPicklist(agentInfo, logId, logs);
                 }
 
-                // WO Routing
+                // process Operations SubAgent
+                if(isNull(subAgentWorkOrder)) {
+                    processSubAgentOperations(agentInfo, logId, logs);
+                }
+
+                // WO Routing // this is WOOperation Subagent
                 if(isNull(subAgentWorkOrder)) {
                     processSubAgentWoRouting(agentInfo, logId, logs);
                 }
-                // WO Operations
-                if(isNull(subAgentWorkOrder)) {
-                    processSubAgentWoOperations(agentInfo, logId, logs);
-                }
+
                 /*Work Order BOM*/
                 if(isNull(subAgentWorkOrder)) {
                     processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
@@ -1334,65 +1336,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
-    public Boolean processSubAgentWoOperations(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, IOException {
-        // OPERATION
-        Boolean response = false;
-        try {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Operation Subagent", logs);
-
-            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-
-            Date lastRan = null;
-            Date hostRecordDate = null;
-            Date currentDate = null;
-            String mainViewName = "TIPQA_WO_OPERATIONS_V";
-            String tableName = "OPERATION";
-            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
-            lastRan = hostDateObj.getDateModified();
-            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            if (!isNull(sessionFactoryDeltek)) {
-                try {
-                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
-                    if (!mainViewPresent) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                "SubAgentWoOperation Error: " + mainViewName + " not found");
-                        return false;
-                    }
-
-                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getHostWoOperations(sessionFactoryDeltek, agentOptions,
-                            mainViewName, lastRan, agentInfo);
-                    currentDate = lastRan;
-                    for (Object[] queryResult : hostOperations) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[9], logs);
-                        hostRecordDate = dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId);
-                        StgOperation stgOperation = new StgOperation();
-                        stgOperation.generateDefaultValues(agentInfo);
-                        stgOperation.setHostLastImportDate(dateUtils.getCurrentUTCDate());
-                        stgOperation.setHostLastModifiedDate(hostRecordDate);
-                        stgOperation.setHostOrganization(Objects.toString(queryResult[1], null));
-                        stgOperation.setOperationCode(StringHelper.getStringValueFromQueryResult(queryResult[9]));
-                        response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
-                        if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
-                            currentDate = hostRecordDate;
-                        }
-                    }
-                } finally {
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                }
-            }
-        } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processSubAgentWoOperation Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processSubAgentWoOperation Exception: ", e);
-        } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Operation", logs);
-        }
-        return response;
-    }
-
-
     private void populateRouteHeaderFromView(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, Object[] queryResult, String interfaceTimeZoneId) {
         stgWorkOrderRouteHeader.setHostLastModifiedDate(dateUtils.convertToUTCTimezone((Date) queryResult[0], interfaceTimeZoneId));
         stgWorkOrderRouteHeader.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
@@ -1409,6 +1352,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrderOperationSteps.setOperationCode(Objects.toString(queryResult[9], null));
         stgWorkOrderOperationSteps.setStepOrder(stgWorkOrderOperationSteps.convertToLong(queryResult[10]));
         stgWorkOrderOperationSteps.setStepOrderSub(stgWorkOrderOperationSteps.convertToLong(queryResult[11]));
+        stgWorkOrderOperationSteps.setOperationHours((BigDecimal) queryResult[12]);
         stgWorkOrderOperationSteps.setWorkCenter(Objects.toString(queryResult[13], null));
         stgWorkOrderOperationSteps.setStepOrderDesc(Objects.toString(queryResult[15], null));
         stgWorkOrderOperationSteps.setLaunchExternalType("N");
@@ -2482,6 +2426,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setHostOrganization(Objects.toString(queryResult[1], null));
                         stgOperation.setOperationCode(Objects.toString(queryResult[2], null));
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
+                        stgOperation.setOpControlInspection((queryResult[4] != null) ? queryResult[4].toString() : "F");
+                        stgOperation.setOpControlManufacturing((queryResult[5] != null) ? queryResult[5].toString() : "F");
+                        stgOperation.setOpControlOsp((queryResult[6] != null) ? queryResult[6].toString() : "F");
 
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
@@ -2550,6 +2497,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setHostOrganization((queryResult[1] != null) ? queryResult[1].toString() : "");
                         stgOperation.setOperationCode((queryResult[2] != null) ? queryResult[2].toString() : "");
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
+                        stgOperation.setOpControlInspection((queryResult[4] != null) ? queryResult[4].toString() : "F");
+                        stgOperation.setOpControlManufacturing((queryResult[5] != null) ? queryResult[5].toString() : "F");
+                        stgOperation.setOpControlOsp((queryResult[6] != null) ? queryResult[6].toString() : "F");
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
