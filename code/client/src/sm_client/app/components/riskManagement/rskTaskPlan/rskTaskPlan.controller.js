@@ -1,4 +1,4 @@
-// LINT_TAG ACF8C3353BE758D606799591EA397D9916569704F0ED389ED6D46EB6C555BD62
+// LINT_TAG AD5EB4DBE9DC2DCD6CEBA13B3B3C639ADA020BA224284CECF1D9F234AA0E98A6
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -350,7 +350,7 @@ class RskTaskPlanController extends RiskManagementController {
     mapLikelihoodToValue (likelihood) {
         let rskType = this.domain.getRskType();
         if (rskType) {
-            switch (severity) {
+            switch (likelihood) {
                 case 'Rare':
                     return rskType.riskEvalRare;
                 case 'Improbable':
@@ -370,7 +370,7 @@ class RskTaskPlanController extends RiskManagementController {
     calculateRiskRatio (severity, likelihood) {
         let severityValue = this.mapSeverityToValue(severity);
         let likelihoodValue = this.mapLikelihoodToValue(likelihood);
-        return severityValue != null && likelihoodValue != null ? severityValue * likelihoodValue : null;
+        return severityValue != null && likelihoodValue != null ? severityValue * likelihoodValue : 0;
     }
 
     getRiskImpactLabel (riskRatio) {
@@ -491,16 +491,14 @@ class RskTaskPlanController extends RiskManagementController {
 
     convertRowIntoLetter(row) {
         let lines = [
-            `<b>${this.getVariMessage('ITEM')}</b>`,
-            row.item && row.item.trim() ? row.item : this.getVariMessage('NO_DATA'),
-            `<b>${this.getVariMessage('FUNCTIONS')}</b>`,
-            row.functions && row.functions.trim() ? row.functions : this.getVariMessage('NO_DATA'),
-            `<b>${this.getVariMessage('REQUIREMENTS')}</b>`,
-            row.requirements && row.requirements.trim() ? row.requirements : this.getVariMessage('NO_DATA'),
-            `<b>${this.getVariMessage('FAILURE_MODE')}</b>`,
-            row.failureMode && row.failureMode.trim() ? row.failureMode : this.getVariMessage('NO_DATA'),
-            `<b>${this.getVariMessage('EFFECTS')}</b>`,
-            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA'),
+            `<b>${this.getVariMessage('RISK')}</b>`,
+            row.risk && row.risk.trim() ? row.risk : this.getVariMessage('NO_DATA'),
+            `<b>${this.getVariMessage('POTENTIAL_AREA_OF_IMPACT')}</b>`,
+            row.ptAreasOfImp && row.ptAreasOfImp.trim() ? row.ptAreasOfImp : this.getVariMessage('NO_DATA'),
+            `<b>${this.getVariMessage('SEVERITY')}</b>`,
+            row.severity && row.severity.trim() ? row.severity : this.getVariMessage('NO_DATA'),
+            `<b>${this.getVariMessage('LIKELIHOOD')}</b>`,
+            row.likelihood && row.likelihood.trim() ? row.likelihood : this.getVariMessage('NO_DATA'),
         ];
         let text = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params = {
@@ -811,26 +809,25 @@ class RskTaskPlanController extends RiskManagementController {
         let nullFields = [
             "dateCompleted", "completedBy", "dateModified",
             "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid",
-            "item", "functions", "requirements", "failureMode", "severity", "causes", "preventionControl",
-            "occurrence", "detectionControl", "detection", "canumber", "action", "reEvalSeverity",
-            "reEvalOccurrence", "reEvalDetection", "klass"
+            "risk", "ptAreasOfImp", "severity", "likelihood", "riskImpact",
+            "owner", "action", "canumber", "reEvalSeverity", "reEvalLikelihood", "reEvalRiskImpact"
         ];
 
         let taskObject = {
-            "rsksn":        this.rskRecord.rsksn,
-            "businessUnit": this.userData.businessUnit,
-            "rpn":          0,
-            "reEvalRpn":    0,
-            "whoModified":  this.userData.loginId,
-            "taskSequence": this.getLastSequence() + 1,
-            "taskComplete": "F",
-            "existInDb":    "F",
-            "occurrence":   0,
-            "daysRequired": 0,
-            "caRequired":   "F",
-            "tpsn":         0,
-            "revision":     0,
-            "escsn":        1
+            "rsksn":           this.rskRecord.rsksn,
+            "businessUnit":    this.userData.businessUnit,
+            "riskRatio":       0,
+            "reEvalRiskRatio": 0,
+            "whoModified":     this.userData.loginId,
+            "taskSequence":    this.getLastSequence() + 1,
+            "taskComplete":    "F",
+            "existInDb":       "F",
+            "occurrence":      0,
+            "daysRequired":    0,
+            "caRequired":      "F",
+            "tpsn":            0,
+            "revision":        0,
+            "escsn":           1
         };
 
         nullFields.forEach(field => {
@@ -864,7 +861,7 @@ class RskTaskPlanController extends RiskManagementController {
     }
 
     navBackToRskProcessing() {
-        this.$state.go('app.failuremodeeffects.rskprocessing');
+        this.$state.go('app.riskmanagement.rskprocessing');
     }
 
     loadRskTaskPlanGrid () {
@@ -880,8 +877,8 @@ class RskTaskPlanController extends RiskManagementController {
                 let newRskTaskPlanGridData = this.filter('orderBy')(data.rskTaskPlanList ? data.rskTaskPlanList : [], 'taskSequence');
                 this.rskTaskPlanGridData.splice(0, this.rskTaskPlanGridData.length, ...newRskTaskPlanGridData);
                 this.originalRskTaskPlanGridData.splice(0, this.originalRskTaskPlanGridData.length, ...angular.copy(newRskTaskPlanGridData));
-                this.rskTaskPlanGridData.forEach(this.updateRpn);
-                this.rskTaskPlanGridData.forEach(this.updateReEvalRpn);
+                this.rskTaskPlanGridData.forEach(row => this.updateRiskRatio(row));
+                this.rskTaskPlanGridData.forEach(row => this.updateReEvalRiskRatio(row));
             }
         });
     }
@@ -917,8 +914,8 @@ class RskTaskPlanController extends RiskManagementController {
             if (rskType && rskType.reqTaskActionDueDate == 'T') {
                 let taskPlans = this.rskTaskPlanGridData.filter(item => item.assignTo && !item.dateActionDue);
                 if (taskPlans.length > 0) {
-                    let itemString = taskPlans.map(item => item.item || `${item.taskSequence}`).join(', ');
-                    this.messageDialogBoxService.show(this.getVariMessage('AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_ITEM').replace('%1%', itemString), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    let riskString = taskPlans.map(item => item.risk || `${item.taskSequence}`).join(', ');
+                    this.messageDialogBoxService.show(this.getVariMessage('AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_ITEM').replace('%1%', riskString), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         resolve(false);
                     });
                 } else {

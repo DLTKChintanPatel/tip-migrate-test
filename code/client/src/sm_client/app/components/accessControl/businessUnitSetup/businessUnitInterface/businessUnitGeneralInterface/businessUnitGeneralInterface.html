@@ -269,6 +269,15 @@
                         </select>
                     </div>
                 </div>
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TIMEZONE}}">{{vm.vari[0].INTERFACE_TIMEZONE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select ng-model="vm.queryData.timeZoneInfo" ng-disabled="vm.screenIsViewOnly"
+                                class="form-control" ng-options="timezone.label for timezone in vm.domain.allTimeZoneList"></select>
+                    </div>
+                </div>
                 <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'SAP'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>
