@@ -1,4 +1,4 @@
-// LINT_TAG 9E6221418E51CAFA25D49CA710F121A85F4C9758642FF9DA6AFF0CCDD575F002
+// LINT_TAG 85992734A4370ADC6DCC7D7F6CBC1E797A7E647521E5E3F276DBB1D485185E0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -713,7 +713,7 @@ public class InterfaceController {
             if (request != null) {
                 response = interfaceService.connectToActiveDirectory(request.getActiveDirectoryConfigurationObj(), null);
             }
-        } catch (Exception ex) {
+        } catch (Throwable ex) {
             logger.error(ex.getMessage(), ex);
             response = new BaseDTO();
             response.setMessage(ex.getMessage());
@@ -729,7 +729,7 @@ public class InterfaceController {
             if (request != null) {
                 response = interfaceService.getActiveDirectoryAttributesList(request.getActiveDirectoryConfigurationObj());
             }
-        } catch (Exception ex) {
+        } catch (Throwable ex) {
             logger.error(ex.getMessage(), ex);
             response = new ActiveDirectoryStgTableMapRespDTO();
             response.setMessage(ex.getMessage());

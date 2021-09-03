@@ -1,4 +1,4 @@
-// LINT_TAG 2F4F60FF5D7BEEF7C5CA9FD5C86D340A0A0B2FF6F26235D8170E97C65604D57D
+// LINT_TAG C778433A770669E3CC635F54F1B9468A629033655A496E7B0CF309226D52F927
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -480,7 +480,10 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private StgAslStatusDAO stgAslStatusDAO;
     private String errorSeparator = "___";
+
     private static final String separatorOfSecurityGroup = ",";
+    private static final int securityGroupFieldLength = 10;
+    private static final int approvalGroupFieldLength = 8;
 
     @Autowired
     private WarehouseDAO warehouseDAO;
@@ -7173,103 +7176,6 @@ public class InterfaceToTipQaDataService {
         return loginId;
     }
 
-    private String [] getSecurityGrpNameList (String securityGrpNames) {
-        return  securityGrpNames.split(separatorOfSecurityGroup);
-    }
-
-    private AcSecurityGroupDTO populateSecurityGrp  (String securityGrp, String businessUnit) {
-        AcSecurityGroupDTO newSecurityGrp = new AcSecurityGroupDTO();
-        newSecurityGrp.setSecurityGroup(securityGrp);
-        newSecurityGrp.setBusinessUnit(businessUnit);
-        // Default Values
-        newSecurityGrp.setItarAllowFindPartForm("T");
-        newSecurityGrp.setItarAllowFindProcessForm("T");
-        newSecurityGrp.setAllowDashboardConfig("F");
-        newSecurityGrp.setAllowProprietaryAttachments("F");
-        newSecurityGrp.setAllowEnterpriseIdChange("F");
-        newSecurityGrp.setAllowToReprintSerialnum("F");
-        newSecurityGrp.setEnablePartControl("F");
-        newSecurityGrp.setAllowPartHoldRelease("F");
-        newSecurityGrp.setAllowCombAccessToTooltypes("F");
-        newSecurityGrp.setAllowWoCloseVerification("T");
-        newSecurityGrp.setAllowAmUseCriteriaStatus("F");
-        newSecurityGrp.setAllowGtUseCriteriaStatus("F");
-        newSecurityGrp.setAllowIpUseCriteriaStatus("F");
-        newSecurityGrp.setAllowRiUseCriteriaStatus("F");
-        newSecurityGrp.setAllowViewArchive("F");
-        newSecurityGrp.setAllowQueryLbuCodeMaint("F");
-        newSecurityGrp.setAllowModifyAltOperation("T");
-        newSecurityGrp.setLimitUserToCurrOp("T");
-        newSecurityGrp.setAllowDenyCaType("D");
-        newSecurityGrp.setAllowDenyChType("D");
-        newSecurityGrp.setAllowDenyDmType("D");
-        newSecurityGrp.setAllowDenyNcType("D");
-        newSecurityGrp.setAllowDenyAmType("D");
-        newSecurityGrp.setAllowDenySprType("D");
-        newSecurityGrp.setAllowDenyApqType("D");
-        newSecurityGrp.setRStatus("A");
-        newSecurityGrp.setPerformSkillOverride("F");
-        newSecurityGrp.setAllowAcAuditTrail("T");
-        newSecurityGrp.setAllowAcLabelPrint("T");
-        newSecurityGrp.setViewOnlySecurityGroup("T");
-        newSecurityGrp.setAllowFreeformToUser("F");
-        newSecurityGrp.setDenyAppAccess("F");
-        newSecurityGrp.setAllowShowSqlForReport("F");
-
-        return newSecurityGrp;
-    }
-
-    private SecurityGroupSaveRequestDTO getRequestDtoOfSecurityGrp(String securityGrp, String businessUnit) {
-        SecurityGroupSaveRequestDTO requestDTO = new SecurityGroupSaveRequestDTO();
-        requestDTO.setSecurityGroup(populateSecurityGrp(securityGrp, businessUnit));
-        requestDTO.setIsNewSecurityGroup(true);
-        return requestDTO;
-    }
-
-    private void createSecurityGrp(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
-        String[] listOfSecurityGroups = getSecurityGrpNameList(stgPersonnel.getSecurityGroups());
-        for(String securityGrp: listOfSecurityGroups) {
-            SecurityGroupSaveRequestDTO request = getRequestDtoOfSecurityGrp(securityGrp, stgPersonnel.getDfltBusinessUnit());
-            SecurityGroupSaveResponseDTO response = securityGroupService.saveOrUpdateSecurityGroup( request );
-            if(!(!isNullorEmpty(response.getMessage()) && response.getMessageType().equals(EnumTypes.MESSAGE_TYPE.ERROR))) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Created Security group: " + securityGrp, logs);
-            }
-        }
-    }
-
-    private ApprGroupsRequestDTO getRequestDtoOfApprovalGrp(String approvalGrp, String businessUnit) {
-        ApprGroupsRequestDTO requestDTO = new ApprGroupsRequestDTO();
-        requestDTO.setApprovalGroup(approvalGrp);
-        requestDTO.setBusinessUnit(businessUnit);
-        requestDTO.setForceLoginidUse("F");
-        requestDTO.setSendReminderEmail("F");
-        requestDTO.setRStatus("A");
-        requestDTO.setBeingUpdatedFormAgent(true);
-        return  requestDTO;
-    }
-
-    private void createApprovalGrp(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
-        if(!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
-            ApprGroupsRequestDTO request = getRequestDtoOfApprovalGrp(stgPersonnel.getApprovalGroup(), stgPersonnel.getDfltBusinessUnit());
-            ResultDTO response = approvalGroupService.updateApprovalGroup( request );
-            if(!(!isNullorEmpty(response.getMessage()) && response.getMessageType().equals(EnumTypes.MESSAGE_TYPE.ERROR))) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Created Approval group: " + stgPersonnel.getApprovalGroup(), logs);
-            }
-        }
-    }
-
-    private void saveSecurityGrpAndApprovalGrp( StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
-        if(!isNullorEmpty(stgPersonnel.getSecurityGroups())) {
-            createSecurityGrp(stgPersonnel, agentInfo, logId, logs);
-        }
-        if(!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
-            createApprovalGrp(stgPersonnel, agentInfo, logId, logs);
-        }
-
-    }
-
     public Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -7438,7 +7344,7 @@ public class InterfaceToTipQaDataService {
                             insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(),
                                     EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
 
-                            if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && "T".equals(agentInfo.getInterfaceOptions().hostToQAOptions.intWithActiveDirectory)) {
+                            if(!("B".equals(stgPersonnel.getTmAcRecord())) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && "T".equals(agentInfo.getInterfaceOptions().hostToQAOptions.intWithActiveDirectory)) {
                                 saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs);
                             }
                             /*Inserting into AcIdsAudit*/
@@ -7619,6 +7525,128 @@ public class InterfaceToTipQaDataService {
         }
         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPersonnel);
         return saveResult;
+    }
+
+
+    private void saveSecurityGrpAndApprovalGrp( StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        if(!isNullorEmpty(stgPersonnel.getSecurityGroups())) {
+            createSecurityGrp(stgPersonnel, agentInfo, logId, logs);
+        }
+        if(!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
+            createApprovalGrp(stgPersonnel, agentInfo, logId, logs);
+        }
+
+    }
+
+    private String [] getSecurityGrpNameList (String securityGrpNames) {
+        return  securityGrpNames.split(separatorOfSecurityGroup);
+    }
+
+    private AcSecurityGroupDTO populateSecurityGrp  (String securityGrp, String businessUnit) {
+        AcSecurityGroupDTO newSecurityGrp = new AcSecurityGroupDTO();
+        newSecurityGrp.setSecurityGroup(securityGrp);
+        newSecurityGrp.setBusinessUnit(businessUnit);
+        // Default Values
+        newSecurityGrp.setItarAllowFindPartForm("T");
+        newSecurityGrp.setItarAllowFindProcessForm("T");
+        newSecurityGrp.setAllowDashboardConfig("F");
+        newSecurityGrp.setAllowProprietaryAttachments("F");
+        newSecurityGrp.setAllowEnterpriseIdChange("F");
+        newSecurityGrp.setAllowToReprintSerialnum("F");
+        newSecurityGrp.setEnablePartControl("F");
+        newSecurityGrp.setAllowPartHoldRelease("F");
+        newSecurityGrp.setAllowCombAccessToTooltypes("F");
+        newSecurityGrp.setAllowWoCloseVerification("T");
+        newSecurityGrp.setAllowAmUseCriteriaStatus("F");
+        newSecurityGrp.setAllowGtUseCriteriaStatus("F");
+        newSecurityGrp.setAllowIpUseCriteriaStatus("F");
+        newSecurityGrp.setAllowRiUseCriteriaStatus("F");
+        newSecurityGrp.setAllowViewArchive("F");
+        newSecurityGrp.setAllowQueryLbuCodeMaint("F");
+        newSecurityGrp.setAllowModifyAltOperation("T");
+        newSecurityGrp.setLimitUserToCurrOp("T");
+        newSecurityGrp.setAllowDenyCaType("D");
+        newSecurityGrp.setAllowDenyChType("D");
+        newSecurityGrp.setAllowDenyDmType("D");
+        newSecurityGrp.setAllowDenyNcType("D");
+        newSecurityGrp.setAllowDenyAmType("D");
+        newSecurityGrp.setAllowDenySprType("D");
+        newSecurityGrp.setAllowDenyApqType("D");
+        newSecurityGrp.setRStatus("A");
+        newSecurityGrp.setPerformSkillOverride("F");
+        newSecurityGrp.setAllowAcAuditTrail("T");
+        newSecurityGrp.setAllowAcLabelPrint("T");
+        newSecurityGrp.setViewOnlySecurityGroup("T");
+        newSecurityGrp.setAllowFreeformToUser("F");
+        newSecurityGrp.setDenyAppAccess("F");
+        newSecurityGrp.setAllowShowSqlForReport("F");
+
+        return newSecurityGrp;
+    }
+
+    private SecurityGroupSaveRequestDTO getRequestDtoOfSecurityGrp(String securityGrp, String businessUnit) {
+        SecurityGroupSaveRequestDTO requestDTO = new SecurityGroupSaveRequestDTO();
+        requestDTO.setSecurityGroup(populateSecurityGrp(securityGrp, businessUnit));
+        requestDTO.setIsNewSecurityGroup(true);
+        return requestDTO;
+    }
+
+    private void createSecurityGrp(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
+        String[] listOfSecurityGroups = getSecurityGrpNameList(stgPersonnel.getSecurityGroups());
+        for(String securityGrp: listOfSecurityGroups) {
+            if(!isValidLength(securityGrp, securityGroupFieldLength)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Security group: " + stgPersonnel.getApprovalGroup() + " creation failed due to length is greater than database field length", logs);
+                continue;
+            }
+            SecurityGroupSaveRequestDTO request = getRequestDtoOfSecurityGrp(securityGrp, stgPersonnel.getDfltBusinessUnit());
+            SecurityGroupSaveResponseDTO response = securityGroupService.saveOrUpdateSecurityGroup( request );
+            if(!isNullorEmpty(response.getMessage()) && response.getMessageType().equals(EnumTypes.MESSAGE_TYPE.ERROR)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Security group: " + securityGrp + " creation failed due to " + readErrorMessageFromLanguageFile(response.getMessage()), logs);
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Created Security group: " + securityGrp, logs);
+            }
+        }
+    }
+
+    private ApprGroupsRequestDTO getRequestDtoOfApprovalGrp(String approvalGrp, String businessUnit) {
+        ApprGroupsRequestDTO requestDTO = new ApprGroupsRequestDTO();
+        requestDTO.setApprovalGroup(approvalGrp);
+        requestDTO.setBusinessUnit(businessUnit);
+        requestDTO.setForceLoginidUse("F");
+        requestDTO.setSendReminderEmail("F");
+        requestDTO.setRStatus("A");
+        requestDTO.setBeingUpdatedFormAgent(true);
+        return  requestDTO;
+    }
+
+    private boolean isValidLength(String field, int maxLength) {
+        return field.length() <= maxLength;
+    }
+
+    private String readErrorMessageFromLanguageFile(String keyOfMessage) {
+        return isNullorEmpty(PropertyUtil.getString(keyOfMessage)) ? keyOfMessage : PropertyUtil.getString(keyOfMessage);
+    }
+
+    private void createApprovalGrp(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        if(!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
+            if(!isValidLength(stgPersonnel.getApprovalGroup(), approvalGroupFieldLength)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Approval group: " + stgPersonnel.getApprovalGroup() + " creation failed due to length is greater than database field length", logs);
+                return;
+            }
+            ApprGroupsRequestDTO request = getRequestDtoOfApprovalGrp(stgPersonnel.getApprovalGroup(), stgPersonnel.getDfltBusinessUnit());
+            ResultDTO response = approvalGroupService.updateApprovalGroup( request );
+            if(!isNullorEmpty(response.getMessage()) && response.getMessageType().equals(EnumTypes.MESSAGE_TYPE.ERROR)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Approval group: " + stgPersonnel.getApprovalGroup() + " creation failed due to " + readErrorMessageFromLanguageFile(response.getMessage()), logs);
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Created Approval group: " + stgPersonnel.getApprovalGroup(), logs);
+            }
+        }
     }
 
     public Boolean processAgentInventory(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {

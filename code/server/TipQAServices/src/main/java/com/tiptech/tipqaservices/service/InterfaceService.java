@@ -1,4 +1,4 @@
-// LINT_TAG 32961A9CD07C3E13B59A8C488B85B85729AD61141DC419872197AAA79D4F27EB
+// LINT_TAG 10D178EAB3A4CEE063B2B9F563359804DCEC822E5F2AED9845CA08444562A986
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3144,6 +3144,16 @@ public class InterfaceService {
         return  activeDirectoryAndDatabaseFieldMap;
     }
 
+    private boolean alreadyImportedColumn(String columnName, List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMapList) {
+        if(activeDirectoryAndDatabaseFieldMapList == null || activeDirectoryAndDatabaseFieldMapList.size() == 0) {
+            return false;
+        }
+        return activeDirectoryAndDatabaseFieldMapList.stream()
+                .filter(activeDirectoryAndDatabaseFieldMap -> columnName.equals(activeDirectoryAndDatabaseFieldMap.databaseField))
+                .findAny()
+                .orElse(null) != null;
+    }
+
     public ActiveDirectoryStgTableMapRespDTO getActiveDirMappingObjectForAgent(ActiveDirectoryStgTableMapReqDTO requestDto) {
         ActiveDirectoryStgTableMapRespDTO response = new ActiveDirectoryStgTableMapRespDTO();
         Class className = null;
@@ -3151,35 +3161,35 @@ public class InterfaceService {
             className = StgPersonnel.class;
         }
         List<String> columns = getDataBaseColumnList(className);
-        List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMaps = new ArrayList<>();
+        List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMaps = requestDto.getActiveDirectoryAndDatabaseFieldMapList() == null ?
+                    new ArrayList<>() : requestDto.getActiveDirectoryAndDatabaseFieldMapList();
         for(String column : columns) {
-            activeDirectoryAndDatabaseFieldMaps.add(this.getActiveDirDbColMapObject(column, null));
+            if(!alreadyImportedColumn(column, activeDirectoryAndDatabaseFieldMaps)) {
+                activeDirectoryAndDatabaseFieldMaps.add(this.getActiveDirDbColMapObject(column, null));
+            }
         }
         response.setActiveDirectoryAndDatabaseFieldMapList(activeDirectoryAndDatabaseFieldMaps);
         return  response;
     }
 
-    public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration) throws Exception {
+    public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration) throws Throwable {
         LdapTemplate tmpl = null;
-        try {
-            LdapContextSource ctxSrc = new LdapContextSource();
-            ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
-            ctxSrc.setBase(configuration.activeDirectoryUserContext);
-            ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
-            ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
-            ctxSrc.setReferral("follow");
-            ctxSrc.afterPropertiesSet(); // this method should be called.
 
-            tmpl = new LdapTemplate(ctxSrc);
-            tmpl.setIgnorePartialResultException(true);
-        } catch (Throwable e) {
-            System.out.println(e.toString());
-        }
+        LdapContextSource ctxSrc = new LdapContextSource();
+        ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
+        ctxSrc.setBase(configuration.activeDirectoryUserContext);
+        ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
+        ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
+        ctxSrc.setReferral("follow");
+        ctxSrc.afterPropertiesSet();
+
+        tmpl = new LdapTemplate(ctxSrc);
+        tmpl.setIgnorePartialResultException(true);
 
         return tmpl;
     }
 
-    public ActiveDirectoryStgTableMapRespDTO getActiveDirectoryAttributesList(ActiveDirectoryConfigurationObj configuration) throws Exception {
+    public ActiveDirectoryStgTableMapRespDTO getActiveDirectoryAttributesList(ActiveDirectoryConfigurationObj configuration) throws Throwable {
         ActiveDirectoryStgTableMapRespDTO response = new ActiveDirectoryStgTableMapRespDTO();
         LdapTemplate activeDirContext = createActiveDirectoryContext(configuration);
         response.setActiveDirectoryAttributesList(populateActiveDirectoryAttributeList(activeDirContext, configuration.activeDirectoryUserSchemaDn));
@@ -3242,7 +3252,7 @@ public class InterfaceService {
         return activeDirectoryAttributes;
     }
 
-    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) throws Exception {
+    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) throws Throwable {
         BaseDTO response = new BaseDTO();
         if(activeDirContext == null) {
             activeDirContext = createActiveDirectoryContext(configuration);
