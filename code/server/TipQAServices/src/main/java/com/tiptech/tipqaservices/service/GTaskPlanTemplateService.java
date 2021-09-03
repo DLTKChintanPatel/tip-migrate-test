@@ -1,4 +1,4 @@
-// LINT_TAG F94872B1149F248C39D03B088C3990E5E9894D2CFEBE7A4633129C2BE3FFF1E4
+// LINT_TAG F8AA6FBC65AF0757186545CE997B2A1DA2EF64A2FB364ED85E40137D4E358302
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -12,27 +12,28 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
 import com.tiptech.tipqaservices.dto.GTaskPLanTemplateListRequestDTO;
+import com.tiptech.tipqaservices.dto.GTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateLowerListResponseDTO;
-import com.tiptech.tipqaservices.dto.GTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplatesResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
-import java.lang.reflect.InvocationTargetException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /*
  * To change this license header, choose License Headers in Project Properties.

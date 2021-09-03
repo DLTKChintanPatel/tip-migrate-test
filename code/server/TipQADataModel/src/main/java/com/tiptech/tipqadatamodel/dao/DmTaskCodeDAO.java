@@ -1,4 +1,4 @@
-// LINT_TAG 66F0511E1F72B27DEE7502B51D2431DC8B5DA0186788A7519CD30F98EDA24E0D
+// LINT_TAG 4DF3343B45A0418D0EDF3EF4737041ACB2AC619E3C26A4C3D70BF0C87997CD46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -23,6 +21,10 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *

@@ -1,4 +1,4 @@
-// LINT_TAG D0B9713495E8AFCB4F0BEA967DE3C558773031BC3C06E8CFD52AEEB777B04FFC
+// LINT_TAG C1FE6C412DA1166A1E77A1438678DB504B9E9ED326EE61E875EFFCCA532D0006
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ public class GTaskCodeRequestDTO extends RequestDTO {
      private String appliesToAPQ;
      private String header;
      private String riskAssesmentRequired;
-    private String alwScheduleStatImpactApq;
+     private String alwScheduleStatImpactApq;
      private String appliesToCm;
 
     public String getAppliesToAPQ() {

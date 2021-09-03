@@ -1,4 +1,4 @@
-// LINT_TAG 838AE517E8E8BB44985B78CDE2375DE5170E230439A673127FF7E696646590FD
+// LINT_TAG 6F653C89D8ED0097D1ECC8ED1A354D854BEEDF16BB072F354FE78208C4061D74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,26 +9,28 @@ package com.tiptech.tipqaservices.service;
 //import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 //import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
-//import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
-//import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-//import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-//import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.GTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.GTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+//import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
+//import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+//import com.tiptech.tipqadatamodel.dao.UserDAO;
+//import com.tiptech.tipqadatamodel.util.DateUtils;
 
 /**
  *
