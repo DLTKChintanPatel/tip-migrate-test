@@ -52,6 +52,21 @@
         <property name="hostOrganization" type="string">
             <column length="10" name="HOST_ORGANIZATION"/>
         </property>
+        <property name="opControlInspection" type="string">
+            <column name="OP_CONTROL_INSPECTION" length="1" default="'F'">
+                <comment>Op control inspection: Denotes if op control inspection enabled</comment>
+            </column>
+        </property>
+        <property name="opControlManufacturing" type="string">
+            <column name="OP_CONTROL_MANUFACTURING" length="1" default="'F'">
+                <comment>Op control manufacturing: Denotes if op control manufacturing enabled</comment>
+            </column>
+        </property>
+        <property name="opControlOsp" type="string">
+            <column name="OP_CONTROL_OSP" length="1" default="'F'">
+                <comment>Op control OSP: Denotes if op control OSP enabled</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

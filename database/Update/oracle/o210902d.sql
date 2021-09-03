@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Chintan
     date: 09/02/2021
-   versions: WEB
+   versions: 10.0.0.16
    issue: TWJ-5892
    desc: Updated Default value of SOFTWARE_TYPE in STG_BOM_LOWER 
 */
