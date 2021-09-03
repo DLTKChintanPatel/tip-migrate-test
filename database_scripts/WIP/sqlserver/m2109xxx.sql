@@ -5,7 +5,9 @@
        date: 09/xx/2021
    versions: 10.0.0.16
       issue: TWJ-5634
-       desc: Added new column 'NOTIFI_TEMPLT' in 'G_INTERFACE_PROFILE' table and inserting new notification template for each active Business Unit
+       desc: 1) Added new column 'NOTIFI_TEMPLT' in 'G_INTERFACE_PROFILE' table.
+             2) Updated MESSAGE_TYPE column length of G_EMAIL_MSG_WEB.
+             3) Inserting new notification template for each active Business Unit.
 */
 
 DECLARE @filename varchar(10)
@@ -32,7 +34,9 @@ Begin
 		ALTER TABLE G_INTERFACE_PROFILE ADD NOTIFI_TEMPLT NVARCHAR(100) DEFAULT 'DEFAULT Agent Error Notification' WITH VALUES;
 	end;
 
-    INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT 'DEFAULT Agent Error Notification', BUSINESS_UNIT, 'INTERFACE', 'Interface Profile: <INTERFACE_PROFILE> Agent <AGENT_NAME> Error Logged in Maintenance', 'admin@tiptech.com', '<p>The following agent has logged an error in the Maintenance tab of the agent reported below: Interface Profile: &lt;INTERFACE_PROFILE&gt; Agent Name: &lt;AGENT_NAME&gt;</p><p><br></p><p><br></p>' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A' AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = 'DEFAULT Agent Error Notification' and MODULE_TYPE = 'INTERFACE');
+	ALTER TABLE G_EMAIL_MSG_WEB ALTER COLUMN MESSAGE_TYPE NVARCHAR(20);
+
+    INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT 'DEFAULT Agent Error Notification', BUSINESS_UNIT, 'INTERFACE', 'Interface Profile: <INTERFACE_PROFILE> Agent <AGENT_NAME> Error Logged in Maintenance', 'admin@tiptech.com', '<p>The following agent has logged an error in the Maintenance tab of the agent reported below: Interface Profile: &lt;INTERFACE_PROFILE&gt; Agent Name: &lt;AGENT_NAME&gt;</p><p><br></p>' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A' AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = 'DEFAULT Agent Error Notification' and MODULE_TYPE = 'INTERFACE');
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
