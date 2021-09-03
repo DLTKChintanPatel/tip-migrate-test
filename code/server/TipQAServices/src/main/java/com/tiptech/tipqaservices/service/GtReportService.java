@@ -1,4 +1,4 @@
-// LINT_TAG 3CAA83C5E4B7E65C53C1C259E46404BD07A6A1663627713BE1F6FA175B474FE0
+// LINT_TAG 7320227A8BE57EA299DE19155A014ECED70E74757CAA8E77543FDD9CE2BBCF93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -644,10 +644,8 @@ public class GtReportService {
             }
             parameters.put("calDueDate", csv.getCalDueDate());
 
-            JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(new ArrayList<>());
-
             long start = System.currentTimeMillis();
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
             System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
             printList.add(jasperPrint);
         }
