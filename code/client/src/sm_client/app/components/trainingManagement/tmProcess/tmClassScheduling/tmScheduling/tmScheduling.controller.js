@@ -1,4 +1,4 @@
-// LINT_TAG ADB294E72DB0F74D7C021227877632443F41C234E3351B47E5E1F5D9F91078C4
+// LINT_TAG 7FD72505514075E94C827548325048E76EF54B0BF9D5ECFF75E3128CF610443
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -258,14 +258,6 @@ class TmSchedulingController extends TmClassSchedulingController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
 
-            if ( e.dataField == "personnelId" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    e.row.data.personnelId = args.value;
-                    self.domain.recordEdited = true;
-                    self.domain.saveDataDisable = false;
-                };
-            }
-
             if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'personnelId' ) {
                     e.editorElement.addClass( "uppercase" );
@@ -273,9 +265,8 @@ class TmSchedulingController extends TmClassSchedulingController {
             }
 
             e.editorOptions.disabled = e.parentType == "dataRow" && e.dataField == "reasonForAbsence" && e.row.data.attendance != "A";
-
-            e.editorOptions.onValueChanged = function ( args ) {
-                if ( e.parentType == 'dataRow' ) {
+            if (e.parentType == 'dataRow') {
+                e.editorOptions.onValueChanged = function ( args ) {
                     $log.info('onValueChanged', args);
                     if (e.dataField == "personnelId") {
                         e.row.data.personnelId = args.value;
@@ -302,8 +293,8 @@ class TmSchedulingController extends TmClassSchedulingController {
                     }
                     self.domain.recordEdited = true;
                     self.domain.saveDataDisable = false;
-                }
-            };
+                };
+            }
         };
 
         let superOnRowScroll = gridConfig.onRowScroll;

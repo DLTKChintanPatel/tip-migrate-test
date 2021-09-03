@@ -1,4 +1,4 @@
-// LINT_TAG 8FC099D2137E4A77C0B25A0578AE99F18CAB40E2938A375879B65072D0F40CFC
+// LINT_TAG F8714F598350F9C77DC22E8B35D1F0A6E4D0732DCBEC3AC83E22D42F5533C1EF
 
 'use strict';
 
@@ -9,31 +9,6 @@ class rskListService {
 
     getSummaryPartListGridColumns ( lang, self, $compile ) {
         return [
-            {
-                "alignment": 'center',
-                "dataField": 'rsknumber',
-                "dataType":  'string',
-                "caption":   lang.RSK_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'rskStatus',
-                "dataType":  'string',
-                "caption":   lang.RSK_STATUS
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'rskSummary',
-                "dataType":  'string',
-                "caption":   lang.SUMMARY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'rskDateCreat',
-                "dataType":  'datetime',
-                "format":    "MM/dd/yyyy hh:mm:ss a",
-                "caption":   lang.DATE_CREATED
-            },
             {
                 "alignment": 'center',
                 "dataField": 'alternate',
@@ -102,6 +77,13 @@ class rskListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'rskDateCreat',
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "caption":   lang.DATE_CREATED
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'nextEscDate',
                 "dataType":  'datetime',
                 "format":    "MM/dd/yyyy hh:mm:ss a",
@@ -113,6 +95,20 @@ class rskListService {
                 "dataType":  'datetime',
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rskExtension',
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "caption":   lang.DATE_EXTENDED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dueDate',
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "caption":   lang.DATE_DUE
             },
             {
                 "alignment": 'center',
@@ -134,9 +130,27 @@ class rskListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'rskOwner',
+                "dataType":  'string',
+                "caption":   lang.RSK_OWNER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rsknumber',
+                "dataType":  'string',
+                "caption":   lang.RSK_NUMBER
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'rskRev',
                 "dataType":  'number',
                 "caption":   lang.RSK_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rskStatus',
+                "dataType":  'string',
+                "caption":   lang.RSK_STATUS
             },
             {
                 "alignment": 'center',
@@ -272,21 +286,15 @@ class rskListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'scheduleStatus',
-                "dataType":  'string',
-                "caption":   lang.SCHEDULE_STATUS,
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.scheduleStatus) {
-                //         container.addClass(self.setBackgroundColorForScheduleStatus(options.data.scheduleStatus));
-                //         container.append(options.data.scheduleStatus);
-                //     }
-                // }
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'siteCode',
                 "dataType":  'string',
                 "caption":   lang.SITE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rskSummary',
+                "dataType":  'string',
+                "caption":   lang.SUMMARY
             },
             {
                 "alignment": 'center',
@@ -348,21 +356,20 @@ class rskListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'causes',
+                "dataField": 'caStatus',
                 "dataType":  'string',
-                "caption":   lang.CAUSES
+                "caption":   lang.CA_STATUS
             },
             {
                 "alignment": 'center',
-                "dataField": 'klass',
+                "dataField": 'completedBy',
                 "dataType":  'string',
-                "caption":   lang.KLASS
+                "caption":   lang.COMPLETED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
                 "dataType":  'datetime',
-                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_COMPLETED
             },
             {
@@ -381,45 +388,15 @@ class rskListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'detection',
-                "dataType":  'number',
-                "caption":   lang.DETECTION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'detectionControl',
-                "dataType":  'string',
-                "caption":   lang.DETECTION_CONTROL
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'effects',
-                "dataType":  'string',
-                "caption":   lang.EFFECTS
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'failureMode',
-                "dataType":  'string',
-                "caption":   lang.FAILURE_MODE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'functions',
-                "dataType":  'string',
-                "caption":   lang.FUNCTIONS
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'item',
-                "dataType":  'string',
-                "caption":   lang.ITEM
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'taskLastEscLoginid',
                 "dataType":  'string',
                 "caption":   lang.LAST_TASK_ESCALATION_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'likelihood',
+                "dataType":  'string',
+                "caption":   lang.LIKELIHOOD
             },
             {
                 "alignment": 'center',
@@ -429,70 +406,82 @@ class rskListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'occurrence',
-                "dataType":  'number',
-                "caption":   lang.OCCURRENCE
+                "dataField": 'taskOwner',
+                "dataType":  'string',
+                "caption":   lang.TASK_OWNER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ptAreasOfImp',
+                "dataType":  'string',
+                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'reEvalLikelihood',
+                "dataType":  'string',
+                "caption":   lang.RE_EVAL_LIKELIHOOD
             },
             {
                 "alignment":    'center',
-                "dataField":    'rpn',
-                "dataType":     'number',
-                "caption":      lang.ORIGINAL_RPN,
+                "dataField":    'reEvalRiskImpact',
+                "dataType":     'string',
+                "caption":      lang.RE_EVAL_RISK_IMPACT,
                 "cellTemplate": (container, options) => {
-                    if (options.data.rpn) {
-                        container.css('background-color', self.getRpnColor(options.data, options.data.rpn));
-                        container.append(options.data.rpn);
+                    if (options.data.reEvalRiskRatio) {
+                        container.css('background-color', self.getRiskRatioColor(options.data, options.data.reEvalRiskRatio));
+                        container.append(options.data.reEvalRiskImpact);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'reEvalRiskRatio',
+                "dataType":     'number',
+                "caption":      lang.RE_EVAL_RISK_RATIO,
+                "cellTemplate": (container, options) => {
+                    if (options.data.reEvalRiskRatio) {
+                        container.css('background-color', self.getRiskRatioColor(options.data, options.data.reEvalRiskRatio));
+                        container.append(options.data.reEvalRiskRatio);
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'risk',
+                "dataType":  'string',
+                "caption":   lang.RISK
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'riskImpact',
+                "dataType":     'string',
+                "caption":      lang.RISK_IMPACT,
+                "cellTemplate": (container, options) => {
+                    if (options.data.riskRatio) {
+                        container.css('background-color', self.getRiskRatioColor(options.data, options.data.riskRatio));
+                        container.append(options.data.riskImpact);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'riskRatio',
+                "dataType":     'number',
+                "caption":      lang.RE_EVAL_RISK_RATIO,
+                "cellTemplate": (container, options) => {
+                    if (options.data.riskRatio) {
+                        container.css('background-color', self.getRiskRatioColor(options.data, options.data.riskRatio));
+                        container.append(options.data.riskRatio);
                     }
                 }
             },
             {
                 "alignment": 'center',
                 "dataType":  'string',
-                "dataField": 'preventionControl',
-                "caption":   lang.PREVENTION_CONTROL
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'reEvalDetection',
-                "dataType":  'number',
-                "caption":   lang.RE_EVAL_DETECTION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'reEvalOccurrence',
-                "dataType":  'number',
-                "caption":   lang.RE_EVAL_OCCURRENCE
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'reEvalRpn',
-                "dataType":     'number',
-                "caption":      lang.RE_EVAL_PRN,
-                "cellTemplate": (container, options) => {
-                    if (options.data.reEvalRpn) {
-                        container.css('background-color', self.getRpnColor(options.data, options.data.reEvalRpn));
-                        container.append(options.data.reEvalRpn);
-                    }
-                }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'reEvalSeverity',
-                "dataType":  'number',
-                "caption":   lang.RE_EVAL_SEVERITY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'requirements',
-                "dataType":  'string',
-                "caption":   lang.REQUIREMENTS
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'severity',
-                "dataType":  'number',
                 "caption":   lang.SEVERITY
-            }
+            },
         ];
     }
 
