@@ -1,4 +1,4 @@
-// LINT_TAG 662A86310FA3B89DDF259B868F1589C7932DAF119A72704954547193195ECB7C
+// LINT_TAG A6ED1EB346B368CB6BDDBE1B444880228956C9D91F310C6296A2F5FCB5F8F0C1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
@@ -62,7 +62,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PERSONNEL_ACTIVE_DIRECTORY");
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
-            Date hostLastImportDate = dateUtils.getCurrentDBDate();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
             LdapTemplate activeDirectoryContext = createActiveDirectoryContext(hostToQAOptions.activeDirectoryConfigurationObj, logDTO);
             if(isNull(activeDirectoryContext)) {
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -84,8 +84,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
             response = false;
             logExceptionForAgent(ex, "InterfaceActiveDirectoryToTipQaService.integrateActiveDirectoryIntoPersonnelAgent", logDTO);
         } finally {
-            agentLog.pushAgentLog(logDTO.getLogs(), true);
-            agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Integration of Active Directory into Personnel Agent");
+            completeAgentLogForAgent("Integration of Active Directory into Personnel Agent is ", logDTO);
         }
         return response;
     }
@@ -245,7 +244,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
 
     private void populateDefaultValuesForPersonnel(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo) {
         if(isNullorEmpty(stgPersonnel.getTmAcRecord())) {
-            stgPersonnel.setTmAcRecord("T");
+            stgPersonnel.setTmAcRecord("B");
         }
         if(isNullorEmpty(stgPersonnel.getValidDl())) {
             stgPersonnel.setValidDl("F");

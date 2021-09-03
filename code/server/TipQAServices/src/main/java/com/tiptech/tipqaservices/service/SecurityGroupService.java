@@ -1,4 +1,4 @@
-// LINT_TAG D428283692D5B32D5E1D8E6DF153B2D2B2CA0872353F3DD4FE2D500F18AD2804
+// LINT_TAG 373C50F1780FEC48A5CD6B0D7B51830A1D7594CEC554BF1BE1464B614CFB17B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -337,7 +337,7 @@ public class SecurityGroupService {
         securityDao.saveOrUpdate(dmPwadmin);
         securityDao.saveOrUpdate(apqPwadmin);
         securityDao.saveOrUpdate(fmePwadmin);
-        //securityDao.saveOrUpdate(rskPwadmin); ALW_OVERRIDE_CA_REQ is causing error
+        securityDao.saveOrUpdate(rskPwadmin);
     }
     
     public ObjectListResponseDTO getAllActiveTypeList(GetActiveTypeListRequestDTO request) throws ClassNotFoundException {

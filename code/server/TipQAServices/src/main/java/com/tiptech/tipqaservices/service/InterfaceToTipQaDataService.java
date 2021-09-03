@@ -1,4 +1,4 @@
-// LINT_TAG C778433A770669E3CC635F54F1B9468A629033655A496E7B0CF309226D52F927
+// LINT_TAG C383F502EEEE53118F0F63D1DA9C1A052A62EA7040556160D365976D2E205CAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7176,6 +7176,12 @@ public class InterfaceToTipQaDataService {
         return loginId;
     }
 
+    public Boolean isIntegratingActiveDirectory (AgentInfoDTO agentInfo) {
+        return EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                && "Personnel".equals(agentInfo.getAgentType())
+                && "T".equals(agentInfo.getInterfaceOptions().hostToQAOptions.intWithActiveDirectory);
+    }
+
     public Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -7201,12 +7207,13 @@ public class InterfaceToTipQaDataService {
                             "Updating TM Personnel record: " + stgPersonnel.getPersonnelId(), logs);
                     //TM Personnel UPDATE Begins
                     TmPersonnel tmPersonnel = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) || isIntegratingActiveDirectory(agentInfo)) {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     } else {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
                                 stgPersonnel.getPersonnelId());
                     }
+
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
                     String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
@@ -7228,7 +7235,7 @@ public class InterfaceToTipQaDataService {
                     try {
                         savePersonnelOrAcids = insertOrUpdateTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId,
                                 newRecord, logs);
-                        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && "T".equals(agentInfo.getInterfaceOptions().hostToQAOptions.intWithActiveDirectory)) {
+                        if(isIntegratingActiveDirectory(agentInfo)) {
                             saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs);
                         }
                         TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
@@ -7344,7 +7351,7 @@ public class InterfaceToTipQaDataService {
                             insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(),
                                     EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
 
-                            if(!("B".equals(stgPersonnel.getTmAcRecord())) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && "T".equals(agentInfo.getInterfaceOptions().hostToQAOptions.intWithActiveDirectory)) {
+                            if(!("B".equals(stgPersonnel.getTmAcRecord())) && isIntegratingActiveDirectory(agentInfo)) {
                                 saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs);
                             }
                             /*Inserting into AcIdsAudit*/
