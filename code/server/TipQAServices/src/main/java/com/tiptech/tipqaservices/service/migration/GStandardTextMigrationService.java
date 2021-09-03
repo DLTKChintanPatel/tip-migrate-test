@@ -136,7 +136,7 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgStandardTextList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GStandardText> existingStandardTextMap = getExistingStandardTextMap(resultantMigrationDTO.getgStandardTextList(), businessUnitList);
             for (GStandardText gStandardText : resultantMigrationDTO.getgStandardTextList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStandardTextMap.get(gStandardText.getShortDesc()) != null, importTracker);

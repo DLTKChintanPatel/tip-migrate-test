@@ -883,7 +883,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     try {
                         changeRecord = changeRecordListOperation.get(0);
                         changeRecord.setApprovalStatus("APPROVED");
-                        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
                         session.merge(changeRecord);
@@ -898,7 +898,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     try {
                         changeRecord = changeRecordListSpecInst.get(0);
                         changeRecord.setApprovalStatus("APPROVED");
-                        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
                         session.merge(changeRecord);
@@ -913,7 +913,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     try {
                         changeRecord = changeRecordListRouting.get(0);
                         changeRecord.setApprovalStatus("APPROVED");
-                        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         changeRecord.setWhoModified(whoModified);
                         changeRecord.setChanged("T");
                         session.merge(changeRecord);
@@ -1149,7 +1149,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             long auditRivision = gManufacturingPlan.getAuditRevision();
             try {
                 gManufacturingPlan.setPlanApprovalStatus("WAITING");
-                gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
+                gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
                 gManufacturingPlan.setWhoModified(loginId);            
                 gManufacturingPlan.setAuditRevision(auditRivision + 1);
                 GManufacturingPlanAudit hist = new GManufacturingPlanAudit();
@@ -1189,7 +1189,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         try {
             gWorkOrders.setPlanApprovalStatus("WAITING");
-            gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+            gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
             gWorkOrders.setWhoModifiedRouting(loginId);
             gWorkOrders.setRouteRev(routeRev + 1);
             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
@@ -1223,7 +1223,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         long routeRev = gWorkOrders.getRouteRev();
 
         gWorkOrders.setPlanApprovalStatus("NEW");
-        gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+        gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         gWorkOrders.setWhoModifiedRouting(loginId);
         gWorkOrders.setRouteRev(routeRev + 1);
         gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1L);
@@ -1259,7 +1259,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
 //                if(changeRecordList != null && changeRecordList.size() > 0) {
 //                    changeRecord = changeRecordList.get(0);
 //                    changeRecord.setApprovalStatus("NEW");
-//                    changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+//                    changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
 //                    changeRecord.setWhoModified(loginId);
 //                    changeRecord.setChanged("T");
 //                    session.update(changeRecord);
@@ -1290,7 +1290,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
 //                    if(changeRecordList != null && changeRecordList.size() > 0) {
 //                        changeRecord = changeRecordList.get(0);
 //                        changeRecord.setApprovalStatus("NEW");
-//                        changeRecord.setDateModified(dateUtils.getCurrentDBDate());
+//                        changeRecord.setDateModified(dateUtils.getCurrentUTCDate());
 //                        changeRecord.setWhoModified(loginId);
 //                        changeRecord.setChanged("T");
 //                        session.update(changeRecord);
@@ -1363,7 +1363,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             //ext
            try{
             gOperation.setPlanApprovalStatus("WAITING");
-            gOperation.setDateModified(dateUtils.getCurrentDBDate());
+            gOperation.setDateModified(dateUtils.getCurrentUTCDate());
             gOperation.setWhoModified(loginId);            
             gOperation.setRevision(rivision + 1);
             GOperationExt ext = new GOperationExt();
@@ -1406,7 +1406,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             //ext
             try {
                 gOperation.setPlanApprovalStatus("NEW");
-                gOperation.setDateModified(dateUtils.getCurrentDBDate());
+                gOperation.setDateModified(dateUtils.getCurrentUTCDate());
                 gOperation.setWhoModified(loginId);
                 gOperation.setRevision(revision + 1);
                 GOperationExt ext = new GOperationExt();
@@ -1458,7 +1458,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             session.update(snSpecInstructionRecord);
             newInstruction.setSnSpecInstructionsPk(0);
             newInstruction.setPlanApprovalStatus("WAITING");
-            newInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            newInstruction.setDateModified(dateUtils.getCurrentUTCDate());
             newInstruction.setWhoModified(loginId);            
             newInstruction.setSpecInstRev(rivision + 1);
             newInstruction.setRStatus("A");
@@ -1505,7 +1505,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     session.update(snSpecInstructionRecord);
                     newInstruction.setSnSpecInstructionsPk(0);
                     newInstruction.setPlanApprovalStatus("NEW");
-                    newInstruction.setDateModified(dateUtils.getCurrentDBDate());
+                    newInstruction.setDateModified(dateUtils.getCurrentUTCDate());
                     newInstruction.setWhoModified(loginId);
                     newInstruction.setSpecInstRev(revision + 1);
                     newInstruction.setRStatus("A");
@@ -1592,7 +1592,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         GRouteCode gRouteCodeRecord = querySingle(session, GRouteCode.class, conditions);
       
             gRouteCodeRecord.setPlanApprovalStatus("WAITING");
-            gRouteCodeRecord.setDateModified(dateUtils.getCurrentDBDate());
+            gRouteCodeRecord.setDateModified(dateUtils.getCurrentUTCDate());
             gRouteCodeRecord.setWhoModified(loginId);            
             session.saveOrUpdate(gRouteCodeRecord);
             response = querySingle(session, GRouteCode.class, conditions);
@@ -1614,7 +1614,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         if(!isNull(gRouteCodeRecord)) {
             gRouteCodeRecord.setPlanApprovalStatus("NEW");
-            gRouteCodeRecord.setDateModified(dateUtils.getCurrentDBDate());
+            gRouteCodeRecord.setDateModified(dateUtils.getCurrentUTCDate());
             gRouteCodeRecord.setWhoModified(loginId);
             session.saveOrUpdate(gRouteCodeRecord);
             response = querySingle(session, GRouteCode.class, conditions);
@@ -1947,7 +1947,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     public void updateChildWorkOrdersApprovalStatus(Session session, String workOrder, String approvalStatus, String planApprovalType, String businessUnit, String loginId) {
 
         List<GWorkOrders> workOrderList = workOrderDAO.getChildWorkOrders(session, workOrder, businessUnit);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         for (GWorkOrders childWO : workOrderList) {
             childWO.setDateModifiedRouting(now);
             childWO.setWhoModifiedRouting(loginId);

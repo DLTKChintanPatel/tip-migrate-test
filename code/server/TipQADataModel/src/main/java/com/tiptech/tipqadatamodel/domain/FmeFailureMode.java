@@ -1,11 +1,11 @@
-// LINT_TAG 651BEAF084F6DD098CAE79D157A9C8724EC9E695F83DF24C8C394D60180798C2
+// LINT_TAG 4FE08C9160C192F8A2CA6C3ECD6A45025DC50CEDE93009DC763C12B4B30567B5
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,8 +16,8 @@ public class FmeFailureMode extends DomainBase {
     private String RStatus;
     private String businessUnit;
     private String revisedBy;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public FmeFailureMode() {

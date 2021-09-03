@@ -1,11 +1,12 @@
-// LINT_TAG E0E65A492A05EE5D261EBEA176C83473D854DAE2C4969A00D7FE81C4173A70C7
+// LINT_TAG 6568A8E06734C9855798B7C5F6333DFFFC3A5BF6E3096158B75DAD63E002C5D3
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class GPlanningType extends DomainBase{
@@ -16,8 +17,8 @@ public class GPlanningType extends DomainBase{
     private String rStatus;
     private String businessUnit;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
 
     public long getgPlanningTypePk() {

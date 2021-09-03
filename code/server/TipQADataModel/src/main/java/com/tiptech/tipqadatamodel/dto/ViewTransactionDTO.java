@@ -1,15 +1,17 @@
-// LINT_TAG 97D3B0936FF7BFCFA3572342B8BB4ABB49A35AF7049880CABB5E26A27618B446
+// LINT_TAG 90AE5484A7D99B3F0B5EAB324FF2A392EAB2C0A8D9966DFF8BD93EBA2BA6C896
 package com.tiptech.tipqadatamodel.dto;
-
-import java.math.BigDecimal;
-import java.util.Date;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.util.Date;
 
 @Getter
 @Setter
@@ -40,8 +42,8 @@ public class ViewTransactionDTO {
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpirationDate;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateRevised;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)

@@ -63,7 +63,7 @@ public class ApqBackgroundTaskExecutor implements Runnable {
     public void run() {
         logger.log(Level.DEBUG, "ApqBackgroundTaskExecutor Running");
         try {
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             Map<String, Boolean> apqTypeHistMap = new HashMap<>();
             List<ApqRecord> apqRecordList = advProductQualityDAO.getApqRecordsForScheduleStatusUpdate(now);
 

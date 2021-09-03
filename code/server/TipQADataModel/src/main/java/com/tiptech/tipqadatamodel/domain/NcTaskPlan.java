@@ -1,4 +1,4 @@
-// LINT_TAG AB25DC88BD1FF9DED7B3597596F7182D7B2FF95382BA18B6E11F96F4E23E57BC
+// LINT_TAG 1D5DBF93A1896BFD12380301BD45CFD21A7EE421B61D1592C79B6928A189F73F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -39,8 +42,8 @@ public class NcTaskPlan  extends DomainBase {
     private String inspectedBy;
     private long revision;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private Long taskId;
     private Long predecessorId;

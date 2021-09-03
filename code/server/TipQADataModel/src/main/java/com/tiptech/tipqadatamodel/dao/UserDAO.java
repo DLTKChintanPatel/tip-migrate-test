@@ -64,7 +64,7 @@ public class UserDAO extends BaseDAO {
         if (businessUnit == null || loginId == null){
             return null;//Malformed input.
         }
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         Date today = DateUtils.truncate(currentDbDate);
 
         //Build the query string:
@@ -97,7 +97,7 @@ public class UserDAO extends BaseDAO {
         if ( businessUnit == null || loginid == null || module == null ) {
             return null;//Malformed input.
         }
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         
         Date today = DateUtils.truncate(currentDbDate);
         
@@ -143,7 +143,7 @@ public class UserDAO extends BaseDAO {
     }
 
     public Boolean UpdatePassword(String loginid, String password, String passwordSalt, String whoModified, String chgPwNextLogin) throws SQLException {
-        Date chgDate = dateUtils.getCurrentDBDate();
+        Date chgDate = dateUtils.getCurrentUTCDate();
         boolean result = false;
 
         Session session = sessionFactory.getCurrentSession();
@@ -404,7 +404,7 @@ public class UserDAO extends BaseDAO {
         query.setParameter("planRevision", planRevision);
         
         List<Object[]> queryResult = query.list(); 
-        Date today =  dateUtils.getCurrentDBDate();
+        Date today =  dateUtils.getCurrentUTCDate();
         List<UserSkillLevelAccessInfo> response = new ArrayList<>();
         for(Object[] element : queryResult){
             UserSkillLevelAccessInfo record = new UserSkillLevelAccessInfo(element, today);

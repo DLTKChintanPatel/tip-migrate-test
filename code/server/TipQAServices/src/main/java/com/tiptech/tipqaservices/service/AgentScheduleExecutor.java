@@ -189,13 +189,13 @@ public class AgentScheduleExecutor implements Runnable {
                     continue;
                 }
                 logger.log(Level.DEBUG, "the process Agent for this agent schedule is  : "+processAgent);
-                logger.log(Level.DEBUG, "the current DB date is : "+dateUtils.getCurrentDBDate());
+                logger.log(Level.DEBUG, "the current DB date is : "+dateUtils.getCurrentUTCDate());
 
                 scheduleInfo = AgentUtil.calculateSchedule(
                         agent.getNextStartTime().getTime(),
                         scheduleType,
                         scheduleInterval,
-                        dateUtils.getCurrentDBDate()
+                        dateUtils.getCurrentUTCDate()
                 );
 
                 logger.log(Level.DEBUG, "The scheduleInfo is : "+scheduleInfo);

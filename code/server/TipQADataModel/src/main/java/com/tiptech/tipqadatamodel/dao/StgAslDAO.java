@@ -118,7 +118,7 @@ public class StgAslDAO  {
     }
 
     private void validateAsl(StgAsl stgAsl, long logId,  AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgAsl, logId, agentInfo, currentTime, logs);
         stgAsl.validateAllStringColumns(validationDto);
     }

@@ -1,12 +1,13 @@
-// LINT_TAG 6D4486B2BE5F627991DCC4C8B235B5539D1F0253A871D7A489A73EB57DF23F2F
+// LINT_TAG 5CEF137978687BECE2355B384DC0533DE2F322FB745B47E15FDE1EAB93B04991
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -68,8 +69,8 @@ public class SrSetup  extends DomainBase {
      private String suplStatForCalc;
      private String riDeliveryDate;
      private String winOrScaleDel;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private BigDecimal certCreditAmount;

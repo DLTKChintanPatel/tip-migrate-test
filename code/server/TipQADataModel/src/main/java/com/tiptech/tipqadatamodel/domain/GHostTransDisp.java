@@ -1,9 +1,10 @@
-// LINT_TAG 8C58172CF7A2F5E257DC3106C1270F026A0F76788C13CFBE50C57A8F87A173AF
+// LINT_TAG 4099C7A6DE0110364D063D9D777237026B31A30AC7CD08026115E79AE2EFB877
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.math.BigDecimal;
 import java.util.Date;
 

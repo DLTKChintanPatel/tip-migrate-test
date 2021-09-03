@@ -1,4 +1,4 @@
-// LINT_TAG 13F596197F8383E09C33DC96AA7EC0B0B9966488D2F5BC1564AD6B760B1C18CA
+// LINT_TAG 6A0718EC93BA72EECD1EE9AE5558295EB413B1656A672E2638D815FB579F73CA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,8 +6,9 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -23,8 +24,8 @@ public class RiCommCritHist  extends DomainBase implements RiCommCritIntfc {
      private String critDesc;
      private BigDecimal aql;
      private String measurementReq;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private BigDecimal specMin;
@@ -48,8 +49,8 @@ public class RiCommCritHist  extends DomainBase implements RiCommCritIntfc {
      private long attachmentGrp;
      private String businessUnit;
      private String approvedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private String accountability;

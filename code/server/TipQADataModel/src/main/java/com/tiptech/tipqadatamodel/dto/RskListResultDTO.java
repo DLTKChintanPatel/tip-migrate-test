@@ -1,4 +1,4 @@
-// LINT_TAG F86615B768CB827B75B1C272655AB079C5795B61CF3B77392482149B6E63E18F
+// LINT_TAG 4747CCF5BD679E839F8AA33D01219ED448ED5047AC7BBFAC4CA65AE218E5CB42
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -29,7 +29,6 @@ public class RskListResultDTO extends RskRecord {
     //Rsk Task Plan Fields
     private long rskTaskPlanPk;
     private long tpsn;
-    private String item;
     private String risk;
     private String ptAreasOfImp;
     private String severity;
@@ -38,11 +37,13 @@ public class RskListResultDTO extends RskRecord {
     private Long riskRatio;
     private String caRequired;
     private String canumber;
+    private String caStatus;
     private String action;
     private String reEvalSeverity;
     private String reEvalLikelihood;
     private String reEvalRiskImpact;
     private Long reEvalRiskRatio;
+    private String taskOwner;
     private String taskComplete;
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
@@ -145,7 +146,6 @@ public class RskListResultDTO extends RskRecord {
         index++;
         this.setTpsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
         index++;
-        this.setItem((String) item[index++]);
         this.setRisk((String) item[index++]);
         this.setPtAreasOfImp((String) item[index++]);
         this.setSeverity((String) item[index++]);
@@ -155,6 +155,7 @@ public class RskListResultDTO extends RskRecord {
         index++;
         this.setCaRequired((String) item[index++]);
         this.setCanumber((String) item[index++]);
+        this.setCaStatus((String) item[index++]);
         this.setAction((String) item[index++]);
         this.setReEvalSeverity((String) item[index++]);
         this.setReEvalLikelihood((String) item[index++]);
@@ -169,6 +170,7 @@ public class RskListResultDTO extends RskRecord {
         this.setTaskWhoModified((String) item[index++]);
         this.setTaskDateModified((Date) item[index++]);
         this.setTaskAssignTo((String) item[index++]);
+        this.setTaskOwner((String) item[index++]);
         this.setDateActionDue((Date) item[index++]);
         this.setTaskDateExtended((Date) item[index++]);
         this.setTaskExtendedBy((String) item[index++]);
@@ -275,14 +277,6 @@ public class RskListResultDTO extends RskRecord {
         this.tpsn = tpsn;
     }
 
-    public String getItem() {
-        return item;
-    }
-
-    public void setItem(String item) {
-        this.item = item;
-    }
-
     public String getCaRequired() {
         return caRequired;
     }
@@ -297,6 +291,14 @@ public class RskListResultDTO extends RskRecord {
 
     public void setCanumber(String canumber) {
         this.canumber = canumber;
+    }
+
+    public String getCaStatus() {
+        return caStatus;
+    }
+
+    public void setCaStatus(String caStatus) {
+        this.caStatus = caStatus;
     }
 
     public String getAction() {
@@ -361,6 +363,14 @@ public class RskListResultDTO extends RskRecord {
 
     public void setTaskAssignTo(String taskAssignTo) {
         this.taskAssignTo = taskAssignTo;
+    }
+
+    public String getTaskOwner() {
+        return taskOwner;
+    }
+
+    public void setTaskOwner(String taskOwner) {
+        this.taskOwner = taskOwner;
     }
 
     public Date getDateActionDue() {

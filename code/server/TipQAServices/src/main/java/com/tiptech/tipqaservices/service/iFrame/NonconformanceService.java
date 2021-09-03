@@ -529,7 +529,7 @@ public class NonconformanceService {
         Nonconform nonconformance = constructNonconformRecordFromDTO(aRequest);
 
         if (isNew) {
-            nonconformance.setNcDateCreat(dateUtils.getCurrentDBDate());
+            nonconformance.setNcDateCreat(dateUtils.getCurrentUTCDate());
             nonconformance.setNcInspector(aRequest.getLoginId());
             nonconformance.setOriginatingWorkOrder(aRequest.getWorkOrder());
             nonconformance.setTypeSrClass(aRequest.getNcTypeObject().getTypeSrClass());
@@ -913,7 +913,7 @@ public class NonconformanceService {
         }
 
         aNonconformance.setNcStatus("WCA");
-        aNonconformance.setNcDateCca(dateUtils.getCurrentDBDate());
+        aNonconformance.setNcDateCca(dateUtils.getCurrentUTCDate());
 
         //TODO all other tasks to get to WCA
 
@@ -926,7 +926,7 @@ public class NonconformanceService {
         }
 
         aNonconformance.setNcStatus("WPD");
-        aNonconformance.setNcDatePre(dateUtils.getCurrentDBDate());
+        aNonconformance.setNcDatePre(dateUtils.getCurrentUTCDate());
 
         //TODO all other tasks to get to WPD
 
@@ -1173,7 +1173,7 @@ public class NonconformanceService {
 
         nonconformance.setNcSerials(booleanToSimpleString(aRequest.isSeralized()));
 
-        nonconformance.setDateModified(dateUtils.getCurrentDBDate());
+        nonconformance.setDateModified(dateUtils.getCurrentUTCDate());
         nonconformance.setStepOrder(Long.valueOf(aRequest.getStepOrder()));  //String to long.
         nonconformance.setStepOrderSub(Long.valueOf(aRequest.getStepOrderSub()));
 
@@ -1510,7 +1510,7 @@ public class NonconformanceService {
                 continue;
             }
 
-            ncline.setNdate(dateUtils.getCurrentDBDate());
+            ncline.setNdate(dateUtils.getCurrentUTCDate());
             String ncDescription = isNullorEmpty(dto.getDescription())? "" : covertHTMLToRTF(dto.getDescription());
             if (isNew) {
                 ncline.setRevision(1);
@@ -1985,7 +1985,7 @@ public class NonconformanceService {
         }
 
         if (escDelay > 0) {
-            Date escDate = dateUtils.getCurrentDBDate();
+            Date escDate = dateUtils.getCurrentUTCDate();
             Date tempEscDate = nextDateInRange.getNextDateInRange(escDate, escDelay, nonconform.getBusinessUnit());
             if (tempEscDate.compareTo(escDate) == 0) {
                 escDate = dateUtils.addDay(escDate, escDelay);
@@ -2113,7 +2113,7 @@ public class NonconformanceService {
                     newNcLineCls.setLineNumber(ncLineDisposition.getLineNumber());
                     newNcLineCls.setPhysicalQty(BigDecimal.ZERO);
                     newNcLineCls.setNcLetterOrd((long) NCUtils.convertNcLetterToInt(newNcLineCls.getNcLetter()));
-                    newNcLineCls.setNdate(dateUtils.getCurrentDBDate());
+                    newNcLineCls.setNdate(dateUtils.getCurrentUTCDate());
                     newNcLineCls.setIsTextRevised("F");
                     newNcLineCls.setIsPopupRevised("F");
                     newNcLineCls.setBusinessUnit(businessUnit);

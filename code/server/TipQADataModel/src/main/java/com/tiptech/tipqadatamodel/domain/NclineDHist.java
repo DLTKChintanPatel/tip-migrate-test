@@ -1,12 +1,13 @@
-// LINT_TAG 2AEA5CC4ED7A8D3CBBF6D6448513914E43E54ABC09151EBE98BBAB95AB53295B
+// LINT_TAG 6FD3D158D3C49929A319C1A03ADDA19B05DC3722219001BFBE027722662C1A27
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -26,8 +27,8 @@ public class NclineDHist  extends DomainBase {
      private BigDecimal lineQty;
      private Long dispMtsn;
      private String dresp;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date ndate;
      private String dispPn;
      private String dispPnSn;

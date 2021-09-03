@@ -306,7 +306,7 @@
 				<textElement textAlignment="Center">
 					<font fontName="Times New Roman"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{fmePn}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{rpn}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="651" y="2" width="108" height="13" uuid="3dee187b-f646-49c6-a492-9215a233aeb8">

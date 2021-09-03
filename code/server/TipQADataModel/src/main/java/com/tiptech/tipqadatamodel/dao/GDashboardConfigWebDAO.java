@@ -66,7 +66,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         userQuery.setrStatus("A");
         userQuery.setAlarmHigh(new Long(request.getHighAlarm()));
         userQuery.setAlarmLow(new Long(request.getLowAlarm()));
-        userQuery.setDateModified(dateUtils.getCurrentDBDate());
+        userQuery.setDateModified(dateUtils.getCurrentUTCDate());
         userQuery.setDescription("");
         userQuery.setDrilldownTable("");
         userQuery.setQuery(Hibernate.getLobCreator(session).createClob(request.getSqlQuery()));
@@ -225,7 +225,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setScheduleType(query.getScheduleType());
         gDashboardConfigWeb.setDescription(query.getDescription());
         gDashboardConfigWeb.setrStatus("A");
-        gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
+        gDashboardConfigWeb.setDateModified(utilDAO.getCurrentUTCDate());
         gDashboardConfigWeb.setWhoModified(loginId);
         gDashboardConfigWeb.setIsDefined(query.getIsDefined());
         gDashboardConfigWeb.setDrilldownTable(query.getDrillDownTable());
@@ -287,7 +287,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setScheduleType(query.getScheduleType());
         gDashboardConfigWeb.setDescription(query.getDescription());
         gDashboardConfigWeb.setWhoModified(loginId);
-        gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
+        gDashboardConfigWeb.setDateModified(utilDAO.getCurrentUTCDate());
         gDashboardConfigWeb.setDrilldownTable(query.getDrillDownTable());
         gDashboardConfigWeb.setHighAlertNotiTemplatePk(query.getHighAlertNotiTemplatePk());
         gDashboardConfigWeb.setLowAlertNotiTemplatePk(query.getLowAlertNotiTemplatePk());
@@ -361,7 +361,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     public List<GDashboardConfigWeb> getScheduledJobs() {
         Session session = sessionFactory.getCurrentSession();
         try {
-            Date curDate = utilDAO.getDBCurrentDate(session);
+            Date curDate = utilDAO.getCurrentUTCDate();
             LOGGER.info("Getting jobs scheduled later than.. " + curDate);
             Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
                                 .add(Restrictions.or(Restrictions.lt("nextStartTime", curDate), Restrictions.isNull("nextStartTime"))) ///TODO BADRI

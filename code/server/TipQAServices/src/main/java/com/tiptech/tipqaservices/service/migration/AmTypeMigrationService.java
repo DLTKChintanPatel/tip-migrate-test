@@ -154,7 +154,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getAmTypeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<AmTypeMigrationDTO> typeList = resultantMigrationDTO.getAmTypeList();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             List<String> types = typeList.stream().map(AmTypeMigrationDTO::getAmType).map(AmType::getAuditTypeCode).collect(Collectors.toList());

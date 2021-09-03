@@ -1,4 +1,4 @@
-// LINT_TAG 5F403D3B17C0EC17F5FA5CB294EA7B804072265FB1C06FF7337338A7572573DE
+// LINT_TAG EF90308B8F7B5593C8D3F449574AFF551462AD6BB66FB52910724BA036988629
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,15 +10,10 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumStatusAuditExt;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatusAudit;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -31,6 +26,11 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
 
 /**
  * @author Dhaivat
@@ -219,7 +219,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public List<TipQaAslOut> getTipQAASLRecords(String businessUnit, String hostOrganization, String mrpType) {
+    public List<TipQaAslOut> getTipQAASLRecords(String businessUnit, String hostOrganization, String mrpType, String interfaceTimeZoneId) {
         List<String> hostOrganizationList = new ArrayList<>();
         if(hostOrganization != null) {
             hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
@@ -247,6 +247,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         List<Object[]> queryResultList = query.list();
 
         queryResultList.stream().map((item) -> new TipQaAslOut(item)).forEachOrdered((record) -> {
+            record.setHostTransDate(dateUtils.convertTimeZone(record.getHostTransDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
             response.add(record);
         });
 

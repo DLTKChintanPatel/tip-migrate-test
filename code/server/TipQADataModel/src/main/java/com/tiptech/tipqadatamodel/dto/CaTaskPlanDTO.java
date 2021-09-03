@@ -1,4 +1,4 @@
-// LINT_TAG 414945F60C87967619C76728A980961F28A10A9D1C7A84184A92CD3A8B7BBCBB
+// LINT_TAG 5586A87EB6D9F75E44D746FBC929188A8E21FC8384F5502616EEEDCEFC58CD59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -41,8 +44,8 @@ public class CaTaskPlanDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateExtended;
     private String extendedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateVerified;
     private String verifiedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -51,8 +54,8 @@ public class CaTaskPlanDTO {
     private String lastEscLoginid;
     private long revision;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private Long taskId;
     private Long predecessorId;

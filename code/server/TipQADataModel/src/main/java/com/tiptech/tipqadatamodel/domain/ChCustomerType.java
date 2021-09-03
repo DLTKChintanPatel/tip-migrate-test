@@ -1,12 +1,12 @@
-// LINT_TAG D5ABC1DE279D9E8C028C7DFF16641D9224D93ED9F940B981ADE91B747C94217D
+// LINT_TAG D8814760CC7C774068063411AA0702B5DD768C43A50AAD2A2DD603CED49054B3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -22,8 +22,8 @@ public class ChCustomerType  extends DomainBase {
      private String customerTypeDesc;
      private String RStatus;
      private String revisedBy;
-     @JsonSerialize(using= JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
 
 

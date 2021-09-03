@@ -24,11 +24,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" evaluationTime="Auto" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" evaluationTime="Auto" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="227" y="0" width="328" height="20" isPrintWhenDetailOverflows="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c">
 					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} != "barcode")]]></printWhenExpression>
 				</reportElement>
-				<textElement>
+				<textElement markup="html">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldValue}]]></textFieldExpression>
@@ -48,7 +48,7 @@
 			</staticText>
 			<textField textAdjust="StretchHeight">
 				<reportElement positionType="Float" x="0" y="15" width="555" height="15" uuid="af2ace13-0d08-423f-9e0c-caddc4befe82"/>
-				<textFieldExpression><![CDATA[ (String.join(", ", $F{attachmentNames}).length() > 280 ? String.join(", ", $F{attachmentNames}).substring(0, 280) + "...." : String.join(", ", $F{attachmentNames}))]]></textFieldExpression>
+				<textFieldExpression><![CDATA[(String.join(", ", $F{attachmentNames}).length() > 280 ? String.join(", ", $F{attachmentNames}).substring(0, 280) + "...." : String.join(", ", $F{attachmentNames}))]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

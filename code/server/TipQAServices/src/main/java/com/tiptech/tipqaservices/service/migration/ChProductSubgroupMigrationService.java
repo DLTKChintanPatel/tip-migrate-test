@@ -67,7 +67,7 @@ public class ChProductSubgroupMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChProductSubgroupList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, ChProductSubgroup> existingChProductSubgroup = getExistingProductSubgroupMap(resultantMigrationDTO.getChProductSubgroupList(), businessUnitList);
             for (ChProductSubgroup productSubgroup : resultantMigrationDTO.getChProductSubgroupList()) {

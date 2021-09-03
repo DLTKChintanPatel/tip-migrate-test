@@ -1,7 +1,12 @@
-// LINT_TAG B4B0E56DB3A6B6C48E8ADC5E0B2F211E35B7CD8F957285F3D3DA61FC76EC609B
+// LINT_TAG 5E6F17038A70DA218B9FF6A12251D2263BE6CD7F565D9C92625AB6B303049153
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -23,6 +28,8 @@ public class GtNumResult  extends DomainBase {
      private String attribute;
      private String measurementType;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String actionCode;
      private String findingCode;

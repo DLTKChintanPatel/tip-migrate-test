@@ -70,7 +70,7 @@ public class GTaskService {
         List<GTaskPlanDTO> gTaskPlans = request.getGTaskPlans();
 
         if(gTaskPlans != null && !gTaskPlans.isEmpty()) {
-            Date currentDBDate = dateUtils.getCurrentDBDate();
+            Date currentDBDate = dateUtils.getCurrentUTCDate();
 
             for (GTaskPlanDTO gTaskPlanDTO : gTaskPlans) {
                 if(gTaskPlanDTO.getDateVerified() == null && gTaskPlanDTO.getVerifiedBy() == null) {
@@ -164,7 +164,7 @@ public class GTaskService {
                 }
                 if (canSave) {
                     gTaskPlan.setWhoModified(request.getLoginId());
-                    gTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
+                    gTaskPlan.setDateModified(dateUtils.getCurrentUTCDate());
                     gTaskDAO.saveGTaskPlan(gTaskPlan);
                 }
                 BeanUtils.copyProperties(gTaskPlan, gTaskPlanDTO);
@@ -201,7 +201,7 @@ public class GTaskService {
 //                baseDate = gTaskPlan.getDateActionDue();
 //            }
 //            else{
-//                baseDate = dateUtils.getCurrentDBDate();
+//                baseDate = dateUtils.getCurrentUTCDate();
 //            }
 //            if(!isNull(baseDate)){
 //                gTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(baseDate, gTypeHist.getTaskEscNotify(), businessUnit));
@@ -227,7 +227,7 @@ public class GTaskService {
 //                    if (nonconformanceService.isPventClsWOpenCaOk(ncRecord, gTypeHist) && nonconformanceService.isPhysicalAccountabilityOk(ncRecord, gTypeHist)) {
 //                            nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
 //                        gRecord.setGStatus("CLS");
-//                        gRecord.setGDateCls(dateUtils.getCurrentDBDate());
+//                        gRecord.setGDateCls(dateUtils.getCurrentUTCDate());
 //                        gResponse = nonconformanceService.updateG(ncRecord, null, false);                        
 //                    }
 //// rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
@@ -235,7 +235,7 @@ public class GTaskService {
 ////                }else{
 ////                        nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
 ////                        gRecord.setGStatus("CLS");
-////                        gRecord.setGDateCls(dateUtils.getCurrentDBDate());
+////                        gRecord.setGDateCls(dateUtils.getCurrentUTCDate());
 ////                        gResponse = nonconformanceService.updateG(ncRecord, null, false);
 ////                    }
 //                }
@@ -287,7 +287,7 @@ public class GTaskService {
         // Change in complete status cases
 //        if(gTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("B")){
 //            if(gTaskPlanDTO.getTaskComplete().equals("T") && (isNew || gTaskPlanOrig.getTaskComplete().equals("F") )){
-//                gTaskPlanDTO.setDateCompleted(dateUtils.getCurrentDBDate());
+//                gTaskPlanDTO.setDateCompleted(dateUtils.getCurrentUTCDate());
 //                gTaskPlanDTO.setCompletedBy(request.getLoginId());
 //            }
 //            else if(gTaskPlanDTO.getTaskComplete().equals("F") && (isNew || gTaskPlanOrig.getTaskComplete().equals("T") )){
@@ -298,7 +298,7 @@ public class GTaskService {
 ////                gTaskPlanDTO.setDateCompleted(null);
 //            }
 //            if(gTaskPlanDTO.getInspectComplete().equals("T") && (isNew || gTaskPlanOrig.getInspectComplete().equals("F") )){
-//                gTaskPlanDTO.setDateInspected(dateUtils.getCurrentDBDate());
+//                gTaskPlanDTO.setDateInspected(dateUtils.getCurrentUTCDate());
 //                gTaskPlanDTO.setInspectedBy(request.getLoginId());
 //            }else if(gTaskPlanDTO.getInspectComplete().equals("F") && (isNew || gTaskPlanOrig.getInspectComplete().equals("T"))){
 //                gTaskPlanDTO.setInspectedBy("");
@@ -314,7 +314,7 @@ public class GTaskService {
 //            }
 //        }else if(gTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("T") ){
 //            if(gTaskPlanDTO.getTaskComplete().equals("T") && (isNew || gTaskPlanOrig.getTaskComplete().equals("F"))){
-//                gTaskPlanDTO.setDateCompleted(dateUtils.getCurrentDBDate());
+//                gTaskPlanDTO.setDateCompleted(dateUtils.getCurrentUTCDate());
 //                gTaskPlanDTO.setCompletedBy(request.getLoginId());
 //                gTaskPlanDTO.setLastEscLoginid("");
 //                gTaskPlanDTO.setNextEscDate(null);
@@ -325,7 +325,7 @@ public class GTaskService {
 //        }
 //        else if(gTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("I")){
 //            if(gTaskPlanDTO.getInspectComplete().equals("T") && (isNew || gTaskPlanOrig.getInspectComplete().equals("F"))){
-//                gTaskPlanDTO.setDateInspected(dateUtils.getCurrentDBDate());
+//                gTaskPlanDTO.setDateInspected(dateUtils.getCurrentUTCDate());
 //                gTaskPlanDTO.setInspectedBy(request.getLoginId());
 //                gTaskPlanDTO.setLastEscLoginid("");
 //                gTaskPlanDTO.setNextEscDate(null);

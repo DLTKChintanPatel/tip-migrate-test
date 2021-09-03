@@ -1,4 +1,4 @@
-// LINT_TAG E9CFE815669728F5C9EB8F098B5669DC3F82B6C01D8AA244A8E6631E144C95B8
+// LINT_TAG 35E23AC7AE89450B48DC27D4F310E4FA9B8C6E9C85E35FEEB862F232760696E1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,9 +6,10 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -22,8 +23,8 @@ public class GSerialAssign  extends DomainBase {
      protected String partNumber;
      protected String workOrder;
      protected String operator;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date opdatetime;
      protected String assignRevision;
      protected String lastOperation;
@@ -32,8 +33,8 @@ public class GSerialAssign  extends DomainBase {
      protected String businessUnit;
      protected long revision;
      protected String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      protected Date dateModified;
      protected String storedUid;
      protected String rawUid;
