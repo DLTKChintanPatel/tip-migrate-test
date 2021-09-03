@@ -1,4 +1,4 @@
-// LINT_TAG 5C281BD7F78AC6FE7AEDA7F1D71BAD82A3E54AFC83971F9148B49AA46C9E430F
+// LINT_TAG 92E571032470B73FBFC54289B9D59924905684A8503B0C8E96352DBD6FA290CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentWorkOrder(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case ASL:
-                response = processAgentASL(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentASL(agentInfo, agentNotifications);
                 break;
             case PO_LINE:
                 response = processAgentPoLine(agentInfo.getBusinessUnit(), agentInfo);
@@ -202,10 +202,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private boolean processAgentASL(
-            String businessUnit,
-            AgentInfoDTO agentInfo
-    ) throws SQLException, IOException {
+    private boolean processAgentASL(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws SQLException, IOException {
         long logId = 0L;
         try {
             // @TODO put the messages in language file
@@ -213,7 +210,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                     agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Started ASL interface staging to TipQA",true
             );
-            interfaceToTipQaDAO.processAgentASL(businessUnit, agentInfo, logId);
+            interfaceToTipQaDAO.processAgentASL(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
 
             agentLog.pushAgentLogDetail(
                     logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL,

@@ -1,4 +1,4 @@
-// LINT_TAG E62815E8EAD4A8984A7C4DDED62A4537CD793912BDC1E39F68D0482E88804462
+// LINT_TAG 6B3B3FDDC9ABB5C5B8884928E87D4F4B0B0A2DDFBB37B51DF80571636E28908D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1517,10 +1517,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     
 
     @Override
-    public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean isSuccessful = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
 
-        List<AgentLogDTO> logs = new ArrayList<>();
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Agent", logs);
             Date lastRan;
@@ -1586,12 +1588,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception ex) {
-            logger.error("InterfaceDeltekToTipQaService.processAgentASL Exception ", ex);
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs, stackTrace);
+            logExceptionForAgent(ex, "InterfaceDeltekToTipQAService.processAgentASL", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Agent", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("ASL", interfaceAgentLogDTO);
         }
         return isSuccessful;
     }

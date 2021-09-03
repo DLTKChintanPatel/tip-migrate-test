@@ -1,4 +1,4 @@
-// LINT_TAG 8789FDAEC1C2DD541E7C088DADB83781D3C0A6184991B85AFEBE588EA1DF4142
+// LINT_TAG E7357D52E0F531C0361DFC838186870ADF1F3078EC90369061E8658FCD0E2134
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -151,8 +152,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     }
 
     @Override
-    Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = true;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         List<AgentLogDTO> logs = new ArrayList<>();
 
@@ -177,15 +180,12 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         "Processing TipQA ASL record: (TransId= " + tipQaAslOut.getTransId() +
                                 ", PartNumber= " + tipQaAslOut.getPartNumber() + ", supplierNumber= " + tipQaAslOut.getSupplierNumber() +
                                 ", TransType= " + tipQaAslOut.getTransType() + ")", logs);
-                processSingleTipQaAslRecord(tipQaAslOut, agentInfo, logId, logs);
+                processSingleTipQaAslRecord(tipQaAslOut, interfaceAgentLogDTO);
             }
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceTipQaToDeltekService.processAgentASL Exception: " + e.getMessage(), logs,
-                    AgentUtil.getStackTraceMessage(e));
-            logger.error("InterfaceTipQaToDeltekService.processAgentASL Exception ", e);
+            logExceptionForAgent(e, "InterfaceTipQaToDeltekService.processAgentASL", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("ASL", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -274,8 +274,11 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         }
     }
 
-    private void processSingleTipQaAslRecord(TipQaAslOut tipQaAslOut, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+    private void processSingleTipQaAslRecord(TipQaAslOut tipQaAslOut, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean deltekRequestComplete = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             CpwwsgenericmoduleServiceClientBaseResponseDTO soapResponse = cpwwsgenericmoduleServiceClient.updateTipQaAsl(
                     tipQaAslOut.getPartNumber(), tipQaAslOut.getPartRevision(), tipQaAslOut.getPnAslStatus(), tipQaAslOut.getSupplierNumber(), tipQaAslOut.getTransType(), tipQaAslOut.getHostOrganizationAsl(), agentInfo);
@@ -301,16 +304,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             srPartNumberStatusDAO.updateGHostVendorPartStatus(gHostVendorPartStatus);
         } catch (Exception ex) {
             if (deltekRequestComplete == false) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceTipQaToDeltekService.processSingleTipQaAslRecord Exception(while making soap request): " + ex.getMessage(), logs,
-                        AgentUtil.getStackTraceMessage(ex));
+                logExceptionForAgent(ex, "InterfaceTipQaToDeltekService.processSingleTipQaAslRecord while making soap request", interfaceAgentLogDTO);
             } else {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceTipQaToDeltekService.processSingleTipQaAslRecord Exception(while saving data in TIPQA): " + ex.getMessage(), logs,
-                        AgentUtil.getStackTraceMessage(ex));
+                logExceptionForAgent(ex, "InterfaceTipQaToDeltekService.processSingleTipQaAslRecord while saving data in TIPQA", interfaceAgentLogDTO);
             }
-            logger.error("InterfaceTipQaToDeltekService.processSingleTipQaAslRecord Exception "
-                    + (deltekRequestComplete ? "(while saving data in TIPQA)" : "(while making soap request)"), ex);
         }
     }
     

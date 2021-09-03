@@ -1,4 +1,4 @@
-// LINT_TAG C334A8E01ED19E54842E23F251D7970A6763EB83E468F498733F2A01306EDB28
+// LINT_TAG FDFE2EC4D3F2EECFE3A0F63BD9B84E94F98DF89800217FC9904FF0890EFD6FC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4756,18 +4756,25 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    public void processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public void processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         int agentRecordProcessCount = 0;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String businessUnit = agentInfo.getBusinessUnit();
         List<StgAsl> stgASL = stgAslDAO.getAslList(businessUnit);
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean saveResult = false;
         if(stgASL != null) {
             agentRecordProcessCount = stgASL.size();
         }
+
+        String uniqueIdentifier = "";
+
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Agent ASL", logs);
             for (StgAsl asl : stgASL) {
+                uniqueIdentifier = "ASL Record: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber();
                 String errorMessage = null;
                 try {
                     if (!isNull(asl.getCommodityCode())) {
@@ -4832,6 +4839,7 @@ public class InterfaceToTipQaDataService {
                             "Saved ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(),
                             logs);
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, asl);
+                    interfaceAgentNotificationService.handleAgentNotifications(asl, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 } catch (Exception ex) {
                     asl.setrStatus("E");
                     String stackTrace = AgentUtil.getStackTraceMessage(ex);
@@ -4839,6 +4847,7 @@ public class InterfaceToTipQaDataService {
                             "Error Saving ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(),
                             logs, stackTrace);
                     ErrorHandler.handleError(ErrorHandler.getStat(false), ex.getMessage(), asl);
+                    interfaceAgentNotificationService.handleAgentNotifications(asl, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     logger.error(ex);
                 }
                 try {
@@ -4849,30 +4858,27 @@ public class InterfaceToTipQaDataService {
                             "Error Saving StgASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(),
                             logs, stackTrace);
                     ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), asl);
+                    interfaceAgentNotificationService.handleAgentNotifications(asl, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     logger.error(e);
                 }
             }
-        } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentASLException: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+        } catch (Exception ex) {
+            logExceptionForAgent(ex,"InterfaceToTipQaDAO.processAgentASL", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
-                processAgentASLStatus(businessUnit, agentInfo, logId, logs);
+                processAgentASLStatus(interfaceAgentLogDTO);
             }
-
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL",
-                    logs);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the ASL Agent",
-                    logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("ASL", agentRecordProcessCount, interfaceAgentLogDTO);
         }
     }
 
-    public Boolean processAgentASLStatus(String businessUnit, AgentInfoDTO agentInfo, long logId,
-                                         List<AgentLogDTO> logs) throws IOException, SQLException {
+    public Boolean processAgentASLStatus(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        String businessUnit = agentInfo.getBusinessUnit();
+        String uniqueIdentifier = "";
 
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -4882,6 +4888,7 @@ public class InterfaceToTipQaDataService {
             //  Session session = sessionFactory.getCurrentSession();
 
             for (StgAslStatus stgAslStatus : stgAslStatusList) {
+                uniqueIdentifier = "ASL Status record: " + stgAslStatus.getSupplierStatus();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "ASL Status record: " + stgAslStatus.getSupplierStatus(), logs);
                 SrValidStatus validStatus = stgAslStatusDAO.getSrValidStatus(stgAslStatus.getStatusCode(),
@@ -4911,6 +4918,7 @@ public class InterfaceToTipQaDataService {
                     } catch (Exception e) {
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.FAILURE, e.getMessage(), stgAslStatus);
                         stgAslStatus.setrStatus("E");
+                        interfaceAgentNotificationService.handleAgentNotifications(stgAslStatus, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         logger.error(e);
                     }
 
@@ -4921,10 +4929,7 @@ public class InterfaceToTipQaDataService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed ASL Status", logs);
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e,"InterfaceToTipQaDAO.processAgentASLStatus", uniqueIdentifier, interfaceAgentLogDTO);
         }
         return response;
     }

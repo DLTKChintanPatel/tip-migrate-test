@@ -1,4 +1,4 @@
-// LINT_TAG E377FD249B19B307BB47C01F1687493BD84DD0D9AB2FF35BDDA5BD1489E5193
+// LINT_TAG D233FEAAFB5CA18222380CA7B42F290D24B34DB1ED7A9F09CC7D4BFACB5BE436
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -451,7 +451,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
                 case ASL_OUT:
-                    response = processAgentASL(agentInfo, logId);
+                    response = processAgentASL(interfaceAgentLogDTO);
                     break;
                 case RCEIVER_OUT:
                     response = processAgentReceiverOut(agentInfo, logId);
@@ -596,7 +596,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
 
-    Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 

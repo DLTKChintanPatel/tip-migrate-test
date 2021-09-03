@@ -1,4 +1,4 @@
-// LINT_TAG 63CFE556144F8878BE6F54598E1678B94DB8D18762F0F19D334650E2ED2BA118
+// LINT_TAG 4D31E452CE1468B5D01F08BFF743A39D347ADD918670FC0EE2FF9EDA90BD6EE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2149,7 +2149,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return true;
     }
 
-    public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean isHostASLEnabled;
         boolean isSuccessful = false;
 
@@ -2162,7 +2162,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         OracleToQAOptions agentOptions;
         GHostTableDates hostDate;
 
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Agent", logs);
             isHostASLEnabled = "T".equals(
@@ -2315,38 +2318,33 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             }
                         }
                     } catch (Exception e) {
-                        String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "Error in ASL Agent: " + e.getMessage(), logs);
-                        logger.error("InterfaceOracleToTipQaDAO.Error in ASL Agent Exception[2280] ", e,stackTrace);
+                        logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.Error in ASL Agent", interfaceAgentLogDTO);
                     }
                 } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "Error in ASL Agent: " + e.getMessage(), logs);
-                    logger.error("InterfaceOracleToTipQaDAO.Error in ASL Agent Exception[2285] ", e, stackTrace);
+                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.Error in ASL Agent", interfaceAgentLogDTO);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
                     if (session != null) {
                         session.close();
                     }
-                    processAgentASLStatus(agentInfo, logId, logs);
+                    processAgentASLStatus(interfaceAgentLogDTO);
                 }
 
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs);
-            logger.error("InterfaceOracleToTipQaDAO.Error in ASL Agent Exception[2296] ", ex, stackTrace);
+            logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentASL", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Agent", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("ASL", interfaceAgentLogDTO);
         }
         return isSuccessful;
 
     }
 
-    public Boolean processAgentASLStatus(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processAgentASLStatus(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL_STATUS", interfaceTimeZoneId);
@@ -2409,10 +2407,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceOracleToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage(), logs, stackTrace);
-                    logger.error("InterfaceOracleToTipQaDAO.processAgentASLStatus Exception[2372] ", e);
+                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentASLStatus", interfaceAgentLogDTO);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     if (session != null) {
@@ -2420,13 +2415,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
             }
-        } catch(Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                "InterfaceOracleToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage(), logs);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentASLStatus Exception[2381] ", e, stackTrace);
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentASLStatus", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status", logs);
+            completeAgentLogForAgent("ASL Status", interfaceAgentLogDTO);
         }
         return true;
     }

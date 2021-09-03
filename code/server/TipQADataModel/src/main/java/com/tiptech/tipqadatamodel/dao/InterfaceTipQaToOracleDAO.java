@@ -17,8 +17,12 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.QAToOracleOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
+import com.tiptech.tipqadatamodel.domain.StgBase;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -35,6 +39,7 @@ import org.hibernate.criterion.Restrictions;
 import org.hibernate.internal.SessionImpl;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -558,9 +563,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return vendorCommodityStatuses;
     }
     
-    public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean isSuccessful = true;
         QAToOracleOptions agentOptions;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String uniqueIndentifier = "";
 
         String aslStatusViewName = "TIPQA_ASL_STATUSES_V";
         String vendorSiteViewName = "TIPQA_VENDOR_SITES_V";
@@ -619,6 +627,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         agentRecordProcessCount = agentRecordProcessCount + statuses.size();
                     }
                     for (GHostVendorCommodityStatus status : statuses) {
+                        uniqueIndentifier = "GHostVendorCommodityStatus Trans ID: " + status.getTransId();
                         Transaction tx = null;
                         Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
                         try {
@@ -866,16 +875,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             status.setTranstat("E");
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
+
+                            StgBase stgBase = new StgBase();
+                            copyProperties(status, stgBase);
+                            handleAgentNotifications(stgBase, uniqueIndentifier, interfaceAgentLogDTO.getAgentNotifications());
                         }
                         try {
                             updateHostVendorCommodityStatus(status);
                         } catch (Exception ex) {
-                            logger.error("InterfaceTipQaToOracleDAO.processAgentASL Exception[722] ", ex);
-                            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error in ASL Out Agent: " + ex.getMessage(), logs, stackTrace);
+                            logExceptionForAgent(ex, "InterfaceTipQaToOracleDAO.processAgentASL", uniqueIndentifier, interfaceAgentLogDTO);
                         }
-                        
                     }
                     
                
@@ -885,6 +894,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         agentRecordProcessCount = agentRecordProcessCount + partStatuses.size();
                     }
                     for (GHostVendorPartStatus status : partStatuses) {
+                        uniqueIndentifier = "GHostVendorPartStatus Trans ID: " + status.getTransId();
                         Transaction tx = null;
                         Date now = new Date();
                         try {
@@ -1143,22 +1153,19 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             String stackTrace =  AgentUtil.getStackTraceMessage(e);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
+                            StgBase stgBase = new StgBase();
+                            copyProperties(status, stgBase);
+                            handleAgentNotifications(stgBase, uniqueIndentifier, interfaceAgentLogDTO.getAgentNotifications());
                         }
                         try {
                             updateHostVendorPartStatus(status);
                         } catch (Exception ex) {
-                            logger.error("InterfaceTipQaToOracleDAO.processAgentASL Exception[968] ", ex);
-                            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error in ASL Out Agent: " + ex.getMessage(), logs, stackTrace);
+                            logExceptionForAgent(ex, "InterfaceTipQaToOracleDAO.processAgentASL", uniqueIndentifier, interfaceAgentLogDTO);
                         }
                     }
 
                 } catch (Exception e) {
-                    logger.error("InterfaceTipQaToOracleDAO.processAgentASL Exception[976] ", e);
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
+                    logExceptionForAgent(e, "InterfaceTipQaToOracleDAO.processAgentASL", uniqueIndentifier, interfaceAgentLogDTO);
                 } finally {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Out", logs);
                     session.close();
@@ -1166,14 +1173,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             }
         } catch (Exception ex) {
-            logger.error("InterfaceTipQaToOracleDAO.processAgentASL Exception[987] ", ex);
             isSuccessful = false;
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs, stackTrace);
+            logExceptionForAgent(ex, "InterfaceTipQaToOracleDAO.processAgentASL", uniqueIndentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Agent", logs);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the ASL Agent", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent(agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return isSuccessful;
     }
@@ -4360,5 +4363,37 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     "Table or view does not exist: MTL_SERIAL_NUMBERS_INTERFACE ", logs, stackTrace);
         }
         return false;
+    }
+
+    public void logExceptionForAgent(Exception ex, String functionName, String identitfier, InterfaceAgentLogDTO logDTO) throws Exception {
+        logger.error(functionName, ex);
+        String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+        String errorMessage = "Error in " + logDTO.getAgentInfo().getAgentType() + " Agent: " + ex.getMessage();
+        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        handleAgentNotifications(errorMessage, identitfier, logDTO.getAgentNotifications());
+    }
+
+    public void completeAgentLogForAgent(Integer agentRecordProcessCount, InterfaceAgentLogDTO logDTO) throws Exception {
+        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + logDTO.getAgentInfo().getAgentType(), logDTO.getLogs());
+        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount
+                + " Records have been processed by the " + logDTO.getAgentInfo().getAgentType() + " Agent.", logDTO.getLogs());
+        agentLog.pushAgentLog(logDTO.getLogs(), true);
+    }
+
+    private void handleAgentNotifications(StgBase stgBase, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
+        if (stgBase.getAgentStat() == EnumTypes.AGENT_STAT.FAILURE) {
+            InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
+            copyProperties(stgBase, agentNotificationDTO);
+            agentNotificationDTO.setRecordIdentifier(identifier);
+            agentNotifications.add(agentNotificationDTO);
+        }
+    }
+
+    private void handleAgentNotifications(String errorMessage, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
+        InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
+        agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+        agentNotificationDTO.setErrorMsg(errorMessage);
+        agentNotificationDTO.setRecordIdentifier(identifier);
+        agentNotifications.add(agentNotificationDTO);
     }
 }
