@@ -1,4 +1,4 @@
-// LINT_TAG 1E92FD2CA8706F8344DDA987D0CFA9B6785D5DD44BF147954840030779064407
+// LINT_TAG 8B917EB220F1B9C0DF8BD3B718BE7E3695B2E8C1728C1F943F55ED95ED1874B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5992,9 +5992,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmProcess1130'),
                                         "name":       lang.CHANGE_MANAGEMENT,
-                                        //TODO: Change url
-                                        "url":        "app.advproductquality.apqlist",
-                                        "parentName": "app.advproductquality",
+                                        "url":        "app.changemanagement.cmlist",
+                                        "parentName": "app.changemanagement",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcess1130 ? this.userData.menuAccessMap.CMfrmCmProcess1130.accessType : "N",
                                         "module":     "CM"
                                     }

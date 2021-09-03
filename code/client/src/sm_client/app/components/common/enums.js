@@ -1,4 +1,4 @@
-// LINT_TAG 81B13DC910B3A3BA61CF714E719211C8A2152BCAF6E93D7606858CAE8336CDB2
+// LINT_TAG 8CCC8E72E47645D6A7BB24328837F8F67E295BDD83052DDC5046435F77E93EC8
 'use strict';
 
 class Enums {
@@ -1799,6 +1799,12 @@ class Enums {
         //FME Subscription grid
         this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
         this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
+
+        // CM Process List
+        this.CM_PROCESS_LIST_GRID_CONTAINER = 'cmProcessListGridContainer';
+        this.CM_PROCESS_LIST_GRID_GENERIC_NAME = 'cmProcessListGridGenericName';
+        this.CM_LIST_PIVOT_CONTAINER = 'cmProcessListPivotGridContainer';
+        this.CM_LIST_PIVOT_GENERIC_NAME = 'cmProcessListPivotGridGenericName';
 
         // CM Type
         this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
