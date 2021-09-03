@@ -1,4 +1,4 @@
-// LINT_TAG 68923194265DA90CA5FFDB31FEA7D129FA016C796CCD9704228C066031B9CBA3
+// LINT_TAG 955FDF696127D3ED2BDC64F2F0177BF2BE5B8DC4F45123AFB36448650BF120FD
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -256,6 +256,29 @@ class CmTypeController extends ComponentController {
             "loginApprWclAssignee":     null,
             "loginApprWclCcEmail":      null,
             "loginApprWclPriInterCont": false,
+            "reqlinkedCaClsBefCompCm":  "F",
+            "transferTextGenCA":        "T",
+            "useCmTypeToCaTypeRel":     "F",
+            "reqCategoryCode":          "T",
+            "reqChangeClassification":  "T",
+            "reqChangeDesc":            "T",
+            "reqChangeEffectivity":     "T",
+            "reqChangePriority":        "T",
+            "reqDmNumber":              "T",
+            "reqReasonForChange":       "T",
+            "alwVdFromNew":             "T",
+            "alwVdFromWp":              "T",
+            "alwVdFromWa":              "T",
+            "alwVdFromWcl":             "T",
+            "alwVdFromCls":             "T",
+            "restrictCls":              "F",
+            "alwRvrsFromCls":           "F",
+            "rvrsCmntPrmpt":            "F",
+            "forceReverseComment":      "F",
+            "reasCmntPrmpt":            "F",
+            "forceReassignComment":     "F",
+            "resetEscIfReassign":       "T",
+            "limitReassignToAuthor":    "F",
             "businessUnit":             this.userData.businessUnit
         };
     }
