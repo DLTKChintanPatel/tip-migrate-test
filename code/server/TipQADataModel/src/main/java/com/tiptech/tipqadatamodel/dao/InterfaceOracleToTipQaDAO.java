@@ -1,4 +1,4 @@
-// LINT_TAG 4E37C91FB52C6C2565ADCE3C6177B4D8D58902E4CF74D5E479E1C3994738E711
+// LINT_TAG E1B23411F049D2099ACEFDFA0F90B22A8BFEE297746A1E77FD014B48DB9A3CA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6376,5 +6376,26 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sbEndingSn.append(endingSn);
         }
         return new ImmutableTriple<String, String, String>(sbSnPattern.toString(), sbStartingSn.toString(), !isNull(sbEndingSn) ? sbEndingSn.toString() : null);
+    }
+
+    private void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception {
+        String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+        String errorMessage = functionName + " Exception: " + ex.getMessage();
+        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        handleAgentNotifications(errorMessage, null, logDTO.getAgentNotifications());
+        logger.error(errorMessage, ex);
+    }
+
+    private void completeAgentLogForAgent(String agentName, InterfaceAgentLogDTO logDTO) throws Exception {
+        agentLog.pushAgentLog(logDTO.getLogs(), true);
+        agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
+    }
+
+    private void handleAgentNotifications(String errorMessage, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
+        InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
+        agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+        agentNotificationDTO.setErrorMsg(errorMessage);
+        agentNotificationDTO.setRecordIdentifier(identifier);
+        agentNotifications.add(agentNotificationDTO);
     }
 }

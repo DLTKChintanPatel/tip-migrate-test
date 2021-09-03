@@ -1,4 +1,4 @@
-// LINT_TAG 29755364E76C7AD4231D43BCCF3A002E84D9ED36B49FAD7F6A5314857A634F3B
+// LINT_TAG BAA84B3395FC4742D8C2909B0DA546D270298C6409C80040AE41F52130C4AC22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -571,12 +571,14 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
     }
 
-    public void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception{
+    public void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception {
         String stackTrace =  com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
-        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                functionName + " Exception: " + ex.getMessage() +"\n" + stackTrace);
+        String errorMessage = functionName + " Exception: " + ex.getMessage() + "\n" + stackTrace;
+        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage);
+        interfaceAgentNotificationService.handleAgentNotifications(errorMessage, null, logDTO.getAgentNotifications());
         logger.error(functionName + " Exception: ", ex);
     }
+    
     public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         return interfaceProfile.getTimeZoneId();
