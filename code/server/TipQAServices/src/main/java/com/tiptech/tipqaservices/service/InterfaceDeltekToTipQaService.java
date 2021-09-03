@@ -1,4 +1,4 @@
-// LINT_TAG 46E07A5E36C450B3A73319F84D5DE49FA1B1344EC9D2377D56F6FA7227CBA096
+// LINT_TAG A9561E89B06D1A5CEF839847601666A54AB4C3F224E5707F089F018EDA8DD19F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -331,7 +331,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgBomLower.setTraceByReceiverNumber(StringHelper.getStringValueFromQueryResult(queryResult[13]));
                         stgBomLower.setTraceBySerialNumber(StringHelper.getStringValueFromQueryResult(queryResult[10]));
                         stgBomLower.setSoftwareRequired("F");
-                        stgBomLower.setSoftwareType("F");
+                        stgBomLower.setSoftwareType("N");
                         stgBomLower.setTimeControlledItem("F");
                         stgBomLower.setTraceByHeatCode("F");
                         stgBomLower.setTraceByShelfLife("F");
@@ -861,7 +861,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             stgBomLower.setTimeControlledItem((lowerQueryResult[25] != null) ? String.valueOf(lowerQueryResult[25]) : "F");
             stgBomLower.setSoftwareRequired((lowerQueryResult[26] != null) ? String.valueOf(lowerQueryResult[26]) : "F");
             stgBomLower.setItemType(StringHelper.getStringValueFromQueryResult(lowerQueryResult[27]));
-            stgBomLower.setSoftwareType((lowerQueryResult[28] != null) ? String.valueOf(lowerQueryResult[28]) : "F");
+            stgBomLower.setSoftwareType((lowerQueryResult[28] != null) ? String.valueOf(lowerQueryResult[28]) : "N");
             stgBomLower.setAttachmentGrp((lowerQueryResult[32] != null) ? Long.valueOf(String.valueOf(lowerQueryResult[32])) : 0L);
             stgBomLower.setLlPartRev(StringHelper.getStringValueFromQueryResult(lowerQueryResult[2]));
             stgBomLower.setLlQuantity(lowerQueryResult[3] == null ? BigDecimal.ZERO: (BigDecimal) lowerQueryResult[3]);

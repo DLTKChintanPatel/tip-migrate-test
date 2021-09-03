@@ -1,4 +1,4 @@
-// LINT_TAG BD59A3F1349F3D22096FD1685F6A615566F6D7B0078191FA50C5C778A702D202
+// LINT_TAG 835492E8E74853F9B60D755D149D80E80A3EF7DA1C4F66767FBA327B2788E2BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -930,7 +930,8 @@ public class ValidationService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
         ulLlDupCheckResponseDTO.setAllowDupLlForAQty(isNull(gItemMaster) ? "F" : gItemMaster.getAllowDupLlForAQty());
-        ulLlDupCheckResponseDTO.setAllowDupLlForQty(isNull(gItemMaster) ? 0L : gItemMaster.getAllowDupLlForQty());
+        ulLlDupCheckResponseDTO.setAllowDupLlForQty((isNull(gItemMaster) || "F".equals(gItemMaster.getAllowDupLlForAQty()))
+                ? 1L : gItemMaster.getAllowDupLlForQty());
         
         List<SnUpperLevel> snUpperLevelList = itemDAO.getLevels(requestDTO.getBusinessUnit(), requestDTO.getSerialNumber(), requestDTO.getUlsn(), requestDTO.getPartNumber());
         if(snUpperLevelList.isEmpty()) {
@@ -946,12 +947,12 @@ public class ValidationService {
 
 
             //mob 7/15/16 #32909: I believe we should check AllowDupLlForAQty flag first
-            if(gItemMaster != null && ("T".equals(gItemMaster.getAllowDupLlForAQty())) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
+            if(gItemMaster != null) {
 
                 duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getUlsn());
                 if(duplicateCount != null) {
                     //mwi 6/16/2016 #32861 - changed the comparison to match the thick client.
-                    if(gItemMaster.getAllowDupLlForQty() < (duplicateCount.longValue() + 1)) {
+                    if(ulLlDupCheckResponseDTO.getAllowDupLlForQty() < (duplicateCount.longValue() + 1)) {
                         ulLlDupCheckResponseDTO.setResult(true);
                     } else {
                         ulLlDupCheckResponseDTO.setResult(false);

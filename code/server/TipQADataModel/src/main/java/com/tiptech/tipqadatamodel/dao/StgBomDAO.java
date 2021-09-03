@@ -1,4 +1,4 @@
-// LINT_TAG 5CB139AD2845C0DCDEF706756191D70AC5C0EC47ACB4333D0BEF376CF7819A74
+// LINT_TAG FD0EE99E935B4B2F86AB9A42310002571F8A7AF4354E1C42087F194887EF6E38
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -275,7 +275,7 @@ public class StgBomDAO {
         stgBomLower.setLlComponentRelease("T");
         stgBomLower.setrStatus("A");
         stgBomLower.setSoftwareRequired("F");
-        stgBomLower.setSoftwareType("F");
+        stgBomLower.setSoftwareType("N");
         stgBomLower.setTimeControlledItem("F");
         stgBomLower.setTraceByDateCode("F");
         stgBomLower.setTraceByHeatCode("F");
@@ -337,7 +337,7 @@ public class StgBomDAO {
         stgBomLower.setLlComponentRelease("T");
         stgBomLower.setrStatus("A");
         stgBomLower.setSoftwareRequired("F");
-        stgBomLower.setSoftwareType("F");
+        stgBomLower.setSoftwareType("N");
         stgBomLower.setTimeControlledItem("F");
         stgBomLower.setTraceByDateCode("F");
         stgBomLower.setTraceByHeatCode("F");
