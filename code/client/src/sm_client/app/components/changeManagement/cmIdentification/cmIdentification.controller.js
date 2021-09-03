@@ -19,7 +19,7 @@ import lodash from 'lodash';
 
 class ChangeManagementIdentificationController extends ChangeManagementController {
     constructor(cmIdentificationService, dataService, $state, changeManagementDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, cmTypeDomain, changeManagementService, notificationService) {
-        super('cmIdentification', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super(ChangeManagementController.ScreenNames.Identification, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;
@@ -100,6 +100,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.assignUILayoutDataSources(this.criticalView);
             this.assignUILayoutDataSources(this.partView);
             this.assignUILayoutDataSources(this.standardView);
+            this.assignUILayoutDataSources(this.refDocView);
             this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
             if (this.isFromUIConfig) {
@@ -121,6 +122,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.refDocView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -133,7 +135,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     getCombinedArrayOfAllSection() {
-        return [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
+        return [ this.adminDrawerView, this.criticalView, this.partView, this.standardView, this.refDocView ];
     }
 
     /** Disable and enable field based on CM type */
@@ -250,9 +252,9 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     processUILayoutString(uiLayoutObj) {
-        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView ]);
-        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView ]);
-        let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView' ];
+        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.refDocView ]);
+        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView, this.refDocView ]);
+        let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView', 'refDocView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
@@ -270,7 +272,8 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         let partView = this.getViewWithoutDataSources(this.partView);
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let standardView = this.getViewWithoutDataSources(this.standardView);
-        let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView };
+        let refDocView = this.getViewWithoutDataSources(this.refDocView);
+        let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView, "refDocView": refDocView };
         let uiLayoutString = angular.toJson(uiLayout);
 
         let params = {
@@ -331,6 +334,9 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         this.sortableOptionsStandardView = {
             "disabled": true
         };
+        this.sortableOptionsRefDocView = {
+            "disabled": true
+        };
     }
 
     initUISortingOptions() {
@@ -338,6 +344,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
+        this.sortableOptionsRefDocView = this.getSortableOptionsProperties('refDocView');
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             this.disableSortableOptions();
         }
@@ -417,7 +424,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     validateRequiredCustomFields() {
-        let viewList = [ 'criticalView', 'partView', 'standardView' ];
+        let viewList = [ 'criticalView', 'partView', 'standardView', 'refDocView' ];
         return super.validateRequiredCustomFields(viewList);
     }
 
@@ -1067,7 +1074,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "elementType":             "input",
                 "displayLabelID":          "PART_DESCRIPTION",
                 "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.38
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
@@ -1102,7 +1109,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "elementType":             "input",
                 "displayLabelID":          "COMMODITY_CODE",
                 "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.44
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
@@ -1120,7 +1127,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "elementType":             "input",
                 "displayLabelID":          "END_USE_PART_MODEL_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.47
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
@@ -1138,7 +1145,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "elementType":             "input",
                 "displayLabelID":          "PART_CRITICALITY",
                 "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.50
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
@@ -1155,7 +1162,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "elementType":             "input",
                 "displayLabelID":          "MOISTURE_SENSITIVITY",
                 "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.53
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
@@ -1173,7 +1180,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "displayLabelID":          "PRODUCT_GROUP",
                 "isVisible":               true,
                 "drawRedBorder":           false,
-                "isReadOnly":              false,
+                "isReadOnly":              true,
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "productGroup",
                 "ngChangeEventName":       "dataModified",
@@ -1192,7 +1199,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "displayLabelID":          "PRODUCT_SUB_GROUP",
                 "isVisible":               true,
                 "drawRedBorder":           false,
-                "isReadOnly":              false,
+                "isReadOnly":              true,
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "productSubgroup",
                 "ngChangeEventName":       "dataModified",
@@ -1307,7 +1314,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "elementType":             "input",
                 "displayLabelID":          "DRAWING_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.63
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
@@ -1497,11 +1504,95 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
+        
+        this.refDocView = [
+            {
+                "id":                      "planNumber",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PLAN_NUMBER",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "cmRecord",
+                "bindValue":               "planNumber",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+            },
+            {
+                "id":                      "planRevision",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PLAN_REVISION",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "cmRecord",
+                "bindValue":               "planRevision",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+            },
+            {
+                "id":                      "refDocModuleCode",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "MODULE_CODE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "cmRecord",
+                "bindValue":               "refDocModuleCode",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+            },
+            {
+                "id":                      "refDocSequence",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "SEQUENCE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "cmRecord",
+                "bindValue":               "refDocSequence",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+            },
+            {
+                "id":                      "refDocRevision",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "REVISION",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "dataSourceName":          "cmRecord",
+                "bindValue":               "refDocRevision",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+            },
+        ];
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+            this.disableValidationIcons(this.refDocView);
         }
     }
 }

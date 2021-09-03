@@ -10516,6 +10516,22 @@ class DataService {
         return this.doPut('cm/queryCmList', params);
     }
 
+    getCmAuxiliaryData(params) {
+        return this.doPut('cm/getCmAuxiliaryData', params);
+    }
+
+    getCmData(params) {
+        return this.doPut('cm/getCmData', params);
+    }
+
+    getSavedCustomElementData(params) {
+        return this.doPut('generic/dataCapture/getSavedDataa', params);
+    }
+
+    saveCustomElementDataForCm(params) {
+        return this.doPut('cm/dataCapture/saveData', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

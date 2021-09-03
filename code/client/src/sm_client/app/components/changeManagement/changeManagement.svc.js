@@ -6,6 +6,10 @@ class ChangeManagementService {
         this.dataService = dataService;
     }
 
+    getCmAuxiliaryData ( params ) {
+        return this.dataService.getCmAuxiliaryData( params ).then( result => result.data );
+    }
+
     getAllCustomElements(params) {
         return this.dataService.getAllCustomElements(params).then(result => result.data);
     }
@@ -16,6 +20,18 @@ class ChangeManagementService {
 
     updateRecordsToElementsRelation(params) {
         return this.dataService.updateRecordsToElementsRelation(params).then(result => result.data);
+    }
+
+    getCmData(params) {
+        return this.dataService.getCmData(params).then(result => result.data);
+    }
+
+    getSavedCustomElementData(params) {
+        return this.dataService.getSavedCustomElementData(params).then(result => result.data);
+    }
+
+    saveCustomElementDataForCm(params) {
+        return this.dataService.saveCustomElementDataForCm(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

@@ -7,7 +7,7 @@ import ChangeManagementController from '../changeManagement.controller';
 
 class CmListController extends ChangeManagementController {
     constructor(cmListService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
-        super('cmList', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super(ChangeManagementController.ScreenNames.List, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
 
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;

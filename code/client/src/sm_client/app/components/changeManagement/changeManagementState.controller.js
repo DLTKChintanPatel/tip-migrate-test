@@ -5,7 +5,7 @@ import ChangeManagementController from './changeManagement.controller';
 
 class ChangeManagementStateController extends ChangeManagementController {
     constructor(dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
-        super("changemanagement", dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super(ChangeManagementController.ScreenNames.Header, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.activate();
     }
 
