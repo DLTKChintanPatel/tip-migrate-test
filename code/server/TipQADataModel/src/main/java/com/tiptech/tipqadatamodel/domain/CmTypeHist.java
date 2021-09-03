@@ -1,4 +1,4 @@
-// LINT_TAG 1C14DD01A0EB76E34EAD0D90AF97A1D778E738B6DE6423EE368545029B7175FB
+// LINT_TAG BAD78CD4C1FE782747D7C1FAFC1E26F045AAA6F20236F64B8D113C24513EE7A4
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -80,6 +80,20 @@ public class CmTypeHist extends DomainBase {
     private String forceReassignComment;
     private String resetEscIfReassign;
     private String limitReassignToAuthor;
+
+    // missing not nullable fields in DB
+    private String lockSupplierFld;
+    private String lockPnFld;
+    private String lockContractFld;
+    private String lockProjectFld;
+    private String lockPoFld;
+    private String lockPlannerFld;
+    private String lockProgramFld;
+    private String lockCustomerNumber;
+    private String lockPoLineFld;
+    private String lockSiteCode;
+    private String lockBuyerFld;
+    private String ownerValidate;
 
     // TODO: more fields are yet to be added
 
@@ -573,5 +587,101 @@ public class CmTypeHist extends DomainBase {
 
     public void setLimitReassignToAuthor(String limitReassignToAuthor) {
         this.limitReassignToAuthor = limitReassignToAuthor;
+    }
+
+    public String getLockSupplierFld() {
+        return lockSupplierFld;
+    }
+
+    public void setLockSupplierFld(String lockSupplierFld) {
+        this.lockSupplierFld = lockSupplierFld;
+    }
+
+    public String getLockPnFld() {
+        return lockPnFld;
+    }
+
+    public void setLockPnFld(String lockPnFld) {
+        this.lockPnFld = lockPnFld;
+    }
+
+    public String getLockContractFld() {
+        return lockContractFld;
+    }
+
+    public void setLockContractFld(String lockContractFld) {
+        this.lockContractFld = lockContractFld;
+    }
+
+    public String getLockProjectFld() {
+        return lockProjectFld;
+    }
+
+    public void setLockProjectFld(String lockProjectFld) {
+        this.lockProjectFld = lockProjectFld;
+    }
+
+    public String getLockPoFld() {
+        return lockPoFld;
+    }
+
+    public void setLockPoFld(String lockPoFld) {
+        this.lockPoFld = lockPoFld;
+    }
+
+    public String getLockPlannerFld() {
+        return lockPlannerFld;
+    }
+
+    public void setLockPlannerFld(String lockPlannerFld) {
+        this.lockPlannerFld = lockPlannerFld;
+    }
+
+    public String getLockProgramFld() {
+        return lockProgramFld;
+    }
+
+    public void setLockProgramFld(String lockProgramFld) {
+        this.lockProgramFld = lockProgramFld;
+    }
+
+    public String getLockCustomerNumber() {
+        return lockCustomerNumber;
+    }
+
+    public void setLockCustomerNumber(String lockCustomerNumber) {
+        this.lockCustomerNumber = lockCustomerNumber;
+    }
+
+    public String getLockPoLineFld() {
+        return lockPoLineFld;
+    }
+
+    public void setLockPoLineFld(String lockPoLineFld) {
+        this.lockPoLineFld = lockPoLineFld;
+    }
+
+    public String getLockSiteCode() {
+        return lockSiteCode;
+    }
+
+    public void setLockSiteCode(String lockSiteCode) {
+        this.lockSiteCode = lockSiteCode;
+    }
+
+    public String getLockBuyerFld() {
+        return lockBuyerFld;
+    }
+
+    public void setLockBuyerFld(String lockBuyerFld) {
+        this.lockBuyerFld = lockBuyerFld;
+    }
+
+    public String getOwnerValidate() {
+        return ownerValidate;
+    }
+
+    public void setOwnerValidate(String ownerValidate) {
+        this.ownerValidate = ownerValidate;
     }
 }
