@@ -1,4 +1,4 @@
-// LINT_TAG 68FF9BA5B4F976CC433BAE969549CE427F0A32CD8B2C44DC64C362C9620B9C
+// LINT_TAG 3E7D31F8E7A16701A700D3F7AF61A60C1CF227057535276971E70E2EAF0628DB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -112,7 +112,6 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_RECORD.BUSINESS_UNIT, \n");
             sql.append("    RSK_RECORD.DUE_DATE, \n");
             sql.append("    RSK_RECORD.OWNER, \n");
-            sql.append("    RSK_RECORD.SCHEDULE_STATUS, \n");
             sql.append("    RSK_RECORD.RSK_EXTENSION, \n");
             sql.append("    RSK_RECORD.RSK_MSL_LEVEL, \n");
             sql.append("    RSK_RECORD.PROCESS_DATE_CLS, \n");
