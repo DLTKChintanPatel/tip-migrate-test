@@ -1,4 +1,4 @@
-// LINT_TAG 6ABD79F1727F082B4F2CCC606274533E6E673A8BCB4F6D1CD61DA7416A77EDB4
+// LINT_TAG 93963DF4F34A54B3F8F8C8C12CD926DC09FBD9F4D4F926B098036085F9298E6A
 'use strict';
 
 var parentScope = {};
@@ -35,7 +35,8 @@ class RiskManagementModuleController {
             "allowSubscribeOwnLogin",
             "allowSubscribeAllLogin",
             "allowReassignEmailCc",
-            "allowUserOverrideRsk"
+            "allowCaDocumentCreation",
+            "alwOverrideCaReq"
         ];
     }
 
