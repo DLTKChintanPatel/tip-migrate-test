@@ -1,4 +1,4 @@
-// LINT_TAG 4861312D1A59A6CDC666EF448C79CB94FF0BEBB8D62CEAA1E869FEB22FB8027C
+// LINT_TAG F81F43985D29DC7524B332E4AFE7D3301DB915C5182C35E0D210B122CD9CE01C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9966,5 +9966,19 @@ stgSpecificCriteria.getSiteCode() : null,
                 && (stgRouting.getStepOrderDesc() != null && stgRouting.getStepOrderDesc().equals(op.getStepOrderDesc())
                 && stgRouting.getOperationCode() != null && stgRouting.getOperationCode().equals(op.getOperationCode())
                 && stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(op.getDeptCode()));
+    }
+
+    public void logExceptionForAgent(Exception ex, String functionName, String uniqueIdentifier, InterfaceAgentLogDTO logDTO) throws Exception {
+        String stackTrace = AgentUtil.getStackTraceMessage(ex);
+        String errorMessage = functionName + " Exception: " + ex.getMessage();
+        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, logDTO.getAgentNotifications());
+        logger.error(ex);
+    }
+
+    public void completeAgentLogForAgent(String agentName, Integer agentRecordProcessCount, InterfaceAgentLogDTO logDTO) throws Exception {
+        agentLog.pushAgentLog(logDTO.getLogs(), true);
+        agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
+        agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
     }
 }
