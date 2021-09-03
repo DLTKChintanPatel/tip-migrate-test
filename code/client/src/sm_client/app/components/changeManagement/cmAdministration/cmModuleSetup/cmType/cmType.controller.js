@@ -1,4 +1,4 @@
-// LINT_TAG 955FDF696127D3ED2BDC64F2F0177BF2BE5B8DC4F45123AFB36448650BF120FD
+// LINT_TAG F8D01283213C99B83ECA2B92A58C144462445023B111E5F7E95BF8D6B1A823D6
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -279,6 +279,26 @@ class CmTypeController extends ComponentController {
             "forceReassignComment":     "F",
             "resetEscIfReassign":       "T",
             "limitReassignToAuthor":    "F",
+            "forceCmSummary":           "F",
+            "snValidate":               "O",
+            "pnValidate":               "O",
+            "contractValidate":         "O",
+            "projectValidate":          "O",
+            "poNumberValidate":         "O",
+            "programValidate":          "O",
+            "customerNumberValidate":   "O",
+            "lockSupplierFld":          "F",
+            "lockPnFld":                "F",
+            "lockContractFld":          "F",
+            "lockProjectFld":           "F",
+            "lockPoFld":                "F",
+            "lockPlannerFld":           "F",
+            "lockProgramFld":           "F",
+            "lockCustomerNumber":       "F",
+            "lockPoLineFld":            "F",
+            "lockSiteCode":             "F",
+            "lockBuyerFld":             "F",
+            "ownerValidate":            "O",
             "businessUnit":             this.userData.businessUnit
         };
     }
