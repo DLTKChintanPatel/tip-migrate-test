@@ -1,4 +1,4 @@
-// LINT_TAG E1B23411F049D2099ACEFDFA0F90B22A8BFEE297746A1E77FD014B48DB9A3CA3
+// LINT_TAG 63CFE556144F8878BE6F54598E1678B94DB8D18762F0F19D334650E2ED2BA118
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessSubAgentDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberRangeRequestDTO;
@@ -443,10 +444,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
 
-    public Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId, List<InterfaceAgentNotificationDTO> agentNotifications)
-            throws Exception {
+    public Boolean processAgentCommodity(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
@@ -513,13 +515,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs, stackTrace);       
-            logger.error("InterfaceOracleToTipQaDAO.processAgentCommodity Exception[476] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentCommodity", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+            completeAgentLogForAgent("Commodity", interfaceAgentLogDTO);
         }
         return response;
     }

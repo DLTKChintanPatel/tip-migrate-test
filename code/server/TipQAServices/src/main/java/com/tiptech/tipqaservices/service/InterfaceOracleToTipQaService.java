@@ -1,4 +1,4 @@
-// LINT_TAG 17CC987F97482C5DFAEDE03FF35F795CCF0B2FD4A6AF4198862CB10D12992D1C
+// LINT_TAG A899A1EE458444F262E014CA2A465E67FA5E6AE29C6E066FB92D9869E852EB3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,14 +11,12 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 /**
  * @author mob
@@ -56,8 +54,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     }
 
     @Override
-    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentCommodity(agentInfo, logId, agentNotifications);
+    Boolean processAgentCommodity(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentCommodity(interfaceAgentLogDTO);
     }
 
     @Override

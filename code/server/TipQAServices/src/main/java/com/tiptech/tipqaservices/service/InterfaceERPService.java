@@ -1,4 +1,4 @@
-// LINT_TAG BAA84B3395FC4742D8C2909B0DA546D270298C6409C80040AE41F52130C4AC22
+// LINT_TAG E377FD249B19B307BB47C01F1687493BD84DD0D9AB2FF35BDDA5BD1489E5193
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,6 +78,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     private InterfaceService interfaceService;
+
+    @Autowired
+    private InterfaceAgentNotificationService interfaceAgentNotificationService;
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -367,6 +370,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 response = (interfaceToTipQaService.processSpecificAgent(agentInfo, agentNotifications) && ((response != null) ? response:Boolean.FALSE));
             }
 
+            interfaceAgentNotificationService.sendAgentNotifications(agentInfo, agentNotifications);
 
         } catch (Exception e) {
             logger.error("InterfaceERPService.processAgent Exception ", e);
@@ -442,6 +446,8 @@ public class InterfaceERPService extends BaseBackgroundService {
             String startingLog = AgentUtil.getStartingLog(agentInfo); 
            
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, startingLog,true);
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
                 case ASL_OUT:
@@ -454,7 +460,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                     response = processAgentBom(agentInfo, logId);
                     break;
                 case COMMODITY:
-                    response = processAgentCommodity(agentInfo, logId, agentNotifications);
+                    response = processAgentCommodity(interfaceAgentLogDTO);
                     break;
                 case CONTRACT:
                     response = processAgentProject(agentInfo, logId);
@@ -598,7 +604,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
+    Boolean processAgentCommodity(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 

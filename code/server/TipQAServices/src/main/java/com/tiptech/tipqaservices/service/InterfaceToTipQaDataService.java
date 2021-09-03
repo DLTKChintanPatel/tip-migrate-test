@@ -1,4 +1,4 @@
-// LINT_TAG F81F43985D29DC7524B332E4AFE7D3301DB915C5182C35E0D210B122CD9CE01C
+// LINT_TAG C334A8E01ED19E54842E23F251D7970A6763EB83E468F498733F2A01306EDB28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -263,7 +263,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
@@ -2248,12 +2248,15 @@ public class InterfaceToTipQaDataService {
     }
 
 
-    public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId,
-                                         List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
+    public Boolean processAgentCommodity(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         int agentRecordProcessCount = 0;
-        HashMap<String, String> uniqueIdentifier = new HashMap<>();
+        String uniqueIdentifier = "";
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String businessUnit = agentInfo.getBusinessUnit();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Commodity");
@@ -2264,8 +2267,7 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgCommodities.size();
             }
             for (StgCommCode stgCommodity : stgCommodities) {
-                uniqueIdentifier = new HashMap<>();
-                uniqueIdentifier.put("commRefNum", stgCommodity.getCommRefNum());
+                uniqueIdentifier = "commRefNum: " + stgCommodity.getCommRefNum();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Commodity record: " + stgCommodity.getCommRefNum(), logs);
@@ -2305,23 +2307,14 @@ public class InterfaceToTipQaDataService {
 
                     stgCommodity.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgCommodity);
-                    interfaceAgentNotificationService.handleAgentNotifications(stgCommodity, uniqueIdentifier, agentNotifications);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgCommodity, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     stgCommCodeDAO.saveCommodityCode(stgCommodity, false, logId, agentInfo, logs);
             }
             response = true;
         } catch (Exception ex) {
-            String stackTrace = AgentUtil.getStackTraceMessage(ex);
-            String errorMessage = "InterfaceToTipQaDAO.processAgentCommodity Exception: " + ex.getMessage();
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    errorMessage , logs, stackTrace);
-            interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, agentNotifications);
-            logger.error(ex);
+            logExceptionForAgent(ex,"InterfaceToTipQaDAO.processAgentCommodity", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Commodity");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Commodity Agent");
+            completeAgentLogForAgent("Commodity", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }

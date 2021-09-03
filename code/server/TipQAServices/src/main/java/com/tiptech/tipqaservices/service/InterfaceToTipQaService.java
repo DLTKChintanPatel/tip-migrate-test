@@ -1,4 +1,4 @@
-// LINT_TAG B0BCD35A4F068CFBD95D5A83E5934D0CBC9E31D595EAB94BC36D07BC82D8E407
+// LINT_TAG 5C281BD7F78AC6FE7AEDA7F1D71BAD82A3E54AFC83971F9148B49AA46C9E430F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
@@ -48,7 +49,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentBom(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case COMMODITY:
-                response = processAgentCommodity(agentInfo.getBusinessUnit(), agentInfo, agentNotifications);
+                response = processAgentCommodity(agentInfo, agentNotifications);
                 break;
             case CONTRACT:
                 response = processAgentProject(agentInfo.getBusinessUnit(), agentInfo);
@@ -146,14 +147,14 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
+    private Boolean processAgentCommodity(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentCommodity(businessUnit, agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentCommodity(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface staging to TipQa",true);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
