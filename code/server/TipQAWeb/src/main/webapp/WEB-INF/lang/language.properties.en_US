@@ -11005,3 +11005,5 @@ REQUIRE_REASON_FOR_CHANGE = Require Reason for Change
 CHANGE_MANAGEMENT_RECORD_NOT_FOUND=Change Management record not found.
 CM_SUPPLIER_NOT_BE_BLANK=Change Management supplier should not be blank.
 CMTYPE_REVESION_NOT_BE_BLANK=CM type or CM Type revision should not be blank.
+CM_SUMMARY = Summary
+SALES_ORDER_LINE_ITEM = Sales Order Line Item

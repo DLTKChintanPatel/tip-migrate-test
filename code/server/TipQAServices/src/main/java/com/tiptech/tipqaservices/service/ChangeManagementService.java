@@ -5,20 +5,30 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
+import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.CmAdditionalInfoDTO;
+import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -96,6 +106,12 @@ public class ChangeManagementService {
 
     @Autowired
     private QueryService queryService;
+
+    @Autowired
+    private SecurityDAO securityDAO;
+
+    @Autowired
+    private GCategoryDAO gCategoryDAO;
 
     private boolean validateForRestrictSupplier(String supplier) {
         return isNullorEmpty(userInfo.getRestrictSupplier()) ||  !isNullorEmpty(supplier);
@@ -244,7 +260,7 @@ public class ChangeManagementService {
         final EnumTypes.CM_RECORD_STATUS status = EnumTypes.CM_RECORD_STATUS.from(cmRecord.getCmStatus());
         return switch (status) {
             // TODO: add cases for other status
-            default -> dateUtils.getCurrentDBDate();
+            default -> dateUtils.getCurrentUTCDate();
         };
     }
 
@@ -405,7 +421,7 @@ public class ChangeManagementService {
     }
 
     private void initializeOrUpdateCmRecord(CmRecord cmRecord, String businessUnit, String loginId, boolean isCreating) {
-        Date dateNow = dateUtils.getCurrentDBDate();
+        Date dateNow = dateUtils.getCurrentUTCDate();
         if (isCreating) {
             cmRecord.setCmStatus(EnumTypes.CM_RECORD_STATUS.NEW.getValue());
             cmRecord.setCmWhoResp(loginId);
@@ -471,5 +487,18 @@ public class ChangeManagementService {
         }
 
         return getCmDataForCmRecord(null, cmRecord, cmType, businessUnitList);
+    }
+
+    public CmAuxiliaryDataResponseDTO getCmAuxiliaryData(BaseRequestDTO request) throws Exception {
+        CmAuxiliaryDataResponseDTO response = new CmAuxiliaryDataResponseDTO();
+        CmPwadmin cmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CmPwadmin.class);
+        response.setCmPwadmin(cmPwAdmin);
+
+//       TODO: Once applies to CM is available in Category Code we can fetch data
+//        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
+//                "A", null, null,null, null), buList);
+//        response.setCategoryList(categoryList);
+        return response;
     }
 }

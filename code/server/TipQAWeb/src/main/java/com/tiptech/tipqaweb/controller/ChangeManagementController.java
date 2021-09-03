@@ -1,8 +1,11 @@
 // LINT_TAG FDB58F6C9EF2F7E4C669D1B803198BAA65301035AD9D8A8D9E7C5183CCF8511A
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
@@ -51,6 +54,21 @@ public class ChangeManagementController {
             }
         } catch (Exception e) {
             response = new ChangeManagementResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmAuxiliaryData", method = RequestMethod.PUT)
+    public CmAuxiliaryDataResponseDTO getCmAuxiliaryData(@RequestBody BaseRequestDTO request) {
+        CmAuxiliaryDataResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getCmAuxiliaryData(request);
+            }
+        } catch (Exception e) {
+            response = new CmAuxiliaryDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
