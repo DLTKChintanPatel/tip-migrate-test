@@ -1,4 +1,4 @@
-// LINT_TAG 5058156B3BE7C746BE0DE4C5672FEED39FD8082ED8AFA63C1192AA789B295F32
+// LINT_TAG 343914B06E93E7D195D4F8A9F0C90AD69910613D824B4B177DE91F142BD7C904
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -284,7 +284,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'appProcedure' ) {
+            if (e.parentType == 'dataRow' && e.dataField == 'appProcedure') {
                 e.editorOptions.maxLength = 40;
                 self.columnValueChangedForApplicableProc(e, "appProcedure");
             }
@@ -475,7 +475,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'prereqSkill' ) {
+            if ( e.parentType == 'dataRow' && e.dataField == 'prereqSkill' ) {
                 e.editorElement.addClass( "uppercase" );
                 e.editorOptions.maxLength = 40;
                 self.columnValueChangedForPrereqSkill(e, "prereqSkill");
