@@ -73,6 +73,10 @@
                             <input type="checkbox" ng-model="vm.qbContext.addCol.showTaskPlanningDetail.val"/>
                             <label style="font-size: 13px;">{{vm.lang[vm.qbContext.addCol.showTaskPlanningDetail.label]}}</label>
                         </div>
+                        <div style="display:inline-block" ng-if="vm.qbContext.addCol.showDetail.display">
+                            <input type="checkbox" ng-model="vm.qbContext.addCol.showDetail.val"/>
+                            <label style="font-size: 13px;">{{vm.lang[vm.qbContext.addCol.showDetail.label]}}</label>
+                        </div>
                     </div>
                     <div class="col-xs-4" ng-if="!vm.qbContext.addCol.activeOnly && (vm.qbContext.addCol.gtTypeStockroom.display || vm.qbContext.addCol.active.display)">
                         <div class="row">

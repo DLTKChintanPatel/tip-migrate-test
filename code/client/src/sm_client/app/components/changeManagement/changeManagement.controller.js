@@ -1,17 +1,17 @@
-// LINT_TAG F5738663CF82A2CA6BCB4C568C2A39373D2DE8AD6D810D48C99F8F5E35D2BD14
+// LINT_TAG 87ED70095DD02737020D2E7ACAB0DADF390F09FF977E44C69B3643E671E58387
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
 
-import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import GridController from '../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
-import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
-import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+// import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+// import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+// import GridController from '../grid/grid.controller';
+// import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+// import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
+// import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+// import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+// import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
 class ChangeManagementController extends ComponentController {
     constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -59,17 +59,17 @@ class ChangeManagementController extends ComponentController {
     //     }, 0);
     // }
 
-    // isEditingRecord() {
-    //     return (this.domain.isCmCreating || this.domain.isCmUpdating);
-    // }
+    isEditingRecord() {
+        return (this.domain.isCmCreating || this.domain.isCmUpdating);
+    }
 
-    // allowPrev() {
-    //     return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentCmRecordIndex > 0 );
-    // }
+    allowPrev() {
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentCmRecordIndex > 0 );
+    }
 
-    // allowNext() {
-    //     return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentCmRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
-    // }
+    allowNext() {
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentCmRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
+    }
 
     // canCreateCmRecord() {
     //     return !this.isEditingRecord() && this.domain.userHasEditAccess && lodash.get(this, "domain.cmPwadmin.allowDocumentCreation", "F") == "T";
@@ -108,21 +108,21 @@ class ChangeManagementController extends ComponentController {
     //     return this.isEditingRecord();
     // }
 
-    // prevRecord () {
-    //     this.navigateCmRecord ( -1 );
-    // }
+    prevRecord () {
+        this.navigateCmRecord ( -1 );
+    }
 
-    // nextRecord () {
-    //     this.navigateCmRecord ( 1 );
-    // }
+    nextRecord () {
+        this.navigateCmRecord ( 1 );
+    }
 
-    // firstRecord () {
-    //     this.navigateCmRecord ( 0 );
-    // }
+    firstRecord () {
+        this.navigateCmRecord ( 0 );
+    }
 
-    // lastRecord () {
-    //     this.navigateCmRecord( this.domain.currentGridResults.length );
-    // }
+    lastRecord () {
+        this.navigateCmRecord( this.domain.currentGridResults.length );
+    }
 
     // createCmRecord() {
     //     this.cmTypeListGridContainer = this.enums.SELECT_CM_TYPE_LIST_GRID_CONTAINER;
@@ -266,10 +266,10 @@ class ChangeManagementController extends ComponentController {
     //     this.domain.setIsCmUpdating(false);
     // }
 
-    // setOriginalCurrentCmRecord() {
-    //     let currentSelectedRow = angular.copy(this.domain.selectedCmListRow);
-    //     this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
-    // }
+    setOriginalCurrentCmRecord() {
+        let currentSelectedRow = angular.copy(this.domain.selectedCmListRow);
+        this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
+    }
 
     // deleteCmRecord() {
     //     this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
@@ -444,68 +444,73 @@ class ChangeManagementController extends ComponentController {
     //     return params;
     // }
 
-    // navigateCmRecord ( indexMove ) {
-    //     if ( this.domain.currentGridResults ) {
-    //         if ( indexMove == 0 ) {
-    //             this.selectCmGridRow( 0 );
-    //         } else if ( indexMove >= this.domain.currentGridResults.length - 1 ) {
-    //             this.selectCmGridRow( this.domain.currentGridResults.length - 1 );
-    //         } else {
-    //             this.selectCmGridRow( this.domain.currentCmRecordIndex + indexMove );
-    //         }
-    //     }
-    // }
+    navigateCmRecord(indexMove) {
+        if (this.domain.currentGridResults) {
+            if (indexMove == 0) {
+                this.selectCmGridRow(0);
+            } else if (indexMove >= this.domain.currentGridResults.length - 1) {
+                this.selectCmGridRow(this.domain.currentGridResults.length - 1);
+            } else {
+                this.selectCmGridRow(this.domain.currentCmRecordIndex + indexMove);
+            }
+        }
+    }
 
-    // selectCmGridRow ( index ) {
-    //     if ( index > -1 ) {
-    //         if ( this.domain.getCmRecord() && this.domain.getCmRecord().cmsn > 0 ) {
-    //             // todo
-    //             // this.unlockCm( this.domain.getCmRecord().cmsn );
-    //         }
+    selectCmGridRow ( index ) {
+        if ( index > -1 ) {
+            if ( this.domain.getCmRecord() && this.domain.getCmRecord().cmsn > 0 ) {
+                // todo
+                // this.unlockCm( this.domain.getCmRecord().cmsn );
+            }
 
-    //         this.domain.currentCmRecordIndex = index;
-    //         this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCmRecordIndex] );
-    //     }
-    // }
+            this.domain.currentCmRecordIndex = index;
+            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCmRecordIndex] );
+        }
+    }
 
-    // cleanUpForPreviousRecord() {
-    //     if (this.isCurrentRecordLockedByCurrentSession()) {
-    //         this.unlockCm(this.getRecordLockedInCurrentSession(), true);
-    //     }
-    //     this.unsubscribeCmRecord();
-    // }
+    cleanUpForPreviousRecord() {
+        // if (this.isCurrentRecordLockedByCurrentSession()) {
+        //     this.unlockCm(this.getRecordLockedInCurrentSession(), true);
+        // }
+        // this.unsubscribeCmRecord();
+    }
 
-    // setCurrentRecord ( record ) {
-    //     this.cleanUpForPreviousRecord();
-    //     this.domain.selectedCmListRow = record;
-    //     this.setOriginalCurrentCmRecord(this.domain.selectedCmListRow);
-    //     this.domain.currentCmRecordIndex = this.domain.currentGridResults.indexOf(record);
-    //     this.domain.setCmData({});
-    //     if (this.changeSelectedRow) {
-    //         this.changeSelectedRow(false);
-    //     }
-    //     return this.getCmData( record )
-    //         .then( data => {
-    //             if ( data.message ) {
-    //                 this.showWarningMessage(data.message);
-    //             } else if ( data.cmRecord ) {
-    //                 this.setCmDataInScreen(data);
-    //                 this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
-    //             }
-    //         } );
-    // }
+    setCurrentRecord(record) {
+        this.cleanUpForPreviousRecord();
+        this.domain.selectedCmListRow = record;
+        this.setOriginalCurrentCmRecord(this.domain.selectedCmListRow);
+        this.domain.currentCmRecordIndex = this.domain.currentGridResults.indexOf(record);
+        this.domain.setCmData({});
 
-    // showMessageBox(message, option) {
-    //     return this.messageDialogBoxService.show(this.getVariMessage(message), option);
-    // }
+        // TODO: CM: following two lines need to be removed after getCmData() is available
+        this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED);
+        this.domain.setHeaderInfo(record);
 
-    // getCmData(record) {
-    //     let params = {
-    //         "businessUnit": this.userData.businessUnit,
-    //         "cmsn":        record.cmsn,
-    //     };
-    //     return this.changeManagementService.getCmData( params );
-    // }
+        // return this.getCmData(record).then(data => {
+        //     if (data.message) {
+        //         this.showWarningMessage(data.message);
+        //     } else if (data.cmRecord) {
+        //         this.setCmDataInScreen(data);
+        //         this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED);
+        //     }
+        // });
+    }
+
+    getCmData(record) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "cmsn":         record.cmsn,
+        };
+        return this.changeManagementService.getCmData(params);
+    }
+
+    showWarningMessage(msgKey) {
+        return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    showMessageBox(message, option) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), option);
+    }
 
     // getCmAuxiliaryData () {
     //     if (this.objectIsEmpty(this.domain.cmPwadmin)) {
@@ -949,10 +954,6 @@ class ChangeManagementController extends ComponentController {
     //     }
     // }
 
-    // showWarningMessage(msgKey) {
-    //     return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
-    // }
-
     // insertRecordIntoGrid(listRow) {
     //     let originalGridList = this.getOriginalGridRecords();
     //     let gridListResult = this.getCurrentGridRecords();
@@ -983,21 +984,20 @@ class ChangeManagementController extends ComponentController {
     //     }
     // }
 
-    // setCmDataInScreen(cmData) {
-    //     if (cmData) {
-    //         this.domain.setCmData(cmData);
-    //         this.domain.setCmRecord({ ...this.domain.getCmRecord(), ...this.domain.getCmRecordAdditionalInfo() });
-    //         this.formatStringToDate(this.domain.getCmRecord());
-    //         this.resetCmRecordTextAttachmentEditFlags(this.domain.getCmRecord());
-    //         this.domain.setHeaderInfo(this.domain.getCmRecord());
-    //         if (cmData.isCmViewOnly) {
-    //             this.makeScreenViewOnly();
-    //         }
-    //         this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
-    //     } else {
-    //         this.setCmDataInScreen(this.getEmptyCmData());
-    //     }
-    // }
+    setCmDataInScreen(cmData) {
+        if (cmData) {
+            this.domain.setCmData(cmData);
+            this.domain.setCmRecord({ ...this.domain.getCmRecord(), ...this.domain.getCmRecordAdditionalInfo() });
+            // this.formatStringToDate(this.domain.getCmRecord());
+            // this.resetCmRecordTextAttachmentEditFlags(this.domain.getCmRecord());
+            this.domain.setHeaderInfo(this.domain.getCmRecord());
+            if (cmData.isCmViewOnly) {
+                // this.makeScreenViewOnly();
+            }
+        } else {
+            this.setCmDataInScreen(this.getEmptyCmData());
+        }
+    }
 
     // makeScreenViewOnly() {
     //     this.resetEditFlags();
