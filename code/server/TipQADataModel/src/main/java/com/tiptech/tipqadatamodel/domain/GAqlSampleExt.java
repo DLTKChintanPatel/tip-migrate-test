@@ -1,4 +1,4 @@
-// LINT_TAG 36FBC0FCB85856EA37D60750C6AA123FD3733362167B1AA3F765C402D8B916FC
+// LINT_TAG 4E9739168AF9FB41521FAA925BFD7AC28F23AE296FBCEB3EDCE680770B52134F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,8 +21,8 @@ public class GAqlSampleExt extends DomainBase {
     
     private long gAqlSamplePk;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String businessUnit;
 

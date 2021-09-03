@@ -1,12 +1,13 @@
-// LINT_TAG 27DAD5E1BF9BA3B0453372633EA77FF7CD4B0F20E751BAEC4E4933BF741E0975
+// LINT_TAG B4BEBFA27A1E06094F67DE19A6FD366600E12174555F109A92C46A8F7E48A007
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -51,15 +52,15 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private Long llComponentLnNumber;
     private String llComponentType;
     private String llMakeBuy;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date llEffectStartDate;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date llEffectEndDate;
     private String llComponentRelease;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date llComponentReleaseDate;
     private String llComponentBomConfigId;
     private String traceByUid;
@@ -127,11 +128,11 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String container;
     private String inventoryItemNumber;
     private String traceByInventoryItemNumber;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date shelfLifeExpiration;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeWipExpiration;
     private Long cureStepOrder;
     private Long cureSubStepOrder;

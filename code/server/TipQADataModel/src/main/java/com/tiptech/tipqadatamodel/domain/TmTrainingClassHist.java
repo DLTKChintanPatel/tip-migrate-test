@@ -1,7 +1,12 @@
-// LINT_TAG DB9643F0A63063B24F869036A662F7A915B3CF215DFE9AAFE02EDC2E594DC9D6
+// LINT_TAG FD77B4645CA63E6E6C756B5F12502EC7490C7D3032489E92F555A0EF12F382AF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -42,6 +47,8 @@ public class TmTrainingClassHist  extends DomainBase {
      private String RStatus;
      private long revision;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private Long tiMtsn;
      private long attachmentGrp2;

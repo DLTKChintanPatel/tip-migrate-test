@@ -12,19 +12,21 @@ import com.tiptech.tipqadatamodel.dto.SpcMachineDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcMachineListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -78,7 +80,7 @@ public class SpcMachineDAO extends BaseDAO {
 
     public void updateSaveSpcMachine(SpcMachines machine, boolean isNew) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
-        machine.setDateRevised(dateUtils.getCurrentDBDate());
+        machine.setDateRevised(dateUtils.getCurrentUTCDate());
         if (isNew) {
             machine.setRStatus("A");
             session.save(machine);
@@ -105,7 +107,7 @@ public class SpcMachineDAO extends BaseDAO {
             } else {
                 record.setRStatus("A");
             }
-            record.setDateRevised(dateUtils.getCurrentDBDate());
+            record.setDateRevised(dateUtils.getCurrentUTCDate());
             record.setRevisedBy(loginId);
             session.update(record);
         } else {

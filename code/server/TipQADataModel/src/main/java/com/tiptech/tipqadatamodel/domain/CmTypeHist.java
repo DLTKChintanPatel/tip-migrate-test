@@ -1,4 +1,4 @@
-// LINT_TAG 81C165BFECC5482719401136E22C904A5350D0CE6DD3372F4CA73F3B78CB23DC
+// LINT_TAG 1C14DD01A0EB76E34EAD0D90AF97A1D778E738B6DE6423EE368545029B7175FB
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -34,6 +34,7 @@ public class CmTypeHist extends DomainBase {
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateModified;
+
     private Long escNotifyNew;
     private Long escOverdueNew;
     private Long escNotifyWp;
@@ -52,6 +53,34 @@ public class CmTypeHist extends DomainBase {
     private String poNumberValidate;
     private String programValidate;
     private String customerNumberValidate;
+
+    // Integration
+    private String reqlinkedCaClsBefCompCm;
+    private String transferTextGenCA;
+    private String useCmTypeToCaTypeRel;
+    // Validation
+    private String reqCategoryCode;
+    private String reqChangeClassification;
+    private String reqChangeDesc;
+    private String reqChangeEffectivity;
+    private String reqChangePriority;
+    private String reqDmNumber;
+    private String reqReasonForChange;
+    // Void / Revision / Reassingment
+    private String alwVdFromNew;
+    private String alwVdFromWp;
+    private String alwVdFromWa;
+    private String alwVdFromWcl;
+    private String alwVdFromCls;
+    private String restrictCls;
+    private String alwRvrsFromCls;
+    private String rvrsCmntPrmpt;
+    private String forceReverseComment;
+    private String reasCmntPrmpt;
+    private String forceReassignComment;
+    private String resetEscIfReassign;
+    private String limitReassignToAuthor;
+
     // TODO: more fields are yet to be added
 
 
@@ -360,5 +389,189 @@ public class CmTypeHist extends DomainBase {
 
     public void setCustomerNumberValidate(String customerNumberValidate) {
         this.customerNumberValidate = customerNumberValidate;
+    }
+
+    public String getReqlinkedCaClsBefCompCm() {
+        return reqlinkedCaClsBefCompCm;
+    }
+
+    public void setReqlinkedCaClsBefCompCm(String reqlinkedCaClsBefCompCm) {
+        this.reqlinkedCaClsBefCompCm = reqlinkedCaClsBefCompCm;
+    }
+
+    public String getTransferTextGenCA() {
+        return transferTextGenCA;
+    }
+
+    public void setTransferTextGenCA(String transferTextGenCA) {
+        this.transferTextGenCA = transferTextGenCA;
+    }
+
+    public String getUseCmTypeToCaTypeRel() {
+        return useCmTypeToCaTypeRel;
+    }
+
+    public void setUseCmTypeToCaTypeRel(String useCmTypeToCaTypeRel) {
+        this.useCmTypeToCaTypeRel = useCmTypeToCaTypeRel;
+    }
+
+    public String getReqCategoryCode() {
+        return reqCategoryCode;
+    }
+
+    public void setReqCategoryCode(String reqCategoryCode) {
+        this.reqCategoryCode = reqCategoryCode;
+    }
+
+    public String getReqChangeClassification() {
+        return reqChangeClassification;
+    }
+
+    public void setReqChangeClassification(String reqChangeClassification) {
+        this.reqChangeClassification = reqChangeClassification;
+    }
+
+    public String getReqChangeDesc() {
+        return reqChangeDesc;
+    }
+
+    public void setReqChangeDesc(String reqChangeDesc) {
+        this.reqChangeDesc = reqChangeDesc;
+    }
+
+    public String getReqChangeEffectivity() {
+        return reqChangeEffectivity;
+    }
+
+    public void setReqChangeEffectivity(String reqChangeEffectivity) {
+        this.reqChangeEffectivity = reqChangeEffectivity;
+    }
+
+    public String getReqChangePriority() {
+        return reqChangePriority;
+    }
+
+    public void setReqChangePriority(String reqChangePriority) {
+        this.reqChangePriority = reqChangePriority;
+    }
+
+    public String getReqDmNumber() {
+        return reqDmNumber;
+    }
+
+    public void setReqDmNumber(String reqDmNumber) {
+        this.reqDmNumber = reqDmNumber;
+    }
+
+    public String getReqReasonForChange() {
+        return reqReasonForChange;
+    }
+
+    public void setReqReasonForChange(String reqReasonForChange) {
+        this.reqReasonForChange = reqReasonForChange;
+    }
+
+    public String getAlwVdFromNew() {
+        return alwVdFromNew;
+    }
+
+    public void setAlwVdFromNew(String alwVdFromNew) {
+        this.alwVdFromNew = alwVdFromNew;
+    }
+
+    public String getAlwVdFromWp() {
+        return alwVdFromWp;
+    }
+
+    public void setAlwVdFromWp(String alwVdFromWp) {
+        this.alwVdFromWp = alwVdFromWp;
+    }
+
+    public String getAlwVdFromWa() {
+        return alwVdFromWa;
+    }
+
+    public void setAlwVdFromWa(String alwVdFromWa) {
+        this.alwVdFromWa = alwVdFromWa;
+    }
+
+    public String getAlwVdFromWcl() {
+        return alwVdFromWcl;
+    }
+
+    public void setAlwVdFromWcl(String alwVdFromWcl) {
+        this.alwVdFromWcl = alwVdFromWcl;
+    }
+
+    public String getAlwVdFromCls() {
+        return alwVdFromCls;
+    }
+
+    public void setAlwVdFromCls(String alwVdFromCls) {
+        this.alwVdFromCls = alwVdFromCls;
+    }
+
+    public String getRestrictCls() {
+        return restrictCls;
+    }
+
+    public void setRestrictCls(String restrictCls) {
+        this.restrictCls = restrictCls;
+    }
+
+    public String getAlwRvrsFromCls() {
+        return alwRvrsFromCls;
+    }
+
+    public void setAlwRvrsFromCls(String alwRvrsFromCls) {
+        this.alwRvrsFromCls = alwRvrsFromCls;
+    }
+
+    public String getRvrsCmntPrmpt() {
+        return rvrsCmntPrmpt;
+    }
+
+    public void setRvrsCmntPrmpt(String rvrsCmntPrmpt) {
+        this.rvrsCmntPrmpt = rvrsCmntPrmpt;
+    }
+
+    public String getForceReverseComment() {
+        return forceReverseComment;
+    }
+
+    public void setForceReverseComment(String forceReverseComment) {
+        this.forceReverseComment = forceReverseComment;
+    }
+
+    public String getReasCmntPrmpt() {
+        return reasCmntPrmpt;
+    }
+
+    public void setReasCmntPrmpt(String reasCmntPrmpt) {
+        this.reasCmntPrmpt = reasCmntPrmpt;
+    }
+
+    public String getForceReassignComment() {
+        return forceReassignComment;
+    }
+
+    public void setForceReassignComment(String forceReassignComment) {
+        this.forceReassignComment = forceReassignComment;
+    }
+
+    public String getResetEscIfReassign() {
+        return resetEscIfReassign;
+    }
+
+    public void setResetEscIfReassign(String resetEscIfReassign) {
+        this.resetEscIfReassign = resetEscIfReassign;
+    }
+
+    public String getLimitReassignToAuthor() {
+        return limitReassignToAuthor;
+    }
+
+    public void setLimitReassignToAuthor(String limitReassignToAuthor) {
+        this.limitReassignToAuthor = limitReassignToAuthor;
     }
 }

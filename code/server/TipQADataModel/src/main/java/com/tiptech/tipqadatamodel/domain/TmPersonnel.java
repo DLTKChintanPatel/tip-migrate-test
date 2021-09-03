@@ -1,7 +1,12 @@
-// LINT_TAG C59F52807286F1D2002EAA8524FD1DD13A8D4EAAEE597D0801C61E356BABE3ED
+// LINT_TAG 1A3F32A2BF581E7CAF244BA1478368FFA9C36C00CD8E967E39232A368B0F7E6F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.sql.Clob;
 import java.util.Date;
@@ -36,6 +41,8 @@ public class TmPersonnel  extends DomainBase {
      private Date nextAssessmentDate;
      private long revision;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private Clob commentsText;
      private Date hostLastImportDate;

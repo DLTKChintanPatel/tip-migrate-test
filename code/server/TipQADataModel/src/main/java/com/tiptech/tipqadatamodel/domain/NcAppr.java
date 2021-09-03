@@ -1,12 +1,13 @@
-// LINT_TAG CA40C8D98EB866F704F110356B31C53397418023039BFFC46207488DC5C70097
+// LINT_TAG 390185F6EC0C3CC7FA25857AACE2E86FCBF6D27807E85D1CFDE94B793F87585D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -21,8 +22,8 @@ public class NcAppr  extends DomainBase {
      private String revision;
      private Long asmntOrder;
      private String approvedby;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date datetimeAppr;
      private String approvalStatus;
      private String businessUnit;

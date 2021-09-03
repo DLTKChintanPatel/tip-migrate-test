@@ -1,4 +1,4 @@
-// LINT_TAG F3B484F01FC3A8590A7B6D7E7CB7BD41CA094CCCA0739F62878F5F763755FA85
+// LINT_TAG 814B7710A2A19583994AB74F046FAACF49FC9CEA969B210B95CEC6FE5D1847FD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
@@ -99,7 +99,7 @@ public class CmTypeService {
             }
         }
 
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         cmType.setDateModified(now);
         cmType.setWhoModified(userInfo.getLoginId());
         cmType.setTypeRev(cmType.getTypeRev() + 1);

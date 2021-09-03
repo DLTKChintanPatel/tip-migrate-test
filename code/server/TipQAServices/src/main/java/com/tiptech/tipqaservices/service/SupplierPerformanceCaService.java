@@ -117,7 +117,7 @@ public class SupplierPerformanceCaService {
         
         /* Demerit Total Qty = size of caTransactions with isLateResponse = true (List<SupplierCaTransaction>) */
 
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         if (srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0) {
             demerit.setLateResponse(new BigDecimal(resultListLateResponse.stream()
                     .filter(lr -> lr.isLateResponse(currentDbDate))

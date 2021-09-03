@@ -78,7 +78,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgCategoryList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GCategory> existingCategoryCodeMap = getExistingCategoryCodeMap(resultantMigrationDTO.getgCategoryList(), businessUnitList);
             for (GCategory gCategory : resultantMigrationDTO.getgCategoryList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCategoryCodeMap.get(gCategory.getCategory()) != null, importTracker);

@@ -82,7 +82,7 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getGtToolFamilyList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GtToolFamily> existingToolFamilyMap = getExistingToolFamilyMap(resultantMigrationDTO.getGtToolFamilyList(), businessUnitList);
             for (GtToolFamily gtToolFamily : resultantMigrationDTO.getGtToolFamilyList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingToolFamilyMap.get(gtToolFamily.getToolFamily()) != null, importTracker);

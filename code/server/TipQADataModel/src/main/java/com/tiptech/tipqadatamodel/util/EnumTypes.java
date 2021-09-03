@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class EnumTypes {
@@ -891,6 +892,19 @@ public final class EnumTypes {
             this.value = value;
         }
 
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum TIMEZONE_ID {
+        UTC("UTC"),
+        DEFAULT(TimeZone.getDefault().getID());
+
+        private final String value;
+        TIMEZONE_ID(String value) {
+            this.value = value;
+        }
         public String getValue() {
             return value;
         }

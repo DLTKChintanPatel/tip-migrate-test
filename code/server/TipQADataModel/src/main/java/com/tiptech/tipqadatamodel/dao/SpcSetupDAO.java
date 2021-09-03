@@ -189,7 +189,7 @@ public class SpcSetupDAO extends BaseDAO {
         businessUnits.add(spcSetupDTO.getBusinessUnit());
         List<SpcSetupDTO> spcSetupDTOs = getSpcSetup(businessUnits);
         long spcsetupSn = 1;
-        Date revisionDate = utilDAO.getDBCurrentDate();
+        Date revisionDate = utilDAO.getCurrentUTCDate();
         if(!isNull(spcSetupDTOs) && !spcSetupDTOs.isEmpty()) {
             spcsetupSn = spcSetupDTOs.get(0).getSpcsetupSn() + 1;
         }

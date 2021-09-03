@@ -1,4 +1,4 @@
-// LINT_TAG C6D6773665948F20D759D8A722FDF35FE117CDB804F4D4E5A67CA3457F6853DF
+// LINT_TAG CA22C3487450E6967E67B5A59B6DD145D3519354AEABE7A4B82986AEF36B2A0D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,8 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 
 import java.util.Date;
@@ -27,8 +27,8 @@ public class AcExportClassification extends DomainBase{
     @JsonProperty("RStatus")
     private String RStatus;
     private String revisedBy;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public AcExportClassification() {

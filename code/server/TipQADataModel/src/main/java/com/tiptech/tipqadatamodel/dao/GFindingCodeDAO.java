@@ -86,7 +86,7 @@ public class GFindingCodeDAO extends BaseDAO{
     
     public void updateSaveFindingCode(GFindingCodes findingCode, boolean isNew) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
-        findingCode.setDateRevised(dateUtils.getCurrentDBDate());
+        findingCode.setDateRevised(dateUtils.getCurrentUTCDate());
         if(isNew) {
             findingCode.setRStatus("A");
             session.save(findingCode);
@@ -114,7 +114,7 @@ public class GFindingCodeDAO extends BaseDAO{
                 record.setRStatus("A");
             }
             record.setRevisedBy(loginId);
-            record.setDateRevised(dateUtils.getCurrentDBDate());
+            record.setDateRevised(dateUtils.getCurrentUTCDate());
             session.update(record);
         } else {
             response.setMessage("FINDING_CODE_NOT_FOUND");

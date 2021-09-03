@@ -1,11 +1,12 @@
-// LINT_TAG E0385563C2FF584C395D28A603A8F06021A0E6564A1CBC2BCBB226C6A035C6A4
+// LINT_TAG 8A4D3B22150EC713F1472630BA04985BBC9A7B43B006BA5B3B842E78882A5BA7
 
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -19,8 +20,8 @@ public class ProgramLoginRelDTO extends BaseRequestDTO{
     private String loginid;
     private String firstname;
     private String lastname;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String businessUnit;

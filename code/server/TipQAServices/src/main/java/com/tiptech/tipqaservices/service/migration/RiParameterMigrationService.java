@@ -267,7 +267,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
         riSetupDTO.setRiSetup(riSetupCurr);
         receivingInspectionService.saveRiSetup(riSetupDTO);
 
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         long sn = receivingDAO.getMaxRisetupSn(userInfo.getBusinessUnit());
         customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                 migrationDTO,

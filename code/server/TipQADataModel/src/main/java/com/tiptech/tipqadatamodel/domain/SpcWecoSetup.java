@@ -1,7 +1,12 @@
-// LINT_TAG 20E83784FF068D029DC1B81D96ACDAAB5B7109D5E0B0FEBEA8B3B43C984675B6
+// LINT_TAG 88701C8D20B5FFFB0EEC6841BAC587AC74F30ECA22CEB0F0F518E9977A29D7A4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Dec 4, 2018 12:29:59 PM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -15,6 +20,8 @@ public class SpcWecoSetup extends DomainBase {
      private long spcsetupSn;
      private String businessUnit;
      private String revisedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisionDate;
      private String activateControlRules;
      private String weco1OutsideZoneA;

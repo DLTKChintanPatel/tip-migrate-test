@@ -211,7 +211,7 @@ public class GlobalProductSetupService {
         GSetup gSetup = gSetupDao.getGSetup(session,TipUtils.TIPWEB_IDENTIFIER);
 
         long newRevision = gSetup.getGsetupSn() + 1;
-        Date now = utilDAO.getDBCurrentDate(session);
+        Date now = utilDAO.getCurrentUTCDate();
 
         GSetup newSetup = new GSetup();
         String[] ignore = {"GSetupPk", "gsetupSn"};
@@ -273,7 +273,7 @@ public class GlobalProductSetupService {
         if ("T".equals(request.getSuppressSsoApproval())) {
             List<GBusinessUnit> buObjList = businessUnitDao.getAllBusinessUnitList();
             GBusinessUnit buFromDb = null;
-            Date currentDate = utilDAO.getDBCurrentDate(session);
+            Date currentDate = utilDAO.getCurrentUTCDate();
             for(GBusinessUnit buFromDbOld : buObjList) {
                 if ("T".equals(buFromDbOld.getActivateOpWitness())) {
                     buFromDb = new GBusinessUnit();

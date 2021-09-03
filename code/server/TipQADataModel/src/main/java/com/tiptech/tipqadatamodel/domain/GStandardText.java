@@ -1,9 +1,14 @@
-// LINT_TAG EE26184031BEF03CF4C8340DF500C94673357A4EB3B4437015CC05EA26BA56CA
+// LINT_TAG 98B03E88A45CFDDED51A6E829FCF36193F1560B8687FACC9487A02F56E74C493
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -17,6 +22,8 @@ public class GStandardText  extends DomainBase {
      private String shortDesc;
      private Long standardTextMtsn;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String businessUnit;
      private long attachmentGrp;

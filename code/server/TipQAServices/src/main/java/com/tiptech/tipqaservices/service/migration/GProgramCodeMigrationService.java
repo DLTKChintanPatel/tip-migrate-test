@@ -63,7 +63,7 @@ public class GProgramCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgProgramCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GProgramCode> existingProgramCode = getExistingProgramCodeMap(resultantMigrationDTO.getgProgramCodeList(), businessUnitList);
             for (GProgramCode programCode : resultantMigrationDTO.getgProgramCodeList()) {

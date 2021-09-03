@@ -93,7 +93,7 @@ public class PopupMigrationService {
             } else {
                 businessUnits = popupsByBusinessUnits.stream().map(GDllForms::getBusinessUnit).collect(Collectors.toSet());
             }
-            Date dateNow = dateUtils.getCurrentDBDate();
+            Date dateNow = dateUtils.getCurrentUTCDate();
             //Get all Nc Type with different revisions where Popup 21 is being used. List is ordered by Nc Type and Type Revision (It is important)
             List<NcTypeHist> ncTypeByRevision =  popupMigrationDao.getNcTypeByPopupId(popupId, session);
             //Group by Nc Type by business units
@@ -479,7 +479,7 @@ public class PopupMigrationService {
             } else {
                 businessUnits = popupsByBusinessUnits.stream().map(GDllForms::getBusinessUnit).collect(Collectors.toSet());
             }
-            Date dateNow = dateUtils.getCurrentDBDate();
+            Date dateNow = dateUtils.getCurrentUTCDate();
             //Get all Ca Type with different revisions where Popup 34 is being used. List is ordered by Ca Type and Type Revision (It is important)
             List<CaTypeHist> caTypeByRevision =  popupMigrationDao.getCaTypeByPopupId(popIdToMigrate, session);
             //Group by Ca Type by business units
