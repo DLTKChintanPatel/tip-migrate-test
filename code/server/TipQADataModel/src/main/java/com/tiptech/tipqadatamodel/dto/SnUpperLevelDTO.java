@@ -1,10 +1,13 @@
-// LINT_TAG 6CDED2432C35D44FD091185B2BC0D3084B4273DFAB385F204A5B38C7BB660D31
+// LINT_TAG 6371B2C71B665E7A35708FC5B56E88DEC81BBD2A4349615105F2956BEAEEDCF0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -20,8 +23,8 @@ public class SnUpperLevelDTO {
     private String ulOperation;
     private String RStatus;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String ulPartRev;
     private String businessUnit;
@@ -34,8 +37,8 @@ public class SnUpperLevelDTO {
     private String ulHeatCode;
     private String ulTraceCode;
     private String uidConfirmed;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateConfirmed;
     private String whoConfirmed;
     private String storedUid;

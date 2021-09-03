@@ -188,7 +188,7 @@ public class TestInspectSaveService {
                 inspectionQtyToAddOrRemove = BigDecimal.ZERO.subtract(requestDTO.getInspectionQty());
             }
         }
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         
         //if not a re-inspection or
         // a re-inspection and not an NC linked sn-test inpection exists (any record with ncn > 0 in sn_trans_hist)
@@ -296,7 +296,7 @@ public class TestInspectSaveService {
             throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
         }
         
-        Date dateUsed = dateUtils.getCurrentDBDate();
+        Date dateUsed = dateUtils.getCurrentUTCDate();
         String userDept = "";
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(requestDTO.getLoginId(), requestDTO.getLoginId());
         if(!isNull(acIdsBum)) {

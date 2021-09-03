@@ -339,7 +339,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getApqTypeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             importChildEntityRecords(importTracker, resultantMigrationDTO);
             Map<String, ApqTypeHist> existingApqTypes = getExisitingApqTypeMap(resultantMigrationDTO.getApqTypeList(), importTracker.getConfiguration().getBusinessUnitList());
 

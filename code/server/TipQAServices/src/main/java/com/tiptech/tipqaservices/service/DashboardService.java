@@ -1,4 +1,4 @@
-// LINT_TAG 32682C2999DF0167B0B3C698B2163154ABA736686957F5C1F68D6D844E679180
+// LINT_TAG AA4B8618155CD8CD5B446AC75DE78B07591D1DA917C28765522D9747DCC591E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -276,7 +276,7 @@ public class DashboardService {
             chart.setSupplierDashboard("T");
         }
 
-        chart.setDateModified(utilDao.getDBCurrentDate());
+        chart.setDateModified(utilDao.getCurrentUTCDate());
         chart.setWhoModified(loginId);
         chart.setrStatus("A");
 
@@ -545,7 +545,7 @@ public class DashboardService {
         int varCnt = 0;
         Set<String> tj = new HashSet();
 
-        Date today = DateUtils.truncate(utilDao.getDBCurrentDate(), Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(utilDao.getCurrentUTCDate(), Calendar.DAY_OF_MONTH);
 
         try {
             for ( QueryCriteria crit : q.getConditions() ) {
@@ -888,10 +888,24 @@ public class DashboardService {
                         userMap = mapMap.get(bu);
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setNcCount(userMap.get(log));
+                            dto.setNcApprCount(userMap.get(log));
                         }
                     }
                 }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNCAssignedCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), ncTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setNcAssignedCount(userMap.get(log));
+                        }
+                    }
+                }
+
+
 
                 mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupNcTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
                 if (!mapMap.isEmpty()) {
@@ -912,7 +926,19 @@ public class DashboardService {
                         userMap = mapMap.get(bu);
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setCaCount(userMap.get(log));
+                            dto.setCaApprCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCaAssignedCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), caTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setCaAssignedCount(userMap.get(log));
                         }
                     }
                 }
@@ -936,7 +962,19 @@ public class DashboardService {
                         userMap = mapMap.get(bu);
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setChCount(userMap.get(log));
+                            dto.setChApprCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupChAssignedCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), chTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setChAssignedCount(userMap.get(log));
                         }
                     }
                 }
@@ -960,7 +998,19 @@ public class DashboardService {
                         userMap = mapMap.get(bu);
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setDmCount(userMap.get(log));
+                            dto.setDmApprCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupDmAssignedCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), dmTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setDmAssignedCount(userMap.get(log));
                         }
                     }
                 }
@@ -1047,18 +1097,18 @@ public class DashboardService {
                         userMap = mapMap.get(bu);
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setApqCount(userMap.get(log));
+                            dto.setApqApprCount(userMap.get(log));
                         }
                     }
                 }
 
-                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), rskTypesToView);
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupApqAssignedCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), apqTypesToView);
                 if (!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setRskCount(userMap.get(log));
+                            dto.setApqAssignedCount(userMap.get(log));
                         }
                     }
                 }
@@ -1080,7 +1130,18 @@ public class DashboardService {
                         userMap = mapMap.get(bu);
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
-                            dto.setFmeCount(userMap.get(log));
+                            dto.setFmeApprCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeAssignedCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), fmeTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setFmeAssignedCount(userMap.get(log));
                         }
                     }
                 }
@@ -1092,6 +1153,61 @@ public class DashboardService {
                         for (String log : userMap.keySet()) {
                             DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
                             dto.setFmeTaskCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), rskTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setFmeApprCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupFmeTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setFmeTaskCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), rskTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setRskApprCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskAssignedCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), rskTypesToView);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setRskAssignedCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupRskTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit());
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardApprGrpCountDTO dto = getDashboardApprGrpDTOList(bu, log, result);
+                            dto.setRskTaskCount(userMap.get(log));
                         }
                     }
                 }
@@ -1185,7 +1301,19 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setNcCount(userMap.get(log));
+                        dto.setNcAssignedCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getApprNcCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setNcApprCount(userMap.get(log));
                     }
                 }
             }
@@ -1209,7 +1337,19 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setCaCount(userMap.get(log));
+                        dto.setCaAssignedCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getApprCaCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setCaApprCount(userMap.get(log));
                     }
                 }
             }
@@ -1233,7 +1373,19 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setChCount(userMap.get(log));
+                        dto.setChAssignedCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getApprChCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setChApprCount(userMap.get(log));
                     }
                 }
             }
@@ -1257,7 +1409,19 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setDmCount(userMap.get(log));
+                        dto.setDmAssignedCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getApprDmCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    // ...
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setDmApprCount(userMap.get(log));
                     }
                 }
             }
@@ -1280,7 +1444,18 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setApqCount(userMap.get(log));
+                        dto.setApqAssignedCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getApprAPQCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setApqApprCount(userMap.get(log));
                     }
                 }
             }
@@ -1302,7 +1477,18 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setRskCount(userMap.get(log));
+                        dto.setRskAssignedCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getAssignedRskCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setRskApprCount(userMap.get(log));
                     }
                 }
             }
@@ -1324,7 +1510,18 @@ public class DashboardService {
                     userMap = mapMap.get(bu);
                     for (String log : userMap.keySet()) {
                         DashboardActionCountDTO dto = getDACDTO(bu, log, result);
-                        dto.setFmeCount(userMap.get(log));
+                        dto.setFmeAssignedCount(userMap.get(log));
+                    }
+                }
+            }
+
+            mapMap = gDashboardAssignedUsersDAO.getApprFmeCounts(session, logins);
+            if(!mapMap.isEmpty()) {
+                for (String bu : mapMap.keySet()) {
+                    userMap = mapMap.get(bu);
+                    for (String log : userMap.keySet()) {
+                        DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                        dto.setFmeApprCount(userMap.get(log));
                     }
                 }
             }

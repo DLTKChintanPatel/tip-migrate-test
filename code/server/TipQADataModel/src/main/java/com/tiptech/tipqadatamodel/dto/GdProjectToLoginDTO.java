@@ -1,14 +1,15 @@
-// LINT_TAG BC39CCA1F423C24BF344B8FB8A555413ED9194DAD4C5CA7FE0FE81C18788E8CF
+// LINT_TAG 4EBE6C020ECD7F4D9C446F1AEC03F4457F283020D13F86AEAF841BD0F6EE8529
 
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.util.Date;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.Date;
 
 @Getter
 @Setter
@@ -17,8 +18,8 @@ public class GdProjectToLoginDTO {
     private long gdProjectToLoginPk;
     private String project;
     private String loginid;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String businessUnit;

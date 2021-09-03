@@ -513,7 +513,7 @@ public class SerialNumberRangeService {
             //   - compare # returned to ensure we found the correct quantity
 //            System.out.println(" Search: " + snPattern);
 
-            Triple<String, String, String> snPatternAndSns = insertDates(snPattern, startingSn, endingSn, dateUtils.getCurrentDBDate());
+            Triple<String, String, String> snPatternAndSns = insertDates(snPattern, startingSn, endingSn, dateUtils.getCurrentUTCDate());
             snPattern = snPatternAndSns.getLeft();
             startingSn = snPatternAndSns.getMiddle();
             endingSn = snPatternAndSns.getRight();

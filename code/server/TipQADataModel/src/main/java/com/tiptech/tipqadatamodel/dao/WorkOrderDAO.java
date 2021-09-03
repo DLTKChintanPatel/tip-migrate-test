@@ -610,7 +610,7 @@ public class WorkOrderDAO extends BaseDAO {
         record.setRStatus("A");
         record.setRouteRev(routeRev);
         record.setWhoModifiedStep(loginId);
-        record.setDateModifiedStep(dateUtils.getCurrentDBDate());
+        record.setDateModifiedStep(dateUtils.getCurrentUTCDate());
         session.update(record);
     }
 
@@ -1532,7 +1532,7 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("stepOrderSub", request.getStepOrderSub());
         query.setParameter("routeRev", request.getRouteRev());
         query.setParameter("modifiedBy", request.getWhoModifiedStep());
-        query.setParameter("currentDate", dateUtils.getCurrentDBDate());
+        query.setParameter("currentDate", dateUtils.getCurrentUTCDate());
         success = query.executeUpdate() > 0;
         return success;
     }

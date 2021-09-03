@@ -1,12 +1,13 @@
-// LINT_TAG 105CE8B64EF370F09C357FD0A5318C1E78BD3A14431703B7B2D753E01DF3A962
+// LINT_TAG 1D78CB2D9B8CCD6DF7A78325167AEFF9F5F3ED2C99AFFBE4DC97D111C2C6DF5F
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -29,8 +30,8 @@ public class GAutoLevelDTO {
     private String sampleType;
     // from ext
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     
     public GAutoLevelDTO() {}

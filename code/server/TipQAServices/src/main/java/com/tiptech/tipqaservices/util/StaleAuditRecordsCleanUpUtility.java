@@ -44,7 +44,7 @@ public class StaleAuditRecordsCleanUpUtility {
         Session session = sessionFactory.getCurrentSession();
         List<GAudit> staleAuditRecords = null;
         try {
-            Date currentDate = utilDao.getDBCurrentDate();
+            Date currentDate = utilDao.getCurrentUTCDate();
             LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
             localDateTime = localDateTime.minusDays(1);
             Date currentDateMinusOneDay = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());

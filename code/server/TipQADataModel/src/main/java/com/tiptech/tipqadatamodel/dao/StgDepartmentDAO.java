@@ -106,7 +106,7 @@ public class StgDepartmentDAO {
     }
 
     private void validateStgDepartment(StgDepartment stgDepartment, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgDepartment, logId, agentInfo, currentTime, logs);
         stgDepartment.validateAllStringColumns(validationDto);
     }

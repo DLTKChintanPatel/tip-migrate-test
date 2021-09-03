@@ -170,7 +170,7 @@ public class GTaskPlanTemplateService {
             response.setMessage("DUPLICATE_TEMPLATE_NAME");
         } else {
             gTaskPlanTemplateUpper = req.getTaskTemplate();
-            gTaskPlanTemplateUpper.setDateModified(dateUtils.getCurrentDBDate());
+            gTaskPlanTemplateUpper.setDateModified(dateUtils.getCurrentUTCDate());
             gTaskPlanTemplateUpper.setWhoModified(userInfo.getLoginId());
             if(req.isIsNew()) {
                 ZNextId gTaskPlanTemplateUpperNext = null;
@@ -235,7 +235,7 @@ public class GTaskPlanTemplateService {
                        continue;
                     } 
                 }
-                lowerRecord.setDateModified(dateUtils.getCurrentDBDate());
+                lowerRecord.setDateModified(dateUtils.getCurrentUTCDate());
                 lowerRecord.setWhoModified(userInfo.getLoginId());
                 lowerRecord.setTaskDesc(currentTaskCode.getTaskDesc());
                 lowerRecord.setTaskPlanMtsn(handleMemoTextForSaveOrUpdateTaskPlanLower(lowerRecord, currentTaskCode, req));

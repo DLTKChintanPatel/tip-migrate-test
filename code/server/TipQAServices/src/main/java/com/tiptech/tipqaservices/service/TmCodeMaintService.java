@@ -101,7 +101,7 @@ public class TmCodeMaintService {
             if(request.getIsNew() == true){
                 request.getJobTypeRecord().setRStatus("A");
             }
-            request.getJobTypeRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getJobTypeRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getJobTypeRecord().setRevisedBy(userInfo.getLoginId());
             tmCodeMaintDAO.saveOrUpdate(request.getJobTypeRecord());
             response.setJobTypeRecord(tmCodeMaintDAO.getJobTypeCode(request.getJobTypeRecord().getJobCode(), businessUnits));
@@ -132,7 +132,7 @@ public class TmCodeMaintService {
                 request.getPersonnelClassRecord().setRStatus("A");
             }
             request.getPersonnelClassRecord().setRevisedBy(userInfo.getLoginId());
-            request.getPersonnelClassRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getPersonnelClassRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             tmCodeMaintDAO.saveOrUpdate(request.getPersonnelClassRecord());
             response.setPersonnelClassRecord(tmCodeMaintDAO.getPersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits));
         }
@@ -158,7 +158,7 @@ public class TmCodeMaintService {
                 request.getPersonnelType().setRStatus("A");
             }
             request.getPersonnelType().setRevisedBy(userInfo.getLoginId());
-            request.getPersonnelType().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getPersonnelType().setDateRevised(dateUtils.getCurrentUTCDate());
             tmCodeMaintDAO.saveOrUpdate(request.getPersonnelType());
             response.setPersonnelType(tmCodeMaintDAO.getPersonnelType(request.getPersonnelType().getPersonnelType(), businessUnits));
         }
@@ -184,7 +184,7 @@ public class TmCodeMaintService {
                 request.getSkillClassificationRecord().setRStatus("A");
             }
             request.getSkillClassificationRecord().setRevisedBy(userInfo.getLoginId());
-            request.getSkillClassificationRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getSkillClassificationRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             tmCodeMaintDAO.saveOrUpdate(request.getSkillClassificationRecord());
             response.setSkillClassificationRecord(tmCodeMaintDAO.getSkillClassification(request.getSkillClassificationRecord().getSkillClass(), businessUnits));
         }
@@ -209,7 +209,7 @@ public class TmCodeMaintService {
             if(request.isIsNew()== true){
                 request.getSurveyFollowUpRecord().setRStatus("A");
             }
-            request.getSurveyFollowUpRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getSurveyFollowUpRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getSurveyFollowUpRecord().setRevisedBy(userInfo.getLoginId());
             tmCodeMaintDAO.saveOrUpdate(request.getSurveyFollowUpRecord());
             response.setSurveyFollowUpRecord(tmCodeMaintDAO.getSurveyFollowUp(request.getSurveyFollowUpRecord().getSurveyFreq(), businessUnits));
@@ -235,7 +235,7 @@ public class TmCodeMaintService {
             if(request.isIsNew()== true){
                 request.getTrainingMethodRecord().setRStatus("A");
             }
-            request.getTrainingMethodRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getTrainingMethodRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getTrainingMethodRecord().setRevisedBy(userInfo.getLoginId());
             tmCodeMaintDAO.saveOrUpdate(request.getTrainingMethodRecord());
             response.setTrainingMethodRecord(tmCodeMaintDAO.getTrainingMethod(request.getTrainingMethodRecord().getTrainingMethod(), businessUnits));
@@ -261,7 +261,7 @@ public class TmCodeMaintService {
             if(request.isIsNew()== true){
                 request.getRoomSetupRecord().setRStatus("A");
             }
-            request.getRoomSetupRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getRoomSetupRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getRoomSetupRecord().setRevisedBy(userInfo.getLoginId());
             tmCodeMaintDAO.saveOrUpdate(request.getRoomSetupRecord());
             response.setRoomSetupRecord(tmCodeMaintDAO.getRoomSetup(request.getRoomSetupRecord().getRoomSetup(), businessUnits));
@@ -287,7 +287,7 @@ public class TmCodeMaintService {
             if(request.isIsNew()== true){
                 request.getTrainingTypeRecord().setRStatus("A");
             }
-            request.getTrainingTypeRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getTrainingTypeRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getTrainingTypeRecord().setRevisedBy(userInfo.getLoginId());
             tmCodeMaintDAO.saveOrUpdate(request.getTrainingTypeRecord());
             response.setTrainingTypeRecord(tmCodeMaintDAO.getTrainingType(request.getTrainingTypeRecord().getTrainingType(), businessUnits));

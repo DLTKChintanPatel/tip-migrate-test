@@ -1,4 +1,4 @@
-// LINT_TAG 91D7EED5BA2C775097A133E265F8DAEF4E40D6A787FBC8DE941191C2382F49D0
+// LINT_TAG B25A0F5DBE2560D8F77089E7AB0092636D42918AE5E9F30F22E98EA871DEC0AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,9 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 
@@ -24,8 +25,8 @@ public class GSetupDTO extends BaseDTO {
     private String companyAdd2;
     private String companyAdd3;
     private String location;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date revisionDate;
     private String revisedBy;
     private String dbType;

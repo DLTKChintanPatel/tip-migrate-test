@@ -1,5 +1,10 @@
-// LINT_TAG E00EE9AC441BF31FE13036F5E082536E2634B5D8ECB052CA320C857BC5D4AB1
+// LINT_TAG 72F12B9F59FACBFEB9020D4388E5198D7B6978DFD2F9936E146471D308235524
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -13,6 +18,8 @@ public class ImSetup extends DomainBase {
     private String reqToolNum;
     private long revision;
     private String revisedBy;
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
     private Date revisionDate;
     private String toolNumValidate;
     private String matlOverConsNotifTemplate;

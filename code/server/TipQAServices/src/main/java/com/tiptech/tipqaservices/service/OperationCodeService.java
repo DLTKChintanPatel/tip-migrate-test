@@ -161,7 +161,7 @@ public class OperationCodeService {
     
     public SaveOperationCodeResponseDTO saveOrUpdateOperationCodeData(SaveOperationCodeDataRequestDTO request) throws SQLException, Exception{
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
-        Date dateModified = dateUtils.getCurrentDBDate();
+        Date dateModified = dateUtils.getCurrentUTCDate();
         if(!isNull(request)){
             List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getOperationRecord().getBusinessUnit());
             String approvalGroup = request.getOperationRecord().getApprovalGroup();
@@ -510,7 +510,7 @@ public class OperationCodeService {
             // it's already been built
             if ("I".equals(existingOpCodeRecord.getRStatus())) {
                 existingOpCodeRecord.setRStatus("A");
-                existingOpCodeRecord.setDateModified(dateUtils.getCurrentDBDate());
+                existingOpCodeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                 existingOpCodeRecord.setWhoModified(userInfo.getLoginId());
                 existingOpCodeRecord.setRevision(existingOpCodeRecord.getRevision() + 1);
                 operationDAO.saveOrUpdateOperationCode(existingOpCodeRecord, false, null, null);
@@ -522,7 +522,7 @@ public class OperationCodeService {
                 newOperationRecord = new GOperation();
                 BeanUtils.copyProperties(oldOperationRecord, newOperationRecord);
                 newOperationRecord.setGOperationPk(0);
-                newOperationRecord.setDateModified(dateUtils.getCurrentDBDate());
+                newOperationRecord.setDateModified(dateUtils.getCurrentUTCDate());
                 newOperationRecord.setWhoModified(userInfo.getLoginId());
                 newOperationRecord.setHostLastImportDate(null);
                 newOperationRecord.setHostMrpType("");
@@ -563,7 +563,7 @@ public class OperationCodeService {
                         instruction.setStepOrder(req.getStepOrder());
                         instruction.setStepOrderSub(req.getStepOrderSub());
                         instruction.setWhoModified(userInfo.getLoginId());
-                        instruction.setDateModified(dateUtils.getCurrentDBDate());
+                        instruction.setDateModified(dateUtils.getCurrentUTCDate());
                         instruction.setRecordChanged("F");
 
                         snSpecInstDAO.saveOrUpdateSnSpecInstruction(instruction);
@@ -633,7 +633,7 @@ public class OperationCodeService {
             GOperation newOperationRecord = new GOperation();
             BeanUtils.copyProperties(oldOperationRecord, newOperationRecord);
             newOperationRecord.setGOperationPk(0);
-            newOperationRecord.setDateModified(dateUtils.getCurrentDBDate());
+            newOperationRecord.setDateModified(dateUtils.getCurrentUTCDate());
             newOperationRecord.setWhoModified(userInfo.getLoginId());
             newOperationRecord.setHostLastImportDate(null);
             newOperationRecord.setHostMrpType("");
@@ -774,7 +774,7 @@ public class OperationCodeService {
         criteriaDAO.saveOrUpdate(ipOpToCrit);
 
         ipOpToCritExt.setRevisedBy(request.getLoginId());
-        ipOpToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+        ipOpToCritExt.setDateRevised(dateUtils.getCurrentUTCDate());
         ipOpToCritExt.setRStatus("A");
 
        if(ipOpToCritPk == 0L){

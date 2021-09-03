@@ -99,7 +99,7 @@ public class SkillValidationService {
         if(overriddenSkill != null) {
             GSkillLevelOverride req = new GSkillLevelOverride();
             BeanUtils.copyProperties(overriddenSkill, req);
-            req.setDateApproved(dateUtils.getCurrentDBDate());
+            req.setDateApproved(dateUtils.getCurrentUTCDate());
             if(!StringHelper.isNullorEmpty(overriddenSkill.getComments())) {
                 long mtsn = memoService.saveMemo("G", overriddenSkill.getBusinessUnit(), overriddenSkill.getComments(), new Long(0));
                 req.setOverrideMtsn(mtsn);

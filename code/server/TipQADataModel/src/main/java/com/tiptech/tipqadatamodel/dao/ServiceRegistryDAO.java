@@ -69,7 +69,7 @@ public class ServiceRegistryDAO {
             throw new IllegalArgumentException();
         }
 
-        time = dateUtils.getCurrentDBDate();
+        time = dateUtils.getCurrentUTCDate();
         entity.setUpdatedAt(time);
         session.update(entity);
 
@@ -84,7 +84,7 @@ public class ServiceRegistryDAO {
         Query<ServiceRegistry> query;
         Session session;
 
-        lowerBound = dateUtils.getCurrentDBDate().getTime() - delMinutes * 60000;
+        lowerBound = dateUtils.getCurrentUTCDate().getTime() - delMinutes * 60000;
 
         criteriaBuilder = sessionFactory.getCriteriaBuilder();
         criteriaQuery = criteriaBuilder.createQuery(ServiceRegistry.class);

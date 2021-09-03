@@ -1,5 +1,10 @@
-// LINT_TAG FB1F37F82E824660ABEAB8AB0AD10758BA96B3227297CB425B4467C175B2C649
+// LINT_TAG 486B7CBDFB40E7013BA58A1CCB7D9BD3CE5C3919BC8CFB3D75CF9286EE30BC00
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -8,6 +13,8 @@ public class AcIdCountryCodeRelAuditDTO {
     private long acIdCntryCodeRelAuditPk;
     private String loginid;
     private String countryCode;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String recordStatus;

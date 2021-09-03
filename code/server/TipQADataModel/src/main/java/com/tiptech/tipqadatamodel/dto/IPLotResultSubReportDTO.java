@@ -1,4 +1,4 @@
-// LINT_TAG 7EE184F69F31DCCCD330AB441519FFEB7AD69AB22C1D03500901B85EB0344FA3
+// LINT_TAG 650B7CDA820E1D9AA53378230E2B62BDDF801C92CE4F8BC68528B1028D261438
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -6,6 +6,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -16,8 +19,8 @@ public class IPLotResultSubReportDTO {
     private BigDecimal qtyAccepted;
     private BigDecimal qtyScrap;
     private BigDecimal qtyMrb;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateInsp;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)

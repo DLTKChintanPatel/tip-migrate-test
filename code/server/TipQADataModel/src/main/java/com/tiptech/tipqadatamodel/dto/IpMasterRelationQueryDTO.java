@@ -1,10 +1,10 @@
-// LINT_TAG 1C52FBB479F2D3741163B447C9D53071C914D109182B3E708745A5DAB36A71E0
+// LINT_TAG 2550BF89B963562EAE107A90839AFCB241F470EF70A008C66F0B22A0DAF7E8A0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -18,11 +18,11 @@ public class IpMasterRelationQueryDTO extends BaseRequestDTO {
     private String changeSource;
     private String changeReason;
     private Long currentLevelRevision;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date changeDateFrom;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date changeDateTo;
     private String discontinue;
     private String useAsSamp;
