@@ -10967,6 +10967,7 @@ RSK_OWNER = RSK Owner
 TASK_RISK = Task - Risk
 TASK_RISK_IMPACT = Task - Risk Impact
 RSK_INFO_GROUP= -Identification-
+RSK_PROCESSING_GROUP= -Processing-
 RSK_TASK_GROUP= -Task Plan-
 RSK_APPR_GROUP= -Approval-
 RSK_CLOSURE_GROUP= -Closure-
