@@ -1,4 +1,4 @@
-// LINT_TAG 70A19A23BBD39D353A63DFD727379FD6E86140471D0C6952D27343CACEC84A47
+// LINT_TAG 8234DAA108B24C614898C38C55FFBC4147DF9A37D4FBC9D0D62A4D488431A31A
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2559,7 +2559,7 @@ class GTMasterIdentificationController extends GTMasterController {
             "cvsList":   rows.map( entry => {
                 let params = {
                     "toolNum":    entry.toolNum,
-                    "calDueDate": entry.calDueDate
+                    "calDueDate": this.dateToFrmtDate(entry.calDueDate)
                 };
                 if (this.gtLabelVersion == "v9") {
                     params.partNumber = entry.partNumber;
