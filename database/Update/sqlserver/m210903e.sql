@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 09/03/2021
-   versions: WEB
+   versions: 10.0.0.16
       issue: TWJ-3695
        desc: Add OPERATION_HOURS field in STG_WORK_ORDER_OPERATION_STEPS 
  New Fields: OPERATION_HOURS

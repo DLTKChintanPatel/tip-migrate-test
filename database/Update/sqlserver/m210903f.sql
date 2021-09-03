@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 09/03/2021
-   versions: WEB
+   versions: 10.0.0.16
       issue: TWJ-3695
        desc: Added OP_CONTROL_INSPECTION, OP_CONTROL_MANUFACTURING, OP_CONTROL_OSP columns to STG_OPERATION
  New Fields: OP_CONTROL_INSPECTION 
