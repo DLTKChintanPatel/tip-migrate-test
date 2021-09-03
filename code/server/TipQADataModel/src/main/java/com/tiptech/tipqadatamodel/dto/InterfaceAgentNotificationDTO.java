@@ -1,18 +1,17 @@
+// LINT_TAG 479DEDB3A9A6D74FA210C902EE25A06EC78C0E614292913E228CE396118594AE
 package com.tiptech.tipqadatamodel.dto;
 
 
 import com.tiptech.tipqadatamodel.domain.StgBase;
 
-import java.util.HashMap;
-
 public class InterfaceAgentNotificationDTO extends StgBase {
-    private HashMap<String, String> identifiers;
+    private String recordIdentifier;
 
-    public HashMap<String, String> getIdentifiers() {
-        return identifiers;
+    public String getRecordIdentifier() {
+        return recordIdentifier;
     }
 
-    public void setIdentifiers(HashMap<String, String> identifiers) {
-        this.identifiers = identifiers;
+    public void setRecordIdentifier(String recordIdentifier) {
+        this.recordIdentifier = recordIdentifier;
     }
 }
