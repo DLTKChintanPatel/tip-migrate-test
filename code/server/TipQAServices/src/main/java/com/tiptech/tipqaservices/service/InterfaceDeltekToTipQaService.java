@@ -1,4 +1,4 @@
-// LINT_TAG 44EB7E6D2CB29DCD30B8031A1D1BEA1282154FDDF6EA768C8CA2E87F71850804
+// LINT_TAG 4346CE61A74C06BCED6E887A89D00F70A0136715E8493B204D8DD4E4D487D054
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -508,10 +508,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 	    stgItemMaster.setTraceByShelfLife(Objects.toString(queryResult[fieldNo], null));
     }
 
-    public Boolean processItemMaster(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
@@ -594,13 +595,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processItemMaster Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processItemMaster Exception ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processItemMaster", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+            completeAgentLogForAgent("Item Master", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -3094,24 +3091,22 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         try {
-            response = processItemMaster(agentInfo, logId);
-            response = processSubAgentAltItem(agentInfo, logId) && response;
+            response = processItemMaster(interfaceAgentLogDTO);
+            response = processSubAgentAltItem(interfaceAgentLogDTO) && response;
         } catch (Exception e) {
-            logger.error("InterfaceDeltekToTipQaService.processAgentItemMaster Exception ", e);
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processAgentItemMaster Exception: " + e.getMessage(), stackTrace);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentItemMaster", interfaceAgentLogDTO);
         }
         return response;
     }
 
-    private Boolean processSubAgentAltItem(AgentInfoDTO agentInfo, long logId) throws Exception {
+    private Boolean processSubAgentAltItem(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         DeltekToQAOptions agentOptions;
 
         try {
@@ -3191,13 +3186,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processSubagentAltItem: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processSubagentAltItem: ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processSubagentAltItem", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Alternate Item");
+            completeAgentLogForAgent("Alternate Item", interfaceAgentLogDTO);
         }
         return response;
     }

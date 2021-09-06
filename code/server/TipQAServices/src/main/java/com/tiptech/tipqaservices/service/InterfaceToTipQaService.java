@@ -1,4 +1,4 @@
-// LINT_TAG 928973280FF0D5308A85D93F0A054E0EBF4AF2B5AD2ADC0D1A62750B14D02106
+// LINT_TAG 8FFF14D149BCFCF4A98624E8DACF0ACDA0637A67FD6B2BEE2A7CEAC1C0299979
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,7 +58,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentCustomer(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case ITEM_MASTER:
-                response = processAgentItemMaster(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentItemMaster(agentInfo, agentNotifications);
                 break;
             case ROUTING:
                 response = processAgentRouting(agentInfo.getBusinessUnit(), agentInfo);
@@ -166,13 +166,13 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentItemMaster(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started ItemMaster interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentItemMaster(businessUnit, agentInfo, logId);
+            response = interfaceToTipQaDAO.processAgentItemMaster(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface staging to TipQa",true);
         }
         catch (Exception e) {

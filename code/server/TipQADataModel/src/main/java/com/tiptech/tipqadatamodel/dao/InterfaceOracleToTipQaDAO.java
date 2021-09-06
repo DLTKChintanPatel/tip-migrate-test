@@ -1,4 +1,4 @@
-// LINT_TAG 5088B8A1976DA4948D54969FB9F2AFA3AF606953E761742C311DA30C3FF9ACE1
+// LINT_TAG 3D260D9933CA6B46CBACCDF51DF2E650A90BA1BDD85EBD852D9D0E860086BAF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -522,10 +522,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
@@ -697,13 +698,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentItemMaster[675] Exception ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentItemMaster", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+            completeAgentLogForAgent("Item Master", interfaceAgentLogDTO);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG A6985E2F07312FA375BBAF30900170DB65B3F4ADE948ED0C40F99C8885C60177
+// LINT_TAG 7E5CD46F964AECB2C6BE80E284CD90F01531A82C1DC450067009461FF605DCEA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -415,9 +415,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(isNullorEmpty(sapOptions.itemMasterAllowablePlants)) {

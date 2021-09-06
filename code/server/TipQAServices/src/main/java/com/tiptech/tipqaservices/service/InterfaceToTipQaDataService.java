@@ -1,4 +1,4 @@
-// LINT_TAG 69D6B085843421E7C25E5237B6448339EAF2010CA3D0AFC8E2250AB4CD8179C1
+// LINT_TAG 990C01A1276D20197C4057A39E73715E634A6CB82FC534EF4DB805C03D48437E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2539,22 +2539,27 @@ public class InterfaceToTipQaDataService {
         itemMaster.setPrvntWoCloseRoutedQty(businessUnitObject.getPrvntWoCloseRoutedQty());
     }
 
-    public Boolean processItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         int agentRecordProcessCount = 0;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        String uniqueIndentifier = "";
+
         try {
             GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
             String warehouseItemRelationEnabled = businessUnitObject.getEnableWarehouseItemRel();
 
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Started ItemMaster");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
 
             List<StgItemMaster> stgItemMasters = stgItemMasterDAO.getItemMasters(businessUnit);
             if (stgItemMasters != null) {
                 agentRecordProcessCount = stgItemMasters.size();
             }
             for (StgItemMaster stgItemMaster : stgItemMasters) {
+                uniqueIndentifier = "Item Master - Part Number: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse();
                 String errorMessage = null;
 
 
@@ -2569,9 +2574,7 @@ public class InterfaceToTipQaDataService {
                                 oracleAgentOptions.masterItemOrganization.equals(stgItemMaster.getHostOrganization())) {
                             updateItemMaster = true;
                         } else {
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                                    "Item Master record: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse()
-                                    + " does not match the master organization code." , logs);
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, uniqueIndentifier + " does not match the master organization code." , logs);
                         }
                     }
                 }
@@ -2680,20 +2683,14 @@ public class InterfaceToTipQaDataService {
                 }
                 stgItemMaster.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgItemMaster);
+                interfaceAgentNotificationService.handleAgentNotifications(stgItemMaster, uniqueIndentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgItemMasterDAO.saveItemMaster(stgItemMaster, false, logId, agentInfo, logs);
             }
             response = true;
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processItemMaster Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processItemMaster", uniqueIndentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed ItemMaster");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the ItemMaster Agent");
+            completeAgentLogForAgent("Item Master", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }
@@ -9717,21 +9714,18 @@ stgSpecificCriteria.getSiteCode() : null,
         }
     }
 
-    public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         try {
-            response = processItemMaster(businessUnit, agentInfo, logId);
+            response = processItemMaster(interfaceAgentLogDTO);
 
             // Alternate Item
-            boolean shouldRunAltItem = shouldProcessAltItem(agentInfo);
+            boolean shouldRunAltItem = shouldProcessAltItem(interfaceAgentLogDTO.getAgentInfo());
             if (shouldRunAltItem) {
-                response = processSubAgentAltItem(businessUnit, agentInfo, logId) && response;
+                response = processSubAgentAltItem(interfaceAgentLogDTO) && response;
             }
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentItemMaster", null, interfaceAgentLogDTO);
         }
         return response;
     }
@@ -9740,10 +9734,14 @@ stgSpecificCriteria.getSiteCode() : null,
         return !agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
     }
 
-    private Boolean processSubAgentAltItem(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    private Boolean processSubAgentAltItem(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         int agentRecordProcessCount = 0;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        String uniqueIndentifier = "";
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -9754,10 +9752,11 @@ stgSpecificCriteria.getSiteCode() : null,
                 agentRecordProcessCount = stgAltItemList.size();
             }
             for (StgAltItem stgAltItem : stgAltItemList) {
+                uniqueIndentifier = "Alternate Item - Part Number: " + stgAltItem.getPartNumber() + "; Sequence: " + stgAltItem.getAltPartSeqNo()
+                        + "; Mfg. PN: " + stgAltItem.getMfgPartNumber() + "; Supplier PN: " + stgAltItem.getSupplierPartNumber();
+
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Alternate Item: Part Number: " + stgAltItem.getPartNumber() + "; Sequence: " + stgAltItem.getAltPartSeqNo()
-                                + "; Mfg. PN: " + stgAltItem.getMfgPartNumber() + "; Supplier PN: " + stgAltItem.getSupplierPartNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIndentifier, logs);
 
                 Boolean saveResult = true;
                 String[] propertiesToSkip = null;
@@ -9787,22 +9786,16 @@ stgSpecificCriteria.getSiteCode() : null,
 
                 stgAltItem.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgAltItem);
+                interfaceAgentNotificationService.handleAgentNotifications(stgAltItem, uniqueIndentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgAltItemDAO.saveAltItem(stgAltItem, false, logId, agentInfo, logs);
             }
             response = true;
         }
         catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentAltItem Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentAltItem", uniqueIndentifier, interfaceAgentLogDTO);
         }
         finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Alternate Item");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Alternate Item Agent");
+            completeAgentLogForAgent("Alternate Item", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }
