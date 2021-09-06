@@ -1,4 +1,4 @@
-// LINT_TAG A3B82C4CA2618E545741113D3DAEA19E75921043638CFEDDF93E25EDE32B19A
+// LINT_TAG 3A8005B49C41DD261CDF204556B31A48F99064A38C9F097D5789B89CD5564FE1
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
@@ -45,6 +45,7 @@ public class RICriteriaRequestDTO extends RequestDTO {
     List<RiSubTierAssociation> riSubTierAssociations;
 
     private boolean checkForAutomation;
+    private Long selectedSourceInspection;
 
     public RICriteriaRequestDTO() {
     }
@@ -271,6 +272,14 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     public void setCheckForAutomation(boolean checkForAutomation) {
         this.checkForAutomation = checkForAutomation;
+    }
+
+    public Long getSelectedSourceInspection() {
+        return selectedSourceInspection;
+    }
+
+    public void setSelectedSourceInspection(Long selectedSourceInspection) {
+        this.selectedSourceInspection = selectedSourceInspection;
     }
 
     @Override
