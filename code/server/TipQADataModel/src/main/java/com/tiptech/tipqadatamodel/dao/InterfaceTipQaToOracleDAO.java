@@ -22,7 +22,6 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -39,7 +38,6 @@ import org.hibernate.criterion.Restrictions;
 import org.hibernate.internal.SessionImpl;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -373,13 +371,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             throw e;
         }
     }
-    public Boolean processAgentMaterialTransactions (AgentInfoDTO agentInfo, long logId){
+    public Boolean processAgentMaterialTransactions (InterfaceAgentLogDTO interfaceAgentLogDTO){
         Boolean response = false;
         Session sessionOra = null;
         Session session = null;
         Transaction tx = null;
         int agentRecordProcessCount = 0;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String uniqueIdentifier = "";
+
         try{
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             if(!isNull(sessionFactoryORA)){     
@@ -396,6 +398,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     }
                     
                     for( GHostTrans gHostTrans : gHostTransList){
+                        uniqueIdentifier = "TCM Material Allocation - G Host Trans Pk :" + gHostTrans.getGHostTransPk() + ", Transaction Type Id :" + gHostTrans.getHostOrderNumber()
+                                + " Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + ", Quantity:  " + gHostTrans.getQtyAccepted();
+
                         GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (session, gHostTrans.getGHostTransPk(), agentInfo);
                         if(gHostTransDisp == null){
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -453,21 +458,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                         + id +" for Work Order  " + gHostTrans.getQaOrderNumber()
                                         + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
                                         + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs, stackTrace);
+
+                            handleAgentNotifications(e.getMessage(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         }
                         gHostTransDAO.updateGHostTrans(gHostTrans);
                         gHostTransDispDAO.updateGHostTransDisp(gHostTransDisp);
                     }
                 } catch(Exception e) {
-                    e.printStackTrace();
-                    logger.error("InterfaceTipQaToOracleDAO.processAgentMaterialTransactions Exception[324] ", e);
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "Exception in MaterialTransactions : " + e.getMessage(),logs, stackTrace);
+                    logExceptionForAgent(e, "InterfaceTipQaToOracleDAO.processAgentMaterialTransactions", uniqueIdentifier, interfaceAgentLogDTO);
                     return false;
                 } finally {
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed MaterialTransactions", logs);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the MaterialTransactions Agent", logs);
-                    agentLog.pushAgentLog(logs, true);
+                    completeAgentLogForAgent(agentRecordProcessCount, interfaceAgentLogDTO);
                 }
             }     
         } catch(Exception e) {
