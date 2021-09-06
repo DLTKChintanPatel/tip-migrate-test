@@ -1,4 +1,4 @@
-// LINT_TAG D8FDA0D6D9871B4CDF0E98DDBE3AE1457F00351E69C2FD1BC7A0915B3E4481CA
+// LINT_TAG 335B088F127393509DFE516613D4840A2643BA78023E55BAC75702D64A85143A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -29,8 +29,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
@@ -116,7 +118,8 @@ public class AdvProductQualityDAO extends BaseDAO {
             sql.append("    APQ_RECORD.RISK_ASSESSMENT_LEVEL, \n");
             sql.append("    APQ_RECORD.RISK_COMPLETED_BY, \n");
             sql.append("    APQ_RECORD.DATE_RISK_COMPLETED, \n");
-            sql.append("    APQ_RECORD.APQ_DOCUMENT_COMPLETED \n");
+            sql.append("    APQ_RECORD.APQ_DOCUMENT_COMPLETED, \n");
+            sql.append("    G_ITEM_MASTER.BUSINESS_UNIT as ITEM_MASTER_BU \n");
 
             if (showTaskPlanningDetail) {
                 sql.append(", \n");
@@ -253,8 +256,36 @@ public class AdvProductQualityDAO extends BaseDAO {
             for (Object item[] : queryResponse) {
                 response.add(new ApqListResultDTO(item, selects, showTaskPlanningDetail));
             }
+
+            response = postProcesApqList(response, businessUnit);
         }
         return response;
+    }
+
+    private List<ApqListResultDTO> postProcesApqList(List<ApqListResultDTO> apqList, String businessUnit) {
+        List<ApqListResultDTO> processedList = new ArrayList<>();
+        Set<String> apqNumberList = new HashSet<>();
+
+        // collect records based on (ApqNumber, CurrentBU) combination
+        for (ApqListResultDTO apq : apqList) {
+            if ((StringUtils.isEmpty(apq.getItemMasterBu()) || businessUnit.equals(apq.getItemMasterBu())) && !apqNumberList.contains(apq.getApqnumber())) {
+                processedList.add(apq);
+                apqNumberList.add(apq.getApqnumber());
+            }
+        }
+
+        // collect records when there is no (ApqNumber, CurrentBU) combination record, but has (ApqNumber, OtherAssociatedBU) combination record
+        for (int i = 0; i < apqList.size(); ++i) {
+            ApqListResultDTO apq = apqList.get(i);
+            if (!businessUnit.equals(apq.getItemMasterBu()) && !apqNumberList.contains(apq.getApqnumber())) {
+                processedList.add(apq);
+                apqNumberList.add(apq.getApqnumber());
+            }
+        }
+
+        processedList.sort((ApqListResultDTO a, ApqListResultDTO b) -> a.getApqsn() < b.getApqsn() ? -1: 1);
+
+        return  processedList;
     }
 
     public ApqRecord getApqRecordByApqSn(long apqsn, String businessUnit) {
