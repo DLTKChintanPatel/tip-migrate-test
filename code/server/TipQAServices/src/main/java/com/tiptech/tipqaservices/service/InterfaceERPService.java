@@ -1,4 +1,4 @@
-// LINT_TAG 95AA8A802D1C419993187506D83CDD296BE2A4DA95F8FFACC069BF19875A20EE
+// LINT_TAG 145C348302A14E4F7C96384486B69AC74B364BC7B18E75FD92C64EF70272B7AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -531,15 +531,15 @@ public class InterfaceERPService extends BaseBackgroundService {
                     response = processAgentAutoSamp(agentInfo, logId);
                     break;
                 case VENDOR_APPROVAL:
-                    response = processAgentVendorApproval(agentInfo, logId);
+                    response = processAgentVendorApproval(interfaceAgentLogDTO);
                     break;
                 case SN_ASSIGN:
-                    response = processAgentSnAssign(agentInfo, logId);
+                    response = processAgentSnAssign(interfaceAgentLogDTO);
                 case MANUFACTURING:
-                    response = processAgentManufacturing(agentInfo, logId);
+                    response = processAgentManufacturing(interfaceAgentLogDTO);
                     break;
 		        case SN_ASSING_OUT:
-                    response = processAgentSnAssignOut(agentInfo, logId);
+                    response = processAgentSnAssignOut(interfaceAgentLogDTO);
                     break;
                 case PO_CLAUSE:
                     response = processAgentPoClause(interfaceAgentLogDTO);
@@ -704,20 +704,20 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentVendorApproval(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentVendorApproval(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentSnAssign(AgentInfoDTO agentInfoDTO, long logId) throws Exception{
+    Boolean processAgentSnAssign(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
         return true;
 
     }
     
-    Boolean processAgentManufacturing(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentManufacturing(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentSnAssignOut(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentSnAssignOut(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 

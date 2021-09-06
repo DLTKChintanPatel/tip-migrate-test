@@ -1,4 +1,4 @@
-// LINT_TAG 2592865AD7E4D71FEFA583762F0D4508D16D49C6600FE28ADACA903A9001D80B
+// LINT_TAG 83D85FE6E20C77C57347363E33B1E828C49EFF8D4E21D06B2D492D6DEC356CE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -951,10 +951,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
 
     @Override
-    public Boolean processAgentSnAssign(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentSnAssign(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
 
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started SN Assign");
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
@@ -1023,15 +1026,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
 
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processAgentSNAssign Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processAgentSNAssign Exception: ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentSNAssign", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed SN Assign");
-
+            completeAgentLogForAgent("SN Assign", interfaceAgentLogDTO);
         }
         return response;
     }
