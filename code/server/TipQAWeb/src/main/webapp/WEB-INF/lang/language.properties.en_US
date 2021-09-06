@@ -10974,3 +10974,4 @@ RSK_CLOSURE_GROUP= -Closure-
 RSK_RECOMMEND_GROUP= -Task Plan Recommended Action-
 RSK_RE_EVAL_GROUP= -Task Plan Re-evaluation-
 RSK_STATUS = RSK Status
+PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS=Purge Sent Records Older Than Specified Days

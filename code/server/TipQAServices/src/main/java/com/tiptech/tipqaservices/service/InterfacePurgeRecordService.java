@@ -1,7 +1,9 @@
-// LINT_TAG 4C297E20F4EEB5614FD7EE1AC93F889BAC98A2DBD53D02E5AD6EF9392259112E
+// LINT_TAG 4A5411A011A1EDF99C19CA93896D7F5DD7188BDD885363D420CEF83C19B3911D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceReportsDAO;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -19,6 +21,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import static java.util.Objects.isNull;
+
 @Repository(value = "InterfacePurgeRecordService")
 public class InterfacePurgeRecordService {
 
@@ -34,6 +38,9 @@ public class InterfacePurgeRecordService {
     @Autowired
     private InterfaceDAO interfaceDAO;
 
+    @Autowired
+    private InterfaceReportsDAO interfaceReportsDAO;
+
     final static Logger logger = LogManager.getLogger(InterfacePurgeRecordService.class);
 
     private Date getPurgeRecordDate(AgentInfoDTO agentInfo) {
@@ -41,6 +48,10 @@ public class InterfacePurgeRecordService {
         if(purgeRecordOlderThanDays == null) {
             return null;
         }
+        return calculatePurgeRecordDate(purgeRecordOlderThanDays);
+    }
+
+    private Date calculatePurgeRecordDate(Long purgeRecordOlderThanDays) {
         Date currentDate = dateUtils.getCurrentUTCDate();
         Date purgeDate = dateUtils.addDay(currentDate, -purgeRecordOlderThanDays.intValue());
         return purgeDate;
@@ -128,6 +139,9 @@ public class InterfacePurgeRecordService {
                 break;
             case SN_CONFIG:
                 tableList.add("STG_SN_CONFIG");
+                break;
+            case ESCALATION:
+                tableList.add("G_EMAIL_MSG_WEB");
                 break;
             default:
                 break;
@@ -262,17 +276,30 @@ public class InterfacePurgeRecordService {
         return tables;
     }
 
-    private void purgeParentRecords(Session session, String tableName, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
-        boolean shouldPurgeByDate = shouldDeleteByPurgeDate(agentInfo);
+    private void purgeParentRecords(Session session, String tableName, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
+        boolean shouldPurgeByDate = true;
+        TEmailOptions tEmailOptions = null;
 
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append(" DELETE FROM ").append(tableName);
         sql.append(" WHERE  ( R_STATUS = 'D' " );
-        if (shouldPurgeByDate) {
-            sql.append(" OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate)  ");
+
+        if (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType()) == EnumTypes.BACKGROUND_AGENT.ESCALATION) {
+            tEmailOptions = interfaceReportsDAO.getEmailOptions(agentInfo.getBusinessUnit());
+            if (!isNull(tEmailOptions) && !isNull(tEmailOptions.smtpEmailPurgeDays)) {
+                sql.append(" AND SENT_DATE < :lastImportDate) " );
+            } else {
+                return;
+            }
+        } else {
+            shouldPurgeByDate = shouldDeleteByPurgeDate(agentInfo);
+            if (shouldPurgeByDate) {
+                sql.append(" OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate)  ");
+            }
+            sql.append(" ) ");
         }
-        sql.append(" ) ");
+
         if("STG_PERSONNEL".equals(tableName)) {
             sql.append(" AND DFLT_BUSINESS_UNIT = :businessUnit ");
         } else {
@@ -286,11 +313,14 @@ public class InterfacePurgeRecordService {
             sql.append(" )");
         }
 
+        Date purgeRecordDate = isNull(tEmailOptions) ? getPurgeRecordDate(agentInfo) :
+                calculatePurgeRecordDate(tEmailOptions.smtpEmailPurgeDays);
+
         int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, true, !relatedTables.isEmpty(),
-                shouldPurgeByDate, getPurgeRecordDate(agentInfo));
+                shouldPurgeByDate, purgeRecordDate);
         if(recordsPurged > 0) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Purging Successfully Processed Records From " + tableName +(shouldPurgeByDate  ? " which are older than "+ getPurgeRecordDate(agentInfo) : " ") , logs);
+                    "Purging Successfully Processed Records From " + tableName +(shouldPurgeByDate  ? " which are older than "+ purgeRecordDate : " ") , logs);
 
         }
         for(String table : relatedTables) {

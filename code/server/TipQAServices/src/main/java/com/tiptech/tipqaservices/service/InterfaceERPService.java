@@ -1,4 +1,4 @@
-// LINT_TAG 29755364E76C7AD4231D43BCCF3A002E84D9ED36B49FAD7F6A5314857A634F3B
+// LINT_TAG 58EE1E4EF091A24E9F7CCA172E7F410E3D6371F0E15DC8542B5134FFF66B6475
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -347,7 +347,9 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
 
             // purge record only for Inbound Agents
-            if(agentInfo.getInterfaceType().contains("TOQA")) {
+            if(agentInfo.getInterfaceType().contains("TOQA")
+                    || (agentInfo.getInterfaceType().equals("CRONS")
+                    && EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType()) == EnumTypes.BACKGROUND_AGENT.ESCALATION)) {
                 logger.log(Level.DEBUG, "ABOUT TO PURGE INTERFACE RECORDS");
                 purgeInterfaceRecords(agentInfo);
                 logger.log(Level.DEBUG, "DONE PURGING INTERFACE RECORDS");
