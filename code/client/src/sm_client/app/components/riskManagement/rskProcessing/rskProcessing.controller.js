@@ -1,4 +1,4 @@
-// LINT_TAG 8727E4848FAF66F08FCE29D0F25CAE0420F3EAD5574A3826F7C0EDABD2535D0F
+// LINT_TAG E65A565297ABFFACFCC36505B8C86C114F9B22F43220433FA81DE653AD75BDEA
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -88,7 +88,6 @@ class RskProcessingController extends RiskManagementController {
             this.assignUILayoutDataSources(this.standardView);
             this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
-            this.setBackgroundColorForScheduleStatus();
             if (this.isFromUIConfig) {
                 this.rskRecord = {};
                 this.uiConfigSetup();
@@ -336,14 +335,9 @@ class RskProcessingController extends RiskManagementController {
 
     initializeRskProcessingFields() {
         this.getRskRecordForProcessing();
-        this.getScheduleStatusList();
         this.getCategoryList();
         // this.getRiskAssessmentLevelList();
         this.initializeUILayout();
-    }
-
-    getScheduleStatusList() {
-        this.rskRecord.scheduleStatusList = [ 'Green', 'Yellow', 'Red' ];
     }
 
     getCategoryList() {
@@ -474,29 +468,6 @@ class RskProcessingController extends RiskManagementController {
     //     this.rskRecord.isRiskTextRevised = 'T';
     //     this.dataModified();
     // }
-
-    setBackgroundColorForScheduleStatus() {
-        let key = this.rskRecord ? this.rskRecord.scheduleStatus : null;
-        switch (key) {
-            case 'Green':
-                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-green-background rsk-schedule-status';
-                break;
-            case 'Yellow':
-                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-yellow-background rsk-schedule-status';
-                break;
-            case 'Red':
-                this.lookUpUIElementById['scheduleStatus'].cssClass = 'tip-red-background-dropdown rsk-schedule-status';
-                break;
-            default:
-                this.lookUpUIElementById['scheduleStatus'].cssClass = 'rsk-schedule-status';
-                break;
-        }
-    }
-
-    scheduleStatusChanged() {
-        this.setBackgroundColorForScheduleStatus();
-        this.dataModified();
-    }
 
     openZoomMemoForm ( element ) {
         this.zoomElement = element;
@@ -631,25 +602,6 @@ class RskProcessingController extends RiskManagementController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DATE_EXTENSION"
-            },
-            {
-                "id":                      "scheduleStatus",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SCHEDULE_STATUS",
-                "isVisible":               true,
-                "isRequired":              false,
-                "isReadOnly":              false,
-                "dataSourceName":          "rskRecord",
-                "bindValue":               "scheduleStatus",
-                "dropdownselection":       "scheduleStatusList",
-                "ngChangeEventName":       "scheduleStatusChanged",
-                "cssClass":                "rsk-schedule-status",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "SCHEDULE_STATUS"
             },
             {
                 "id":                      "category",
