@@ -1,7 +1,10 @@
 // LINT_TAG 70C69BE082FF005D659C4A9B284E808C42D79AAD623C9631938FF5D3168BEEBD
 package com.tiptech.tipqaservices.dto.migration;
 
+import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -32,7 +35,11 @@ public class ImportTracker {
     private Map<String, List<MigrationAttachmentDTO>> attachmentListByAttachmentKey = new HashMap<>();
     private Map<String, Long> importedAttachmentGrpMap = new HashMap<>();
     private ImportConfiguration configuration = new ImportConfiguration();
-    private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
+    private MigrationLoggerService migrationLoggerService;
+
+    public ImportTracker(GExportImportLogDAO exportImportLogDAO, DateUtils dateUtils, String businessUnit) {
+        migrationLoggerService = new MigrationLoggerService(exportImportLogDAO, dateUtils, businessUnit);
+    }
 
     public String getTemporaryExtractDirPath() {
         return temporaryExtractDirPath;
@@ -88,6 +95,19 @@ public class ImportTracker {
 
     public void setMigrationLoggerService(MigrationLoggerService migrationLoggerService) {
         this.migrationLoggerService = migrationLoggerService;
+    }
+
+    public void logStart(String loginId, String firstName, String lastName) {
+        String name = (StringHelper.denull(firstName) + " " + StringHelper.denull(lastName)).trim();
+        if(!name.isEmpty()) {
+            name = "(" + name + ")";
+        }
+        this.migrationLoggerService.log("Started Import Parameters by " +loginId + name);
+    }
+
+    public void logComplete() {
+        this.migrationLoggerService.log("Completed Import Parameters");
+        this.migrationLoggerService.insertPendingLogsIntoDB();
     }
 
     public void logSaveSuccessful(String recordType, String recordDetails, OPERATION_TYPE opType) {

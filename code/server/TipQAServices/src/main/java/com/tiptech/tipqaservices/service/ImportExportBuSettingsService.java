@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GExportImportLog;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
@@ -64,17 +66,20 @@ import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.dto.BaseCursorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExportImportLogsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
@@ -151,6 +156,7 @@ import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.ServletContext;
@@ -158,6 +164,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
@@ -273,6 +280,12 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private SpcParameterMigrationService spcParameterMigrationService;
+
+    @Autowired
+    private GExportImportLogDAO exportImportLogDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -482,9 +495,8 @@ public class ImportExportBuSettingsService {
     }
 
     public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws Exception {
-        ExportTracker tracker = new ExportTracker();
+        ExportTracker tracker = new ExportTracker(exportImportLogDAO, dateUtils, req.getBusinessUnit());
         tracker.setRequestParams(req);
-        tracker.setBusinessUnit(req.getBusinessUnit());
         tracker.setParentDirPath(getParentDirForMigration());
         tracker.setTemporaryZipDirPath(getTemporaryFolderNameForBuSettings(tracker.getBusinessUnit(), tracker.getParentDirPath(), true));
 
@@ -495,6 +507,7 @@ public class ImportExportBuSettingsService {
 
             File zipFile = null;
             try {
+                tracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
                 ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
                 exportDataFromDbToMigrationDto(migrationDTO, tracker);
 
@@ -512,6 +525,7 @@ public class ImportExportBuSettingsService {
                 if (zipFile != null && zipFile.exists()) {
                     FileUtils.forceDelete(zipFile);
                 }
+                tracker.logComplete();
             }
         } else {
             throw new IOException("No write permission");
@@ -522,7 +536,7 @@ public class ImportExportBuSettingsService {
     public void importBuSettings(MultipartFile file, ImportConfiguration importConfiguration) throws IOException {
         importConfiguration.setBusinessUnit(userInfo.getBusinessUnit());
         importConfiguration.setBusinessUnitList(businessUnitService.getBusinessUnitList(importConfiguration.getBusinessUnit()));
-        ImportTracker importTracker = new ImportTracker();
+        ImportTracker importTracker = new ImportTracker(exportImportLogDAO, dateUtils, userInfo.getBusinessUnit());
         importTracker.setConfiguration(importConfiguration);
         String parentDirPath = getParentDirForMigration();
         importTracker.setTemporaryExtractDirPath(getTemporaryFolderNameForBuSettings(importConfiguration.getBusinessUnit(),
@@ -532,16 +546,17 @@ public class ImportExportBuSettingsService {
         File extractDir = new File(importTracker.getTemporaryExtractDirPath());
         if(parentDir.exists() && parentDir.canWrite() && extractDir.mkdirs()) {
             try {
+                importTracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
                 com.tiptech.tipqadatamodel.util.FileUtils.unzip(file, importTracker.getTemporaryExtractDirPath());
                 ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
                 populateMigrationDtoFromExtractedFolder(importTracker, migrationDTO);
                 AttachmentMigrationService.populateAttachmentGrpMapForImport(importTracker, migrationDTO);
                 importDataFromMigrationDtoToDb(migrationDTO, importTracker);
             } catch (IOException | ClassNotFoundException e) {
-                e.printStackTrace();
                 importTracker.getMigrationLoggerService().error("Cannot Extract / Read / Parse files", e);
             } finally {
                 // delete the temporary directory
+                importTracker.logComplete();
                 if(extractDir.exists()) {
                     FileUtils.forceDelete(extractDir);
                 }

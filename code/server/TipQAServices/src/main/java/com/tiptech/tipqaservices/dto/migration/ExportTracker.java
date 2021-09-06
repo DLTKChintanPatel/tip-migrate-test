@@ -1,7 +1,10 @@
 // LINT_TAG F8C9F4EFFB460C2E32685375921E1AF43F94874542C82614DD67D9D0C96E7866
 package com.tiptech.tipqaservices.dto.migration;
 
+import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -76,7 +79,12 @@ public class ExportTracker {
     private Set<String> fmeTypeSet = new HashSet<>();
     private Set<String> srCategorySet = new HashSet<>();
 
-    private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
+    private MigrationLoggerService migrationLoggerService;
+
+    public ExportTracker(GExportImportLogDAO exportImportLogDAO, DateUtils dateUtils, String businessUnit) {
+        migrationLoggerService = new MigrationLoggerService(exportImportLogDAO, dateUtils, businessUnit);
+        setBusinessUnit(businessUnit);
+    }
 
     public ExportBuSettingsRequestDTO getRequestParams() {
         return requestParams;
@@ -120,6 +128,19 @@ public class ExportTracker {
 
     public MigrationLoggerService getMigrationLoggerService() {
         return migrationLoggerService;
+    }
+
+    public void logStart(String loginId, String firstName, String lastName) {
+        String name = (StringHelper.denull(firstName) + " " + StringHelper.denull(lastName)).trim();
+        if(!name.isEmpty()) {
+            name = "(" + name + ")";
+        }
+        this.migrationLoggerService.log("Started Export Parameters by " +loginId + name);
+    }
+
+    public void logComplete() {
+        this.migrationLoggerService.log("Completed Export Parameters");
+        this.migrationLoggerService.insertPendingLogsIntoDB();
     }
 
     public void logExportFailure(String recordType, String recordDetails, Exception ex) {
