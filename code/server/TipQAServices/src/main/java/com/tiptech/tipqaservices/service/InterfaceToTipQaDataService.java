@@ -1,4 +1,4 @@
-// LINT_TAG 990C01A1276D20197C4057A39E73715E634A6CB82FC534EF4DB805C03D48437E
+// LINT_TAG 3A90CE5CB8F9DD6B46825FE005AE390C696B61D291E5F8C4EE387B1BC74681EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4934,12 +4934,16 @@ public class InterfaceToTipQaDataService {
     }
 
 
-    public Boolean processAgentCustomer(String businessUnit, AgentInfoDTO agentInfo,
-                                        long logId) throws SQLException, IOException, Exception {
+    public Boolean processAgentCustomer(InterfaceAgentLogDTO interfaceAgentLogDTO) throws SQLException, IOException, Exception {
         Boolean response = false;
         String[] propertiesToSkip = null;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Customer");
@@ -4948,6 +4952,7 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgCustomers.size();
             }
             for (StgCustomer stgCustomer : stgCustomers) {
+                uniqueIdentifier = "Customer - Customer ID: " + stgCustomer.getCustomerId();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Customer record: " + stgCustomer.getCustomerId(), logs);
@@ -4987,6 +4992,7 @@ public class InterfaceToTipQaDataService {
 
                 stgCustomer.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgCustomer);
+                interfaceAgentNotificationService.handleAgentNotifications(stgCustomer, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgCustomerDAO.saveCustomer(stgCustomer, false, logId, agentInfo, logs);
 
             }
@@ -4995,6 +5001,7 @@ public class InterfaceToTipQaDataService {
                     "Started Customer Site", logs);
             List<StgCustomerSites> stgCustomerSites = stgCustomerDAO.getCustomerSites(businessUnit);
             for (StgCustomerSites stgSites : stgCustomerSites) {
+                uniqueIdentifier = "Customer Sites - Customer Sites ID: " + stgSites.getCustomerSitesId();
                 propertiesToSkip = null;
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -5030,6 +5037,7 @@ public class InterfaceToTipQaDataService {
                 }
                 stgSites.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
+                interfaceAgentNotificationService.handleAgentNotifications(stgSites, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgCustomerDAO.saveCustomerSites(stgSites, false, logId, agentInfo, logs);
 
             }
@@ -5037,32 +5045,29 @@ public class InterfaceToTipQaDataService {
                     "Completed Customer Site", logs);
 
             // SITE CONTACTS
-            processCustomerSiteContactSubAgent(agentInfo, logId, logs);
+            processCustomerSiteContactSubAgent(interfaceAgentLogDTO);
 
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentCustomer", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Customer");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Customer Agent");
+            completeAgentLogForAgent("Customer", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }
 
-    private Boolean processCustomerSiteContactSubAgent(AgentInfoDTO agentInfo,
-                                                       long logId, List<AgentLogDTO> logs) throws Exception {
+    private Boolean processCustomerSiteContactSubAgent(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = true;
         String [] propertiesToSkip = null;
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                "Started Customer Site Contacts", logs);
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        String uniqueIdentifier = "";
+
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contacts", logs);
         List<StgCustomerSiteContacts> stgCustomerSiteContacts = stgCustomerDAO.getCustomerSiteContacts(
                 agentInfo.getBusinessUnit());
         for (StgCustomerSiteContacts stgSiteContacts : stgCustomerSiteContacts) {
+            uniqueIdentifier = "Customer Site Contacts - Customer Site Contact ID: " + stgSiteContacts.getCustomerSiteContactsId();
             String errorMessage = null;
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "CustomerSiteContacts record: " + stgSiteContacts.getCustomerSiteContactsId(), logs);
@@ -5076,10 +5081,10 @@ public class InterfaceToTipQaDataService {
                 boolean isSiteContactAdded = populateCustomerSiteInformationToSiteContact(stgSiteContacts, gCustomerSiteContacts);
                 if(!isSiteContactAdded) {
                     String errorMessageForMissingSite = "InterfaceToTipQaDAO.processCustomerSiteContactSubAgent Error: Customer Site Not found for Customer Site Contact";
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            errorMessageForMissingSite, logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessageForMissingSite, logs);
                     stgSiteContacts.setrStatus("E");
                     ErrorHandler.handleError(ErrorHandler.getStat(false), errorMessageForMissingSite, stgSiteContacts);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgSiteContacts, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo, logs);
                     continue;
                 }
@@ -5104,11 +5109,11 @@ public class InterfaceToTipQaDataService {
             }
             stgSiteContacts.setrStatus(saveResult ? "C" : "E");
             ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSiteContacts);
+            interfaceAgentNotificationService.handleAgentNotifications(stgSiteContacts, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo, logs);
 
         }
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                "Completed Customer Site Contacts", logs);
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contacts", logs);
         return response;
     }
 

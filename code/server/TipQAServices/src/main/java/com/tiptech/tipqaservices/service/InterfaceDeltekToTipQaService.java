@@ -1,4 +1,4 @@
-// LINT_TAG 4346CE61A74C06BCED6E887A89D00F70A0136715E8493B204D8DD4E4D487D054
+// LINT_TAG 40C26138DEF50303C6B2382DBAE322692DB3C4E312536597AF7BE61A6B4FB538
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1868,12 +1868,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
      @Override
-    public Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentCustomer(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
 
       
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             Date lastRan;
             Date hostRecordDate;
@@ -1936,10 +1938,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         }
                     }
                 } catch (Exception e) {
-                    logger.error("InterfaceDeltekToTipQaService.processAgentCustomer Save Exception ", e);
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceDeltekToTipQaService.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
+                    logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentCustomer", interfaceAgentLogDTO);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
                 }
@@ -1947,15 +1946,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             response = response & processSubAgentCustomerSite(agentInfo, logId, customerSiteViewName, agentOptions, sessionFactoryDel, logs); 
             
-            } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processAgentCustomer Exception ", e);
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentCustomer", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Customer");
+            completeAgentLogForAgent("Customer", interfaceAgentLogDTO);
         }
         return response;
     }

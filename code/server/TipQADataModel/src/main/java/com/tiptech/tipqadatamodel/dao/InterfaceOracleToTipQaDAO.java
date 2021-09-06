@@ -1,4 +1,4 @@
-// LINT_TAG 3D260D9933CA6B46CBACCDF51DF2E650A90BA1BDD85EBD852D9D0E860086BAF4
+// LINT_TAG FF282354DD8EE9C8CB032DD26721F5EFD63348D10DAA17EA385C347F9D93AC60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2941,10 +2941,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     }
 
-    public Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentCustomer(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -3022,10 +3024,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
-                    logger.error("InterfaceOracleToTipQaDAO.processAgentCustomer Exception[2885] ", e);
+                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentCustomer", interfaceAgentLogDTO);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     if (session != null) {
@@ -3041,14 +3040,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             response = processSubAgentCustomerSiteContact(sessionFactoryORA, agentInfo, logId, logs) && response;
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentCustomer Exception[3062] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentCustomer", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Customer");
+            completeAgentLogForAgent("Customer", interfaceAgentLogDTO);
         }
         return response;
     }
