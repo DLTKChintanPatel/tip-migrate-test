@@ -364,6 +364,83 @@
                 <comment>Will limit ability to Reassign to the "Author" only if (T)rue</comment>
             </column>
         </property>
+        <property name="lockSupplierFld" type="string">
+            <column name="LOCK_SUPPLIER_FLD" length="1" not-null="true">
+                <comment>Lock Supplier Field: When checked (true), this parameter prevents changes to the Supplier field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPnFld" type="string">
+            <column name="LOCK_PN_FLD" length="1" not-null="true">
+                <comment>Lock Part Number Field: When checked (true), this parameter prevents changes to the Part Number field within TIPQA(TM). Generally, this data field is
+                    passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockContractFld" type="string">
+            <column name="LOCK_CONTRACT_FLD" length="1" not-null="true">
+                <comment>Lock Contract Field: When checked (true), this parameter prevents changes to the Contract field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockProjectFld" type="string">
+            <column name="LOCK_PROJECT_FLD" length="1" not-null="true">
+                <comment>Lock Project Field: When checked (true), this parameter prevents changes to the Project field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPoFld" type="string">
+            <column name="LOCK_PO_FLD" length="1" not-null="true">
+                <comment>Lock PO Number Field: When checked (true), this parameter prevents changes to the PO Number field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPlannerFld" type="string">
+            <column name="LOCK_PLANNER_FLD" length="1" not-null="true">
+                <comment>Lock Planner Field: When checked (true), this parameter prevents changes to the Planner field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockProgramFld" type="string">
+            <column name="LOCK_PROGRAM_FLD" length="1" not-null="true">
+                <comment>Lock Program Field: When checked (true), this parameter prevents changes to the Program field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockCustomerNumber" type="string">
+            <column name="LOCK_CUSTOMER_NUMBER" length="1" not-null="true">
+                <comment>Lock Corrective Action Customer Number Field: When checked (true), this parameter prevents changes to theCustomer Number field within TIPQA(TM).
+                    Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two
+                    systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPoLineFld" type="string">
+            <column name="LOCK_PO_LINE_FLD" length="1" not-null="true">
+                <comment>Lock PO Line Field: When checked (true), this parameter prevents changes to the PO Line field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockSiteCode" type="string">
+            <column name="LOCK_SITE_CODE" length="1" not-null="true">
+                <comment>Lock Site Code: When checked (true), this parameter prevents changes to the Supplier's Site Code field within TIPQA(TM). Generally, this data field is
+                    passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockBuyerFld" type="string">
+            <column name="LOCK_BUYER_FLD" length="1" not-null="true">
+                <comment>Lock Buyer Field: When checked (true), this parameter prevents changes to the associated field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="ownerValidate" type="string">
+            <column name="OWNER_VALIDATE" length="1" not-null="true">
+                <comment>Owner Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                    input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
+                    including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
+                    validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V = Validate (there must be an input in the data
+                    field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as
+                    validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

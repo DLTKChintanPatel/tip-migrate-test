@@ -1,19 +1,26 @@
-// LINT_TAG A032822A4620033C422CA29B4737728252D23E93D8238064CA89C17A398BF188
+// LINT_TAG 5A1896E8822359BAFA279601824A002E615109568CBA411BAB808CE97B28DD20
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "CmRecordDAO")
 @Transactional
@@ -50,6 +57,196 @@ public class CmRecordDAO extends BaseDAO{
                                              List<String> buList, List<String> cmTypes, QueryOptionsDTO qOptions, int limit,
                                              long cmsn, List<Long> cmsnList, boolean showDetail) {
         List<CmListResultDTO> response = new ArrayList<>();
+        if (qOptions == null) {
+            qOptions = new QueryOptionsDTO();
+        }
+        List<SelectDTO> selects = qOptions.getSelects();
+
+        if (businessUnit != null) {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT DISTINCT CM_RECORD.CMSN, \n");
+            sql.append("    CM_RECORD.CMNUMBER, \n");
+            sql.append("    CM_RECORD.CM_STATUS, \n");
+            sql.append("    CM_RECORD.CM_SUMMARY, \n");
+            sql.append("    CM_RECORD.CM_DATE_CREAT, \n");
+            sql.append("    CM_RECORD.CM_INSPECTOR, \n");
+            sql.append("    AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME,\n");
+            sql.append("    AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
+            sql.append("    CM_RECORD.CM_WHO_RESP, \n");
+            sql.append("    AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, \n");
+            sql.append("    AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
+            sql.append("    CM_RECORD.CM_PN, \n");
+            sql.append("    G_ITEM_MASTER.PART_DESC, \n");
+            sql.append("    CM_RECORD.CM_PN_REV, \n");
+            sql.append("    CM_RECORD.CM_MODEL_NUMBER, \n");
+            sql.append("    CM_RECORD.CUSTOMER_NUMBER, \n");
+            sql.append("    G_CUSTOMER.CUSTOMER_NAME, \n");
+            sql.append("    CM_RECORD.SALES_ORDER_NUMBER, \n");
+            sql.append("    CM_RECORD.SALES_ORDER_LINE_NUMBER, \n");
+            sql.append("    CM_RECORD.CM_SUPPLIER, \n");
+            sql.append("    G_VENDOR.V_NAME, \n");
+            sql.append("    CM_RECORD.SITE_CODE, \n");
+            sql.append("    CM_RECORD.CM_SUP_PN, \n");
+            sql.append("    CM_RECORD.CM_PO, \n");
+            sql.append("    CM_RECORD.CM_LN, \n");
+            sql.append("    CM_RECORD.RELEASE_NUM, \n");
+            sql.append("    CM_RECORD.CM_DRAW_NUM, \n");
+            sql.append("    CM_RECORD.CM_DRAW_REV, \n");
+            sql.append("    CM_RECORD.CM_CONTRACT, \n");
+            sql.append("    CM_RECORD.CM_PROJECT, \n");
+            sql.append("    CM_RECORD.CM_PRIORITY, \n");
+            sql.append("    CM_RECORD.CM_PROGRAMCODE, \n");
+            sql.append("    CM_RECORD.CM_PART_CRITICALITY, \n");
+            sql.append("    CM_RECORD.PRODUCT_GROUP, \n");
+            sql.append("    CM_RECORD.PRODUCT_SUBGROUP, \n");
+            sql.append("    CM_RECORD.MFG_PART_NUMBER, \n");
+            sql.append("    CM_RECORD.PLANNER, \n");
+            sql.append("    CM_RECORD.CM_BUYER, \n");
+            sql.append("    CM_RECORD.NEXT_ESC_DATE, \n");
+            sql.append("    CM_RECORD.LAST_ESC_LOGINID, \n");
+            sql.append("    CM_RECORD.CM_REV, \n");
+            sql.append("    CM_RECORD.CM_TYPE, \n");
+            sql.append("    CM_RECORD.TYPE_REV, \n");
+            sql.append("    CM_RECORD.REVISION, \n");
+            sql.append("    CM_RECORD.WHO_MODIFIED, \n");
+            sql.append("    CM_RECORD.DATE_MODIFIED, \n");
+            sql.append("    CM_RECORD.BUSINESS_UNIT, \n");
+            sql.append("    CM_RECORD.DUE_DATE, \n");
+            sql.append("    CM_RECORD.OWNER, \n");
+            sql.append("    CM_RECORD.CM_EXTENSION, \n");
+            sql.append("    CM_RECORD.ALTERNATE, \n");
+            sql.append("    CM_RECORD.CM_COMMODITY, \n");
+            sql.append("    CM_RECORD.CM_DOCUMENT_COMPLETED, \n");
+            sql.append("    CM_RECORD.CM_MSL_LEVEL, \n");
+            sql.append("    CM_RECORD.REF_DOC_MODULE_CODE, \n");
+            sql.append("    CM_RECORD.REF_DOC_SEQUENCE \n");
+
+            if (showDetail) {
+                sql.append(", \n");
+                sql.append("    CM_RECORD.CATEGORY, \n");
+                sql.append("    CM_RECORD.CA_NUM, \n");
+                sql.append("    CM_RECORD.CH_NUM, \n");
+                sql.append("    CM_RECORD.DM_NUM, \n");
+                sql.append("    CM_RECORD.NC_NUM, \n");
+                sql.append("    CM_RECORD.CHANGE_CLASSIFICATION, \n");
+                sql.append("    CM_RECORD.CHANGE_DISPOSITION, \n");
+                sql.append("    CM_RECORD.CHANGE_PRIORITY, \n");
+                sql.append("    CM_TASK_PLAN.DATE_COMPLETED, \n");
+                sql.append("    CM_TASK_PLAN.DATE_EXTENDED, \n");
+                sql.append("    CM_TASK_PLAN.NEXT_ESC_DATE AS TASK_PLAN_NEXT_ESC_DATE, \n");
+                sql.append("    CM_TASK_PLAN.LAST_ESC_LOGINID AS TASK_PLAN_LAST_ESC_LOGINID \n");
+            }
+
+            // handle selection additions here
+            // TODO: we are not handling custom data in query builder properly
+            // Only selecting those records but no database changes for CM_CUSTOM_DATA in Q_JOIN
+            for (SelectDTO s : selects) {
+                sql.append(", \n");
+                sql.append(s.getDbField());
+                sql.append(" AS ");
+                sql.append(s.getSelectAs());
+            }
+            sql.append(" \n");
+
+            sql.append("FROM CM_RECORD \n");
+            boolean taskPlanTableJoined = false;
+
+            for (String join : qOptions.getJoins()) {
+                sql.append(join);
+                sql.append("\n");
+                taskPlanTableJoined = taskPlanTableJoined || join.contains("JOIN CM_TASK_PLAN");
+            }
+            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (CM_RECORD.CM_WHO_RESP = AC_IDS1.LOGINID) \n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (CM_RECORD.CM_INSPECTOR = AC_IDS2.LOGINID) \n");
+            sql.append("LEFT JOIN G_VENDOR ON (CM_RECORD.CM_SUPPLIER = G_VENDOR.V_NUMBER) \n");
+            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (CM_RECORD.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_CUSTOMER ON (CM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
+            sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (CM_RECORD.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = CM_RECORD.CM_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+            if (showDetail && !taskPlanTableJoined) {
+                sql.append("LEFT JOIN CM_TASK_PLAN ON (CM_RECORD.CMSN = CM_TASK_PLAN.CMSN \n");
+                sql.append("        AND CM_RECORD.BUSINESS_UNIT = CM_TASK_PLAN.BUSINESS_UNIT) \n");
+            }
+            sql.append("WHERE 1=1 \n");
+            boolean getRecordWithOnlyCmsnCondition = cmsn != 0;
+            if (getRecordWithOnlyCmsnCondition) {
+                sql.append(" AND (CM_RECORD.CMSN = :cmsn) \n");
+            } else {
+                if (cmsnList == null) {
+                    sql.append(" AND (CM_RECORD.CM_TYPE IN (:cmTypes)) \n");
+                } else {
+                    sql.append(" AND (CM_RECORD.CMSN IN (:cmsnList)) \n");
+                }
+                if (!StringHelper.stringListHasSubstring(qOptions.getCriteria(), "CM_RECORD.CM_STATUS") &&
+                        !StringHelper.stringListHasSubstring(qOptions.getCriteria(), "CM_RECORD.CMNUMBER =")) {
+                    sql.append("AND (CM_RECORD.CM_STATUS <> 'VD') \n");
+                }
+                if (suppliers != null && !suppliers.isEmpty()) {
+                    sql.append("AND (CM_RECORD.CM_SUPPLIER IN (:cmSupplier)) \n");
+                }
+                if (!isNull(customer) && !customer.isEmpty()) {
+                    sql.append("AND (CM_RECORD.CUSTOMER_NUMBER = :customer) \n");
+                }
+
+                for (String crit : qOptions.getCriteria()) {
+                    sql.append(crit);
+                    if (!crit.isEmpty()) {
+                        sql.append("\n");
+                    }
+                }
+            }
+            sql.append("AND (CM_RECORD.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append("ORDER BY CM_RECORD.CMSN \n");
+            logger.debug("getCMList: " + sql.toString());
+
+            if (session == null) {
+                session = sessionFactory.getCurrentSession();
+            }
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            if (limit > 0L) {
+                query.setMaxResults(limit);
+            }
+
+            if (getRecordWithOnlyCmsnCondition) {
+                query.setParameter("cmsn", cmsn);
+            } else {
+                if (suppliers != null && !suppliers.isEmpty()) {
+                    query.setParameterList("cmSupplier", suppliers);
+                }
+
+                if (!isNull(customer) && !customer.isEmpty()) {
+                    query.setParameter("customer", customer);
+                }
+
+                if (cmsnList == null) {
+                    if (cmTypes.isEmpty()) {
+                        cmTypes.add("");
+                    }
+                    query.setParameterList("cmTypes", cmTypes);
+                } else {
+                    query.setParameterList("cmsnList", cmsnList);
+                }
+
+                Map<String, List> vars = qOptions.getLists();
+                for (String key : vars.keySet()) {
+                    query.setParameterList(key, vars.get(key));
+                }
+
+                Map<String, Date> dates = qOptions.getDates();
+                for (String key : dates.keySet()) {
+                    query.setParameter(key, dates.get(key));
+                }
+            }
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameterList("buList", buList);
+
+            List<Object[]> queryResponse = query.list();
+
+            for (Object item[] : queryResponse) {
+                response.add(new CmListResultDTO(item, selects, showDetail));
+            }
+        }
         return response;
     }
 }

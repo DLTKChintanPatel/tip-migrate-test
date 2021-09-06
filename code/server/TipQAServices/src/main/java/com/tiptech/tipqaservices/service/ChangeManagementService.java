@@ -1,4 +1,4 @@
-// LINT_TAG F3B484F01FC3A8590A7B6D7E7CB7BD41CA094CCCA0739F62878F5F763755FA85
+// LINT_TAG 235FCF49F19A0ACECF6CB6E7C2D411FDC77E0F6E3E780BF3DFFDB3923CF0940F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -6,31 +6,32 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
-import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqaservices.dto.ApqAuxiliaryDataResponseDTO;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.CmAdditionalInfoDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -84,9 +85,6 @@ public class ChangeManagementService {
     private UserInfo userInfo;
 
     @Autowired
-    private NextDateInRange nextDateInRange;
-
-    @Autowired
     private CmTypeDAO cmTypeDAO;
 
     @Autowired
@@ -112,6 +110,74 @@ public class ChangeManagementService {
 
     @Autowired
     private GCategoryDAO gCategoryDAO;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private NextDateInRange nextDateInRange;
+
+    @Autowired
+    private ProjectAccess projectAccess;
+
+    public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
+        CmListResponseDTO response = new CmListResponseDTO();
+
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+
+        String cond = projectAccess.createProjectSQL("CM_RECORD.CM_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
+
+        // TODO: need to refactor this part after allowDenyMap item is available for CM module
+//        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+//        List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
+//        List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
+        List<String> cmTypesToView = new ArrayList<>();
+        List<String> cmTypesToEdit = new ArrayList<>();
+        cmTypesToView.add("SK"); cmTypesToView.add("CH");
+
+        List<CmListResultDTO> cmRecords = cmRecordDAO.getCmList(userInfo.getSuppliers(),
+                userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,
+                maxplus, request.getShowDetail());
+        if (!cmRecords.isEmpty() && max > 0 && cmRecords.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            cmRecords.subList(max, cmRecords.size()).clear();
+        }
+
+        HashMap<String, String> cmTypesAvailableToViewOnly = new HashMap<>();
+
+        // CmTypes which are available to view and/or edit
+        for (String key : cmTypesToView) {
+            cmTypesAvailableToViewOnly.put(key, key);
+        }
+
+        // Keep CmTypes which are available to view only(not available for edit)
+        for (String key : cmTypesToEdit) {
+            cmTypesAvailableToViewOnly.remove(key);
+        }
+
+        // Mark flag in read only CMs.
+        for (CmListResultDTO cmRecord : cmRecords) {
+            if (cmTypesAvailableToViewOnly.containsKey(cmRecord.getCmType())) {
+                cmRecord.setCmViewOnly(Boolean.TRUE);
+            } else {
+                cmRecord.setCmViewOnly(Boolean.FALSE);
+            }
+        }
+
+        response.setCmResultDTOList(cmRecords);
+
+        return response;
+    }
 
     private boolean validateForRestrictSupplier(String supplier) {
         return isNullorEmpty(userInfo.getRestrictSupplier()) ||  !isNullorEmpty(supplier);
