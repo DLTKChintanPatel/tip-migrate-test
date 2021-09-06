@@ -1,4 +1,4 @@
-// LINT_TAG A09EDBE4BEA948F6FC374C684FC0248E283462047D50C6196A3B36A4E038B60A
+// LINT_TAG 1BA2C307C9A218A4B2A4A8B3DF8F3F66532F37026C2EA10C5F2A79A5FCA38109
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -223,6 +223,9 @@ class CmListController extends ChangeManagementController {
                 }
             };
             e.toolbarOptions.items.push(mr);
+
+            // Add pivot grid button
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded, self.pivotGridContainer);
         };
         return gridConfig;
     }
@@ -254,6 +257,7 @@ class CmListController extends ChangeManagementController {
     clearSortAndFilter() {
         let dataGrid = getGridInstance(this.cmListGridContainer);
         if (dataGrid) {
+            this.domain.gridSettings = {};
             dataGrid.clearSorting();
             dataGrid.clearFilter();
             this.flashSelectedGridConfig(this.cmListGridContainer, this);
@@ -303,13 +307,13 @@ class CmListController extends ChangeManagementController {
             } else {
                 this.pivotGridConfig = {};
                 this.loadPivotGrid = false;
+                this.clearGridSelection();
+                this.clearSortAndFilter();
 
                 $log.info("loadCmList.messageType: " + data.data.messageType);
                 this.domain.originalCmGridData = data.data.cmResultDTOList ? data.data.cmResultDTOList : [];
 
                 this.buildAdditionalGridColumns(this);
-                this.clearGridSelection();
-                this.clearSortAndFilter();
                 this.createMapSource();
 
                 this.domain.setHeaderInfo(this.domain.selectedCmListRow);
