@@ -1,4 +1,4 @@
-// LINT_TAG 6C3CDD31F00F5FAC1AA112719445A175BCA698C43FA856D3C7BEF987EA375347
+// LINT_TAG 74F2FADFDF1ABBF6315FAEBB1B8BC10445664549BE2526E19C1798FD7C5EA699
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2807,11 +2807,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentWorkCenter(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentWorkCenter(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         final String viewName = "TIPQA_WORK_CENTER_V";
         final String tableName = "WORK_CENTER";
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             if (agentOptions.companyID.isEmpty()) {
@@ -2865,14 +2868,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 }
             }
-        }catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processAgentWorkCenter Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processAgentWorkCenter Exception: ", e);
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentWorkCenter", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Center");
+            completeAgentLogForAgent("Work Center", interfaceAgentLogDTO);
         }
         return  response;
     }

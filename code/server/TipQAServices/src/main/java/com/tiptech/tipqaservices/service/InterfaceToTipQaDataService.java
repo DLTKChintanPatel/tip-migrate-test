@@ -1,4 +1,4 @@
-// LINT_TAG 78DF50463E949737E878B70DF72D4BC0A15508ECEAC44F3B9E37BB2AC7FC4D0
+// LINT_TAG 2248B1F85505B5DFD8C1D0A2765DA612D87DB5ABBCD0B48F9A1768CBC07DB78D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7117,10 +7117,15 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    public Boolean processAgentWorkCenter(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentWorkCenter(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Work Center");
@@ -7129,6 +7134,7 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgWorkCenterList.size();
             }
             for (StgWorkCenter stgWorkCenter : stgWorkCenterList) {
+                uniqueIdentifier = "Work Center - Work Center: " + stgWorkCenter.getWorkCenter();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Work Center record: " + stgWorkCenter.getWorkCenter(), logs);
@@ -7158,22 +7164,16 @@ public class InterfaceToTipQaDataService {
                     }
                     stgWorkCenter.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWorkCenter);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkCenter, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, false, logId, agentInfo, logs);
                 }
             }
             response = true;
 
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentWorkCenter Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentWorkCenter", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Work Center");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Work Center Agent");
+            completeAgentLogForAgent("Work Center", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }
