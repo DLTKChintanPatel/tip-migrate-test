@@ -1,4 +1,4 @@
-// LINT_TAG 94E315DF499F8CFBEDE27F86E790B3FC8903378251C10AB3855CF1C6BB4B37E3
+// LINT_TAG C884B545C1A3A452EEC8952A3C7140EE2797C50E3B6C2E1511F7B408D1FAB62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5130,10 +5130,15 @@ public class InterfaceToTipQaDataService {
         return true;
     }
 
-    public Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentPoLine(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Po Line");
@@ -5143,6 +5148,7 @@ public class InterfaceToTipQaDataService {
             }
             try {
                 for (StgPoLineItem stgPoLineItem : stgPoLineItems) {
+                    uniqueIdentifier = "PO Line - PO Line: " + stgPoLineItem.getPoLine() + " PO Number: " + stgPoLineItem.getPoNumber();
                     String errorMessage = null;
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Po Line record: Po Line" + stgPoLineItem.getPoLine() + " Po Number " + stgPoLineItem.getPoNumber(),
@@ -5222,6 +5228,7 @@ public class InterfaceToTipQaDataService {
 
                     stgPoLineItem.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoLineItem);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgPoLineItem, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     stgPoLineDAO.savePoLine(stgPoLineItem, false, logId, agentInfo, logs);
                 }
             } finally {
@@ -5229,12 +5236,14 @@ public class InterfaceToTipQaDataService {
             }
             logs.clear();
 
+            uniqueIdentifier = "";
             List<StgPoLineItemClause> stgPoLineItemClauses = stgPoLineDAO.getPolineItemClauses(businessUnit);
             if(stgPoLineItemClauses != null) {
                 agentRecordProcessCount = agentRecordProcessCount + stgPoLineItemClauses.size();
             }
             try {
                 for (StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
+                    uniqueIdentifier = "PO Line Item Clause - ID: " + stgPoLineItemClause.getPoLineItemClauseId();
                     String errorMessage = null;
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "PoLineItemClause record: ID  " + stgPoLineItemClause.getPoLineItemClauseId(), logs);
@@ -5271,6 +5280,7 @@ public class InterfaceToTipQaDataService {
 
                     stgPoLineItemClause.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoLineItemClause);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgPoLineItemClause, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, false, logId, agentInfo, logs);
 
                 }
@@ -5281,13 +5291,10 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Po Line");
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentPoLine Exception: " + e.getMessage(), stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentPoLine", uniqueIdentifier, interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("PO Line", agentRecordProcessCount, interfaceAgentLogDTO);
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                agentRecordProcessCount + " Records have been processed by the Po Line Agent");
         return response;
     }
 

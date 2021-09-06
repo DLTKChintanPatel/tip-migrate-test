@@ -1,4 +1,4 @@
-// LINT_TAG 36846290D158E83A69144E59F826DD200E857F0A158F0A1203BFF91612B289BD
+// LINT_TAG 6E347FEA8CF9AEAC3D199CC073EEA06675F9FF07FB2DFB5581236658956E70C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,7 +73,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentASL(agentInfo, agentNotifications);
                 break;
             case PO_LINE:
-                response = processAgentPoLine(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentPoLine(agentInfo, agentNotifications);
                 break;
             case REPAIR_ORDER:
                 response = processAgentRepairOrder(agentInfo, agentNotifications);
@@ -304,13 +304,13 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentPoLine(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Po Line staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentPoLine(businessUnit, agentInfo, logId);
+            response = interfaceToTipQaDAO.processAgentPoLine(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Po Line staging to TipQa",true);
         }
         catch (Exception e) {

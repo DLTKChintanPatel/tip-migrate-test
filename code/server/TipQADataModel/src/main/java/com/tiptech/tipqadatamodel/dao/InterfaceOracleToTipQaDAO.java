@@ -1,4 +1,4 @@
-// LINT_TAG C16794D0F2CDC0071550862FC52C8536FB0454E3B4B3EADAF6F65AC06F905434
+// LINT_TAG E9112FCD7F27DE95E9D5E17E2EC1A88B48023FDA76A54CAA4E5449E0632CDD30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3519,9 +3519,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
     
-    public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentPoLine(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try{
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -3703,6 +3705,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage(), stackTrace);
             logger.error("InterfaceOracleToTipQaDAO.processAgentPoLine Exception[3565] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentPoLine", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("PO Line", interfaceAgentLogDTO);
         }
         return response;
     }
