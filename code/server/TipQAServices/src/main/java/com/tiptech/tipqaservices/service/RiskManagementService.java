@@ -1,4 +1,4 @@
-// LINT_TAG 870A4D254AD641A3D2F6AF8F0B593E88FE787EF3DF8F31D71E5BC6D18E2142E4
+// LINT_TAG 7BFCEB018B57847FFEFECBFC16EB4EC32EFD30E829EC0E6664A9C00EB86FB709
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -306,7 +306,7 @@ public class RiskManagementService extends BaseDAO {
         }
 
         validation = ValidationType.fromString(rskTypeHist.getPoNumberValidate());
-        resultPair = validationService.validatePO(session, rskRecord.getRskPo(), rskRecord.getRskLn(), rskRecord.getReleaseNum(), rskRecord.getBusinessUnit(), "T", validation);
+        resultPair = validationService.validatePO(session, rskRecord.getRskPo(), rskRecord.getRskLn(), rskRecord.getReleaseNum(), rskRecord.getBusinessUnit(), "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("rskPo", validation.getText());
         }
