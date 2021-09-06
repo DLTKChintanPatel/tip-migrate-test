@@ -1,4 +1,4 @@
-// LINT_TAG 3A90CE5CB8F9DD6B46825FE005AE390C696B61D291E5F8C4EE387B1BC74681EA
+// LINT_TAG EAA914776C5B36EC57FE841194900761118ACE6071CD4138663011F3BC742B09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7033,10 +7033,15 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    public Boolean processAgentDepartment(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentDepartment(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
         int agentRecordProcessCount = 0;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String uniqueIdentifier = "";
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Department");
@@ -7046,6 +7051,7 @@ public class InterfaceToTipQaDataService {
             }
             for (StgDepartment stgDepartment : stgDepartments) {
                 String errorMessage = null;
+                uniqueIdentifier = "Department - Department Number: " + stgDepartment.getDeptNumber();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Department record: " + stgDepartment.getDeptNumber(), logs);
 
@@ -7081,21 +7087,15 @@ public class InterfaceToTipQaDataService {
                     }
                     stgDepartment.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgDepartment);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgDepartment, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     stgDepartmentDAO.saveStgDepartment(stgDepartment, false, logId, agentInfo, logs);
             }
             response = true;
 
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentDepartment Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentDepartment", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Department");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Department Agent");
+            completeAgentLogForAgent("Department", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }

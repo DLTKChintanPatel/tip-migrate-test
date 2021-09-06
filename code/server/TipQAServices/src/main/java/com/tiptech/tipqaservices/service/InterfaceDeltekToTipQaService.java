@@ -1,4 +1,4 @@
-// LINT_TAG 40C26138DEF50303C6B2382DBAE322692DB3C4E312536597AF7BE61A6B4FB538
+// LINT_TAG B1AEAE09E1AD2EA8AF54E2597AD385DE161DF064F51BF9C402BB73639A3D8380
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2742,11 +2742,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
 
     @Override
-    public Boolean processAgentDepartment(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentDepartment(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         final String viewName = "TIPQA_DEPARTMENT_V";
         final String tableName = "DEPARTMENT";
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Department ");
@@ -2798,13 +2801,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processAgentDepartment Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processAgentDepartment Exception ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentDepartment", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Department");
+            completeAgentLogForAgent("Department", interfaceAgentLogDTO);
         }
         return  response;
     }

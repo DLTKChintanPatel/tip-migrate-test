@@ -1,4 +1,4 @@
-// LINT_TAG 3A87D8D37FFCE514EBA403E2A0DDF06C5959E492E44F6E47E9FB3ABB93C22043
+// LINT_TAG CEA6D94D2E76F2C4BD7158BDB42CBBEA89589CDEEAE6F220A84F47827D98D9FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,7 +82,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentReceiver(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case DEPARTMENT:
-                response = processAgentDepartment(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentDepartment(agentInfo, agentNotifications);
                 break;
             case OPERATION:
                 response = processAgentOperations(agentInfo.getBusinessUnit(), agentInfo);
@@ -374,12 +374,12 @@ public class InterfaceToTipQaService extends InterfaceERPService {
 
     }
 
-    private Boolean processAgentDepartment(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentDepartment(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Department staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentDepartment(businessUnit, agentInfo, logId);
+            response = interfaceToTipQaDAO.processAgentDepartment(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Department staging to TipQa",true);
         }
         catch (Exception e) {
