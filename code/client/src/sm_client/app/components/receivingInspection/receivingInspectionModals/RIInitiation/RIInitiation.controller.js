@@ -1,4 +1,4 @@
-// LINT_TAG F8A782A995387153E159B4A9B64854A7EDE3643D6C3BDEC39EB5726FAEE5CAB9
+// LINT_TAG 7C42829750C40000872EA5CA020509F4950B1A27CCB22C3D14CF4E1743E9CD7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -679,7 +679,11 @@ class RIInitiationController extends ReceivingInspectionController {
         if (this.isEligibleToOpenSerialModal()) {
             let uniqueTraceableElementList = this.getUniqueTraceableElementList();
             if (uniqueTraceableElementList.length > 0) {
-                openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                this.takeConfirmationToOpenTraceableElementSelectModal().then(confirm => {
+                    if (confirm) {
+                        openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                    }
+                });
             } else {
                 openRISerialNumberModal();
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 1ABEA3B7F44D8C39568F6192511841F739EFC2FB1980EA89CE0E579FA7FDA113
+// LINT_TAG 92E993BBEFED21AC06FE66E98870BB3A41488FAE6DE199FD3D20221E5D6FD739
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -2105,13 +2105,20 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     openModalBasedOnTraceableElement() {
         let uniqueTraceableElementList = this.getUniqueTraceableElementList();
-        this.findFormLoaded.riserialnumbermodal = true;
         if (uniqueTraceableElementList.length > 0) {
-            this.findFormLoaded.riTraceableElementSelectModal = true;
-            this.timeout(() => {
-                openTraceableElementSelectModal(this, uniqueTraceableElementList);
-            }, 0);
+            this.takeConfirmationToOpenTraceableElementSelectModal().then(confirm => {
+                if (confirm) {
+                    this.findFormLoaded.riserialnumbermodal = true;
+                    this.findFormLoaded.riTraceableElementSelectModal = true;
+                    this.timeout(() => {
+                        openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                    }, 0);
+                } else {
+                    this.unlockRecord(this.domain.lockedSn);
+                }
+            });
         } else {
+            this.findFormLoaded.riserialnumbermodal = true;
             this.timeout(() => {
                 openRISerialNumberModal();
             }, 0);
