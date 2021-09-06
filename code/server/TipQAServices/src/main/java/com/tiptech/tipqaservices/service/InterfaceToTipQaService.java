@@ -1,4 +1,4 @@
-// LINT_TAG CEA6D94D2E76F2C4BD7158BDB42CBBEA89589CDEEAE6F220A84F47827D98D9FE
+// LINT_TAG D7AD0DDF9408940153D9BB7AAFAACDC1FEA98A183DA3E916430E587EE11A455D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,7 +101,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             //and so on...add the rest....
             case INVENTORY:
-                response = processAgentInventory(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentInventory(agentInfo, agentNotifications);
                 break;
             case RECEIVER_STOCK:
                 response = processAgentReceiverStock(agentInfo.getBusinessUnit(), agentInfo);
@@ -424,12 +424,12 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private Boolean processAgentInventory(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentInventory(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Inventory staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentInventory(businessUnit, agentInfo, logId);
+            response = interfaceToTipQaDAO.processAgentInventory(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Inventory staging to TipQa",true);
         }
         catch (Exception e) {

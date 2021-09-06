@@ -1,4 +1,4 @@
-// LINT_TAG FF282354DD8EE9C8CB032DD26721F5EFD63348D10DAA17EA385C347F9D93AC60
+// LINT_TAG 1D79420BF99A3434B84DD3B0011FEEE6CA2AE48B84E6DDCCEC54C57FB8CCDD8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5169,8 +5169,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent PO Distribution", logs);
     }
 
-    public Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {
-        Boolean response = processInventoryTransaction(agentInfo,logId);
+    public Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = processInventoryTransaction(interfaceAgentLogDTO);
         //response = processLotTransaction(agentInfo,logId) && response;
         return response;
     }
@@ -5328,8 +5328,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  response;
     }
 
-    private Boolean processInventoryTransaction(AgentInfoDTO agentInfo, long logId) throws Exception {
-        List<AgentLogDTO> logs = new ArrayList<>();
+    private Boolean processInventoryTransaction(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory Transactions");
@@ -5487,14 +5489,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processInventoryTransaction Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processInventoryTransaction Exception[5540] ", e);
-
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processInventoryTransaction", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed StgInvTransactions");
+            completeAgentLogForAgent("StgInvTransactions", interfaceAgentLogDTO);
         }
         return  response;
 

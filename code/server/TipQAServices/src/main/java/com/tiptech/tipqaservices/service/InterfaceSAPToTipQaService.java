@@ -1,4 +1,4 @@
-// LINT_TAG 7A7BA0CDCDBD5E76BBBFFA885678823E606147BE3099CC8E30427AA99D2185E9
+// LINT_TAG 1BCB770A1ECADAA10BB949C2573ACA099F6B36396ED1002A658E54F9853A895
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1738,9 +1738,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(isNullorEmpty(sapOptions.inventoryAllowablePlants)) {

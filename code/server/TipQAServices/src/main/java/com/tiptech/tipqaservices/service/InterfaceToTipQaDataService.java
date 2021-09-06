@@ -1,4 +1,4 @@
-// LINT_TAG EAA914776C5B36EC57FE841194900761118ACE6071CD4138663011F3BC742B09
+// LINT_TAG EEF83994D34AB9AA76F81B9B76D404DCF97812E89BAC59335887508B1ADFB1BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7515,16 +7515,21 @@ public class InterfaceToTipQaDataService {
         return saveResult;
     }
 
-    public Boolean processAgentInventory(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         /*Boolean response = processSnTransaction(businessUnit, agentInfo, logId);
         response = processLotTransaction(businessUnit, agentInfo, logId) && response;*/
-        return processInventoryTransactions(businessUnit, agentInfo, logId);
+        return processInventoryTransactions(interfaceAgentLogDTO);
     }
 
-    private Boolean processInventoryTransactions(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    private Boolean processInventoryTransactions(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+
         try {
 
             agentLog.pushAgentLogDetail(logId, agentInfo,
@@ -7533,6 +7538,8 @@ public class InterfaceToTipQaDataService {
             agentRecordProcessCount = stgInventoryTransactionsList.size();
 
             for (STGInventoryTransaction stgInvTransaction : stgInventoryTransactionsList) {
+                uniqueIdentifier = "Inventory Transaction - Organization ID: " + stgInvTransaction.getOrganizationId() +
+                        "; Inventory Item ID: " + stgInvTransaction.getInventoryItemId() + "; Part Number: " + stgInvTransaction.getPartNumber();
 
                 String errorMessage = null;
                 String logMessage = stgInvTransaction.toString();
@@ -7623,21 +7630,15 @@ public class InterfaceToTipQaDataService {
                 }
                 stgInvTransaction.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgInvTransaction);
+                interfaceAgentNotificationService.handleAgentNotifications(stgInvTransaction, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgInventoryTransactionsDAO.saveInventoryTransaction(stgInvTransaction, false, logId, agentInfo, logs);
 
             }
             response = true;
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processInventoryTransactions Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processInventoryTransactions", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Processing Inventory Transactions");
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                agentRecordProcessCount + " Records have been processed by the LotTransactions Agent");
+            completeAgentLogForAgent("Inventory Transactions", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }
