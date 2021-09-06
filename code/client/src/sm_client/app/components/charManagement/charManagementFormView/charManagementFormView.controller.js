@@ -1,4 +1,4 @@
-// LINT_TAG AA0FD8791E9B3D36C6D314C39072E84D8FF663DA344A720A103AF461FFBD8584
+// LINT_TAG E1EBA3D2A95C7D97173CCD0FFFD37DA21E475ED34E6E78767ECF6D921A46E3D1
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -157,6 +157,8 @@ class CharManagementFormViewController extends CharManagementController {
         this.autoScans = [];
         this.greyScaleParam = 100;
         this.whiteSpaceParam = 20;
+        this.maxFontLineWidthParam = 10;
+        this.minTextWidthParam = 40;
         this.bubbleRightClicked = false;
         this.showAllListItem = false;
         this.bubbleClicked = false;
@@ -421,11 +423,14 @@ class CharManagementFormViewController extends CharManagementController {
         let stageCanvas = document.getElementById('demoCanvas');
         stageCanvas.height = self.originalCanvas.height;
         stageCanvas.width = self.originalCanvas.width;
+
         self.fileLoaded = true;
+
         self.stage = new createjs.Stage("demoCanvas");
         self.stage.enableDOMEvents(true);
         let bitmap = new createjs.Bitmap(self.originalCanvas);
         self.stage.addChild(bitmap);
+
         let x, y, width, height, selectCommand;
         let rectangle;
 
@@ -460,7 +465,7 @@ class CharManagementFormViewController extends CharManagementController {
             }
         });
 
-        self.stage.on('pressup', function(event) {
+        bitmap.on('pressup', function() {
             if (self.manualMode) {
                 if (Math.abs(width) > 5 || Math.abs(height) > 5) {
                     self.cropAndDetect(x, y, height, width, rectangle, selectCommand);
@@ -471,7 +476,9 @@ class CharManagementFormViewController extends CharManagementController {
             width = 0;
             height = 0;
         });
+
         self.stage.update();
+
         if (self.charManagementRecord.gCharManagementPk && !self.toggledOverlay) {
             self.loadBubbles();
         } else {
@@ -617,6 +624,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.stage.addChild(container);
         this.stage.update();
         this.detectionParams = {};
+
         container.on("mousedown", function (evt) {
             self.bubbleClicked = true;
             if (evt.nativeEvent.button == 0) {
@@ -716,7 +724,7 @@ class CharManagementFormViewController extends CharManagementController {
         let self = this;
 
         $("#myLoadPanel").dxLoadPanel("instance").show();
-        var pdfjsLib = window['pdfjs-dist/build/pdf'];
+        let pdfjsLib = window['pdfjs-dist/build/pdf'];
         pdfjsLib.GlobalWorkerOptions.workerSrc = './scripts/pdf.worker.min.js';
 
         let loadingTask = pdfjsLib.getDocument(typedarray);
@@ -793,7 +801,8 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     imageToAutoScanLoaded() {
-        let segments = Marvin.findTextRegions(this.imageToAutoScan, this.whiteSpaceParam, 10, 40, this.greyScaleParam);
+        let segments = Marvin.findTextRegions(this.imageToAutoScan, this.whiteSpaceParam, this.maxFontLineWidthParam,
+            this.minTextWidthParam, this.greyScaleParam);
         this.drawSegments(segments);
     }
 
