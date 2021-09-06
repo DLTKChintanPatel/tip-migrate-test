@@ -332,7 +332,7 @@
 	</detail>
 	<columnFooter>
 		<band height="21">
-			<textField pattern="#.#######">
+			<textField pattern="#.#######" isBlankWhenNull="true">
 				<reportElement x="258" y="1" width="89" height="20" uuid="4945e710-299e-4085-8fcf-87d63642c5d3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -345,7 +345,7 @@
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$V{inspQtySum2}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#.#######">
+			<textField pattern="#.#######" isBlankWhenNull="true">
 				<reportElement x="350" y="1" width="67" height="20" uuid="9373f043-07f8-4257-9f2f-a95b18049fd4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -358,7 +358,7 @@
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$V{ncQtySum2}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#.#######">
+			<textField pattern="#.#######" isBlankWhenNull="true">
 				<reportElement x="424" y="1" width="75" height="20" uuid="d6e0b359-530a-405d-82e8-4416d39e52c3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -371,7 +371,7 @@
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$V{firstPassAcceptSum2}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#.#######">
+			<textField pattern="#.#######" isBlankWhenNull="true">
 				<reportElement x="508" y="1" width="75" height="20" uuid="b9d75e65-1b82-4078-beb6-1f598c797153">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
