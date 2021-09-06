@@ -1,4 +1,4 @@
-// LINT_TAG D52B3EE23A27C3F8E8855E3B8E784424E591B2E933971EE839694142B6461D5E
+// LINT_TAG 97F71E95DEA11DD2DEBC12C62DA8A2651C7B157F2FD8128F08FFA273688FCDAF
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -74,7 +74,6 @@ class optionsController extends configurationInterface {
                 this.populateActiveDirectoryDatabaseMapping();
                 this.getActiveDirectoryAttributesList();
             }
-            //this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = null;
         }
         $scope.$on('OPTIONS', function (event, data) {
             this.queryData = data;
@@ -436,7 +435,7 @@ class optionsController extends configurationInterface {
             "agentName":                              "Personnel",
             "activeDirectoryAndDatabaseFieldMapList": this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel
         };
-        this.dataService.getStgTableColumnsAndActiveDirMapping(params).then((data) => {
+        this.optionsService.getStgTableColumnsAndActiveDirMapping(params).then((data) => {
             this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = data.data.activeDirectoryAndDatabaseFieldMapList;
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
@@ -445,27 +444,27 @@ class optionsController extends configurationInterface {
                 this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = data.data.activeDirectoryAndDatabaseFieldMapList;
             }
         });
-    } // TO-DO Move to Service
+    }
 
     testActiveDirectoryConnection() {
         const params = {
             "activeDirectoryConfigurationObj": this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj
         };
 
-        this.dataService.testActiveDirectoryConnection(params).then(data => {
+        this.optionsService.testActiveDirectoryConnection(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-    } // TO-DO Move to Service
+    }
 
     getActiveDirectoryAttributesList() {
         const params = {
             "activeDirectoryConfigurationObj": this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj
         };
 
-        this.dataService.getActiveDirectoryAttributesList(params).then(data => {
+        this.optionsService.getActiveDirectoryAttributesList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

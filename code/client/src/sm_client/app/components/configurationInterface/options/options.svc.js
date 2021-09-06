@@ -1,4 +1,4 @@
-// LINT_TAG 1FC63E322BF2378FB51E28D157F515C542DE829B8A56455B902913790221161C
+// LINT_TAG 7026A0373B5D7F3AB25FDD888EB74823B819A822FC55F82A9E0F0930D1AD0342
 'use strict';
 import $log from 'hlog';
 
@@ -143,6 +143,18 @@ class optionsService {
             },
         ];
         return columns;
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.dataService.getStgTableColumnsAndActiveDirMapping(params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.dataService.testActiveDirectoryConnection(params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.dataService.getActiveDirectoryAttributesList(params);
     }
 
     static factory (dataService) {
