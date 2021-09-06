@@ -1,4 +1,4 @@
-// LINT_TAG 74F2FADFDF1ABBF6315FAEBB1B8BC10445664549BE2526E19C1798FD7C5EA699
+// LINT_TAG 2592865AD7E4D71FEFA583762F0D4508D16D49C6600FE28ADACA903A9001D80B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2877,14 +2877,16 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
     
     @Override
-    public Boolean processAgentPersonnel(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentPersonnel(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         GHostTableDates hostDateObj = null; 
         Date lastRan = null;
         Date hostRecordDate = null;
         Date currentDate = null;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         
         SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -2931,15 +2933,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             
             } catch (Exception e) {
-                logger.error("InterfaceDeltekToTipQaService.processAgentPersonnel Exception ", e);
-                String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceDeltekToTipQaService.processAgentPersonnel Exception: " + e.getMessage(),logs, stackTrace);
+                logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentPersonnel", interfaceAgentLogDTO);
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                agentLog.pushAgentLog(logs, true);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Personnel");
-                
+                completeAgentLogForAgent("Personnel", interfaceAgentLogDTO);
             }
         }
         return  response;

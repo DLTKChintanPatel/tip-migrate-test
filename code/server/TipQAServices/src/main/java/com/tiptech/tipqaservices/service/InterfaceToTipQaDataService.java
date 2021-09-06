@@ -1,4 +1,4 @@
-// LINT_TAG 2248B1F85505B5DFD8C1D0A2765DA612D87DB5ABBCD0B48F9A1768CBC07DB78D
+// LINT_TAG FB67E9292AB3EF05B02EBDBFA4311398C01479676DCD21F3D4FE2FAA1730595B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7186,10 +7186,15 @@ public class InterfaceToTipQaDataService {
         return loginId;
     }
 
-    public Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentPersonnel(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Personnel");
@@ -7198,6 +7203,7 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgPersonnelList.size();
             }
             for (StgPersonnel stgPersonnel : stgPersonnelList) {
+                uniqueIdentifier = "Personnel - Personnel Id: " + stgPersonnel.getPersonnelId();
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Processing Personnel record: " + stgPersonnel.getPersonnelId(), logs);
@@ -7260,7 +7266,10 @@ public class InterfaceToTipQaDataService {
                                         "found",
                                 logs);
                     } else if(savePersonnelOrAcids) {
+                        String bumIdentifer = "";
                         for (StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
+                            bumIdentifer = "TM Personnel BUM - Personnel ID: " + stgPersonnelBum.getPersonnelId();
+
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                     "Updating TM Personnel BUM record: " + stgPersonnel.getPersonnelId(), logs);
                             TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(agentInfo,
@@ -7297,6 +7306,7 @@ public class InterfaceToTipQaDataService {
                             //bum job ends
                             if (stgPersonnelBum != null && (!savePersonnelOrAcids || !("B".equals(stgPersonnel.getTmAcRecord())))) {
                                 stgPersonnelBum.setrStatus(savePersonnelOrAcidsBum ? "C" : "E");
+                                interfaceAgentNotificationService.handleAgentNotifications(stgPersonnelBum, bumIdentifer, interfaceAgentLogDTO.getAgentNotifications());
                                 stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum);
                             }
                         }
@@ -7428,21 +7438,15 @@ public class InterfaceToTipQaDataService {
                 /*Updating rstatus of stgPersonnel*/
                 stgPersonnel.setrStatus(savePersonnelOrAcids ? "C" : "E");
                 stgPersonnel.setErrorMsg(errorMessage);
+                interfaceAgentNotificationService.handleAgentNotifications(stgPersonnel, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, false, logId, agentInfo, logs);
             }
             response = true;
 
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentPersonnel", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Personnel");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Personnel Agent");
+            completeAgentLogForAgent("Personnel", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }

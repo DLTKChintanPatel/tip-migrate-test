@@ -1,4 +1,4 @@
-// LINT_TAG 51E9BBE2DEED3848AB69D9B336364CEBF8C4AA7A2935271272503FDFA72B8A99
+// LINT_TAG E8B6F97F4129BB4CCBF67B72F6A8350219628997DE6DC7E9AE5C97EDF255FAFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentWorkCenter(agentInfo, agentNotifications);
                 break;
             case PERSONNEL:
-                response = processAgentPersonnel(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentPersonnel(agentInfo, agentNotifications);
                 break;
             case SN_ASSIGN:
                 response = processAgentSnAssign(agentInfo.getBusinessUnit(), agentInfo);
@@ -409,12 +409,12 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentPersonnel(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Personnel staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentPersonnel(businessUnit, agentInfo, logId);
+            response = interfaceToTipQaDAO.processAgentPersonnel(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Personnel staging to TipQa",true);
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
