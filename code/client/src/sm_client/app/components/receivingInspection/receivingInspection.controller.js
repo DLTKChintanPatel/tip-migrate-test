@@ -1,4 +1,4 @@
-// LINT_TAG 3318CECE5099F0F39D10E594A3ABD4C86208BEEC95DEEACDF0F74CC6F482401D
+// LINT_TAG 1300E2FBA3013796742730510BAA1D5C308A46ACF4D74DB8B2D86083F409A1F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1354,6 +1354,12 @@ class ReceivingInspectionController extends ComponentController {
             'qty':          qty,
             'serialsAdded': serialsAdded
         };
+    }
+
+    takeConfirmationToOpenTraceableElementSelectModal() {
+        return this.messageDialogBoxService
+            .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
 }
 
