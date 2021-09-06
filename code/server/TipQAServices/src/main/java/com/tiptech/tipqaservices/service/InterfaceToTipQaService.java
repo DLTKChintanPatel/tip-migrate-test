@@ -1,4 +1,4 @@
-// LINT_TAG D7AD0DDF9408940153D9BB7AAFAACDC1FEA98A183DA3E916430E587EE11A455D
+// LINT_TAG 36846290D158E83A69144E59F826DD200E857F0A158F0A1203BFF91612B289BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,7 +119,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentGage(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case PO_CLAUSE:
-                response = processAgentPoClause(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentPoClause(agentInfo, agentNotifications);
                 break;
             default:
                 logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -552,12 +552,12 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private Boolean processAgentPoClause(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentPoClause(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started PO Clause interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentPoClause(businessUnit, agentInfo, logId);
+            response = interfaceToTipQaDAO.processAgentPoClause(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed PO Clause interface staging to TipQa", true);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);

@@ -1,4 +1,4 @@
-// LINT_TAG EEF83994D34AB9AA76F81B9B76D404DCF97812E89BAC59335887508B1ADFB1BC
+// LINT_TAG 94E315DF499F8CFBEDE27F86E790B3FC8903378251C10AB3855CF1C6BB4B37E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9577,10 +9577,15 @@ stgSpecificCriteria.getSiteCode() : null,
         return success;
     }
 
-    public Boolean processAgentPoClause(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         int agentRecordProcessCount = 0;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String uniqueIdentifier = "";
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Po Clause");
@@ -9590,6 +9595,7 @@ stgSpecificCriteria.getSiteCode() : null,
             }
             try {
                 for (StgClauseCode stgClauseCode : stgClauseCodes) {
+                    uniqueIdentifier = "Caluse Code - Clause Code: " + stgClauseCode.getClauseCode();
                     String errorMessage = null;
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Stg Clause Code record: " + stgClauseCode.getClauseCode(), logs);
@@ -9659,6 +9665,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         }
                         stgClauseCode.setrStatus(saveResult ? "C" : "E");
                         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgClauseCode);
+                        interfaceAgentNotificationService.handleAgentNotifications(stgClauseCode, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         stgPoLineDAO.saveClauseCode(stgClauseCode, false, logId, agentInfo, logs);
                     }
                 }
@@ -9670,13 +9677,10 @@ stgSpecificCriteria.getSiteCode() : null,
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Po Clause");
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDataService.processAgentPoClause Exception: " + e.getMessage(), stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentPoClause", uniqueIdentifier, interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("PO Clause", agentRecordProcessCount, interfaceAgentLogDTO);
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                agentRecordProcessCount + " Records have been processed by the Po Clause Agent");
         return response;
     }
 

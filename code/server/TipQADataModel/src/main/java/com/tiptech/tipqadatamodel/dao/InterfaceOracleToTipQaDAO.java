@@ -1,4 +1,4 @@
-// LINT_TAG 1D79420BF99A3434B84DD3B0011FEEE6CA2AE48B84E6DDCCEC54C57FB8CCDD8A
+// LINT_TAG C16794D0F2CDC0071550862FC52C8536FB0454E3B4B3EADAF6F65AC06F905434
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5667,9 +5667,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return projectQuery;
     }
 
-    public Boolean processAgentPoClause(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try{
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -5682,10 +5683,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Clause");
 
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentPoClause Exception: " + e.getMessage(), stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentPoClause Exception ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentPoClause", interfaceAgentLogDTO);
         }
         return response;
     }

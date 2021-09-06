@@ -1,4 +1,4 @@
-// LINT_TAG 592322BEC66144D8CF949E93E035EA0F9F9984F1F79BF692F001D5732BC37A7
+// LINT_TAG DF5D111F68D46D1EDDB7BDA04F2D564854F276FDC577264869B5D4EA6F6D17F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,7 +109,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     }
 
     @Override
-    Boolean processAgentPoClause(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentPoClause(agentInfo, logId);
+    Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentPoClause(interfaceAgentLogDTO);
     }
 }

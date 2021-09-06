@@ -1,4 +1,4 @@
-// LINT_TAG B1AEAE09E1AD2EA8AF54E2597AD385DE161DF064F51BF9C402BB73639A3D8380
+// LINT_TAG 4D1F991C2E888FEFF0CEC4A2802CD4A34AD8D522B73F9E98AC37198ED81EE3AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3047,11 +3047,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
-    Boolean processAgentPoClause(AgentInfoDTO agentInfo, long logId) throws Exception{
+    Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
 
 
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         try {
 
@@ -3075,10 +3077,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             response = processSubTaskPoClause(agentInfo, logId, viewNameForClause, agentOptions, sessionFactoryDel,  logs);
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            logger.error("InterfaceDeltekToTipQaService.processAgentPoClause Exception ", e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processAgentPoClause Exception: " + e.getMessage(), stackTrace);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentPoClause", interfaceAgentLogDTO);
         }
         return response;
     }

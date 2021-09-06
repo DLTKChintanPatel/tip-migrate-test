@@ -1,4 +1,4 @@
-// LINT_TAG 772E8E2B2AE82EB57D7845C1E1BE9D1546FB727FA8F378617AC5C5F0947A63BE
+// LINT_TAG F2A437AD0279FF129B1F770105291B6E723797CA000C33AE3DFE659D5B0E6F39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -542,7 +542,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                     response = processAgentSnAssignOut(agentInfo, logId);
                     break;
                 case PO_CLAUSE:
-                    response = processAgentPoClause(agentInfo, logId);
+                    response = processAgentPoClause(interfaceAgentLogDTO);
                     break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -721,7 +721,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentPoClause(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
