@@ -212,7 +212,7 @@
             </column>
         </property>
         <property name="approvalGroup" type="string">
-            <column length="8" name="APPROVAL_GROUP">
+            <column length="64" name="APPROVAL_GROUP">
                 <comment>Approval Group: Approval Group name for a particular login id.</comment>
             </column>
         </property>

@@ -1,4 +1,4 @@
-// LINT_TAG 10D178EAB3A4CEE063B2B9F563359804DCEC822E5F2AED9845CA08444562A986
+// LINT_TAG 468A890F8DC6153C758110C098A1BCE86F5205A8DDF639F566B2CB117FDC5B28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3112,6 +3112,7 @@ public class InterfaceService {
         ignoredColumns.add("REVISED_BY");
         ignoredColumns.add("ERROR_MSG");
         ignoredColumns.add("ERROR_CODE");
+        ignoredColumns.add("SECURITY_GROUPS");
 
         return ignoredColumns;
     }
