@@ -1,4 +1,4 @@
-// LINT_TAG C484A16305CCEAE29D9B9030999F337991E5FEC1626DC0ED6ACD1E2E759B7AA
+// LINT_TAG A0BD5CDD82292529C3303F9BE47AA2CE52DC03F7FB94AB84AAB18C6FD672FD93
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -173,13 +173,17 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
                 "dataField":          'content',
                 "caption":            lang.MESSAGE_TEXT,
                 "calculateCellValue": (rowData) => {
-                    if (rowData && (rowData.messageText != null && rowData.messageText != undefined && rowData.messageText != "")) {
-                        return $('<i>').html(rowData.messageText ? rowData.messageText : '').text();
-                    } else if (rowData) {
-                        return rowData.content;
+                    if (rowData && (rowData.content != null && rowData.content != undefined && rowData.content != "")) {
+                        return $('<i>').html(rowData.content ? rowData.content : '').text();
                     }
                     return "";
                 },
+                "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'recipntEmailAddr',
+                "caption":      lang.EMAIL_RECEIPIENT,
                 "allowEditing": false,
             },
             {
@@ -218,7 +222,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
     }
 
     emailModalShow() {
-        this.modalMessageText = (this.currentSelectedMsg.messageText ? this.currentSelectedMsg.messageText : '') + (this.currentSelectedMsg.messageText2 ? this.currentSelectedMsg.messageText2 : '');
+        this.modalMessageText = (this.currentSelectedMsg.content ? this.currentSelectedMsg.content : '');
         angular.element('#emailViewerModal').modal('show');
     }
 

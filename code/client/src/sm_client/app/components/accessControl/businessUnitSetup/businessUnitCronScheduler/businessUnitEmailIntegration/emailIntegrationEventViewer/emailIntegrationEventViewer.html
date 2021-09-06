@@ -21,14 +21,11 @@
 
             <div class="col-sm-4 col-md-4" style="text-align:right; padding-top:8px">
                 <label class="wrap-lablel" style="width:170px;"
-                    ng-attr-title="{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
+                    ng-attr-title="{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS}}">{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS}}:</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
                 <input type="text" validate-number class="form-control" min="1" max="999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"
-                ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'Purge_Sent_Records_Older_Than')"></div>
-            </div>
-            <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
-                <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
+                ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS, 'PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS')"></div>
             </div>
         </div>
         <br>
@@ -39,7 +36,10 @@
                     stategenericname="vm.eventViewerEmailRecordGenericName"
                     results="vm.eventViewerEmailRecords"
                     selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.eventViewerEmailRecordGridContainer]"
-                    lang="vm.vari[0]" pagescope="vm">
+                    lang="vm.vari[0]" 
+                    savestate= "vm.saveGridConfigOkClick"
+                    deletestate= "vm.onGridConfigDeleteClick"
+                    pagescope="vm">
                 </tipgrid>
             </div>
         </div>
@@ -78,7 +78,7 @@
                             ng-attr-title="{{vm.vari[0].MSG_TEXT}}">{{vm.vari[0].MSG_TEXT}}</label>
                     </div>
                     <div class="col-md-10">
-                        <div style="height: 100px;" contenteditable="false" ng-model="vm.modalMessageText"></textarea>
+                        <div contenteditable="false" ng-model="vm.modalMessageText"></div>
                     </div>
                 </div>
                 <br>
