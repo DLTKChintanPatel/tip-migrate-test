@@ -1,4 +1,4 @@
-// LINT_TAG E9112FCD7F27DE95E9D5E17E2EC1A88B48023FDA76A54CAA4E5449E0632CDD30
+// LINT_TAG 38317A3FA2BC6CC429D76A7B33AB3B2A38C8837D7AD39C77DD65E08CB042CB7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4316,9 +4316,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
 
-    public Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId)
-            throws Exception{
+    public Boolean processAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -4336,11 +4338,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentReceiver Exception[4021] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentReceiver", interfaceAgentLogDTO);
 
+        } finally {
+            completeAgentLogForAgent("Reciever", interfaceAgentLogDTO);
         }
         return  response;
     }

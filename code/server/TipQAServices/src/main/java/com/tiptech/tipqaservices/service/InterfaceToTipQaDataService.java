@@ -1,4 +1,4 @@
-// LINT_TAG C884B545C1A3A452EEC8952A3C7140EE2797C50E3B6C2E1511F7B408D1FAB62
+// LINT_TAG 78DF50463E949737E878B70DF72D4BC0A15508ECEAC44F3B9E37BB2AC7FC4D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5821,32 +5821,35 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    public Boolean processAgentReceiver(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Receiver");
-            processSubAgentShipmentLocation(businessUnit, agentInfo, logId);
-            processSubAgentReceiver(businessUnit, agentInfo, logId);
+            processSubAgentShipmentLocation(interfaceAgentLogDTO);
+            processSubAgentReceiver(interfaceAgentLogDTO);
             response = true;
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
-            logger.error(e);
-
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentReceiver", null, interfaceAgentLogDTO);
         }
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
         return response;
     }
 
-    private void processSubAgentShipmentLocation(String businessUnit, AgentInfoDTO agentInfo,
-                                                 long logId) throws Exception {
-        List<AgentLogDTO> logs = new ArrayList<>();
+    private void processSubAgentShipmentLocation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String uniqueIdentifier = "";
+
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Started Sub Agent Shipment Location");
         List<StgLocationCodes> stgLocationCodes = stgLocationCodesDAO.getLocationCodes(businessUnit);
         for (StgLocationCodes stgLocationCode : stgLocationCodes) {
+            uniqueIdentifier = "Location Code - Location Code: " + stgLocationCode.getLocationCode();
             String errorMessage = null;
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Location record: " + stgLocationCode.getLocationCode(), logs);
@@ -5905,6 +5908,7 @@ public class InterfaceToTipQaDataService {
                 }
                 stgLocationCode.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgLocationCode);
+                interfaceAgentNotificationService.handleAgentNotifications(stgLocationCode, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgLocationCodesDAO.saveLocationCodes(stgLocationCode, false, logId, agentInfo, logs);
             }
         }
@@ -5912,10 +5916,15 @@ public class InterfaceToTipQaDataService {
                 "Completed Sub Agent Shipment Location");
     }
 
-    private void processSubAgentReceiver(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
-        List<AgentLogDTO> logs = new ArrayList<>();
+    private void processSubAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String uniqueIdentifier = "";
         int agentRecordProcessCount = 0;
         List<RiRecord> receiversToAutomate = new ArrayList<>();
+
         try {
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
 
@@ -5923,6 +5932,8 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgReceivers.size();
             }
             for (StgReceiver stgReceiver : stgReceivers) {
+                uniqueIdentifier = "Reciever - Reciever Num: " + stgReceiver.getReceiverNum();
+
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Receiver record:- Receiver Num : " + stgReceiver.getReceiverNum() + ", Transaction Type : "
                                 + (isNullorEmpty(stgReceiver.getTransactionType()) ? EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue() : stgReceiver.getTransactionType()),
@@ -5955,12 +5966,11 @@ public class InterfaceToTipQaDataService {
                 }
                 stgReceiver.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgReceiver);
+                interfaceAgentNotificationService.handleAgentNotifications(stgReceiver, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgReceiverDAO.saveReceiver(stgReceiver, false, logId, agentInfo, logs);
             }
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Receiver Agent");
+            completeAgentLogForAgent("Receiver", agentRecordProcessCount, interfaceAgentLogDTO);
             processReceiverAutomation(receiversToAutomate, agentInfo, logId);
         }
     }

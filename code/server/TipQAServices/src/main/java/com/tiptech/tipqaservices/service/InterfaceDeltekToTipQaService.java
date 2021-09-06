@@ -1,4 +1,4 @@
-// LINT_TAG 2BD1A4BEB436CF7BB5F66CF106AC4C7660E1BAEE59F22D8309A34ADC160FA2B7
+// LINT_TAG 6C3CDD31F00F5FAC1AA112719445A175BCA698C43FA856D3C7BEF987EA375347
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2584,13 +2584,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId)
-            throws Exception{
+    public Boolean processAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
         Boolean response = false;
         final String viewName = "TIPQA_RECEIVER_V";
         final  String subAgentViewName = "TIPQA_RECEIVER_TRANSACT_V";
         final String tableName = "RECEIVER";
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
            if (isNull(agentOptions.substitutePartNumber) || agentOptions.substitutePartNumber.isEmpty()) {
@@ -2674,13 +2676,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                }
            }
        } catch (Exception e) {
-           String stackTrace = AgentUtil.getStackTraceMessage(e);
-           agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                   "InterfaceDeltekToTipQaService.processAgentReceiver Exception: " + e.getMessage(), logs, stackTrace);
-           logger.error("InterfaceDeltekToTipQaService.processAgentReceiver Exception: ", e);
+           logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentReceiver", interfaceAgentLogDTO);
        } finally {
-           agentLog.pushAgentLog(logs, true);
-           agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
+            completeAgentLogForAgent("Receiver", interfaceAgentLogDTO);
        }
         return  response;
     }
