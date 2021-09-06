@@ -1,4 +1,4 @@
-// LINT_TAG 80E699795E666B5D07921DA00CD7EAF4BFC94BF9D20CF08D5F401072C45EAD0E
+// LINT_TAG A6985E2F07312FA375BBAF30900170DB65B3F4ADE948ED0C40F99C8885C60177
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -857,9 +857,12 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentVendor(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;

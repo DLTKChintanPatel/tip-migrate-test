@@ -1,4 +1,4 @@
-// LINT_TAG 320F7EA1B577F1A1F3193739C52CE60F3473271258CA10E29D6FDF2A0D6F4BD6
+// LINT_TAG 5088B8A1976DA4948D54969FB9F2AFA3AF606953E761742C311DA30C3FF9ACE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2469,11 +2469,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
 
-    public Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentVendor(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-        List<AgentLogDTO> logs = new ArrayList<>();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             Date lastRan = null;
@@ -2563,12 +2565,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             response = processSubAgentVendorSite(sessionFactoryORA, agentInfo, agentOptions, logId, logs, gBusinessUnit) && response;
             response = processSubAgentVendorSiteContact(sessionFactoryORA, agentInfo, agentOptions, logId, logs);
 
-        } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentVendor Exception: " + e.getMessage() , stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentVendor Exception[2681] ", e);
-
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentVendor", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Vendor", interfaceAgentLogDTO);
         }
         return response;
     }

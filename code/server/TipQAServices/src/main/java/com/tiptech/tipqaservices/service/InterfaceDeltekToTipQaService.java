@@ -1,4 +1,4 @@
-// LINT_TAG 3FB67A0CBA62936D22EBFE270E54331077F8721BB52A589BF39F9FB6603283D7
+// LINT_TAG 44EB7E6D2CB29DCD30B8031A1D1BEA1282154FDDF6EA768C8CA2E87F71850804
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1540,23 +1540,23 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
-    public Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentVendor(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         try {
-            response = processVendor(agentInfo, logId);
-            response = processSubAgentVendorSites(agentInfo, logId) && response;
-        } catch (Exception e) {
-            logger.error("InterfaceDeltekToTipQaService.processAgentVendor Exception ", e);
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processAgentVendor Exception: " + e.getMessage(), stackTrace);
+            response = processVendor(interfaceAgentLogDTO);
+            response = processSubAgentVendorSites(interfaceAgentLogDTO) && response;
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceDeltekToTipQAService.processAgentVendor", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Vendor", interfaceAgentLogDTO);
         }
         return response;
     }
 
-    private Boolean processVendor(AgentInfoDTO agentInfo, long logId) throws Exception {
-        List<AgentLogDTO> logs = new ArrayList<>();
+    private Boolean processVendor(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         Boolean response = false;
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
 
@@ -1621,8 +1621,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private Boolean processSubAgentVendorSites(AgentInfoDTO agentInfo, long logId) throws Exception {
-        List<AgentLogDTO> logs = new ArrayList<>();
+    private Boolean processSubAgentVendorSites(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         Boolean response = false;
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Sites");
         

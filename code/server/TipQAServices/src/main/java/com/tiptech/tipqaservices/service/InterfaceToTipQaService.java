@@ -1,4 +1,4 @@
-// LINT_TAG 2043C144DFA5B230CD8837CF932F9A2091492CEF31F4B0EA06A52D89B84F0E26
+// LINT_TAG 928973280FF0D5308A85D93F0A054E0EBF4AF2B5AD2ADC0D1A62750B14D02106
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +64,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentRouting(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case VENDOR:
-                response = processAgentVendor(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentVendor(agentInfo, agentNotifications);
                 break;
             case WORK_ORDER:
                 response = processAgentWorkOrder(agentInfo.getBusinessUnit(), agentInfo);
@@ -226,13 +226,13 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         }
     }
 
-    private Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentVendor(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Vendor staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentVendor(businessUnit, agentInfo, logId);
+            response = interfaceToTipQaDAO.processAgentVendor(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor staging to TipQa",true);
         }
         catch (Exception e) {

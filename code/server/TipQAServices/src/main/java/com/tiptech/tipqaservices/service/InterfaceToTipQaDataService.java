@@ -1,4 +1,4 @@
-// LINT_TAG BD831821ADC4313755528FAEC22B84CDB732890EF37AF14EA1267106F9A5455F
+// LINT_TAG 69D6B085843421E7C25E5237B6448339EAF2010CA3D0AFC8E2250AB4CD8179C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4449,12 +4449,17 @@ public class InterfaceToTipQaDataService {
         supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
     }
 
-    public Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentVendor(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        long logId = interfaceAgentLogDTO.getLogId();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         String ASBSC = gBusinessUnit.getActivateSupplierBySiteCode();
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+
         try {
             if (gBusinessUnit == null || isNullorEmpty(gBusinessUnit.getSrCategoryDefault())) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -4473,8 +4478,8 @@ public class InterfaceToTipQaDataService {
                         agentRecordProcessCount = stgVendors.size();
                     }
                     for (StgVendor stgVendor : stgVendors) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Vendor record: " + stgVendor.getVNumber(), logs);
+                        uniqueIdentifier = "Vender Record: " + stgVendor.getVNumber();
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
                         GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getVNumber());
                         Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
 
@@ -4530,6 +4535,7 @@ public class InterfaceToTipQaDataService {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "Unable to process the record: " + stgVendor.getVNumber(), logs);
                             logger.error(ex);
+                            interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         }
 
                         try {
@@ -4552,29 +4558,22 @@ public class InterfaceToTipQaDataService {
 
                             stgVendor.setrStatus(saveResult ? "C" : "E");
                             ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
+                            interfaceAgentNotificationService.handleAgentNotifications(stgVendor, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                             stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
                         } catch (Exception ex) {
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Unable to process the record: " + stgVendor.getVNumber(), logs);
-                            logger.error(ex);
+                            logExceptionForAgent(ex, "InterfaceToTipQaDAO.processAgentVendor", uniqueIdentifier, interfaceAgentLogDTO);
                         }
                     }
                 } catch (Exception e) {
-                    String stackTrace = AgentUtil.getStackTraceMessage(e);
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage(), stackTrace);
-                    logger.error(e);
-                } finally {
-                    agentLog.pushAgentLog(logs, true);
+                    logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentVendor", uniqueIdentifier, interfaceAgentLogDTO);
                 }
-                logs.clear();
                 try {
                     List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
                     Map<String, Boolean> siteCodeExistForSupplier = new HashMap<>();
                     for (StgVendorSites stgSites : stgVendorSites) {
+                        uniqueIdentifier = "VendorSites record: " + stgSites.getvNumber();
                         String errorMessage = null;
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "VendorSites record: " + stgSites.getvNumber(), logs);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
 
                         GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(),
                                 stgSites.getSiteCode(), false);
@@ -4666,6 +4665,7 @@ public class InterfaceToTipQaDataService {
                         try {
                             stgSites.setrStatus(saveResult ? "C" : "E");
                             ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
+                            interfaceAgentNotificationService.handleAgentNotifications(stgSites, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                             stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
 
                             List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(
@@ -4686,25 +4686,14 @@ public class InterfaceToTipQaDataService {
                         }
                     }
                 } catch (Exception ex) {
-                    logger.error("InterfaceToTipQaDAO.processAgentVendor Exception: [3348]", ex);
-                } finally {
-                    agentLog.pushAgentLog(logs, true);
-                    logs.clear();
+                    logExceptionForAgent(ex, "InterfaceToTipQaDAO.processAgentVendor", uniqueIdentifier, interfaceAgentLogDTO);
                 }
                 response = true;
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Completed Vendor");
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        agentRecordProcessCount + " Records have been processed by the Vendor Agent");
             }
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage(), stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentVendor", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            logs.clear();
+            completeAgentLogForAgent("Vendor", agentRecordProcessCount, interfaceAgentLogDTO);
         }
 
         return response;
@@ -4760,7 +4749,7 @@ public class InterfaceToTipQaDataService {
         long logId = interfaceAgentLogDTO.getLogId();
         String businessUnit = agentInfo.getBusinessUnit();
         List<StgAsl> stgASL = stgAslDAO.getAslList(businessUnit);
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         Boolean saveResult = false;
         if(stgASL != null) {
             agentRecordProcessCount = stgASL.size();
