@@ -6031,8 +6031,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangeDisposition1133'),
                                         "name":       lang.CHANGE_DISPOSITION,
-                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
-                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "url":        "app.codemaintenance.changedisposition.changedispositionquery",
+                                        "parentName": "app.codemaintenance.changedisposition",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangeDisposition1133 ? this.userData.menuAccessMap.CMfrmChangeDisposition1133.accessType : "N",
                                         "module":     "CM"
                                     },
