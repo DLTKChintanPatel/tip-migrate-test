@@ -10978,5 +10978,7 @@ RSK_DOCUMENT_COMPLETED = RSK Document Completed
 RE_EVAL_LIKELIHOOD = Re-Eval Likelihood
 RE_EVAL_RISK_IMPACT = Re-Eval Risk Impact
 RE_EVAL_RISK_RATIO = Re-Eval Risk Ratio
+RSK_SUBSCRIPTION_RELATION_NOT_FOUND=The RSK Subscription Relation Record was not found.
+RSK_SUBSCRIPTIONS = RSK Subscriptions
 DROPDOWN_OPTION_LIMIT = Options not to exceed 81 characters
 DROPDOWN_OPTION_LIMIT_WARNING =  Drop down options cannot exceed 81 characters. Please correct the options and save
