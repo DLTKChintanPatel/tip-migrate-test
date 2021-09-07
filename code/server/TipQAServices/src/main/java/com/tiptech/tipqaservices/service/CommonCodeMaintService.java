@@ -1,4 +1,4 @@
-// LINT_TAG 1924DF8152F64253B5D627545E24B87A5DFF4AEFD3B77C2746DAF79D74A50C81
+// LINT_TAG C79669BE9E54CDA27F603A54194633BD9BC65125328E30F07DAD290C76EF32F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1458,7 +1458,7 @@ public class CommonCodeMaintService {
         if(changeClassification != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CHANGE_CLASSIFICATION");
         } else {
-            request.getChangeClassificationRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getChangeClassificationRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getChangeClassificationRecord().setRevisedBy(utilService.getCurrentLoginId());
             if (request.isIsNew()) {
                 request.getChangeClassificationRecord().setRStatus("A");
