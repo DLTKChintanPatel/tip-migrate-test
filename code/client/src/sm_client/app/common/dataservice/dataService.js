@@ -10516,7 +10516,31 @@ class DataService {
         return this.doPut('cm/queryCmList', params);
     }
 
-    getCmAuxiliaryData(params) {
+    saveUpdateChangeDisposition(params) {
+        return this.doPut('cm/updateSaveChangeDisposition', params);
+    }
+
+    getChangeDispositionList(params) {
+        return this.doPut('cm/getChangeDispositionList', params);
+    }
+
+    saveUpdateChangeClassification(params) {
+        return this.doPut('cm/updateSaveChangeClassification', params);
+    }
+
+    getChangeClassificationList(params) {
+        return this.doPut('cm/getChangeClassificationList', params);
+    }
+
+    saveUpdateChangePriority(params) {
+        return this.doPut('cm/updateSaveChangePriority', params);
+    }
+
+    getChangePriorityList(params) {
+        return this.doPut('cm/getChangePriorityList', params);
+    }
+
+   getCmAuxiliaryData(params) {
         return this.doPut('cm/getCmAuxiliaryData', params);
     }
 
