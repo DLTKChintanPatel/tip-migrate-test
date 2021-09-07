@@ -1,4 +1,4 @@
-// LINT_TAG 835492E8E74853F9B60D755D149D80E80A3EF7DA1C4F66767FBA327B2788E2BB
+// LINT_TAG 10CF2EA211C4D4076793324A03E22CB2C2F7F04FB12824E1301D96F6D624FCBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1553,11 +1553,11 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultAndMessage validatePO(String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType) {
-        return validatePO(null, poNumber, poLine, releaseNum, businessUnit, usePOLineForSI, aValidationType);
+    public ResultAndMessage validatePO(String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType, boolean isFromInterface) {
+        return validatePO(null, poNumber, poLine, releaseNum, businessUnit, usePOLineForSI, aValidationType, isFromInterface);
     }
 
-    public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType) {
+    public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType, boolean isFromInterface) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
@@ -1574,7 +1574,7 @@ public class ValidationService {
                 }
                 resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
 
-                if(resultPair.isSuccessful && userInfo.isSupplierLogin()) {
+                if(resultPair.isSuccessful && !isFromInterface && userInfo.isSupplierLogin()) {
                     boolean hasAccessToPo = false;
                     Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
                     Set<String> supplierList = siteCodesBySupplierNum.keySet();
