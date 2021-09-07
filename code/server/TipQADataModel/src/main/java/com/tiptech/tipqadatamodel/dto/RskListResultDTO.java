@@ -1,4 +1,4 @@
-// LINT_TAG 4747CCF5BD679E839F8AA33D01219ED448ED5047AC7BBFAC4CA65AE218E5CB42
+// LINT_TAG E3960F807E292C8ACB9AB20AAB64FAD5B3FC751191387E1EF5ADDFCE3B112F3C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -137,7 +137,6 @@ public class RskListResultDTO extends RskRecord {
         this.setBusinessUnit((String) item[index++]);
         this.setDueDate((Date) item[index++]);
         this.setOwner((String) item[index++]);
-        this.setScheduleStatus((String) item[index++]);
         this.setRskExtension((Date) item[index++]);
         this.setRiskAssessmentLevel((String) item[index++]);
         this.setProcessDateCls((Date) item[index++]);
