@@ -1,4 +1,4 @@
-// LINT_TAG B1F0E1C793D245F39D7DB3A7610E51F63441AAB047E28066E1C2FB1E795EF31E
+// LINT_TAG FBF14AAC892B9018D2C88316817A3B3FEBB8DF36D09F28EF087C061D98C9EF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -240,6 +240,9 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesTo) && "APQ".equals(appliesTo)) {
             ca.add(Restrictions.eq("appliesToAPQ", "T"));
+        }
+        if (!StringHelper.isNullorEmpty(appliesTo) && "CM".equals(appliesTo)) {
+            ca.add(Restrictions.eq("appliesToCm", "T"));
         }
         ca.add(Restrictions.eq("taskCode", taskCode));
 
