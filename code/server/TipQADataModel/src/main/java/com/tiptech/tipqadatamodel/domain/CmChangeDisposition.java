@@ -1,12 +1,11 @@
-// LINT_TAG 53F1AC6F5A380458BF85EA3F55BDF782199BEC8DC67C7F7C0798C466BB04ABBF
+// LINT_TAG FB8BCEA2DE2225415CE6273480D8D331AACAB29D7C17902F2721C572FEF3C763
 package com.tiptech.tipqadatamodel.domain;
-// Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -19,8 +18,8 @@ public class CmChangeDisposition extends DomainBase {
      @JsonProperty("RStatus")
      private String RStatus;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
 
     public CmChangeDisposition() {

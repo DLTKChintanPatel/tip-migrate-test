@@ -1,4 +1,4 @@
-// LINT_TAG 388392E5547F0807EEE30B56BC5541C15CE80240DB40A73B3E25F6884615A5EE
+// LINT_TAG 76D663FD22DA04FFFFB38A2309A90A3F6BBB44EEBD9167BA1DE5E27A3505F061
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1458,7 +1458,7 @@ public class CommonCodeMaintService {
         if(changeDisposition != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CHANGE_DISPOSITION");
         } else {
-            request.getChangeDispositionRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getChangeDispositionRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getChangeDispositionRecord().setRevisedBy(utilService.getCurrentLoginId());
             if(request.isIsNew()) {
                 request.getChangeDispositionRecord().setRStatus("A");
