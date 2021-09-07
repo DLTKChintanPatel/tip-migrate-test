@@ -8834,7 +8834,7 @@ stgSpecificCriteria.getSiteCode() : null,
         reqLowerLevel.setBusinessUnit(stgSnConfig.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(snUpperLevel.getBusinessUnit());
         List<LowerLevelResponseDTO> lowerLevelConfigurations = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(),
-                snUpperLevel.getUlsn(), oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, null);
+                snUpperLevel.getUlsn(), oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, stgSnConfig.getLlStepOrder());
         List<LowerConfigurationDTO> lowerLevelConfigForReq = new ArrayList<>();
         boolean sameLowerFound = false;
         for (LowerLevelResponseDTO lowLevel : lowerLevelConfigurations) {
