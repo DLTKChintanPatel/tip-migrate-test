@@ -1,4 +1,4 @@
-// LINT_TAG 5C9B7222487C9461C163CB2CD2306B39C806EE80DFD500247038F722932A54CF
+// LINT_TAG F9E9A5E715CF8F436CEDD7A1F5E947A252AD1D1E7C95183C56E57F767162E87F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -121,12 +121,9 @@ class RiTraceableElementSelectController extends ReceivingInspectionController {
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
             $log.debug('onContentReady', e);
-            let keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.currentSelectedTraceableElement = e.component.getSelectedRowsData()[0];
-                this.selectionChanged(this.currentSelectedTraceableElement);
-            }
+            e.component.selectRowsByIndexes(0);
+            this.currentSelectedTraceableElement = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
+            this.selectionChanged(this.currentSelectedTraceableElement);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
