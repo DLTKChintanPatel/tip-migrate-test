@@ -1,4 +1,4 @@
-// LINT_TAG 68932F4CF0040A6895CF88E9CA38B94F3D0DF838B799DA0359D0ED954A34A3BE
+// LINT_TAG 9D3F964E29CF13ED15FACE5D31716C1CC77B33B359089834D29EB5E29ACEC316
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -374,19 +374,6 @@ class RskListController extends RiskManagementController {
             }
         } else {
             return '#00ff00';
-        }
-    }
-
-    setBackgroundColorForScheduleStatus(scheduleStatus) {
-        switch (scheduleStatus) {
-            case 'Green':
-                return 'tip-green-background rsk-schedule-status';
-            case 'Yellow':
-                return 'tip-yellow-background rsk-schedule-status';
-            case 'Red':
-                return 'tip-red-background-dropdown rsk-schedule-status';
-            default:
-                return 'rsk-schedule-status';
         }
     }
 }
