@@ -1,4 +1,4 @@
-// LINT_TAG 30A4705DD4F985F8EBFDD26B71626D8404AA05E18C336FCC134432A6A8806DF5
+// LINT_TAG 1F8F886CF0015C591C531DB0B094D4F9511E209F6089749234061F492489F5C0
 'use strict';
 
 class RskTaskPlanService {
@@ -78,6 +78,7 @@ class RskTaskPlanService {
                 "alignment": 'center',
                 "dataField": 'ptAreasOfImp',
                 "caption":   lang.POTENTIAL_AREAS_OF_IMPACT,
+                "width":     300,
                 "lookup":    {
                     "dataSource":  this.potentialAreasOfImpactList,
                     "valueExpr":   "potAreaOfImpactName",
