@@ -1,4 +1,4 @@
-// LINT_TAG 5E33061008BA83742B98768EA2E42A9960AE16E5D8B0A211162928DA20DD86C9
+// LINT_TAG 7B1DB7A67C88EF2644DDADFD814710AC1B221674FA16BD2DCD6A1A96CC1C80B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10540,7 +10540,7 @@ class DataService {
         return this.doPut('cm/getChangePriorityList', params);
     }
 
-   getCmAuxiliaryData(params) {
+    getCmAuxiliaryData(params) {
         return this.doPut('cm/getCmAuxiliaryData', params);
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 5835C293E1BA9CCA65B28E5870A9EC0638F2941CD2881DF5232440936014B408
+// LINT_TAG 30362148BBCB256A52B6FA69FFAB1E7E842612E5C98685E1249A3A432AE13BA2
 'use strict';
 
 class Enums {
@@ -1825,12 +1825,12 @@ class Enums {
         //Change Disposition grid
         this.CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer';
         this.CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName';
-        
-	//Change Classification grid
+
+        //Change Classification grid
         this.CM_CHANGE_CLASSIFICATION_LIST_GRID_CONTAINER = 'cmChangeClassificationListGridContainer';
         this.CM_CHANGE_CLASSIFICATION_LIST_GENERIC_NAME = 'cmChangeClassificationListGenericName';
-        
-	//Change Priority grid
+
+        //Change Priority grid
         this.CM_CHANGE_PRIORITY_LIST_GRID_CONTAINER = 'cmChangePriorityListGridContainer';
         this.CM_CHANGE_PRIORITY_LIST_GENERIC_NAME = 'cmChangePriorityListGenericName';
 
