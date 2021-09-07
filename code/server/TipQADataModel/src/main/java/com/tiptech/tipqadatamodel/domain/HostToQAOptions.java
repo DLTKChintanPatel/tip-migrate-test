@@ -1,4 +1,4 @@
-// LINT_TAG 4B22594AA7B9B0E6E9F7B66F18113526AACF62EB16B8463552D387BAA50FC35D
+// LINT_TAG 27EC47DA8F437A24F89BEF35E3CFEE48C3AA4CD194413010719DFDCC795284E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,5 +57,8 @@ public class HostToQAOptions {
     
     @JsonProperty("EmailTemplateWoRoute")
     public String emailTemplateWoRoute;
+
+    @JsonProperty("SubInventories")
+    public String subInventories;
     
 }
