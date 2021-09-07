@@ -11028,3 +11028,6 @@ CM_TASK_CODE = CM Task Code
 APPLIES_TO_CHANGE_MANAGEMENT = Applies to Change Management
 DUPLICATE_CHANGE_DISPOSITION = A duplicate Active or Inactive Change Disposition record exists. Please re-enter
 ENTER_CHANGE_DISPOSITION = Please enter a Change Disposition
+DUPLICATE_CHANGE_CLASSIFICATION = A duplicate Active or Inactive Change Classification record exists. Please re-enter
+ENTER_CHANGE_CLASSIFICATION = Please enter a Change Classification
+

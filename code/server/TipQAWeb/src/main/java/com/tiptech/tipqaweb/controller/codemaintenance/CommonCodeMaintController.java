@@ -1,4 +1,4 @@
-// LINT_TAG 27CFB6CB067C81A4DDFC19994FACCA6A9F8E4BFAE7EC22F0B1B5EFC7B2038942
+// LINT_TAG B6E089CEAB4CA1DECB7428CC3C036E5E1E98694B1AC0C1703EC6C0012102F9AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,6 +61,10 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
@@ -1206,6 +1210,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ChangeDispositionUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getChangeClassificationList", method = RequestMethod.PUT)
+    public ChangeClassificationListResponseDTO getChangeClassificationList(@RequestBody ChangeClassificationListRequestDTO request) {
+        ChangeClassificationListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getChangeClassificationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangeClassificationListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveChangeClassification", method = RequestMethod.PUT)
+    public ChangeClassificationUpdateResponseDTO updateSaveChangeClassification(@RequestBody ChangeClassificationUpdateRequestDTO request) {
+        ChangeClassificationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveChangeClassification(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangeClassificationUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

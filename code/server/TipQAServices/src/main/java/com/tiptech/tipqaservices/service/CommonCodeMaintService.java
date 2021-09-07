@@ -1,4 +1,4 @@
-// LINT_TAG 76D663FD22DA04FFFFB38A2309A90A3F6BBB44EEBD9167BA1DE5E27A3505F061
+// LINT_TAG C79669BE9E54CDA27F603A54194633BD9BC65125328E30F07DAD290C76EF32F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDllFormsDAO;
 import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
@@ -128,6 +129,7 @@ import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
+import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -272,6 +274,10 @@ import com.tiptech.tipqadatamodel.dto.ChangeDispositionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeDispositionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
@@ -804,6 +810,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GComplaintCodeDAO gComplaintCodeDAO;
+    
+    @Autowired
+    private CmChangeClassificationDAO cmChangeClassificationDAO;
 
     @Autowired
     private GFindingCodeDAO gFindingCodeDAO;
@@ -1467,6 +1476,31 @@ public class CommonCodeMaintService {
             response.setChangeDispositionRecord(cmChangeDispositionDAO.getChangeDisposition(request.getChangeDispositionRecord().getChangeDisposition(), businessUnits));
         }
 
+        return response;
+    }
+
+    public ChangeClassificationListResponseDTO getChangeClassificationList(ChangeClassificationListRequestDTO request) {
+        ChangeClassificationListResponseDTO response = new ChangeClassificationListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setChangeClassificationRecordList(cmChangeClassificationDAO.getChangeClassifications(request.getChangeClassification(), request.getChangeClassificationDesc(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public ChangeClassificationUpdateResponseDTO updateSaveChangeClassification(ChangeClassificationUpdateRequestDTO request) throws Exception {
+        ChangeClassificationUpdateResponseDTO response = new ChangeClassificationUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        CmChangeClassification changeClassification = cmChangeClassificationDAO.getChangeClassification(request.getChangeClassificationRecord().getChangeClassification(), businessUnits);
+        if(changeClassification != null && request.isIsNew() == true) {
+            response.setMessage("DUPLICATE_CHANGE_CLASSIFICATION");
+        } else {
+            request.getChangeClassificationRecord().setDateRevised(dateUtils.getCurrentUTCDate());
+            request.getChangeClassificationRecord().setRevisedBy(utilService.getCurrentLoginId());
+            if (request.isIsNew()) {
+                request.getChangeClassificationRecord().setRStatus("A");
+            }
+            cmChangeClassificationDAO.updateSaveChangeClassification(request.getChangeClassificationRecord(), request.isIsNew());
+            response.setChangeClassificationRecord(cmChangeClassificationDAO.getChangeClassification(request.getChangeClassificationRecord().getChangeClassification(), businessUnits));
+        }
         return response;
     }
 
