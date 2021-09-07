@@ -1,4 +1,4 @@
-// LINT_TAG 8D2E0959ADEA9AEDC009BC14FD19A3EC0B8861D2E0440EF1580D2FEC25E9E2A0
+// LINT_TAG 99E4870F1F38CE4E8B122FE04CB07F5A24EDE3B0EBA19D1D7B8815A6F61F1ED2
 'use strict';
 
 class CmTypeDomain {
@@ -43,6 +43,7 @@ class CmTypeDomain {
             "forceReassignComment",
             "resetEscIfReassign",
             "limitReassignToAuthor",
+            "forceCmSummary"
         ];
     }
 

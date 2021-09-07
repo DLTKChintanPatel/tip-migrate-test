@@ -92,6 +92,12 @@
                     {{vm.vari[0].VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
+           <li role="presentation" ui-sref-active="{'active': 'app.cmtype.cmtypeuiconfig.**'}">
+                <a id="nav_tab_cm_type_uiConfiguration" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-label" 
+                    ui-sref="app.cmtype.cmtypeuiconfig.cmidentification" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].UI_CONFIG}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
