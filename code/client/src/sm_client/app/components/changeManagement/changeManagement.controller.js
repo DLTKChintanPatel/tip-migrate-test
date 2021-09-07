@@ -1,27 +1,30 @@
-// LINT_TAG 87ED70095DD02737020D2E7ACAB0DADF390F09FF977E44C69B3643E671E58387
+// LINT_TAG E050D548150D5BF3E6A61D518999596489CA2D78EC6D201CA3173702AF62D907
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
 
-// import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 // import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-// import GridController from '../grid/grid.controller';
-// import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+import GridController from '../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 // import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
 // import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 // import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';
+import { openMfgPlanFindForm } from '../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
+export const CHANAGE_MANAGEMENT_ENUMS = {
+    "screenNames": {
+        "Header":         "changemanagement",
+        "List":           "cmList",
+        "Identification": "cmIdentification",
+    },
+    "ModuleShortName":         "CM",
+    "CustomDataSegmentModule": "APQ" //TODO: need to change
+};
 class ChangeManagementController extends ComponentController {
-    static ScreenNames = {
-        Header: "changemanagement",
-        List: "cmList",
-        Identification: "cmIdentification",
-    };
-    static ModuleShortName = "CM";
-    static CustomDataSegmentModule = "APQ"; // TODO: need to change
-
     constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super( name, dataService, $state, $q, $scope, changeManagementDomain);
         this.scope = $scope;
@@ -40,7 +43,7 @@ class ChangeManagementController extends ComponentController {
         };
         this.domain.userHasEditAccess = this.userData.menuAccessMap.CMfrmCmProcess1130.accessType == 'E';
         this.findFormLoaded = {};
-        if(this.isHeaderScreen()) {
+        if (this.isHeaderScreen()) {
             this.getCmAuxiliaryData(this.isComingFromDifferentScreen());
         }
         // this.subscribeForRecordLockNotification();
@@ -55,7 +58,7 @@ class ChangeManagementController extends ComponentController {
     }
 
     isHeaderScreen() {
-        return this.name == ChangeManagementController.ScreenNames.Header;
+        return this.name == CHANAGE_MANAGEMENT_ENUMS.screenNames.Header;
     }
 
     doesUserHasEditMenuAccessOnScreen() {
@@ -141,72 +144,74 @@ class ChangeManagementController extends ComponentController {
         this.navigateCmRecord( this.domain.currentGridResults.length );
     }
 
-    // createCmRecord() {
-    //     this.cmTypeListGridContainer = this.enums.SELECT_CM_TYPE_LIST_GRID_CONTAINER;
-    //     this.cmTypeListConfigGenericName = this.enums.SELECT_CM_TYPE_LIST_GRID_GENERIC_NAME;
-    //     this.cmTypeListGridConfig = this.getCmTypeListGrid();
-    //     this.changeManagementService.getCmTypesToCreate().then( data => {
-    //         if (data.message) {
-    //             this.showWarningMessage(data.message);
-    //         } else {
-    //             this.cmTypeListGridData = data.cmTypeList;
-    //             if (data.cmTypeList && data.cmTypeList.length > 0) {
-    //                 this.showCmTypeModal();
-    //             } else {
-    //                 this.messageDialogBoxService.show(this.vari[0].NO_VALID_CM_TYPES, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             }
-    //         }
-    //     });
-    // }
+    createCmRecord() {
+        this.cmTypeListGridContainer = this.enums.SELECT_CM_TYPE_LIST_GRID_CONTAINER;
+        this.cmTypeListConfigGenericName = this.enums.SELECT_CM_TYPE_LIST_GRID_GENERIC_NAME;
+        this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
+        //TODO: This is dummy service method, actual service method to use
+        //is getCmTypesToCreate after TWJ-5820 is completed
+        this.changeManagementService.getCmTypeList().then( data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.cmTypeListGridData = data.cmTypeList;
+                if (data.cmTypeList && data.cmTypeList.length > 0) {
+                    this.showCmTypeModal();
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].NO_VALID_CM_TYPES, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        });
+    }
 
-    // getCmTypeListGrid () {
-    //     let gridConfig = new GridController().getGridDefaultConfig();
-    //     gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.vari[0] );
-    //     gridConfig.editing = {
-    //         "mode": 'row'
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = ( e ) => {
-    //         $log.info( 'onContentReady' );
-    //         superOnContentReady( e );
-    //         var dataGrid = getGridInstance( this.cmTypeListGridContainer );
-    //         var keys = dataGrid.getSelectedRowKeys();
-    //         if ( keys.length == 0 ) {
-    //             if (this.cmTypeListGridData && this.cmTypeListGridData.length > 0) {
-    //                 e.component.selectRowsByIndexes( 0 );
-    //             }
-    //         }
-    //     };
-    //     gridConfig.onSelectionChanged = ( e ) => {
-    //         $log.info( 'onSelectionChanged', e );
-    //         if (e.currentSelectedRowKeys.length > 0) {
-    //             this.cmTypeSelect = e.currentSelectedRowKeys[0];
-    //         }
-    //     };
-    //     gridConfig.onRowClick = ( e ) => {
-    //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-    //             if ( gridDoubleClick( e ) ) {
-    //                 this.cmTypeSelectOKClick();
-    //             }
-    //         }
-    //     };
-    //     gridConfig.onKeyDown = ( e ) => {
-    //         $log.info( 'onKeyDown', e.jQueryEvent.key );
-    //         if (e.jQueryEvent.key == 'Enter') {
-    //             e.handled = true;
-    //             this.cmTypeSelectOKClick();
-    //         }
-    //     };
-    //     gridConfig.stateStoring = initGridStateStoring( this, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName );
-    //     gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.gridConfigList, this.vari[0] );
+    getCmTypeListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.vari[0] );
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.cmTypeListGridContainer );
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                if (this.cmTypeListGridData && this.cmTypeListGridData.length > 0) {
+                    e.component.selectRowsByIndexes( 0 );
+                }
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if (e.currentSelectedRowKeys.length > 0) {
+                this.cmTypeSelect = e.currentSelectedRowKeys[0];
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if ( gridDoubleClick( e ) ) {
+                    this.cmTypeSelectOKClick();
+                }
+            }
+        };
+        gridConfig.onKeyDown = ( e ) => {
+            $log.info( 'onKeyDown', e.jQueryEvent.key );
+            if (e.jQueryEvent.key == 'Enter') {
+                e.handled = true;
+                this.cmTypeSelectOKClick();
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.gridConfigList, this.vari[0] );
 
-    //     return gridConfig;
-    // }
+        return gridConfig;
+    }
 
     getEmptyCmData() {
         return {
-            "cmRecord":      {},
-            "cmType":        {},
+            "cmRecord":       {},
+            "cmType":         {},
             "additionalInfo": {
                 "partDescription": null
             },
@@ -214,35 +219,98 @@ class ChangeManagementController extends ComponentController {
         };
     }
 
-    // cmTypeSelectOKClick () {
-    //     if (this.isNullOrEmpty(this.cmTypeSelect)) {
-    //         return;
-    //     }
-    //     let cmType = this.cmTypeSelect;
-    //     let cmData = this.getEmptyCmData();
-    //     cmData.cmRecord = this.getNewCmRecord(cmType);
-    //     cmData.cmType = cmType;
-    //     cmData.isCmViewOnly = false;
-    //     this.setOriginalCurrentCmRecord(this.domain.selectedCmListRow);
-    //     this.domain.selectedCmListRow = {};
-    //     this.setDomainFlagsForCmCreation();
-    //     this.setCmDataInScreen(cmData);
-    //     this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_CM);
-    // }
+    cmTypeSelectOKClick () {
+        this.findRefDocumentsOnCmCreationAndInitialize();
+    }
+
+    findRefDocumentsOnCmCreationAndInitialize() {
+        if (!this.isNullOrEmpty(this.cmTypeSelect) && this.cmTypeSelect.cmStyle) {
+            switch (this.cmTypeSelect.cmStyle) {
+                case "documentManagementChangeRequest":
+                    this.findFormLoaded.dmTemplateFindForm = true;
+                    setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                        openDmDocumentFindForm(this, null);
+                    }, 0);
+                    break;
+                case "manufacturingPlanChangeRequest":
+                    //TODO:
+                    this.findFormLoaded.mfgPlanFindForm = true;
+                    setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                        openMfgPlanFindForm(this, {
+                            "planApprovalStatus": "APPROVED"
+                        });
+                    }, 0);
+                    break;
+                default:
+                    this.initializeCmCreation();
+                    break;
+            }
+        }
+    }
+
+    dmDocumentFindClickCancel() {
+        this.findFormLoaded.dmTemplateFindForm = false;
+        this.cancelChanges();
+    }
+
+    selectDmDocumentFind(row) {
+        this.findFormLoaded.dmTemplateFindForm = false;
+        if (row) {
+            let refDocObj = {
+                "refDocModuleCode": "DM",
+                "refDocSequence":   row.dmsn,
+                "refDocRevision":   row.revision
+            };
+            this.initializeCmCreation(refDocObj);
+        }
+    }
+
+    mfgPlanFindFormGrindClickCancel() {
+        this.findFormLoaded.mfgPlanFindForm = false;
+        this.cancelChanges();
+    }
+
+    mfgPlanFindFormGridClickOK(row) {
+        this.findFormLoaded.mfgPlanFindForm = false;
+        if (row) {
+            let refDocObj = {
+                "planNumber":   row.planNumber,
+                "planRevision": row.planRevision
+            };
+            this.initializeCmCreation(refDocObj);
+        }
+    }
+
+    initializeCmCreation(refDocObj = {}) {
+        let cmType = this.cmTypeSelect;
+        let cmData = this.getEmptyCmData();
+        cmData.cmRecord = this.getNewCmRecord(cmType);
+        cmData.cmRecord = {
+            ...cmData.cmRecord,
+            ...refDocObj
+        };
+        cmData.cmType = cmType;
+        cmData.isCmViewOnly = false;
+        this.setOriginalCurrentCmRecord(this.domain.selectedCmListRow);
+        this.domain.selectedCmListRow = {};
+        this.setDomainFlagsForCmCreation();
+        this.setCmDataInScreen(cmData);
+        this.navigateToIdentification({}, this.BROADCAST_MESSAGES.CREATE_CM);
+    }
 
     getNewCmRecord(cmType) {
         let newCmRecord = {
             "revision":     1,
-            "cmStatus":    'NEW',
+            "cmStatus":     'NEW',
             "whoModified":  '',
-            "cmWhoResp":   this.userData.loginId,
-            "cmSupplier":  this.userData.restrictSupplier,
+            "cmWhoResp":    this.userData.loginId,
+            "cmSupplier":   this.userData.restrictSupplier,
             "siteCode":     this.userData.restrictSupplierSite,
             "businessUnit": this.userData.businessUnit,
             "modLinkFrom":  '',
-            "cmnumber":    cmType ? cmType.type + '-NEW' : 'CM-NEW',
-            "cmRev":       'A',
-            "cmType":      cmType ? cmType.type : null,
+            "cmnumber":     cmType ? cmType.type + '-NEW' : 'CM-NEW',
+            "cmRev":        'A',
+            "cmType":       cmType ? cmType.type : null,
             "typeRev":      cmType ? cmType.typeRev : null
         };
         return newCmRecord;
@@ -270,13 +338,13 @@ class ChangeManagementController extends ComponentController {
     //     this.$state.go('app.changemanagement.cmclosure');
     // }
 
-    // showCmTypeModal() {
-    //     angular.element( '#cmTypeSelectId' ).modal( 'show' );
-    // }
+    showCmTypeModal() {
+        angular.element( '#cmTypeSelectId' ).modal( 'show' );
+    }
 
-    // hideCmTypeModal() {
-    //     angular.element( '#cmTypeSelectId' ).modal( 'hide' );
-    // }
+    hideCmTypeModal() {
+        angular.element( '#cmTypeSelectId' ).modal( 'hide' );
+    }
 
     setDomainFlagsForCmCreation() {
         this.domain.setIsCmCreating(true);
@@ -497,7 +565,7 @@ class ChangeManagementController extends ComponentController {
     /**Called when user click on Add Data segment from CM Type setup*/
     addDataSegment() {
         let findFormParams = {
-            "appliesTo": ChangeManagementController.CustomDataSegmentModule
+            "appliesTo": CHANAGE_MANAGEMENT_ENUMS.CustomDataSegmentModule
         };
         openDataSegmentFindForm(this, false, findFormParams);
     }
@@ -587,7 +655,7 @@ class ChangeManagementController extends ComponentController {
     getAttachmentSettings(isReadOnly) {
         let attachmentSetting = {
             "isViewOnly":          isReadOnly,
-            "moduleType":          ChangeManagementController.ModuleShortName,
+            "moduleType":          CHANAGE_MANAGEMENT_ENUMS.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "canInsertAttachment": isReadOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -610,7 +678,7 @@ class ChangeManagementController extends ComponentController {
             "moduleRev":    moduleRev,
             "moduleSn":     moduleSn,
             "businessUnit": this.userData.businessUnit,
-            "moduleName":   ChangeManagementController.ModuleShortName,
+            "moduleName":   CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "screenName":   this.name
         };
         this.customElementData = {};
@@ -650,8 +718,8 @@ class ChangeManagementController extends ComponentController {
         if (cmRecord && cmRecord.cmsn && elementIdList.length > 0) {
             let params = {
                 "elementIdList": elementIdList,
-                moduleName: ChangeManagementController.ModuleShortName,
-                "moduleSn":         cmRecord.cmsn,
+                "moduleName":    CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+                "moduleSn":      cmRecord.cmsn,
                 "screenName":    this.name,
                 "businessUnit":  cmRecord.businessUnit
             };
@@ -719,7 +787,7 @@ class ChangeManagementController extends ComponentController {
     getMemoTextByMtsn( mtsn ) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   ChangeManagementController.ModuleShortName,
+            "moduleType":   CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "rStatus":      'A',
             "mtsn":         mtsn
         };
@@ -739,7 +807,7 @@ class ChangeManagementController extends ComponentController {
                     "customElementsData": dataToSave,
                     "loginId":            this.userData.loginId,
                     "businessUnit":       this.userData.businessUnit,
-                    "moduleSn":              cmRecord.cmsn,
+                    "moduleSn":           cmRecord.cmsn,
                     "screenName":         this.name
                 };
                 this.changeManagementService.saveCustomElementDataForCm(params).then(data => {
@@ -827,7 +895,7 @@ class ChangeManagementController extends ComponentController {
                 "enableDataCapture": true,
                 "moduleFk":          moduleFk,
                 "moduleRev":         moduleRev,
-                "moduleName":        ChangeManagementController.ModuleShortName,
+                "moduleName":        CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
                 "loginId":           this.userData.loginId,
                 "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
@@ -878,8 +946,8 @@ class ChangeManagementController extends ComponentController {
         if (cmData) {
             this.domain.setCmData(cmData);
             this.domain.setCmRecord({ ...this.domain.getCmRecord(), ...this.domain.getCmRecordAdditionalInfo() });
-            // this.formatStringToDate(this.domain.getCmRecord());
-            // this.resetCmRecordTextAttachmentEditFlags(this.domain.getCmRecord());
+            this.formatStringToDate(this.domain.getCmRecord());
+            this.resetCmRecordTextAttachmentEditFlags(this.domain.getCmRecord());
             this.domain.setHeaderInfo(this.domain.getCmRecord());
             if (cmData.isCmViewOnly) {
                 this.makeScreenViewOnly();
@@ -1133,9 +1201,9 @@ class ChangeManagementController extends ComponentController {
     //     return lodash.get(this, "domain.selectedCmListRow.cmsn", 0);
     // }
 
-    // isScreenReadOnly() {
-    //     return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.cmData) || this.domain.isCmRecordViewOnly();
-    // }
+    isScreenReadOnly() {
+        return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.cmData) || this.domain.isCmRecordViewOnly();
+    }
 
     unsubscribeCmRecord() {
         // if (this.notificationService) {
@@ -1167,7 +1235,7 @@ class ChangeManagementController extends ComponentController {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
-                        if (this.name != ChangeManagementController.ScreenNames.Header) {
+                        if (this.name != CHANAGE_MANAGEMENT_ENUMS.screenNames.Header) {
                             this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                         }
                         break;
@@ -1252,7 +1320,7 @@ class ChangeManagementController extends ComponentController {
     // }
 
     isViewOnlyUIConfig() {
-        return lodash.get(this, 'userData.menuAccessMap.CMfrmCmType1080.accessType', null) != 'E';
+        return lodash.get(this, 'userData.menuAccessMap.CMfrmCmType1135.accessType', null) != 'E';
     }
 
     validateRequiredCustomFields(viewList = []) {
@@ -1380,15 +1448,15 @@ class ChangeManagementController extends ComponentController {
 
     getAllValidationRequiredFieldWithDisplayLabel() {
         return {
-            'cmSummary':           'CM_SUMMARY',
-            'cmPo':                'PO_NUMBER',
-            'cmSupplier':          'SUPPLIER',
-            'siteCode':             'SITE_CODE',
-            'cmPn':                'PART_NUMBER',
-            'cmProgramcode':       'PROGRAM_CODE',
-            'cmProject':           'PROJECT',
-            'cmContract':          'CONTRACT',
-            'customerNumber':       'CUSTOMER',
+            'cmSummary':      'CM_SUMMARY',
+            'cmPo':           'PO_NUMBER',
+            'cmSupplier':     'SUPPLIER',
+            'siteCode':       'SITE_CODE',
+            'cmPn':           'PART_NUMBER',
+            'cmProgramcode':  'PROGRAM_CODE',
+            'cmProject':      'PROJECT',
+            'cmContract':     'CONTRACT',
+            'customerNumber': 'CUSTOMER',
         };
     }
 

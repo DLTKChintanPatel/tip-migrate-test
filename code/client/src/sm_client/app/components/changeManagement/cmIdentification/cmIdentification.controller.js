@@ -1,4 +1,4 @@
-// LINT_TAG 6B84844E3F77AFAD92C4EDDC193972F65BA3785784A9615B310AF4DF9C6D6F99
+// LINT_TAG E5D9E11173AD882DABE8A3924BACD57FEC93521CE82F81363172E4EDB3560F46
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -16,10 +16,11 @@ import { openProjectFindForm } from '../../common/projectFindForm/projectFindFor
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import lodash from 'lodash';
+import { CHANAGE_MANAGEMENT_ENUMS } from './../changeManagement.controller';
 
 class ChangeManagementIdentificationController extends ChangeManagementController {
     constructor(cmIdentificationService, dataService, $state, changeManagementDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, cmTypeDomain, changeManagementService, notificationService) {
-        super(ChangeManagementController.ScreenNames.Identification, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super("cmIdentification", dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;
@@ -100,7 +101,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.assignUILayoutDataSources(this.criticalView);
             this.assignUILayoutDataSources(this.partView);
             this.assignUILayoutDataSources(this.standardView);
-            this.assignUILayoutDataSources(this.refDocView);
+            this.assignUILayoutDataSources(this.referenceDocView);
             this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
             if (this.isFromUIConfig) {
@@ -122,7 +123,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.refDocView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.referenceDocView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -135,7 +136,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     getCombinedArrayOfAllSection() {
-        return [ this.adminDrawerView, this.criticalView, this.partView, this.standardView, this.refDocView ];
+        return [ this.adminDrawerView, this.criticalView, this.partView, this.standardView, this.referenceDocView ];
     }
 
     /** Disable and enable field based on CM type */
@@ -224,7 +225,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     loadUILayout() {
         this.defaultUiFields();
         if (!this.objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
-            return this.loadCustomElements().then(() => {
+            return this.loadCustomElements(this.isIdentificationViewOnly()).then(() => {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
@@ -252,9 +253,9 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     processUILayoutString(uiLayoutObj) {
-        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.refDocView ]);
-        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView, this.refDocView ]);
-        let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView', 'refDocView' ];
+        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.referenceDocView ]);
+        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView, this.referenceDocView ]);
+        let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView', 'referenceDocView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
@@ -272,8 +273,8 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         let partView = this.getViewWithoutDataSources(this.partView);
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let standardView = this.getViewWithoutDataSources(this.standardView);
-        let refDocView = this.getViewWithoutDataSources(this.refDocView);
-        let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView, "refDocView": refDocView };
+        let referenceDocView = this.getViewWithoutDataSources(this.referenceDocView);
+        let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView, "referenceDocView": referenceDocView };
         let uiLayoutString = angular.toJson(uiLayout);
 
         let params = {
@@ -334,7 +335,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         this.sortableOptionsStandardView = {
             "disabled": true
         };
-        this.sortableOptionsRefDocView = {
+        this.sortableOptionsReferenceDocView = {
             "disabled": true
         };
     }
@@ -344,7 +345,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
-        this.sortableOptionsRefDocView = this.getSortableOptionsProperties('refDocView');
+        this.sortableOptionsReferenceDocView = this.getSortableOptionsProperties('referenceDocView');
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
             this.disableSortableOptions();
         }
@@ -424,7 +425,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     validateRequiredCustomFields() {
-        let viewList = [ 'criticalView', 'partView', 'standardView', 'refDocView' ];
+        let viewList = [ 'criticalView', 'partView', 'standardView', 'referenceDocView' ];
         return super.validateRequiredCustomFields(viewList);
     }
 
@@ -868,7 +869,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             {
                 "id":                      "cmSummary",
                 "elementType":             "textareaForTextSummary",
-                "displayLabelID":          "CM_SUMMARY",
+                "displayLabelID":          "SUMMARY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              true,
@@ -1504,15 +1505,15 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-        
-        this.refDocView = [
+        this.referenceDocView = [
             {
                 "id":                      "planNumber",
-                "elementType":             "searchableinput",
+                "elementType":             "number",
                 "displayLabelID":          "PLAN_NUMBER",
                 "isVisible":               true,
-                "drawRedBorder":           false,
                 "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "planNumber",
                 "ngChangeEventName":       "dataModified",
@@ -1521,14 +1522,18 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "helpdoc_key":             "PLAN_NUMBER",
+                "integerLen":              10,
+                "floatLen":                0
             },
             {
                 "id":                      "planRevision",
-                "elementType":             "searchableinput",
+                "elementType":             "number",
                 "displayLabelID":          "PLAN_REVISION",
                 "isVisible":               true,
-                "drawRedBorder":           false,
                 "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "planRevision",
                 "ngChangeEventName":       "dataModified",
@@ -1537,17 +1542,22 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "helpdoc_key":             "PLAN_REVISION",
+                "integerLen":              10,
+                "floatLen":                0
             },
             {
                 "id":                      "refDocModuleCode",
-                "elementType":             "searchableinput",
+                "elementType":             "input",
                 "displayLabelID":          "MODULE_CODE",
                 "isVisible":               true,
-                "drawRedBorder":           false,
                 "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "refDocModuleCode",
                 "ngChangeEventName":       "dataModified",
+                "maxlength":               3,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1556,11 +1566,12 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             },
             {
                 "id":                      "refDocSequence",
-                "elementType":             "searchableinput",
+                "elementType":             "input",
                 "displayLabelID":          "SEQUENCE",
                 "isVisible":               true,
-                "drawRedBorder":           false,
                 "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "refDocSequence",
                 "ngChangeEventName":       "dataModified",
@@ -1569,14 +1580,18 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "helpdoc_key":             "SEQUENCE",
+                "integerLen":              10,
+                "floatLen":                0
             },
             {
                 "id":                      "refDocRevision",
-                "elementType":             "searchableinput",
+                "elementType":             "input",
                 "displayLabelID":          "REVISION",
                 "isVisible":               true,
-                "drawRedBorder":           false,
                 "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "refDocRevision",
                 "ngChangeEventName":       "dataModified",
@@ -1585,6 +1600,8 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "integerLen":              10,
+                "floatLen":                0
             },
         ];
         if (this.isViewOnlyUIConfig()) {
@@ -1592,7 +1609,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
-            this.disableValidationIcons(this.refDocView);
+            this.disableValidationIcons(this.referenceDocView);
         }
     }
 }

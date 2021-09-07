@@ -1,4 +1,4 @@
-// LINT_TAG 710C6B4F33BF4C33B1017888868F38B8D7E6568171118A5D56BC89CA59FBDD73
+// LINT_TAG 4CE435608E6069A7F4627B8C26BFF44B6811874886C01D413029A1A716B4D4C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10530,6 +10530,14 @@ class DataService {
 
     saveCustomElementDataForCm(params) {
         return this.doPut('cm/dataCapture/saveData', params);
+    }
+
+    getCmTypesToCreate(params) {
+        return this.doPut("cm/getCmTypesToCreate", params);
+    }
+
+    saveOrUpdateCmRecord(params) {
+        return this.doPut('cm/createOrUpdate', params);
     }
 
     static factory($q, $http, restService) {

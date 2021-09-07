@@ -1,4 +1,4 @@
-// LINT_TAG 8CCC8E72E47645D6A7BB24328837F8F67E295BDD83052DDC5046435F77E93EC8
+// LINT_TAG B44CA50D2BF993B8DDCDD86DD26DA0E4BCA2C510808DE82C848391D6E29E1142
 'use strict';
 
 class Enums {
@@ -1822,6 +1822,10 @@ class Enums {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
             "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
         };
+
+        // CM Type List For CM Create
+        this.SELECT_CM_TYPE_LIST_GRID_CONTAINER = "selectCMTypeListGridContainer";
+        this.SELECT_CM_TYPE_LIST_GRID_GENERIC_NAME = "selectCMTypeListGridGenericName";
     }
 }
 

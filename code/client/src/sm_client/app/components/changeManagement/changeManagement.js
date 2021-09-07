@@ -1,4 +1,4 @@
-// LINT_TAG 46AA55EDB1F67CAE93BBD2F7BDB92F4DABD3917C9C0A124AD6524F404F0516CD
+// LINT_TAG 29A2C46706D92A0BAE43DB891AFC71C54AD4053C8BC355F800387A06999EF4A5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,7 +14,7 @@ import changeManagementService from './changeManagement.svc';
 import changeManagementIdentification from './cmIdentification/cmIdentification';
 import cmList from './cmList/cmList';
 
-let changeManagement = angular.module('app.changeManagement', [
+let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,

@@ -1,4 +1,4 @@
-// LINT_TAG F8D01283213C99B83ECA2B92A58C144462445023B111E5F7E95BF8D6B1A823D6
+// LINT_TAG EE5538FD327CDC04BBF79B0507DA31C26A705DDA147B4B280011334E5A814FA1
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -45,12 +45,12 @@ class CmTypeController extends ComponentController {
         }
     }
 
-    setRecord(record) {
+    setRecord(record, afterRecordSaved) {
         if (record) {
             this.domain.currentSelectedRecord = angular.copy(record);
             this.domain.currentSelectedRecordOriginalData = angular.copy(record);
             this.setScreenReadOnly();
-            this.scope.$broadcast('CM_TYPE_RECORD_CHANGED');
+            this.scope.$broadcast('CM_TYPE_RECORD_CHANGED', afterRecordSaved);
         }
     }
 
@@ -163,13 +163,13 @@ class CmTypeController extends ComponentController {
                 } else {
                     this.useHistory = null;
                     this.prepareDataForUI(data.cmType);
-                    this.updateCmTypeGridData(data.cmType);
+                    this.updateCmTypeGridData(data.cmType, true);
                 }
             });
         }
     }
 
-    updateCmTypeGridData(cmTypeRecord) {
+    updateCmTypeGridData(cmTypeRecord, afterRecordSaved) {
         if (this.domain.newRecord == true) {
             this.domain.cmTypeGridData.push(cmTypeRecord);
             this.domain.cmTypeGridResults.push(cmTypeRecord);
@@ -182,7 +182,7 @@ class CmTypeController extends ComponentController {
             this.domain.cmTypeGridResults[this.domain.currentRecordIndex] = cmTypeRecord;
         }
         this.domain.clearFlags();
-        this.setRecord(cmTypeRecord);
+        this.setRecord(cmTypeRecord, afterRecordSaved);
     }
 
     cancelChanges() {

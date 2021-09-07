@@ -1,11 +1,11 @@
-// LINT_TAG C2610E49CB570ACD22F69F080A67A460ACF085D258FEE99C4EAD80C28FA06BF1
+// LINT_TAG BBA8A1A86543852B67B9A139E2863583D88C5BD31711AFC3AB2332399621EDC7
 'use strict';
 
 import ChangeManagementController from './changeManagement.controller';
 
 class ChangeManagementStateController extends ChangeManagementController {
     constructor(dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
-        super(ChangeManagementController.ScreenNames.Header, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super('changemanagement', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.activate();
     }
 
