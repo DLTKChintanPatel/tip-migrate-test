@@ -1,4 +1,4 @@
-// LINT_TAG 8CCC8E72E47645D6A7BB24328837F8F67E295BDD83052DDC5046435F77E93EC8
+// LINT_TAG 81B13DC910B3A3BA61CF714E719211C8A2152BCAF6E93D7606858CAE8336CDB2
 'use strict';
 
 class Enums {
@@ -1821,6 +1821,10 @@ class Enums {
         //Change Disposition grid
         this.CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer';
         this.CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName';
+        
+	//Change Classification grid
+        this.CM_CHANGE_CLASSIFICATION_LIST_GRID_CONTAINER = 'cmChangeClassificationListGridContainer';
+        this.CM_CHANGE_CLASSIFICATION_LIST_GENERIC_NAME = 'cmChangeClassificationListGenericName';
 
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',

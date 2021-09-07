@@ -6023,8 +6023,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangeClassification1133'),
                                         "name":       lang.CHANGE_CLASSIFICATION,
-                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
-                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "url":        "app.codemaintenance.changeclassification.changeclassificationquery",
+                                        "parentName": "app.codemaintenance.changeclassification",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangeClassification1133 ? this.userData.menuAccessMap.CMfrmChangeClassification1133.accessType : "N",
                                         "module":     "CM"
                                     },
