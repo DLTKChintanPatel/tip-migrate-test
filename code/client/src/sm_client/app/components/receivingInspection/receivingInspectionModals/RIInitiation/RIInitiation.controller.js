@@ -1,4 +1,4 @@
-// LINT_TAG 7C42829750C40000872EA5CA020509F4950B1A27CCB22C3D14CF4E1743E9CD7
+// LINT_TAG 16244B4933013CB8AF92DDFC2483F7C8DF3DA5EE8ECDA7A1E0F4E4382A7531FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -43,18 +43,29 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        let promise = this.$q.resolve([]);
-        if (this.savedManufacturer != this.inspectionParams.manufacturer) {
-            promise = this.manufacturerChanged();
-        }
-        promise.then(() => {
-            this.transactList = this.domain.modifiedRiIdentRec.transactList;
-            this.saveRITransactList(false, false).then(res => {
-                this.domain.modifiedRiIdentRec.transactList = res.transactList;
-                this.domain.initiationData = angular.copy(this.inspectionParams);
-                this.parentscope[this.okfunction]();
+        if (this.isValidToInitiate()) {
+            let promise = this.$q.resolve([]);
+            if (this.savedManufacturer != this.inspectionParams.manufacturer) {
+                promise = this.manufacturerChanged();
+            }
+            promise.then(() => {
+                this.transactList = this.domain.modifiedRiIdentRec.transactList;
+                let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
+                this.transactList.forEach(item => {
+                    if (item.shelfLifeExpire != null) {
+                        item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+                    }
+                });
+                this.saveRITransactList(hasSerialNumber, true, true).then(res => {
+                    this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                    this.domain.initiationRecordsSaveLocally = false;
+                    this.domain.initiationData = angular.copy(this.inspectionParams);
+                    this.saveRiRecord().then(() => {
+                        this.parentscope[this.okfunction]();
+                    });
+                });
             });
-        });
+        }
     }
 
     clickCancel() {
@@ -760,6 +771,18 @@ class RIInitiationController extends ReceivingInspectionController {
         let totalQty = 0;
         transactList.forEach(item => totalQty += item.qtySn);
         return totalQty;
+    }
+
+    isValidToInitiate() {
+        let isValid = true;
+        let lotQty = lodash.get(this, 'domain.currentSelectedRI.lotQty');
+        let transactList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        let totalQty = this.getTotalQtyOfTransactList(transactList);
+        if (totalQty < lotQty) {
+            this.messageDialogBoxService.show(this.getVariMessage("SUM_OF_QTY_CAN_NOT_BE_LESS_THAN_LOT_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            isValid = false;
+        }
+        return isValid;
     }
 }
 
