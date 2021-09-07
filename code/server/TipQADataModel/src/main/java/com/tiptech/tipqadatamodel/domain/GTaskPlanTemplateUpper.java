@@ -1,4 +1,4 @@
-// LINT_TAG 7A687AC9D2CF2AF656ACC815E77A89377B94CD9132B018A0A9875BDA23D54CD5
+// LINT_TAG 6F1DD9539221E67E0770EF0207AB7B04962A9A46E73085FA6EDCC6D6A0C8A009
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ public class GTaskPlanTemplateUpper extends DomainBase {
      private Date dateModified;
      private String whoModified;
      private String appliesToAPQ;
+     private String appliesToCm;
      private List<GTaskPlanTemplateLower> gtaskPlanTemplateLower;
 
     public GTaskPlanTemplateUpper() {
@@ -146,5 +147,13 @@ public class GTaskPlanTemplateUpper extends DomainBase {
 
     public void setAppliesToAPQ(String appliesToAPQ) {
         this.appliesToAPQ = appliesToAPQ;
+    }
+
+    public String getAppliesToCm() {
+        return appliesToCm;
+    }
+
+    public void setAppliesToCm(String appliesToCm) {
+        this.appliesToCm = appliesToCm;
     }
 }
