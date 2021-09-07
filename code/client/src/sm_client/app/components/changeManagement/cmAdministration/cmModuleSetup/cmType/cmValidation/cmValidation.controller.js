@@ -1,11 +1,11 @@
-// LINT_TAG 6857C833B65369462D732560C9EC2D2524399315A3B3A729052B950B757787B2
+// LINT_TAG 97D7475C434D11887039C19EEFF1A4E8D8613AC70F5A69C751C4C7A3854DE368
 'use strict';
 import $log from 'hlog';
 import CmTypeController from '../cmType.controller';
 
 class CmValidationController extends CmTypeController {
-    constructor(cmValidationService, dataService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
-        super("cmValidationController", dataService, cmValidationService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(cmValidationService, dataService, cmTypeDomain, cmTypeService, $state, $q, $scope, $timeout, messageDialogBoxService) {
+        super("cmValidationController", dataService, cmTypeService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.$state = $state;
         this.cmValidationService = cmValidationService;
