@@ -1,4 +1,4 @@
-// LINT_TAG 1300E2FBA3013796742730510BAA1D5C308A46ACF4D74DB8B2D86083F409A1F
+// LINT_TAG FEF9110A65070792536CC28828EE0FE0858EC8D801AA807FDB34E15F8B8DA999
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -934,7 +934,7 @@ class ReceivingInspectionController extends ComponentController {
         return null;
     }
 
-    saveRITransactList(serialOnly = false, deleteMissing) {
+    saveRITransactList(serialOnly = false, deleteMissing, doValidation) {
         deleteMissing == null ? deleteMissing = false : deleteMissing;
         this.saveFunction = this.saveRITransactList;
         return this.$q((resolve, reject) => {
@@ -945,7 +945,8 @@ class ReceivingInspectionController extends ComponentController {
                 "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
                 "transactList":         angular.copy(this.convertDateForRiTransactRecord(this.transactList)),
                 "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-                "deleteMissing":        deleteMissing
+                "deleteMissing":        deleteMissing,
+                "doValidation":         doValidation
             };
             this.receivingInspectionService.saveRITransactList(params).then(data => {
                 if (data.message) {
