@@ -8894,7 +8894,9 @@ stgSpecificCriteria.getSiteCode() : null,
                  stgSnConfig.getLlPartNumber() == null : snLowerLevel.getLlPartNumber().equals(
                 stgSnConfig.getLlPartNumber())) && (snLowerLevel.getLlSerialNumber() == null ?
                  stgSnConfig.getLlSerialNumber() == null : snLowerLevel.getLlSerialNumber().equals(
-                stgSnConfig.getLlSerialNumber())) && (snLowerLevel.getReceiverNumber() == null ?
+                stgSnConfig.getLlSerialNumber())) && (snLowerLevel.getStepOrder() == null ?
+                stgSnConfig.getLlStepOrder() == null : snLowerLevel.getStepOrder().equals(
+                stgSnConfig.getLlStepOrder())) && (snLowerLevel.getReceiverNumber() == null ?
  stgSnConfig.getReceiverNumber() == null : snLowerLevel.getReceiverNumber().equals(
                 stgSnConfig.getReceiverNumber()));
     }
