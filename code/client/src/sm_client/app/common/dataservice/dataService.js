@@ -1,4 +1,4 @@
-// LINT_TAG 4CE435608E6069A7F4627B8C26BFF44B6811874886C01D413029A1A716B4D4C8
+// LINT_TAG 7B1DB7A67C88EF2644DDADFD814710AC1B221674FA16BD2DCD6A1A96CC1C80B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10540,7 +10540,7 @@ class DataService {
         return this.doPut('cm/getChangePriorityList', params);
     }
 
-   getCmAuxiliaryData(params) {
+    getCmAuxiliaryData(params) {
         return this.doPut('cm/getCmAuxiliaryData', params);
     }
 
@@ -10562,6 +10562,10 @@ class DataService {
 
     saveOrUpdateCmRecord(params) {
         return this.doPut('cm/createOrUpdate', params);
+    }
+
+    getCmActionHistoryList(params) {
+        return this.doPut('cm/getCmActionHistoryList', params);
     }
 
     static factory($q, $http, restService) {
