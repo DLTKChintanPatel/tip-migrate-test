@@ -1,4 +1,4 @@
-// LINT_TAG 16244B4933013CB8AF92DDFC2483F7C8DF3DA5EE8ECDA7A1E0F4E4382A7531FE
+// LINT_TAG 5A48C4CD743B0BB33E9CFD8B22BC42918BA153746516844052D8B772FCF36B11
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -142,6 +142,7 @@ class RIInitiationController extends ReceivingInspectionController {
                         }
                     }, 100);
                 }
+                this.originalTransactList = angular.copy(this.domain.modifiedRiIdentRec.transactList);
             });
         } else {
             this.updateSiteCode();
@@ -160,6 +161,7 @@ class RIInitiationController extends ReceivingInspectionController {
                     }
                 }, 100);
             }
+            this.originalTransactList = angular.copy(this.domain.modifiedRiIdentRec.transactList);
         }
     }
 
@@ -405,6 +407,9 @@ class RIInitiationController extends ReceivingInspectionController {
 
     cancelChanges() {
         this.domain.cancelChanges();
+        if (this.domain.initiationRecordsSaveLocally) {
+            this.domain.modifiedRiIdentRec.transactList = this.originalTransactList;
+        }
         if (this.parentscope.RIInitiationClickCancel) {
             this.parentscope.RIInitiationClickCancel();
         }

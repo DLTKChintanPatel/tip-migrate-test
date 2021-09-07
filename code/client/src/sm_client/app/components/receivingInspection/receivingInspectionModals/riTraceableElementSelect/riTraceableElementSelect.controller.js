@@ -1,4 +1,4 @@
-// LINT_TAG 9C2A710A2CF4380FD76CFF0C6128BDFF5779B2BCB9BF0B6731D091F6C7EDDE4B
+// LINT_TAG 5C9B7222487C9461C163CB2CD2306B39C806EE80DFD500247038F722932A54CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -37,6 +37,7 @@ class RiTraceableElementSelectController extends ReceivingInspectionController {
         if (this.isSerialAssignedForAllTraceabilityRows()) {
             angular.element('#riTraceableElementSelectId').modal('hide');
             let transactList = angular.copy(this.domain.modifiedRiIdentRec.transactList);
+            this.updateRiRecordLocally(transactList, true);
             if (this.isFromRiIdentification()) {
                 parentScope.updateSerialList(transactList);
             }

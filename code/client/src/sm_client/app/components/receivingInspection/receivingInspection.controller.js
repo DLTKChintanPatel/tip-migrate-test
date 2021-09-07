@@ -1,4 +1,4 @@
-// LINT_TAG FEF9110A65070792536CC28828EE0FE0858EC8D801AA807FDB34E15F8B8DA999
+// LINT_TAG 841EE36CD9E7FB99384D1B6F2FBBE1641E7FE5FAEB59961A67EEA0150D6B15EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1361,6 +1361,15 @@ class ReceivingInspectionController extends ComponentController {
         return this.messageDialogBoxService
             .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
+    }
+
+    updateRiRecordLocally(data, hasSerial) {
+        if (hasSerial) {
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+        } else {
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+        }
     }
 }
 

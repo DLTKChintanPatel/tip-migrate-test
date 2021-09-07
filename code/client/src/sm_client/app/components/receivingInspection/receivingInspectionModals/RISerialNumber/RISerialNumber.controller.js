@@ -1,4 +1,4 @@
-// LINT_TAG C51EFFE3B3351B7CC718212E70E7BAD57E0AB87A896E8EDE3B515D53AA6111BE
+// LINT_TAG 3E4D7C381AC4F8A6283C49661656246E3793FAD3D0C6F8D6C5535E8B1F7EA477
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -68,6 +68,9 @@ class RISerialNumberController extends ReceivingInspectionController {
             if (this.isFromRiTraceableElementSelectModal()) {
                 importerPageScope.serialNumberModalClickOk(angular.copy(this.RISerialData));
                 angular.element('#riserialnumber').modal('hide');
+            } else if (this.domain.initiationRecordsSaveLocally) {
+                this.saveTransactListLocally();
+                this.updateRiRecordLocally(this.RISerialData, true);
             } else {
                 this.parentscope[this.saveevent](angular.copy(this.RISerialData));
             }
@@ -80,6 +83,12 @@ class RISerialNumberController extends ReceivingInspectionController {
                 this.parentscope.cancelSerialModal();
             }
         }
+    }
+
+    saveTransactListLocally() {
+        this.domain.modifiedRiIdentRec.transactList = angular.copy(this.RISerialData);
+        this.domain.modifiedRiIdentRec.transactList.forEach(item => item.qtySn = 1);
+        angular.element('#riserialnumber').modal('hide');
     }
 
     addSerialsFromFile () {
