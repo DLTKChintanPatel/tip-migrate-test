@@ -1704,8 +1704,8 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Work Order"), sanitizeString(caRecord.getWorkOrder()));
         text = text.replace(generateKeyForFields("PO Number"), sanitizeString(caRecord.getCaPo()));
         text = text.replace(generateKeyForFields("Project"), sanitizeString(caRecord.getCaProject()));
-        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectCode()));
-        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectLongDesc()));
+        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskCode));
+        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskDescription));
 
         if (!forSubject) {
             // Extra fields to support default Notifications

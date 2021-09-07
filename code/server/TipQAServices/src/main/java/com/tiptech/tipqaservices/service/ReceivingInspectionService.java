@@ -8691,7 +8691,7 @@ public class ReceivingInspectionService {
                     for(RICriteriaRecordDTO siCriteria : siCriteriaResp.getRiCriteriaRecords()) {
                         critByRev.put(siCriteria.getCritCode()+"%"+siCriteria.getCritRev(), siCriteria);
                     }
-                    Date currentDBDate = dateUtils.getCurrentUTCDate();
+                    Date currentDBDate = dateUtils.getCurrentDBDate();
                     for(RICriteriaRecordDTO riCriteria : riCriteriaResp.getRiCriteriaRecords()) {
                         RICriteriaRecordDTO siCriteria = critByRev.get(riCriteria.getCritCode() + "%" + riCriteria.getCritRev());
                         if(siCriteria != null) {
