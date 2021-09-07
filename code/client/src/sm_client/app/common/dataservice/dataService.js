@@ -1,4 +1,4 @@
-// LINT_TAG 4CE435608E6069A7F4627B8C26BFF44B6811874886C01D413029A1A716B4D4C8
+// LINT_TAG 5E33061008BA83742B98768EA2E42A9960AE16E5D8B0A211162928DA20DD86C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10562,6 +10562,10 @@ class DataService {
 
     saveOrUpdateCmRecord(params) {
         return this.doPut('cm/createOrUpdate', params);
+    }
+
+    getCmActionHistoryList(params) {
+        return this.doPut('cm/getCmActionHistoryList', params);
     }
 
     static factory($q, $http, restService) {

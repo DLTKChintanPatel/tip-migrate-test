@@ -1,4 +1,4 @@
-// LINT_TAG B44CA50D2BF993B8DDCDD86DD26DA0E4BCA2C510808DE82C848391D6E29E1142
+// LINT_TAG 5835C293E1BA9CCA65B28E5870A9EC0638F2941CD2881DF5232440936014B408
 'use strict';
 
 class Enums {
@@ -1805,6 +1805,10 @@ class Enums {
         this.CM_PROCESS_LIST_GRID_GENERIC_NAME = 'cmProcessListGridGenericName';
         this.CM_LIST_PIVOT_CONTAINER = 'cmProcessListPivotGridContainer';
         this.CM_LIST_PIVOT_GENERIC_NAME = 'cmProcessListPivotGridGenericName';
+
+        // CM Action History
+        this.CM_ACTION_HISTORY_GRID_CONTAINER = "cmActionHistoryGridContainer";
+        this.CM_ACTION_HISTORY_GENERIC_NAME = "cmActionHistoryGenericName";
 
         // CM Type
         this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
