@@ -1,4 +1,4 @@
-// LINT_TAG E14BE58817504D7532E0140D01F8F34AA18A5608AEA2E96D2F981378E5C533C5
+// LINT_TAG BBF38662DCFD3ED2ACA7001A84FE68D30F3B4E7C377D8546B3D9BAE18DE97459
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -107,7 +107,8 @@ class DmTaskCodeFindFormController {
             "businessUnit": this.userData.businessUnit,
             "header":       this.findForm.header == false ? 'F' : (this.findForm.header == true ? 'T' : null),
             "appliesToDM":  this.findForm.appliesToDM == false ? 'F' : (this.findForm.appliesToDM == true ? 'T' : null),
-            "appliesToAPQ": this.findForm.appliesToAPQ == false ? 'F' : (this.findForm.appliesToAPQ == true ? 'T' : null)
+            "appliesToAPQ": this.findForm.appliesToAPQ == false ? 'F' : (this.findForm.appliesToAPQ == true ? 'T' : null),
+            "appliesToCm":  this.findForm.appliesToCm == false ? 'F' : (this.findForm.appliesToCm == true ? 'T' : null),
         };
         this.dataService.getMDTaskCode(params).then(data => {
             if (data.data.message) {
@@ -188,6 +189,11 @@ class DmTaskCodeFindFormController {
                 "caption":   lang.APPLIES_TO_APQ
             },
             {
+                "alignment": 'center',
+                "dataField": 'appliesToCm',
+                "caption":   lang.APPLIES_TO_CM
+            },
+            {
                 "alignment":          'center',
                 "dataField":          'header',
                 "caption":            lang.HEADER,
@@ -212,16 +218,31 @@ class DmTaskCodeFindFormController {
     }
 
     filterGridColumns(columns) {
-        let index = -1;
+        let activeModuleColumn = '';
+        let columnsToDelete = [
+            'appliesToDM',
+            'appliesToAPQ',
+            'appliesToCm',
+        ];
+
         if (this.fromDmModule) {
-            index = columns.findIndex(item => item.dataField == 'appliesToAPQ');
-        } else {
-            index = columns.findIndex(item => item.dataField == 'appliesToDM');
+            activeModuleColumn = 'appliesToDM';
+        } else if (this.fromAPQModule) {
+            activeModuleColumn = 'appliesToAPQ';
+        } else if (this.fromCmModule) {
+            activeModuleColumn = 'appliesToCm';
+            columnsToDelete.push('header');
         }
 
-        if (index > -1) {
-            columns.splice(index, 1);
-        }
+        columnsToDelete.forEach(column => {
+            if (column == activeModuleColumn) {
+                return;
+            }
+            let index = columns.findIndex(item => item.dataField == column);
+            if (index > -1) {
+                columns.splice(index, 1);
+            }
+        });
 
         return columns;
     }
@@ -267,6 +288,8 @@ class DmTaskCodeFindFormController {
             this.findForm.appliesToDM = true;
         } else if (this.fromAPQModule) {
             this.findForm.appliesToAPQ = true;
+        } else if (this.fromCmModule) {
+            this.findForm.appliesToCm = true;
         }
     }
 
@@ -312,6 +335,9 @@ export function openDmTaskCodeFindForm(pageScope, selectionModeMultiple, fromMod
     } else if (fromModule == 'APQ') {
         childScope.fromAPQModule = true;
         childScope.findForm.appliesToAPQ = true;
+    }  else if (fromModule == 'CM') {
+        childScope.fromCmModule = true;
+        childScope.findForm.appliesToCm = true;
     }
     angular.element('#fndDmTaskCodeQuery').trigger('click');
 }
