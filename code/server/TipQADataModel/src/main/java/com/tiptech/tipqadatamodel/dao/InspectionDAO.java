@@ -1,4 +1,4 @@
-// LINT_TAG DFD0C33954725CA2B7A522A62569522B74D01D16149FDD029F8BD0641D47F117
+// LINT_TAG 8B9880D8A15A020B39B4307CD4053C40321EE2F22845FE15143AB7FB3752C087
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3267,47 +3267,123 @@ public class InspectionDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<IpRecord> getIpRecords(IpFirstPassYieldReportRequestDTO req, Date toDate) {
+    public List<IpRecord> getIpRecordsWithLinedNcQty(IpFirstPassYieldReportRequestDTO req, Date toDate) {
+        List<IpRecord> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecord.class);
-        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("inspStatus", "C"));
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT IP.PART_NUMBER , ");
+        sql.append(" IP.OPERATION_CODE , ");
+        sql.append(" IP.WORK_CENTER , ");
+        sql.append(" IP.LOCATION , ");
+        sql.append(" IP.FACTORY_CODE , ");
+        sql.append(" IP.PROCESS_CODE , ");
+        sql.append(" IP.PROJECT , ");
+        sql.append(" IP.DATE_COMPLETED , ");
+        sql.append(" IP.LOT_QTY , ");
+        sql.append(" IP.QTY_MRB , ");
+        sql.append(" ( SELECT SUM(NC_QTY_NC) FROM NONCONFORM ");
+        sql.append("   WHERE BUSINESS_UNIT = IP.BUSINESS_UNIT ");
+        sql.append("   AND MOD_LINK_FROM = 'IP' ");
+        sql.append("   AND MOD_LINK_SN = IP.IPSN ");
+        sql.append("   AND NC_STATUS = 'CLS' ");
+        sql.append(" ) linkedNcQty ");
+        sql.append(" FROM IP_RECORD IP ");
+        sql.append(" WHERE IP.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND IP.R_STATUS = :rStatus ");
+        sql.append(" AND IP.INSP_STATUS = :inspStatus ");
+        sql.append(" AND IP.REINSPECT = :reInspect ");
+
         if(!isNullorEmpty(req.getWorkOrder())) {
-            cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+            sql.append(" AND IP.WORK_ORDER = :workOrder ");
         }
         if(!isNullorEmpty(req.getPartNumber())) {
-            cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
+            sql.append(" AND IP.PART_NUMBER = :partNumber ");
         }
         if(!isNullorEmpty(req.getOperationCode())) {
-            cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
+            sql.append(" AND IP.OPERATION_CODE = :operationCode ");
         }
         if(!isNullorEmpty(req.getFactoryCode())) {
-            cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+            sql.append(" AND IP.FACTORY_CODE = :factoryCode ");
         }
         if(!isNullorEmpty(req.getWorkCenter())) {
-            cr.add(Restrictions.eq("workCenter", req.getWorkCenter()));
+            sql.append(" AND IP.WORK_CENTER = :workCenter ");
         }
         if(!isNullorEmpty(req.getCommodityCode())) {
-            cr.add(Restrictions.eq("commRefNum", req.getCommodityCode()));
+            sql.append(" AND IP.COMM_REF_NUM = :commRefNum ");
         }
         if(!isNullorEmpty(req.getPartGroup())) {
-            cr.add(Restrictions.eq("partGroup", req.getPartGroup()));
+            sql.append(" AND IP.PART_GROUP = :partGroup ");
         }
         if(!isNullorEmpty(req.getProject())) {
-            cr.add(Restrictions.eq("project", req.getProject()));
+            sql.append(" AND IP.PROJECT = :project ");
         }
         if(!isNullorEmpty(req.getLocationCode())) {
-            cr.add(Restrictions.eq("location", req.getLocationCode()));
+            sql.append(" AND IP.LOCATION = :location ");
         }
         if(!isNullorEmpty(req.getProgramCode())) {
-            cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+            sql.append(" AND IP.PROGRAM_CODE = :programCode ");
         }
-        cr.add(Restrictions.ge("dateCompleted", req.getDateFrom()));
-        cr.add(Restrictions.lt("dateCompleted", toDate));
-        List<IpRecord> responseList = cr.list();
+        sql.append(" AND IP.DATE_COMPLETED >= :fromDate ");
+        sql.append(" AND IP.DATE_COMPLETED <= :toDate ");
 
-        return responseList;
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameter("rStatus", "A");
+        query.setParameter("inspStatus", "C");
+        query.setParameter("reInspect", "F");
+        if(!isNullorEmpty(req.getWorkOrder())) {
+            query.setParameter("workOrder", req.getWorkOrder());
+        }
+        if(!isNullorEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+        if(!isNullorEmpty(req.getOperationCode())) {
+            query.setParameter("operationCode", req.getOperationCode());
+        }
+        if(!isNullorEmpty(req.getFactoryCode())) {
+            query.setParameter("factoryCode", req.getFactoryCode());
+        }
+        if(!isNullorEmpty(req.getWorkCenter())) {
+            query.setParameter("workCenter", req.getWorkCenter());
+        }
+        if(!isNullorEmpty(req.getCommodityCode())) {
+            query.setParameter("commRefNum", req.getCommodityCode());
+        }
+        if(!isNullorEmpty(req.getPartGroup())) {
+            query.setParameter("partGroup", req.getPartGroup());
+        }
+        if(!isNullorEmpty(req.getProject())) {
+            query.setParameter("project", req.getProject());
+        }
+        if(!isNullorEmpty(req.getLocationCode())) {
+            query.setParameter("location", req.getLocationCode());
+        }
+        if(!isNullorEmpty(req.getProgramCode())) {
+            query.setParameter("programCode", req.getProgramCode());
+        }
+        query.setParameter("fromDate", req.getDateFrom());
+        query.setParameter("toDate", toDate);
+
+        List<Object[]> ipRecordList = query.list();
+        for(Object[] ipRecordObject : ipRecordList) {
+            int index = 0;
+            IpRecord ipRecord = new IpRecord();
+            ipRecord.setPartNumber((String) ipRecordObject[index++]);
+            ipRecord.setOperationCode((String) ipRecordObject[index++]);
+            ipRecord.setWorkCenter((String) ipRecordObject[index++]);
+            ipRecord.setLocation((String) ipRecordObject[index++]);
+            ipRecord.setFactoryCode((String) ipRecordObject[index++]);
+            ipRecord.setProcessCode((String) ipRecordObject[index++]);
+            ipRecord.setProject((String) ipRecordObject[index++]);
+            ipRecord.setDateCompleted((Date) ipRecordObject[index++]);
+            ipRecord.setLotQty((BigDecimal) ipRecordObject[index++]);
+            BigDecimal qtyMrb = ipRecordObject[index] == null ? BigDecimal.ZERO : (BigDecimal) ipRecordObject[index];
+            index++;
+            BigDecimal linkedNcQty = ipRecordObject[index] == null ? BigDecimal.ZERO : (BigDecimal) ipRecordObject[index];
+            ipRecord.setQtyMrb(qtyMrb.add(linkedNcQty));
+            response.add(ipRecord);
+        }
+        return response;
     }
     
     public SnSetup getIpSnSetup(String businessUnit) {

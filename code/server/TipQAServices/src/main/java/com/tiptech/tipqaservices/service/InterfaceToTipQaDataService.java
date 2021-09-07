@@ -1,4 +1,4 @@
-// LINT_TAG 4861312D1A59A6CDC666EF448C79CB94FF0BEBB8D62CEAA1E869FEB22FB8027C
+// LINT_TAG BD831821ADC4313755528FAEC22B84CDB732890EF37AF14EA1267106F9A5455F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5675,6 +5675,7 @@ public class InterfaceToTipQaDataService {
                         gOperation.setPlanNumber(0L);
                         gOperation.setPlanRevision(0L);
                         gOperation.setCommonOperation("T");
+                        propertiesToSkip = nullPropertyNames;
                     } else {
                         gOperation.setRevision(gOperation.getRevision() + 1L);
                         String[] defaultProperties = {"reqSfeWitness", "setRouteCode", "setDefectPopupSn",
@@ -5682,8 +5683,7 @@ public class InterfaceToTipQaDataService {
                         , "setAttachmentGrpTemplate", "setUseAsDevhistRec", "setPreventIfPriorIncomplete",
                         "setPassFail", "setWarnOfOpenNc", "setAllowProWOpennc", "setAllowModsByUsr", "setReqToolUsage"
                         , "setMinToolsRequired", "setLimitConfigAccess", "setLaunchExternalType",
-                        "setOpControlFromHost", "setOpControlInspection", "setOpControlManufacturing",
-                        "setOpControlOsp", "setRevision", "setReworkStep"};
+                        "setOpControlFromHost", "setRevision", "setReworkStep"};
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                 Arrays.stream(defaultProperties)).toArray(String[]::new);
                     }
@@ -9696,6 +9696,7 @@ stgSpecificCriteria.getSiteCode() : null,
                     }
                     automationLogs.clear();
                 } catch (Throwable th) {
+                    logger.error(th.getMessage(), th);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "Exception Occurred while automating " + receiver.getReceiverNum(), logs);
                 }

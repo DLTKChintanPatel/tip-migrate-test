@@ -1,4 +1,4 @@
-// LINT_TAG BD337E6C5C182E4A5EC1741689033F968E5D41968D468BDFCFF7C4A241EC13CE
+// LINT_TAG 7929BDBCEAC6FF92A5AD5C0D75B08F50E10B3D924AF4807078C7E6847E19D522
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 import lombok.AllArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 @AllArgsConstructor
@@ -34,6 +35,7 @@ public class StgWorkOrderOperationSteps extends StgBase {
     private String opControlOsp;
     private Date hostLastImportDate;
     private Long stepOrderSub;
+    private BigDecimal operationHours;
 
     public StgWorkOrderOperationSteps() {
     }
@@ -212,5 +214,13 @@ public class StgWorkOrderOperationSteps extends StgBase {
 
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+    }
+
+    public BigDecimal getOperationHours() {
+        return operationHours;
+    }
+
+    public void setOperationHours(BigDecimal operationHours) {
+        this.operationHours = operationHours;
     }
 }
