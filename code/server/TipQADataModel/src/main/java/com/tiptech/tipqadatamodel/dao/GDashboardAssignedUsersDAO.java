@@ -1,4 +1,4 @@
-// LINT_TAG CDDF6B24944C178417D3117EA9915FF86EC8D864F12565FDAB8DAB51205F6C64
+// LINT_TAG ACB107E319888124ECC69618CB3EEC6C01DF7D2AC11DE0A2679D2047A43DDB01
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -18,7 +18,11 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
 
         sql.append("SELECT BUSINESS_UNIT, NC_WHO_RESP, COUNT(1) AS TOTCNT \n");
         sql.append("FROM NONCONFORM \n");
-        sql.append("WHERE NC_WHO_RESP IN ( :whoRespList ) \n");
+        sql.append("WHERE NC_WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = NC_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (NC_STATUS <> 'VD') \n");
@@ -66,10 +70,12 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
 
         sql.append("SELECT BUSINESS_UNIT, CA_WHO_RESP, COUNT(1) AS TOTCNT \n");
         sql.append("FROM CORRECT \n");
-        sql.append("WHERE CA_WHO_RESP IN ( :whoRespList ) \n");
-
+        sql.append("WHERE CA_WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
             sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CA_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
-
         sql.append("AND (CA_STATUS <> 'VD') \n");
         sql.append("AND (CA_STATUS <> 'CLS') \n");
         sql.append("GROUP BY BUSINESS_UNIT, CA_WHO_RESP ");
@@ -116,8 +122,11 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
 
         sql.append("SELECT BUSINESS_UNIT, CH_WHO_RESP, COUNT(1) AS TOTCNT \n");
         sql.append("FROM CH_IDENTIFICATION \n");
-        sql.append("WHERE CH_WHO_RESP IN ( :whoRespList ) \n");
-
+        sql.append("WHERE CH_WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
             sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CH_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (CH_STATUS <> 'VD') \n");
@@ -166,8 +175,11 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
 
         sql.append("SELECT BUSINESS_UNIT, ASSIGNED_TO, COUNT(1) AS TOTCNT \n");
         sql.append("FROM AM_RECORD \n");
-        sql.append("WHERE ASSIGNED_TO IN ( :assignTOList ) \n");
-
+        sql.append("WHERE ASSIGNED_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :assignTOList ) \n");
             sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = ASSIGNED_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (R_STATUS = 'A') \n");
@@ -190,7 +202,11 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
 
         sql.append("SELECT BUSINESS_UNIT, WHO_RESP, COUNT(1) AS TOTCNT \n");
         sql.append("FROM DM_DOCUMENT \n");
-        sql.append("WHERE WHO_RESP IN ( :whoRespList ) \n");
+        sql.append("WHERE WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
         sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
         sql.append("AND (DM_STATUS IN ('WE', 'WA', 'WR') ) \n");
         sql.append("GROUP BY BUSINESS_UNIT, WHO_RESP ");
@@ -358,8 +374,11 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
 
         sql.append("SELECT BUSINESS_UNIT, APQ_WHO_RESP, COUNT(1) AS TOTCNT \n");
         sql.append("FROM APQ_RECORD \n");
-        sql.append("WHERE APQ_WHO_RESP IN ( :whoRespList ) \n");
-
+        sql.append("WHERE APQ_WHO_RESP ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :whoRespList ) \n");
             sql.append("AND (BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = APQ_WHO_RESP AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (APQ_STATUS <> 'VD') \n");
@@ -410,8 +429,11 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         sql.append("FROM APQ_RECORD \n");
         sql.append("INNER JOIN (SELECT DISTINCT APQSN, BUSINESS_UNIT, ASSIGN_TO FROM APQ_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) APQ_TASK_PLAN " +
                 "ON APQ_RECORD.APQSN = APQ_TASK_PLAN.APQSN AND APQ_RECORD.BUSINESS_UNIT = APQ_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE APQ_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
-
+        sql.append("WHERE APQ_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :assignToList ) \n");
             sql.append("AND (APQ_RECORD.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = APQ_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
         sql.append("AND (APQ_RECORD.APQ_STATUS <> 'VD') \n");
@@ -437,7 +459,11 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         sql.append("SELECT NONCONFORM.BUSINESS_UNIT, NC_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
         sql.append("FROM NONCONFORM \n");
         sql.append("INNER JOIN NC_TASK_PLAN ON NONCONFORM.NCSN = NC_TASK_PLAN.NCSN AND NONCONFORM.BUSINESS_UNIT = NC_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE NC_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+        sql.append("WHERE NC_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :assignToList ) \n");
         sql.append("AND (NC_TASK_PLAN.TASK_COMPLETE = 'F') \n");
 
         sql.append("AND (NONCONFORM.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = NC_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
@@ -463,7 +489,11 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         sql.append("SELECT CORRECT.BUSINESS_UNIT, CA_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
         sql.append("FROM CORRECT \n");
         sql.append("INNER JOIN CA_TASK_PLAN ON CORRECT.CASN = CA_TASK_PLAN.CASN AND CORRECT.BUSINESS_UNIT = CA_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE CA_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+        sql.append("WHERE CA_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :assignToList ) \n");
         sql.append("AND (CA_TASK_PLAN.VERIFIED_BY IS NULL OR CA_TASK_PLAN.VERIFIED_BY = '') \n");
         sql.append("AND (CORRECT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = CA_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
@@ -489,7 +519,11 @@ public class GDashboardAssignedUsersDAO extends GDashboardDAO {
         sql.append("SELECT DM_DOCUMENT.BUSINESS_UNIT, G_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
         sql.append("FROM DM_DOCUMENT \n");
         sql.append("INNER JOIN G_TASK_PLAN ON DM_DOCUMENT.DMSN = G_TASK_PLAN.SN AND DM_DOCUMENT.BUSINESS_UNIT = G_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE G_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+        sql.append("WHERE G_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :assignToList ) \n");
         sql.append("AND (G_TASK_PLAN.VERIFIED_BY IS NULL OR G_TASK_PLAN.VERIFIED_BY = '') \n");
         sql.append("AND (DM_DOCUMENT.BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM AC_IDS_BUM WHERE LOGINID = G_TASK_PLAN.ASSIGN_TO AND ALLOW_BU_ACCESS = 'T') ) \n");
 
