@@ -1,4 +1,4 @@
-// LINT_TAG CD2F2AD5B56E4B55176760FA32E3AD52830CA76C5EEC7D8756DA6B730262892B
+// LINT_TAG F65D4C860EBCE23530D6102C4B29F4DE555CF5D02E3F3E737B4931D2946FC39D
 'use strict';
 import $log from 'hlog';
 
@@ -28,8 +28,8 @@ class FirstPassYieldController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
-         this.findFormLoaded = {};
-         this.clearFields();
+        this.findFormLoaded = {};
+        this.clearFields();
 
         let self = this;
 
@@ -49,12 +49,12 @@ class FirstPassYieldController extends ComponentController {
     }
 
     runReport() {
-        if ( this.params && this.params.dateFrom && this.params.dateTo ) {
-            if (this.params.dateFrom) {
-                this.params.dateFrom = this.dateToFrmtDate(this.params.dateFrom);
+        if ( this.params && this.params.fromDate && this.params.toDate ) {
+            if (this.params.fromDate) {
+                this.params.dateFrom = this.dateToFrmtDate(this.params.fromDate);
             }
-            if (this.params.dateTo) {
-                this.params.dateTo = this.dateToFrmtDate(this.params.dateTo);
+            if (this.params.toDate) {
+                this.params.dateTo = this.dateToFrmtDate(this.params.toDate);
             }
             this.getReport();
         } else {
@@ -84,9 +84,9 @@ class FirstPassYieldController extends ComponentController {
 
     clearFields() {
         this.params = {};
-        this.params.dateTo = new Date();
-        let millis = this.params.dateTo.getTime() - 2592000000; //30 day window
-        this.params.dateFrom = new Date(millis);
+        this.params.toDate = new Date();
+        let millis = this.params.toDate.getTime() - 2592000000; //30 day window
+        this.params.fromDate = new Date(millis);
         this.params.businessUnit = this.userData.businessUnit;
         this.params.loginId = this.userData.loginId;
         this.params.groupBy = "partNumber";
@@ -127,7 +127,7 @@ class FirstPassYieldController extends ComponentController {
             setTimeout(() => {
                 angular.element("#OperationFind").modal("show");
             }, 0);
-        }, 0);   
+        }, 0);
     }
 
     selectOperationFind(selectRow) {
@@ -136,7 +136,7 @@ class FirstPassYieldController extends ComponentController {
             this.params.operationCode = selectRow[0].operationCode;
         }
     }
-    
+
     openFactoryCodeFindForm () {
         this.findFormLoaded.factoryCode = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
