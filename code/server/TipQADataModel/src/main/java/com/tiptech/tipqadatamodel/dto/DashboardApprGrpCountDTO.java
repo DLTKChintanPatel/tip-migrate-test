@@ -147,30 +147,6 @@ public class DashboardApprGrpCountDTO {
         this.apqApprCount = apqApprCount;
     }
 
-    public int getRskAssignedCount() {
-        return rskAssignedCount;
-    }
-
-    public void setRskAssignedCount(int rskAssignedCount) {
-        this.rskAssignedCount = rskAssignedCount;
-    }
-
-    public int getRskApprCount() {
-        return rskApprCount;
-    }
-
-    public void setRskApprCount(int rskApprCount) {
-        this.rskApprCount = rskApprCount;
-    }
-
-    public int getRskTaskCount() {
-        return rskTaskCount;
-    }
-
-    public void setRskTaskCount(int rskTaskCount) {
-        this.rskTaskCount = rskTaskCount;
-    }
-
     public int getApqTaskCount() {
         return apqTaskCount;
     }
