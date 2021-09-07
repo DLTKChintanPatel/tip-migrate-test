@@ -1,4 +1,4 @@
-// LINT_TAG EF8EBB9B25D5A2A1D90BE96FFF0998F0C187CD4E2C95CDAB8230CAE72C14CFB2
+// LINT_TAG D24DE947D91E46D62DE80FAC197B6AF5D9BF31940AEF65B34B632D68BE157496
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,7 +350,7 @@ public class QueryDAO extends BaseDAO {
                 if ( sql.contains( ":securityGroups" ) ) {
                     query.setParameter( "securityGroups", securityGroups );
                 }
-                if ( sql.contains( "NAME" ) ) {
+                if ( sql.contains( "NAME" ) && !sql.contains("\"VAL\"") ) {
                     List<Object[]> queryResponse = query.list();
                     choices = new ArrayList<>();
                     for ( Object[] line : queryResponse ) {

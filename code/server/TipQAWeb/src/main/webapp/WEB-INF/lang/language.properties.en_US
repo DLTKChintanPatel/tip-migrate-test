@@ -10974,3 +10974,7 @@ RSK_CLOSURE_GROUP= -Closure-
 RSK_RECOMMEND_GROUP= -Task Plan Recommended Action-
 RSK_RE_EVAL_GROUP= -Task Plan Re-evaluation-
 RSK_STATUS = RSK Status
+RSK_DOCUMENT_COMPLETED = RSK Document Completed
+RE_EVAL_LIKELIHOOD = Re-Eval Likelihood
+RE_EVAL_RISK_IMPACT = Re-Eval Risk Impact
+RE_EVAL_RISK_RATIO = Re-Eval Risk Ratio
