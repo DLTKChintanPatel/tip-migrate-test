@@ -1,4 +1,4 @@
-// LINT_TAG E1EBA3D2A95C7D97173CCD0FFFD37DA21E475ED34E6E78767ECF6D921A46E3D1
+// LINT_TAG 76715D3359F811B655555F66F5D8442F0E2B2C48EDAE213CEAFBCDDAAF3CF8A9
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -170,6 +170,11 @@ class CharManagementFormViewController extends CharManagementController {
         this.currentBubbleRow = null;
         this.stage = null;
         this.panStage = null;
+        this.activeBubbleColor = "#E50000";
+        this.acceptedBubbleColor = "#5B9618";
+        this.combiningBubbleColor = "#0000E5";
+        this.bubbleTextFont =  "20px Arial";
+        this.bubbleTextColor =  "#FFFFFF";
         this.charDimStage = new createjs.Stage("charDim");
         this.originalCanvas = document.getElementById("original");
 
@@ -582,9 +587,9 @@ class CharManagementFormViewController extends CharManagementController {
         let self = this;
         let circle = new createjs.Shape();
         if (this.detectionParams.bubbleState != "N") {
-            this.colorCircle(circle, "#5B9618");
+            this.colorCircle(circle, this.acceptedBubbleColor);
         } else {
-            this.colorCircle(circle, "#E50000");
+            this.colorCircle(circle, this.activeBubbleColor);
         }
         circle.aplha = .2;
         circle.x = bx;
@@ -594,7 +599,7 @@ class CharManagementFormViewController extends CharManagementController {
         container.x = 0;
         container.y = 0;
         container.addChild(circle);
-        let text = this.prepareText(this.newBubbleNo, bx, by, '#ffffff', "20px Arial");
+        let text = this.prepareText(this.newBubbleNo, bx, by, this.bubbleTextColor, this.bubbleTextFont);
         container.addChild(text);
 
         let bubbleElement = this.getBubbleElement(this.newBubbleNo);
@@ -632,10 +637,10 @@ class CharManagementFormViewController extends CharManagementController {
                     let index = self.bubblesToCombine.findIndex(rec => rec == bubbleElement.id);
                     if (index == -1) {
                         self.bubblesToCombine.push(bubbleElement.id);
-                        self.colorCircle(circle, "#0000E5");
+                        self.colorCircle(circle, self.combiningBubbleColor);
                     } else {
                         self.bubblesToCombine.splice(index, 1);
-                        self.colorCircle(circle, "#E50000");
+                        self.colorCircle(circle, self.activeBubbleColor);
                     }
                     self.stage.update();
                 } else {
@@ -933,7 +938,7 @@ class CharManagementFormViewController extends CharManagementController {
             });
             this.bubblesToCombine.push(this.currentBubbleId);
             let bubble = this.getBubbleElement(this.currentBubbleId);
-            this.colorCircle(bubble.circle, "#0000E5");
+            this.colorCircle(bubble.circle, this.combiningBubbleColor);
             this.stage.update();
             this.combineMode = true;
             this.mergeLabel = this.vari[0].MERGE_ALL_SELECTED;
@@ -1940,7 +1945,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.charDimStage.removeChild(self.hintContainer);
             self.charDimStage.update();
         }
-        let text = self.prepareText("Dimension " + index + " of " + length, 250, Math.max(self.charDimHeight, 140), '#808080', 'middle', "10 px Arial");
+        let text = self.prepareText("Dimension " + index + " of " + length, 250, Math.max(self.charDimHeight, 140), '#808080',  "10px Arial");
         self.hintContainer = new createjs.Container();
         self.hintContainer.x = 0;
         self.hintContainer.y = 0;
@@ -1968,7 +1973,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.charDimEdited = true;
             self.currentBubbleRecord.bubbleState = "A";
             if (bubble) {
-                self.colorCircle(bubble.circle, '#5B9618');
+                self.colorCircle(bubble.circle, self.acceptedBubbleColor);
                 self.stage.update();
             }
             self.updateCharDimProperties(self);
@@ -1980,7 +1985,7 @@ class CharManagementFormViewController extends CharManagementController {
             self.currentBubbleRecord.bubbleState = "N";
             self.acceptEditLabel = this.getVariMessage("ACCEPT");
             if (bubble) {
-                self.colorCircle(bubble.circle, '#E50000');
+                self.colorCircle(bubble.circle, self.activeBubbleColor);
                 self.stage.update();
             }
         }
@@ -2219,7 +2224,7 @@ class CharManagementFormViewController extends CharManagementController {
                 if (element) {
                     let location = JSON.parse(b.bubbleLocationString);
                     if (self.checkIfOverlap(element.location, location)) {
-                        self.colorCircle(element.circle, '#5B9618');
+                        self.colorCircle(element.circle, self.acceptedBubbleColor);
                     }
                 }
             });
