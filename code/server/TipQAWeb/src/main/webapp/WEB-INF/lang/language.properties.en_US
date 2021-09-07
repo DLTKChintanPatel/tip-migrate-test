@@ -10982,3 +10982,5 @@ RSK_SUBSCRIPTION_RELATION_NOT_FOUND=The RSK Subscription Relation Record was not
 RSK_SUBSCRIPTIONS = RSK Subscriptions
 DROPDOWN_OPTION_LIMIT = Options not to exceed 81 characters
 DROPDOWN_OPTION_LIMIT_WARNING =  Drop down options cannot exceed 81 characters. Please correct the options and save
+RSK_VOID_WARNING=Warning\: Once you void a Document, you CANNOT undo the void. Are you sure you want to void this record?
+
