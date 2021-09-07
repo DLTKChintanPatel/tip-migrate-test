@@ -1,4 +1,4 @@
-// LINT_TAG 5A48C4CD743B0BB33E9CFD8B22BC42918BA153746516844052D8B772FCF36B11
+// LINT_TAG 6AE8C6AF4DB349C6A425C9435AB81A0D9FDB340BFE683CA994F0A456F16880EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -43,29 +43,27 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        if (this.isValidToInitiate()) {
-            let promise = this.$q.resolve([]);
-            if (this.savedManufacturer != this.inspectionParams.manufacturer) {
-                promise = this.manufacturerChanged();
-            }
-            promise.then(() => {
-                this.transactList = this.domain.modifiedRiIdentRec.transactList;
-                let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
-                this.transactList.forEach(item => {
-                    if (item.shelfLifeExpire != null) {
-                        item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
-                    }
-                });
-                this.saveRITransactList(hasSerialNumber, true, true).then(res => {
-                    this.domain.modifiedRiIdentRec.transactList = res.transactList;
-                    this.domain.initiationRecordsSaveLocally = false;
-                    this.domain.initiationData = angular.copy(this.inspectionParams);
-                    this.saveRiRecord().then(() => {
-                        this.parentscope[this.okfunction]();
-                    });
+        let promise = this.$q.resolve([]);
+        if (this.savedManufacturer != this.inspectionParams.manufacturer) {
+            promise = this.manufacturerChanged();
+        }
+        promise.then(() => {
+            this.transactList = this.domain.modifiedRiIdentRec.transactList;
+            let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
+            this.transactList.forEach(item => {
+                if (item.shelfLifeExpire != null) {
+                    item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+                }
+            });
+            this.saveRITransactList(hasSerialNumber, true, true).then(res => {
+                this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                this.domain.initiationRecordsSaveLocally = false;
+                this.domain.initiationData = angular.copy(this.inspectionParams);
+                this.saveRiRecord().then(() => {
+                    this.parentscope[this.okfunction]();
                 });
             });
-        }
+        });
     }
 
     clickCancel() {
@@ -776,18 +774,6 @@ class RIInitiationController extends ReceivingInspectionController {
         let totalQty = 0;
         transactList.forEach(item => totalQty += item.qtySn);
         return totalQty;
-    }
-
-    isValidToInitiate() {
-        let isValid = true;
-        let lotQty = lodash.get(this, 'domain.currentSelectedRI.lotQty');
-        let transactList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
-        let totalQty = this.getTotalQtyOfTransactList(transactList);
-        if (totalQty < lotQty) {
-            this.messageDialogBoxService.show(this.getVariMessage("SUM_OF_QTY_CAN_NOT_BE_LESS_THAN_LOT_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK);
-            isValid = false;
-        }
-        return isValid;
     }
 }
 
