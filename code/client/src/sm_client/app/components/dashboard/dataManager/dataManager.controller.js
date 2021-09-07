@@ -1,4 +1,4 @@
-// LINT_TAG F8D1293BCC5105B768E39095D4169B162309C2D990F0F3428A631155DF72E931
+// LINT_TAG 1190D6E4A25B3F3366CC622D4423DB1288888F7E6E7E568F5672809B7F08E7F9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -101,10 +101,19 @@ class DataManagerController extends ComponentController {
             "IP":  "IP_RECORD",
             "NC":  "NONCONFORM",
             "RI":  "RI_RECORD",
-            "FME": "FME_RECORD"
+            "FME": "FME_RECORD",
+            "RSK": "RSK_RECORD"
         };
 
-        this.dataSourceForFreeForm = [ { "value": "AM_RECORD" }, { "value": "CORRECT" }, { "value": "IP_RECORD" }, { "value": "NONCONFORM" }, { "value": "RI_RECORD" }, { "value": "FME_RECORD" } ];
+        this.dataSourceForFreeForm = [
+            { "value": "AM_RECORD" },
+            { "value": "CORRECT" },
+            { "value": "IP_RECORD" },
+            { "value": "NONCONFORM" },
+            { "value": "RI_RECORD" },
+            { "value": "FME_RECORD" },
+            { "value": "RSK_RECORD" }
+        ];
 
         this.avaliableBusinessUnitList = this.getAllowedBusinessunits();
 

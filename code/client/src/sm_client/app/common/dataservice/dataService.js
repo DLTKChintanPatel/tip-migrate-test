@@ -1,4 +1,4 @@
-// LINT_TAG 8AD3B36B79046FEB5453B851F67AE396FC97666EDB039B5EEAF1B2BC62883855
+// LINT_TAG 17EA31ADB6150479D86C1EDD7F6AD4CD8D7239B4347C08C70FCC98D26B54103E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9982,6 +9982,18 @@ class DataService {
 
     deleteFmeSubscriptionRelation(params) {
         return this.doPut('subscription/deleteFmeSubscriptionRelation', params);
+    }
+
+    getRskSubscriptionList(params) {
+        return this.doPut('subscription/getRskSubscriptionList', params);
+    }
+
+    updateSaveRskSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveRskSubscriptionRelation', params);
+    }
+
+    deleteRskSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteRskSubscriptionRelation', params);
     }
 
     getFmeTaskPlanList(params) {

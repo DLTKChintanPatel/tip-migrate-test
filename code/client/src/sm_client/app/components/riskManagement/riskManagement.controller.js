@@ -1,4 +1,4 @@
-// LINT_TAG 333DA1118955CADFAB9CB6046A9B7598D05EBAA68E693115D81606440299D677
+// LINT_TAG D5D982EA0DBF5D4F433E415E8B1A869542189C1ED2F16F41C01AEE4B432CE945
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -12,7 +12,6 @@ import { openRskSubscriptionPrompt } from './rskSubscription/rskSubscription.con
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
-//import { openRskStatusPresentationModal } from "./rskTaskPlan/rskStatusPresentationModal/rskStatusPresentationModal.controller";
 
 class RiskManagementController extends ComponentController {
     constructor ( name, dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -1711,10 +1710,6 @@ class RiskManagementController extends ComponentController {
                 }
             } );
     }
-
-    // openPresentationModal() {
-    //     openRskStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
-    // }
 
     getRskReportTypeByBU() {
         var deferred = this.$q.defer();

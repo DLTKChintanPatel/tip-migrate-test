@@ -1,4 +1,4 @@
-// LINT_TAG AD5EB4DBE9DC2DCD6CEBA13B3B3C639ADA020BA224284CECF1D9F234AA0E98A6
+// LINT_TAG C5D365CE672BF2E77A69767C5BBEA0693E29AD824F6B99EA85F823EC3025A93F
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -393,8 +393,23 @@ class RskTaskPlanController extends RiskManagementController {
     }
 
     updateRiskRatio (row) {
+        let oldRiskRatio = row.riskRatio;
         row.riskRatio = this.calculateRiskRatio(row.severity, row.likelihood);
         row.riskImpact = this.getRiskImpactLabel(row.riskRatio);
+        if (oldRiskRatio != row.riskRatio && row.riskRatio > 0) {
+            let fmeType = this.domain.getFmeType();
+            if (fmeType && fmeType.usingCaTrace == 'T') {
+                if (row.riskRatio >= fmeType.riskPriorityExtrThres) {
+                    row.caRequired = fmeType.riskPriorityExtrCaReq;
+                } else if (row.riskRatio >= fmeType.riskPriorityHighThres && row.riskRatio < fmeType.riskPriorityExtrThres) {
+                    row.caRequired = fmeType.riskPriorityHighCaReq;
+                } else if (row.riskRatio >= fmeType.riskPriorityMedThres && row.riskRatio < fmeType.riskPriorityHighThres) {
+                    row.caRequired = fmeType.riskPriorityMedCaReq;
+                } else {
+                    row.caRequired = fmeType.riskPriorityLowCaReq;
+                }
+            }
+        }
     }
 
     updateReEvalRiskRatio (row) {
@@ -521,39 +536,6 @@ class RskTaskPlanController extends RiskManagementController {
                 (this.domain.getRskType() && this.domain.getRskType().usingCaTrace != 'T') ||
                 (this.domain.rskPwadmin && this.domain.rskPwadmin.allowCaDocumentCreation != 'T') ||
                 (this.rskRecord.rskStatus != 'WP'));
-    }
-
-    // RSK Task Plan Grid Section
-
-    updateRpn (row) {
-        let oldRpn = row.rpn;
-        if (row.severity && row.occurrence && row.detection) {
-            row.rpn = row.severity * row.occurrence * row.detection;
-        } else {
-            row.rpn = 0;
-        }
-        if (oldRpn != row.rpn && row.rpn > 0) {
-            let rskType = this.domain.getRskType();
-            if (rskType && rskType.usingCaTrace == 'T') {
-                if (row.rpn >= rskType.riskPriorityExtrThres) {
-                    row.caRequired = rskType.riskPriorityExtrCaReq;
-                } else if (row.rpn >= rskType.riskPriorityHighThres && row.rpn < rskType.riskPriorityExtrThres) {
-                    row.caRequired = rskType.riskPriorityHighCaReq;
-                } else if (row.rpn >= rskType.riskPriorityMedThres && row.rpn < rskType.riskPriorityHighThres) {
-                    row.caRequired = rskType.riskPriorityMedCaReq;
-                } else {
-                    row.caRequired = rskType.riskPriorityLowCaReq;
-                }
-            }
-        }
-    }
-
-    updateReEvalRpn(row) {
-        if (row.reEvalSeverity && row.reEvalOccurrence && row.reEvalDetection) {
-            row.reEvalRpn = row.reEvalSeverity * row.reEvalOccurrence * row.reEvalDetection;
-        } else {
-            row.reEvalRpn = 0;
-        }
     }
 
     clickDelete() {
