@@ -1,11 +1,11 @@
-// LINT_TAG 4F6D59A369524DEDA1644DA933D064C8E1F4A8EA073B60D7EC2167C58F0AD58D
+// LINT_TAG F019FC53C00C218DEB9E3130B275BA00A5CC1B5AE5E5BCDD3E8B4E57AA479A65
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -18,8 +18,8 @@ public class CmChangePriority extends DomainBase {
      @JsonProperty("RStatus")
      private String RStatus;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateRevised;
 
     public CmChangePriority() {

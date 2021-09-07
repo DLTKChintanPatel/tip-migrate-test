@@ -1,4 +1,4 @@
-// LINT_TAG 80DE8A9845CBB3735A8A8E928CC7055CB8EA64D2DC8F076DBB9CBB5C1A65DA76
+// LINT_TAG 300DB53D7888B97160DC2E24DBE2293DBD7976E428B6C7A429710A3AC7021C1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1458,7 +1458,7 @@ public class CommonCodeMaintService {
         if(changePriority != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CHANGE_PRIORITY");
         } else {
-            request.getChangePriorityRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getChangePriorityRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             request.getChangePriorityRecord().setRevisedBy(utilService.getCurrentLoginId());
             if (request.isIsNew()) {
                 request.getChangePriorityRecord().setRStatus("A");
