@@ -1,7 +1,8 @@
-// LINT_TAG 188963782FCD58D50B2B3A71D17347F03074EB2DD29EA3A041E0817933616EC6
+// LINT_TAG CD2777067CEFB39DED1683D78BCEFC281FE5329D57A10822AA05B520EAE4BB01
 'use strict';
 import $log from 'hlog';
 import apqVoidController from '../apqVoid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class apqVoidFormController extends apqVoidController {
     constructor(apqVoidFormService, dataService, $state, apqvoiddomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -46,7 +47,7 @@ class apqVoidFormController extends apqVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "apqnumber",
-                "helpdoc_key": "APQ_NUMBER"
+                "helpdoc_key":    "APQ_NUMBER"
             },
             {
                 "id":             "apqType",
@@ -60,7 +61,7 @@ class apqVoidFormController extends apqVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "apqType",
-                "helpdoc_key": "APQ_TYPE"
+                "helpdoc_key":    "APQ_TYPE"
             },
             {
                 "id":             "apqStatus",
@@ -74,7 +75,7 @@ class apqVoidFormController extends apqVoidController {
                 "dataSourceName": "query",
                 "maxlength":      3,
                 "bindValue":      "apqStatus",
-                "helpdoc_key": "APQ_STATUS"
+                "helpdoc_key":    "APQ_STATUS"
             },
             {
                 "id":             "apqPn",
@@ -88,7 +89,7 @@ class apqVoidFormController extends apqVoidController {
                 "dataSourceName": "query",
                 "maxlength":      50,
                 "bindValue":      "apqPn",
-                "helpdoc_key": "PART_NUMBER"
+                "helpdoc_key":    "PART_NUMBER"
             },
             {
                 "id":             "apqPo",
@@ -102,7 +103,7 @@ class apqVoidFormController extends apqVoidController {
                 "dataSourceName": "query",
                 "maxlength":      20,
                 "bindValue":      "apqPo",
-                "helpdoc_key": "PO_NUMBER"
+                "helpdoc_key":    "PO_NUMBER"
             },
             {
                 "id":             "apqSummary",
@@ -116,7 +117,7 @@ class apqVoidFormController extends apqVoidController {
                 "dataSourceName": "query",
                 "maxlength":      255,
                 "bindValue":      "apqSummary",
-                "helpdoc_key": "SUMMARY"
+                "helpdoc_key":    "SUMMARY"
             },
             {
                 "id":             "apqWhoResp",
@@ -130,7 +131,7 @@ class apqVoidFormController extends apqVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "apqWhoResp",
-                "helpdoc_key": "ASSIGNED_TO"
+                "helpdoc_key":    "ASSIGNED_TO"
             },
             {
                 "id":             "whoModified",
@@ -144,7 +145,7 @@ class apqVoidFormController extends apqVoidController {
                 "dataSourceName": "query",
                 "maxlength":      10,
                 "bindValue":      "whoModified",
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":             "dateModified",
@@ -157,7 +158,7 @@ class apqVoidFormController extends apqVoidController {
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
                 "bindValue":      "dateModified",
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":             "businessUnit",
@@ -171,7 +172,7 @@ class apqVoidFormController extends apqVoidController {
                 "dataSourceName": "query",
                 "maxlength":      3,
                 "bindValue":      "businessUnit",
-                "helpdoc_key": "BUSINESS_UNIT"
+                "helpdoc_key":    "BUSINESS_UNIT"
             }
         ];
     }
@@ -207,13 +208,17 @@ class apqVoidFormController extends apqVoidController {
     }
 
     voidCommentCancel() {
-        angular.element('#voidCommentModal').modal('hide');
-        this.query.voidComment = "";
+        cancelAttachmentBars([ this.commentsAttachSettings ]).then(() => {
+            angular.element('#voidCommentModal').modal('hide');
+            this.query.voidComment = "";
+        });
     }
 
     voidCommentOK() {
-        angular.element('#voidCommentModal').modal('hide');
-        this.doVoid();
+        saveAttachmentBars([ this.commentsAttachSettings ]).then(() => {
+            angular.element('#voidCommentModal').modal('hide');
+            this.doVoid();
+        });
     }
 
     removeCurrentRecord() {
