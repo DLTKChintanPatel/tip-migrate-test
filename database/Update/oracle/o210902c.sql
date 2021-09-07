@@ -42,39 +42,6 @@ BEGIN
                 NULL;
         END;
 		
-		BEGIN
-            INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES (1256, 'RESPONSIBLE_APPRO', 'FME_APPR_GROUP', 'text', 'FME_APPR.PRESP', 'F');
-        EXCEPTION
-            WHEN DUP_VAL_ON_INDEX THEN
-                NULL;
-        END;
-      
-        BEGIN
-            INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-            VALUES ('FME', 1256, 71, 'FME_APPR_GROUP', 'text');
-        EXCEPTION
-            WHEN DUP_VAL_ON_INDEX THEN
-                NULL;
-        END;
-		
-		BEGIN
-            INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES (1257, 'RESPONSIBLE_APPRO', 'RSK_APPR_GROUP', 'text', 'RSK_APPR.PRESP', 'F');
-        EXCEPTION
-            WHEN DUP_VAL_ON_INDEX THEN
-                NULL;
-        END;
-      
-        BEGIN
-            INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-            VALUES ('RSK', 1257, 69, 'RSK_APPR_GROUP', 'test');
-        EXCEPTION
-            WHEN DUP_VAL_ON_INDEX THEN
-                NULL;
-        END;
-		
-		
 	  	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
