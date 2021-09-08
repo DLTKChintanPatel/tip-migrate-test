@@ -4077,15 +4077,19 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return isNull(stepOrderFromMap) || isNull(stepOrderFromGHost) ? false : stepOrderFromMap.equals(stepOrderFromGHost); //NOPMD
     }
 
-    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session sessionOra = null;
         Session session = null;
         String interfaceTimZoneId = getInterfaceTimeZoneId(agentInfo);
         Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimZoneId);
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+
         try {
             sessionOra = sessionFactoryORA.openSession();
             session = sessionFactory.openSession();
@@ -4094,6 +4098,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             Boolean isHighest = false;
 
             for (GHostTrans record: gHostTrans) {
+                uniqueIdentifier = "Operation Record: Interface Transaction ID " + record.getTransId() + ", Work Order " + record.getQaOrderNumber() + " Step Order " + record.getStepOrder();
+
                 if (canSendToHost(record)) {
                     isHighest = getIsHighesStepOrder(hishestStepOrder.get(record.getQaOrderNumber()), record.getStepOrder().intValue());
                     Long interfaceTransId = insertIntoWipMoveTransInterface(agentInfo, sessionOra, record, logId, logs, isHighest);
@@ -4129,14 +4135,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             response = true;
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in operationOut: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceTipQaToOracleDAO.processAgentOperation Exception[2762] ", e);
+            logExceptionForAgent(e, "InterfaceTipQaToOracleDAO.processAgentOperation", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed operationOut");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the operationOut Agent");
+            completeAgentLogForAgent(agentRecordProcessCount, interfaceAgentLogDTO);
 
             if (session != null) {
                 session.close();

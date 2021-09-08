@@ -1,4 +1,4 @@
-// LINT_TAG 206753E03A3048BE71C19E2954267BD9EAB1223A8D97D874C4336D871E6D797D
+// LINT_TAG 8422C70638F17F2C1EEFE9C8FD1B2A5037A438203F9D1613C645D648F9CD4D3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
-import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import org.apache.logging.log4j.LogManager;
@@ -49,8 +48,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     }
 
     @Override
-    Boolean processAgentBom(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentBom(agentInfo, logId);
+    Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentBom(interfaceAgentLogDTO);
     }
 
     @Override
@@ -99,8 +98,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     }
 
     @Override
-    Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId, null);
+    Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentWorkOrder(interfaceAgentLogDTO, null);
     }
 
     @Override

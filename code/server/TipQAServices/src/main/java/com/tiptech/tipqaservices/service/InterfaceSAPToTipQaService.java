@@ -1,4 +1,4 @@
-// LINT_TAG 8C7D7EC9B1D0D5AC27172CF8DE7FD928F7B4384203D6ED01C6BA7166E6E3CD7E
+// LINT_TAG 749702DE90738654008DBAFD1D286F24C9DBFC8C0D0E0C60B83EEEFCA0378ED8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1601,9 +1601,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentBom(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.pushAgentLogDetail(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -1857,9 +1859,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
             if(isNullorEmpty(sapOptions.workOrderAllowablePlants)) {

@@ -1,4 +1,4 @@
-// LINT_TAG C4ECA0BA8561C2D35C67E9D004808AC8AAF10C17291E0DBC6BBE3C7D15F2C796
+// LINT_TAG 4F89F1E14D48BF11C255554CBECF709777599EC03FF9DFE4B0FDFB3A959C7861
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -221,8 +221,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
 
     @Override
-    public Boolean processAgentBom(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
 
         Date lastRan;
@@ -232,7 +231,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         DeltekToQAOptions agentOptions;
         GHostTableDates hostDate;
 
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
 
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
@@ -353,13 +354,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQAService.processAgentBom Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQAService.processAgentBom Exception ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processAgentBom", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("Bom", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -603,8 +600,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception{
-        return this.processAgentWorkOrder(agentInfo, logId, null);
+    public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
+        return this.processAgentWorkOrder(interfaceAgentLogDTO, null);
     }
 
     private void populateWorkOrderFromView(StgWorkOrder stgWorkOrder, Object[] queryResult, String businessUnit) {
@@ -628,10 +625,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWorkOrder.setMrpRouteRev(stgWorkOrder.getPartRevision());
     }
 
-    public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
+    public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
             throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
@@ -683,19 +682,15 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
 
-                        processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder, logs);
-                        processSubAgentWoSNAssign(agentInfo, logId, snSetup, stgWorkOrder, orgIds, logs);
+                        processSubAgentWoAsLotCode(snSetup, stgWorkOrder, interfaceAgentLogDTO);
+                        processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
 
                         if (!isNull(hostRecordDate) && canUpdateCurrentDate(hostRecordDate, currentDate)) {
                             currentDate = hostRecordDate;
                         }
                     }
                 } catch (Exception ex) {
-                    ex.printStackTrace();
-                    String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceDeltekToTipQAService.processAgentWorkOrder Exception: " + ex.getMessage(), logs, stackTrace);
-                    logger.error("InterfaceDeltekToTipQAService.processAgentWorkOrder Exception: ", ex);
+                    logExceptionForAgent(ex, "InterfaceDeltekToTipQAService.processAgentWorkOrder", interfaceAgentLogDTO);
                 }  finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
 
@@ -703,32 +698,28 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                 // WO Pick List
                 if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList && isNull(subAgentWorkOrder)) {
-                    response = processSubAgentWoPicklist(agentInfo, logId, logs);
+                    response = processSubAgentWoPicklist(interfaceAgentLogDTO);
                 }
 
                 // process Operations SubAgent
                 if(isNull(subAgentWorkOrder)) {
-                    processSubAgentOperations(agentInfo, logId, logs);
+                    processSubAgentOperations(interfaceAgentLogDTO);
                 }
 
                 // WO Routing // this is WOOperation Subagent
                 if(isNull(subAgentWorkOrder)) {
-                    processSubAgentWoRouting(agentInfo, logId, logs);
+                    processSubAgentWoRouting(interfaceAgentLogDTO);
                 }
 
                 /*Work Order BOM*/
                 if(isNull(subAgentWorkOrder)) {
-                    processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
+                    processAgentWorkOrderBom(interfaceAgentLogDTO);
                 }
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQAService.processAgentWorkOrder Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQAService.processAgentWorkOrder Exception: ", ex);
+            logExceptionForAgent(ex, "InterfaceDeltekToTipQAService.processAgentWorkOrder", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
+            completeAgentLogForAgent("Work Order", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -755,8 +746,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, DeltekToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
+    private Boolean processAgentWorkOrderBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM Upper", logs);
             String mainViewName = "TIPQA_WOBOM_UPPER_V";
@@ -918,8 +914,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         intSnTransTmp.setrStatus("A");
     }
 
-    public Boolean processSubAgentWoSNAssign(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder,
-                                             String[] orgIds, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processSubAgentWoSNAssign(SnSetup snSetup, StgWorkOrder workOrder, String[] orgIds, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
 
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
@@ -940,9 +939,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQAService.processSubAgentWoSNAssign Exception: " + e.getMessage(), logs, stackTrace);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentWoSNAssign", interfaceAgentLogDTO);
         } finally {
             session.close();
         }
@@ -1205,8 +1202,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgWoPickList.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[16]));
     }
 
-    public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processSubAgentWoPicklist(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
 
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
@@ -1264,10 +1264,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processSubagentWoPickList: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processSubagentWoPickList: ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processSubagentWoPickList", interfaceAgentLogDTO);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
         }
@@ -1291,8 +1288,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         intSnTransTmp.setAttachmentGrp(0L);
     }
 
-    public Boolean processSubAgentWoAsLotCode(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processSubAgentWoAsLotCode(SnSetup snSetup, StgWorkOrder workOrder, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order as LotCode", logs);
 
@@ -1317,10 +1317,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, true, logId, agentInfo);
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQAService.processSubAgentWoAsLotCode Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQAService.processSubAgentWoAsLotCode Exception: ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentWoAsLotCode", interfaceAgentLogDTO);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order as LotCode", logs);
         }
@@ -1370,8 +1367,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return  response;
     }
 
-    public boolean processSubAgentWoRouting(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+    public boolean processSubAgentWoRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
             Date lastRan = null;
@@ -1394,6 +1395,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "WO Routing subagent Error: " + mainViewName + " not found");
+
                         return false;
                     }
                     if(!operationStepViewPresent) {
@@ -1443,10 +1445,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processSubagentWoRouting Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processSubagentWoRouting Exception: ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processSubagentWoRouting", interfaceAgentLogDTO);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Wo Routing", logs);
         }
@@ -2435,9 +2434,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Operation", logs);
             DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
@@ -2493,13 +2495,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQAService.processAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQAService.processAgentOperation Exception ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processAgentOperation", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("Operation", interfaceAgentLogDTO);
         }
         return response;
     }

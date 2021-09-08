@@ -1,4 +1,4 @@
-// LINT_TAG A720E3A88EB22CAF7823723904BE29ED8BAF0E65E3EB09FFEAA8679528B29232
+// LINT_TAG BF80616BA5D1F4F56A2C5DF73215B5B547F17E27086B9E046207A15F6BDC91D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -457,7 +457,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                     response = processAgentReceiverOut(interfaceAgentLogDTO);
                     break;
                 case BOM:
-                    response = processAgentBom(agentInfo, logId);
+                    response = processAgentBom(interfaceAgentLogDTO);
                     break;
                 case COMMODITY:
                     response = processAgentCommodity(interfaceAgentLogDTO);
@@ -490,13 +490,13 @@ public class InterfaceERPService extends BaseBackgroundService {
                     response = processAgentVendor(interfaceAgentLogDTO);
                     break;
                 case WORK_ORDER:
-                    response = processAgentWorkOrder(agentInfo, logId);
+                    response = processAgentWorkOrder(interfaceAgentLogDTO);
                     break;
                 case DEPARTMENT:
                     response = processAgentDepartment(interfaceAgentLogDTO);
                     break;
 		        case OPERATION:
-                    response = processAgentOperation(agentInfo, logId);
+                    response = processAgentOperation(interfaceAgentLogDTO);
                     break;
                 case WORK_CENTER:
                     response = processAgentWorkCenter(interfaceAgentLogDTO);
@@ -600,7 +600,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentBom(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
@@ -644,7 +644,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
@@ -652,7 +652,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 

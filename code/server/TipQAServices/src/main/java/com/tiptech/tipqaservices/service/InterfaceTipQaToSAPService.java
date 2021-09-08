@@ -1,4 +1,4 @@
-// LINT_TAG 5ED49389BF8CD787B57D9B69B78C175FE674941DE8F37BB42F9A56DA8E434AD1
+// LINT_TAG 29BCE08983BF41C0CFDFAF69AE738462F843D7337EBCF97302BE09C7741CD363
 package com.tiptech.tipqaservices.service;
 
 
@@ -240,8 +240,10 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     }
 
     @Override
-    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+    public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started OperationOut Agent");
 
