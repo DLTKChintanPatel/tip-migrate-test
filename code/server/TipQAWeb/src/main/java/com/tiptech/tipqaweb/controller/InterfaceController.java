@@ -1,4 +1,4 @@
-// LINT_TAG 85992734A4370ADC6DCC7D7F6CBC1E797A7E647521E5E3F276DBB1D485185E0A
+// LINT_TAG 831805F7674D68FE242C39BEEDE89ACBB7025C579E9684AD5BD240BCDCF3756E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -487,7 +487,7 @@ public class InterfaceController {
                     processHandlerService = interfaceReportsService;
                 } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue())) {
-                    processHandlerService = interfaceToTipQaService; //
+                    processHandlerService = interfaceToTipQaService;
                 } else if(request.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
                     processHandlerService = interfaceSAPToTipQaService;
