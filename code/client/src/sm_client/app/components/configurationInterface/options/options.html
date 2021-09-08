@@ -740,14 +740,16 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ACTIVE_DIRECTORY_AGENT_MAPPING}}">{{vm.vari[0].ACTIVE_DIRECTORY_AGENT_MAPPING}}</legend>
                         <div class="row">
-                            <tipgrid
-                                gridcontainer="vm.activeDirectoryAgentDBMappingGridContainer"
-                                gridconfig="vm.activeDirectoryAgentDBMappingGridConfig"
-                                results="vm.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel"
-                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.activeDirectoryAgentDBMappingGridContainer]"
-                                lang="vm.vari[0]"
-                                pagescope="vm">
-                            </tipgrid>
+                            <div class = "col-sm-12">
+                                <tipgrid
+                                    gridcontainer="vm.activeDirectoryAgentDBMappingGridContainer"
+                                    gridconfig="vm.activeDirectoryAgentDBMappingGridConfig"
+                                    results="vm.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.activeDirectoryAgentDBMappingGridContainer]"
+                                    lang="vm.vari[0]"
+                                    pagescope="vm">
+                                </tipgrid>
+                            </div>
                         </div>
                     </fieldset>    
                 </div>

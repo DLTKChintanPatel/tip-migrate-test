@@ -1,4 +1,4 @@
-// LINT_TAG 97F71E95DEA11DD2DEBC12C62DA8A2651C7B157F2FD8128F08FFA273688FCDAF
+// LINT_TAG BB8519B8A35AE4D022C11E10580A092C0CD518800E7E196093763BCACA95E912
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -240,7 +240,9 @@ class optionsController extends configurationInterface {
                         this.mutateCurrentBuRecord.sendOnlyCompletedReceiver = 'T';
                     }
                     this.formatPropertiesForUI();
-                    this.getActiveDirectoryAttributesList();
+                    if (this.queryData.mrpType == 'TIPQA' && this.queryData.agentType == 'Personnel') {
+                        this.getActiveDirectoryAttributesList();
+                    }
                 }
             });
     }
@@ -426,7 +428,18 @@ class optionsController extends configurationInterface {
         gridConfig.onRowUpdated = (e) => {
             self.domain.recordEdited = true;
         };
+        gridConfig.onCellClick = (e) => {
+            self.changeSelectedRow(e.data);
+        };
         return gridConfig;
+    }
+
+    changeSelectedRow(currentSelectedRecord) {
+        if (!currentSelectedRecord) {
+            return;
+        }
+        let dataGrid = getGridInstance(this.activeDirectoryAgentDBMappingGridContainer);
+        dataGrid.selectRows(currentSelectedRecord, false);
     }
 
     populateActiveDirectoryDatabaseMapping() {
@@ -436,7 +449,6 @@ class optionsController extends configurationInterface {
             "activeDirectoryAndDatabaseFieldMapList": this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel
         };
         this.optionsService.getStgTableColumnsAndActiveDirMapping(params).then((data) => {
-            this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = data.data.activeDirectoryAndDatabaseFieldMapList;
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -465,10 +477,7 @@ class optionsController extends configurationInterface {
         };
 
         this.optionsService.getActiveDirectoryAttributesList(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = this.getVariMessage(data.data.message);
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
+            if (!data.data.message) {
                 this.activeDirectoryAttributesList = data.data.activeDirectoryAttributesList;
             }
         });
