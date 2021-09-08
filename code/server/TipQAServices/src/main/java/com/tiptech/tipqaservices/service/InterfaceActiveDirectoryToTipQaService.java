@@ -1,4 +1,4 @@
-// LINT_TAG 23AABEA0D56E46E09791CF89C31F54F96749C3F99D9F8B3FF3D530FB2F712707
+// LINT_TAG 9E1A2625A34478A4A3B4F38E4981437C1AB465CE338CC32C5CDBDD249E8F8CC3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -52,28 +53,39 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
 
     private static final String separatorOfSecurityGroup = ",";
 
-    boolean integrateActiveDirectoryIntoPersonnelAgent(AgentInfoDTO agentInfo, long logId) throws Exception {
-        boolean response = true;
+    void integrateActiveDirectoryIntoPersonnelAgent(AgentInfoDTO agentInfo, long logId) throws Exception {
         InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
         try {
             HostToQAOptions hostToQAOptions = agentInfo.getInterfaceOptions().hostToQAOptions;
-            Map<String, String> activeDirToStgTableMap = getActiveDirToStgTableMap(hostToQAOptions.activeDirDatabaseFieldMapForPersonnel);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Integrating Active Directory into Personnel Agent");
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PERSONNEL_ACTIVE_DIRECTORY");
             Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
             Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            String emptyConfigurationFieldsString = getActiveDirEmptyConfigFieldList(hostToQAOptions.activeDirectoryConfigurationObj);
+            if(!isNullorEmpty(emptyConfigurationFieldsString)) {
+                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Unable to create LDAP Connection. Please provide correction connection input for " + emptyConfigurationFieldsString + " fields");
+                return;
+            }
             LdapTemplate activeDirectoryContext = createActiveDirectoryContext(hostToQAOptions.activeDirectoryConfigurationObj, logDTO);
             if(isNull(activeDirectoryContext)) {
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Unable to create LDAP Connection.");
-                return false;
+                        "Error! Unable to create LDAP Connection.");
+                return;
             }
+            BaseDTO connectToAddStatus = interfaceService.connectToActiveDirectory(hostToQAOptions.activeDirectoryConfigurationObj, null);
+            if(!"Connection Success!".equals(connectToAddStatus.getMessage())) {
+                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Error! Unable to Active Directory. Please provide proper Connection.");
+                return;
+            }
+            Map<String, String> activeDirToStgTableMap = getActiveDirToStgTableMap(hostToQAOptions.activeDirDatabaseFieldMapForPersonnel);
             String unMappedColumns = listOfFieldsNeedsToBeMapped(activeDirToStgTableMap);
-            if(isNullorEmpty(unMappedColumns)) {
+            if(!isNullorEmpty(unMappedColumns)) {
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Unable to continue Integration Active Directory. Please add proper Active Directory mapping for " + unMappedColumns +".");
-                return false;
+                return;
             }
             try {
                 currentDate = populateStgPersonnel(activeDirectoryContext, activeDirToStgTableMap, agentInfo, logId, hostLastImportDate, logDTO, lastRan);
@@ -81,16 +93,33 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
         } catch (Exception ex) {
-            response = false;
             logExceptionForAgent(ex, "InterfaceActiveDirectoryToTipQaService.integrateActiveDirectoryIntoPersonnelAgent", logDTO);
         } finally {
-            completeAgentLogForAgent("Integration of Active Directory into Personnel Agent is ", logDTO);
+            completeAgentLogForAgent("Integration of Active Directory into Personnel Agent.", logDTO);
         }
-        return response;
+        return;
+    }
+
+    private String getActiveDirEmptyConfigFieldList(ActiveDirectoryConfigurationObj adConnectionObject) {
+        List<String> emptyActiveDirConnectionFields = new ArrayList<>();
+        if(isNullorEmpty(adConnectionObject.activeDirectoryHostUrl)) {
+            emptyActiveDirConnectionFields.add("Host Url");
+        }
+        if(isNullorEmpty(adConnectionObject.activeDirectoryUserContext)) {
+            emptyActiveDirConnectionFields.add("User Context");
+        }
+        if(isNullorEmpty(adConnectionObject.activeDirectoryUserDn)) {
+            emptyActiveDirConnectionFields.add("User Dn");
+        }
+        if(isNullorEmpty(adConnectionObject.activeDirectoryUserPassword)) {
+            emptyActiveDirConnectionFields.add("User Password");
+        }
+
+        return emptyActiveDirConnectionFields.size() > 0 ? emptyActiveDirConnectionFields.stream().collect(Collectors.joining(",")) : "";
     }
 
     private String listOfFieldsNeedsToBeMapped(Map<String, String> activeDirToStgTableMap) {
-        List<String> columnsMustHaveActiveDirAttr = getListOfPriorityFieldsThatNeedsToHaveADAttr();
+         List<String> columnsMustHaveActiveDirAttr = getListOfPriorityFieldsThatNeedsToHaveADAttr();
         List<String> columnsDoesNotHaveActiveDirAttr = new ArrayList<>();
         for(String column: columnsMustHaveActiveDirAttr) {
             if(!activeDirToStgTableMap.containsKey(column) || activeDirToStgTableMap.get(column) == null) {
@@ -103,7 +132,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     private List <String> getListOfPriorityFieldsThatNeedsToHaveADAttr() {
         List <String> listOfColumnsName = new ArrayList<>();
         listOfColumnsName.add("PERSONNEL_ID");
-        listOfColumnsName.add("LOGIN_ID");
+        listOfColumnsName.add("LOGINID");
         return listOfColumnsName;
     }
 
@@ -171,7 +200,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
                                                     securityGrpNameAndDnMap, hostLastImportDate);
 
         for(StgPersonnel stgPersonnel: stgPersonnelList) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Personnel : " + stgPersonnel.getLoginid());
+            agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Personnel : " + stgPersonnel.getPersonnelId() + " Login Id : " + stgPersonnel.getLoginidAlias());
             stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
             Date hostRecordDate = stgPersonnel.getHostLastModifiedDate();
             if (hostRecordDate != null) {
@@ -300,16 +329,16 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         NamingEnumeration<? extends Attribute> all = userInfo.getAll();
         while(all.hasMoreElements()) {
             Attribute attr = all.next();
-            for(int i=0; i<attr.size();i++) {
+            for(int iterator=0; iterator<attr.size();iterator++) {
                 if(attr.getID().equals("memberOf")) {
-                    groups.add(attr.get(i).toString());
+                    groups.add(attr.get(iterator).toString());
                 }
             }
         }
         return groups;
     }
 
-    public Map<String,String> getSecurityGrpNameAndDnMap(LdapTemplate activeDirectoryContext) throws Exception{
+    public Map<String, String> getSecurityGrpNameAndDnMap(LdapTemplate activeDirectoryContext) throws Exception {
         Map<String, String> securityGrpNameAndDnMap = new HashMap<>();
         List<Attributes> groupNameAndDnList = activeDirectoryContext.search(
                 query()

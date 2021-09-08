@@ -10980,6 +10980,6 @@ USER_CONTEXT = User Context
 USER_DN = User DN(Distinguished Name)
 USER_SCHEMA_DN = User Schema DN(Distinguished Name)
 ACTIVE_DIRECTORY_CONFIGURATION = Active Directory Configuration
-ACTIVE_DIRECTORY_AGENT_MAPPING = Active Directory and Agent Database field Mapping.
+ACTIVE_DIRECTORY_AGENT_MAPPING = Active Directory and Agent Database field Mapping
 DATABASE_FIELD = Database Field
 ACTIVE_DIRECTORY_FIELD = Active Directory Field

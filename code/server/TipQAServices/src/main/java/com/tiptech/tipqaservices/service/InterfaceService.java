@@ -1,4 +1,4 @@
-// LINT_TAG 468A890F8DC6153C758110C098A1BCE86F5205A8DDF639F566B2CB117FDC5B28
+// LINT_TAG 6B46F3D4716E9FC8E13DAB4EC1AE514BA2E9A2DDF73AD77ACE5A640683CF8CB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3174,7 +3174,11 @@ public class InterfaceService {
     }
 
     public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration) throws Throwable {
-        LdapTemplate tmpl = null;
+        return createActiveDirectoryContext(configuration, -1);
+    }
+
+    public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration, int limitOfRecord) throws Throwable {
+        LdapTemplate ldapConnectionTemplate = null;
 
         LdapContextSource ctxSrc = new LdapContextSource();
         ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
@@ -3184,10 +3188,13 @@ public class InterfaceService {
         ctxSrc.setReferral("follow");
         ctxSrc.afterPropertiesSet();
 
-        tmpl = new LdapTemplate(ctxSrc);
-        tmpl.setIgnorePartialResultException(true);
+        ldapConnectionTemplate = new LdapTemplate(ctxSrc);
+        if(limitOfRecord != -1) {
+            ldapConnectionTemplate.setDefaultCountLimit(limitOfRecord);
+        }
+        ldapConnectionTemplate.setIgnorePartialResultException(true);
 
-        return tmpl;
+        return ldapConnectionTemplate;
     }
 
     public ActiveDirectoryStgTableMapRespDTO getActiveDirectoryAttributesList(ActiveDirectoryConfigurationObj configuration) throws Throwable {
@@ -3228,20 +3235,14 @@ public class InterfaceService {
                         .base(userSchemaBase)
                         .where("objectclass").isPresent()
                 ,
-                new AttributesMapper<Attributes>() {
-                    public Attributes mapFromAttributes(Attributes attrs)
-                            throws org.springframework.ldap.NamingException {
-                        return attrs;
-                    }
-                });
-
+                (AttributesMapper<Attributes>) attrs -> attrs);
 
         for(Attributes a: activeDirAttrListObject) {
             NamingEnumeration<? extends Attribute> all = a.getAll();
             while(all.hasMoreElements()) {
                 Attribute attr = all.next();
-                for(int i=0; i<attr.size();i++) {
-                    String attribute = attr.get(i).toString();
+                for(int iterator=0; iterator<attr.size();iterator++) {
+                    String attribute = attr.get(iterator).toString();
                     if(!activeDirectoryAttributes.contains(attribute)) {
                         activeDirectoryAttributes.add(attribute);
                     }
@@ -3253,25 +3254,21 @@ public class InterfaceService {
         return activeDirectoryAttributes;
     }
 
-    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) throws Throwable {
+    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) throws Exception {
         BaseDTO response = new BaseDTO();
-        if(activeDirContext == null) {
-            activeDirContext = createActiveDirectoryContext(configuration);
-        }
         try {
+            if(activeDirContext == null) {
+                activeDirContext = createActiveDirectoryContext(configuration, 1);
+            }
            activeDirContext.search(
                     query()
-                            .attributes("sn")
+                            .base("cn=users")
+                            .attributes("cn")
                             .where("objectclass").isPresent(),
-                    new AttributesMapper<Attributes>() {
-                        public Attributes mapFromAttributes(Attributes attrs)
-                                throws org.springframework.ldap.NamingException {
-                            return attrs;
-                        }
-                    });
+                   (AttributesMapper<Attributes>) attrs -> attrs);
             response.setMessage("Connection Success!");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        } catch (Exception ex) {
+        } catch (Throwable ex) {
             logger.error(ex.getMessage(), ex);
             response.setMessage(ex.getMessage());
         }
