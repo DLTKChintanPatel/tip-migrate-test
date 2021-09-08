@@ -1,4 +1,4 @@
-// LINT_TAG DC704B4416BFB92B7D2F3F8322539560CF47874D72F0DCD72952F52FC67830F8
+// LINT_TAG A7FD866E059C50C14FA2F2630D2F9FBAF5A80ED2EFC50D40C5104AF242E3D1A2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5046,7 +5046,7 @@ public class ReceivingInspectionService {
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
 
-        if(!"N".equals(riSetup.getInvokeTraceControl()) && !req.isSerialOnly() && (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
+        if(!"N".equals(riSetup.getInvokeTraceControl()) && (!req.isSerialOnly() || req.isDoValidation()) && (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
 
             GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
