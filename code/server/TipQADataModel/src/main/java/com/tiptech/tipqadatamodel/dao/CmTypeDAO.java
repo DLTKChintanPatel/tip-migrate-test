@@ -41,6 +41,17 @@ public class CmTypeDAO extends BaseDAO {
         return queryList(CmTypeHist.class, conditions, orders);
     }
 
+    public CmTypeHist getCmTypeHistByRevision(String type, long revision, List<String> businessUnitList) {
+        return getCmTypeHistByRevision(sessionFactory.getCurrentSession(), type, revision, businessUnitList);
+    }
+    public CmTypeHist getCmTypeHistByRevision(Session session, String type, long revision, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", revision));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(session, CmTypeHist.class, conditions);
+    }
+
     public CmTypeHist getCmTypeHistByMaxTypeRev(String type, List<String> businessUnitList) {
         List<CmTypeHist> cmTypeHistList = getCmTypeHistList(type, businessUnitList);
         if (!Objects.isNull(cmTypeHistList) && !cmTypeHistList.isEmpty()) {

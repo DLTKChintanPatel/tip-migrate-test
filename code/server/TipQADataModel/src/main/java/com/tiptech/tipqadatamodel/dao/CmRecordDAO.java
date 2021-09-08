@@ -28,13 +28,23 @@ import static java.util.Objects.isNull;
 public class CmRecordDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(CmRecordDAO.class);
 
-    public Boolean saveOrUpdate(CmRecord cmRecord) {
+    public CmRecord getCmRecordByCmsn(long cmsn, String businessUnit) {
+        return getCmRecordByCmsn(sessionFactory.getCurrentSession(), cmsn, businessUnit);
+    }
+    public CmRecord getCmRecordByCmsn(Session session, long cmsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, CmRecord.class, conditions);
+    }
+
+    public Boolean saveOrUpdate(Session session, CmRecord cmRecord) {
         List<Object> objectsToBeSaved = new ArrayList<>();
         objectsToBeSaved.add(cmRecord);
         CmRecordHist cmRecordHist = new CmRecordHist();
         PropertyHelper.copyProperties(cmRecord, cmRecordHist);
         objectsToBeSaved.add(cmRecordHist);
-        return saveOrUpdateObjects(objectsToBeSaved);
+        return session == null ? saveOrUpdateObjects(objectsToBeSaved): saveOrUpdateObjects(session, objectsToBeSaved);
     }
 
     public List<CmListResultDTO> getCmList(List<String> suppliers, String customer, String businessUnit,

@@ -154,6 +154,13 @@ public class BaseDAO {
         return success;
     }
 
+    public Boolean saveOrUpdateObjects(Session session, List<?> objects){
+        for (Object object: objects) {
+            session.saveOrUpdate(object);
+        }
+        return true;
+    }
+
     public Boolean saveOrUpdateObjects(List<? extends Object> objects){
         Transaction tx = null;
         Boolean isSuccess = false;
