@@ -1,4 +1,4 @@
-// LINT_TAG 86B4A504FBE083C3DEE98D9B7D5EFEAF2E8EE56EF621772801B3ADAD6711D3E7
+// LINT_TAG A6098CD17F28447E2FFD08067C589A7B37216779B5F6CA8C105F531EEF0F0BF3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10509,6 +10509,18 @@ class DataService {
 
     updateSaveRskTypePotentialAreasOfImpactRecord(params) {
         return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.doPut('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.doPut('interface/testActiveDirectoryConnection', params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.doPut('interface/getActiveDirectoryAttributesList', params);
     }
 
     static factory($q, $http, restService) {

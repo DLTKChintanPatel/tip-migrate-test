@@ -1,4 +1,4 @@
-// LINT_TAG 9F28561A858BF9250C70EA27741C254D8217B41AF6CD338DFC40FF0D6EB25482
+// LINT_TAG D63587B2508AB0BF61A6983A7400D611DB576969A139CD5C1A1B0D6D6AEE4DA5
 'use strict';
 
 class Enums {
@@ -1807,6 +1807,10 @@ class Enums {
         //RSK Potential Areas Of Impact
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer';
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName';
+
+        // Personnel Agent Active directory and Database Mapping grid
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer';
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName';
 
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
