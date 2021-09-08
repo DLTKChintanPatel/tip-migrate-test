@@ -1,4 +1,4 @@
-// LINT_TAG 4BB928C6842602661BB3980721858F80FC0DD71D325ED1ECBA1016B5B140C16E
+// LINT_TAG 3C59FC2DA263B47262198635BEF602FD48F894952474EC1077B5EE439BE78038
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -10,6 +10,8 @@ import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import org.apache.commons.lang.StringUtils;
@@ -48,6 +50,21 @@ public class ChangeManagementController {
             response = new CmListResponseDTO();
             String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
             response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmActionHistoryList", method = RequestMethod.PUT)
+    public CmActionHistoryListResponseDTO getApqActionHistoryList(@RequestBody CmActionHistoryListRequestDTO request) {
+        CmActionHistoryListResponseDTO response = new CmActionHistoryListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getCmActionHistoryList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

@@ -1,6 +1,7 @@
-// LINT_TAG 5A1896E8822359BAFA279601824A002E615109568CBA411BAB808CE97B28DD20
+// LINT_TAG AA1B5248111C785EEE3B2DA9667CB60994D7CD96B5E1E324E68E88E79353B4D3
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
@@ -248,5 +249,14 @@ public class CmRecordDAO extends BaseDAO{
             }
         }
         return response;
+    }
+
+    public List<CmAging> getCmActionHistoryList(long cmsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
+        return queryList(CmAging.class, conditions, orders);
     }
 }

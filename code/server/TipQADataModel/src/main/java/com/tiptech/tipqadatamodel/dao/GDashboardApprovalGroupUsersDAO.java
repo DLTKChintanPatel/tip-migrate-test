@@ -1,4 +1,4 @@
-// LINT_TAG C0AFC6F8A88FAA3E16DF71156FF5400207CD7DB77E57D9835CA59BE52D103E66
+// LINT_TAG 399745783413C2F1B3B7164AE7AA25355B62667192F827E0EBF8D3B66020366F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -92,7 +92,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("SELECT NONCONFORM.BUSINESS_UNIT, NC_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
         sql.append("FROM NONCONFORM \n");
         sql.append("INNER JOIN NC_TASK_PLAN ON NONCONFORM.NCSN = NC_TASK_PLAN.NCSN AND NONCONFORM.BUSINESS_UNIT = NC_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE NC_TASK_PLAN.ASSIGN_TO IN ( :logs ) \n");
+        sql.append("WHERE NC_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs ) \n");
         sql.append("AND (NC_TASK_PLAN.TASK_COMPLETE = 'F') \n");
 
         sql.append("AND (NONCONFORM.BUSINESS_UNIT = (:bu)) \n");
@@ -123,7 +127,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append("SELECT N.BUSINESS_UNIT, APPR.PRESP, COUNT(1) AS TOTCNT \n");
             sql.append("FROM CORRECT N \n");
             sql.append("INNER JOIN CA_APPR APPR ON APPR.CASN = N.CASN AND APPR.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
-            sql.append("WHERE APPR.PRESP IN ( :approvers ) \n");
+            sql.append("WHERE APPR.PRESP ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :approvers ) \n");
             sql.append("AND N.CA_TYPE IN ( :typeList ) \n");
 
             sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
@@ -194,7 +202,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("SELECT CORRECT.BUSINESS_UNIT, CA_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
         sql.append("FROM CORRECT \n");
         sql.append("INNER JOIN CA_TASK_PLAN ON CORRECT.CASN = CA_TASK_PLAN.CASN AND CORRECT.BUSINESS_UNIT = CA_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE CA_TASK_PLAN.ASSIGN_TO IN ( :logs ) \n");
+        sql.append("WHERE CA_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs ) \n");
         sql.append("AND (CA_TASK_PLAN.VERIFIED_BY IS NULL OR CA_TASK_PLAN.VERIFIED_BY = '') \n");
 
         sql.append("AND CORRECT.BUSINESS_UNIT = ( :bu ) \n"); //CORRECT / CA Task Plan
@@ -223,7 +235,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("SELECT DM_DOCUMENT.BUSINESS_UNIT, G_TASK_PLAN.ASSIGN_TO, COUNT(1) AS TOTCNT \n");
         sql.append("FROM DM_DOCUMENT \n");
         sql.append("INNER JOIN G_TASK_PLAN ON DM_DOCUMENT.DMSN = G_TASK_PLAN.SN AND DM_DOCUMENT.BUSINESS_UNIT = G_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE G_TASK_PLAN.ASSIGN_TO IN ( :assignToList ) \n");
+        sql.append("WHERE G_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :assignToList ) \n");
         sql.append("AND (G_TASK_PLAN.VERIFIED_BY IS NULL OR G_TASK_PLAN.VERIFIED_BY = '') \n");
         sql.append("AND DM_DOCUMENT.BUSINESS_UNIT = ( :bu ) \n");
 
@@ -255,7 +271,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append(" N.CH_TYPE IN ( :typeList ) \n");
 
             if (approvers != null && !approvers.isEmpty()) {
-                sql.append(" AND APPR.PRESP IN ( :approvers ) \n");
+                sql.append(" AND APPR.PRESP ");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+                }
+                sql.append(" IN ( :approvers ) \n");
             }
             sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
 
@@ -329,7 +349,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
 
             sql.append("SELECT BUSINESS_UNIT, ASSIGNED_TO, COUNT(1) AS TOTCNT \n");
             sql.append("FROM AM_RECORD \n");
-            sql.append("WHERE ASSIGNED_TO IN ( :logs ) \n");
+            sql.append("WHERE ASSIGNED_TO ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sql.append(" IN ( :logs ) \n");
 
             sql.append("AND (BUSINESS_UNIT = (:bu)) \n");
 
@@ -441,7 +465,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT \n");
         sql.append("WHERE RI_CRITERIA.CRIT_STATUS = 'W' \n");
         sql.append("AND RI_CRITERIA.R_STATUS = 'A' \n");
-        sql.append("AND AC_ID_SECGRP_REL.LOGINID IN ( :logs )  \n");
+        sql.append("AND AC_ID_SECGRP_REL.LOGINID ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs )  \n");
 
         sql.append("AND RI_CRITERIA.BUSINESS_UNIT = (:bu) \n");
 
@@ -473,7 +501,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("INNER JOIN AC_ID_SECGRP_REL ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
         sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT \n");
         sql.append("WHERE RI_COMM_CRIT.CRIT_STATUS = 'W' \n");
-        sql.append("AND AC_ID_SECGRP_REL.LOGINID IN ( :logs )  \n");
+        sql.append("AND AC_ID_SECGRP_REL.LOGINID ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs )  \n");
 
         sql.append("AND RI_COMM_CRIT.BUSINESS_UNIT = (:bu) \n");
 
@@ -505,8 +537,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("INNER JOIN AC_ID_SECGRP_REL ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
         sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = IP_CRITERIA.BUSINESS_UNIT \n");
         sql.append("WHERE IP_CRITERIA.CRIT_STATUS = 'W' \n");
-        sql.append("AND AC_ID_SECGRP_REL.LOGINID IN ( :logs )  \n");
-
+        sql.append("AND AC_ID_SECGRP_REL.LOGINID ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs )  \n");
         sql.append("AND  IP_CRITERIA.BUSINESS_UNIT = (:bu) \n");
 
         sql.append("GROUP BY IP_CRITERIA.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID \n");
@@ -537,8 +572,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("INNER JOIN AC_ID_SECGRP_REL ON AC_ID_SECGRP_REL.SECURITY_GROUP = G_SEC_TO_APPR_GRP.SECURITY_GROUP AND \n");
         sql.append("      AC_ID_SECGRP_REL.BUSINESS_UNIT = IP_COMM_CRIT.BUSINESS_UNIT \n");
         sql.append("WHERE IP_COMM_CRIT.CRIT_STATUS = 'W' \n");
-        sql.append("AND AC_ID_SECGRP_REL.LOGINID IN ( :logs )  \n");
-
+        sql.append("AND AC_ID_SECGRP_REL.LOGINID ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs )  \n");
         sql.append("AND IP_COMM_CRIT.BUSINESS_UNIT = ( :bu )  \n");
 
         sql.append("GROUP BY IP_COMM_CRIT.BUSINESS_UNIT, AC_ID_SECGRP_REL.LOGINID \n");
@@ -567,7 +605,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append(" AR.APQ_TYPE IN ( :typeList ) \n");
 
             if (approvers != null && !approvers.isEmpty()) {
-                sql.append(" AND APPR.PRESP IN ( :approvers ) \n");
+                sql.append(" AND APPR.PRESP ");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+                }
+                sql.append(" IN ( :approvers ) \n");
             }
             sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
 
@@ -641,7 +683,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("FROM APQ_RECORD \n");
         sql.append("INNER JOIN (SELECT DISTINCT APQSN, BUSINESS_UNIT, ASSIGN_TO FROM APQ_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) APQ_TASK_PLAN " +
                 "ON APQ_RECORD.APQSN = APQ_TASK_PLAN.APQSN AND APQ_RECORD.BUSINESS_UNIT = APQ_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE APQ_TASK_PLAN.ASSIGN_TO IN ( :logs ) \n");
+        sql.append("WHERE APQ_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs ) \n");
 
         sql.append("AND APQ_RECORD.BUSINESS_UNIT = ( :bu ) \n");
 
@@ -674,7 +720,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append(" FR.FME_TYPE IN ( :typeList ) \n");
 
             if (approvers != null && !approvers.isEmpty()) {
-                sql.append(" AND APPR.PRESP IN ( :approvers ) \n");
+                sql.append(" AND APPR.PRESP ");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+                }
+                sql.append(" IN ( :approvers ) \n");
             }
             sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
 
@@ -749,7 +799,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("FROM FME_RECORD \n");
         sql.append("INNER JOIN (SELECT DISTINCT FMESN, BUSINESS_UNIT, ASSIGN_TO FROM FME_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) FME_TASK_PLAN " +
                 "ON FME_RECORD.FMESN = FME_TASK_PLAN.FMESN AND FME_RECORD.BUSINESS_UNIT = FME_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE FME_TASK_PLAN.ASSIGN_TO IN ( :logs ) \n");
+        sql.append("WHERE FME_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs ) \n");
 
         sql.append("AND FME_RECORD.BUSINESS_UNIT = ( :bu ) \n");
 
@@ -782,7 +836,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
             sql.append(" RR.RSK_TYPE IN ( :typeList ) \n");
 
             if (approvers != null && !approvers.isEmpty()) {
-                sql.append(" AND APPR.PRESP IN ( :approvers ) \n");
+                sql.append(" AND APPR.PRESP ");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                    sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+                }
+                sql.append(" IN ( :approvers ) \n");
             }
             sql.append("AND (APPR.APPROVEDBY IS NULL OR APPR.APPROVEDBY = '') \n");
 
@@ -857,7 +915,11 @@ public class GDashboardApprovalGroupUsersDAO extends GDashboardDAO {
         sql.append("FROM RSK_RECORD \n");
         sql.append("INNER JOIN (SELECT DISTINCT RSKSN, BUSINESS_UNIT, ASSIGN_TO FROM RSK_TASK_PLAN WHERE (COMPLETED_BY IS NULL OR COMPLETED_BY = '')) RSK_TASK_PLAN " +
                 "ON RSK_RECORD.RSKSN = RSK_TASK_PLAN.RSKSN AND RSK_RECORD.BUSINESS_UNIT = RSK_TASK_PLAN.BUSINESS_UNIT \n");
-        sql.append("WHERE RSK_TASK_PLAN.ASSIGN_TO IN ( :logs ) \n");
+        sql.append("WHERE RSK_TASK_PLAN.ASSIGN_TO ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+        }
+        sql.append(" IN ( :logs ) \n");
 
         sql.append("AND RSK_RECORD.BUSINESS_UNIT = ( :bu ) \n");
 

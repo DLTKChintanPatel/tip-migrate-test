@@ -1,4 +1,4 @@
-// LINT_TAG 235FCF49F19A0ACECF6CB6E7C2D411FDC77E0F6E3E780BF3DFFDB3923CF0940F
+// LINT_TAG 2D2BCCDF11CBC9884191AD2A315ABA57439DC61556FCBD0D43CA048F5D4275F0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -31,6 +31,8 @@ import com.tiptech.tipqaservices.dto.CmAdditionalInfoDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -176,6 +178,12 @@ public class ChangeManagementService {
 
         response.setCmResultDTOList(cmRecords);
 
+        return response;
+    }
+
+    public CmActionHistoryListResponseDTO getCmActionHistoryList(CmActionHistoryListRequestDTO request) {
+        CmActionHistoryListResponseDTO response = new CmActionHistoryListResponseDTO();
+        response.setCmAgingList(cmRecordDAO.getCmActionHistoryList(request.getCmsn(), request.getBusinessUnit()));
         return response;
     }
 
