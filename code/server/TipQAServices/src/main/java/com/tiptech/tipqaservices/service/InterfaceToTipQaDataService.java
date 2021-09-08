@@ -1176,7 +1176,6 @@ public class InterfaceToTipQaDataService {
     private String processBomLower(String businessUnit, AgentInfoDTO agentInfo, long logId, boolean isWOSubAgent, List<AgentLogDTO> logs, String agentLogExceptionPrefix,
                                  boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev) throws SQLException, IOException {
         Boolean lowerBomResponse = false;
-        Boolean lowerBomExtResponse = false;
         SnBomLower snBomLower = null;
         SnBomLowerExt snBomLowerExt = null;
         SnBomUpper templateBomUpper = null;
@@ -1337,14 +1336,14 @@ public class InterfaceToTipQaDataService {
                     if(isWOSubAgent && shouldProcessLowerExt) {
                         if (templateBomUpper.getSnBomUpperPk() > 0) {
                             //Saving Cure Related fields from N/A Bom Template
-                            lowerBomExtResponse = processBomLowerExt(templateBomUpper, snBomLower);
+                            processBomLowerExt(templateBomUpper, snBomLower);
                         }else{
+
                             String missingPartNumber = String.format("Template Work Order is not available for BOM --> Part Number: %s Part Revision %s"
                                     ,snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev());
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, missingPartNumber, logs);
-                            lowerBomExtResponse = false;
                         }
-                        lowerBomResponse = lowerBomResponse && lowerBomExtResponse;
+
                     }
 
                 } catch (Exception ex) {
