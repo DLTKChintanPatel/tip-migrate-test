@@ -1,4 +1,4 @@
-// LINT_TAG BDD918F375A86C63D1EBA9DCFA92353A288E428608033A3F706DBB5333E11663
+// LINT_TAG 7834F964ADD2A9BF257EB9A3784C78560906B01F90F9BFA1205EF91952508DCE
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -556,7 +556,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
             "riSubTierAssociations":    this.riSubTierAssociationsToSave,
             "checkForAutomation":       checkForAutomation,
-            "selectedSourceInspection": this.selectedSIRecord.risn
+            "selectedSourceInspection": this.selectedSIRecord ? this.selectedSIRecord.risn : null
         };
         this.saveFunction = this.RIInitiationClickOK;
         return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
