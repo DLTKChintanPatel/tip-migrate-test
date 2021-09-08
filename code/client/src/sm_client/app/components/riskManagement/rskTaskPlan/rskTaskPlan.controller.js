@@ -1,4 +1,4 @@
-// LINT_TAG AD5EB4DBE9DC2DCD6CEBA13B3B3C639ADA020BA224284CECF1D9F234AA0E98A6
+// LINT_TAG 1267E4C6ECC78F90A92225950610829E1B778F8F71926A9718C50005116E6CA3
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -393,13 +393,28 @@ class RskTaskPlanController extends RiskManagementController {
     }
 
     updateRiskRatio (row) {
+        let oldRiskRatio = row.riskRatio;
         row.riskRatio = this.calculateRiskRatio(row.severity, row.likelihood);
-        row.riskImpact = this.getRiskImpactLabel(row.riskRatio);
+        row.riskImpact = row.severity != null && row.likelihood != null ? this.getRiskImpactLabel(row.riskRatio) : null;
+        if (oldRiskRatio != row.riskRatio && row.riskRatio > 0) {
+            let rskType = this.domain.getRskType();
+            if (rskType && rskType.usingCaTrace == 'T') {
+                if (row.riskRatio >= rskType.riskPriorityExtrThres) {
+                    row.caRequired = rskType.riskPriorityExtrCaReq;
+                } else if (row.riskRatio >= rskType.riskPriorityHighThres && row.riskRatio < rskType.riskPriorityExtrThres) {
+                    row.caRequired = rskType.riskPriorityHighCaReq;
+                } else if (row.riskRatio >= rskType.riskPriorityMedThres && row.riskRatio < rskType.riskPriorityHighThres) {
+                    row.caRequired = rskType.riskPriorityMedCaReq;
+                } else {
+                    row.caRequired = rskType.riskPriorityLowCaReq;
+                }
+            }
+        }
     }
 
     updateReEvalRiskRatio (row) {
         row.reEvalRiskRatio = this.calculateRiskRatio(row.reEvalSeverity, row.reEvalLikelihood);
-        row.reEvalRiskImpact = this.getRiskImpactLabel(row.reEvalRiskRatio);
+        row.reEvalRiskImpact = row.reEvalSeverity != null && row.reEvalLikelihood != null ? this.getRiskImpactLabel(row.reEvalRiskRatio) : null;
     }
 
     // Open RSK Task Plan records for CA selection modal
@@ -521,39 +536,6 @@ class RskTaskPlanController extends RiskManagementController {
                 (this.domain.getRskType() && this.domain.getRskType().usingCaTrace != 'T') ||
                 (this.domain.rskPwadmin && this.domain.rskPwadmin.allowCaDocumentCreation != 'T') ||
                 (this.rskRecord.rskStatus != 'WP'));
-    }
-
-    // RSK Task Plan Grid Section
-
-    updateRpn (row) {
-        let oldRpn = row.rpn;
-        if (row.severity && row.occurrence && row.detection) {
-            row.rpn = row.severity * row.occurrence * row.detection;
-        } else {
-            row.rpn = 0;
-        }
-        if (oldRpn != row.rpn && row.rpn > 0) {
-            let rskType = this.domain.getRskType();
-            if (rskType && rskType.usingCaTrace == 'T') {
-                if (row.rpn >= rskType.riskPriorityExtrThres) {
-                    row.caRequired = rskType.riskPriorityExtrCaReq;
-                } else if (row.rpn >= rskType.riskPriorityHighThres && row.rpn < rskType.riskPriorityExtrThres) {
-                    row.caRequired = rskType.riskPriorityHighCaReq;
-                } else if (row.rpn >= rskType.riskPriorityMedThres && row.rpn < rskType.riskPriorityHighThres) {
-                    row.caRequired = rskType.riskPriorityMedCaReq;
-                } else {
-                    row.caRequired = rskType.riskPriorityLowCaReq;
-                }
-            }
-        }
-    }
-
-    updateReEvalRpn(row) {
-        if (row.reEvalSeverity && row.reEvalOccurrence && row.reEvalDetection) {
-            row.reEvalRpn = row.reEvalSeverity * row.reEvalOccurrence * row.reEvalDetection;
-        } else {
-            row.reEvalRpn = 0;
-        }
     }
 
     clickDelete() {
