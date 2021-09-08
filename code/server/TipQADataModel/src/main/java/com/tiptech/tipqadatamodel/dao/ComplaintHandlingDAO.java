@@ -1,4 +1,4 @@
-// LINT_TAG 4E976325B665DD3A255C32EC0CB6F1EB2213D087A4CA7A527908C784A55B43DD
+// LINT_TAG 1095C3D5D85DF1C2D14783A927E27A4BBD6844E73FCDF4E4AE7F0898C914802B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1943,14 +1943,12 @@ public class ComplaintHandlingDAO extends BaseDAO {
     public List<ChComplaintFindFormDTO> getComplaintsForFindForm(List<String> chTypeList, String chnumber, String chSummary,
                                                                  String customerNumber, Date chDateCreatFrom, Date chDateCreatTo,
                                                                  Date dateModifiedFrom, Date dateModifiedTo, String partNumber, String productGroup, String project,
-                                                                 String programCode, String businessUnit) {
+                                                                 String programCode, String businessUnit, String chType) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                "SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED FROM CH_IDENTIFICATION ");
-        if (!isNullorEmpty(partNumber)) {
-            sql.append(" LEFT JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN)").append(
-                    " AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT)");
-        }
+                "SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED, CH_IDENTIFICATION.CH_TYPE, CH_PRODUCT.PART_NUMBER, CH_IDENTIFICATION.BUSINESS_UNIT FROM CH_IDENTIFICATION ");
+        sql.append(" LEFT JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN)").append(
+                " AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT)");
 
         if (!isNullorEmpty(productGroup) || !isNullorEmpty(programCode)) {
             sql.append(" LEFT JOIN CH_COMPLAINT_STD ON (CH_IDENTIFICATION.CHSN = CH_COMPLAINT_STD.CHSN)").append(
@@ -1976,6 +1974,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         if (!isNullorEmpty(customerNumber)) {
             sql.append(" AND (CH_IDENTIFICATION.CUSTOMER_NUMBER = :customerNumber )");
+        }
+        
+        if (!isNullorEmpty(chType)) {
+            sql.append(" AND (CH_IDENTIFICATION.CH_TYPE = :chType)");
         }
 
         if (chDateCreatFrom != null) {
@@ -2029,6 +2031,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         if (!isNullorEmpty(customerNumber)) {
             query.setParameter("customerNumber", customerNumber);
+        }
+        
+        if (!isNullorEmpty(chType)) {
+            query.setParameter("chType", chType);
         }
 
         if (chDateCreatFrom != null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2D2BCCDF11CBC9884191AD2A315ABA57439DC61556FCBD0D43CA048F5D4275F0
+// LINT_TAG 2D222A115B0C2B0A2BC130DEC0D834CD183A632A534E5D9038F67C1824B5228
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -371,7 +371,14 @@ public class ChangeManagementService {
             invalidCmRecord = true;
         } else if (!req.isIsCreating()) {
             originalCmRecordInDB = cmRecordDAO.getCmRecordByCmsn(session, requestCmRecord.getCmsn(), businessUnit);
-            invalidCmRecord = isNull(originalCmRecordInDB);
+            if(!isNull(originalCmRecordInDB)) {
+                invalidCmRecord = false;
+                //Eviction is necessary because going forward the application tries to save the same cmRecord with same session
+                // and the session throws an exception as the object has already been in the session
+                session.evict(originalCmRecordInDB);
+            } else {
+                invalidCmRecord = true;
+            }
         }
 
         if(invalidCmRecord) {
