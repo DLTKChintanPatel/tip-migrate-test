@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/06/2021
+       date: 09/08/2021
    versions: 10.0.0.16
       issue: TWJ-2081
        desc: Add SECURITY_GROUPS, APPROVAL_GROUP in STG_PERSONNEL table.
@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210906a';
+  filename := 'o210908a';
   
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
