@@ -1,4 +1,4 @@
-// LINT_TAG 86B4A504FBE083C3DEE98D9B7D5EFEAF2E8EE56EF621772801B3ADAD6711D3E7
+// LINT_TAG ED36A09AC2E82774EC1628F8001CB47DC33F3CEB6A96901C0716A978AFC97912
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10586,6 +10586,10 @@ class DataService {
 
     getCmActionHistoryList(params) {
         return this.doPut('cm/getCmActionHistoryList', params);
+    }
+
+    findChangeManagement(params) {
+        return this.doPut('find/changeManagement', params);
     }
 
     static factory($q, $http, restService) {
