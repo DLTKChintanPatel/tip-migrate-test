@@ -1,4 +1,4 @@
-// LINT_TAG 622FB9EF68811699CA2BB43974C15B048F3BBFA4C6B481D0B7231C44EFC173F7
+// LINT_TAG BB8519B8A35AE4D022C11E10580A092C0CD518800E7E196093763BCACA95E912
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -20,6 +20,8 @@ class optionsController extends configurationInterface {
         this.messageDialogBoxService = messageDialogBoxService;
         this.gridAgentWipOperationContainer = this.enums.GRID_AGENT_WIP_OPERATION_CONTAINER;
         this.sapVendorGridContainer = this.enums.GRID_AGENT_SAP_VENDOR_CONTAINER;
+        this.activeDirectoryAgentDBMappingGridGenName = this.enums.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME;
+        this.activeDirectoryAgentDBMappingGridContainer = this.enums.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER;
         this.updateSendComplete = false;
         //this.getActiveRecords();
         if ($stateParams) {
@@ -68,6 +70,10 @@ class optionsController extends configurationInterface {
                 this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
             }
             this.formatPropertiesForUI();
+            if (this.queryData.mrpType == 'TIPQA' && this.queryData.agentType == 'Personnel') {
+                this.populateActiveDirectoryDatabaseMapping();
+                this.getActiveDirectoryAttributesList();
+            }
         }
         $scope.$on('OPTIONS', function (event, data) {
             this.queryData = data;
@@ -83,6 +89,7 @@ class optionsController extends configurationInterface {
         });
         this.gridAgentWipOperationConfig = this.getGridAgentWipOperationConfig();
         this.sapVendorGridConfig = this.getSAPVendorGridConfig();
+        this.activeDirectoryAgentDBMappingGridConfig = this.getActiveDirectoryPersonnelDataBaseMapGridConfig(this);
     }
 
     formatPropertiesForUI() {
@@ -233,6 +240,9 @@ class optionsController extends configurationInterface {
                         this.mutateCurrentBuRecord.sendOnlyCompletedReceiver = 'T';
                     }
                     this.formatPropertiesForUI();
+                    if (this.queryData.mrpType == 'TIPQA' && this.queryData.agentType == 'Personnel') {
+                        this.getActiveDirectoryAttributesList();
+                    }
                 }
             });
     }
@@ -402,6 +412,75 @@ class optionsController extends configurationInterface {
     clearSAPVendorOptionFlags(self) {
         self.sapVendorOptionAdd = false;
         self.sapVendorOptionEdit = false;
+    }
+
+    getActiveDirectoryPersonnelDataBaseMapGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.optionsService.getActiveDirectoryPersonnelDBMapGridColumns(self.vari[0], self, !self.screenIsViewOnly);
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": !self.screenIsViewOnly
+        };
+        gridConfig.onRowUpdated = (e) => {
+            self.domain.recordEdited = true;
+        };
+        gridConfig.onCellClick = (e) => {
+            self.changeSelectedRow(e.data);
+        };
+        return gridConfig;
+    }
+
+    changeSelectedRow(currentSelectedRecord) {
+        if (!currentSelectedRecord) {
+            return;
+        }
+        let dataGrid = getGridInstance(this.activeDirectoryAgentDBMappingGridContainer);
+        dataGrid.selectRows(currentSelectedRecord, false);
+    }
+
+    populateActiveDirectoryDatabaseMapping() {
+        let params = {
+            "businessUnit":                           this.userData.businessUnit,
+            "agentName":                              "Personnel",
+            "activeDirectoryAndDatabaseFieldMapList": this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel
+        };
+        this.optionsService.getStgTableColumnsAndActiveDirMapping(params).then((data) => {
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = data.data.activeDirectoryAndDatabaseFieldMapList;
+            }
+        });
+    }
+
+    testActiveDirectoryConnection() {
+        const params = {
+            "activeDirectoryConfigurationObj": this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj
+        };
+
+        this.optionsService.testActiveDirectoryConnection(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    getActiveDirectoryAttributesList() {
+        const params = {
+            "activeDirectoryConfigurationObj": this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj
+        };
+
+        this.optionsService.getActiveDirectoryAttributesList(params).then(data => {
+            if (!data.data.message) {
+                this.activeDirectoryAttributesList = data.data.activeDirectoryAttributesList;
+            }
+        });
     }
 }
 
