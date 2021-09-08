@@ -1,4 +1,4 @@
-// LINT_TAG C11BE5275C15700B90DE04DE1520507A8A50F3523BCD9583515592BDDFB538A7
+// LINT_TAG 5ED49389BF8CD787B57D9B69B78C175FE674941DE8F37BB42F9A56DA8E434AD1
 package com.tiptech.tipqaservices.service;
 
 
@@ -109,9 +109,12 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentReceiverOut(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentReceiverOut(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String uniqueIdentifier = "";
         try {
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent");
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
@@ -122,6 +125,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("RI"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
+                uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTrans.getTransId() + ", QA Order Number: " + gHostTrans.getQaOrderNumber();
                 JsonNode gHostTransJSONObject = prepareGHostTransJSONForReceiverOut(gHostTrans, interfaceTimeZoneId);
                 String errorMsg = "";
                 List<GHostTransDisp> gHostTransDispList = gHostTransDispDAO.getGHostTransDispByGHostTrans(gHostTrans);
@@ -144,6 +148,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 }
 
                 gHostTrans.setTranstat(isNullorEmpty(errorMsg) ?  "C" : "E" );
+                if (!isNullorEmpty(errorMsg)) {
+                    interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                }
                 gHostTrans.setErrorMsg(errorMsg);
                 gHostTransDAO.saveOrUpdate(gHostTrans);
 

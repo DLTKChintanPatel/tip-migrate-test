@@ -1,4 +1,4 @@
-// LINT_TAG 8B011CDB8187D018E145FDFA8E809063F06437C95EA5A5795D62C0093D22FC19
+// LINT_TAG F52EED203201AA997926924C83025D47EDF57B7C8A07B14017A37E30B0D5717A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -254,6 +254,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 case ERROR:
                     vendorApproval.setTranstat("E");
                     vendorApproval.setErrorMsg(soapResponse.getMessage());
+                    interfaceAgentNotificationService.handleAgentNotifications(vendorApproval.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
                     break;
                 default:
@@ -297,6 +298,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 case ERROR:
                     tipQaAslOut.setTranstat("E");
                     tipQaAslOut.setErrorMsg(soapResponse.getMessage());
+                    interfaceAgentNotificationService.handleAgentNotifications(tipQaAslOut.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
                     break;
                 default:
@@ -377,6 +379,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 case ERROR:
                     manufacturingRecord.setTranstat("E");
                     manufacturingRecord.setErrorMsg(soapResponse.getMessage());
+                    interfaceAgentNotificationService.handleAgentNotifications(manufacturingRecord.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
                     break;
                 default:
@@ -595,10 +598,12 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentReceiverOut(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentReceiverOut(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = true;
 
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         try {
             QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
@@ -622,7 +627,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             for(GHostTrans hostTrans: hostTransList) {
                try {
-                   processSingleReceiverOutHostTrans(agentInfo, logId, logs, hostTrans, isTipInternalLotSerialAllowed);
+
+                   processSingleReceiverOutHostTrans(interfaceAgentLogDTO, hostTrans, isTipInternalLotSerialAllowed);
                } catch (Exception processSingleException) {
                    // it might not be possible to come here, still for safety as we are setting transtat to P earlier
                    hostTrans.setTranstat("E");
@@ -630,7 +636,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                }
             }
         } catch (Exception e) {
-            putExceptionLog(agentInfo, logId, logs, "processAgentReceiverOut", e, null);
+            logExceptionForAgent(e, "InterfaceTipQaToDeltekService.processAgentReceiverOut", interfaceAgentLogDTO);
             response = false;
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -643,9 +649,14 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return deltekDateFormatter.format(date);
     }
 
-    private void processSingleReceiverOutHostTrans(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, GHostTrans hostTrans, boolean isTipInternalLotSerialAllowed) {
+    private void processSingleReceiverOutHostTrans(InterfaceAgentLogDTO interfaceAgentLogDTO, GHostTrans hostTrans, boolean isTipInternalLotSerialAllowed) throws Exception {
         String scopeNameOfTheSourceExceptionOccured = "processSingleReceiverOutHostTrans";
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         List<GHostTransDisp> hostTransDispList = new ArrayList<>();
+        String uniqueIdentifier = "Host Transaction - Trans Id: " + hostTrans.getTransId() + ", Receiver Number Number: " + hostTrans.getQaOrderNumber();
+
         try {
             String debugMsg = String.format("Processing GHostTrans for (Receiver Number = %s; RISN = %s; HOST_INSP_ID = %s; TRANS_ID = %s)",
                     hostTrans.getQaOrderNumber(),
@@ -687,6 +698,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         errorMsg, logs);
                 updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
+                interfaceAgentNotificationService.handleAgentNotifications(hostTrans.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 return;
             }
 
@@ -752,9 +764,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     break;
                 case ERROR:
                     hostTrans.setTranstat("E");
-//                    hostTrans.setErrorMsg(soapResponse.getMessage());
+                    hostTrans.setErrorMsg(soapResponse.getMessage());
                     logger.error(soapResponse.getMessage());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Error occurred while saving in DELTEK Interface", logs);
+                    interfaceAgentNotificationService.handleAgentNotifications(hostTrans.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     if(hostTransDispList != null) {
                         for(GHostTransDisp hostTransDisp: hostTransDispList) {
                             hostTransDisp.setHostSerialLotSubKey(oldSubkeyForGHostTransDisp.get(hostTransDisp.getGHostTransDispPk()));
@@ -774,6 +787,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         } catch (Exception ex) {
             String errorMsg = putExceptionLog(agentInfo, logId, logs, scopeNameOfTheSourceExceptionOccured, ex, null);
             updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
+            interfaceAgentNotificationService.handleAgentNotifications(hostTrans.getErrorMsg(), uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             for(GHostTransDisp hostTransDisp: hostTransDispList) {
                 hostTransDisp.setTranstat("E");
                 try {
