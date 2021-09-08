@@ -1,4 +1,4 @@
-// LINT_TAG 652ED642CC860BF8B2B6AB256651A93D80805046CEC6CBBAD76815F2496AF35A
+// LINT_TAG B799D8794B8E67F2C18E6118DEBA8083EC7BD714E723B8661E4F7482822ABF66
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -20,6 +20,7 @@ public class RITransactListRequestDTO extends RequestDTO {
     boolean serialOnly;
     private boolean deleteMissing;
     private List<RiModifyKeyDataUpdateDTO> riModifyKeyDataUpdateDTOList;
+    private boolean doValidation;
 
     //For Skip RI
     private Boolean userAcceptedAllWarnings;
@@ -89,6 +90,14 @@ public class RITransactListRequestDTO extends RequestDTO {
 
     public void setRiModifyKeyDataUpdateDTOList(List<RiModifyKeyDataUpdateDTO> riModifyKeyDataUpdateDTOList) {
         this.riModifyKeyDataUpdateDTOList = riModifyKeyDataUpdateDTOList;
+    }
+
+    public boolean isDoValidation() {
+        return doValidation;
+    }
+
+    public void setDoValidation(boolean doValidation) {
+        this.doValidation = doValidation;
     }
 
     @Override
