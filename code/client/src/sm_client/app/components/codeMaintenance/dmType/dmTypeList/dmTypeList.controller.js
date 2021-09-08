@@ -1,4 +1,4 @@
-// LINT_TAG 1E7FED7230A7E159BE9729E3D027E7CFEB90231886272FCB2FE9DC908C243F98
+// LINT_TAG CC756EAF5E0C0C8D38D2DE5770F38957612503CD8F384ACA867FDC828D86FDD7
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -75,6 +75,7 @@ class dmTypeListController extends dmTypeController {
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
+                let rowData = e.component.getSelectedRowsData(0)[0];
                 // $log.info('filter', filter);
                 //let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
@@ -82,10 +83,11 @@ class dmTypeListController extends dmTypeController {
                 if (this.domain.dmType.businessUnit != this.userData.businessUnit) {
                     lastSelectedRow = null;
                 }
+                if (lastSelectedRow && lastSelectedRow.dmTypeCode != rowData.dmTypeCode) {
+                    lastSelectedRow = null;
+                }
                 //let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
-                    e.component.selectRowsByIndexes(0);
-                    let rowData = e.component.getSelectedRowsData(0)[0];
+                if ((lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.setDMType(rowData);
