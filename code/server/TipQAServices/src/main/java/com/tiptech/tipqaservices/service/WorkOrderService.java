@@ -1,4 +1,4 @@
-// LINT_TAG 429FC021BFDE2F713E3F204EC9C1B7687AAF5BD7E130C71008F2C59A545CF50D
+// LINT_TAG CF9DAEFBEB57925F9F7F18A8577100C53042502D625F202727345A3540F0967A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -679,7 +679,13 @@ public class WorkOrderService {
         WorkOrderQueryResponseDTO response = new WorkOrderQueryResponseDTO();
         String busUnit = req.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
-        List<String> allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<String> allowedApprovalGroupsList = new ArrayList<>();
+        if(req.isIsFromDashboard() && !isNullorEmpty(req.getDashboardSelectedGroup())){
+            allowedApprovalGroupsList.add(req.getDashboardSelectedGroup());
+        } else {
+            allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        }
+
         List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList, allowedApprovalGroupsList, req.isIgnoreWildCard());
         response.setWorkOrderQueryResult(workOrderQueryResult);
         return response;
