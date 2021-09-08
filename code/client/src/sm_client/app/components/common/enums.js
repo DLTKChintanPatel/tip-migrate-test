@@ -1,4 +1,4 @@
-// LINT_TAG 81B13DC910B3A3BA61CF714E719211C8A2152BCAF6E93D7606858CAE8336CDB2
+// LINT_TAG D63587B2508AB0BF61A6983A7400D611DB576969A139CD5C1A1B0D6D6AEE4DA5
 'use strict';
 
 class Enums {
@@ -1807,16 +1807,19 @@ class Enums {
         //RSK Potential Areas Of Impact
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer';
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName';
-	
-	// Personnel Agent Active directory and Database Mapping grid
+
+        // Personnel Agent Active directory and Database Mapping grid
         this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer';
         this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName';
-	
 
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
             "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
         };
+
+        //RI Traceable Element Select Grid
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER = 'riTraceableElementSelectGridContainer';
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME = 'riTraceableElementSelectGridGenericName';
     }
 }
 
