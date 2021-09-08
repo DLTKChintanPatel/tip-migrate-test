@@ -1,4 +1,4 @@
-// LINT_TAG 86B4A504FBE083C3DEE98D9B7D5EFEAF2E8EE56EF621772801B3ADAD6711D3E7
+// LINT_TAG 2ACC1F15ACCDA2997180DD40235F496D90FD462F8C248D1A08DC32DEEF2FCD9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10509,6 +10509,10 @@ class DataService {
 
     updateSaveRskTypePotentialAreasOfImpactRecord(params) {
         return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    }
+
+    getExportImportLogs(params) {
+        return this.doPut('importexportbuSettings/getExportImportLogs', params);
     }
 
     static factory($q, $http, restService) {

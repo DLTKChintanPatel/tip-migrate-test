@@ -1,4 +1,4 @@
-// LINT_TAG 81B13DC910B3A3BA61CF714E719211C8A2152BCAF6E93D7606858CAE8336CDB2
+// LINT_TAG C30FF0DF8D912DFC52ABB2490D0F5250DC7FD5093B33B30551CF7160563B8849
 'use strict';
 
 class Enums {
@@ -1231,6 +1231,8 @@ class Enums {
         //Agent log
         this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
         this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName2";
+
+        this.EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer";
 
         // Sample method for sample size relation constants
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
