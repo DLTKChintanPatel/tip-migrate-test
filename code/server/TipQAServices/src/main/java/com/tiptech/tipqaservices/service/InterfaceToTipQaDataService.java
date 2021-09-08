@@ -1,4 +1,4 @@
-// LINT_TAG 1F203D8E62BCA49BBD5A792C9A43E0996A07137C7C88968F6B5011C66A1172CF
+// LINT_TAG 5E76406C064F2C1D13D42B5B2842C7E078BCE2141E720A0F0ADBD3DFE8ACAB95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1155,7 +1155,6 @@ public class InterfaceToTipQaDataService {
     private String processBomLower(String businessUnit, AgentInfoDTO agentInfo, long logId, boolean isWOSubAgent, List<AgentLogDTO> logs, String agentLogExceptionPrefix,
                                  boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev) throws SQLException, IOException {
         Boolean lowerBomResponse = false;
-        Boolean lowerBomExtResponse = false;
         SnBomLower snBomLower = null;
         SnBomLowerExt snBomLowerExt = null;
         SnBomUpper templateBomUpper = null;
@@ -1312,14 +1311,14 @@ public class InterfaceToTipQaDataService {
                     if(isWOSubAgent && shouldProcessLowerExt) {
                         if (templateBomUpper.getSnBomUpperPk() > 0) {
                             //Saving Cure Related fields from N/A Bom Template
-                            lowerBomExtResponse = processBomLowerExt(templateBomUpper, snBomLower);
+                            processBomLowerExt(templateBomUpper, snBomLower);
                         }else{
+
                             String missingPartNumber = String.format("Template Work Order is not available for BOM --> Part Number: %s Part Revision %s"
                                     ,snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev());
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, missingPartNumber, logs);
-                            lowerBomExtResponse = false;
                         }
-                        lowerBomResponse = lowerBomResponse && lowerBomExtResponse;
+
                     }
 
                 } catch (Exception ex) {
