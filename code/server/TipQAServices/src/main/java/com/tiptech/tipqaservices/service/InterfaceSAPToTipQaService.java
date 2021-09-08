@@ -1,4 +1,4 @@
-// LINT_TAG 33C761943EA1140EC374BAAB43E0AB002325D046574BA55C672110792F27088D
+// LINT_TAG 8C7D7EC9B1D0D5AC27172CF8DE7FD928F7B4384203D6ED01C6BA7166E6E3CD7E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1488,9 +1488,11 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         Map<String, Boolean> operationMap = new HashMap<>();
         try {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;

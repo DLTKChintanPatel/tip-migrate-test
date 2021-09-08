@@ -1,4 +1,4 @@
-// LINT_TAG 83394A8CB6116B7146E6EDF88BB9426E1DE3D37507844CBC58F85D4E418AAF46
+// LINT_TAG C7A72A9667FA7E755D99D08EFC0A518A642F911856418122914BC469B32084C4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -58,11 +58,13 @@ public class InterfaceAgentNotificationService {
     }
 
     public void handleAgentNotifications(String errorMessage, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
-        InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
-        agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-        agentNotificationDTO.setErrorMsg(errorMessage);
-        agentNotificationDTO.setRecordIdentifier(identifier);
-        agentNotifications.add(agentNotificationDTO);
+        if (!StringHelper.isNullorEmpty(errorMessage)) {
+            InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
+            agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            agentNotificationDTO.setErrorMsg(errorMessage);
+            agentNotificationDTO.setRecordIdentifier(identifier);
+            agentNotifications.add(agentNotificationDTO);
+        }
     }
 
     public void sendAgentNotifications(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> notifications) throws Exception {

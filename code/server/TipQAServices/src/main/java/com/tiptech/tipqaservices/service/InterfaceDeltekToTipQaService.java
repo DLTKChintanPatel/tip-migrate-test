@@ -1,4 +1,4 @@
-// LINT_TAG 83D85FE6E20C77C57347363E33B1E828C49EFF8D4E21D06B2D492D6DEC356CE1
+// LINT_TAG C4ECA0BA8561C2D35C67E9D004808AC8AAF10C17291E0DBC6BBE3C7D15F2C796
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2258,10 +2258,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
-    public Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId)
-            throws  Exception {
+    public Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws  Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
 
@@ -2348,24 +2349,23 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
 
             // process Operations SubAgent
-            processSubAgentOperations(agentInfo, logId, logs);
+            processSubAgentOperations(interfaceAgentLogDTO);
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQAService.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQAService.processAgentRouting Exception ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processAgentRouting", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
+            completeAgentLogForAgent("Routing", interfaceAgentLogDTO);
         }
         return response;
     }
 
 
-    public Boolean processSubAgentOperations(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processSubAgentOperations(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         // OPERATION
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation Subagent", logs);
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -2426,10 +2426,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQAService.processSubAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQAService.processSubAgentOperation Exception ", e);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentOperation", interfaceAgentLogDTO);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
         }

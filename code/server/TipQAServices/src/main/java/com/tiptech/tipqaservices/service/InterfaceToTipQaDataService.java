@@ -1,4 +1,4 @@
-// LINT_TAG FB67E9292AB3EF05B02EBDBFA4311398C01479676DCD21F3D4FE2FAA1730595B
+// LINT_TAG E03EEA492548CAF2C9CA15FC02434544AFABAAA4E15ABA4E7EE730753D9D7A02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5312,7 +5312,7 @@ public class InterfaceToTipQaDataService {
         return false;
     }
 
-    public Boolean processAgentRouting(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         Boolean processRC = true;
         Boolean processRO = true;
@@ -5320,8 +5320,13 @@ public class InterfaceToTipQaDataService {
         Boolean isRouteRevisionChanged = false;
 
         String[] propertiesToSkip;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
         int agentRecordProcessCount = 0;
+        String uniqueIdentifier = "";
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Routing");
@@ -5372,6 +5377,7 @@ public class InterfaceToTipQaDataService {
             Collections.sort(stgRoutingList, StgRouting.routingAgentRecordComparator);
 
             for (StgRouting stgRouting : stgRoutingList) {
+                uniqueIdentifier = "Routing - Operation Code: " + stgRouting.getOperationCode();
                 String errorMessage = null;
                 processRC = true;
                 processRO = true;
@@ -5467,6 +5473,7 @@ public class InterfaceToTipQaDataService {
 
                             stgRouting.setrStatus(saveResult ? "C" : "E");
                             ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgRouting);
+                            interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                             stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
                         } else if (checkIfRoutingInfoChanged(stgRouting, gRouting) == false) {
                             // these records are unchanged. Mark as "C" in stg table
@@ -5527,12 +5534,7 @@ public class InterfaceToTipQaDataService {
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
                             } catch (Exception ex) {
-                                String stackTrace = AgentUtil.getStackTraceMessage(ex);
-                                agentLog.addAgentLogDetails(agentInfo, logId,
-                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                        "InterfaceToTipQaDAO.processAgentOperation Exception: " + ex.getMessage(), logs,
-                                        stackTrace);
-                                logger.error(ex);
+                                logExceptionForAgent(ex, "InterfaceToTipQaDAO.processAgentOperation", uniqueIdentifier, interfaceAgentLogDTO);
                             }
                         }
                     }
@@ -5572,6 +5574,7 @@ public class InterfaceToTipQaDataService {
 
                         stgRouting.setrStatus(saveResult ? "C" : "E");
                         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgRouting);
+                        interfaceAgentNotificationService.handleAgentNotifications(errorMessage, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
 
                     }
@@ -5600,17 +5603,9 @@ public class InterfaceToTipQaDataService {
 
             response = true;
         } catch (Exception e) {
-            e.printStackTrace();
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "InterfaceToTipQaDAO.processAgentRouting", uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Routing");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Routing Agent");
+            completeAgentLogForAgent("Routing", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
     }
