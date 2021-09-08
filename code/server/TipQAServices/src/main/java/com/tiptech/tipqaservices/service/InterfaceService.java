@@ -1,4 +1,4 @@
-// LINT_TAG 6B46F3D4716E9FC8E13DAB4EC1AE514BA2E9A2DDF73AD77ACE5A640683CF8CB7
+// LINT_TAG 3DD7BCADDF574FC1524BC688BB44951F1630846EE97AE225E6373BC86540983F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3128,7 +3128,7 @@ public class InterfaceService {
         }).collect(Collectors.toList());
 
         columns = columns.stream().filter(columnName -> {
-            if(ignoredColumns.contains(columnName)) {
+            if (ignoredColumns.contains(columnName)) {
                 return false;
             } else {
                 return true;
@@ -3142,11 +3142,11 @@ public class InterfaceService {
         ActiveDirectoryAndDatabaseFieldMap activeDirectoryAndDatabaseFieldMap = new ActiveDirectoryAndDatabaseFieldMap();
         activeDirectoryAndDatabaseFieldMap.databaseField = columnName;
         activeDirectoryAndDatabaseFieldMap.activeDirectoryField = activeDirFieldName;
-        return  activeDirectoryAndDatabaseFieldMap;
+        return activeDirectoryAndDatabaseFieldMap;
     }
 
     private boolean alreadyImportedColumn(String columnName, List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMapList) {
-        if(activeDirectoryAndDatabaseFieldMapList == null || activeDirectoryAndDatabaseFieldMapList.size() == 0) {
+        if (activeDirectoryAndDatabaseFieldMapList == null || activeDirectoryAndDatabaseFieldMapList.size() == 0) {
             return false;
         }
         return activeDirectoryAndDatabaseFieldMapList.stream()
@@ -3158,19 +3158,19 @@ public class InterfaceService {
     public ActiveDirectoryStgTableMapRespDTO getActiveDirMappingObjectForAgent(ActiveDirectoryStgTableMapReqDTO requestDto) {
         ActiveDirectoryStgTableMapRespDTO response = new ActiveDirectoryStgTableMapRespDTO();
         Class className = null;
-        if("Personnel".equals(requestDto.getAgentName())) {
+        if ("Personnel".equals(requestDto.getAgentName())) {
             className = StgPersonnel.class;
         }
         List<String> columns = getDataBaseColumnList(className);
         List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMaps = requestDto.getActiveDirectoryAndDatabaseFieldMapList() == null ?
-                    new ArrayList<>() : requestDto.getActiveDirectoryAndDatabaseFieldMapList();
-        for(String column : columns) {
-            if(!alreadyImportedColumn(column, activeDirectoryAndDatabaseFieldMaps)) {
+                new ArrayList<>() : requestDto.getActiveDirectoryAndDatabaseFieldMapList();
+        for (String column : columns) {
+            if (!alreadyImportedColumn(column, activeDirectoryAndDatabaseFieldMaps)) {
                 activeDirectoryAndDatabaseFieldMaps.add(this.getActiveDirDbColMapObject(column, null));
             }
         }
         response.setActiveDirectoryAndDatabaseFieldMapList(activeDirectoryAndDatabaseFieldMaps);
-        return  response;
+        return response;
     }
 
     public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration) throws Throwable {
@@ -3189,7 +3189,7 @@ public class InterfaceService {
         ctxSrc.afterPropertiesSet();
 
         ldapConnectionTemplate = new LdapTemplate(ctxSrc);
-        if(limitOfRecord != -1) {
+        if (limitOfRecord != -1) {
             ldapConnectionTemplate.setDefaultCountLimit(limitOfRecord);
         }
         ldapConnectionTemplate.setIgnorePartialResultException(true);
@@ -3237,13 +3237,13 @@ public class InterfaceService {
                 ,
                 (AttributesMapper<Attributes>) attrs -> attrs);
 
-        for(Attributes a: activeDirAttrListObject) {
+        for (Attributes a : activeDirAttrListObject) {
             NamingEnumeration<? extends Attribute> all = a.getAll();
-            while(all.hasMoreElements()) {
+            while (all.hasMoreElements()) {
                 Attribute attr = all.next();
-                for(int iterator=0; iterator<attr.size();iterator++) {
+                for (int iterator = 0; iterator < attr.size(); iterator++) {
                     String attribute = attr.get(iterator).toString();
-                    if(!activeDirectoryAttributes.contains(attribute)) {
+                    if (!activeDirectoryAttributes.contains(attribute)) {
                         activeDirectoryAttributes.add(attribute);
                     }
                 }
@@ -3257,15 +3257,15 @@ public class InterfaceService {
     public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) throws Exception {
         BaseDTO response = new BaseDTO();
         try {
-            if(activeDirContext == null) {
+            if (activeDirContext == null) {
                 activeDirContext = createActiveDirectoryContext(configuration, 1);
             }
-           activeDirContext.search(
+            activeDirContext.search(
                     query()
                             .base("cn=users")
                             .attributes("cn")
                             .where("objectclass").isPresent(),
-                   (AttributesMapper<Attributes>) attrs -> attrs);
+                    (AttributesMapper<Attributes>) attrs -> attrs);
             response.setMessage("Connection Success!");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         } catch (Throwable ex) {
