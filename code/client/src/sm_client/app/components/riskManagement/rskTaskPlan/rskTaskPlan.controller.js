@@ -1,4 +1,4 @@
-// LINT_TAG C5D365CE672BF2E77A69767C5BBEA0693E29AD824F6B99EA85F823EC3025A93F
+// LINT_TAG 1267E4C6ECC78F90A92225950610829E1B778F8F71926A9718C50005116E6CA3
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -395,18 +395,18 @@ class RskTaskPlanController extends RiskManagementController {
     updateRiskRatio (row) {
         let oldRiskRatio = row.riskRatio;
         row.riskRatio = this.calculateRiskRatio(row.severity, row.likelihood);
-        row.riskImpact = this.getRiskImpactLabel(row.riskRatio);
+        row.riskImpact = row.severity != null && row.likelihood != null ? this.getRiskImpactLabel(row.riskRatio) : null;
         if (oldRiskRatio != row.riskRatio && row.riskRatio > 0) {
-            let fmeType = this.domain.getFmeType();
-            if (fmeType && fmeType.usingCaTrace == 'T') {
-                if (row.riskRatio >= fmeType.riskPriorityExtrThres) {
-                    row.caRequired = fmeType.riskPriorityExtrCaReq;
-                } else if (row.riskRatio >= fmeType.riskPriorityHighThres && row.riskRatio < fmeType.riskPriorityExtrThres) {
-                    row.caRequired = fmeType.riskPriorityHighCaReq;
-                } else if (row.riskRatio >= fmeType.riskPriorityMedThres && row.riskRatio < fmeType.riskPriorityHighThres) {
-                    row.caRequired = fmeType.riskPriorityMedCaReq;
+            let rskType = this.domain.getRskType();
+            if (rskType && rskType.usingCaTrace == 'T') {
+                if (row.riskRatio >= rskType.riskPriorityExtrThres) {
+                    row.caRequired = rskType.riskPriorityExtrCaReq;
+                } else if (row.riskRatio >= rskType.riskPriorityHighThres && row.riskRatio < rskType.riskPriorityExtrThres) {
+                    row.caRequired = rskType.riskPriorityHighCaReq;
+                } else if (row.riskRatio >= rskType.riskPriorityMedThres && row.riskRatio < rskType.riskPriorityHighThres) {
+                    row.caRequired = rskType.riskPriorityMedCaReq;
                 } else {
-                    row.caRequired = fmeType.riskPriorityLowCaReq;
+                    row.caRequired = rskType.riskPriorityLowCaReq;
                 }
             }
         }
@@ -414,7 +414,7 @@ class RskTaskPlanController extends RiskManagementController {
 
     updateReEvalRiskRatio (row) {
         row.reEvalRiskRatio = this.calculateRiskRatio(row.reEvalSeverity, row.reEvalLikelihood);
-        row.reEvalRiskImpact = this.getRiskImpactLabel(row.reEvalRiskRatio);
+        row.reEvalRiskImpact = row.reEvalSeverity != null && row.reEvalLikelihood != null ? this.getRiskImpactLabel(row.reEvalRiskRatio) : null;
     }
 
     // Open RSK Task Plan records for CA selection modal

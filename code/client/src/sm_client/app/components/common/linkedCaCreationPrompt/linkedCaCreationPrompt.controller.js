@@ -1,4 +1,4 @@
-// LINT_TAG E02A25CEB116283A83D2F04CCEC38E4B44F46F29B4C91B1D759D250001FB0759
+// LINT_TAG 95D41A20189F60D9D36C996569B9D20E906EC55EC71591435C153D2D95A5881B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -392,6 +392,9 @@ class LinkedCaCreationPromptController {
                             break;
                         case 'RSK':
                             modLinkNum = this.parentRecord.rsknumber;
+                            break;
+                        case 'CH':
+                            modLinkNum = this.parentRecord.chnumber;
                             break;
                         default:
                             modLinkNum = "";

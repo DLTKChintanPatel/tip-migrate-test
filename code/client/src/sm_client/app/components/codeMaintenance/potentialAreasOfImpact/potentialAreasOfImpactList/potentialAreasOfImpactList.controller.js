@@ -1,4 +1,4 @@
-// LINT_TAG 666BF982A979E0F27E356490F7CB0E371756AC3C1ED6F6AFE3573D2FA0E10924
+// LINT_TAG 9AF30AC8B780A595FC2C156C72ACB31B6FA107EE01424C474D30DDFD6281C787
 'use strict';
 
 import $log from 'hlog';
@@ -135,7 +135,9 @@ class PotentialAreasOfImpactListController extends PotentialAreasOfImpactControl
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.potentialAreasOfImpactListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+        if (this.domain.currentSelectedRecord) {
+            this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+        }
     }
 }
 

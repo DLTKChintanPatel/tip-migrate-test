@@ -1,4 +1,4 @@
-// LINT_TAG 17EA31ADB6150479D86C1EDD7F6AD4CD8D7239B4347C08C70FCC98D26B54103E
+// LINT_TAG 86B4A504FBE083C3DEE98D9B7D5EFEAF2E8EE56EF621772801B3ADAD6711D3E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9872,6 +9872,10 @@ class DataService {
         return this.doPut('fme/voidFmeDocument', params);
     }
 
+    voidRsk(params) {
+        return this.doPut('rsk/voidRskDocument', params);
+    }
+
     deleteFme(params) {
         return this.doPut('fme/delete', params);
     }
@@ -10250,6 +10254,10 @@ class DataService {
         return this.doPut('rsk/getRskAuxiliaryData', params);
     }
 
+    getRskApprovalsList(params) {
+        return this.doPut('rsk/getRskApprovalsList', params);
+    }
+
     getRskTypesForReport(params) {
         return this.doPut('rsk/getRskTypesForReport', params);
     }
@@ -10501,6 +10509,18 @@ class DataService {
 
     updateSaveRskTypePotentialAreasOfImpactRecord(params) {
         return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.doPut('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.doPut('interface/testActiveDirectoryConnection', params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.doPut('interface/getActiveDirectoryAttributesList', params);
     }
 
     static factory($q, $http, restService) {
