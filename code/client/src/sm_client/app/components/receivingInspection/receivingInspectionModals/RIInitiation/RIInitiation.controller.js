@@ -1,4 +1,4 @@
-// LINT_TAG 6AE8C6AF4DB349C6A425C9435AB81A0D9FDB340BFE683CA994F0A456F16880EF
+// LINT_TAG 29E6CC6341BE1418B6CD6609BD8D8B00330FC8A838D39910F4F0C3871C1D4526
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -59,6 +59,7 @@ class RIInitiationController extends ReceivingInspectionController {
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
                 this.domain.initiationRecordsSaveLocally = false;
                 this.domain.initiationData = angular.copy(this.inspectionParams);
+                this.okOrCancelClickedInInitiationModal = true;
                 this.saveRiRecord().then(() => {
                     this.parentscope[this.okfunction]();
                 });
@@ -775,6 +776,16 @@ class RIInitiationController extends ReceivingInspectionController {
         transactList.forEach(item => totalQty += item.qtySn);
         return totalQty;
     }
+
+    setOriginalTransactListIfEscapeButtonClicked(modalId) {
+        $("#" + modalId).on("hide.bs.modal", () => {
+            if (!this.okOrCancelClickedInInitiationModal) {
+                this.domain.cancelChanges();
+                this.domain.modifiedRiIdentRec.transactList = angular.copy(this.originalTransactList);
+            }
+            $("#" + modalId).off('hide.bs.modal');
+        });
+    }
 }
 
 export function openRIInitiationModal() {
@@ -782,6 +793,8 @@ export function openRIInitiationModal() {
     riic.getMaster();
     riic.defaultInspectionTypeSet = false;
     riic.initializeUILayout();
+    riic.okOrCancelClickedInInitiationModal = false;
+    riic.setOriginalTransactListIfEscapeButtonClicked('riinitiationmodal');
 }
 
 export default RIInitiationController;
