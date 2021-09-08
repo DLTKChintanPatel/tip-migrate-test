@@ -1,4 +1,4 @@
-// LINT_TAG D31B6195968B512CA02625C6683451CBD52EEFC4486CF0397C309E145E819297
+// LINT_TAG DA04459E3C2321AEE09369425A39BF73E2F7F53208544889B7D318C2D0ACB522
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -246,7 +246,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.domain.riAssociatedSubTierSuppliersGridData = [];
                     this.riSelectSIModalHasClosed = false;
                     this.findFormLoaded.riinitiationmodal = true;
-                    this.domain.initiationRecordsSaveLocally = true;
+                    this.domain.initiationRecordsSavedLocally = true;
                     this.timeout(() => {
                         openRIInitiationModal(this);
                     }, 0);
@@ -1588,7 +1588,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     hideRiInitiationModal() {
-        this.domain.initiationRecordsSaveLocally = false;
+        this.domain.initiationRecordsSavedLocally = false;
         angular.element('#riinitiationmodal').modal('hide');
     }
 }

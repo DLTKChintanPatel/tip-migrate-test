@@ -1,4 +1,4 @@
-// LINT_TAG F9E9A5E715CF8F436CEDD7A1F5E947A252AD1D1E7C95183C56E57F767162E87F
+// LINT_TAG 53429D91681E1C2597CF0E61727235D97D4CF59174F50E24C0E1E797B58A33FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -45,7 +45,7 @@ class RiTraceableElementSelectController extends ReceivingInspectionController {
     }
 
     clickCancel() {
-        this.domain.modifiedRiIdentRec.transactList = this.originalTransactList;
+        this.domain.modifiedRiIdentRec.transactList = angular.copy(this.originalTransactList);
         angular.element('#riTraceableElementSelectId').modal('hide');
         if (this.isFromRiIdentification()) {
             parentScope.cancelSerialModal();

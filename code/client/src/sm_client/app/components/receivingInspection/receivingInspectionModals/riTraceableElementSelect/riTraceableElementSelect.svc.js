@@ -1,4 +1,4 @@
-// LINT_TAG EE6D62DDF2C244E7EB5B26AB1156921A168B68E43B1E5A3A52FE0AEE0C9885DE
+// LINT_TAG 9D2BB3CB030225CDD01DE66BCB8E2E69CE9B38DD27738C853946C8499E30D8D2
 'use strict';
 
 class RiTraceableElementSelectService {
@@ -14,7 +14,7 @@ class RiTraceableElementSelectService {
                 "caption":       lang.LOT_CODE,
                 "allowEditing":  false,
                 "customizeText": (cell) => {
-                    return cell.valueText.toUpperCase();
+                    return cell.valueText ? cell.valueText.toUpperCase() : null;
                 }
             },
             {
@@ -23,7 +23,7 @@ class RiTraceableElementSelectService {
                 "caption":       lang.DATE_CODE,
                 "allowEditing":  false,
                 "customizeText": (cell) => {
-                    return cell.valueText.toUpperCase();
+                    return cell.valueText ? cell.valueText.toUpperCase() : null;
                 }
             },
             {
@@ -32,7 +32,7 @@ class RiTraceableElementSelectService {
                 "caption":       lang.HEAT_CODE,
                 "allowEditing":  false,
                 "customizeText": (cell) => {
-                    return cell.valueText.toUpperCase();
+                    return cell.valueText ? cell.valueText.toUpperCase() : null;
                 }
             },
             {

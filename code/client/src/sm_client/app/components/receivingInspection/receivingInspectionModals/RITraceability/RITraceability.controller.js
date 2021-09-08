@@ -1,4 +1,4 @@
-// LINT_TAG F906956932FC57B7BEB697C040D1F6B90A875162FD27A0D467BFFE628BA9C830
+// LINT_TAG 6609D562D93186C3687C0781A5F1C8AD0E345D7103B9ABAF54AF62B4D5E03F75
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -69,16 +69,13 @@ class RITraceabilityController extends ReceivingInspectionController {
                     promise = this.dataService.getRiTransactList(params).then(result => result.data).then(data => {
                         this.domain.modifiedRiIdentRec.transactList = data.riTransactList;
                         this.riTraceGridData = data.riTransactList;
-                        this.setOriginalTransactList(this.riTraceGridData);
                     });
                 } else {
                     this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
-                    this.setOriginalTransactList(this.riTraceGridData);
                     promise = this.$q.resolve([]);
                 }
             } else {
                 this.riTraceGridData = [];
-                this.setOriginalTransactList(this.riTraceGridData);
                 promise = this.$q.resolve([]);
             }
             promise.then(() => {
@@ -179,7 +176,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.saveEditData().then(() => {
             if (this.validateQty()) {
-                if (this.domain.initiationRecordsSaveLocally) {
+                if (this.domain.initiationRecordsSavedLocally) {
                     this.saveTransactListLocally();
                     this.updateRiRecordLocally(this.riTraceGridData, false);
                 } else {
@@ -195,12 +192,8 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.refresh();
         angular.element('#riTraceabilityModal').modal('hide');
-        if (this.domain.initiationRecordsSaveLocally) {
-            this.domain.modifiedRiIdentRec.transactList = this.originalTransactList;
-        } else {
-            if (this.parentscope.cancelTraceableModal) {
-                this.parentscope.cancelTraceableModal();
-            }
+        if (this.parentscope.cancelTraceableModal && !this.domain.initiationRecordsSavedLocally) {
+            this.parentscope.cancelTraceableModal();
         }
     }
 
@@ -466,10 +459,6 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     cantDeleteTrace() {
         return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action && this.currentSelectedTrace.action != 'O') || (this.currentSelectedTrace && this.currentSelectedTrace.hostOrderNumber);
-    }
-
-    setOriginalTransactList(data) {
-        this.originalTransactList = angular.copy(data);
     }
 }
 

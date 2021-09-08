@@ -1,4 +1,4 @@
-// LINT_TAG 3E4D7C381AC4F8A6283C49661656246E3793FAD3D0C6F8D6C5535E8B1F7EA477
+// LINT_TAG B6AE471893981F5C56E4B1D05DBE6051981D0B34E00A83A53519001EF787C9A7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -68,7 +68,7 @@ class RISerialNumberController extends ReceivingInspectionController {
             if (this.isFromRiTraceableElementSelectModal()) {
                 importerPageScope.serialNumberModalClickOk(angular.copy(this.RISerialData));
                 angular.element('#riserialnumber').modal('hide');
-            } else if (this.domain.initiationRecordsSaveLocally) {
+            } else if (this.domain.initiationRecordsSavedLocally) {
                 this.saveTransactListLocally();
                 this.updateRiRecordLocally(this.RISerialData, true);
             } else {
