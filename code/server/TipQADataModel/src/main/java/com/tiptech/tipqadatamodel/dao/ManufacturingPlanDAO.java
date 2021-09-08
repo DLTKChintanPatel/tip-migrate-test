@@ -1,4 +1,4 @@
-// LINT_TAG A742A8473D7B1A10EB7B33B42A33BED480DA2E32548C87E6D418B93E51481CE8
+// LINT_TAG 8A761FCE2EBD22C74C326846F0441B7283ABAC367D6878FE43BC97DB8A9A2D27
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -253,7 +253,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return queryList(GManufacturingPlan.class, conditions);
     }
     
-    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String rStatus, List<String> businessUnitList) {
+    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList();
         List<OrderCondition> orderConditions= new ArrayList<>();
         if(planNumber != null) {
@@ -289,6 +289,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 conditions.add(new QueryCondition(ConditionType.LIKE, "alternate", alternate));
             } else {
                 conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
+            }
+        }
+        if(!isNullorEmpty(planningApprovalType)) {
+            if(planningApprovalType.contains("%") || planningApprovalType.contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "planningApprovalType", planningApprovalType));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "planningApprovalType", planningApprovalType));
             }
         }
         if(!isNullorEmpty(rStatus)) {
