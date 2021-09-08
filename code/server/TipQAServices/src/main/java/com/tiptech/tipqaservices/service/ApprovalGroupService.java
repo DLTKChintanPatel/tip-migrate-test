@@ -1,4 +1,4 @@
-// LINT_TAG A633E99EA971C29A6845CD02FF8BA803ECAC9C873F4C1A2E3A39DD674C2F2951
+// LINT_TAG 553C4509CF2EFEDDC87AC1E84F358801A6A5CA8990E948D278A1220EF3CB9214
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -488,7 +488,7 @@ public class ApprovalGroupService {
         return response;
     }
 
-    public ResultDTO updateApprovalGroup(ApprGroupsRequestDTO req) throws Throwable {
+    public ResultDTO updateApprovalGroup(ApprGroupsRequestDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -499,6 +499,11 @@ public class ApprovalGroupService {
             PropertyHelper.copyProperties(req, group);
             isNew = true;
         } else {
+            if(req.getBeingUpdatedFromAgent()) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Duplicate Approval Group Already Exists.");
+                return response;
+            }
             group.setGroupName(req.getGroupName());
             if(req.getForceLoginidUse() != null) {
                 group.setForceLoginidUse(req.getForceLoginidUse());
