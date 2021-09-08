@@ -1,4 +1,4 @@
-// LINT_TAG 841EE36CD9E7FB99384D1B6F2FBBE1641E7FE5FAEB59961A67EEA0150D6B15EF
+// LINT_TAG BFBF415AC2961C346AB4E2715CA161B02BB021CE584FBDBDD6AE631CE0278259
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1322,9 +1322,18 @@ class ReceivingInspectionController extends ComponentController {
             if (item.lotCode || item.heatCode || item.dateCode) {
                 let key = this.getUniqueKeyOfTraceableElement(item);
                 if (!traceableElementMap.has(key)) {
-                    let result = this.getQtyAndSerialsForUniqueTraceRow(key);
-                    item.qtySn = result.qty;
-                    item.serialsAdded = result.serialsAdded;
+                    item.serialsAdded = [];
+                    if (item.beginningSn) {
+                        item.serialsAdded.push(item.beginningSn);
+                    }
+                    traceableElementMap.set(key, item);
+                } else {
+                    let mapItem = traceableElementMap.get(key);
+                    item.qtySn += mapItem.qtySn;
+                    item.serialsAdded = mapItem.serialsAdded;
+                    if (item.beginningSn) {
+                        item.serialsAdded.push(item.beginningSn);
+                    }
                     traceableElementMap.set(key, item);
                 }
             }
@@ -1339,36 +1348,18 @@ class ReceivingInspectionController extends ComponentController {
         return lc + '#' + hc + '#' + dc;
     }
 
-    getQtyAndSerialsForUniqueTraceRow(key) {
-        let qty = 0;
-        let serialsAdded = [];
-        let list = this.domain.modifiedRiIdentRec.transactList ? angular.copy(this.domain.modifiedRiIdentRec.transactList) : [];
-        list.forEach(item => {
-            if (this.getUniqueKeyOfTraceableElement(item) == key) {
-                qty += item.qtySn;
-                if (item.beginningSn) {
-                    serialsAdded.push(item.beginningSn);
-                }
-            }
-        });
-        return {
-            'qty':          qty,
-            'serialsAdded': serialsAdded
-        };
-    }
-
     takeConfirmationToOpenTraceableElementSelectModal() {
         return this.messageDialogBoxService
             .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
 
-    updateRiRecordLocally(data, hasSerial) {
+    updateRiRecordLocally(transactList, hasSerial) {
         if (hasSerial) {
-            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
-            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (transactList.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (transactList.length) ? 'T' : 'F';
         } else {
-            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
         }
     }
 }

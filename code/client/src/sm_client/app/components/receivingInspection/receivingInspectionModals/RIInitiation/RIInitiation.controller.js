@@ -1,4 +1,4 @@
-// LINT_TAG 29E6CC6341BE1418B6CD6609BD8D8B00330FC8A838D39910F4F0C3871C1D4526
+// LINT_TAG 32BA283A42CC6D1B8F8EE6709907396EF904B71317CD0B0A6E51C2CD43C8AA92
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -57,8 +57,8 @@ class RIInitiationController extends ReceivingInspectionController {
             });
             this.saveRITransactList(hasSerialNumber, true, true).then(res => {
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
-                this.domain.initiationRecordsSaveLocally = false;
                 this.domain.initiationData = angular.copy(this.inspectionParams);
+                this.domain.initiationRecordsSavedLocally = false;
                 this.okOrCancelClickedInInitiationModal = true;
                 this.saveRiRecord().then(() => {
                     this.parentscope[this.okfunction]();
@@ -406,8 +406,9 @@ class RIInitiationController extends ReceivingInspectionController {
 
     cancelChanges() {
         this.domain.cancelChanges();
-        if (this.domain.initiationRecordsSaveLocally) {
-            this.domain.modifiedRiIdentRec.transactList = this.originalTransactList;
+        this.okOrCancelClickedInInitiationModal = true;
+        if (this.domain.initiationRecordsSavedLocally) {
+            this.domain.modifiedRiIdentRec.transactList = angular.copy(this.originalTransactList);
         }
         if (this.parentscope.RIInitiationClickCancel) {
             this.parentscope.RIInitiationClickCancel();
