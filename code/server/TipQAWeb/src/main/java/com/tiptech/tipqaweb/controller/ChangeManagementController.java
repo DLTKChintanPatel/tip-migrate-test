@@ -1,6 +1,12 @@
 // LINT_TAG 3C59FC2DA263B47262198635BEF602FD48F894952474EC1077B5EE439BE78038
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
+import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -29,6 +35,7 @@ public class ChangeManagementController {
 
     @Autowired
     ServletContext context;
+
 
     @LoggableList
     @RequestMapping(value = "/cm/queryCmList", method = RequestMethod.PUT)
@@ -59,6 +66,51 @@ public class ChangeManagementController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/createOrUpdate", method = RequestMethod.PUT)
+    public CmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody CmCreateOrUpdateRequestDTO req) {
+        CmCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.createOrUpdate(req);
+            }
+        } catch (Exception e) {
+            response = new CmCreateOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmData", method = RequestMethod.PUT)
+    public ChangeManagementResponseDTO getCmData(@RequestBody ChangeManagementRequestDTO request) {
+        ChangeManagementResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getChangeManagementData(request);
+            }
+        } catch (Exception e) {
+            response = new ChangeManagementResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmAuxiliaryData", method = RequestMethod.PUT)
+    public CmAuxiliaryDataResponseDTO getCmAuxiliaryData(@RequestBody BaseRequestDTO request) {
+        CmAuxiliaryDataResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getCmAuxiliaryData(request);
+            }
+        } catch (Exception e) {
+            response = new CmAuxiliaryDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
