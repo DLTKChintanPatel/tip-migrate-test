@@ -1,4 +1,4 @@
-// LINT_TAG AA4B8618155CD8CD5B446AC75DE78B07591D1DA917C28765522D9747DCC591E4
+// LINT_TAG A2F74E265353CED34712F0503FB7BF1D7D115621DA290CBF2364D91FC8325A26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1482,7 +1482,7 @@ public class DashboardService {
                 }
             }
 
-            mapMap = gDashboardAssignedUsersDAO.getAssignedRskCounts(session, logins);
+            mapMap = gDashboardAssignedUsersDAO.getApprRskCounts(session, logins);
             if(!mapMap.isEmpty()) {
                 for (String bu : mapMap.keySet()) {
                     userMap = mapMap.get(bu);
