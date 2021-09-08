@@ -16,7 +16,7 @@ select @filename = 'm210906a'
 DECLARE @ServiceType NVARCHAR(25) = 'TIPQA';
 DECLARE @InterfaceType NVARCHAR(25) = 'HOSTTOQA';
 DECLARE @AgentOption NVARCHAR(MAX) = '{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
-DECLARE @InterfaceOption NVARCHAR(MAX) = '{"THostToQAOptions.Data":{"CreateMatchingOperation":false,"ActivateWorkOrderSNAssign":false,"NoOfDaysToPurge":0,"ActivateWOPickList":false,"ActivateWOBOM":false,"ActivateWORouting":false,"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":"","SubInventories":"","CommonStockPlanningGrp":""}}';
+DECLARE @InterfaceOption NVARCHAR(MAX) = '{"THostToQAOptions.Data":{"CreateMatchingOperation":false,"ActivateWorkOrderSNAssign":false,"NoOfDaysToPurge":0,"ActivateWOPickList":false,"ActivateWOBOM":false,"ActivateWORouting":false,"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":"","SubInventories":""}}';
 DECLARE @AgentType NVARCHAR(25) = 'Inventory';
 DECLARE @BusinessUnitCursor CURSOR;
 DECLARE @BusinessUnit NVARCHAR(3);
