@@ -1,4 +1,4 @@
-// LINT_TAG F846CB410FD33D28D29926E69115560612EBA2B1129F4B518346BDD9BE99EFA0
+// LINT_TAG 37B5C55A9071C43AD5D3E547DB6208BE85F6BD8794DFDFF448E7EA17D2F769A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -39,6 +40,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
     private AgentLog agentLog;
     @Autowired
     private InterfaceToTipQaDataService interfaceToTipQaDAO;
+
+    @Autowired
+    private InterfaceAgentNotificationService interfaceAgentNotificationService;
 
     @Override
     public Boolean processSpecificAgent(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
@@ -129,14 +133,24 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
+    private void addErrorLogsToNotifications(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        for (AgentLogDTO log : interfaceAgentLogDTO.getLogs()) {
+            if (log.getLogLevel() == EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue()) {
+                interfaceAgentNotificationService.handleAgentNotifications(log.getLogTrace(), null, interfaceAgentLogDTO.getAgentNotifications());
+            }
+        }
+    }
+
     private Boolean processAgentBom(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Bom interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentBom(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentBom(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface staging to TipQa");
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -154,8 +168,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentCommodity(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentCommodity(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -172,8 +188,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started ItemMaster interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentItemMaster(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentItemMaster(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -192,9 +210,11 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         try {
             /** @TODO put the messages in language file */
             long logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Work Order interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentWorkOrder(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentWorkOrder(interfaceAgentLogDTO);
             logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface staging to TipQa",true);
-        }    
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
+        }
         catch (Exception e) {
             logger.error(e);
         }
@@ -210,7 +230,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                     agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Started ASL interface staging to TipQA",true
             );
-            interfaceToTipQaDAO.processAgentASL(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            interfaceToTipQaDAO.processAgentASL(interfaceAgentLogDTO);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
 
             agentLog.pushAgentLogDetail(
                     logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -232,8 +254,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Vendor staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentVendor(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentVendor(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -253,8 +277,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentProject(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentProject(interfaceAgentLogDTO);
             logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -273,8 +299,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started RepairOrder interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentRepairOrder(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentRepairOrder(interfaceAgentLogDTO);
             logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed RepairOrder interface staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -285,15 +313,17 @@ public class InterfaceToTipQaService extends InterfaceERPService {
 
         return response;
     }
-    
+
     private Boolean processAgentCustomer(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Customer staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentCustomer(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentCustomer(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Customer staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -310,8 +340,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Po Line staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentPoLine(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentPoLine(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Po Line staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -321,15 +353,17 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         }
         return response;
     }
-    
+
     private Boolean processAgentRouting(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Routing staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentRouting(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentRouting(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Routing staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -345,8 +379,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Operation staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentOperations(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentOperations(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Operation staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -361,8 +397,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Receiver staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentReceiver(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentReceiver(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Receiver staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -379,8 +417,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Department staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentDepartment(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentDepartment(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Department staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -397,8 +437,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started WorkCenter staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentWorkCenter(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentWorkCenter(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed WorkCenter staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -414,8 +456,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Personnel staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentPersonnel(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentPersonnel(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Personnel staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentPersonnel Exception: " + e.getMessage());
@@ -429,8 +473,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Inventory staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentInventory(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentInventory(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Inventory staging to TipQa",true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         }
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -557,8 +603,10 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started PO Clause interface staging to TipQa",true);
-            response = interfaceToTipQaDAO.processAgentPoClause(new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications));
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentPoClause(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed PO Clause interface staging to TipQa", true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

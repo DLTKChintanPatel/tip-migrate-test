@@ -1,4 +1,4 @@
-// LINT_TAG C7A72A9667FA7E755D99D08EFC0A518A642F911856418122914BC469B32084C4
+// LINT_TAG 54BF3B13C4EDE229023D7A7BBDA17E929B2B432304AD1F53FBC8BE3C889713A8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -83,8 +83,10 @@ public class InterfaceAgentNotificationService {
             template.setContentText(populateValues(template.getContentText(), interfaceProfile, agentInfo, false));
             template.setContentText(concatErrorLogs(template.getContentText(), notifications, agentInfo));
             GEmailMsgWeb gEmailMsg = notificationTemplateService.createEmailMsgWeb(template, acIds, List.of(acIds.getEmail()), currentDate, false);
-            // TODO: Interface email header and success message
-            notificationTemplateService.sendEmailAndInsertLogEmail(gEmailMsg, currentDate, "INT MAIL HEADER", "INT MAIL SUCCESS", emailOptions);
+
+            String header = "Interface Error Notification Mail";
+            String successMessage = "Successfully sent " + header;
+            notificationTemplateService.sendEmailAndInsertLogEmail(gEmailMsg, currentDate, header, successMessage, emailOptions);
         }
     }
 
