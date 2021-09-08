@@ -10983,4 +10983,12 @@ RSK_SUBSCRIPTIONS = RSK Subscriptions
 DROPDOWN_OPTION_LIMIT = Options not to exceed 81 characters
 DROPDOWN_OPTION_LIMIT_WARNING =  Drop down options cannot exceed 81 characters. Please correct the options and save
 RSK_VOID_WARNING=Warning\: Once you void a Document, you CANNOT undo the void. Are you sure you want to void this record?
-
+INTEGRATE_WITH_ACTIVE_DIRECTORY = Integrate with Active Directory
+HOST_URL = Host URL
+USER_CONTEXT = User Context
+USER_DN = User DN(Distinguished Name)
+USER_SCHEMA_DN = User Schema DN(Distinguished Name)
+ACTIVE_DIRECTORY_CONFIGURATION = Active Directory Configuration
+ACTIVE_DIRECTORY_AGENT_MAPPING = Active Directory and Agent Database field Mapping
+DATABASE_FIELD = Database Field
+ACTIVE_DIRECTORY_FIELD = Active Directory Field

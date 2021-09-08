@@ -1,4 +1,4 @@
-// LINT_TAG E3755FF879383A63C9AD0677CF6F503588DF248538536F0E28374C34CEFB72FE
+// LINT_TAG 85992734A4370ADC6DCC7D7F6CBC1E797A7E647521E5E3F276DBB1D485185E0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,9 @@ import com.tiptech.tipqadatamodel.dto.SAPAgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryConnectionTestReqDTO;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapReqDTO;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
@@ -484,7 +487,7 @@ public class InterfaceController {
                     processHandlerService = interfaceReportsService;
                 } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue())) {
-                    processHandlerService = interfaceToTipQaService;
+                    processHandlerService = interfaceToTipQaService; //
                 } else if(request.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
                     processHandlerService = interfaceSAPToTipQaService;
@@ -682,6 +685,54 @@ public class InterfaceController {
             logger.error(e.getMessage(),e);
             response = new RefreshSendAndCompleteResponseAndBUDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getStgTableMappingWithActiveDir", method = RequestMethod.PUT)
+    public @ResponseBody
+    ActiveDirectoryStgTableMapRespDTO getStgTableColumnsListForMapping(@RequestBody ActiveDirectoryStgTableMapReqDTO request) {
+        ActiveDirectoryStgTableMapRespDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getActiveDirMappingObjectForAgent(request);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new ActiveDirectoryStgTableMapRespDTO();
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/testActiveDirectoryConnection", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO testActiveDirectoryConnection(@RequestBody ActiveDirectoryConnectionTestReqDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null) {
+                response = interfaceService.connectToActiveDirectory(request.getActiveDirectoryConfigurationObj(), null);
+            }
+        } catch (Throwable ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new BaseDTO();
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getActiveDirectoryAttributesList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ActiveDirectoryStgTableMapRespDTO getActiveDirectoryAttributesList(@RequestBody ActiveDirectoryConnectionTestReqDTO request) {
+        ActiveDirectoryStgTableMapRespDTO response = null;
+        try {
+            if (request != null) {
+                response = interfaceService.getActiveDirectoryAttributesList(request.getActiveDirectoryConfigurationObj());
+            }
+        } catch (Throwable ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new ActiveDirectoryStgTableMapRespDTO();
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
