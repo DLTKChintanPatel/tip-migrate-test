@@ -1,4 +1,4 @@
-// LINT_TAG 4C1A8A95ADA974D8B7D4CF43AC9ABAADD3F1726ABFAC57C09784F10A506C1010
+// LINT_TAG 811BA441020056C4152201F40DA6AE03D812E39DCF8D7072CCBD9DBD73E2594
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -116,6 +117,9 @@ import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
@@ -449,6 +453,9 @@ public class LookupService {
 
     @Autowired
     private WorkOrderService workOrderService;
+
+    @Autowired
+    private ChangeManagementDAO changeManagementDAO;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -1163,6 +1170,16 @@ public class LookupService {
         return response;
     }
 
+    public FindFormChangeManagementListResponseDTO getChangeManagementFindFormList(FindFormChangeManagementRequestDTO req) {
+        FindFormChangeManagementListResponseDTO response = new FindFormChangeManagementListResponseDTO();
+        if(isNullorEmpty(req.getBusinessUnit())) {
+            req.setBusinessUnit(userInfo.getBusinessUnit());
+        }
+        List<FindFormChangeManagementResponseDTO> changeManagementList = changeManagementDAO.getChangeManagementList(req);
+        response.setChangeManagementList(changeManagementList);
+        return response;
+    }
+
     public FindFormCountryCodeListResponseDTO getCountryCodeList(FindFormCountryCodeListRequestDTO req) {
         FindFormCountryCodeListResponseDTO response = new FindFormCountryCodeListResponseDTO();
         List<GCountryCode> countryCodeList = countryCodeDAO.getCountryCodeList(req.getCountryCode(), req.getCountryName());
@@ -1255,7 +1272,7 @@ public class LookupService {
         response.setComplaintList(complaintHandlingDAO.getComplaintsForFindForm(chTypeList, request.getChnumber(), request.getChSummary(),
                 request.getCustomerNumber(), request.getChDateCreatFrom(), request.getChDateCreatTo(), request.getDateModifiedFrom(),
                 request.getDateModifiedTo(), request.getPartNumber(), request.getProductGroup(), request.getProject(),
-                request.getProgramCode(), request.getBusinessUnit()));
+                request.getProgramCode(), request.getBusinessUnit(), request.getChType()));
         return response;
     }
 
