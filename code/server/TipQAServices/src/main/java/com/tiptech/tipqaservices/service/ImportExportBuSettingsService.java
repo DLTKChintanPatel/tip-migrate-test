@@ -1,9 +1,4 @@
-// LINT_TAG D5CED07B4B188CF74384722C0B057C2E44081B5F23D0749BA5C7D2D90BC3931D
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG B17EBC7221045EB0BBA5DA2DA9C601F2958D243769757E0A926D300B35164A9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
@@ -38,7 +33,6 @@ import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
-import com.tiptech.tipqadatamodel.domain.GExportImportLog;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
@@ -156,7 +150,6 @@ import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.ServletContext;
@@ -764,5 +757,14 @@ public class ImportExportBuSettingsService {
         if (loginIdList != null) {
             importTracker.setLoginIdMap(ListUtils.listToMap(loginIdList, FindFormLoginIdDTO::getLoginId));
         }
+    }
+
+    public ExportImportLogsResponseDTO getExportImportLogs(BaseCursorRequestDTO request) throws SQLException, IOException {
+        ExportImportLogsResponseDTO responseDTO = new ExportImportLogsResponseDTO();
+        responseDTO.setLogs(exportImportLogDAO.getExportImportLogs(request.getBusinessUnit(), request.getSkipRows(), request.getTakeRows()));
+        if(request.getRequireTotalCount()) {
+            responseDTO.setTotalCount(exportImportLogDAO.getLogCount(request.getBusinessUnit()));
+        }
+        return responseDTO;
     }
 }

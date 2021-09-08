@@ -1,4 +1,4 @@
-// LINT_TAG 3BDE3794C77910F5A9C9B441B3B4E5284CE0B5D3EBD13BBA3281263B15F5D887
+// LINT_TAG E38C0D26FCDA1182080E3EBCBEA6BC0617D2E4BFC0FBA36430B892CB7750ABDB
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -46,13 +47,13 @@ public class GExportImportLogDAO extends BaseDAO {
         List<GExportImportLog> response = new ArrayList();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("select LOG_DATE, LOG_TRACE ");
+        sql.append("select LOG_DATE, LOG_TRACE, G_EXPORT_IMPORT_LOG_PK ");
         sql.append("from G_EXPORT_IMPORT_LOG ");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append(" WITH(NOLOCK) ");
         }
         sql.append("where BUSINESS_UNIT = :businessUnit ");
-        sql.append(" order by G_EXPORT_IMPORT_LOG_PK DESC ");
+        sql.append(" order by LOG_DATE DESC, G_EXPORT_IMPORT_LOG_PK DESC ");
         sql.append(" OFFSET :skipRows ROWS ");
         if(takeRows != null) {
             sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
@@ -79,6 +80,7 @@ public class GExportImportLogDAO extends BaseDAO {
         GExportImportLog exportImportLog = new GExportImportLog();
         exportImportLog.setLogDate((Date) log[0]);
         exportImportLog.setLogTrace(StringHelper.getStringValueFromQueryResult(log[1]));
+        exportImportLog.setGExportImportLogPk((log[2] != null) ? ((BigDecimal) log[2]).longValueExact() : 0L);
         return exportImportLog;
     }
 }
