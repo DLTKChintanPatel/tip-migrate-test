@@ -1,4 +1,4 @@
-// LINT_TAG 8AD3B36B79046FEB5453B851F67AE396FC97666EDB039B5EEAF1B2BC62883855
+// LINT_TAG 86B4A504FBE083C3DEE98D9B7D5EFEAF2E8EE56EF621772801B3ADAD6711D3E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9872,6 +9872,10 @@ class DataService {
         return this.doPut('fme/voidFmeDocument', params);
     }
 
+    voidRsk(params) {
+        return this.doPut('rsk/voidRskDocument', params);
+    }
+
     deleteFme(params) {
         return this.doPut('fme/delete', params);
     }
@@ -9982,6 +9986,18 @@ class DataService {
 
     deleteFmeSubscriptionRelation(params) {
         return this.doPut('subscription/deleteFmeSubscriptionRelation', params);
+    }
+
+    getRskSubscriptionList(params) {
+        return this.doPut('subscription/getRskSubscriptionList', params);
+    }
+
+    updateSaveRskSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveRskSubscriptionRelation', params);
+    }
+
+    deleteRskSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteRskSubscriptionRelation', params);
     }
 
     getFmeTaskPlanList(params) {
@@ -10236,6 +10252,10 @@ class DataService {
 
     getRskAuxiliaryData(params) {
         return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+    getRskApprovalsList(params) {
+        return this.doPut('rsk/getRskApprovalsList', params);
     }
 
     getRskTypesForReport(params) {
