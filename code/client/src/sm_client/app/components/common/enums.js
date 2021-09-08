@@ -1,4 +1,4 @@
-// LINT_TAG B44CA50D2BF993B8DDCDD86DD26DA0E4BCA2C510808DE82C848391D6E29E1142
+// LINT_TAG 30362148BBCB256A52B6FA69FFAB1E7E842612E5C98685E1249A3A432AE13BA2
 'use strict';
 
 class Enums {
@@ -1806,6 +1806,10 @@ class Enums {
         this.CM_LIST_PIVOT_CONTAINER = 'cmProcessListPivotGridContainer';
         this.CM_LIST_PIVOT_GENERIC_NAME = 'cmProcessListPivotGridGenericName';
 
+        // CM Action History
+        this.CM_ACTION_HISTORY_GRID_CONTAINER = "cmActionHistoryGridContainer";
+        this.CM_ACTION_HISTORY_GENERIC_NAME = "cmActionHistoryGenericName";
+
         // CM Type
         this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
         this.CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName';
@@ -1821,12 +1825,12 @@ class Enums {
         //Change Disposition grid
         this.CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer';
         this.CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName';
-        
-	//Change Classification grid
+
+        //Change Classification grid
         this.CM_CHANGE_CLASSIFICATION_LIST_GRID_CONTAINER = 'cmChangeClassificationListGridContainer';
         this.CM_CHANGE_CLASSIFICATION_LIST_GENERIC_NAME = 'cmChangeClassificationListGenericName';
-        
-	//Change Priority grid
+
+        //Change Priority grid
         this.CM_CHANGE_PRIORITY_LIST_GRID_CONTAINER = 'cmChangePriorityListGridContainer';
         this.CM_CHANGE_PRIORITY_LIST_GENERIC_NAME = 'cmChangePriorityListGenericName';
 

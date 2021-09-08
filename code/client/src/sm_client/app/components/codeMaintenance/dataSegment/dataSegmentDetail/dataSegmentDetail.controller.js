@@ -1,4 +1,4 @@
-// LINT_TAG EB54AF19C84005846DF38650B7AEB4F290C03C552C0227FAC761CAEB5FC89B04
+// LINT_TAG 55E8E121C028E65925C95C082B579D5984A323F55F13A77D022513F4FC10D9E9
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -817,7 +817,17 @@ class DataSegmentDetailController extends DataSegmentController {
         }
         if (this.segmentRecord.dropDownOptions) {
             customAttributes.dropdownselection = this.segmentRecord.dropDownOptions.split(',');
+            if (customAttributes.dropdownselection.length != 0) {
+                for (let i = 0; i < customAttributes.dropdownselection.length; i++ ) {
+                    if (customAttributes.dropdownselection[i].length > 81) {
+                        this.warningMessage = this.vari[0].DROPDOWN_OPTION_LIMIT_WARNING;
+                        angular.element('#warningModal').modal('show');
+                        return;
+                    }
+                }
+            }
         }
+
         if (this.segmentRecord.duration || this.segmentRecord.duration == 0) {
             customAttributes.duration = this.segmentRecord.duration;
         }
