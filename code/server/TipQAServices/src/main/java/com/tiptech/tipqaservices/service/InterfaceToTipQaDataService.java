@@ -8834,7 +8834,7 @@ stgSpecificCriteria.getSiteCode() : null,
         reqLowerLevel.setBusinessUnit(stgSnConfig.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(snUpperLevel.getBusinessUnit());
         List<LowerLevelResponseDTO> lowerLevelConfigurations = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(),
-                snUpperLevel.getUlsn(), oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, null);
+                snUpperLevel.getUlsn(), oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, stgSnConfig.getLlStepOrder());
         List<LowerConfigurationDTO> lowerLevelConfigForReq = new ArrayList<>();
         boolean sameLowerFound = false;
         for (LowerLevelResponseDTO lowLevel : lowerLevelConfigurations) {
@@ -8894,7 +8894,9 @@ stgSpecificCriteria.getSiteCode() : null,
                  stgSnConfig.getLlPartNumber() == null : snLowerLevel.getLlPartNumber().equals(
                 stgSnConfig.getLlPartNumber())) && (snLowerLevel.getLlSerialNumber() == null ?
                  stgSnConfig.getLlSerialNumber() == null : snLowerLevel.getLlSerialNumber().equals(
-                stgSnConfig.getLlSerialNumber())) && (snLowerLevel.getReceiverNumber() == null ?
+                stgSnConfig.getLlSerialNumber())) && (snLowerLevel.getStepOrder() == null ?
+                stgSnConfig.getLlStepOrder() == null : snLowerLevel.getStepOrder().equals(
+                stgSnConfig.getLlStepOrder())) && (snLowerLevel.getReceiverNumber() == null ?
  stgSnConfig.getReceiverNumber() == null : snLowerLevel.getReceiverNumber().equals(
                 stgSnConfig.getReceiverNumber()));
     }
