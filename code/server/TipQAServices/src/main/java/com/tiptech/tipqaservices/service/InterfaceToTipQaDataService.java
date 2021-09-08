@@ -1,4 +1,4 @@
-// LINT_TAG C1BA073E55D0B8A4DF93CBF16A7420215B90B6434979994D18DE4A1DCA8D0823
+// LINT_TAG EF7CD2FCC0D98A61F2595634780BE2620E26A5F456D10EE60A15EFAEB01FE170
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2893,8 +2893,7 @@ public class InterfaceToTipQaDataService {
                     EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))  ||
                     EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
                 for (Pair<StgWorkOrder,Boolean> stgWorkOrderBooleanPair : stgWorkOrdersPairForSn) {
-                    processSubAgentWoProcessSn(businessUnit, agentInfo, logId,
-                            stgWorkOrderBooleanPair.getLeft(), stgWorkOrderBooleanPair.getRight(), logs);
+                    processSubAgentWoProcessSn(stgWorkOrderBooleanPair.getLeft(), stgWorkOrderBooleanPair.getRight(), interfaceAgentLogDTO);
                 }
             } else if (stgWorkOrdersPairForSn.size() == 0 && (agentInfo.getMrpType().equals(
                     EnumTypes.MRP_TYPE.DELTEK.getValue()) || agentInfo.getMrpType().equals(
@@ -4043,17 +4042,17 @@ public class InterfaceToTipQaDataService {
         return filteredList;
     }
 
-    public Boolean processAgentSnAssign(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentSnAssign(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started SnAssign");
-            response = processSubAgentWoProcessSn(businessUnit, agentInfo, logId, null, false, logs);
+            response = processSubAgentWoProcessSn(null, false, interfaceAgentLogDTO);
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDataService.processAgentSnAssign Exception: " + e.getMessage(), logs);
-            logger.error("InterfaceToTipQaDataService.processAgentSnAssign Exception: ", e);
+            logExceptionForAgent(e, "InterfaceToTipQaDataService.processAgentSnAssign", null, interfaceAgentLogDTO);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -4070,10 +4069,14 @@ public class InterfaceToTipQaDataService {
                 && "T".equals(itemMasterExt.getTraceByInventoryItemNumber());
     }
 
-    private Boolean processSubAgentWoProcessSn(String businessUnit, AgentInfoDTO agentInfo, long logId,
-                                               StgWorkOrder stgWorkOrder, boolean isNewWorkOrder, List<AgentLogDTO> logs) throws Exception {
+    private Boolean processSubAgentWoProcessSn(StgWorkOrder stgWorkOrder, boolean isNewWorkOrder, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         int agentRecordProcessCount = 0;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> buList = new ArrayList<>();
@@ -4300,10 +4303,7 @@ public class InterfaceToTipQaDataService {
             }
         } catch (Exception e) {
             e.printStackTrace();
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception on processSubAgentWoProcessSn : " + e.getMessage(), stackTrace);
-            logger.error(e);
+            logExceptionForAgent(e, "processSubAgentWoProcessSn", null, interfaceAgentLogDTO);
             return false;
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,

@@ -1,4 +1,4 @@
-// LINT_TAG 37B5C55A9071C43AD5D3E547DB6208BE85F6BD8794DFDFF448E7EA17D2F769A3
+// LINT_TAG 3A8E3078707463AD9EA39A5A6DCB0A524ABCE012A9193FE4FBB7FEF633DAE8B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,7 +98,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentPersonnel(agentInfo, agentNotifications);
                 break;
             case SN_ASSIGN:
-                response = processAgentSnAssign(agentInfo.getBusinessUnit(), agentInfo);
+                response = processAgentSnAssign(agentInfo, agentNotifications);
                 break;
             case NONCONFORMANCE:
                 response = processAgentNonconformance(agentInfo.getBusinessUnit(), agentInfo);
@@ -551,13 +551,15 @@ public class InterfaceToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private Boolean processAgentSnAssign(String businessUnit, AgentInfoDTO agentInfo) throws Exception{
+    private Boolean processAgentSnAssign(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception{
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started SNAssign to TipQa", true);
-            response = interfaceToTipQaDAO.processAgentSnAssign(businessUnit, agentInfo, logId);
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+            response = interfaceToTipQaDAO.processAgentSnAssign(interfaceAgentLogDTO);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed SNAssign to TipQa", true);
+            addErrorLogsToNotifications(interfaceAgentLogDTO);
         } catch (Exception e) {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
