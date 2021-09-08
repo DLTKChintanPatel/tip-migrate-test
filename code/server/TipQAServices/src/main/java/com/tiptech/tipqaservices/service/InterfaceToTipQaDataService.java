@@ -1,4 +1,4 @@
-// LINT_TAG BD831821ADC4313755528FAEC22B84CDB732890EF37AF14EA1267106F9A5455F
+// LINT_TAG 902DA24269D8A1125171538767C4F5F1C2108D57D03E42B2D409BB4D83DDE9AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8834,7 +8834,7 @@ stgSpecificCriteria.getSiteCode() : null,
         reqLowerLevel.setBusinessUnit(stgSnConfig.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(snUpperLevel.getBusinessUnit());
         List<LowerLevelResponseDTO> lowerLevelConfigurations = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(),
-                snUpperLevel.getUlsn(), oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, null);
+                snUpperLevel.getUlsn(), oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, stgSnConfig.getLlStepOrder());
         List<LowerConfigurationDTO> lowerLevelConfigForReq = new ArrayList<>();
         boolean sameLowerFound = false;
         for (LowerLevelResponseDTO lowLevel : lowerLevelConfigurations) {
@@ -8894,7 +8894,9 @@ stgSpecificCriteria.getSiteCode() : null,
                  stgSnConfig.getLlPartNumber() == null : snLowerLevel.getLlPartNumber().equals(
                 stgSnConfig.getLlPartNumber())) && (snLowerLevel.getLlSerialNumber() == null ?
                  stgSnConfig.getLlSerialNumber() == null : snLowerLevel.getLlSerialNumber().equals(
-                stgSnConfig.getLlSerialNumber())) && (snLowerLevel.getReceiverNumber() == null ?
+                stgSnConfig.getLlSerialNumber())) && (snLowerLevel.getStepOrder() == null ?
+                stgSnConfig.getLlStepOrder() == null : snLowerLevel.getStepOrder().equals(
+                stgSnConfig.getLlStepOrder())) && (snLowerLevel.getReceiverNumber() == null ?
  stgSnConfig.getReceiverNumber() == null : snLowerLevel.getReceiverNumber().equals(
                 stgSnConfig.getReceiverNumber()));
     }
