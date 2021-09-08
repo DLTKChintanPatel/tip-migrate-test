@@ -1,4 +1,4 @@
-// LINT_TAG 710C6B4F33BF4C33B1017888868F38B8D7E6568171118A5D56BC89CA59FBDD73
+// LINT_TAG 86B4A504FBE083C3DEE98D9B7D5EFEAF2E8EE56EF621772801B3ADAD6711D3E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9872,6 +9872,10 @@ class DataService {
         return this.doPut('fme/voidFmeDocument', params);
     }
 
+    voidRsk(params) {
+        return this.doPut('rsk/voidRskDocument', params);
+    }
+
     deleteFme(params) {
         return this.doPut('fme/delete', params);
     }
@@ -9982,6 +9986,18 @@ class DataService {
 
     deleteFmeSubscriptionRelation(params) {
         return this.doPut('subscription/deleteFmeSubscriptionRelation', params);
+    }
+
+    getRskSubscriptionList(params) {
+        return this.doPut('subscription/getRskSubscriptionList', params);
+    }
+
+    updateSaveRskSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveRskSubscriptionRelation', params);
+    }
+
+    deleteRskSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteRskSubscriptionRelation', params);
     }
 
     getFmeTaskPlanList(params) {
@@ -10236,6 +10252,10 @@ class DataService {
 
     getRskAuxiliaryData(params) {
         return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+    getRskApprovalsList(params) {
+        return this.doPut('rsk/getRskApprovalsList', params);
     }
 
     getRskTypesForReport(params) {
@@ -10514,6 +10534,58 @@ class DataService {
 
     queryCmList(params) {
         return this.doPut('cm/queryCmList', params);
+    }
+
+    saveUpdateChangeDisposition(params) {
+        return this.doPut('cm/updateSaveChangeDisposition', params);
+    }
+
+    getChangeDispositionList(params) {
+        return this.doPut('cm/getChangeDispositionList', params);
+    }
+
+    saveUpdateChangeClassification(params) {
+        return this.doPut('cm/updateSaveChangeClassification', params);
+    }
+
+    getChangeClassificationList(params) {
+        return this.doPut('cm/getChangeClassificationList', params);
+    }
+
+    saveUpdateChangePriority(params) {
+        return this.doPut('cm/updateSaveChangePriority', params);
+    }
+
+    getChangePriorityList(params) {
+        return this.doPut('cm/getChangePriorityList', params);
+    }
+
+    getCmAuxiliaryData(params) {
+        return this.doPut('cm/getCmAuxiliaryData', params);
+    }
+
+    getCmData(params) {
+        return this.doPut('cm/getCmData', params);
+    }
+
+    getSavedCustomElementData(params) {
+        return this.doPut('generic/dataCapture/getSavedDataa', params);
+    }
+
+    saveCustomElementDataForCm(params) {
+        return this.doPut('cm/dataCapture/saveData', params);
+    }
+
+    getCmTypesToCreate(params) {
+        return this.doPut("cm/getCmTypesToCreate", params);
+    }
+
+    saveOrUpdateCmRecord(params) {
+        return this.doPut('cm/createOrUpdate', params);
+    }
+
+    getCmActionHistoryList(params) {
+        return this.doPut('cm/getCmActionHistoryList', params);
     }
 
     static factory($q, $http, restService) {

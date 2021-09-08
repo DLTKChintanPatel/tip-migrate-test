@@ -1,4 +1,4 @@
-// LINT_TAG 988C1BB6EE2E3EE50B5A911559FDB1C0FC4ABC3308BF855297A1AAF582AD80B5
+// LINT_TAG 9A8296D1F9AB8B62DB0D6360933C38F278BC8A1EEF2B80913DEE581125ECFCE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -371,6 +371,7 @@ class DmDocumentFindFormController extends ComponentController {
         this.findDmDocumentQueryResult = false;
         // angular.element( '#DmDocumentFind' ).modal( 'hide' );
         this.clearFields();
+        parentScope.dmDocumentFindClickCancel();
     }
 
     openProjectFindForm() {

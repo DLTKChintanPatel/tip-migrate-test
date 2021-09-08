@@ -1,4 +1,4 @@
-// LINT_TAG 6B190139294360B00AA042A7DF4040FFE7F52582181C20466963E84D6235E2E9
+// LINT_TAG E7A8E809A17C7C70B0143D070243E4A6ABCFF9021309496D6EC480E3342E346A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -161,8 +161,9 @@ class MfgPlanFindFormController extends ComponentController {
     }
 }
 
-export function openMfgPlanFindForm(pageScope) {
+export function openMfgPlanFindForm(pageScope, findForm = {}) {
     parentScope = pageScope;
+    ffo.findForm = findForm;
     ffo.setup();
 
     angular.element( '#mfgPlanQuery' ).modal( 'show' );

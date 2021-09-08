@@ -1,4 +1,4 @@
-// LINT_TAG 7C71932F3B4E84894BB52643A23A226D7EDE47C80AE1C273249E4E35EC29EA42
+// LINT_TAG 8CC254928C13D73C36B3F436754771929278C12949A1D4CD9FF87CC2E5B0A208
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -45,7 +45,7 @@ class DMTaskPlanTemplateController extends ComponentController {
             this.setDefaultFieldValues();
         }
 
-        this.domain.fromModule == "DM" ? this.validateUnAuthorizedAccess("DMfrmGTaskPlanTemplates657") : this.validateUnAuthorizedAccess('APQfrmApqTaskPlanTemplates1079');
+        this.validateAccess();
     }
 
     setDefaultFieldValues() {
@@ -53,6 +53,18 @@ class DMTaskPlanTemplateController extends ComponentController {
             this.domain.queryData.appliesToDM = true;
         } else if (this.domain.fromModule == 'APQ') {
             this.domain.queryData.appliesToAPQ = true;
+        } else if (this.domain.fromModule == 'CM') {
+            this.domain.queryData.appliesToCm = true;
+        }
+    }
+
+    validateAccess() {
+        if (this.domain.fromModule == 'DM') {
+            this.validateUnAuthorizedAccess("DMfrmGTaskPlanTemplates657");
+        } else if (this.domain.fromModule == 'APQ') {
+            this.validateUnAuthorizedAccess('APQfrmApqTaskPlanTemplates1079');
+        } else if (this.domain.fromModule == 'CM') {
+            this.validateUnAuthorizedAccess('CMfrmCmTaskPlanTemplate1134');
         }
     }
 
@@ -154,6 +166,7 @@ class DMTaskPlanTemplateController extends ComponentController {
                 ...this.domain.currentSelectedRecord,
                 "appliesToDM":  this.domain.currentSelectedRecord.appliesToDM ? 'T' : 'F',
                 "appliesToAPQ": this.domain.currentSelectedRecord.appliesToAPQ ? 'T' : 'F',
+                "appliesToCm":  this.domain.currentSelectedRecord.appliesToCm ? 'T' : 'F',
                 "rstatus":      reactivate ? 'A' : 'I',
             },
             "isNew":        false,
@@ -231,6 +244,8 @@ class DMTaskPlanTemplateController extends ComponentController {
                 $log.info("goingtostate=", super.getGoingToState());
                 if (this.checkNavigationValidity()) {
                     event.preventDefault();
+                } else if (!super.getGoingToState().includes('app.dmtaskplantemplate')) {
+                    this.domain.clear();
                 }
                 doLogout = false;
 

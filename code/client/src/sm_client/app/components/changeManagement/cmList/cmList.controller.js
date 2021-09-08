@@ -1,9 +1,10 @@
-// LINT_TAG 1BA2C307C9A218A4B2A4A8B3DF8F3F66532F37026C2EA10C5F2A79A5FCA38109
+// LINT_TAG B44AAE22A61573E9BB028197B2C8AF32416FF3776B0AE8A8EBCEEDC97DEEACF0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions, gridDoubleClick, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import ChangeManagementController from '../changeManagement.controller';
+import { CHANAGE_MANAGEMENT_ENUMS } from './../changeManagement.controller';
 
 class CmListController extends ChangeManagementController {
     constructor(cmListService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {

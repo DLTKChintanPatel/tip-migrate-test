@@ -1,4 +1,4 @@
-// LINT_TAG 1969F2E75333DDA32E880C5BD87CB8738D57706B82104F8A5173BA470E445E5E
+// LINT_TAG 668877D4707269294A03CA348CE00446055DD45421A7348DAF083321E4750602
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -49,6 +49,8 @@ import exportClassification from './exportClassification/exportClassification';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 import mdTaskCode from './mdTaskCode/mdTaskCode';
+import changeClassification from './changeClassification/changeClassification';
+import changePriority from './changePriority/changePriority';
 
 //import assetStatus from './assetStatus/assetStatus';
 //import assetstatusQuery from './assetStatus/assetStatusQuery';
@@ -93,6 +95,7 @@ import endUsePartModel from './endUsePartModel/endUsePartModel';
 import mdCategoryCode from './mdCategoryCode/mdCategoryCode';
 import apprReject from './apprReject/apprReject';
 import potentialAreasOfImpact from './potentialAreasOfImpact/potentialAreasOfImpact';
+import changeDisposition from './changeDisposition/changeDisposition';
 
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
@@ -180,7 +183,10 @@ let codemaintenance = angular.module('app.codemaintenance', [
     endUsePartModel.name,
     mdCategoryCode.name,
     apprReject.name,
-    potentialAreasOfImpact.name
+    potentialAreasOfImpact.name,
+    changeDisposition.name,
+    changeClassification.name,
+    changePriority.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

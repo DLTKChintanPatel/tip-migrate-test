@@ -1,11 +1,11 @@
-// LINT_TAG 6285E1C3B6726D67613E256B56CFA6F6CB336F66D330A265758B15345A551FCE
+// LINT_TAG 488C1A56CF41B79CB455E107E0C57F9762AF222316BABAFB57FE68B0FAB778FD
 'use strict';
 import $log from 'hlog';
 import CmTypeController from '../cmType.controller';
 
 class CmVoidRevisionReassignmentController extends CmTypeController {
-    constructor(cmVoidRevReasService, dataService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService) {
-        super("cmVoidRevisionReassignment", dataService, cmVoidRevReasService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(cmVoidRevReasService, dataService, cmTypeDomain, cmTypeService, $state, $q, $scope, $timeout, messageDialogBoxService) {
+        super("cmVoidRevisionReassignment", dataService, cmTypeService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.$state = $state;
         this.cmVoidRevReasService = cmVoidRevReasService;

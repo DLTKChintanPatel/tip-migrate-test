@@ -1,4 +1,4 @@
-// LINT_TAG 46AA55EDB1F67CAE93BBD2F7BDB92F4DABD3917C9C0A124AD6524F404F0516CD
+// LINT_TAG E7B39FD4F8C8C2D9188A5818A4564B6CB1479A7E9FFA115411EF0DE614737F36
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,8 +13,9 @@ import changeManagementDoamin from './changeManagement.domain';
 import changeManagementService from './changeManagement.svc';
 import changeManagementIdentification from './cmIdentification/cmIdentification';
 import cmList from './cmList/cmList';
+import cmActionHistory from './cmActionHistory/cmActionHistory';
 
-let changeManagement = angular.module('app.changeManagement', [
+let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
     'ui.bootstrap',
     messageDialogBox.name,
@@ -22,6 +23,7 @@ let changeManagement = angular.module('app.changeManagement', [
     tipqaUi.name,
     changeManagementIdentification.name,
     cmList.name,
+    cmActionHistory.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
