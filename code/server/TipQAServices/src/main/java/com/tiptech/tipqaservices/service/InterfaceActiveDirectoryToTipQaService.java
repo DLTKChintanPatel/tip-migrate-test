@@ -1,4 +1,4 @@
-// LINT_TAG 61332DCA5052D74B30D1D95304877D5D11972CB7D46F23BF3DFFF788F535AA1B
+// LINT_TAG FB2114152DF5CF02FD0401285ABE3996CA7EF97595A43EE71B114F59238135E1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
@@ -65,7 +65,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
             String emptyConfigurationFieldsString = getActiveDirEmptyConfigFieldList(hostToQAOptions.activeDirectoryConfigurationObj);
             if (!isNullorEmpty(emptyConfigurationFieldsString)) {
                 agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Unable to create LDAP Connection. Please provide correction connection input for " + emptyConfigurationFieldsString + " fields");
+                        "Unable to create LDAP Connection. Please provide correct connection input for " + emptyConfigurationFieldsString + " fields");
                 return;
             }
             LdapTemplate activeDirectoryContext = createActiveDirectoryContext(hostToQAOptions.activeDirectoryConfigurationObj, logDTO);
