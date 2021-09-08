@@ -1,4 +1,4 @@
-// LINT_TAG 4F89F1E14D48BF11C255554CBECF709777599EC03FF9DFE4B0FDFB3A959C7861
+// LINT_TAG 1ECEB19EDDFB5DF0B28254CA683DC649B7A5591BDBB4DFDFD21FB6640D46443B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -562,8 +562,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     for (Object[] queryResult : hostItemMasters) {
                         hostPartRecordDate = dateUtils.convertTimeZone((Date) queryResult[0], interfaceTimeZoneId, "UTC");
-                        hostItemRecordDate = dateUtils.convertTimeZone((Date) queryResult[2], interfaceTimeZoneId, "UTC");
-                        hostCstRecordDate = dateUtils.convertTimeZone((Date) queryResult[3], interfaceTimeZoneId, "UTC");
+                        hostItemRecordDate = dateUtils.convertTimeZone((Date) queryResult[1], interfaceTimeZoneId, "UTC");
+                        hostCstRecordDate = dateUtils.convertTimeZone((Date) queryResult[2], interfaceTimeZoneId, "UTC");
                         String partNumber = (String) queryResult[3];
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "ItemMaster record: " + partNumber, logs);

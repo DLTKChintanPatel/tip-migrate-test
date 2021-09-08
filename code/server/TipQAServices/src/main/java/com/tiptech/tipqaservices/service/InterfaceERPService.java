@@ -1,4 +1,4 @@
-// LINT_TAG A69E5CDF096B73EEAF482A41C0D167F32FEAB6DCE501A1891CE34C27096AAC6E
+// LINT_TAG D15622433F6B2E9A5E3102A0872AAE751C82AFEFE2CE63419C846E9A37A63700
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -447,7 +447,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             String startingLog = AgentUtil.getStartingLog(agentInfo); 
            
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, startingLog,true);
-            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
 
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
@@ -586,8 +586,8 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     public void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception {
         String stackTrace =  com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
-        String errorMessage = functionName + " Exception: " + ex.getMessage() + "\n" + stackTrace;
-        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage);
+        String errorMessage = functionName + " Exception: " + ex.getMessage();
+        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
         interfaceAgentNotificationService.handleAgentNotifications(errorMessage, null, logDTO.getAgentNotifications());
         logger.error(functionName + " Exception: ", ex);
     }

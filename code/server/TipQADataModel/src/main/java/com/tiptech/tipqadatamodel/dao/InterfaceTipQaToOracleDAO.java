@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -4393,10 +4394,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     }
 
     private void handleAgentNotifications(String errorMessage, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
-        InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
-        agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-        agentNotificationDTO.setErrorMsg(errorMessage);
-        agentNotificationDTO.setRecordIdentifier(identifier);
-        agentNotifications.add(agentNotificationDTO);
+        if (!isNullorEmpty(errorMessage)) {
+            InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
+            agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            agentNotificationDTO.setErrorMsg(errorMessage);
+            agentNotificationDTO.setRecordIdentifier(identifier);
+            agentNotifications.add(agentNotificationDTO);
+        }
     }
 }
