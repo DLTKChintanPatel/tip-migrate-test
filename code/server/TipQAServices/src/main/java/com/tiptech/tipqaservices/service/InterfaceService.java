@@ -1,4 +1,4 @@
-// LINT_TAG 8C970C8F63CD87AC0A17A536973BCFBA21CD536E705890CF369797B124A5B2F1
+// LINT_TAG 767A27AF9459461E1674B20171DCBA6E971EA6D2E22632F835FBAE3F9FD9004B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -215,11 +215,11 @@ public class InterfaceService {
     private BusinessUnitDAO businessUnitDAO;
 
 
-    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
+    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) throws SQLException {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
     }
     
-    public InterfaceProfileListResponseDTO getInterfaceProfiles(String businessUnit) {
+    public InterfaceProfileListResponseDTO getInterfaceProfiles(String businessUnit) throws SQLException {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
         
         List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfiles(businessUnit);
@@ -3076,7 +3076,7 @@ public class InterfaceService {
         return agentMaintenanceGridDataQueryDTO;
     }
 
-    public boolean interfaceExistsforBu(String mrpType, String businessUnit){
+    public boolean interfaceExistsforBu(String mrpType, String businessUnit) throws SQLException {
         List<InterfaceProfileToBuDTO> interfaceProfilesforBu = interfaceDAO.getInterfaceProfiles(businessUnit);
         return interfaceProfilesforBu.stream().filter(x -> mrpType.equals(x.getMrpType())).collect(Collectors.toList()).size() > 0;
     }
