@@ -1,4 +1,4 @@
-// LINT_TAG 917329ED40DB559CB4D50F552F85EE78EEDB1CCFBE26069579D4810B22F3A752
+// LINT_TAG 55E8E121C028E65925C95C082B579D5984A323F55F13A77D022513F4FC10D9E9
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -216,9 +216,13 @@ class DataSegmentDetailController extends DataSegmentController {
         this.screenIsViewOnly = true;
         if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
+            if (this.segmentRecord.rstatus == 'I') {
+                this.screenIsViewOnly = true;
+            }
         }
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
+        // this.domain.createNewDisable = false;
+        // this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
+        this.gridCanEdit = !this.domain.viewOnly || !this.screenIsViewOnly;
         this.domain.saveDataDisable = true;
     }
 
@@ -813,7 +817,17 @@ class DataSegmentDetailController extends DataSegmentController {
         }
         if (this.segmentRecord.dropDownOptions) {
             customAttributes.dropdownselection = this.segmentRecord.dropDownOptions.split(',');
+            if (customAttributes.dropdownselection.length != 0) {
+                for (let i = 0; i < customAttributes.dropdownselection.length; i++ ) {
+                    if (customAttributes.dropdownselection[i].length > 81) {
+                        this.warningMessage = this.vari[0].DROPDOWN_OPTION_LIMIT_WARNING;
+                        angular.element('#warningModal').modal('show');
+                        return;
+                    }
+                }
+            }
         }
+
         if (this.segmentRecord.duration || this.segmentRecord.duration == 0) {
             customAttributes.duration = this.segmentRecord.duration;
         }
@@ -1240,7 +1254,7 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig.onEditorPreparing =  (e) => {
             var valueChangedSuper;
             if (e.parentType === "dataRow" && e.dataField === "label") {
-                e.editorOptions.readOnly = !e.row.data.isFirstRow;
+                e.editorOptions.readOnly = !e.row.data.isFirstRow || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
                     $log.info('onValueChanged', args);
@@ -1249,7 +1263,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     valueChangedSuper(args);
                 };
             } else if (e.parentType === "dataRow" && e.dataField === "warnPriorToFailure") {
-                e.editorOptions.readOnly = e.row.data.isFirstRow || !e.row.data.maxDuration ? true : false;
+                e.editorOptions.readOnly = e.row.data.isFirstRow || !e.row.data.maxDuration ? true : false || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
                     $log.info('onValueChanged', args);
@@ -1258,7 +1272,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     valueChangedSuper(args);
                 };
             } else if (e.parentType === "dataRow" && (e.dataField === "warnMinutes" || e.dataField === "minDuration" || e.dataField === "maxDuration")) {
-                e.editorOptions.readOnly = e.row.data.isFirstRow;
+                e.editorOptions.readOnly = e.row.data.isFirstRow || this.screenIsViewOnly || this.domain.viewOnly;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
                     $log.info('onValueChanged', args);
@@ -1503,14 +1517,14 @@ class DataSegmentDetailController extends DataSegmentController {
             {
                 "alignment":    'center',
                 "dataField":    'displayOrder',
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.DISPLAY_ORDER
             },
             {
 
                 "alignment":    'center',
                 "dataField":    'testName',
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.TEST_NAME
             },
             {
@@ -1533,7 +1547,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 "alignment":    'center',
                 "dataField":    'valueDesc',
                 "caption":      lang.VALUE_DESCRIPTION,
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
             },
             {
                 "alignment": 'center',
@@ -1554,20 +1568,20 @@ class DataSegmentDetailController extends DataSegmentController {
                 "alignment":    'center',
                 "dataField":    'toleranceMin',
                 "caption":      lang.TOLERANCE_MIN,
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly
             },
             {
                 "alignment":    'center',
                 "dataField":    'toleranceMax',
                 "caption":      lang.TOLERANCE_MAX,
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly
             },
             {
                 "alignment":    'center',
                 "dataField":    'formula',
                 "caption":      lang.FORMULA,
                 "minWidth":     300,
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly
             }
         ];
         return columns;
@@ -1608,19 +1622,19 @@ class DataSegmentDetailController extends DataSegmentController {
                     if (e.dataField == "retrievalMethod") {
                         e.editorOptions.readOnly = false;
                     } else if (e.dataField == "deviceId") {
-                        if (e.row.data.retrievalMethod == "Entry" || e.row.data.retrievalMethod == "Formula") {
+                        if (e.row.data.retrievalMethod == "Entry" || e.row.data.retrievalMethod == "Formula" ||  this.screenIsViewOnly || this.domain.viewOnly) {
                             e.editorOptions.readOnly = true;
                         } else {
                             e.editorOptions.readOnly = false;
                         }
-                    } else if (e.dataField == "formula") {
-                        if (e.row.data.retrievalMethod != "Formula") {
+                    } else if (e.dataField == "formula" ) {
+                        if (e.row.data.retrievalMethod != "Formula" || this.screenIsViewOnly || this.domain.viewOnly) {
                             e.editorOptions.readOnly = true;
                         }
                     }
                 } else {
                     e.row.data.retrievalMethod = "Formula";
-                    if (e.dataField == "retrievalMethod" || e.dataField == "deviceId") {
+                    if (e.dataField == "retrievalMethod" || e.dataField == "deviceId" || this.screenIsViewOnly || this.domain.viewOnly) {
                         e.editorOptions.readOnly = true;
                     } else if (e.dataField == "formula") {
                         e.editorOptions.readOnly = false;
@@ -1909,27 +1923,27 @@ class DataSegmentDetailController extends DataSegmentController {
             {
                 "alignment":    'center',
                 "dataField":    'groupName',
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.GROUP_NAME
             },
             {
                 "alignment":    'center',
                 "dataField":    'groupNo',
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.GROUP
             },
             {
 
                 "alignment":    'center',
                 "dataField":    'assetValue',
-                "allowEditing": !this.domain.viewOnly,
+                "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang.ASSET_NUMBER_TO_CAPTURE
             },
             {
                 "alignment":          'center',
                 "dataField":          'isRequired',
                 "dataType":           "boolean",
-                "allowEditing":       !this.domain.viewOnly,
+                "allowEditing":       !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":            lang.REQUIRED,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.isRequired == 'T' ? true : false;
@@ -1965,10 +1979,13 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.domain.viewOnly'
+            "dataSource": 'vm.results',
         };
-        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": self.gridCanEdit,
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -2032,7 +2049,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         } else {
                             container.append(` `);
                         }
-                        if (!self.domain.viewOnly ) {
+                        if (!self.domain.viewOnly && !self.screenIsViewOnly ) {
                             if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
                                 container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindForm(${options.data.rowId})"></i>`)(self.scope));
                             } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {

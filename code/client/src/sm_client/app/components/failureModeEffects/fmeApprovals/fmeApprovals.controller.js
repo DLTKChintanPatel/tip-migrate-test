@@ -1,10 +1,11 @@
-// LINT_TAG 21E7F21E7BB26529242055CF0C1880524D0705D4678AFB21B7241E43B68DF53
+// LINT_TAG 19C926853D55F3FF2D99478ED4E269D0DE3A715004F44C2292F905CB9668A1C9
 'use strict';
 
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import FailureModeEffectsController from '../failureModeEffects.controller';
 
 class FmeApprovalsController extends FailureModeEffectsController {
@@ -223,26 +224,30 @@ class FmeApprovalsController extends FailureModeEffectsController {
     }
 
     saveCommentsAndAttach() {
-        if (this.updateCommentsAttachSettings.attachGrpAppr != this.previousAttachmentGrp || this.fmeData.descriptionText != this.previousDescriptionText) {
-            let params = {
-                "fmesn":        this.fmeRecord.fmesn,
-                "commentsText": this.fmeData.descriptionText != this.previousDescriptionText ? this.fmeData.descriptionText : null,
-                "commentsMtsn": this.fmeRecord.approvalMtsn,
-                "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp : null,
-                "businessUnit": this.fmeRecord.businessUnit,
-            };
-            this.fmeApprovalsService.updateFmeApprovalCommentsAndAttach(params).then(data => {
-                this.setFmeRecordAndHeader(data.fmeRecord);
-                this.unlockFme(this.fmeRecord.fmesn);
-                this.commentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
-                angular.element('#approvalCommentsModal').modal('hide');
-            });
-        }
+        saveAttachmentBars([ this.updateCommentsAttachSettings ]).then(() => {
+            if (this.updateCommentsAttachSettings.attachGrpAppr != this.previousAttachmentGrp || this.fmeData.descriptionText != this.previousDescriptionText) {
+                let params = {
+                    "fmesn":        this.fmeRecord.fmesn,
+                    "commentsText": this.fmeData.descriptionText != this.previousDescriptionText ? this.fmeData.descriptionText : null,
+                    "commentsMtsn": this.fmeRecord.approvalMtsn,
+                    "attachGrp":    this.updateCommentsAttachSettings.attachmentGrp != this.previousAttachmentGrp ? this.updateCommentsAttachSettings.attachmentGrp : null,
+                    "businessUnit": this.fmeRecord.businessUnit,
+                };
+                this.fmeApprovalsService.updateFmeApprovalCommentsAndAttach(params).then(data => {
+                    this.setFmeRecordAndHeader(data.fmeRecord);
+                    this.unlockFme(this.fmeRecord.fmesn);
+                    this.commentsAttachSettings.attachmentGrp = this.fmeRecord.attachGrpAppr;
+                    angular.element('#approvalCommentsModal').modal('hide');
+                });
+            }
+        });
     }
 
     clearCommentsAndAttach() {
-        this.fmeData.descriptionText = this.previousDescriptionText;
-        this.unlockFme(this.fmeRecord.fmesn);
+        cancelAttachmentBars([ this.updateCommentsAttachSettings ]).then(() => {
+            this.fmeData.descriptionText = this.previousDescriptionText;
+            this.unlockFme(this.fmeRecord.fmesn);
+        });
     }
 
     getReassignTo() {

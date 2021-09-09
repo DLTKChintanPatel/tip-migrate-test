@@ -1,4 +1,4 @@
-// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
+// LINT_TAG A6098CD17F28447E2FFD08067C589A7B37216779B5F6CA8C105F531EEF0F0BF3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -212,6 +212,10 @@ class DataService {
 
     getCurrentDBTime() {
         return this.doPut('getCurrentDBDate', {});
+    }
+
+    getAllTimeZoneList() {
+        return this.doPut('getAllTimeZoneList', {});
     }
 
     initStartMs() {
@@ -5966,6 +5970,10 @@ class DataService {
         return this.doPut('fme/getFmeTypeCaRelation', params);
     }
 
+    getRskTypeCaRelation(params) {
+        return this.doPut('rsk/getRskTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
@@ -9796,6 +9804,14 @@ class DataService {
         return this.doPut('fme/dataCapture/saveData', params);
     }
 
+    getSavedCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/saveData', params);
+    }
+
     getSecGrpToFmeTypeRelList(params) {
         return this.doPut("securityGroup/fmeTypeRel/list", params);
     }
@@ -9854,6 +9870,10 @@ class DataService {
 
     voidFme(params) {
         return this.doPut('fme/voidFmeDocument', params);
+    }
+
+    voidRsk(params) {
+        return this.doPut('rsk/voidRskDocument', params);
     }
 
     deleteFme(params) {
@@ -9968,12 +9988,28 @@ class DataService {
         return this.doPut('subscription/deleteFmeSubscriptionRelation', params);
     }
 
+    getRskSubscriptionList(params) {
+        return this.doPut('subscription/getRskSubscriptionList', params);
+    }
+
+    updateSaveRskSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveRskSubscriptionRelation', params);
+    }
+
+    deleteRskSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteRskSubscriptionRelation', params);
+    }
+
     getFmeTaskPlanList(params) {
         return this.doPut('fme/getFmeTaskPlanList', params);
     }
 
     saveFmeTaskPlans(params) {
         return this.doPut('fme/saveFmeTaskPlans', params);
+    }
+
+    saveRskTaskPlans(params) {
+        return this.doPut('rsk/saveRskTaskPlans', params);
     }
 
     saveOrUpdateSrLetterDistribution(params) {
@@ -10078,6 +10114,10 @@ class DataService {
 
     saveLabelData(params) {
         return this.doPut('saveLabelData', params);
+    }
+
+    getRskTypeToRptTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeToRptTypeRelList', params);
     }
 
     exportGanttChart(params) {
@@ -10212,6 +10252,10 @@ class DataService {
 
     getRskAuxiliaryData(params) {
         return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+    getRskApprovalsList(params) {
+        return this.doPut('rsk/getRskApprovalsList', params);
     }
 
     getRskTypesForReport(params) {
@@ -10452,7 +10496,7 @@ class DataService {
     }
 
     processToNextRSKStatus(params) {
-        return this.doPut('rsk/processToNextRSKStatus', params);
+        return this.doPut('rsk/processToNextStatus', params);
     }
 
     getRskData(params) {
@@ -10465,6 +10509,18 @@ class DataService {
 
     updateSaveRskTypePotentialAreasOfImpactRecord(params) {
         return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.doPut('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.doPut('interface/testActiveDirectoryConnection', params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.doPut('interface/getActiveDirectoryAttributesList', params);
     }
 
     static factory($q, $http, restService) {

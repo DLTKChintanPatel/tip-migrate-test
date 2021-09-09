@@ -1,14 +1,15 @@
-// LINT_TAG CFD66E102E888140DC327E334C3C15C440514D37CCD7D93578C71C6F3D4B0EC0
+// LINT_TAG 24A360C0BD2AA9CDD8D1E20FF62A1CCAEB3FBA94DD6C2219003A4AC31A198620
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../../components.controller';
 
 class ViewDpmResultsController extends ComponentController {
-    constructor(name, dataService, viewdpmresultsdomain, viewdpmresultsservice, $state, $stateParams, $q, $scope) {
+    constructor(name, dataService, viewdpmresultsdomain, viewdpmresultsservice, $state, $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = viewdpmresultsdomain;
         this.viewdpmresultsservice = viewdpmresultsservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;

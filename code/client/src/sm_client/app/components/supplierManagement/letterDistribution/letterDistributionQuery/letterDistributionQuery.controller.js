@@ -1,4 +1,4 @@
-// LINT_TAG ECDCA6FF97466B3B00CB996FEAAE30F2B38B7B739E196E48B743FD309060C264
+// LINT_TAG E26D3DB17F6AE4E1F8EBA9B17468A9B52749256EF429A6FDB8964E7F5526B884
 'use strict';
 import $log from 'hlog';
 import LetterDistributionController from '../letterDistribution.controller';
@@ -77,11 +77,12 @@ class LetterDistributionQueryController extends LetterDistributionController {
                 || this.domain.queryData.automateDistribution == false)
                 ? ((this.domain.queryData.automateDistribution == true) ? "T" : "F")
                 : undefined,
+            "allowMaxRecordsLimit": true
         };
         this.letterDistributionQueryService.getLetterDistributionList( params )
             .then( data => {
                 $log.info( 'letterDistributionList: ', data );
-                if ( data.message ) {
+                if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

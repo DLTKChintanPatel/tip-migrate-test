@@ -1,4 +1,4 @@
-// LINT_TAG 764C5CDCE3FFA588D74EF39203C7079EB50FBC3FE3403DBE8D2BE1C175D21A04
+// LINT_TAG 1E7FED7230A7E159BE9729E3D027E7CFEB90231886272FCB2FE9DC908C243F98
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -12,7 +12,7 @@ class dmTypeListController extends dmTypeController {
         this.dataService = dataService;
         this.dmTypeListService = dmTypeListService;
         this.$state = $state;
-
+        this.userData = this.dataService.getUser().getUserData();
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
@@ -79,6 +79,9 @@ class dmTypeListController extends dmTypeController {
                 //let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.domain.dmType;
+                if (this.domain.dmType.businessUnit != this.userData.businessUnit) {
+                    lastSelectedRow = null;
+                }
                 //let keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);

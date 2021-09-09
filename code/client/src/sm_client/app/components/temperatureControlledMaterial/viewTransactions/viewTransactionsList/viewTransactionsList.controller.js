@@ -1,4 +1,4 @@
-// LINT_TAG 3F58EDAEC264F26C28534ECE8B25E5C3E7A65D266CD3DEDF07975E22C3A5EE4F
+// LINT_TAG 1F111AB7D8139B64B51CFCC1036A90479ECDA691EC1D63A2D458D2704111F8A
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -10,8 +10,8 @@ import { setupConditionFormat, openConditionFormat } from "../../../common/condi
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 import moment from 'moment';
 class ViewTransactionsListController extends ViewTransactionsController {
-    constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'viewTransactionsList', dataService, viewtransactionsdomain, viewTransactionsListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'viewTransactionsList', dataService, viewtransactionsdomain, viewTransactionsListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -323,7 +323,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.domain.lastQuery = angular.copy(params);
         this.viewTransactionsListService.getViewTransactionQueryList(params).then(data => {
             $log.info('getViewTransactionQueryList: ', data);
-            if ( data.message ) {
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessViewTransactionsList').modal('show');
             } else {

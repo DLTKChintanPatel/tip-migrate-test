@@ -1,4 +1,4 @@
-// LINT_TAG 65DED0DA3462915F045BCFE9153408A631F02D6FAC4C34CA36983EEE593F1D6A
+// LINT_TAG 66889C760A0E25D235E82ED261ED1C03333EC03367F213CC96193A088676AA23
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -17,6 +17,7 @@ import { openProcedureCodeFindForm } from '../../common/procedureCodeFindForm/pr
 import { openAssetStatusFindForm } from '../../common/assetStatusFindForm/assetStatusFindForm.controller';
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 import moment from 'moment';
 
 class gtCalibrationScheduleController extends CodeMaintenanceController {
@@ -60,40 +61,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
-    }
-
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'gt/gtCalibrationSchedule';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-
-        return form;
-    }
-
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
-
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
-
-            form.appendChild( hiddenField );
-        } );
+        downloadFileFromServer('POST', 'gt/gtCalibrationSchedule', this.prepParamsForReport());
     }
 
     prepParamsForReport () {

@@ -1,4 +1,4 @@
-// LINT_TAG E41BB5A9197547EF2C39518560AC85163FDB6A3F5DF797E9C7751AEC467DA77B
+// LINT_TAG 408A887C666DD9D9BBDEDD68BCB08F1D543272BDA6B2482EE99127A0D69AAE10
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -224,6 +224,7 @@ class LoginIdController extends ComponentController {
             "receiveTmEmailValue":  false,
             "receiveGtEmailValue":  false,
             "receiveFmeEmailValue": false,
+            "receiveRskEmailValue": false,
             "primarySecGroup":      null,
             "rStatus":              "A"
         };
@@ -336,6 +337,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentSelectedLoginIdDetail.receiveTmEmail = this.domain.currentSelectedLoginIdDetail.receiveTmEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveGtEmail = this.domain.currentSelectedLoginIdDetail.receiveGtEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveFmeEmail = this.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue == true ? 'T' : 'F';
+            this.domain.currentSelectedLoginIdDetail.receiveRskEmail = this.domain.currentSelectedLoginIdDetail.receiveRskEmailValue == true ? 'T' : 'F';
             acIdsToSave = this.domain.currentSelectedLoginIdDetail;
         }
 
@@ -412,7 +414,8 @@ class LoginIdController extends ComponentController {
             'receiveRiEmailValue',
             'receiveTmEmailValue',
             'receiveGtEmailValue',
-            'receiveFmeEmailValue'
+            'receiveFmeEmailValue',
+            'receiveRskEmailValue'
         ];
         let emailAbsent = false;
         if (!this.domain.currentSelectedLoginIdDetail.email) {
@@ -765,6 +768,7 @@ class LoginIdController extends ComponentController {
         self.domain.currentSelectedLoginIdDetail.receiveTmEmailValue = self.domain.currentSelectedLoginIdDetail.receiveTmEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveGtEmailValue = self.domain.currentSelectedLoginIdDetail.receiveGtEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue = self.domain.currentSelectedLoginIdDetail.receiveFmeEmail == 'T' ? true : false;
+        self.domain.currentSelectedLoginIdDetail.receiveRskEmailValue = self.domain.currentSelectedLoginIdDetail.receiveRskEmail == 'T' ? true : false;
     }
 
     convertCurrentBusinessUnitDetailData(self) {
@@ -1029,7 +1033,7 @@ class LoginIdController extends ComponentController {
     performQuery(params) {
         let self = this;
         this.loginIdService.getLoginIdQueryResult(params).then(data => {
-            if (data.message) {
+            if (data.message && !self.isMessageTypeInfo(data.message, data.messageType, self.messageDialogBoxService)) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

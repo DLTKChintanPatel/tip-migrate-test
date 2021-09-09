@@ -1,4 +1,4 @@
-// LINT_TAG D4CC3B595AAC0F23E2A1D854D718F28C7584B0A83D5B7C98C1F97AB83C8CDB9B
+// LINT_TAG 2D8EE192EB84F10D6DA3BD8E3BCEAB0723FBCB386F2F02B8B3501F433B71D790
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -35,7 +35,7 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
         params.sessionDate = params.sessionDate ? this.dateToFrmtDate(params.sessionDate) : null;
         this.spcPastResultsQueryService.listSpcSubgroups(params).then(data => {
             $log.info('spcPastResultList: ', data);
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

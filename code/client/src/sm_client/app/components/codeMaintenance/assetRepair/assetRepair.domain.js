@@ -1,4 +1,4 @@
-// LINT_TAG CD12424900172E989B6BD025692D32A5E2DD12A70689851A5D529379CC917B3F
+// LINT_TAG CB82102079875BEBCE214EB81ED178D085BEFD34FE306F0D746746E8F499C04B
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,7 @@ class AssetRepairDomain {
         this.viewOnly = true;
         this.gtSetup = {};
         this.gridSettings = {};
+        this.allAttachmentBarSettings = [];
     }
 
     createRecord() {
