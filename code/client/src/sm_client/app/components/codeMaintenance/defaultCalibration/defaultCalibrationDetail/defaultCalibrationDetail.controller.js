@@ -1,4 +1,4 @@
-// LINT_TAG F55BC3B13BC81D0CFB50385D3F3A49C5553FFDB833AB15B93743293B97945569
+// LINT_TAG 6E181ACCBD8B41A62F84946BD5418AA17194224B95E7047BB102E647F5C8B48A
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -169,6 +169,11 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen () {

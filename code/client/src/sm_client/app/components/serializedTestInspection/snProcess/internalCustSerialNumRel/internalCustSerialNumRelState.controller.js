@@ -1,18 +1,18 @@
-// LINT_TAG 249DFCD1447951D6E8A5A5794F7A099D13932E95D6C9BC41ECB6FAA39545C8F8
+// LINT_TAG 9319F60C7293653641B38A71D16A4437A51F8AA1A675675C9F007438E671D0B6
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from './internalCustSerialNumRel.controller';
 
-class InternalCustSerialNumRelStateController extends InternalCustSerialNumRelController{
-      constructor(dataService, internalcustserialnumreldomain, internalcustserialnumrelservice, $state, $stateParams, $q, $scope){
-        super('internalCustSerialNumRel', dataService, internalcustserialnumreldomain, internalcustserialnumrelservice, $state, $stateParams, $q, $scope);
+class InternalCustSerialNumRelStateController extends InternalCustSerialNumRelController {
+    constructor(dataService, internalcustserialnumreldomain, internalcustserialnumrelservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('internalCustSerialNumRel', dataService, internalcustserialnumreldomain, internalcustserialnumrelservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
-    }   
-    
+    }
+
     activate() {
-        super.activate();        
-    }    
+        super.activate();
+    }
 }
 
 export default InternalCustSerialNumRelStateController;

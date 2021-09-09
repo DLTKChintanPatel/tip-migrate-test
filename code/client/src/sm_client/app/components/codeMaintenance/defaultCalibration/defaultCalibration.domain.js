@@ -1,4 +1,4 @@
-// LINT_TAG 1FBBF0CDBFCE2AD67A959BB82704BAE3F967CEA34300CE0C89A7A5F00C73CCF3
+// LINT_TAG AE3C2D51226A96782F7C36AA8050458E98E29645A9D7205457986754EC4AB346
 'use strict';
 import $log from 'hlog';
 
@@ -39,6 +39,8 @@ class DefaultCalibrationDomain {
         };
 
         this.locus = 'IP';
+
+        this.allAttachmentBarSettings = [];
     }
 
     clear () {

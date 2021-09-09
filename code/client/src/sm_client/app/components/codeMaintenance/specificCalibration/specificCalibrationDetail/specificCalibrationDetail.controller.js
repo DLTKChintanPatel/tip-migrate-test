@@ -1,4 +1,4 @@
-// LINT_TAG 5927A10820ECA9F1D083B0B0E796F6DA857232FFECBB04EF6A5C6BFE621BD00A
+// LINT_TAG 221FB5F16D4F501DC585FAD5A0F36FD2E103377154178231B0DA219BCFA8A37E
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -410,6 +410,11 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen () {

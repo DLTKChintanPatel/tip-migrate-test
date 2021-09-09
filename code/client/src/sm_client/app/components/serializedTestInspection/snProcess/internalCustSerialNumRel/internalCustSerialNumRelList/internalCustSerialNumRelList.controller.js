@@ -1,4 +1,4 @@
-// LINT_TAG 50E58692A3A665FA2E9029C9A98392FD827BBF3948F1CFF1BA51711EFD6921A3
+// LINT_TAG D4D5D92C59649C07D59230F41BB52CFE339F6A49E3CB9A1E5CFE40136E785797
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9,8 +9,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring,
     gridGetSelectedRowsDataAll, getAllSortOptions } from '../../../../grid/grid.controller';
 
 class InternalCustSerialNumRelListController extends InternalCustSerialNumRelController {
-    constructor(internalCustSerialNumRelListService, dataService, $state, internalcustserialnumreldomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('internalCustSerialNumRelList', dataService, internalcustserialnumreldomain, internalCustSerialNumRelListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(internalCustSerialNumRelListService, dataService, $state, internalcustserialnumreldomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('internalCustSerialNumRelList', dataService, internalcustserialnumreldomain, internalCustSerialNumRelListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.scope = $scope;
         this.location =  $location;

@@ -1,4 +1,4 @@
-// LINT_TAG B67355E7F439B911FFD5BBD8A1E42A5B1458D7552D290B51FB18D79C5296C92F
+// LINT_TAG 38A97FE21B25743337D18B7E5242D4921C9DC64921F9E219A617EFA66524E2CD
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -7,7 +7,7 @@ import QueryBuilderController from '../../common/queryBuilder/queryBuilder.contr
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../grid/grid.controller';
 
 class SupplierQueryController extends SupplierMasterController {
-    constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('supplierQuery', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.gridContainer = 'gridContainer';
@@ -21,6 +21,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.vnumbers = this.userData.suppliers;
         this.firstLoad = true;
         this.pivotGridConfig = null;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
 
@@ -404,7 +405,7 @@ class SupplierQueryController extends SupplierMasterController {
             this.smListGridData = this.supplierQueryService.getSupplierListData(query)
                 .then(data => {
                     $log.info('Received: ', data);
-                    if (data.message) {
+                    if (data.message && !self.isMessageTypeInfo(data.message, data.messageType, self.messageDialogBoxService)) {
                         self.warningMessage = self.getVariMessage(data.message);
                         angular.element( '#warningMessSupplierQuery' ).modal( 'show' );
                         //this.$state.go('error', { data: data.message });

@@ -1,4 +1,4 @@
-// LINT_TAG C4BE29C04E4D0AA9D30C90A5FEEE96689C65326C44C9A4ABEB792B824BE51E80
+// LINT_TAG B8A1B35700FFEF1ED2FC9D1C3E1CF6A8DA69F81728D0AAF58122AF479D73BF95
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1851,8 +1851,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     shouldCheckDispositionTaskPlanTemplates () {
-        return !this.isNullOrEmpty(this.ncLineItemOrig.disposition)
-        && !this.isNullOrEmpty(this.ncLineItem.disposition)
+        return this.ncLineItemOrig &&  !this.isNullOrEmpty(this.ncLineItemOrig.disposition)
+        && this.ncLineItem && !this.isNullOrEmpty(this.ncLineItem.disposition)
         && this.ncLineItemOrig.disposition != this.ncLineItem.disposition;
     }
 

@@ -1,6 +1,7 @@
-// LINT_TAG FA4DED5431C3135D49275EB0E650FEACF724906433155E4EEA9F493FAE1F898A
+// LINT_TAG 13D43F9692F8A5109DAA0AC3D9106C2765A06106D0F7E183A83A2AE118713F9B
 'use strict';
 import $log from 'hlog';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import ComponentController from '../../components.controller';
 
 class DefaultCalibrationController extends ComponentController {
@@ -13,6 +14,7 @@ class DefaultCalibrationController extends ComponentController {
         this.critCodeScope = $scope;
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allAttachmentBarSettings = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -166,14 +168,16 @@ class DefaultCalibrationController extends ComponentController {
     }
 
     cancelRecordChanges () {
-        this.domain.modifiedCritRecord = null;
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = false;
-        this.domain.deleteDisable = false;
-        this.domain.recordCreationInProcess = false;
-        this.updateButtons();
-        this.updateTextRevision();
-        this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.modifiedCritRecord = null;
+            this.domain.saveDataDisable = true;
+            this.domain.createNewDisable = false;
+            this.domain.deleteDisable = false;
+            this.domain.recordCreationInProcess = false;
+            this.updateButtons();
+            this.updateTextRevision();
+            this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        });
     }
 
     copyCommonCriterion ( commonCriterion ) {
@@ -204,21 +208,23 @@ class DefaultCalibrationController extends ComponentController {
     }
 
     saveRecord () {
-        this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-        if ( this.domain.modifiedCritRecord ) {
-            this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
-            this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
-            if ( this.domain.recordCreationInProcess ) {
-                this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
-                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
-                    this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                    angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
-                    return;
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
+            if ( this.domain.modifiedCritRecord ) {
+                this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
+                this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
+                if ( this.domain.recordCreationInProcess ) {
+                    this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
+                    if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
+                        this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                        angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
+                        return;
+                    }
                 }
+                this.domain.userAcceptedWarnings = [];
+                this.saveDataToDb();
             }
-            this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
-        }
+        });
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {

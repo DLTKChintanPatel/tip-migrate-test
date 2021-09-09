@@ -1,4 +1,4 @@
-// LINT_TAG 49C87D7F35F1DC02B256DEF4102AC5C8A0CD9D96A705FE65F6E1364F10969ACF
+// LINT_TAG C2AADC7894E2DF5B451D60017243D84098BAC9815EE2B54EA6D917E516A888CE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -136,31 +136,16 @@ class LinkedCaCreationPromptController {
 
     initCA() {
         let prom;
-        if (this.parentModule == 'NC') {
-            prom = this.initNc().then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessLinedCaCreate').modal('show');
-                } else {
-                    let intersect = [];
-                    if (data.caRelation && data.caRelation.length > 0 && data.caTypeList && data.caTypeList.length > 0) {
-                        //intersect with caTypeList
-                        for (let i = 0 ; i < data.caRelation.length ; i++ ) {
-                            let res = data.caTypeList.find( item => {
-                                return item.type == data.caRelation[i].type;
-                            });
-                            if (res) {
-                                intersect.push(res);
-                            }
-                        }
-                    } else {
-                        intersect = data.caTypeList;
-                    }
-                    this.caTypeListGridData = intersect;
-                }
-            });
-        } else if (this.parentModule == 'FME') {
-            prom = this.initFme().then(data => {
+        if (this.parentModule == 'NC' || this.parentModule == 'FME' || this.parentModule == 'RSK') {
+            let promise1;
+            if (this.parentModule == 'NC') {
+                promise1 = this.initNc();
+            } else if (this.parentModule == 'FME') {
+                promise1 = this.initFme();
+            } else {
+                promise1 = this.initRsk();
+            }
+            prom = promise1.then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX);
                 } else {
@@ -217,6 +202,15 @@ class LinkedCaCreationPromptController {
             "fmeTypeRev":   this.moduleRev
         };
         return this.dataService.getFmeTypeCaRelation(params).then(result => result.data);
+    }
+
+    initRsk() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rskType":      this.parentRecord.rskType,
+            "rskTypeRev":   this.moduleRev
+        };
+        return this.dataService.getRskTypeCaRelation(params).then(result => result.data);
     }
 
     nonNC() {
@@ -388,6 +382,23 @@ class LinkedCaCreationPromptController {
             this.loadCustomElementsData().then(() => {
                 this.saveCustomElementsAttachment().then(() => {
                 //Return if no parentRecordSelected
+                    let modLinkNum;
+                    switch (this.parentModule) {
+                        case 'NC':
+                            modLinkNum = this.parentRecord.ncnumber;
+                            break;
+                        case 'FME':
+                            modLinkNum = this.parentRecord.fmenumber;
+                            break;
+                        case 'RSK':
+                            modLinkNum = this.parentRecord.rsknumber;
+                            break;
+                        case 'CH':
+                            modLinkNum = this.parentRecord.chnumber;
+                            break;
+                        default:
+                            modLinkNum = "";
+                    }
                     let params = {
                         "loginId":                 this.userData.loginId,
                         "isCaCreating":            true,
@@ -446,7 +457,7 @@ class LinkedCaCreationPromptController {
                         "followupText":         '',
                         "effectivenessText":    '',
                         "dateExtendedComments": '',
-                        "modLinkNum":           (this.parentModule == "NC" ? this.parentRecord.ncnumber : (this.parentModule == "FME" ? this.parentRecord.fmenumber : "")),
+                        "modLinkNum":           modLinkNum,
                         "screenName":           this.screenName,
                         "moduleSn":             this.moduleSn,
                         "fromModuleName":       this.moduleName,

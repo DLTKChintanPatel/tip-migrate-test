@@ -1,4 +1,4 @@
-// LINT_TAG 338A84E7D677752B815B0A2C05C6F2B023AB8055577FC4EC5983F49853A72FBC
+// LINT_TAG 7EEB4CBAEBC73E72D18C424BD8FEBA25AAB7E46BEB3A9DDF6C11A4CD26D9571D
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -32,6 +32,7 @@ class BusinessUnitSetupDomain {
         this.navigateList = [];
         this.isControlInspectionsAtMbuModified = false;
         this.allAttachmentBarSettings = [];
+        this.allTimeZoneList = [];
     }
 
     setCurrentRecord(record) {

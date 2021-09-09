@@ -1,4 +1,4 @@
-// LINT_TAG F818E5D94D88892CBD45D0DCDF1AAAAEAC7B855D54059687B82EC82C535AC6D6
+// LINT_TAG FFE9CDE8CCF88B1DF2E81F64B170D479E9E444BE68627BE0C277E3C7396F175C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -98,7 +98,7 @@ class OperationCodeController extends ComponentController {
                 if (this.isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
-                } 
+                }
             });
     }
 

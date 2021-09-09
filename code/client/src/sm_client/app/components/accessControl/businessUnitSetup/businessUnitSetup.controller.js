@@ -1,4 +1,4 @@
-// LINT_TAG 57CCD3D86A60348FFA8F4D10A290A8AC623D3EB4404E564917676D19C3756189
+// LINT_TAG AB5DC0FA4E71A30E5218BEC1EC3997E35D01B7A77BC5E557931A89CEDD060F5A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,6 +24,7 @@ class BusinessUnitSetupController extends ComponentController {
         }
 
         super.activate();
+        this.loadAllTimeZoneList();
 
         let self = this;
         $scope.$on('tip:logout', () => {
@@ -221,6 +222,11 @@ class BusinessUnitSetupController extends ComponentController {
             if (buObjReq.reportHeaderImage) {
                 tempReportHeaderImage = angular.copy(buObjReq.reportHeaderImage);
                 delete buObjReq.reportHeaderImage;
+            }
+
+            if (buObjReq.timeZoneInfo) {
+                buObjReq.gBusinessUnitExt = buObjReq.gBusinessUnitExt || {};
+                buObjReq.gBusinessUnitExt.timeZoneId = buObjReq.timeZoneInfo.zoneId;
             }
 
             let params = {
@@ -572,6 +578,20 @@ class BusinessUnitSetupController extends ComponentController {
         if (!this.domain.saveDataDisable) {
             event.preventDefault();
             this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    loadAllTimeZoneList() {
+        if (this.domain.allTimeZoneList && this.domain.allTimeZoneList.length === 0) {
+            this.dataService.getAllTimeZoneList()
+                .then(data => {
+                    if (data.data.essage) {
+                        console.log("error");
+                        return;
+                    }
+                    this.domain.allTimeZoneList = data.data.timeZoneList;
+                    this.domain.currentServerTimeZone = data.data.currentServerTimeZone;
+                });
         }
     }
 }

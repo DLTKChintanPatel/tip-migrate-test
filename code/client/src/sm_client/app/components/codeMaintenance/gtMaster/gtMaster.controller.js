@@ -1,9 +1,11 @@
-// LINT_TAG 2843FF7B179EE6C4E1AF6D07D7BB3DC96EAD51A80E46CFC648BDE40C5DE263CD
+// LINT_TAG 61999EC1B45F08AC2C8E8338CCBC6325B99EE6E932293FA4A285C9E6F76272EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 
 class GTMasterController extends CodeMaintenanceController {
     constructor(gtmasterservice, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
@@ -20,6 +22,7 @@ class GTMasterController extends CodeMaintenanceController {
         this.notificationService = notificationService;
         this.domain.enablePrintLable = false;
         this.gtTypeDomain = gttypedomain;
+        this.domain.allAttachmentBarSettings = [];
 
         if (this.$state.current.name.includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
@@ -123,7 +126,9 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.segmentScope.$broadcast('SAVE_DATA');
+        });
     }
 
     // formatDates (data) {
@@ -176,22 +181,24 @@ class GTMasterController extends CodeMaintenanceController {
     // }
 
     cancelData() {
-        if (this.domain.newRecord) {
-            if (this.domain.currentSelectedRecord) {
-                this.domain.saveCancel();
-                this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
-                this.segmentScope.$broadcast('CANCEL_DATA');
+        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.newRecord) {
+                if (this.domain.currentSelectedRecord) {
+                    this.domain.saveCancel();
+                    this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
+                    this.segmentScope.$broadcast('CANCEL_DATA');
+                } else {
+                    this.domain.saveCancel();
+                    this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
+                    this.navToQueryTab();
+                }
             } else {
                 this.domain.saveCancel();
                 this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
-                this.navToQueryTab();
+                this.segmentScope.$broadcast('CANCEL_DATA');
+                this.unlockGtMaster(this.domain.gtMaster.toolNum);
             }
-        } else {
-            this.domain.saveCancel();
-            this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
-            this.segmentScope.$broadcast('CANCEL_DATA');
-            this.unlockGtMaster(this.domain.gtMaster.toolNum);
-        }
+        });
     }
 
     createNewSegment() {
@@ -1130,13 +1137,11 @@ class GTMasterController extends CodeMaintenanceController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let { form, allowPrint } = this.constructDownloadForm('GtMasterReport');
-            if (allowPrint) {
-                form.submit();
+            let params = this.prepParamsForReport();
+            if (params && params.toolNumList && params.toolNumList.length) {
+                downloadFileFromServer('POST', 'gt/getGtMasterReport', params);
             }
-            document.body.removeChild(form);
         }
-        return;
     }
 
     validateRequestData() {
@@ -1153,40 +1158,6 @@ class GTMasterController extends CodeMaintenanceController {
             isValid = false;
         }
         return isValid;
-    }
-
-    constructDownloadForm(reportType) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + "gt/get" + reportType;
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        let allowPrint = this.addFieldsToDownloadForm(form);
-
-        document.body.appendChild(form);
-
-        return {
-            form,
-            allowPrint
-        };
-    }
-
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-
-        Object.keys(params).forEach(function (key) {
-            var value = params[key];
-
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
-
-            form.appendChild(hiddenField);
-        });
-        return params && params.toolNumList && params.toolNumList.length;
     }
 
     prepParamsForReport() {
@@ -1371,6 +1342,8 @@ class GTMasterController extends CodeMaintenanceController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;

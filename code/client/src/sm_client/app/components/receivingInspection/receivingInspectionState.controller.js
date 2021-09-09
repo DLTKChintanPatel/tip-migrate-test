@@ -1,4 +1,4 @@
-// LINT_TAG 92232F816A718FF48A8AF7C16CD952778DFD0A11597220CB15CEB3DF7FEFEDD0
+// LINT_TAG CD627E6D6C82BB1ABBEE03D6DC98D28F29177CD9004ED8540FBBBC66F0700CCE
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -246,6 +246,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.domain.riAssociatedSubTierSuppliersGridData = [];
                     this.riSelectSIModalHasClosed = false;
                     this.findFormLoaded.riinitiationmodal = true;
+                    this.domain.initiationRecordsSavedLocally = true;
                     this.timeout(() => {
                         openRIInitiationModal(this);
                     }, 0);
@@ -426,7 +427,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     RIInitiationClickCancel() {
         this.unlockRecord(this.domain.currentSelectedRI.risn);
-        angular.element('#riinitiationmodal').modal('hide');
+        this.hideRiInitiationModal();
     }
 
     RIInitiationClickOK() {
@@ -434,7 +435,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
                 this.selectSI().then(() => {
                     this.integrateInventory().then(() => {
-                        // angular.element('#riinitiationmodal').modal('hide');
                         if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
                             && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
                             let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
@@ -549,13 +549,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
         let params = {
             ...this.domain.initiationData,
-            "serialList":            serialList,
-            "initialize":            true,
-            "businessUnit":          this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-            "risn":                  this.domain.modifiedRiIdentRec.riRecord.risn,
-            "userAcceptedWarnings":  this.domain.modifiedRiIdentRec.userAcceptedWarnings,
-            "riSubTierAssociations": this.riSubTierAssociationsToSave,
-            "checkForAutomation":    checkForAutomation
+            "serialList":               serialList,
+            "initialize":               true,
+            "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
+            "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
+            "riSubTierAssociations":    this.riSubTierAssociationsToSave,
+            "checkForAutomation":       checkForAutomation,
+            "selectedSourceInspection": this.selectedSIRecord ? this.selectedSIRecord.risn : null
         };
         this.saveFunction = this.RIInitiationClickOK;
         return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
@@ -570,14 +571,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         }
                     });
                 } else if (data.message == 'MATCHING_SOURCE_INSPECTION_FOUND') {
+                    let sourceInspection = (this.selectedSIRecord && this.selectedSIRecord.receiverNum) ? this.selectedSIRecord.receiverNum : data.sourceInspection;
                     let message = this.getVariMessage(data.message);
-                    message = message.replace("%1%", data.sourceInspection);
+                    message = message.replace("%1%", sourceInspection);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                         if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             this.actuallyDoInitiation(false);
                         } else {
                             this.skipUsingSourceInspection = true;
-                            this.sourceInspectionUsed = data.sourceInspection;
+                            this.sourceInspectionUsed = sourceInspection;
                             this.doSkipLot({}, false);
                         }
                     });
@@ -587,7 +589,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.handleValidationErrors(data.message);
                 }
             } else {
-                angular.element('#riinitiationmodal').modal('hide');
+                this.hideRiInitiationModal();
                 this.openRiNcHistoryModal();
                 this.domain.initiationCriteria = true;
                 let promise;
@@ -628,14 +630,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 let criteria = data.riCriteriaRecords;
                 let siCriteria = new Map();
                 for (let row of data1.riCriteriaRecords) {
-                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty });
+                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty, 'attribute': row.attribute });
                 }
                 for (let row of criteria) {
                     let key = `${row.critCode}:${row.critRev}`;
                     if (siCriteria.has(key)) {
                         let qtys = siCriteria.get(key);
-                        row.passQty = qtys.passQty;
-                        row.failQty = qtys.failQty;
+                        row.passQty = row.sampleSize < qtys.passQty ? row.sampleSize : qtys.passQty;
+                        row.failQty = row.sampleSize < qtys.failQty ? row.sampleSize : qtys.failQty;
+                        row.attribute = qtys.attribute;
                         row.operationStatus = "SOURCE";
                     }
                 }
@@ -728,7 +731,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.handleValidationErrors(data.message);
             } else {
                 angular.element('#riskiplotmodal').modal('hide');
-                angular.element('#riinitiationmodal').modal('hide');
+                this.hideRiInitiationModal();
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
@@ -1582,6 +1585,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDateDetailed(currentDate);
         return currentDate;
+    }
+
+    hideRiInitiationModal() {
+        this.domain.initiationRecordsSavedLocally = false;
+        angular.element('#riinitiationmodal').modal('hide');
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 97A1CC1F3FF3B82FD5BA00D1F537C1E86B546B9D62748D250CCFAAC2CC678298
+// LINT_TAG C54D0B507A44691DF4A987E42AA15614CEA693C573E00191E4376986BA7C2E14
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../grid/grid.controller';
 
 class RiMaintainLocByInspectionListController extends RiMaintainLocByInspectionController {
-    constructor(riMaintainLocByInspectionListService, dataService, $state, rimaintainlocbyinspectiondomain, $stateParams, $q, $scope, $location, $timeout, rimaintainlocbyinspectionservice) {
-        super('riMaintainLocByInspectionList', dataService, rimaintainlocbyinspectiondomain, riMaintainLocByInspectionListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(riMaintainLocByInspectionListService, dataService, $state, rimaintainlocbyinspectiondomain, $stateParams, $q, $scope, $location, $timeout, rimaintainlocbyinspectionservice, messageDialogBoxService) {
+        super('riMaintainLocByInspectionList', dataService, rimaintainlocbyinspectiondomain, riMaintainLocByInspectionListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
         this.riMaintainLocByInspectionListService = riMaintainLocByInspectionListService;
