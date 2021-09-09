@@ -1,4 +1,4 @@
-// LINT_TAG CC756EAF5E0C0C8D38D2DE5770F38957612503CD8F384ACA867FDC828D86FDD7
+// LINT_TAG 832A99946C1B0FE1DE316648886F0FF2D67200D57B13D02D6ACF6361EC6FABD3
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -83,7 +83,7 @@ class dmTypeListController extends dmTypeController {
                 if (this.domain.dmType.businessUnit != this.userData.businessUnit) {
                     lastSelectedRow = null;
                 }
-                if (lastSelectedRow && lastSelectedRow.dmTypeCode != rowData.dmTypeCode) {
+                if (lastSelectedRow && rowData && lastSelectedRow.dmTypeCode != rowData.dmTypeCode) {
                     lastSelectedRow = null;
                 }
                 //let keys = dataGrid.getSelectedRowKeys();

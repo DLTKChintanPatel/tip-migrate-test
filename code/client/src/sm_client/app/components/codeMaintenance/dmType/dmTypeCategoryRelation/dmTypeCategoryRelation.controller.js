@@ -1,4 +1,4 @@
-// LINT_TAG EAB28CAA17C655299ACEC5329E0BEBB408C405058AB0E7BABD778826082979C8
+// LINT_TAG 530A209C63E26E4D39DDFBBB79BB11B50D594141DBB2BAD75BC36DA75FBCD8B7
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -29,7 +29,7 @@ class dmCategoryController extends dmTypeController {
         this.newRecIndex = 0;
         this.isGridDataModified = false;
         this.warningMessOkAction = () => {};
-
+        this.isCreatingNewRelation = false;
         let self = this;
 
         $scope.$on( 'LANGUAGE_READY', () => {
@@ -260,7 +260,12 @@ class dmCategoryController extends dmTypeController {
                 if (data) {
                     self.selectedRelationIndex = self.categoryDmTypeList.indexOf(data);
                 } else {
-                    self.selectedRelationIndex = self.categoryDmTypeList.length - 1;
+                    if (self.selectedRelationIndex >= 0) {
+                        e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                    } else {
+                        self.selectedRelationIndex = self.categoryDmTypeList.length - 1;
+                        e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                    }
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
@@ -369,9 +374,14 @@ class dmCategoryController extends dmTypeController {
 
     cancelChange() {
         this.categoryDmTypeList = angular.copy(this.orignalGridData);
-        getGridInstance(this.dmcategoryTypeListGridContainer).refresh();
+        let dataGrid = getGridInstance( this.dmcategoryTypeListGridContainer );
+        if (this.isCreatingNewRelation) {
+            this.selectedRelationIndex = 0;
+        }
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.isGridDataModified = false;
         this.newRecIndex = 0;
+        this.isCreatingNewRelation = false;
     }
 
     addRow() {
@@ -386,6 +396,7 @@ class dmCategoryController extends dmTypeController {
         this.newRecIndex = this.selectedRelationIndex;
         let dataGrid = getGridInstance(this.dmcategoryTypeListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+        this.isCreatingNewRelation = true;
         this.dataChangedInGrid();
     }
 
@@ -511,6 +522,7 @@ class dmCategoryController extends dmTypeController {
                     this.orignalGridData = angular.copy(this.categoryDmTypeList);
                     this.isGridDataModified = false;
                     this.newRecIndex = 0;
+                    this.isCreatingNewRelation = false;
                 }
             } );
         }
