@@ -617,14 +617,16 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<RiRecord> getMatchingSourceInspection(String businessUnit, String poNumber, String partNumber, String supplier, String siteCode, BigDecimal riLotQty) {
+    public List<RiRecord> getMatchingSourceInspection(String businessUnit, String poNumber, String partNumber, String supplier, String siteCode, BigDecimal riLotQty, boolean activateSupplierBySite) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
 
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("supplier", supplier));
+        if(activateSupplierBySite) {
         cr.add(Restrictions.eq("siteCode", siteCode));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("inspOrigin", "S"));
         cr.add(Restrictions.eq("inspStatus", "C"));
