@@ -1,4 +1,4 @@
-// LINT_TAG D9039B7476422AA4D17F861299CF05EA7F68CF3196FD0AEE61D0FCAE76DDC93F
+// LINT_TAG CF9DAEFBEB57925F9F7F18A8577100C53042502D625F202727345A3540F0967A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -687,7 +687,13 @@ public class WorkOrderService {
         WorkOrderQueryResponseDTO response = new WorkOrderQueryResponseDTO();
         String busUnit = req.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
-        List<String> allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<String> allowedApprovalGroupsList = new ArrayList<>();
+        if(req.isIsFromDashboard() && !isNullorEmpty(req.getDashboardSelectedGroup())){
+            allowedApprovalGroupsList.add(req.getDashboardSelectedGroup());
+        } else {
+            allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        }
+
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;

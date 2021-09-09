@@ -1,4 +1,4 @@
-// LINT_TAG 2D222A115B0C2B0A2BC130DEC0D834CD183A632A534E5D9038F67C1824B5228
+// LINT_TAG ED4A9AAAAA6110C86F157DAA01EF82272CB953DB71C590DAC207BD76156AA97E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -219,7 +219,7 @@ public class ChangeManagementService {
 
         validation = ValidationType.fromString(cmTypeHist.getPoNumberValidate());
         resultPair = validationService.validatePO(session, cmRecord.getCmPo(), cmRecord.getCmLn(), cmRecord.getReleaseNum(),
-                cmRecord.getBusinessUnit(), "T", validation);
+                cmRecord.getBusinessUnit(), "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("cmPo", validation.getText());
         }

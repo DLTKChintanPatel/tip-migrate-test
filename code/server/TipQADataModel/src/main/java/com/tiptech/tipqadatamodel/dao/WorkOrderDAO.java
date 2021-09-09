@@ -1,4 +1,4 @@
-// LINT_TAG E2B562993E2BAA5A43B02FDD0F0985551B31E67124AF42FFD9B7719B1A0D99D
+// LINT_TAG 2CBDE6367DCA2E819CFBB0FBAFDE42673D3B5C9DF24C4FA4F2CDBD4DACF471F5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1778,7 +1778,11 @@ public class WorkOrderDAO extends BaseDAO {
         
         if(req.isIsFromDashboard()) {
             sb.append("        INNER JOIN (SELECT Count(ITEM_VALUE) CNT, ITEM_VALUE, BUSINESS_UNIT, PLAN_ITEM\n" +
-                        "FROM G_PLAN_APPR WHERE PLAN_APPROVAL_STATUS IS NULL AND APPROVEDBY IN (:approvalGroup)\n" +
+                        "FROM G_PLAN_APPR WHERE PLAN_APPROVAL_STATUS IS NULL AND APPROVEDBY ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sb.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sb.append("  IN (:approvalGroup)\n" +
                         "GROUP BY ITEM_VALUE, BUSINESS_UNIT, PLAN_ITEM ) APPR ");
             sb.append("        ON G_WORK_ORDERS.WORK_ORDER = APPR.ITEM_VALUE");
             sb.append("        AND G_WORK_ORDERS.BUSINESS_UNIT = APPR.BUSINESS_UNIT");
