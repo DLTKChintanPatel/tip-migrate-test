@@ -1,4 +1,4 @@
-// LINT_TAG AE6C2A8668DB3D72890F3B9F6F6D0B8024D2A2FD9A9C5770B0EE092F6E056784
+// LINT_TAG 68B1C7511DA592CD8617E284998B9B99EFE0213469EB55621E3B2342B807C998
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -21,14 +21,15 @@ public class ChangeManagementDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CM_RECORD.CMNUMBER, \n");
         sql.append(" CM_RECORD.CM_SUMMARY, \n");
-        sql.append(" CM_TYPE.TYPE, \n");
-        sql.append(" CM_TYPE.CM_STYLE, \n");
-        sql.append(" CM_RECORD.MFG_PART_NUMBER, \n");
+        sql.append(" CM_TYPE_HIST.TYPE, \n");
+        sql.append(" CM_TYPE_HIST.CM_STYLE, \n");
+        sql.append(" CM_RECORD.CM_PN, \n");
         sql.append(" CM_RECORD.CM_SUPPLIER, \n");
         sql.append(" CM_RECORD.BUSINESS_UNIT \n");
         sql.append("FROM CM_RECORD \n");
-        sql.append("    LEFT JOIN CM_TYPE ON (CM_RECORD.CM_TYPE = CM_TYPE.TYPE) \n");
-        sql.append("    AND (CM_RECORD.BUSINESS_UNIT = CM_TYPE.BUSINESS_UNIT) \n");
+        sql.append("    LEFT JOIN CM_TYPE_HIST ON (CM_RECORD.TYPE_REV = CM_TYPE_HIST.TYPE_REV) \n");
+        sql.append("    AND (CM_RECORD.CM_TYPE = CM_TYPE_HIST.TYPE) \n");
+        sql.append("    AND (CM_RECORD.BUSINESS_UNIT = CM_TYPE_HIST.BUSINESS_UNIT) \n");
         
         sql.append("WHERE CM_RECORD.BUSINESS_UNIT = :businessUnit ");
         if (!StringHelper.isNullorEmpty(req.getCmnumber())) {
@@ -46,20 +47,20 @@ public class ChangeManagementDAO extends BaseDAO {
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCmType())) {
-            sql.append("AND CM_TYPE.TYPE = :cmType ");
+            sql.append("AND CM_TYPE_HIST.TYPE = :cmType ");
         }
         if (!StringHelper.isNullorEmpty(req.getCmStyle())) {
             if (req.getCmStyle().contains("%")) {
-                sql.append("AND CM_TYPE.CM_STYLE LIKE :cmStyle ");
+                sql.append("AND CM_TYPE_HIST.CM_STYLE LIKE :cmStyle ");
             } else {
-                sql.append("AND CM_TYPE.CM_STYLE = :cmStyle ");
+                sql.append("AND CM_TYPE_HIST.CM_STYLE = :cmStyle ");
             }
         }
-        if (!StringHelper.isNullorEmpty(req.getMfgPartNumber())) {
-            if (req.getMfgPartNumber().contains("%")) {
-                sql.append("AND CM_RECORD.MFG_PART_NUMBER LIKE :partNumber ");
+        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            if (req.getPartNumber().contains("%")) {
+                sql.append("AND CM_RECORD.CM_PN LIKE :partNumber ");
             } else {
-                sql.append("AND CM_RECORD.MFG_PART_NUMBER = :partNumber ");
+                sql.append("AND CM_RECORD.CM_PN = :partNumber ");
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCmSupplier())) {
@@ -86,8 +87,8 @@ public class ChangeManagementDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(req.getCmStyle())) {
             query.setParameter("cmStyle", req.getCmStyle());
         }
-        if (!StringHelper.isNullorEmpty(req.getMfgPartNumber())) {
-            query.setParameter("partNumber", req.getMfgPartNumber());
+        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
         }
         if (!StringHelper.isNullorEmpty(req.getCmSupplier())) {
             query.setParameter("cmSupplier", req.getCmSupplier());
@@ -101,7 +102,7 @@ public class ChangeManagementDAO extends BaseDAO {
             changeManagement.setCmSummary((String) item[1]);
             changeManagement.setCmType((String) item[2]);
             changeManagement.setCmStyle((String) item[3]);
-            changeManagement.setMfgPartNumber((String) item[4]);
+            changeManagement.setPartNumber((String) item[4]);
             changeManagement.setCmSupplier((String) item[5]);
             changeManagement.setBusinessUnit((String) item[6]);
             response.add(changeManagement);

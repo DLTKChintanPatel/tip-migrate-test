@@ -31,11 +31,11 @@ Begin
 	begin
 		CREATE TABLE CM_RECORD_HIST (
       CMSN numeric(10,0) NOT NULL,
-      CMNUMBER nvarchar(10) NOT NULL,
+      CMNUMBER nvarchar(12) NOT NULL,
       CM_STATUS nvarchar(3) NULL,
       CM_WHO_RESP nvarchar(10) NULL,
       CM_DEPT_RESP nvarchar(20) NULL,
-      CM_TYPE nvarchar(2) NULL,
+      CM_TYPE nvarchar(4) NULL,
       TYPE_REV numeric(10,0) NULL,
       CM_REV nvarchar(2) NULL,
       CM_SUMMARY nvarchar(255) NULL,

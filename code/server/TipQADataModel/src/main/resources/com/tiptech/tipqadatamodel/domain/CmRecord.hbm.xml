@@ -18,7 +18,7 @@
             </column>
         </property>
         <property name="cmnumber" type="string">
-            <column name="CMNUMBER" length="10" not-null="true">
+            <column name="CMNUMBER" length="12" not-null="true">
                 <comment>CM Number: The Advance Product quality Document number based on the CM Type and system
                     generated sequence number within the CM module.
                 </comment>
@@ -44,7 +44,7 @@
             </column>
         </property>
         <property name="cmType" type="string">
-            <column name="CM_TYPE" length="2">
+            <column name="CM_TYPE" length="4">
                 <comment>CM Type: A user-defined two position alpha character field defined by the using site to
                     distinguish between different types of actions documented within
                     the CM Module.
