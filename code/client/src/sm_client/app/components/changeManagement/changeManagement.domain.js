@@ -1,4 +1,4 @@
-// LINT_TAG 720CF6774EAFB5A5949DFE9E1927834F389CEDCA80712AB01ACF22B37A8E7EF1
+// LINT_TAG 8F2CE756C37EF7E1912F6FCE55B0335DD340BD4A7B03718657A4EB69D78E4ADA
 'use strict';
 import $log from 'hlog';
 
@@ -22,6 +22,9 @@ class ChangeManagementDomain {
         this.recordLockStatusMessage = "";
         this.cmData = {};
         this.categoryList = [];
+        this.changeDispositionList = [];
+        this.changeClassificationList = [];
+        this.changePriorityList = [];
         this.currentTab = "";
         this.gridSettings = {};
         this.clear ();

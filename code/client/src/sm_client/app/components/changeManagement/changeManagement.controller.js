@@ -1,4 +1,4 @@
-// LINT_TAG E050D548150D5BF3E6A61D518999596489CA2D78EC6D201CA3173702AF62D907
+// LINT_TAG DFE13145B9DE984B92F28B859A005A0CCA6CA6F9FD96A89B58DC44888246E6AA
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -445,7 +445,7 @@ class ChangeManagementController extends ComponentController {
         this.cleanUpForPreviousRecord();
         this.domain.selectedCmListRow = record;
         this.setOriginalCurrentCmRecord(this.domain.selectedCmListRow);
-        this.domain.currentCmRecordIndex = this.domain.currentGridResults.indexOf(record);
+        this.domain.currentCmRecordIndex = this.domain.currentGridResults.findIndex(row => row.cmsn == record.cmsn && row.businessUnit == record.businessUnit);
         this.domain.setCmData({});
 
         return this.getCmData(record).then(data => {
@@ -484,10 +484,13 @@ class ChangeManagementController extends ComponentController {
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.categoryList = data.categoryList ? data.categoryList : []; // needed in processing tab
                         if (data.cmPwadmin) {
                             this.domain.cmPwadmin = data.cmPwadmin;
                         }
+                        this.domain.categoryList = data.categoryList ? data.categoryList : [];
+                        this.domain.changeDispositionList = data.changeDispositionList ? data.changeDispositionList : [];
+                        this.domain.changeClassificationList = data.changeClassificationList ? data.changeClassificationList : [];
+                        this.domain.changePriorityList = data.changePriorityList ? data.changePriorityList : [];
                     }
                 });
         }
@@ -1448,15 +1451,21 @@ class ChangeManagementController extends ComponentController {
 
     getAllValidationRequiredFieldWithDisplayLabel() {
         return {
-            'cmSummary':      'CM_SUMMARY',
-            'cmPo':           'PO_NUMBER',
-            'cmSupplier':     'SUPPLIER',
-            'siteCode':       'SITE_CODE',
-            'cmPn':           'PART_NUMBER',
-            'cmProgramcode':  'PROGRAM_CODE',
-            'cmProject':      'PROJECT',
-            'cmContract':     'CONTRACT',
-            'customerNumber': 'CUSTOMER',
+            'cmSummary':            'CM_SUMMARY',
+            'cmPo':                 'PO_NUMBER',
+            'cmSupplier':           'SUPPLIER',
+            'siteCode':             'SITE_CODE',
+            'cmPn':                 'PART_NUMBER',
+            'cmProgramcode':        'PROGRAM_CODE',
+            'cmProject':            'PROJECT',
+            'cmContract':           'CONTRACT',
+            'customerNumber':       'CUSTOMER',
+            'owner':                'OWNER',
+            'dueDate':              'DATE_DUE',
+            'category':             'CATEGORY_CODE',
+            'changeClassification': 'CHANGE_CLASSIFICATION',
+            'changeDisposition':    'CHANGE_DISPOSITION',
+            'changePriority':       'CHANGE_PRIORITY',
         };
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG B44AAE22A61573E9BB028197B2C8AF32416FF3776B0AE8A8EBCEEDC97DEEACF0
+// LINT_TAG 14C8CA002B0CF2C2277CE5C291F3C9219629A42EA48CC8C6D9B570619A0F48F2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -192,7 +192,7 @@ class CmListController extends ChangeManagementController {
             if (e.selectedRowsData.length > 0) {
                 self.domain.allSelectedCmListRows = e.selectedRowsData;
                 self.domain.selectedCmListRow = e.selectedRowsData[0];
-                self.domain.currentCmRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.currentCmRecordIndex = self.domain.currentGridResults.findIndex(row => row.cmsn == e.selectedRowsData[0].cmsn && row.businessUnit == e.selectedRowsData[0].businessUnit);
             } else {
                 self.clearGridSelection();
             }
