@@ -1,4 +1,4 @@
-// LINT_TAG A775E94DD01B9AB09E3D05B597067D480E867838D0762FDEDD91D003C0DA3CEE
+// LINT_TAG F47AAC280E01DFDC237EBBD2FF8274EC7F581A8A3FEFB30CB159EFD640F53E81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,7 +99,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
+    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) throws SQLException {
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select B.BUSINESS_UNIT, ");
 		sql.append("P.PROFILE_NAME, ");
@@ -128,7 +128,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, EnumTypes.MRP_VERSION mrpVersion) {
+    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, EnumTypes.MRP_VERSION mrpVersion) throws SQLException {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select B.BUSINESS_UNIT, ");
         sql.append("P.PROFILE_NAME, ");
@@ -170,7 +170,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, String mrpVersion) {
+    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, String mrpVersion) throws SQLException {
         StringBuilder sql = new StringBuilder();
         sql.append("select B.BUSINESS_UNIT, ");
         sql.append("P.PROFILE_NAME, ");
@@ -212,7 +212,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
+    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -271,11 +271,11 @@ public class InterfaceDAO {
 //        return interfaceProfileList;
 //    }
     
-    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) {
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) throws SQLException {
         return getInterfaceProfilesByMrpAndBU(mrpType, null);
     }
 
-    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE mrpType, List<String> businessUnits) {
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE mrpType, List<String> businessUnits) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -315,7 +315,7 @@ public class InterfaceDAO {
         return response;
     }
     
-    public List<InterfaceProfileToBuDTO> getInterfaceProfilesForList(List<String> mrpTypes) {
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesForList(List<String> mrpTypes) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
 
         StringBuilder sql = new StringBuilder(1024);
