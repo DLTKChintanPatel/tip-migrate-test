@@ -1,4 +1,4 @@
-// LINT_TAG 4F9E8D0D1EC824D30825E9F0D2F5B32C45F263409330241031B427880909D612
+// LINT_TAG 7D4A758A9D9E58201916EE9FB818C26EF1095CAE876D6CED5435D587C35B5322
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,6 +102,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String alternate;
     private boolean isFromDashboard;
     private String dashboradSelectedBU;
+    private String dashboardSelectedGroup;
     private boolean printOneReportForEachSerial;
     private boolean ignoreWildCard;
     private String priority;
@@ -664,5 +665,13 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setIncludeTimeCharges(boolean includeTimeCharges) {
         this.includeTimeCharges = includeTimeCharges;
+    }
+
+    public String getDashboardSelectedGroup() {
+        return dashboardSelectedGroup;
+    }
+
+    public void setDashboardSelectedGroup(String dashboardSelectedGroup) {
+        this.dashboardSelectedGroup = dashboardSelectedGroup;
     }
 }
