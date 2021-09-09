@@ -1,10 +1,9 @@
-// LINT_TAG 6B399315816B07308CD4D98D009CE32CD72999CFC89B83C6D83F7B8982C6DF39
+// LINT_TAG 1C23F609F8FBF62AAA399866B553D9793CC57D2DB968F5663C527EE74BFE577A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
-import com.tiptech.tipqadatamodel.domain.RskTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
@@ -12,7 +11,6 @@ import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
@@ -162,7 +160,7 @@ public class RskTypeDAO extends BaseDAO {
 
     public RskApprovals getRskApprovalsByPk(long rskApprovalsPk) {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "RskApprovalsPk", rskApprovalsPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rskApprovalsPk", rskApprovalsPk));
         return querySingle(RskApprovals.class, conditions);
     }
 
@@ -183,9 +181,8 @@ public class RskTypeDAO extends BaseDAO {
         sql.append(" RSK_APPROVALS.DATE_MODIFIED, ");
         sql.append(" RSK_APPROVALS.WHO_MODIFIED, ");
         sql.append(" RSK_APPROVALS.RSK_APPROVALS_PK ");
-        sql.append(" FROM RSK_APPROVALS RSK_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON RSK_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
+        sql.append(" FROM RSK_APPROVALS RSK_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON RSK_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" WHERE RSK_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" AND RSK_APPROVALS.RSK_TYPE = :type ");
         sql.append(" ORDER BY RSK_APPROVALS.ASMNT_ORDER \n");
 
@@ -222,9 +219,9 @@ public class RskTypeDAO extends BaseDAO {
         sql.append(" RSK_APPROVALS.DATE_MODIFIED, ");
         sql.append(" RSK_APPROVALS.WHO_MODIFIED, ");
         sql.append(" RSK_APPROVALS.RSK_APPROVALS_PK ");
-        sql.append(" FROM RSK_APPROVALS RSK_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON RSK_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
+        sql.append(" FROM RSK_APPROVALS RSK_APPROVALS ");
+        sql.append(" LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON RSK_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" WHERE RSK_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" AND RSK_APPROVALS.RSK_TYPE = :type ");
         sql.append(" AND RSK_APPROVALS.GROUP_ID = :groupId ");
         sql.append(" ORDER BY RSK_APPROVALS.ASMNT_ORDER \n");
@@ -262,24 +259,24 @@ public class RskTypeDAO extends BaseDAO {
         return queryList(RskTypeRptTypeRel.class, conditions);
     }
 
-    public List<RskTypeRptTypeRel> getRskReportTypeList(List<String> businessUnitList, List<String> caTypes ){
+    public List<RskTypeRptTypeRel> getRskReportTypeList(List<String> businessUnitList, List<String> reportSetupTypes ){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(RskTypeRptTypeRel.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-        if (caTypes != null && !caTypes.isEmpty()) {
-            ca.add(Restrictions.in("caType", caTypes));
+        if (reportSetupTypes != null && !reportSetupTypes.isEmpty()) {
+            ca.add(Restrictions.in("reportSetupType", reportSetupTypes));
         }
-        List<RskTypeRptTypeRel> caTypeRptTypeRel =  ca.list();
-        if (caTypeRptTypeRel == null) {
-            caTypeRptTypeRel = new ArrayList<>();
+        List<RskTypeRptTypeRel> rskTypeRptTypeRel =  ca.list();
+        if (rskTypeRptTypeRel == null) {
+            rskTypeRptTypeRel = new ArrayList<>();
         }
-        return caTypeRptTypeRel;
+        return rskTypeRptTypeRel;
     }
 
-    public RskTypeRptTypeRel getRskReportType(String rskType, String rskRptType, List<String> businessUnitList) {
+    public RskTypeRptTypeRel getRskReportType(String rskType, String reportSetupType, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rskRptType", rskRptType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "reportSetupType", reportSetupType));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(RskTypeRptTypeRel.class, conditions);
     }
@@ -302,68 +299,6 @@ public class RskTypeDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rskTypePotAreaOfImpactPk", rskTypePotAreaOfImpactPk));
         return querySingle(RskTypePotAreaOfImpact.class, conditions);
-    }
-
-    public List<RskTypeTaskPlanTempRelDTO> getRskTypeTaskPlanTempRelList(String rskType, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT RSK_TYPE_TASK_PLAN_TMPLT.RSK_TYPE, ");
-        sql.append(" RSK_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
-        sql.append(" G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
-        sql.append(" RSK_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
-        sql.append(" RSK_TYPE_TASK_PLAN_TMPLT.RSK_TYPE_TASK_PLAN_TMPLT_PK ");
-        sql.append(" FROM RSK_TYPE_TASK_PLAN_TMPLT RSK_TYPE_TASK_PLAN_TMPLT LEFT JOIN G_TASK_PLAN_TEMPLATE_UPPER G_TASK_PLAN_TEMPLATE_UPPER ON RSK_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
-        sql.append(" WHERE RSK_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND RSK_TYPE_TASK_PLAN_TMPLT.RSK_TYPE = (:rskType) ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("rskType", rskType);
-
-        List<Object[]> queryList = query.list();
-        List<RskTypeTaskPlanTempRelDTO> response = new ArrayList<>();
-        if (queryList != null && !queryList.isEmpty()) {
-            response = queryList.stream().map(entry -> new RskTypeTaskPlanTempRelDTO(entry)).collect(Collectors.toList());
-        }
-        return response;
-    }
-
-    public RskTypeTaskPlanTempRelDTO getRskTypeTaskPlanTempRelWithDetail(String rskType, String templateName, List<String> businessUnitList) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT RSK_TYPE_TASK_PLAN_TMPLT.RSK_TYPE, ");
-        sql.append(" RSK_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
-        sql.append(" G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
-        sql.append(" RSK_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
-        sql.append(" RSK_TYPE_TASK_PLAN_TMPLT.RSK_TYPE_TASK_PLAN_TMPLT_PK ");
-        sql.append(" FROM RSK_TYPE_TASK_PLAN_TMPLT RSK_TYPE_TASK_PLAN_TMPLT LEFT JOIN G_TASK_PLAN_TEMPLATE_UPPER ON RSK_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
-        sql.append(" WHERE RSK_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
-        sql.append(" AND RSK_TYPE_TASK_PLAN_TMPLT.RSK_TYPE = (:rskType) ");
-        sql.append(" AND RSK_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = (:templateName) ");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("businessUnitList", businessUnitList);
-        query.setParameter("rskType", rskType);
-        query.setParameter("templateName", templateName);
-
-        Object[] queryResponse = (Object[])query.uniqueResult();
-        return queryResponse == null ? null : new RskTypeTaskPlanTempRelDTO(queryResponse);
-    }
-
-    public RskTaskPlanTmplt getRskTypeTaskPlanTempRel(String rskType, String templateName, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
-        conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return querySingle(RskTaskPlanTmplt.class, conditions);
-    }
-
-    public RskTaskPlanTmplt getTaskPlanTmpltByPk(long rskTypeTaskPlanTmpltPk) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "rskTypeTaskPlanTmpltPk", rskTypeTaskPlanTmpltPk));
-        return querySingle(RskTaskPlanTmplt.class, conditions);
     }
 
     public List<RskType> getRskTypeList(List<String> rskTypes, String businessUnit) {
