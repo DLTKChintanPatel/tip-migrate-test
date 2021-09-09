@@ -3672,11 +3672,17 @@ public class InspectionService {
         List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
         
         List<IpCommCrit> commCritList = criteriaDAO.getIpCommonCriteriaList(buList, req.getCritCode(), null, null);
-        
+
+        if(commCritList.isEmpty()) {
+            response.setMessage("ENTER_VALID_COMM_CRIT");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+
         IpRecord ipRec = inspectionDAO.getIpRecord(session, req.getBusinessUnit(), req.getIpsn());
         IpSetup ipSetup = inspectionDAO.getIpSetup(req.getBusinessUnit());
         IpType ipType = inspectionDAO.getIpType( ipRec.getTypeCode(), ipRec.getTypeRev(), ipRec.getBusinessUnit() );
-        
+
         IpCommCrit crit = commCritList.get(0);
         
         List<IpCritRequiredTools> ipCommomCritRequiredTools = inspectionDAO.getIpCriteriaReqToolList(crit.getCritCode(), crit.getCritRev(), 0, crit.getBusinessUnit());
