@@ -10999,3 +10999,6 @@ MORE_SERIAL_NUMBERS_ARE_REQUIRED_FOR_THIS_RECORD_SERIAL_ENTERED_BUT_REQUIRED_MOR
 MORE_SERIAL_NUMBERS_ARE_REQUIRED_FOR_LOT_CODE_HEAT_CODE_DATE_CODE_RECORD = More Serial Numbers are required for Lot Code = %1% Heat Code = %2% Date Code = %3% record. %4% Serial Numbers have been entered, %5% are required
 TRACEABLE_ELEMENT_SELECT = Traceable Element Select
 CHOOSE_A_LOT_CODE_COMBINATION_TO_ADD_SERIAL_NUMBERS = Choose a Lot Code combination to add Serial Numbers
+GT_LABEL_OPTION=GT Label Option
+VERSION_7_375_X_1_625_INCLUDING_LOCATION=Version 7\: .375" [3/8] x 1.625" [1-5/8] Including Location
+VERSION_9_1_X_1_5_INCLUDING_PART_NUMBER=Version 9\: 1" x 1.5" Including Part Number
