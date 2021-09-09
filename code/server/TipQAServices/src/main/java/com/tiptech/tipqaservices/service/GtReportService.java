@@ -1,4 +1,4 @@
-// LINT_TAG 7320227A8BE57EA299DE19155A014ECED70E74757CAA8E77543FDD9CE2BBCF93
+// LINT_TAG 845EBB2B778B99D62F9DC10D548898C6C49063132BAEB54CFEFBDD80FFE21409
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -384,9 +384,8 @@ public class GtReportService {
     }
     
     public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);
+        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, simpleBuList);
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         gtsnRecord.setCompleteDate(dateUtils.convertToBuTimeZone(gtsnRecord.getCompleteDate(), buTimeZoneId));
         Map parameters = new HashMap();
@@ -416,13 +415,15 @@ public class GtReportService {
         parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
         parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
 
-        MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
-        certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
-        certReportMemoReq.setModuleType("GT");
-        certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
-        String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
-        certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
-        parameters.put("certReportMemoText", certReportMemoText);
+        if(gtsnRecord.getCertReportMtsn() != null) {
+            MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
+            certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
+            certReportMemoReq.setModuleType("GT");
+            certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
+            String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
+            certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
+            parameters.put("certReportMemoText", certReportMemoText);
+        }
 
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
@@ -431,7 +432,7 @@ public class GtReportService {
             parameters.put("companyLogo", image);
         }
         if(!isNull(gtsnRecord)){
-            List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnitList, req.getGtsn());
+            List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(simpleBuList, req.getGtsn());
             for(gtToolCriteriaDTO crit : resultList){
                 //get Common or Specific Criteria
                 if(("C").equals(crit.getCritType()) || ("I").equals(crit.getCritType())){

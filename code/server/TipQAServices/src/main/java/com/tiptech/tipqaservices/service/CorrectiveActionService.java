@@ -1,4 +1,4 @@
-// LINT_TAG C1B6D25E3F44D4BE4E698866C2C1AC5D86906725B9AE915D3A7F9C86689AE3B1
+// LINT_TAG D9A2000E923742BBEF6B5EB1AEBC963AA82DD803FEC5BA41C5CF27C4E177D0F1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1409,17 +1409,14 @@ public class CorrectiveActionService extends BaseDAO {
                                     ncsn = 0;
                                 }
                                 if(ncsn > 0) {
-                                    CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
-                                    linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
-                                    linkedDocument.setModLinkSn(ncsn);
-                                    linkedDocument.setModLinkFrom("NC");
-                                    linkedDocument.setModLinkNum(request.getModLinkNum());
-                                    linkedDocument.setCasn(caRecord.getCasn());
-                                    linkedDocument.setIsmaster("T");
-                                    correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
-                                    createdCaLinkedDocumentFromNC = linkedDocument;
+                                    createdCaLinkedDocumentFromNC = prepareAndSaveCaLinkedDocuments(caRecord,
+                                            "NC", ncsn, request.getModLinkNum());
                                 }
                             }
+                        }
+                        if ("CH".equals(caRecord.getModLinkFrom()) && !isNull(caRecord.getModLinkSn()) && caRecord.getModLinkSn() > 0L) {
+                            createdCaLinkedDocumentFromNC = prepareAndSaveCaLinkedDocuments(caRecord,
+                                    caRecord.getModLinkFrom(), caRecord.getModLinkSn(), request.getModLinkNum());
                         }
                     }
                 } else {
@@ -3037,7 +3034,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         validation = ValidationType.fromString(aType.getPoNumberValidate());
-        resultPair = validationService.validatePO(aCorrect.getCaPo(), aCorrect.getCaLn(), aCorrect.getReleaseNum(), businessUnit, "T", validation);
+        resultPair = validationService.validatePO(aCorrect.getCaPo(), aCorrect.getCaLn(), aCorrect.getReleaseNum(), businessUnit, "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caPo", validation.getText());
         }
@@ -4390,5 +4387,17 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         return warningMessages;
+    }
+
+    private CaLinkedDocuments prepareAndSaveCaLinkedDocuments(Correct caRecord, String modLinkFrom, long modLinkSn, String modLinkNum) {
+        CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
+        linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
+        linkedDocument.setModLinkSn(modLinkSn);
+        linkedDocument.setModLinkFrom(modLinkFrom);
+        linkedDocument.setModLinkNum(modLinkNum);
+        linkedDocument.setCasn(caRecord.getCasn());
+        linkedDocument.setIsmaster("T");
+        correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+        return linkedDocument;
     }
 }
