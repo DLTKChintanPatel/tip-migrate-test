@@ -1,4 +1,4 @@
-// LINT_TAG C2AE6D6BA6E4BE2A815AA08E0FE0432EF3C181DDC4CA283F5D3468D3906E5BAC
+// LINT_TAG CD1EFC8B2D80B0970D4A6AFF3963AC391F6F92603F26908FC47B52FC0116EDC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1459,6 +1459,7 @@ public class CustomDataCaptureService {
             uiElement = new GUiElements();
             this.initializeCustomElement(uiElement, request);
             uiElement.setElementId(oldUiElement.getElementId());
+            uiElement.setRStatus(oldUiElement.getRStatus());
             uiElement.setRevision(oldUiElement.getRevision()+1);
         } else {
             //Only for SPC
