@@ -1,10 +1,11 @@
-// LINT_TAG D0EB192346B22833C08B1A60558B66FB1B797B79DE59228A2ED916BD9B882599
+// LINT_TAG 5C9650143D1BB2DB41B050D78A9BEAEFDE622AA3EF9718EEACAE5F2C8AE9E34F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class TmTrainingTypeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> tmTrainingTypes, List<String> businessUnitList) {
-        Set<String> newTrainingTypes = tmTrainingTypes.stream().filter(type -> !exportTracker.getTrainingTypeSet().contains(type)).collect(Collectors.toSet());
+        Set<String> newTrainingTypes = tmTrainingTypes.stream().filter(type -> !exportTracker.getTrainingTypeSet().contains(type) && !StringHelper.isNullorEmpty(type)).collect(Collectors.toSet());
         if (!newTrainingTypes.isEmpty()) {
             try {
                 List<TmTrainingType> tmTrainingTypeList = tmCodeMaintDAO.getTmTrainingTypeList(new ArrayList<>(newTrainingTypes), businessUnitList);
@@ -62,7 +63,7 @@ public class TmTrainingTypeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getTmTrainingTypeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, TmTrainingType> existingTrainingType = getExistingTrainingTypeMap(resultantMigrationDTO.getTmTrainingTypeList(), businessUnitList);
             for (TmTrainingType tmTrainingType : resultantMigrationDTO.getTmTrainingTypeList()) {

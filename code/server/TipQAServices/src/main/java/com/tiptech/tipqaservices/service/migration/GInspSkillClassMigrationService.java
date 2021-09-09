@@ -1,10 +1,11 @@
-// LINT_TAG B49B6F19DC449B57FDE81CDED01AA973E9B80EFBD67A5371AD3C67A68C9C8297
+// LINT_TAG 51ACA5BB53602F73B5D833B708C1EF851A934AA463312FB9AE7F8932F3925950
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class GInspSkillClassMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> skillClasses, List<String> businessUnitList) {
-        Set<String> newSkillClasses = skillClasses.stream().filter(x -> !exportTracker.getSkillClassSet().contains(x)).collect(Collectors.toSet());
+        Set<String> newSkillClasses = skillClasses.stream().filter(x -> !exportTracker.getSkillClassSet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newSkillClasses.isEmpty()) {
             try {
                 List<GInspSkillClass> skillClassList = tmCodeMaintDAO.getGInspSkillClassList(new ArrayList<>(newSkillClasses), businessUnitList);
@@ -62,7 +63,7 @@ public class GInspSkillClassMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getSkillClassList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GInspSkillClass> existingSkillClassMap = getExistingSkillClassMap(resultantMigrationDTO.getSkillClassList(), businessUnitList);
             for (GInspSkillClass skillClass : resultantMigrationDTO.getSkillClassList()) {

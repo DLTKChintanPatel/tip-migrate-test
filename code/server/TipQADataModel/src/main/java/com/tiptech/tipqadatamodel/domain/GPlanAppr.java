@@ -1,11 +1,12 @@
-// LINT_TAG 4A5652C6521F7CDFE1A659A6A17368EEEA2F269EBA730A5CA21A1743D2695C90
+// LINT_TAG 74F3C011D0EA3F703C481271FBD5A426A6EAD3EA361353B5B7B72A205EE99E22
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -17,8 +18,8 @@ public class GPlanAppr extends DomainBase{
     private String planApprovalStatus;
     private String businessUnit;
     private String transactedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date transactionCompleted;
     private String planItem;
     private String itemValue;

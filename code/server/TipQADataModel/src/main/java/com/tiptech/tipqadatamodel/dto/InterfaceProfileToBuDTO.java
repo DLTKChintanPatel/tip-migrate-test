@@ -1,4 +1,4 @@
-// LINT_TAG E8E1939180E0BE6B0B635180653082D8675E4780FB26B1680C2F7D0BD23628B7
+// LINT_TAG 64D88FAD062748A38A0CE72075EABA2D50EEA67A7DB3832A327D032BF0FE84B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,11 +7,13 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import org.springframework.beans.BeanUtils;
 
-
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
 import java.util.Objects;
-import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -29,7 +31,7 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
         this.businessUnit = businessUnit;
     }
     
-    public InterfaceProfileToBuDTO(Object[] queryResult) {
+    public InterfaceProfileToBuDTO(Object[] queryResult) throws SQLException {
         this.businessUnit = (String)queryResult[0];
         super.setProfileName((String)queryResult[1]);
         super.setMrpType((String)queryResult[2]);
@@ -40,7 +42,19 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
         super.setSchemaPassword((String)queryResult[7]);
         super.setRevisedBy((String)queryResult[8]);
         super.setDateRevised((Date)queryResult[9]);
-        super.setErpPropertiesString((String) queryResult[10]);
+
+        if (queryResult[10] instanceof Clob) {
+            String str = "";
+            Clob clobObject = (Clob) queryResult[10];
+            if (clobObject != null) {
+                str = clobObject.getSubString(1, (int) clobObject.length());
+            }
+            super.setErpPropertiesString(str);
+        } else {
+            super.setErpPropertiesString((String)queryResult[10]);
+        }
+
+        super.setTimeZoneId((String) queryResult[11]);
     }
     
     

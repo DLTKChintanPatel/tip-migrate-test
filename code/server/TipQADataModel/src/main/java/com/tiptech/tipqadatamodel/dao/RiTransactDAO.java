@@ -492,7 +492,7 @@ public class RiTransactDAO extends BaseDAO {
             rev++;
             riTransact.setRevision(rev);
         }
-        riTransact.setDateTransact(utilDAO.getDBCurrentDate());
+        riTransact.setDateTransact(utilDAO.getCurrentUTCDate());
         session.flush();
         session.clear();
         if(isNew) {

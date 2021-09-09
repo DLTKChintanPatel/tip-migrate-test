@@ -1,4 +1,4 @@
-// LINT_TAG E16804631CF21A892B72310E6E898423356688649EA7F73DE07102D359BA3024
+// LINT_TAG FCF3CB709AC31C304B09EF7796BCC95406B02B68995D3E8AE3D2540C12BA5828
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -35,17 +38,17 @@ public class RiRecordAudit  extends DomainBase {
      private BigDecimal qtyScrap;
      private BigDecimal qtyMrb;
      private String inspBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRec;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateInsp;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateCompleted;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dueDate;
      private String drawingRev;
      private String lotNumber;
@@ -58,8 +61,8 @@ public class RiRecordAudit  extends DomainBase {
      private String wdsProject;
      private BigDecimal purchPrice;
      private String inspPriority;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date shelfLifeExpire;
      private Long timeSpent;
      private String partGroup;
@@ -73,8 +76,8 @@ public class RiRecordAudit  extends DomainBase {
      private String fromHost;
      private BigDecimal origLotQty;
      private Long srcsn;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date srcDateInserted;
      private String inspStatus;
      private String inspOrigin;
@@ -87,8 +90,8 @@ public class RiRecordAudit  extends DomainBase {
      private String serializedDateCd;
      private String startedBy;
      private String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateModified;
      private String reinspect;
      private String usedInZ14Samp;
@@ -125,8 +128,8 @@ public class RiRecordAudit  extends DomainBase {
      private Long hostInspId;
      private String whoResp;
      private String countryOfMelt;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateCreated;
      private String supplierPartNumber;
      private String partFamily;

@@ -1,4 +1,4 @@
-// LINT_TAG 6DE35CC9CC5AB6D312A300289D92E0C05DE2537C4C5AFF08845A209FA0442813
+// LINT_TAG EEFA45D7F949393FB4EA7160203B8ED6B0B972B35166A678FA7146C1530A81E0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,9 +6,9 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -24,8 +24,8 @@ public class IpCommCrit  extends DomainBase implements IpCommCritIntfc {
      private String critDesc;
      private BigDecimal aql;
      private String measurementReq;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private BigDecimal specMin;
@@ -49,8 +49,8 @@ public class IpCommCrit  extends DomainBase implements IpCommCritIntfc {
      private String referenceLocation;
      private String accountability;
      private String approvedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private long attachmentGrpTemplate;
@@ -71,8 +71,8 @@ public class IpCommCrit  extends DomainBase implements IpCommCritIntfc {
      private Long reviewCommentsMtsn;
      private String isReviewTextRevised;
      private String completedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateCompleted;
      private String prvntIfPriorCritIncmp;
      private Long critCodeOrder;

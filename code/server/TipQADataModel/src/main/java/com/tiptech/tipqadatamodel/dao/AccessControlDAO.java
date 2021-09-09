@@ -1,4 +1,4 @@
-// LINT_TAG 3C50DF2A84A375C2C829D7BFFC74F74674FE66BB39B844C0767DDDF099C8B5CF
+// LINT_TAG CD2BE347D28968A52B65983DF5345FDB490F8A3F76E9309C71E7C1CE7108D82D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -98,7 +98,7 @@ public class AccessControlDAO extends BaseDAO {
         public static final String MODIFIED = "MODIFIED";
     }
 
-    public List<LoginIdDTO> getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
+    public List<LoginIdDTO> getLoginIdQueryResult(LoginIdQueryRequestDTO request, int limit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
                 .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
@@ -304,6 +304,9 @@ public class AccessControlDAO extends BaseDAO {
         if (!isNullorEmpty(request.getPersonnelId())) {
             query.setParameter("personnelId", request.getPersonnelId());
         }
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
 
         List<Object[]> queryResult = query.list();
         List<LoginIdDTO> response = new ArrayList();
@@ -361,7 +364,7 @@ public class AccessControlDAO extends BaseDAO {
         acIdSupplierRel.setSiteCode(siteCode);
         acIdSupplierRel.setBusinessUnit(businessUnit);
         acIdSupplierRel.setIsDefault(isDefault);
-        acIdSupplierRel.setDateModified(dateUtils.getCurrentDBDate());
+        acIdSupplierRel.setDateModified(dateUtils.getCurrentUTCDate());
         acIdSupplierRel.setWhoModified(whoModified);
         acIdSupplierRel.setRecordStatus(RECORD_STATUS.ADDED);
 
@@ -415,7 +418,7 @@ public class AccessControlDAO extends BaseDAO {
 
         acIdSupplierRelAudit.setRecordStatus(RECORD_STATUS.REMOVED);
         acIdSupplierRelAudit.setWhoModified(whoModified);
-        acIdSupplierRelAudit.setDateModified(dateUtils.getCurrentDBDate());
+        acIdSupplierRelAudit.setDateModified(dateUtils.getCurrentUTCDate());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -509,7 +512,7 @@ public class AccessControlDAO extends BaseDAO {
             (String loginid, String businessUnit, String whoModified, Session session) throws Exception {
         AcIdSupplierRel acIdSupplierRel = getDefaultAcIdSupplierRel(loginid, businessUnit, session);
         acIdSupplierRel.setWhoModified(whoModified);
-        acIdSupplierRel.setDateModified(dateUtils.getCurrentDBDate());
+        acIdSupplierRel.setDateModified(dateUtils.getCurrentUTCDate());
         acIdSupplierRel.setRecordStatus(RECORD_STATUS.MODIFIED);
         acIdSupplierRel.setIsDefault(IS_DEFAULT.FALSE);
 
@@ -535,7 +538,7 @@ public class AccessControlDAO extends BaseDAO {
         acIdSupplierRel.setIsDefault(IS_DEFAULT.TRUE);
         acIdSupplierRel.setRecordStatus(RECORD_STATUS.MODIFIED);
         acIdSupplierRel.setWhoModified(whoModified);
-        acIdSupplierRel.setDateModified(dateUtils.getCurrentDBDate());
+        acIdSupplierRel.setDateModified(dateUtils.getCurrentUTCDate());
 
         AcIdSupplierRelAudit acIdSupplierRelAudit = new AcIdSupplierRelAudit(acIdSupplierRel);
 
@@ -1014,7 +1017,7 @@ public class AccessControlDAO extends BaseDAO {
                 acIdsBum.setShowPartCost(request.getWhenViewingScreen());
                 acIdsBum.setPrintPartCost(request.getWhenPrintingReport());
 
-                acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
+                acIdsBum.setDateRevised(dateUtils.getCurrentUTCDate());
                 acIdsBum.setRevisedBy(revisedBy);
                 acIdsBum.setRevision(acIdsBum.getRevision() + 1);
                 AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
@@ -1391,7 +1394,7 @@ public class AccessControlDAO extends BaseDAO {
 
         gProjectIdRelAudit.setRecordStatus(RECORD_STATUS.REMOVED);
         gProjectIdRelAudit.setWhoModified(whoModified);
-        gProjectIdRelAudit.setDateModified(dateUtils.getCurrentDBDate());
+        gProjectIdRelAudit.setDateModified(dateUtils.getCurrentUTCDate());
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1425,7 +1428,7 @@ public class AccessControlDAO extends BaseDAO {
         gProjectIdRel.setBusinessUnit(businessUnit);
         gProjectIdRel.setProject(project);
         gProjectIdRel.setWhoModified(whoModified);
-        gProjectIdRel.setDateModified(dateUtils.getCurrentDBDate());
+        gProjectIdRel.setDateModified(dateUtils.getCurrentUTCDate());
         gProjectIdRel.setRecordStatus(RECORD_STATUS.ADDED);
 
         GProjectIdRelAudit gProjectIdRelAudit = new GProjectIdRelAudit(gProjectIdRel);
@@ -2171,7 +2174,7 @@ public class AccessControlDAO extends BaseDAO {
 
         cr = session.createCriteria(GMotd.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.ge("expireDate", dateUtils.getCurrentDBDate()));
+        cr.add(Restrictions.ge("expireDate", dateUtils.getCurrentUTCDate()));
 
         // and ((readEveryLogin = T) OR (motdSN > topSN))
         cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));

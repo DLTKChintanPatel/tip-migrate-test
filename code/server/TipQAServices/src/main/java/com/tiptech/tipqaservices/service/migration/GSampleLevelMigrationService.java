@@ -1,4 +1,4 @@
-// LINT_TAG 79371B22B7CCA4DD8D226B831F343D78054D28332132B6922CC84300C4CB496F
+// LINT_TAG 59EF0C724126DA2F2BE4BCFBBBF7F3BDE7622270D95AF5134ED308AF939CFDD2
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.GSampleLetterMigrationDTO;
 import com.tiptech.tipqaservices.dto.migration.GSampleLevelMigrationDTO;
@@ -48,7 +49,7 @@ public class GSampleLevelMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> sampleLevelList, List<String> businessUnitList) {
-        sampleLevelList = sampleLevelList.stream().filter(sampleLevel -> !exportTracker.getgSampleLevelSet().contains(sampleLevel) && !isNull(sampleLevel)).collect(Collectors.toSet());
+        sampleLevelList = sampleLevelList.stream().filter(sampleLevel -> !exportTracker.getgSampleLevelSet().contains(sampleLevel) && !StringHelper.isNullorEmpty(sampleLevel)).collect(Collectors.toSet());
         if (!sampleLevelList.isEmpty()) {
             try {
                 List<GSampleLevels> gSampleLevelObjList = gSampleLevelsDAO.getGSampleLevelList(new ArrayList<>(sampleLevelList), businessUnitList);
@@ -97,7 +98,7 @@ public class GSampleLevelMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgSampleLevelList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GSampleLevels> existingSampleLevels = getExistingSampleLevelsMap(resultantMigrationDTO.getgSampleLevelList(), businessUnitList);
 

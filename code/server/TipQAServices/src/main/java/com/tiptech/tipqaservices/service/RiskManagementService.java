@@ -1,73 +1,79 @@
-// LINT_TAG 93650CA7A5155BEF91B9D394E093FBDF0F04E455ABAB89CA5D583B42CC1D0FD4
+// LINT_TAG 7BFCEB018B57847FFEFECBFC16EB4EC32EFD30E829EC0E6664A9C00EB86FB709
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
-import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
-import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
-import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
-import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
-import com.tiptech.tipqadatamodel.dao.RskVoidDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
-import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
+import com.tiptech.tipqadatamodel.dao.RskEscalationDAO;
+import com.tiptech.tipqadatamodel.dao.RskTaskPlanDAO;
+import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
+import com.tiptech.tipqadatamodel.dao.RskVoidDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
-import com.tiptech.tipqadatamodel.domain.RskRecord;
-import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
-import com.tiptech.tipqadatamodel.domain.RskTypeHist;
-import com.tiptech.tipqadatamodel.domain.RskAging;
-import com.tiptech.tipqadatamodel.domain.RskAppr;
-import com.tiptech.tipqadatamodel.domain.RskPwadmin;
-import com.tiptech.tipqadatamodel.domain.RskType;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.domain.RskAging;
+import com.tiptech.tipqadatamodel.domain.RskAppr;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
+import com.tiptech.tipqadatamodel.domain.RskPwadmin;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
+import com.tiptech.tipqadatamodel.domain.RskType;
+import com.tiptech.tipqadatamodel.domain.RskTypeHist;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactSaveUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskApprovalCommentsAttachRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskListResultDTO;
 import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.RskTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTrackingReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiskManagementModuleResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveRiskManagementModuleDTO;
+import com.tiptech.tipqadatamodel.dto.SaveRskEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.PotentialAreasOfImpactResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignRskRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.RskActionHistoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.RskActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskAdditionalInfoDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateResponseDTO;
@@ -82,19 +88,16 @@ import com.tiptech.tipqaservices.dto.RskListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.RskReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
-import com.tiptech.tipqaservices.dto.ReassignRskRequestDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -120,6 +123,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.IncRevLetter;
@@ -204,66 +208,293 @@ public class RiskManagementService extends BaseDAO {
     private RskEscalationDAO rskEscalationDAO;
 
     @Autowired
-    private NotificationTemplateService notificationTemplateService;
+    private NotificationTemplateService notificationTemplateService; //NOPMD
 
     @Autowired
     private GCategoryDAO gCategoryDAO;
 
     @Autowired
-    private GRiskAssessmentLevelDAO gRiskAssessmentLevelDAO;
+    private RskTaskPlanDAO rskTaskPlanDAO;
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
 
-    @Autowired
-    private RskTaskPlanDAO rskTaskPlanDAO;
+    public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
+        RskListResponseDTO response = new RskListResponseDTO();
 
-    public RskPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
-        RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), RskPwadmin.class);;
-        RskPwAdminResponseDTO response = new RskPwAdminResponseDTO();
-        response.setRskPwadmin(rskPwAdmin);
-        return response;
-    }
-
-    public RiskManagementModuleResponseDTO saveOrUpdateRiskManagementModule(SaveRiskManagementModuleDTO saveRiskManagementModuleDTO) {
-        RiskManagementModuleResponseDTO response = new RiskManagementModuleResponseDTO();
-        if (securityDAO.saveOrUpdateRiskManagementModule(saveRiskManagementModuleDTO.getRskPwadmin())) {
-            response.setRskPwadmin(saveRiskManagementModuleDTO.getRskPwadmin());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
         }
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+
+        String cond = projectAccess.createProjectSQL("RSK_RECORD.RSK_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
+        List<String> rskTypesToEdit = allowDenyMap.get("RSKTypesEdit");
+
+        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus);
+        if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
+
+        HashMap<String, String> rskTypesAvailableToViewOnly = new HashMap<>();
+
+        //RskTypes which are available to view and/or edit
+        for (String key : rskTypesToView) {
+            rskTypesAvailableToViewOnly.put(key, key);
+        }
+
+        //Keep RskTypes which are available to view only(not available for edit)
+        for (String key : rskTypesToEdit) {
+            rskTypesAvailableToViewOnly.remove(key);
+        }
+
+        //Mark flag in read only RSKs.
+        for (RskListResultDTO rskRecord : rskRecords) {
+            if (rskTypesAvailableToViewOnly.containsKey(rskRecord.getRskType())) {
+                rskRecord.setRskViewOnly(Boolean.TRUE);
+            } else {
+                rskRecord.setRskViewOnly(Boolean.FALSE);
+            }
+        }
+
+        if(request.getShowLine() == null || !request.getShowLine()) {
+            //Remove the Duplicates
+            HashSet<Pair<Long, String>> seen = new HashSet<>();
+            rskRecords.removeIf(e -> !seen.add(new ImmutablePair<>(e.getRsksn(), e.getBusinessUnit())));
+        }
+
+        response.setRskResultDTOList(rskRecords);
+
         return response;
-    }
-    public RskAuxiliaryDataResponseDTO getRskAuxiliaryData(BaseRequestDTO request) throws Exception {
-        RskAuxiliaryDataResponseDTO response = new RskAuxiliaryDataResponseDTO();
-        List<String> buList = new ArrayList<>();
-        buList.add(request.getBusinessUnit());
-        RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), RskPwadmin.class);
-        List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-                "A", null, null,"T", null), buList);
-        List<GRiskAssessmentLevel> riskAssessmentLevelList = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(buList);
-        response.setRskPwadmin(rskPwAdmin);
-        response.setCategoryList(categoryList);
-        response.setRiskAssessmentLevelList(riskAssessmentLevelList);
-        return response;
-    }
-    public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
-        RskTypeListResponseDTO responseDTO = new RskTypeListResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(buList));
-        return responseDTO;
     }
 
-    public RskTypeToCaTypeRelListResponseDTO getRskTypeToCaTypeRelList(BaseRequestDTO req){
-        RskTypeToCaTypeRelListResponseDTO response = new RskTypeToCaTypeRelListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setRskTypeToRskCaTypeList(riskManagementDAO.getRskTypeToCaTypeRelList(businessUnits));
-        return response;
+    private boolean validateForRestrictSupplier(String supplier) {
+        return isNullorEmpty(userInfo.getRestrictSupplier()) ||  !isNullorEmpty(supplier);
     }
 
+    private boolean isRskRecordModified(RskRecord previousVersion, RskRecord currentVersion) {
+        String[] excludedProperties = {"rskRecordPk", "whoModified", "revision", "dateModified", "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised"};
+        return  ("T".equalsIgnoreCase(currentVersion.getIsApprovalTextRevised()))
+                || ("T".equalsIgnoreCase(currentVersion.getIsClosureTextRevised()))
+                || ("T".equalsIgnoreCase(currentVersion.getIsProcessingTextRevised()))
+//                || ("T".equalsIgnoreCase(currentVersion.getIsRiskTextRevised()))
+                || PropertyHelper.isModified(previousVersion, currentVersion, false, excludedProperties);
+    }
 
-    public RskTaskPlanListResponseDTO getRskTaskPlanList(RskTaskPlanListRequestDTO request) {
-        RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();
-        response.setRskTaskPlanList(rskTaskPlanDAO.getRskTaskPlanListByRsksn(request.getBusinessUnit(), request.getRsksn()));
-        return response;
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        return (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+    }
+
+    private void validateRskRecordIdentification(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist, boolean userAcceptAllWarning,
+                                                 Map<String, String> fails, List<String> businessUnitList) {
+
+        String businessUnit = rskRecord.getBusinessUnit();
+        ResultAndMessage resultPair;
+        ValidationType validation;
+
+        if("T".equals(rskTypeHist.getForceRskSummary()) && isNullorEmpty(rskRecord.getRskSummary())) {
+            fails.put("rskSummary", "V");
+        }
+
+        validation = ValidationType.fromString(rskTypeHist.getPoNumberValidate());
+        resultPair = validationService.validatePO(session, rskRecord.getRskPo(), rskRecord.getRskLn(), rskRecord.getReleaseNum(), rskRecord.getBusinessUnit(), "T", validation, false);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("rskPo", validation.getText());
+        }
+
+
+        // Reference comment from CA: rjw 4/26/2018: WR-II-35481-0122.04
+        //  Per discussion w/Jim on clarifying the requirements for Site Code:
+        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
+        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
+        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
+        //  don't validate because siteCodevalidate can only be O or D
+        validation = ValidationType.fromString(rskTypeHist.getSnValidate());
+        resultPair = validationService.validateSupplier(session, rskRecord.getRskSupplier(), rskRecord.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("rskSupplier", validation.getText());
+        }
+        // If previous check for Supplier is valid, check siteCode using Supplier validation
+        //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
+        //  we want validation to fail if it's not valid. This is a case of bad setup
+        //  in RSK Type.
+//        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+        if (userInfo.isActivateSupplierBySiteCode()) {
+                resultPair = validationService.validateSupplierSite(session, rskRecord.getSiteCode(), rskRecord.getBusinessUnit(), validation, rskRecord.getRskSupplier());
+            if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+                fails.put("siteCode", validation.getText());
+            }
+        }
+
+        validation = ValidationType.fromString(rskTypeHist.getPnValidate());
+        resultPair = validationService.validatePart(session, rskRecord.getRskPn(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("rskPn", validation.getText());
+        }
+
+        validation = ValidationType.fromString(rskTypeHist.getProgramValidate());
+        resultPair = validationService.validateProgram(session, rskRecord.getRskProgramcode(), rskRecord.getBusinessUnit(), validation,
+                "", "", "", "");
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("rskProgramcode", validation.getText());
+        }
+
+        validation = ValidationType.fromString(rskTypeHist.getProjectValidate());
+        resultPair = validationService.validateProject(session, rskRecord.getRskProject(), rskRecord.getBusinessUnit(), validation, "", "");
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("rskProject", validation.getText());
+        }
+
+        validation = ValidationType.fromString(rskTypeHist.getContractValidate());
+        resultPair = validationService.validateContract(session, rskRecord.getRskContract(), businessUnit, businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("rskContract", validation.getText());
+        }
+
+        validation = ValidationType.fromString(rskTypeHist.getCustomerNumberValidate());
+        resultPair = validationService.validateCustomer(session, rskRecord.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("customerNumber", validation.getText());
+        }
+    }
+
+    private void validateRskRecordAtNew(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist, boolean userAcceptAllWarning,
+                                             Map<String, String> fails) {
+        ResultAndMessage resultPair;
+        ValidationType validation;
+        validation = ValidationType.fromString(rskTypeHist.getOwnerValidate());
+        resultPair = validationService.validateLoginidBumOrApprGrp(session, rskRecord.getOwner(), rskRecord.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("owner", validation.getText());
+        }
+        if(rskRecord.getDueDate() == null) {
+            fails.put("dueDate", "V");
+        }
+        if(isNullorEmpty(rskRecord.getCategory())) {
+            fails.put("category", "V");
+        }
+    }
+
+    private void validateRskRecordAtWp(RskRecord rskRecord, Map<String, String> fails) { //NOPMD
+//        if(isNullorEmpty(rskRecord.getRiskAssessmentLevel())) {
+//            fails.put("riskAssessmentLevel", "V");
+//        }
+    }
+
+    private void validateRskRecordAtWcl(RskRecord rskRecord, Map<String, String> fails) {
+        if("F".equals(rskRecord.getRskDocumentCompleted())) {
+            fails.put("rskDocumentCompleted", "V");
+        }
+    }
+
+    private String validateRskRecord(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist,
+                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+        Map<String, String> fails = new HashMap();
+        String businessUnit = rskRecord.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        // Reference comment from CA validation
+        //  We shouldn't be returning a static message as it won't be translated
+        //  correctly on client.  We want to return a key/value pair for each failure,
+        //  and let the client construct the warning message according to it's needs.
+        //
+        //  Validation warnings that the user has already accepted can be ignored, however
+        //  an error is always an error.
+        //
+        //  Some fields can be locked. In theory we should not do validation on those
+        //  as the user can't edit them. However this would be a case of a bad setup
+        //  for NC Type, and should be corrected there not worked around in code
+
+        this.validateRskRecordIdentification(session, rskRecord, rskTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
+        if(!fromIdentification) { // While creating there will be no owner field in identification
+            this.validateRskRecordAtNew(session, rskRecord, rskTypeHist, userAcceptAllWarning, fails);
+            if("WP".equals(rskRecord.getRskStatus())) {
+                this.validateRskRecordAtWp(rskRecord, fails);
+            }
+            if("WCL".equals(rskRecord.getRskStatus())) {
+                this.validateRskRecordAtWcl(rskRecord, fails);
+            }
+        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private Long getWarnUserDays(RskTypeHist typeHist, String rskStatus) {
+        switch (rskStatus) {
+            case "NEW":
+                return typeHist.getEscNotifyNew();
+            case "WP":
+                return typeHist.getEscNotifyWp();
+            case "WA":
+                return typeHist.getEscNotifyWa();
+            case "WCL":
+                return typeHist.getEscNotifyWcl();
+            default:
+                return null;
+        }
+    }
+
+    private void setEscalationFields(RskTypeHist typeHist, RskRecord rskRecord) {
+        Long warnDays = getWarnUserDays(typeHist, rskRecord.getRskStatus());
+        if(isNull(warnDays)) {
+            resetRskEscalationFields(rskRecord);
+        } else {
+            rskRecord.setLastEscLoginid(null);
+            Date dateToConsider = getDateToConsiderForEscalationByStatus(rskRecord);
+            rskRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), rskRecord.getBusinessUnit()));
+        }
+    }
+
+    private Date getDateToConsiderForEscalationByStatus(RskRecord rskRecord) {
+        Date dateToConsider;
+        switch (rskRecord.getRskStatus()) {
+            case "WP":
+                dateToConsider = rskRecord.getDueDate();
+                break;
+            default:
+                dateToConsider = dateUtils.getCurrentUTCDate();
+                break;
+        }
+        return dateToConsider;
+    }
+
+    private void resetRskEscalationFields(RskRecord rskRecord) {
+        rskRecord.setLastEscLoginid(null);
+        rskRecord.setNextEscDate(null);
+    }
+
+    private boolean shouldUpdateEscalationFields(RskRecord previousRskRecord, RskRecord updatedRskRecord) {
+        boolean shouldUpdateEscalation = false;
+        if (!isNull(previousRskRecord)) {
+            if (!isNull(updatedRskRecord)) {
+                shouldUpdateEscalation |= !isNull(previousRskRecord.getDueDate())
+                        || !dateEqual(previousRskRecord.getDueDate(), updatedRskRecord.getDueDate());
+            }
+            shouldUpdateEscalation = shouldUpdateEscalation || !isNull(updatedRskRecord.getNextEscDate());
+        } else {
+            shouldUpdateEscalation = !isNull(updatedRskRecord.getDueDate()) && !isNullorEmpty(updatedRskRecord.getRskWhoResp());
+        }
+        return shouldUpdateEscalation;
+    }
+
+    private void updateActionHistory(Session session,RskRecord rskRecord, String businessUnit, String loginId,
+                                     String afterStatus, String beforeStatus, String agingMemo, long attachmentGrp) throws Exception {
+        agingService.saveAgingInfo(session, "RSK", rskRecord.getRsksn(), beforeStatus, afterStatus, rskRecord.getRskWhoResp(), rskRecord.getRskDeptResp(),
+                rskRecord.getRskRev(), agingMemo, loginId, businessUnit, attachmentGrp);
     }
 
     @Transactional
@@ -332,269 +563,6 @@ public class RiskManagementService extends BaseDAO {
         return response;
     }
 
-    public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
-        RskListResponseDTO response = new RskListResponseDTO();
-
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int)setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
-
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-
-        String cond = projectAccess.createProjectSQL("RSK_RECORD.RSK_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
-        qOptions.getCriteria().add(cond);
-
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
-        List<String> rskTypesToEdit = allowDenyMap.get("RSKTypesEdit");
-
-        List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus);
-        if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
-
-        HashMap<String, String> rskTypesAvailableToViewOnly = new HashMap<>();
-
-        //RskTypes which are available to view and/or edit
-        for (String key : rskTypesToView) {
-            rskTypesAvailableToViewOnly.put(key, key);
-        }
-
-        //Keep RskTypes which are available to view only(not available for edit)
-        for (String key : rskTypesToEdit) {
-            rskTypesAvailableToViewOnly.remove(key);
-        }
-
-        //Mark flag in read only RSKs.
-        for (RskListResultDTO rskRecord : rskRecords) {
-            if (rskTypesAvailableToViewOnly.containsKey(rskRecord.getRskType())) {
-                rskRecord.setRskViewOnly(Boolean.TRUE);
-            } else {
-                rskRecord.setRskViewOnly(Boolean.FALSE);
-            }
-        }
-
-        response.setRskResultDTOList(rskRecords);
-
-        return response;
-    }
-
-    private boolean validateForRestrictSupplier(String supplier) {
-        return isNullorEmpty(userInfo.getRestrictSupplier()) ||  !isNullorEmpty(supplier);
-    }
-
-    private boolean isRskRecordModified(RskRecord previousVersion, RskRecord currentVersion) {
-        String[] excludedProperties = {"rskRecordPk", "whoModified", "revision", "dateModified", "isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised"};
-        return  ("T".equalsIgnoreCase(currentVersion.getIsApprovalTextRevised()))
-                || ("T".equalsIgnoreCase(currentVersion.getIsClosureTextRevised()))
-                || ("T".equalsIgnoreCase(currentVersion.getIsProcessingTextRevised()))
-                || ("T".equalsIgnoreCase(currentVersion.getIsRiskTextRevised()))
-                || PropertyHelper.isModified(previousVersion, currentVersion, false, excludedProperties);
-    }
-
-    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
-        return (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
-    }
-
-    private void validateRskRecordIdentification(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist, boolean userAcceptAllWarning,
-                                                 Map<String, String> fails, List<String> businessUnitList) {
-
-        String businessUnit = rskRecord.getBusinessUnit();
-        ResultAndMessage resultPair;
-        ValidationType validation;
-
-        if("T".equals(rskTypeHist.getForceRskSummary()) && isNullorEmpty(rskRecord.getRskSummary())) {
-            fails.put("rskSummary", "V");
-        }
-
-        validation = ValidationType.fromString(rskTypeHist.getPoNumberValidate());
-        resultPair = validationService.validatePO(session, rskRecord.getRskPo(), rskRecord.getRskLn(), rskRecord.getReleaseNum(), rskRecord.getBusinessUnit(), "T", validation);
-        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-            fails.put("rskPo", validation.getText());
-        }
-
-
-        // Reference comment from CA: rjw 4/26/2018: WR-II-35481-0122.04
-        //  Per discussion w/Jim on clarifying the requirements for Site Code:
-        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
-        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
-        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
-        //  don't validate because siteCodevalidate can only be O or D
-        validation = ValidationType.fromString(rskTypeHist.getSnValidate());
-        resultPair = validationService.validateSupplier(session, rskRecord.getRskSupplier(), rskRecord.getBusinessUnit(), validation);
-        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-            fails.put("rskSupplier", validation.getText());
-        }
-        // If previous check for Supplier is valid, check siteCode using Supplier validation
-        //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
-        //  we want validation to fail if it's not valid. This is a case of bad setup
-        //  in RSK Type.
-        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
-            resultPair = validationService.validateSupplierSite(session, rskRecord.getSiteCode(), rskRecord.getBusinessUnit(), validation, rskRecord.getRskSupplier());
-            if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-                fails.put("siteCode", validation.getText());
-            }
-        }
-
-        validation = ValidationType.fromString(rskTypeHist.getPnValidate());
-        resultPair = validationService.validatePart(session, rskRecord.getRskPn(), businessUnit, validation);
-        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-            fails.put("rskPn", validation.getText());
-        }
-
-        validation = ValidationType.fromString(rskTypeHist.getProgramValidate());
-        resultPair = validationService.validateProgram(session, rskRecord.getRskProgramcode(), rskRecord.getBusinessUnit(), validation,
-                "", "", "", "");
-        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-            fails.put("rskProgramcode", validation.getText());
-        }
-
-        validation = ValidationType.fromString(rskTypeHist.getProjectValidate());
-        resultPair = validationService.validateProject(session, rskRecord.getRskProject(), rskRecord.getBusinessUnit(), validation, "", "");
-        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-            fails.put("rskProject", validation.getText());
-        }
-
-        validation = ValidationType.fromString(rskTypeHist.getContractValidate());
-        resultPair = validationService.validateContract(session, rskRecord.getRskContract(), businessUnit, businessUnitList, validation);
-        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-            fails.put("rskContract", validation.getText());
-        }
-
-        validation = ValidationType.fromString(rskTypeHist.getCustomerNumberValidate());
-        resultPair = validationService.validateCustomer(session, rskRecord.getCustomerNumber(), businessUnitList, validation);
-        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-            fails.put("customerNumber", validation.getText());
-        }
-    }
-
-    private void validateRskRecordAtNew(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist, boolean userAcceptAllWarning,
-                                             Map<String, String> fails) {
-        ResultAndMessage resultPair;
-        ValidationType validation;
-        validation = ValidationType.fromString(rskTypeHist.getOwnerValidate());
-        resultPair = validationService.validateLoginidBumOrApprGrp(session, rskRecord.getOwner(), rskRecord.getBusinessUnit(), validation);
-        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
-            fails.put("owner", validation.getText());
-        }
-        if(rskRecord.getDueDate() == null) {
-            fails.put("dueDate", "V");
-        }
-        if(isNullorEmpty(rskRecord.getCategory())) {
-            fails.put("category", "V");
-        }
-    }
-
-    private void validateRskRecordAtWp(RskRecord rskRecord, Map<String, String> fails) {
-        if(isNullorEmpty(rskRecord.getRiskAssessmentLevel())) {
-            fails.put("riskAssessmentLevel", "V");
-        }
-    }
-
-    private void validateRskRecordAtWcl(RskRecord rskRecord, Map<String, String> fails) {
-        if("F".equals(rskRecord.getRskDocumentCompleted())) {
-            fails.put("rskDocumentCompleted", "V");
-        }
-    }
-
-    private String validateRskRecord(Session session, RskRecord rskRecord, RskTypeHist rskTypeHist,
-                                     boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
-        Map<String, String> fails = new HashMap();
-        String businessUnit = rskRecord.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
-
-        // Reference comment from CA validation
-        //  We shouldn't be returning a static message as it won't be translated
-        //  correctly on client.  We want to return a key/value pair for each failure,
-        //  and let the client construct the warning message according to it's needs.
-        //
-        //  Validation warnings that the user has already accepted can be ignored, however
-        //  an error is always an error.
-        //
-        //  Some fields can be locked. In theory we should not do validation on those
-        //  as the user can't edit them. However this would be a case of a bad setup
-        //  for NC Type, and should be corrected there not worked around in code
-
-        this.validateRskRecordIdentification(session, rskRecord, rskTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
-        if(!fromIdentification) { // While creating there will be no owner field in identification
-            this.validateRskRecordAtNew(session, rskRecord, rskTypeHist, userAcceptAllWarning, fails);
-            if("WP".equals(rskRecord.getRskStatus())) {
-                this.validateRskRecordAtWp(rskRecord, fails);
-            }
-            if("WCL".equals(rskRecord.getRskStatus())) {
-                this.validateRskRecordAtWcl(rskRecord, fails);
-            }
-        }
-
-        String tempMessage = "";
-        if (fails.size() > 0) {
-            tempMessage = new ObjectMapper().writeValueAsString(fails);
-        }
-
-        return tempMessage.trim();
-    }
-
-    private Long getWarnUserDays(RskTypeHist typeHist, String rskStatus) {
-        switch (rskStatus) {
-            case "NEW":
-                return typeHist.getEscNotifyNew();
-//            case "WP":
-//                return typeHist.getEscNotifyWp();
-            case "WA":
-                return typeHist.getEscNotifyWa();
-            case "WCL":
-                return typeHist.getEscNotifyWcl();
-            default:
-                return null;
-        }
-    }
-
-    private void setEscalationFields(RskTypeHist typeHist, RskRecord rskRecord) {
-        Long warnDays = getWarnUserDays(typeHist, rskRecord.getRskStatus());
-        if(isNull(warnDays)) {
-            resetRskEscalationFields(rskRecord);
-        } else {
-            rskRecord.setLastEscLoginid(null);
-            Date dateToConsider = getDateToConsiderForEscalationByStatus(rskRecord);
-            rskRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToConsider, warnDays.intValue(), rskRecord.getBusinessUnit()));
-        }
-    }
-
-    private Date getDateToConsiderForEscalationByStatus(RskRecord rskRecord) {
-        Date dateToConsider;
-        switch (rskRecord.getRskStatus()) {
-            case "WP":
-                dateToConsider = rskRecord.getDueDate();
-                break;
-            default:
-                dateToConsider = dateUtils.getCurrentDBDate();
-                break;
-        }
-        return dateToConsider;
-    }
-
-    private void resetRskEscalationFields(RskRecord rskRecord) {
-        rskRecord.setLastEscLoginid(null);
-        rskRecord.setNextEscDate(null);
-    }
-
-    private boolean shouldUpdateEscalationFields(RskRecord previousRskRecord, RskRecord updatedRskRecord) {
-        return previousRskRecord == null || dateEqual(previousRskRecord.getDueDate(), updatedRskRecord.getDueDate());
-    }
-
-    private void updateActionHistory(Session session,RskRecord rskRecord, String businessUnit, String loginId,
-                                     String afterStatus, String beforeStatus, String agingMemo, long attachmentGrp) throws Exception {
-        agingService.saveAgingInfo(session, "RSK", rskRecord.getRsksn(), beforeStatus, afterStatus, rskRecord.getRskWhoResp(), rskRecord.getRskDeptResp(),
-                rskRecord.getRskRev(), agingMemo, loginId, businessUnit, attachmentGrp);
-    }
-//
-//
-//
     @Transactional
     public void deleteRsk(RskDeleteRequestDTO req) {
         riskManagementDAO.deleteRsk(sessionFactory.getCurrentSession(), req.getBusinessUnit(), req.getRsksn());
@@ -604,11 +572,6 @@ public class RiskManagementService extends BaseDAO {
         if("T".equals(rskRecordToSave.getIsProcessingTextRevised())) {
             rskRecordToSave.setProcessingMtsn(
                 memosDAO.updateMemo(session, "RSK", req.getProcessingCommentText(), rskRecordToSave.getBusinessUnit(), 0L)
-            );
-        }
-        if("T".equals(rskRecordToSave.getIsRiskTextRevised())) {
-            rskRecordToSave.setRiskMtsn(
-                memosDAO.updateMemo(session, "RSK", req.getRiskAssessmentCommentText(), rskRecordToSave.getBusinessUnit(), 0L)
             );
         }
         if("T".equals(rskRecordToSave.getIsClosureTextRevised())) {
@@ -680,7 +643,7 @@ public class RiskManagementService extends BaseDAO {
     }
 
     private void initializeOrUpdateRskRecord(RskRecord rskRecord, String businessUnit, String loginId, boolean isCreating) {
-        Date dateNow = dateUtils.getCurrentDBDate();
+        Date dateNow = dateUtils.getCurrentUTCDate();
         if (isCreating) {
             rskRecord.setRskStatus("NEW");
             rskRecord.setRskWhoResp(loginId);
@@ -695,12 +658,8 @@ public class RiskManagementService extends BaseDAO {
             rskRecord.setIsApprovalTextRevised("F");
             rskRecord.setIsClosureAttachmentRevised("F");
             rskRecord.setIsClosureTextRevised("F");
-            rskRecord.setIsRiskAttachmentRevised("F");
-            rskRecord.setIsRiskTextRevised("F");
-            rskRecord.setRiskCompleted("F");
             rskRecord.setTaskPlanComplete("F");
             rskRecord.setRskDocumentCompleted("F");
-            rskRecord.setRiskMtsn(0L);
             rskRecord.setApprovalMtsn(0L);
             rskRecord.setRevision(0);
         }
@@ -749,6 +708,18 @@ public class RiskManagementService extends BaseDAO {
         return response;
     }
 
+    public RskAuxiliaryDataResponseDTO getRskAuxiliaryData(BaseRequestDTO request) throws Exception {
+        RskAuxiliaryDataResponseDTO response = new RskAuxiliaryDataResponseDTO();
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
+        RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), RskPwadmin.class);
+        List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
+                "A", null, null, "T",null), buList);
+        response.setRskPwadmin(rskPwAdmin);
+        response.setCategoryList(categoryList);
+        return response;
+    }
+
     public RskVoidDataResponseDTO getRskVoidData(RskVoidDataRequestDTO req) {
         RskVoidDataResponseDTO response = new RskVoidDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -774,27 +745,61 @@ public class RiskManagementService extends BaseDAO {
 
         List<RskAging> actionList = rskVoidDAO.getRskActionHistoryList(req.getRsksn(), req.getBusinessUnit());
 
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         RskAging last = actionList.get(0);
         long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
         try {
             Session session = sessionFactory.getCurrentSession();
             RskRecord rsk = rskVoidDAO.getUniqueRskRecord(req.getBusinessUnit(), req.getRsksn());
-            rsk.setRskStatus("VD");
-            rsk.setWhoModified(userInfo.getLoginId());
-            rsk.setDateModified(now);
-            rsk.setRevision(rsk.getRevision()+1);
 
-            riskManagementDAO.updateRskRecord(session, rsk);
+            RskTypeHist rskTypeDetail = rskTypeDAO.getRskTypeHist(rsk.getRskType(), rsk.getTypeRev(), businessUnitList);
+            String rskStatus = rsk.getRskStatus();
+            boolean allowVoid = true;
+            if("NEW".equals(rskStatus) && "F".equals(rskTypeDetail.getAlwVdFromNew())) {
+                allowVoid = false;
+            }
+            if("WP".equals(rskStatus) && "F".equals(rskTypeDetail.getAlwVdFromWp())) {
+                allowVoid = false;
+            }
+            if("WA".equals(rskStatus) && "F".equals(rskTypeDetail.getAlwVdFromWa())) {
+                allowVoid = false;
+            }
+            if("WCL".equals(rskStatus) && "F".equals(rskTypeDetail.getAlwVdFromWcl())) {
+                allowVoid = false;
+            }
+            if("CLS".equals(rskStatus) && "F".equals(rskTypeDetail.getAlwVdFromCls())) {
+                allowVoid = false;
+            }
+            if(!allowVoid) {
+                response.setSuccess(false);
+                String msg1 = PropertyUtil.getString("RSK_VOID_NOT_ALLOWED");
+                msg1 = msg1.replace("%1%", rskTypeDetail.getType());
+                msg1 = msg1.replace("%2%", rskTypeDetail.getTypeRev()+"");
+                msg1 = msg1.replace("%3%", rskStatus);
+                response.setMessage(msg1);
+                return response;
+            } else {
+                rsk.setRskStatus("VD");
+                rsk.setWhoModified(userInfo.getLoginId());
+                rsk.setDateModified(now);
+                rsk.setRevision(rsk.getRevision() + 1);
 
-            // save memo text if present
-            long mtsn = memosDAO.updateMemo("RSK", req.getVoidComment(), req.getBusinessUnit(), 0L);
+                riskManagementDAO.updateRskRecord(session, rsk);
 
-            agingDAO.saveAgingInfo("RSK", req.getRsksn(), last.getAfterStat(), "VD", last.getAfterResp(),
-                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
+                List<CaLinkedDocuments> linkedDocuments = correctiveActionDAO.getAllCaLinkedDocumentList("RSK", req.getRsksn(), businessUnitList);
+                for (CaLinkedDocuments linkedDocument : linkedDocuments) {
+                    correctiveActionDAO.deleteCaLinkedDocument(linkedDocument);
+                }
 
-            response.setSuccess(true);
+                // save memo text if present
+                long mtsn = memosDAO.updateMemo("RSK", req.getVoidComment(), req.getBusinessUnit(), 0L);
+
+                agingDAO.saveAgingInfo("RSK", req.getRsksn(), last.getAfterStat(), "VD", last.getAfterResp(),
+                        last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
+                        now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
+
+                response.setSuccess(true);
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage());
             throw (e);
@@ -842,7 +847,7 @@ public class RiskManagementService extends BaseDAO {
     }
     public RskListForEscResponseDTO getRskListForEscRsk(RskListEscalationRequestDTO request) {
         RskListForEscResponseDTO response = new RskListForEscResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         if(request.getSelectedRSKType() == null || request.getSelectedRSKType().isEmpty()) {
             List<RskType> types = rskEscalationDAO.getRskTypeListForBU(buList);
             List<String> typeList = new ArrayList<>();
@@ -857,24 +862,31 @@ public class RiskManagementService extends BaseDAO {
         return response;
     }
 
-//    @Transactional
-//    public RskListForEscResponseDTO saveRskEscalationData(SaveRskEscalationDataRequestDTO request) throws Exception {
-//        RskListForEscResponseDTO response = new RskListForEscResponseDTO();
-//        RskListEscalationRequestDTO req = new RskListEscalationRequestDTO();
-//
-//        request.getRskRecord().setDateModified(dateUtils.getCurrentDBDate());
-//        request.getRskRecord().setWhoModified(userInfo.getLoginId());
-//
-//        Session session = sessionFactory.getCurrentSession();
-//        riskManagementDAO.updateRskRecord(session,request.getRskRecord());
-//
-//        PropertyHelper.copyProperties(request, req);
-//        req.setSelectedRSKStatus(request.getSelectedStatus());
-//        req.setSelectedRSKType(request.getRskType());
-//        response = getRskListForEscRsk(req);
-//
-//        return response;
-//    }
+    public RskTypeListResponseDTO getRskTypeListForEscRsk(BaseRequestDTO request) {
+        RskTypeListResponseDTO responseDTO = new RskTypeListResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        responseDTO.setRskTypeList(rskEscalationDAO.getRskTypeListForBU(buList));
+        return responseDTO;
+    }
+
+    @Transactional
+    public RskListForEscResponseDTO saveRskEscalationData(SaveRskEscalationDataRequestDTO request) throws Exception {
+        RskListForEscResponseDTO response = new RskListForEscResponseDTO();
+        RskListEscalationRequestDTO req = new RskListEscalationRequestDTO();
+
+        request.getRskRecord().setDateModified(dateUtils.getCurrentUTCDate());
+        request.getRskRecord().setWhoModified(userInfo.getLoginId());
+
+        Session session = sessionFactory.getCurrentSession();
+        riskManagementDAO.updateRskRecord(session,request.getRskRecord());
+
+        copyProperties(request, req);
+        req.setSelectedRSKStatus(request.getSelectedStatus());
+        req.setSelectedRSKType(request.getRskType());
+        response = getRskListForEscRsk(req);
+
+        return response;
+    }
 
     private boolean isAllowedToProcessRskRecord(String status, RskPwadmin rskPwAdmin) {
         boolean isAllowed;
@@ -915,9 +927,6 @@ public class RiskManagementService extends BaseDAO {
                                                        RskProcessStatusRequestDTO req, boolean noApprovalsExists) {
         switch (nextStatus) {
             case "WA":
-                if(!"T".equals(rskRecord.getRiskCompleted())) {
-                    return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_APPROVAL_AS_RISK_ASSESSMENT_LEVEL_IS_NOT_CHECKED";
-                }
                 if(noApprovalsExists && isNullorEmpty(req.getApprovalOrLoginId())) {
                     return "REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS"; // special message that will prompt for reassign form
                 }
@@ -939,6 +948,26 @@ public class RiskManagementService extends BaseDAO {
         return null;
     }
 
+    private boolean isTaskPlansComplete(List<RskTaskPlan> rskTaskPlanList) {
+        boolean allComplete = true;
+        for(RskTaskPlan rskTaskPlan : rskTaskPlanList) {
+            if(isNull(rskTaskPlan.getDateCompleted())) {
+                allComplete = false;
+                break;
+            }
+        }
+        return allComplete;
+    }
+
+    private List<String> getUnclosedCaList(Session session, List<RskTaskPlan> rskTaskPlanList, String businessUnit) {
+        List<String> caNumberList = rskTaskPlanList.stream().map(item -> item.getCaNumber()).collect(Collectors.toList());
+        if (!caNumberList.isEmpty()) {
+            return correctiveActionDAO.getUnclosedCaList(session, caNumberList, businessUnit);
+        } else {
+            return new ArrayList<>();
+        }
+    }
+
     @Transactional
     public RskCreateOrUpdateResponseDTO processToNextStatus(RskProcessStatusRequestDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
@@ -951,55 +980,63 @@ public class RiskManagementService extends BaseDAO {
         RskPwadmin rskPwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), RskPwadmin.class);
         RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(session, req.getRsksn(), req.getBusinessUnit());
         RskTypeHist typeHist = rskTypeDAO.getRskTypeHist(session, rskRecord.getRskType(), rskRecord.getTypeRev(), buList);
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         String currentStatus = rskRecord.getRskStatus();
         String nextStatus = getNextStatusForRsk(rskRecord.getRskStatus());
         List<RskTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
-        if ("WA".equals(nextStatus)) {
-            approvalsList = rskTypeDAO.getRskTypeApprGroupRelList(typeHist.getType(), buList);
-        }
-        if (isAllowedToProcessRskRecord(currentStatus, rskPwAdmin) && !isNullorEmpty(nextStatus)) {
-            String errorMsg = this.validateRskRecord(session, rskRecord, typeHist, true, false);
-            if (!isNullorEmpty(errorMsg)) {
-                response.setValidationFailed(true);
-            } else {
-                errorMsg = this.validateRskRecordProcessToNextStatus(session, nextStatus, rskRecord, req,
-                        (approvalsList == null || approvalsList.isEmpty()));
-            }
-            if (!isNullorEmpty(errorMsg)) {
-                response.setMessage(errorMsg);
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(errorMsg));
-            } else {
-                rskRecord.setWhoModified(userInfo.getLoginId());
-                rskRecord.setDateModified(currentDate);
-                rskRecord.setRevision(rskRecord.getRevision() + 1);
-                rskRecord.setRskStatus(nextStatus);
-
-                populateProcessDateBasedOnStatus(rskRecord, nextStatus, currentDate);
-                populateDataForNextRskStatus(session, rskRecord, typeHist, req, nextStatus, approvalsList);
-                if (req.getRskApprList() == null || req.getRskApprList().isEmpty()) {
-                    req.setRskApprList(riskManagementDAO.getApprovalsForRskRecord(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), false));
-                }
-                Set<String> emailSentToLogins = new HashSet<>();
-                if (req.isReassignRskRecord()) {
-                    emailSentToLogins = populateReassignFieldsAndSendEmail(rskRecord, typeHist, req.getReassignTo(), req.getReassignToCcLoginId(),
-                            req.getReassignCommentText(), true, true, req.getRskApprList());
-                } else {
-                    setEscalationFields(typeHist, rskRecord);
-                }
-                riskManagementDAO.updateRskRecord(session, rskRecord);
-                updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), nextStatus,
-                        currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
-                session.flush();
-                notificationTemplateService.sendRskSubscriptionEmailsWhileProcessing(rskRecord, "", nextStatus, emailSentToLogins);
-                if (populateResponse) {
-                    response.setRskData(getRskDataForRskRecord(session, rskRecord, typeHist, buList));
-                    response.setRskListRow(getRskListResultDTOForRsksn(session, rskRecord, req.getConditions(), rskRecord.getBusinessUnit(), buList));
-                }
-            }
+        List<RskTaskPlan> rskTaskPlanList = rskTaskPlanDAO.getRskTaskPlanListByRsksn(session, req.getBusinessUnit(), req.getRsksn());
+        List<String> caNumberList = getUnclosedCaList(session, rskTaskPlanList, req.getBusinessUnit());
+        if(!isTaskPlansComplete(rskTaskPlanList)) {
+            response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
+        } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls()) && !caNumberList.isEmpty()) {
+            response.setMessage(PropertyUtil.getString("THE_RSK_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_RSK_RECORD").replace("%1%", String.join(", ", caNumberList)));
         } else {
-            response.setMessage("THIS_DOCUMENT_CANNOT_BE_PROCESSED_FROM_THE_CURRENT_STATUS");
+            if ("WA".equals(nextStatus)) {
+                approvalsList = rskTypeDAO.getRskTypeApprGroupRelList(session, typeHist.getType(), buList);
+            }
+            if (isAllowedToProcessRskRecord(currentStatus, rskPwAdmin) && !isNullorEmpty(nextStatus)) {
+                String errorMsg = this.validateRskRecord(session, rskRecord, typeHist, true, false);
+                if (!isNullorEmpty(errorMsg)) {
+                    response.setValidationFailed(true);
+                } else {
+                    errorMsg = this.validateRskRecordProcessToNextStatus(session, nextStatus, rskRecord, req,
+                            (approvalsList == null || approvalsList.isEmpty()));
+                }
+                if (!isNullorEmpty(errorMsg)) {
+                    response.setMessage(errorMsg);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setApprovalOrLoginIdRequired("REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS".equals(errorMsg));
+                } else {
+                    rskRecord.setWhoModified(userInfo.getLoginId());
+                    rskRecord.setDateModified(currentDate);
+                    rskRecord.setRevision(rskRecord.getRevision() + 1);
+                    rskRecord.setRskStatus(nextStatus);
+
+                    populateProcessDateBasedOnStatus(rskRecord, nextStatus, currentDate);
+                    populateDataForNextRskStatus(session, rskRecord, typeHist, req, nextStatus, approvalsList);
+                    if (req.getRskApprList() == null || req.getRskApprList().isEmpty()) {
+                        req.setRskApprList(riskManagementDAO.getApprovalsForRskRecord(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), false));
+                    }
+                    Set<String> emailSentToLogins = new HashSet<>(); //NOPMD
+                    if (req.isReassignRskRecord()) {
+                        emailSentToLogins = populateReassignFieldsAndSendEmail(rskRecord, typeHist, req.getReassignTo(), req.getReassignToCcLoginId(), //NOPMD
+                                req.getReassignCommentText(), true, true, req.getRskApprList());
+                    } else {
+                        setEscalationFields(typeHist, rskRecord);
+                    }
+                    riskManagementDAO.updateRskRecord(session, rskRecord);
+                    updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), rskRecord.getRskWhoResp(), nextStatus,
+                            currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
+                    session.flush();
+                    notificationTemplateService.sendRskSubscriptionEmailsWhileProcessing(rskRecord, "", nextStatus, emailSentToLogins); //TODO: Add notification template support
+                    if (populateResponse) {
+                        response.setRskData(getRskDataForRskRecord(session, rskRecord, typeHist, buList));
+                        response.setRskListRow(getRskListResultDTOForRsksn(session, rskRecord, req.getConditions(), rskRecord.getBusinessUnit(), buList));
+                    }
+                }
+            } else {
+                response.setMessage("THIS_DOCUMENT_CANNOT_BE_PROCESSED_FROM_THE_CURRENT_STATUS");
+            }
         }
         return response;
     }
@@ -1073,7 +1110,7 @@ public class RiskManagementService extends BaseDAO {
     }
 
     private Set<String> populateReassignFieldsAndSendEmail(RskRecord rskRecord, RskTypeHist typeHist,
-                                                           String assignedTo, String ccLoginId, String comments,
+                                                           String assignedTo, String ccLoginId, String comments, //NOPMD
                                                            boolean sendEmail, boolean isProcessing, List<RskAppr> rskApprList) {
         rskRecord.setRskWhoResp(assignedTo);
         Set<String> emailSentToLogins = new HashSet<>();
@@ -1088,7 +1125,7 @@ public class RiskManagementService extends BaseDAO {
                             assignedTo, ccLoginId, false, false, null, false)
                             .getRight()
             );
-            if ("T".equals(typeHist.getActivateParallelEmails())) {
+            if ("T".equals(typeHist.getActivateParallelEmails())) { //NOPMD
                 for (RskAppr rskAppr : rskApprList) {
                     if (!rskAppr.getPresp().equals(assignedTo) && !emailSentToLogins.contains(rskAppr.getPresp())) {
                         // sending emails in separate session
@@ -1149,7 +1186,7 @@ public class RiskManagementService extends BaseDAO {
             if("T".equals(typeHist.getForceReassignComment()) && isNullorEmpty(req.getReassignCommentText())) {
                 response.setMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
             } else {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 rskRecord.setWhoModified(userInfo.getLoginId());
                 rskRecord.setDateModified(currentDate);
                 rskRecord.setRevision(rskRecord.getRevision() + 1);
@@ -1194,7 +1231,7 @@ public class RiskManagementService extends BaseDAO {
             if("T".equals(typeHist.getForceReverseComment()) && isNullorEmpty(req.getComments())) {
                 response.setMessage("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING");
             } else {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 rskRecord.setWhoModified(userInfo.getLoginId());
                 rskRecord.setDateModified(currentDate);
                 rskRecord.setRevision(rskRecord.getRevision() + 1);
@@ -1257,7 +1294,7 @@ public class RiskManagementService extends BaseDAO {
                 rskApprNew.setRevision(rskRecord.getRskRev());
                 riskManagementDAO.saveOrUpdate(rskApprNew);
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             rskAppr.setDatetimeAppr(now);
             rskAppr.setApprovedby(userInfo.getLoginId());
             riskManagementDAO.saveOrUpdate(rskAppr);
@@ -1287,11 +1324,18 @@ public class RiskManagementService extends BaseDAO {
         if (request.getAttachGrp() != null) {
             rskRecord.setAttachGrpAppr(request.getAttachGrp());
         }
-        rskRecord.setDateModified(dateUtils.getCurrentDBDate());
+        rskRecord.setDateModified(dateUtils.getCurrentUTCDate());
         rskRecord.setRevision(rskRecord.getRevision() + 1);
         rskRecord.setWhoModified(userInfo.getLoginId());
         riskManagementDAO.updateRskRecord(rskRecord);
         response.setRskRecord(rskRecord);
+        return response;
+    }
+
+    public RskTaskPlanListResponseDTO getRskTaskPlanList(RskTaskPlanListRequestDTO request) {
+        RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();
+        response.setRskTaskPlanList(
+                rskTaskPlanDAO.convertRskTaskPlanDTOList(rskTaskPlanDAO.getRskTaskPlanListByRsksn(request.getBusinessUnit(), request.getRsksn())));
         return response;
     }
 
@@ -1373,7 +1417,7 @@ public class RiskManagementService extends BaseDAO {
             if (canSave) {
                 taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
                 taskPlanToSave.setWhoModified(req.getLoginId());
-                taskPlanToSave.setDateModified(dateUtils.getCurrentDBDate());
+                taskPlanToSave.setDateModified(dateUtils.getCurrentUTCDate());
                 rskTaskPlanDAO.saveOrUpdateRskTaskPlan(taskPlanToSave);
                 RskTaskPlanDTO dto = new RskTaskPlanDTO();
                 copyProperties(taskPlanToSave, dto);
@@ -1383,7 +1427,7 @@ public class RiskManagementService extends BaseDAO {
                 }
                 // Send email on assignedTo
                 if ("T".equals(rskType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-                    notificationTemplateService.writeEmailRecordForRsk(rskRecord, rskType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, dto, false); //TODO: Add notification template support
+                     notificationTemplateService.writeEmailRecordForRsk(rskRecord, rskType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, dto, false); //TODO: Add notification template support
                 }
             }
 
@@ -1392,12 +1436,12 @@ public class RiskManagementService extends BaseDAO {
             responseTaskPlanList.add(taskPlanToSave);
         }
 
-       // response.setRskTaskPlanList(rskTaskPlanDAO.convertRskTaskPlanDTOList(responseTaskPlanList));
+        response.setRskTaskPlanList(rskTaskPlanDAO.convertRskTaskPlanDTOList(responseTaskPlanList));
         return response;
     }
 
     private void updateTaskPlan(RskTaskPlanDTO taskPlanFromReq, RskTaskPlan taskPlanOrig, RskTypeHist rskType, String loginId, RskTaskPlan priorTaskPlan) { //NOPMD
-        Date dateToday = dateUtils.getCurrentDBDate();
+        Date dateToday = dateUtils.getCurrentUTCDate();
 
         // Clear escalation fields on clear of assignedTo field
         if (isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanOrig.getAssignTo())) {
@@ -1411,11 +1455,11 @@ public class RiskManagementService extends BaseDAO {
         }
 
         // set new escalation date on assignedTo value change
-//        if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
-//                (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
-//            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
-//            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
-//        }
+        if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
+                (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
+            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+        }
 
         // Clear last escalation fields on task completion
         if ("T".equals(taskPlanFromReq.getTaskCompleting())) {
@@ -1434,18 +1478,17 @@ public class RiskManagementService extends BaseDAO {
             taskPlanFromReq.setLastEscLoginid(null);
             taskPlanFromReq.setTaskComplete("F");
 //            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
-         //   if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
-            if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null)) {
-                //Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
-             //   taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && rskType.getEscNotifyWp() != null) {
+                Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
         }
 
         if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete())) {
 //            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int)taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
-//            if (rskType.getEscNotifyWp() != null) { //NOPMD
-//                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
-//            }
+            if (rskType.getEscNotifyWp() != null) { //NOPMD
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), rskType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            }
 //            taskPlanFromReq.setScheduledStartDate(dateToday);
         }
     }
@@ -1467,20 +1510,26 @@ public class RiskManagementService extends BaseDAO {
 //            taskPlan.setResultMtsn(memoService.saveMemo("RSK", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
 //        }
 //    }
-//
-//    public RskActionHistoryListResponseDTO getRskActionHistoryList(RskActionHistoryListRequestDTO request) {
-//        RskActionHistoryListResponseDTO response = new RskActionHistoryListResponseDTO();
-//        response.setRskAgingList(riskManagementDAO.getRskActionHistoryList(request.getRsksn(), request.getBusinessUnit()));
-//        return response;
-//    }
-//
-//    public RskTypeToRptTypeRelListResponseDTO getRskTypeToRptTypeRelList(BaseRequestDTO req){
-//        RskTypeToRptTypeRelListResponseDTO response = new RskTypeToRptTypeRelListResponseDTO();
-//        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-//        response.setRskTypeToRskProcessReportList(riskManagementDAO.getRskTypeToRptTypeRelList(businessUnits));
-//        return response;
-//    }
-//
+
+    public RskActionHistoryListResponseDTO getRskActionHistoryList(RskActionHistoryListRequestDTO request) {
+        RskActionHistoryListResponseDTO response = new RskActionHistoryListResponseDTO();
+        response.setRskAgingList(riskManagementDAO.getRskActionHistoryList(request.getRsksn(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public RskTypeToRptTypeRelListResponseDTO getRskTypeToRptTypeRelList(BaseRequestDTO req){
+        RskTypeToRptTypeRelListResponseDTO response = new RskTypeToRptTypeRelListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setRskTypeToRskProcessReportList(riskManagementDAO.getRskTypeToRptTypeRelList(businessUnits));
+        return response;
+    }
+
+    public RskPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
+        RskPwadmin rskPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), RskPwadmin.class);;
+        RskPwAdminResponseDTO response = new RskPwAdminResponseDTO();
+        response.setRskPwadmin(rskPwAdmin);
+        return response;
+    }
 
     public PotentialAreasOfImpactResponseDTO getPotentialAreasOfImpactList(PotentialAreasOfImpactRequestDTO req) {
         PotentialAreasOfImpactResponseDTO response = new PotentialAreasOfImpactResponseDTO();
@@ -1514,7 +1563,7 @@ public class RiskManagementService extends BaseDAO {
         } else {
             rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
         }
-        rskPotAreaOfImpact.setDateRevised(dateUtils.getCurrentDBDate());
+        rskPotAreaOfImpact.setDateRevised(dateUtils.getCurrentUTCDate());
         rskPotAreaOfImpact.setRevisedBy(userInfo.getLoginId());
         riskManagementDAO.saveOrUpdate(rskPotAreaOfImpact);
         response.setRskPotAreaOfImpact(riskManagementDAO.getPotentialAreasOfImpact(rskPotAreaOfImpact.getPotAreaOfImpactName(), businessUnitList));

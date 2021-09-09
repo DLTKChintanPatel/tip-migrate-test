@@ -1,4 +1,4 @@
-// LINT_TAG 1DDC7015906705CEA103168AD10E00AF428EF01049160286BB0FD2C980ABB48E
+// LINT_TAG 93C6E7F616640EA73132529F63FF93A1CA9EDFD00D3543B85676DC6D49F7E07B
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -6,6 +6,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -27,8 +30,8 @@ public class RiFaiSaveUpdateDTO extends BaseDTO{
     private String businessUnit;
     private long revision;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String partType;
     private String faiType;
@@ -43,8 +46,8 @@ public class RiFaiSaveUpdateDTO extends BaseDTO{
     private String poNumber;
     private String faiComplete;
     private String completedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCompleted;
     private String hardCopy;
     private String reasonForReactivation;

@@ -1,4 +1,4 @@
-// LINT_TAG 88A7C6B5906CC2A2577A09850D718B4C9DA3E89BF4DF0AC4B60B265A5683284E
+// LINT_TAG 3EEDF10E88807A47B4D82E141B665655B8320B1A7B771FE072AAE432E537910B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ import com.tiptech.tipqaservices.service.SupplierPerformanceReportService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import com.tiptech.tipqaservices.service.SupplierRatingAgentService;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -254,7 +255,9 @@ public class SupplierPerformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierMonthlyResultResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -344,7 +347,8 @@ public class SupplierPerformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SrLetterDistributionListResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

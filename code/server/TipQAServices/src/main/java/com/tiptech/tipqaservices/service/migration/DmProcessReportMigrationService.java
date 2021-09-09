@@ -1,10 +1,11 @@
-// LINT_TAG 21A7B7D4921F66E8A7FE5E1B3FD97B1251EEAB4B4C42851BBAF926F3268F31BF
+// LINT_TAG EEC138BAFAC6BB3C0355ED7D80DFB54A86AA5A82FEFEECEE386A1B4D62CBD5A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
@@ -56,7 +57,7 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                                  List<String> dmProcessReportHeaderSet, List<String> businessUnitList) {
         Set<String> newDmProcessReportHeaderSet = dmProcessReportHeaderSet.stream()
-                .filter(item -> !exportTracker.getDmProcessReportHeaderSet().contains(item))
+                .filter(item -> !exportTracker.getDmProcessReportHeaderSet().contains(item)  && !StringHelper.isNullorEmpty(item))
                 .collect(Collectors.toSet());
 
         if (!newDmProcessReportHeaderSet.isEmpty()) {
@@ -137,7 +138,7 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getDmProcessReportList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, DmProcessReport> existingReportMap = getExistingDmProcessReportMap(resultantMigrationDTO.getDmProcessReportList(), businessUnitList);
             for (DmProcessReport dmProcessReport : resultantMigrationDTO.getDmProcessReportList()) {
                 RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDmProcessReportMap(), getKey(dmProcessReport), dmProcessReport);

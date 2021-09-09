@@ -1,4 +1,4 @@
-// LINT_TAG 69DB4D2202FE104F9196D7D99C46F56A33ED1D05083962AF43D16DA22206BE0A
+// LINT_TAG 1601302B774220BF1AEE64732A9086B8F0E2E7D8C6E1964439CD068E11EF5777
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class ConditionalFormatEmailRecipient extends DomainBase {
@@ -19,8 +20,8 @@ public class ConditionalFormatEmailRecipient extends DomainBase {
     private String moduleType;
     private String loginId;
     private String revisedBy;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateRevised;
     private Long conditionalFormatEmailRecipientPk;
 

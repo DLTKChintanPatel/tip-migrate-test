@@ -1,4 +1,4 @@
-// LINT_TAG 7948D505DA6E785D38A14658522CE2595C8D7007FF2E1C8EF33E48932A7C64AE
+// LINT_TAG DD9449B76C77EC05CA6F16F0ACED13A5BB9EF588779C54A096F0F9CF62A8DB5C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,8 +24,18 @@ public class RskPwadmin extends DomainBase implements Pwadmin {
      private String allowSubscribeOwnLogin;
      private String allowSubscribeAllLogin;
      private String alwReassignEmailCc;
+    private String allowCaDocumentCreation;
+    private String alwOverrideCaReq;
 
-    public void update(long rskPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin,String alwReassignEmailCc) {
+    public String getAlwOverrideCaReq() {
+        return alwOverrideCaReq;
+    }
+
+    public void setAlwOverrideCaReq(String alwOverrideCaReq) {
+        this.alwOverrideCaReq = alwOverrideCaReq;
+    }
+
+    public void update(long rskPwadminPk, String securityGroup, String businessUnit, String modSpecificMotd, String allowDocumentCreation, String alwApprGroupAdd, String apprOverride, String alwReassign, String alwRvrsRvsOther, String alwRvrsRvsCls, String allowProcNew, String allowProcWp, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin,String alwReassignEmailCc, String alwOverrideCaReq, String allowCaDocumentCreation) {
         this.rskPwadminPk = rskPwadminPk;
         this.securityGroup = securityGroup;
         this.businessUnit = businessUnit;
@@ -42,6 +52,16 @@ public class RskPwadmin extends DomainBase implements Pwadmin {
         this.allowSubscribeOwnLogin = allowSubscribeOwnLogin;
         this.allowSubscribeAllLogin = allowSubscribeAllLogin;
         this.alwReassignEmailCc = alwReassignEmailCc;
+        this.alwOverrideCaReq = alwOverrideCaReq;
+        this.allowCaDocumentCreation = allowCaDocumentCreation;
+    }
+
+    public String getAllowCaDocumentCreation() {
+        return allowCaDocumentCreation;
+    }
+
+    public void setAllowCaDocumentCreation(String allowCaDocumentCreation) {
+        this.allowCaDocumentCreation = allowCaDocumentCreation;
     }
 
     public long getRskPwadminPk() {

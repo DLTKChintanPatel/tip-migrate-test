@@ -1,10 +1,11 @@
-// LINT_TAG D252380BFB8A3AC04BD416680904B585F14B6BCAA9F36CEFC4CF0169D45EA616
+// LINT_TAG 5B64E089A92160AE4338D3B9F4D808A50CB840B134A5ACE1DA60F783D0F065CB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class GComplaintCodeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> complaintCodes, List<String> businessUnitList) {
-        Set<String> filteredComplaintCodes = complaintCodes.stream().filter(complaintCode -> !exportTracker.getComplaintCodeSet().contains(complaintCode)).collect(Collectors.toSet());
+        Set<String> filteredComplaintCodes = complaintCodes.stream().filter(complaintCode -> !exportTracker.getComplaintCodeSet().contains(complaintCode) && !StringHelper.isNullorEmpty(complaintCode)).collect(Collectors.toSet());
         if (!filteredComplaintCodes.isEmpty()) {
             try {
                 List<GComplaintCode> gComplaintCodeList = gComplaintCodeDAO.getGComplaintCodeList(new ArrayList<>(filteredComplaintCodes), businessUnitList, null);
@@ -63,7 +64,7 @@ public class GComplaintCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgComplaintCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GComplaintCode> existingComplaintCodeMap = getExistingComplaintCodeMap(resultantMigrationDTO.getgComplaintCodeList(), businessUnitList);
 

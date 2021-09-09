@@ -141,7 +141,7 @@ public class ApqTypeService {
             response.setMessage("APQ_TYPE_NOT_FOUND");
             return response;
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         apqType.setDateModified(now);
         apqType.setWhoModified(userInfo.getLoginId());
         apqType.setTypeRev(apqType.getTypeRev() + 1);
@@ -205,7 +205,7 @@ public class ApqTypeService {
             response.setMessage("APQ_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(userInfo.getLoginId());
         apqTypeDAO.saveOrUpdate(approvalRecord);

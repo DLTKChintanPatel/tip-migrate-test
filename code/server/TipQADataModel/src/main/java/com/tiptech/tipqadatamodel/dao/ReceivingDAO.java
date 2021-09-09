@@ -1,4 +1,4 @@
-// LINT_TAG 17112395AADB0E386E43948CB7D2B65DFBD2B6C793D7694CEDA6313257A352F3
+// LINT_TAG 8A3B49A3F22A9C6FB101BA43A3884884476099C7126FFF4377DF6105D707F461
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,9 @@ public class ReceivingDAO extends BaseDAO {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     @Transactional
     public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
@@ -508,7 +511,7 @@ public class ReceivingDAO extends BaseDAO {
             riRecord.setRevision(riRecord.getRevision() + 1);
         }
 
-        riRecord.setDateModified(utilDAO.getDBCurrentDate(session));
+        riRecord.setDateModified(utilDAO.getCurrentUTCDate());
 
         if (!isNullorEmpty(riRecord.getSupplier()) && riRecord.getDateRec() != null) {
             GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
@@ -1674,7 +1677,7 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         List<Object[]> queryResponse = query.list();
-        Date d = dateUtils.getCurrentDBDate();
+        Date d = dateUtils.getCurrentUTCDate();
         for(Object item[] : queryResponse) {
             ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
 
@@ -2908,7 +2911,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<RiMaintainLocByInspDTO> getRiMaintainLocByInspList(RiMaintainLocByInspListRequestDTO request, List<String> businessUnitList) {
+    public List<RiMaintainLocByInspDTO> getRiMaintainLocByInspList(RiMaintainLocByInspListRequestDTO request, List<String> businessUnitList, int limit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(2048);
 
@@ -3036,6 +3039,9 @@ public class ReceivingDAO extends BaseDAO {
         }
         if(!isNull(request.getRisn())) {
             query.setParameter("risn", request.getRisn());
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
 
         List<Object[]> results = query.list();
@@ -3350,7 +3356,7 @@ public class ReceivingDAO extends BaseDAO {
     
     public RiTime saveRiTime(Session session, RiTime riTime) throws Exception {
         if(riTime.getEndDateTime() == null) {
-            riTime.setEndDateTime(dateUtils.getCurrentDBDate());
+            riTime.setEndDateTime(dateUtils.getCurrentUTCDate());
         }
         session.save(riTime);
         return riTime;
@@ -3836,7 +3842,7 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public List<RiPriority> getRiPriorityList(String poNumber, Long lineNumber, String project, String partNumber, List<String> businessUnits) {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT PO_NUMBER, LINE_NUMBER, PART_NUMBER, PROJECT, INSP_PRIORITY FROM RI_PRIORITY ");
         sql.append(" WHERE ( (PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber) ");
@@ -3889,6 +3895,7 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public List<as9102DTO> getAs9102InitialData(RiFaiReportRequestDTO req, List<String> buList) {
+        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
@@ -4057,7 +4064,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setCompletedByName(name);
                 }
                 if (item[18] != null) {
-                    dto.setCompletedByDate(sdf.format((Date) item[18]));
+                    dto.setCompletedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[18], buTimeZoneInfo)));
                 }
                 dto.setReviewedBy((String) item[19]);
                 name = StringHelper.getConcatenatedString((String) item[20], (String) item[21]);
@@ -4065,7 +4072,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setReviewedByName(name);
                 }
                 if (item[22] != null) {
-                    dto.setReviewedByDate(sdf.format((Date) item[22]));
+                    dto.setReviewedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[22], buTimeZoneInfo)));
                 }
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setWorkOrder((String) item[26]);

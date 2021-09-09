@@ -1,4 +1,4 @@
-// LINT_TAG A8164F27CBFCF5DE1AFBDDF6179CB52159F84D9A6729E85FF49044903EFA36D
+// LINT_TAG D69394D5F5F18036FEFB9AAE0F2B44AB4D42FA14BEB986EDEEF9CF741554A9F2
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
@@ -85,7 +85,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
         if (types != null) {
             for (String type : types) {
                 String key = getKey(type);
-                if (!exportTracker.getIpTypeSet().contains(key)) {
+                if (!exportTracker.getIpTypeSet().contains(key) && !StringHelper.isNullorEmpty(key)) {
                     filteredSet.add(type);
                 }
             }
@@ -258,7 +258,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
             ext.setTypeRev(typeObj.getTypeRev());
             ext.setTypeCode(typeObj.getTypeCode());
         }
-        typeObj.setRevisionDate(dateUtils.getCurrentDBDate());
+        typeObj.setRevisionDate(dateUtils.getCurrentUTCDate());
         typeObj.setRevisedBy(utilService.getCurrentLoginId());
 
         typeObj.setDfltCritStatus(validateImportedRecord(importTracker.getRecordMapForImport().getgOperationStatusMap(),

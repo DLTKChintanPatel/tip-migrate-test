@@ -1,4 +1,4 @@
-// LINT_TAG 45F3FF1DE16F331015087151CEAC1C6FB22B7395A13B0595AEE7F016BA9D1BE6
+// LINT_TAG 1988C791344A52CE542D10ABAF2AD68694333CEC1444854099891CBD01F1DCB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -46,8 +49,8 @@ public class GTaskPlan extends DomainBase {
     private String lastEscLoginid;
     private long revision;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private Long taskId;
     private Long predecessorId;

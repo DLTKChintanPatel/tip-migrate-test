@@ -1,4 +1,4 @@
-// LINT_TAG EF3B2295374B14869D2C0AD7E70C910F64358592425FBE8E29BBD6F74E211847
+// LINT_TAG 4391A6BE61AD305A8913956644E8D0ED4525EBE3F97CF2FE1300D8F9C795EEEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -428,6 +430,9 @@ public class GageAndToolService {
     @Autowired
     private QueryDAO queryDAO;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
     private void fillInStati() {
         if (inStati.size() == 0) {
             inStati.add("IE");
@@ -464,7 +469,7 @@ public class GageAndToolService {
         Map<String, List> variables = qOptions.getLists();
         List<String> columns;
         String key;
-        Date today = DateUtils.truncate(dateUtils.getCurrentDBDate(), java.util.Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(dateUtils.getCurrentUTCDate(), java.util.Calendar.DAY_OF_MONTH);
 
         List<String> criteria = qOptions.getCriteria();
         for(String crit : criteria) {
@@ -876,6 +881,12 @@ public class GageAndToolService {
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
 
         Map<String, QueryOptionsDTO> optMap = splitHandling(qOptions);
 
@@ -887,7 +898,7 @@ public class GageAndToolService {
             Map.Entry pair = (Map.Entry)it.next();
             if("C".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtCustTrans(buList, qOpt, sb.toString());
+                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtCustTrans(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
             }
             if("E".equals(pair.getKey())) {
@@ -897,24 +908,31 @@ public class GageAndToolService {
                 String cond = projectAccess.createProjectSQL("GT_TOOL_USE.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
                 qOpt.getCriteria().add(cond);
                 
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtToolUse(buList, qOpt, sb.toString());
+                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtToolUse(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
             }
             if("S".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtVendUse(buList, qOpt, sb.toString());
+                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtVendUse(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
             }
             if("T".equals(pair.getKey())) {
                 qOpt = (QueryOptionsDTO)pair.getValue();
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtTransUse(buList, qOpt, sb.toString());
+                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtTransUse(buList, qOpt, sb.toString(), maxplus);
                 interim.addAll(tlist);
             }
+        }
+        if (!interim.isEmpty() && max > 0 && interim.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
         }
         // The query result list now holds data from all transaction tables. This means if a query field is absent on a table,
         // we get all records that matches the current business unit and other join conditions.
         // Post processing based on the query field is required in such cases to properly show the query result.
         List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(interim, qOptions);
+        if (max > 0 && postProcssedResult.size() > max) {
+            postProcssedResult.subList(max, postProcssedResult.size()).clear();
+        }
         response.setRecords(postProcssedResult);
 
         return response;
@@ -1073,7 +1091,7 @@ public class GageAndToolService {
                 }
                 gtMaster.setWhoModified(userInfo.getLoginId());
                 gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+                gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
                 gtMaster.setWhoModified(userInfo.getLoginId());
 //            copyProperties(req, gtMaster);
                 gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
@@ -1130,7 +1148,7 @@ public class GageAndToolService {
         gtIntervalResultCpy.setIntervalsQtyToDate(request.getCurrentInterval());
         gtIntervalResultCpy.setRStatus("A");
         gtIntervalResultCpy.setWhoModified(userInfo.getLoginId());
-        Date currentDbDate = utilDAO.getDBCurrentDate(session);
+        Date currentDbDate = utilDAO.getCurrentUTCDate();
         gtIntervalResultCpy.setDateModified(currentDbDate);
         gtIntervalResultCpy.setBusinessUnit(request.getGtIntervalResult().getBusinessUnit());
             
@@ -1187,7 +1205,7 @@ public class GageAndToolService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             if(req.isIsNew()) {
                 GtMaster newGtMaster = new GtMaster();
                 copyProperties(req, newGtMaster);     
@@ -1731,14 +1749,14 @@ public class GageAndToolService {
 
     private Map<String, GtMaster> validateAdvisoryCheckIn(GtType gtType, GtMaster gtMaster) {
         Map<String, GtMaster> advisory = new HashMap();
-        if (("T").equals(gtType.getCalDueOnCkIn()) && gtMaster.getCalDueDate() != null && gtMaster.getCalDueDate().before(dateUtils.getCurrentDBDate())) {
+        if (("T").equals(gtType.getCalDueOnCkIn()) && gtMaster.getCalDueDate() != null && gtMaster.getCalDueDate().before(dateUtils.getCurrentUTCDate())) {
             advisory.put("calDueDate", gtMaster);
         }
         if (("T").equals(gtType.getPmDueOnCkIn())) {
             List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
             List<GtPreventMaintenance> pmList = new ArrayList<>();
             for(GtPreventMaintenance pm : resultList) {
-                if(pm.getPmDueDate() != null && pm.getPmDueDate().before(dateUtils.getCurrentDBDate())) {
+                if(pm.getPmDueDate() != null && pm.getPmDueDate().before(dateUtils.getCurrentUTCDate())) {
                     pmList.add(pm);
 
                 }
@@ -1754,7 +1772,7 @@ public class GageAndToolService {
 
     private GtMaster updateTransactionInCommonData(GtMaster gtMaster, Date currentDbDate) throws SQLException {
         if (currentDbDate == null) {
-            currentDbDate = dateUtils.getCurrentDBDate();
+            currentDbDate = dateUtils.getCurrentUTCDate();
         }
         gtMaster.setLastActivityDate(currentDbDate);
         gtMaster.setStatusCodeDate(currentDbDate);
@@ -1772,7 +1790,7 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String>> failsList = new HashMap();
         Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<GtTransactionInFromSupplierDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         for (GtTransactionInFromSupplierDTO transaction : transactionList) {
@@ -1867,7 +1885,7 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String>> failsList = new HashMap();
         Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<GtTransactionInFromCustomerDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         for (GtTransactionInFromCustomerDTO transaction : transactionList) {
@@ -1969,7 +1987,7 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
         Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<GtTransactionInByEmployeeRequestDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         
@@ -2084,7 +2102,7 @@ public class GageAndToolService {
     public GtTransactionOutByEmployeeResponseDTO checkOutTransactionByEmployee(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutByEmployeeResponseDTO response = new GtTransactionOutByEmployeeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
 //        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(request.getEmployee(), request.getBusinessUnit());
@@ -2176,7 +2194,7 @@ public class GageAndToolService {
         gtMasterUsage.setGtUsageSn(gtUsageSn);
         gtMasterUsage.setModule("GT");
         gtMasterUsage.setToolNum(gtMaster.getToolNum());
-        gtMasterUsage.setDateUsed(dateUtils.getCurrentDBDate());
+        gtMasterUsage.setDateUsed(dateUtils.getCurrentUTCDate());
         gtMasterUsage.setLoginid(userInfo.getLoginId());
         gtMasterUsage.setBusinessUnit(request.getBusinessUnit());
         if ("EMPLOYEE".equals(transactionType) && request.getEmployeeScreenInfo().getWorkOrder() != null) {
@@ -2390,7 +2408,7 @@ public class GageAndToolService {
             }
             // For PM
 //            List<String> businessUnits = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()){
                 List<GtPreventMaintenance> usesPmList = gtPreventMaintenance.stream().filter(pmRec -> "Uses".equals(pmRec.getPmType())).collect(Collectors.toList());
                 if(usesPmList !=null && !usesPmList.isEmpty()){
@@ -2483,7 +2501,7 @@ public class GageAndToolService {
     public GtTransactionOutToSupResponseDTO checkOutTransactionToSupplier(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutToSupResponseDTO response = new GtTransactionOutToSupResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToSupplier(gtTypeMain, request.getWarningAccepted(), request.getSupplierScreenInfo(), request.getBusinessUnit(), businessUnitList, transactionToolList);
@@ -2538,7 +2556,7 @@ public class GageAndToolService {
     public GtTransactionOutToCustResponseDTO checkOutTransactionToCustomer(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutToCustResponseDTO response = new GtTransactionOutToCustResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToCustomer(gtTypeMain, request.getWarningAccepted(), request.getCustomerScreenInfo(), request.getBusinessUnit(), businessUnitList);
@@ -2601,7 +2619,7 @@ public class GageAndToolService {
     public GtTransactionOutToTransResponseDTO checkOutTransactionToTransfer(SaveGtTransactionOutRequestDTO request, String remoteHost) throws Exception{
         GtTransactionOutToTransResponseDTO response = new GtTransactionOutToTransResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToTransfer(request.getWarningAccepted(), request.getBusinessUnit(), businessUnitList, transactionToolList);
@@ -2684,7 +2702,7 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
         Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         List<GtTransactionInTransferInDTO> transactionList = request.getTransactionList();
 //        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -2789,7 +2807,7 @@ public class GageAndToolService {
                     gtMasterUsage.setGtUsageSn(gtUsageSn);
                     gtMasterUsage.setModule("GT");
                     gtMasterUsage.setToolNum(request.getToolNum());
-                    gtMasterUsage.setDateUsed(dateUtils.getCurrentDBDate());
+                    gtMasterUsage.setDateUsed(dateUtils.getCurrentUTCDate());
                     gtMasterUsage.setLoginid(userInfo.getLoginId());
                     gtMasterUsage.setBusinessUnit(request.getBusinessUnit());
                     gtMasterUsage.setWorkOrder(request.getWorkOrder());
@@ -2805,7 +2823,7 @@ public class GageAndToolService {
                         oldGtMaster.setCalUses(oldGtMaster.getCalUses() + 1);
                     }
                     oldGtMaster.setCalDueDate(null);
-                    oldGtMaster.setDateModified(dateUtils.getCurrentDBDate());
+                    oldGtMaster.setDateModified(dateUtils.getCurrentUTCDate());
                     oldGtMaster.setWhoModified(userInfo.getLoginId());
                     
                     //Saving GT_MASTER_USAGE
@@ -2867,7 +2885,18 @@ public class GageAndToolService {
     
     public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(GageRRAnalysisQueryRequestDTO request){
         GageRRAnalysisQueryResonseDTO response = null;
-        response =  gtRrHeaderDAO.getGageRRAnalysisQueryResult(request.getBusinessUnit(), request.getSession(), request.getCustomer(), request.getPartNumber(), request.getNominal() , request.getTolerancePlus(), request.getToleranceMinus(), request.getGageNumber(), request.getDateStartedFrom(), request.getDateStartedTo(), request.getPerformedBy(), request.getToolFamily());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+        response =  gtRrHeaderDAO.getGageRRAnalysisQueryResult(request.getBusinessUnit(), request.getSession(), request.getCustomer(), request.getPartNumber(), request.getNominal() , request.getTolerancePlus(), request.getToleranceMinus(), request.getGageNumber(), request.getDateStartedFrom(), request.getDateStartedTo(), request.getPerformedBy(), request.getToolFamily(), maxplus);
+        if (response != null && response.getGageRRAnalysisList() != null && max > 0 && response.getGageRRAnalysisList().size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            response.getGageRRAnalysisList().subList(max, response.getGageRRAnalysisList().size()).clear();
+        }
         return response;
     }
     
@@ -2950,7 +2979,7 @@ public class GageAndToolService {
         SaveGtIssuedToUpdateResponseDTO response = new SaveGtIssuedToUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<GtIssuedToUpdateDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         
@@ -3115,7 +3144,7 @@ public class GageAndToolService {
                 continue;
             }
 
-            gtCalStdUsedUpdate.setDateModified(dateUtils.getCurrentDBDate());
+            gtCalStdUsedUpdate.setDateModified(dateUtils.getCurrentUTCDate());
             gtCalStdUsedUpdate.setWhoModified(userInfo.getLoginId());
            
             if (isNew) {
@@ -3133,7 +3162,7 @@ public class GageAndToolService {
     private List<String> validateAllStdTools(List<GtCalStdUsed> gtCalStdUsedList, String inspType, boolean fullValidate) throws SQLException{
         List<String> errorMessages = new ArrayList<>();
         String errorMessage = "";
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         if(gtCalStdUsedList != null && !gtCalStdUsedList.isEmpty()){
             String failureType = "";
             String listOfFailedTools = "";
@@ -3286,7 +3315,7 @@ public class GageAndToolService {
                 long instMtsn = memoService.saveMemoHtml("GT", request.getBusinessUnit(), request.getGtCalRecordDTO().getRemarkText(), request.getGtCalRecordDTO().getCalRecMtsn());
                 gtCalRecordFromReq.setCalRecordMtsn(instMtsn);
             }
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             gtCalRecordFromReq.setWhoModified(userInfo.getLoginId());
             gtCalRecordFromReq.setDateModified(today);
 
@@ -3483,7 +3512,7 @@ public class GageAndToolService {
             toolList.add(toolUsage.getToolNum());
         });
 
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         if(!toolList.isEmpty()) {
             List<GtPreventMaintenance> pmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolList(businessUnit, toolList);
             for (GtPreventMaintenance record : pmList) {
@@ -3857,7 +3886,7 @@ public class GageAndToolService {
         }
         if(!isNull(req.getGtCalRecord()) && req.getGtCalRecord().getGtsn() > 0){
             GtCalRecord reqCal = req.getGtCalRecord();
-            reqCal.setDateModified(dateUtils.getCurrentDBDate());
+            reqCal.setDateModified(dateUtils.getCurrentUTCDate());
             reqCal.setWhoModified(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
             logger.info("saveUpdateGtProcess: saveUpdateGtCalRecord start");
             gtCalRecordDAO.saveUpdateGtCalRecord(reqCal);
@@ -3907,7 +3936,7 @@ public class GageAndToolService {
                     
                 }
                 gtMaster.setCalStatus("N");
-                gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+                gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
                 gtMaster.setWhoModified(userInfo.getLoginId());
                 gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
                 gtMasterDAO.saveOrUpdateGtMaster(session, gtMaster, false);
@@ -3996,14 +4025,14 @@ public class GageAndToolService {
                 GtNumResult gtNumResult = new GtNumResult();
                 copyProperties( crit, gtNumResult );
                 gtNumResult.setWhoModified(userInfo.getLoginId());
-                gtNumResult.setDateModified(dateUtils.getCurrentDBDate());
+                gtNumResult.setDateModified(dateUtils.getCurrentUTCDate());
                 gtProcessDAO.saveGtNumResult( gtNumResult );
             }
         }
         
         //update calResult and hist
         updateCalRecord.setRevision(updateCalRecord.getRevision()+1);
-        updateCalRecord.setRevisionDate(dateUtils.getCurrentDBDate());
+        updateCalRecord.setRevisionDate(dateUtils.getCurrentUTCDate());
         updateCalRecord.setLoginId(userInfo.getLoginId());
         if(resultTextUpdated){
             updateCalRecord.setCalResultMtsn( memoService.saveMemo("GT", updateCalRecord.getBusinessUnit(), updateCalRecord.getResultText(), updateCalRecord.getCalResultMtsn()) );
@@ -4017,7 +4046,7 @@ public class GageAndToolService {
         for(gtToolCriteriaSaveDTO crit : toolCriteria){
             if (!isNull(crit) && crit.isHasBeenOverridden()) {
                 long overrideMtsn = memosDAO.updateMemo("GT", crit.getOverrideComments(), gtMaster.getBusinessUnit(), 0);
-                GSkillLevelOverride skillOverride = new GSkillLevelOverride("GT_CAL_RESULT", updateCalRecord.getGtCalResultPk(), updateCalRecord.getRevision(), overrideMtsn, crit.getOverrideAttachmentGrp(), crit.getWhoApprovedOverride(), userInfo.getLoginId(), utilDAO.getDBCurrentDate(), gtMaster.getBusinessUnit());
+                GSkillLevelOverride skillOverride = new GSkillLevelOverride("GT_CAL_RESULT", updateCalRecord.getGtCalResultPk(), updateCalRecord.getRevision(), overrideMtsn, crit.getOverrideAttachmentGrp(), crit.getWhoApprovedOverride(), userInfo.getLoginId(), utilDAO.getCurrentUTCDate(), gtMaster.getBusinessUnit());
                 gtProcessDAO.saveGtCalResultSkillOverride(skillOverride);
                 break;
             }
@@ -4045,7 +4074,7 @@ public class GageAndToolService {
                 logger.info("saveUpdateGtProcess: Create GtCalRecord");
                 String supplier = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getVNumber() : "";
                 String siteCode = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getSiteCode() : "";
-                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), loginId, loginId, dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), siteCode, supplier);
+                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentUTCDate(), "F", 0L, gtMaster.getBusinessUnit(), loginId, loginId, dateUtils.getCurrentUTCDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), siteCode, supplier);
                 //preview criteria
                 List<GtCriteriaDTO> calList = initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, true);
                 if(calList.size() <= 0){
@@ -4065,7 +4094,7 @@ public class GageAndToolService {
             logger.info("saveUpdateGtProcess: CalType: "+initObject.getCalType());
             String supplier = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getVNumber() : "";
             String siteCode = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getSiteCode() : "";
-            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), loginId, loginId, dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), siteCode, supplier);
+            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentUTCDate(), "F", 0L, gtMaster.getBusinessUnit(), loginId, loginId, dateUtils.getCurrentUTCDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), siteCode, supplier);
             gtCalRecord.setCalDueDate(gtMaster.getCalDueDate());
             logger.info("saveUpdateGtProcess: Create GtCalRecord");
             List<GtCriteriaDTO> calList =  initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true, initObject.isFromInterface());
@@ -4074,7 +4103,7 @@ public class GageAndToolService {
                 return gtCalRecord;
             }
             
-            gtCalRecord.setDateModified(dateUtils.getCurrentDBDate());
+            gtCalRecord.setDateModified(dateUtils.getCurrentUTCDate());
             gtCalRecord.setWhoModified(loginId);
             
             gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
@@ -4083,7 +4112,7 @@ public class GageAndToolService {
             logger.info("saveUpdateGtProcess: initiateGtCalToolCriteria ends");
             //update GtMaster.CalStatus
             gtMaster.setCalStatus("S");
-            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+            gtMaster.setDateModified(dateUtils.getCurrentUTCDate());
             gtMaster.setWhoModified(loginId);
             gtProcessDAO.saveOrUpdate(gtMaster);
             
@@ -4764,7 +4793,7 @@ public class GageAndToolService {
 
         if(headerOnly) {
             head.setWhoModified(userInfo.getLoginId());
-            head.setDateModified(utilDAO.getDBCurrentDate(session));
+            head.setDateModified(utilDAO.getCurrentUTCDate());
             session.saveOrUpdate(head);
 
             copyProperties(head, inbh);
@@ -5054,7 +5083,7 @@ public class GageAndToolService {
         }
         head.setApprtol(apprtol);
 
-        Date now = utilDAO.getDBCurrentDate(session);
+        Date now = utilDAO.getCurrentUTCDate();
         head.setWhoModified(userInfo.getLoginId());
         head.setDateModified(now);
         session.saveOrUpdate(head);
@@ -5180,7 +5209,7 @@ public class GageAndToolService {
             BeanUtils.copyProperties(req, gtResultToolUsage);        
             gtResultToolUsage.setReasonModified("I");
             gtResultToolUsage.setRevision(1L);
-            gtResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
+            gtResultToolUsage.setDateUsed(dateUtils.getCurrentUTCDate());
             gtResultToolUsage = gtResultToolUsageDAO.saveTool(gtResultToolUsage);        
             BeanUtils.copyProperties(gtResultToolUsage, req);   //merge back modified values.     
             resp.setGtToolUsage(req); //return new values to caller.     
@@ -5209,14 +5238,14 @@ public class GageAndToolService {
             //check if nonCompleted GtCalRecord Exists
             gtCalRecord = gtCalRecordDAO.getGtCalRecordPmNotCompleted(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
             if(gtCalRecord == null){
-                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber());
+                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentUTCDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber());
             }
             criteriaList = initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, true);  
         }
 
         //calibration
         if(("C").equals(req.getCalType())){
-            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber());        
+            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentUTCDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber());
             criteriaList = initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true, false);
         }
         resp.setGtPreviewCriteria(criteriaList);
@@ -5398,7 +5427,7 @@ public class GageAndToolService {
             gtCalStdUsed.setAutoLoad("T");
             gtCalStdUsed.setBusinessUnit(gtStdUsed.getBusinessUnit());
             gtCalStdUsed.setWhoModified(loginId);
-            gtCalStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+            gtCalStdUsed.setDateModified(dateUtils.getCurrentUTCDate());
             gtCalStdUsed.setToolNum(gtStdUsed.getStdToolNum());
             gtCalStdUsed.setGtCalStdUsedPk(0);
 //            gtCalStdUsed.setGtsn(gtsn);
@@ -5418,7 +5447,7 @@ public class GageAndToolService {
 //             gtCalStdUsed.setAutoLoad("T");
 //             gtCalStdUsed.setBusinessUnit(gtStdUsed.getBusinessUnit());
 //             gtCalStdUsed.setWhoModified(loginId);
-//             gtCalStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+//             gtCalStdUsed.setDateModified(dateUtils.getCurrentUTCDate());
 //             gtCalStdUsed.setToolNum(gtStdUsed.getStdToolNum());
 //             gtCalStdUsed.setGtCalStdUsedPk(0);
 //             gtCalStdUsed.setGtsn(gtsn);
@@ -5600,7 +5629,7 @@ public class GageAndToolService {
                 criteria.setCritRev(1L);
                 criteria.setBusinessUnit(request.getBusinessUnit());
                 criteria.setWhoModified(userInfo.getLoginId());
-                criteria.setCritDate(dateUtils.getCurrentDBDate());
+                criteria.setCritDate(dateUtils.getCurrentUTCDate());
                 if(criteria.getInstMtsn() != null && criteria.getInstMtsn() > 0) {
                     MemoRequestDTO memoReq = new MemoRequestDTO("GT", "A", criteria.getInstMtsn(), criteria.getBusinessUnit());
                     MemoResponseDTO memoRes = memoService.getMemoText(memoReq, criteria.getBusinessUnit(), false);

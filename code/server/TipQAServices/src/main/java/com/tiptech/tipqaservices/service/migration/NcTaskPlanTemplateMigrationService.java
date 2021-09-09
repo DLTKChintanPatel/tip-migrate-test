@@ -1,4 +1,4 @@
-// LINT_TAG 367F002156E5A4808B0CD553C979E2E48BA81A537E61C13BF927C616049F0756
+// LINT_TAG 8709AD26197ACD1D747A755E261000B19F08DF30C27BC7F6E63DC921127B1FC0
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -53,7 +54,7 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
     AttachmentMigrationService attachmentMigrationService;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, List<String> businessUnitList) throws SQLException {
-        Set<String> newTemplates = templateNames.stream().filter(template -> !exportTracker.getNcTaskPlanTemplateSet().contains(template) && !isNull(template)).collect(Collectors.toSet());
+        Set<String> newTemplates = templateNames.stream().filter(template -> !exportTracker.getNcTaskPlanTemplateSet().contains(template) && !StringHelper.isNullorEmpty(template)).collect(Collectors.toSet());
         if (!newTemplates.isEmpty()) {
             try {
                 List<NcTaskPlanTemplateUpper> upperList = nonconformanceGeneralDAO.getNcTaskPlanTemplateUpperList(new ArrayList<>(newTemplates), businessUnitList);
@@ -100,7 +101,7 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && resultantMigrationDTO.getNcTaskPlanTemplateUpperList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, NcTaskPlanTemplateUpper> existingTaskPlanTemp = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getNcTaskPlanTemplateUpperList(), businessUnitList);
             ncTaskCodeMigrationService.importBatch(importTracker, resultantMigrationDTO);

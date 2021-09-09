@@ -1,4 +1,4 @@
-// LINT_TAG 387C351CB034392723EE1072557A200E2420277EA8D626A5BB027E7031F34E37
+// LINT_TAG A5043E7363B2E1414265A3D237E6E699BFF862215D405F855838B37E1DCFC162
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GAutoLevelExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -47,7 +48,7 @@ public class GAutoLevelMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> autoLevelList, List<String> businessUnitList) {
-        autoLevelList = autoLevelList.stream().filter(autoLevel -> !exportTracker.getgAutoLevelSet().contains(autoLevel)).collect(Collectors.toSet());
+        autoLevelList = autoLevelList.stream().filter(autoLevel -> !exportTracker.getgAutoLevelSet().contains(autoLevel) && !StringHelper.isNullorEmpty(autoLevel)).collect(Collectors.toSet());
         if (!autoLevelList.isEmpty()) {
             try {
                 Set<String> sampleMethods = new HashSet<>();
@@ -76,7 +77,7 @@ public class GAutoLevelMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgAutoLevelList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GAutoLevel> existingAutoLevels = getExistingAutoLevels(resultantMigrationDTO.getgAutoLevelList(), businessUnitList);
             gSamplePlanMigrationService.importBatch(importTracker, resultantMigrationDTO);

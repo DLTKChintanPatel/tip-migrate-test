@@ -1,4 +1,4 @@
-// LINT_TAG CDC1C49851580726630BB2054C25E41A6023228E7740AD03541F3AB13F1AD8CE
+// LINT_TAG B5556242CE2D120616FCB8DB09D860FE4C5CCF8C5B0507025B06EA9DBEB1A36F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -38,7 +38,6 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
-import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
@@ -56,6 +55,8 @@ import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
+import com.tiptech.tipqadatamodel.dto.RskSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
@@ -191,7 +192,7 @@ public class NotificationTemplateService {
         if (template.getgNotificationTemplatePk() == 0 && existingTemplate != null) {
             response.setMessage("A_DUPLICATE_NOTIFICATION_TEMPLATE_EXISTS_PLEASE_REENTER");
         } else {
-            template.setDateRevised(dateUtils.getCurrentDBDate());
+            template.setDateRevised(dateUtils.getCurrentUTCDate());
             template.setRevisedBy(userInfo.getLoginId());
             if (request.isContentEdited()) {
                 template.setContentText(request.getContent());
@@ -842,7 +843,7 @@ public class NotificationTemplateService {
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
 
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate,
                     ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, rtype, primlog, cclog,
@@ -895,7 +896,7 @@ public class NotificationTemplateService {
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
 
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, chRecord.getChWhoResp(), rtype, primlog,
                     cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -1241,7 +1242,7 @@ public class NotificationTemplateService {
                 String ccEmails1 = sb1.toString();
                 String ccEmails2 = sb2.toString();
 
-                Date today = dateUtils.getCurrentDBDate();
+                Date today = dateUtils.getCurrentUTCDate();
 
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, dmRecord.getWhoResp(), rtype, primlog,
                         cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -1488,7 +1489,7 @@ public class NotificationTemplateService {
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             // Since recipient cannot be blank or null, we are setting personnel id as recipient
             String recipientCode = isNullorEmpty(templateFieldsDTO.getPersonnelId()) ? primlog: templateFieldsDTO.getPersonnelId();
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, recipientCode, rtype, primlog,
@@ -1562,7 +1563,7 @@ public class NotificationTemplateService {
             String ccEmails1 = sb1.toString();
             String ccEmails2 = sb2.toString();
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
 
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, caRecord.getCaWhoResp(), rtype, primlog,
                     cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -1865,7 +1866,7 @@ public class NotificationTemplateService {
             if (!userLogin.equals(whoResp)) {
                 AcIds acIds = businessUnitDAO.getAcIds(whoResp);
                 if (acIds != null && "T".equals(acIds.getReceiveChEmail())) {
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
                     List<String> toEmails = new ArrayList<>();
                     toEmails.add(acIds.getEmail());
                     GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
@@ -2009,7 +2010,7 @@ public class NotificationTemplateService {
             if (!userLogin.equals(whoResp)) {
                 AcIds acIds = businessUnitDAO.getAcIds(whoResp);
                 if (acIds != null && "T".equals(acIds.getReceiveDmEmail())) {
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
                     List<String> toEmails = new ArrayList<>();
                     toEmails.add(acIds.getEmail());
                     GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
@@ -2502,7 +2503,7 @@ public class NotificationTemplateService {
                     templateDescription, "DM", businessUnitList);
             populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
 
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             List<String> toEmails = new ArrayList<>();
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
@@ -2542,7 +2543,7 @@ public class NotificationTemplateService {
             emailMsg.setMessageType(messageType);
             emailMsg.setMessageText("");
             emailMsg.setComments("");
-            emailMsg.setEnteredDate(dateUtils.getCurrentDBDate());
+            emailMsg.setEnteredDate(dateUtils.getCurrentUTCDate());
             emailMsg.setSentDate(null);
             emailMsg.setrStatus("A");
             emailMsg.setBusinessUnit(userInfo.getBusinessUnit());
@@ -2559,11 +2560,11 @@ public class NotificationTemplateService {
             String errorMessage = "No TCM 'Material Over Consumption Notification Template' exists in IM Setup. " +
              "Unable to send Over-Consumption Notification";
             emailMsg.setrStatus("E");
-            emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+            emailMsg.setSentDate(dateUtils.getCurrentUTCDate());
             emailMsg.setBothMessageText(errorMessage);
 
         } else {
-            emailMsg = createEmailMsgWeb(notificationTemplate, planner, toEmails, dateUtils.getCurrentDBDate(), false);
+            emailMsg = createEmailMsgWeb(notificationTemplate, planner, toEmails, dateUtils.getCurrentUTCDate(), false);
             try {
                 sendEmailNotificationUsingTemplate(notificationTemplate, planner);
                 //Forming success message
@@ -2583,7 +2584,7 @@ public class NotificationTemplateService {
                 successMsgDTO.setLoginId(planner.getLoginid());
                 String successMessage = formEmailNotificationSuccessOrErrorMsg(successMsgDTO, true);
                 emailMsg.setrStatus("D");
-                emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                emailMsg.setSentDate(dateUtils.getCurrentUTCDate());
                 emailMsg.setBothMessageText(successMessage);
             } catch (Exception e) {
                 String errorMessageHeader = "Error Processing TCM Material Over Consumption Notification for Work " +
@@ -2604,7 +2605,7 @@ public class NotificationTemplateService {
  snTransactionDetails.getTransactionRecord().getPartNumber() : null) : null));
                     String errorMessage = formEmailNotificationSuccessOrErrorMsg(errorMsgDTO, false);
                     emailMsg.setrStatus("E");
-                    emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                    emailMsg.setSentDate(dateUtils.getCurrentUTCDate());
                     emailMsg.setBothMessageText(errorMessage);
                 } else {
                     EmailNotificationSuccessOrErrorMessageDTO errorMsgDTO =
@@ -2620,7 +2621,7 @@ public class NotificationTemplateService {
                                       snTransactionDetails.getTransactionRecord().getPartNumber() : null) : null));
                     String errorMessage = formEmailNotificationSuccessOrErrorMsg(errorMsgDTO, false);
                     emailMsg.setrStatus("E");
-                    emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                    emailMsg.setSentDate(dateUtils.getCurrentUTCDate());
                     emailMsg.setBothMessageText(errorMessage);
                     logger.error("Email not sent", e);
                 }
@@ -2651,7 +2652,7 @@ public class NotificationTemplateService {
                         Boolean.parseBoolean(emailOptions.smtpUserAuth), Boolean.parseBoolean(emailOptions.smtpUseTLS)),
                         notificationTemplate.getFromEmail(), emailOptions.smtpUserName, email, "",
                         notificationTemplate.getSubject(), notificationTemplate.getContentText(),
-                        dateUtils.getCurrentDBDate());
+                        dateUtils.getCurrentUTCDate());
             } catch (Exception e) {
                 throw e;
             }
@@ -2948,7 +2949,7 @@ public class NotificationTemplateService {
                 String ccEmails1 = sb1.toString();
                 String ccEmails2 = sb2.toString();
 
-                Date today = dateUtils.getCurrentDBDate();
+                Date today = dateUtils.getCurrentUTCDate();
 
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, isNullorEmpty(toId) ? "": toId, rtype,
                         primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -3223,7 +3224,7 @@ public class NotificationTemplateService {
                 String ccEmails1 = sb1.toString();
                 String ccEmails2 = sb2.toString();
 
-                Date today = dateUtils.getCurrentDBDate();
+                Date today = dateUtils.getCurrentUTCDate();
 
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, record.getStatusCodeLogin(), rtype,
                         primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
@@ -3365,7 +3366,7 @@ public class NotificationTemplateService {
 
             String toEmails1 = sb1.toString();
             String toEmails2 = sb2.toString();
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, currentUser.getSupervisor(), rtype, primlog,
                     "", toEmails1, toEmails2, "", "", today, false);
 
@@ -3536,7 +3537,7 @@ public class NotificationTemplateService {
             notificationTemplate.setContentText(
                     populateFieldsForIntWoRoute(notificationTemplate.getContentText(), gWorkOrders, itemMaster,
                             emailOptions));
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             List<String> toEmails = new ArrayList<>();
             toEmails.add(acIds.getEmail());
             GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
@@ -3577,7 +3578,7 @@ public class NotificationTemplateService {
                 List<String> toEmails = new ArrayList<>();
                 toEmails.add(acIds.getEmail());
 
-                Date today = dateUtils.getCurrentDBDate();
+                Date today = dateUtils.getCurrentUTCDate();
                 String emailContent = populateFieldsForDashboard(notificationTemplate.getContentText(), trendName, value,
                         trendLimit);
                 String subject = populateFieldsForDashboard(notificationTemplate.getSubject(), trendName, value,
@@ -3674,32 +3675,6 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public Pair<Boolean,Set<String>> writeEmailRecordForRsk(RskRecord rskRecord, String templateDescription, String comments,
-                                                            String toId, String ccLoginId, boolean escalation,
-                                                            boolean isTaskAssignee, RskTaskPlan taskPlanRecord, boolean forApprovals) {
-        Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            res = writeEmailRecordForRsk(session, rskRecord, templateDescription, comments,
-                    toId, ccLoginId, escalation,
-                    isTaskAssignee, taskPlanRecord, forApprovals);
-
-            tx.commit();
-        } catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            e.printStackTrace();
-        } finally {
-            session.close();
-        }
-        return res;
-    }
-
     private TEmailOptions getEmailOptions(Session session, String businessUnit) throws Exception {
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, businessUnit, "CRONS", "EMAIL",
                 "CRONS");
@@ -3740,119 +3715,6 @@ public class NotificationTemplateService {
             }
         }
         return rtype;
-    }
-
-    public Pair<Boolean,Set<String>> writeEmailRecordForRsk(Session session, RskRecord rskRecord, String templateDescription, String comments,
-                                                            String toId, String ccLoginId, boolean escalation,
-                                                            boolean isTaskAssignee, RskTaskPlan taskPlanRecord,  boolean forApprovals) throws Exception {
-        boolean result;
-        String taskAssignedTo = taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null;
-        Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
-        if (rskRecord != null) {
-            if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default RSK Escalation Template" : "Default RSK Notification Template";
-            }
-            TEmailOptions emailOptions = this.getEmailOptions(session, rskRecord.getBusinessUnit());
-
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(rskRecord.getBusinessUnit());
-
-            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
-                    templateDescription, "RSK", businessUnitList);
-            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
-            if (notificationTemplateDb != null) {
-                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
-            } else {
-                notificationTemplate = null;
-            }
-
-            Map<String, String> emailByLogin = new HashMap<>();
-            Map<String, String> nameByLogin = new HashMap<>();
-            Set<String> primaryLogins = new HashSet<>();
-            Set<String> ccLogins = new HashSet<>();
-
-            if (StringUtils.isEmpty(toId)) {
-                toId = rskRecord.getRskWhoResp();
-            }
-            String rtype = processRecipientIdForEmail(session, toId, rskRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.RSK, false, forApprovals);
-            if ("U".equals(rtype) && escalation && !updateCCForEscalation(session, ccLogins, !isTaskAssignee ? rskRecord.getRskWhoResp() : taskAssignedTo,
-                    toId, rskRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.RSK)) {
-                return response;
-            }
-
-            if (!toId.equals(rskRecord.getRskWhoResp()) && !escalation && !isTaskAssignee) {
-                toId = rskRecord.getRskWhoResp();
-                rtype = processRecipientIdForEmail(session, toId, rskRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.RSK, false, forApprovals);
-            }
-
-            if (StringUtils.isNotEmpty(ccLoginId)) {
-                processRecipientIdForEmail(session, ccLoginId, rskRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.RSK, true, forApprovals);
-            }
-
-            ccLogins.removeAll(primaryLogins);
-
-            String userLogin = "";
-            try {
-                userLogin = userInfo.getLoginId();
-            } catch (Exception e) {
-                // will arrive here if coming from cron job, as there is no userInfo object
-            }
-
-            primaryLogins.remove(userLogin);
-            ccLogins.remove(userLogin);
-
-//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-//                primaryLogins.addAll(ccLogins);
-//                ccLogins.removeAll(ccLogins);
-//            }
-
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
-                primaryLogins.add(userLogin);
-            }
-
-            String sep = System.lineSeparator();
-
-            if (isTaskAssignee) {
-                notificationTemplate.setContentText(
-                        notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
-                                "email because one or more tasks have been assigned to you. Please review the document for further details.<b>");
-            }
-
-            result = sendRskEmail(session, notificationTemplate, templateDescription,
-                    escalation, rskRecord, emailOptions, rtype,
-                    comments, primaryLogins, ccLogins, emailByLogin, taskPlanRecord, forApprovals);
-            response = new Pair<>(result, primaryLogins);
-        }
-        session.flush();
-        return response;
-    }
-
-    private boolean sendRskEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
-                                 boolean escalation, RskRecord rskRecord, TEmailOptions emailOptions, String rtype,
-                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
-                                 Map<String, String> emailByLogin, RskTaskPlan taskPlanRecord, boolean forApprovals){
-        if (!primaryLogins.isEmpty()) {
-            //Format assigned to
-            String formattedWhoResp = "";
-            Set<String> assignedToLogin = new HashSet<>();
-            Map<String, String> assignedToEmailByLogin = new HashMap<>();
-            Map<String, String> assignedNameByLogin = new HashMap<>();
-            processRecipientIdForEmail(session, rskRecord.getRskWhoResp(), rskRecord.getBusinessUnit(),
-                    assignedToEmailByLogin, assignedToEmailByLogin,
-                    new HashSet<>(), new HashSet<>(),
-                    MODULE_NAME.RSK, false, forApprovals);
-            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
-            //Format assigned to ends
-
-            populateTemplateFieldsForRsk(notificationTemplate, rskRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
-
-            return sendCommonRecordEmail(notificationTemplate, templateDescription,
-                    primaryLogins, ccLogins, emailByLogin,
-                    "Risk Management", rskRecord.getRskWhoResp(), rtype, rskRecord.getRsknumber(),
-                    emailOptions, escalation);
-        } else {
-            return true;
-        }
     }
 
     public boolean sendApqSubscriptionEmailsWhileProcessing(ApqRecord apqRecord,
@@ -3922,47 +3784,6 @@ public class NotificationTemplateService {
         } else {
             return true;
         }
-    }
-
-    public boolean sendRskSubscriptionEmailsWhileProcessing(RskRecord rskRecord,
-                                                            String comments, String changedToStatus,
-                                                            Set<String> ignoreLoginIds) {
-        boolean result;
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(rskRecord.getBusinessUnit());
-            String templateDescription = "Default RSK Notification Template";
-            GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
-            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
-                    templateDescription, "RSK", businessUnitList);
-            if (notificationTemplateDb != null) {
-                BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
-            }
-
-            subscriberNotificationTemplate.setSubject("You have Subscribed to RSK Document " + rskRecord.getRsknumber() + " and the Status has Changed to " + changedToStatus);
-            Set<String> subscriberLogins = new HashSet<>();
-            Map<String, String> subscriberEmailByLogin = new HashMap<>();
-            getApqSubscriptions(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), subscriberLogins,
-                    subscriberEmailByLogin);
-            if (ignoreLoginIds != null && !ignoreLoginIds.isEmpty()) {
-                subscriberLogins.removeAll(ignoreLoginIds);
-            }
-            result = sendRskEmail(session, subscriberNotificationTemplate, templateDescription, false, rskRecord,
-                    this.getEmailOptions(session, rskRecord.getBusinessUnit()), "U", comments, subscriberLogins,
-                    new HashSet<>(), subscriberEmailByLogin, null, false);
-            tx.commit();
-        } catch (Exception ex) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            result = false;
-        } finally {
-            session.close();
-        }
-        return result;
     }
 
     public Pair<Boolean,Set<String>> writeEmailRecordForApq(Session session, ApqRecord apqRecord, String templateDescription, String comments,
@@ -4073,6 +3894,45 @@ public class NotificationTemplateService {
         Session session = sessionFactory.getCurrentSession();
         if (!isNullorEmpty(toId)) {
             isEmailSent = writeEmailRecordForFme(session, fmeRecord, templateDescription, comments,
+                    toId, null, true,
+                    isTaskAssignee, taskPlanRecord, false).getLeft();
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+        }
+        if(!isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
+            acIds = businessUnitDAO.getAcIds(session, toId);
+        }
+        if (isEmailSent) {
+            emailResponse.setLastSuccessfulSentId(acIds);
+            emailResponse.setSentSuccess(true);
+        }
+
+        return emailResponse;
+    }
+
+    @Transactional
+    public EmailResponseDTO writeEmailRecordForRskEscalation(RskRecord rskRecord, String templateDescription, String comments,
+                                                             boolean isTaskAssignee, RskTaskPlanDTO taskPlanRecord) throws Exception {
+
+        boolean isEmailSent = false;
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
+        emailResponse.setSentSuccess(false);
+        AcIds acIds = null;
+        String toId = "";
+        String lastEscLoginid = (isTaskAssignee) ? taskPlanRecord.getLastEscLoginid() : rskRecord.getLastEscLoginid();
+
+        if (!isNullorEmpty(lastEscLoginid)) {
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(lastEscLoginid, rskRecord.getBusinessUnit());
+            if (acIdsBums != null) {
+                toId = acIdsBums.getSupervisor();
+            }
+        } else {
+            toId = (isTaskAssignee) ? taskPlanRecord.getAssignTo() : rskRecord.getRskWhoResp();
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        if (!isNullorEmpty(toId)) {
+            isEmailSent = writeEmailRecordForRsk(session, rskRecord, templateDescription, comments,
                     toId, null, true,
                     isTaskAssignee, taskPlanRecord, false).getLeft();
         } else {
@@ -4280,6 +4140,15 @@ public class NotificationTemplateService {
         }
     }
 
+    private void getRskSubscriptions(Session session, long rsksn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+        List<RskSubscriptionInfoDTO> subscriptions = subscriptionDAO.getRskSubscriptionListByRsksn(session, rsksn, bu, true);
+        for (RskSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginid();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+        }
+    }
+
     public void populateTemplateFieldsForApq(GNotificationTemplate template, ApqRecord apqRecord, String comments,
                                                   TEmailOptions emailOptions, String formattedWhoResp, ApqTaskPlan taskPlanRecord) {
 
@@ -4291,80 +4160,6 @@ public class NotificationTemplateService {
         if ("SMTP_USERNAME".equals(template.getFromEmail())) {
             template.setFromEmail(emailOptions.smtpUserName);
         }
-    }
-
-    public void populateTemplateFieldsForRsk(GNotificationTemplate template, RskRecord rskRecord, String comments,
-                                             TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlan taskPlanRecord) {
-
-        template.setContentText(populateFieldsForRsk(template.getContentText(), rskRecord, false, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        template.setSubject(populateFieldsForRsk(template.getSubject(), rskRecord, true, comments, emailOptions,
-                formattedWhoResp, taskPlanRecord));
-        // to handle default notifications
-        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
-            template.setFromEmail(emailOptions.smtpUserName);
-        }
-    }
-
-
-    public String populateFieldsForRsk(String text, RskRecord rskRecord, boolean forSubject, String comments,
-                                       TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlan taskPlanRecord) {
-
-//        if (text.contains(generateKeyForFields("Record Link"))) {
-//            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-//                String recordLink = " <baseUrl>?state=app.correctiveaction" +
-//                        ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
-//                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
-//                recordLink = recordLink.replace("<apqsn>", String.valueOf(apqRecord.getApqsn()));
-//                recordLink = recordLink.replace("<businessUnit>", apqRecord.getBusinessUnit());
-//                text = text.replace(generateKeyForFields("Record Link"), recordLink);
-//            } else {
-//                text = text.replace(generateKeyForFields("Record Link"), "");
-//            }
-//        }
-        text = text.replace(generateKeyForFields("RSK Number"), rskRecord.getRsknumber());
-        text = text.replace(generateKeyForFields("RSK Type"), rskRecord.getRskType());
-        text = text.replace(generateKeyForFields("RSK Status"), rskRecord.getRskStatus());
-        text = text.replace(generateKeyForFields("Date Created"),
-                sanitizeString(getDateString(rskRecord.getRskDateCreat())));
-        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(rskRecord.getRskSupplier()));
-        String supplierName = "";
-        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(rskRecord.getBusinessUnit());
-        GVendor vendor = supplierDAO.getSupplier(rskRecord.getRskSupplier(), rskRecord.getBusinessUnit(),
-                businessUnit.getParentBu());
-        if (vendor != null) {
-            supplierName = vendor.getVName();
-        }
-        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
-        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(rskRecord.getRskPn()));
-        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(rskRecord.getRskPo()));
-        text = text.replace(generateKeyForFields("Project"), sanitizeString(rskRecord.getRskProject()));
-        text = text.replace(generateKeyForFields("Owner"), sanitizeString(rskRecord.getOwner()));
-        text = text.replace(generateKeyForFields("Date Due"), getDateString(rskRecord.getDueDate()));
-        text = text.replace(generateKeyForFields("Date Extended"), getDateString(rskRecord.getRskExtension()));
-        text = text.replace(generateKeyForFields("Date Modified"), getDateString(rskRecord.getDateModified()));
-        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(rskRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(rskRecord.getWhoModified()));
-        text = text.replace(generateKeyForFields("RSK Who Resp"), sanitizeString(rskRecord.getRskWhoResp()));
-        text = text.replace(generateKeyForFields("RSK Who Resp Details"), getLoginIdDetailsString(rskRecord.getRskWhoResp()));
-       // text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
-      //  text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskDesc() : null));
-        text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
-        text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(rskRecord.getBusinessUnit()));
-        text = text.replace(generateKeyForFields("RSK Summary"), sanitizeString(rskRecord.getRskSummary()));
-        text = text.replace(generateKeyForFields("DATE_MODIFIED"), getDateString(rskRecord.getDateModified()));
-
-
-        if (!forSubject) {
-            // Extra fields to support default Notifications
-            text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
-            if (isNullorEmpty(comments)) {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
-            } else {
-                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
-            }
-        }
-        return text;
     }
 
     public String populateFieldsForApq(String text, ApqRecord apqRecord, boolean forSubject, String comments,
@@ -4463,6 +4258,32 @@ public class NotificationTemplateService {
         return res;
     }
 
+    public Pair<Boolean,Set<String>> writeEmailRecordForRsk(RskRecord rskRecord, String templateDescription, String comments,
+                                                            String toId, String ccLoginId, boolean escalation,
+                                                            boolean isTaskAssignee, RskTaskPlanDTO taskPlanRecord, boolean forApprovals) {
+        Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            res = writeEmailRecordForRsk(session, rskRecord, templateDescription, comments,
+                    toId, ccLoginId, escalation,
+                    isTaskAssignee, taskPlanRecord, forApprovals);
+
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+        return res;
+    }
+
     public Pair<Boolean,Set<String>> writeEmailRecordForFme(Session session, FmeRecord fmeRecord, String templateDescription, String comments,
                                                             String toId, String ccLoginId, boolean escalation,
                                                             boolean isTaskAssignee, FmeTaskPlanDTO taskPlanRecord,  boolean forApprovals) throws Exception {
@@ -4544,6 +4365,87 @@ public class NotificationTemplateService {
         return response;
     }
 
+    public Pair<Boolean,Set<String>> writeEmailRecordForRsk(Session session, RskRecord rskRecord, String templateDescription, String comments,
+                                                            String toId, String ccLoginId, boolean escalation,
+                                                            boolean isTaskAssignee, RskTaskPlanDTO taskPlanRecord,  boolean forApprovals) throws Exception {
+        boolean result;
+        String taskAssignedTo = taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null;
+        Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
+        if (rskRecord != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = escalation ? "Default Escalation Template" : "Default Notification Template";
+            }
+            TEmailOptions emailOptions = this.getEmailOptions(session, rskRecord.getBusinessUnit());
+
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(rskRecord.getBusinessUnit());
+
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "RSK", businessUnitList);
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate = null;
+            }
+
+            Map<String, String> emailByLogin = new HashMap<>();
+            Map<String, String> nameByLogin = new HashMap<>();
+            Set<String> primaryLogins = new HashSet<>();
+            Set<String> ccLogins = new HashSet<>();
+
+            if (StringUtils.isEmpty(toId)) {
+                toId = rskRecord.getRskWhoResp();
+            }
+            String rtype = processRecipientIdForEmail(session, toId, rskRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.RSK, false, forApprovals);
+            if ("U".equals(rtype) && escalation && !updateCCForEscalation(session, ccLogins, !isTaskAssignee ? rskRecord.getRskWhoResp() : taskAssignedTo,
+                    toId, rskRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.RSK)) {
+                return response;
+            }
+
+            if (!toId.equals(rskRecord.getRskWhoResp()) && !escalation && !isTaskAssignee) {
+                toId = rskRecord.getRskWhoResp();
+                rtype = processRecipientIdForEmail(session, toId, rskRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.RSK, false, forApprovals);
+            }
+
+            if (StringUtils.isNotEmpty(ccLoginId)) {
+                processRecipientIdForEmail(session, ccLoginId, rskRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.RSK, true, forApprovals);
+            }
+
+            ccLogins.removeAll(primaryLogins);
+
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception e) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
+                primaryLogins.addAll(ccLogins);
+                ccLogins.removeAll(ccLogins);
+            }
+
+            String sep = System.lineSeparator();
+
+            if (isTaskAssignee) {
+                notificationTemplate.setContentText(
+                        notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
+                                "email because one or more tasks have been assigned to you. Please review the document for further details.<b>");
+            }
+
+            result = sendRskEmail(session, notificationTemplate, templateDescription,
+                    escalation, rskRecord, emailOptions, rtype,
+                    comments, primaryLogins, ccLogins, emailByLogin, taskPlanRecord, forApprovals);
+            response = new Pair<>(result, primaryLogins);
+        }
+        session.flush();
+        return response;
+    }
+
     public boolean sendFmeSubscriptionEmailsWhileProcessing(FmeRecord fmeRecord,
                                                             String comments, String changedToStatus,
                                                             Set<String> ignoreLoginIds) {
@@ -4585,6 +4487,47 @@ public class NotificationTemplateService {
         return result;
     }
 
+    public boolean sendRskSubscriptionEmailsWhileProcessing(RskRecord rskRecord,
+                                                            String comments, String changedToStatus,
+                                                            Set<String> ignoreLoginIds) {
+        boolean result;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(rskRecord.getBusinessUnit());
+            String templateDescription = "Default Reassignment Template";
+            GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "RSK", businessUnitList);
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+            }
+
+            subscriberNotificationTemplate.setSubject("You have Subscribed to RSK Document " + rskRecord.getRsknumber() + " and the Status has Changed to " + changedToStatus);
+            Set<String> subscriberLogins = new HashSet<>();
+            Map<String, String> subscriberEmailByLogin = new HashMap<>();
+            getRskSubscriptions(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), subscriberLogins,
+                    subscriberEmailByLogin);
+            if (ignoreLoginIds != null && !ignoreLoginIds.isEmpty()) {
+                subscriberLogins.removeAll(ignoreLoginIds);
+            }
+            result = sendRskEmail(session, subscriberNotificationTemplate, templateDescription, false, rskRecord,
+                    this.getEmailOptions(session, rskRecord.getBusinessUnit()), "U", comments, subscriberLogins,
+                    new HashSet<>(), subscriberEmailByLogin, null, false);
+            tx.commit();
+        } catch (Exception ex) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            result = false;
+        } finally {
+            session.close();
+        }
+        return result;
+    }
+
     private boolean sendFmeEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
                                  boolean escalation, FmeRecord fmeRecord, TEmailOptions emailOptions, String rtype,
                                  String comments, Set<String> primaryLogins, Set<String> ccLogins,
@@ -4607,6 +4550,34 @@ public class NotificationTemplateService {
             return sendCommonRecordEmail(notificationTemplate, templateDescription,
                     primaryLogins, ccLogins, emailByLogin,
                     "Failure Mode & Effects", fmeRecord.getFmeWhoResp(), rtype, fmeRecord.getFmenumber(),
+                    emailOptions, escalation);
+        } else {
+            return true;
+        }
+    }
+
+    private boolean sendRskEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
+                                 boolean escalation, RskRecord rskRecord, TEmailOptions emailOptions, String rtype,
+                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
+                                 Map<String, String> emailByLogin, RskTaskPlanDTO taskPlanRecord, boolean forApprovals){
+        if (!primaryLogins.isEmpty() && !isNull(notificationTemplate)) {
+            //Format assigned to
+            String formattedWhoResp = "";
+            Set<String> assignedToLogin = new HashSet<>();
+            Map<String, String> assignedToEmailByLogin = new HashMap<>();
+            Map<String, String> assignedNameByLogin = new HashMap<>();
+            processRecipientIdForEmail(session, rskRecord.getRskWhoResp(), rskRecord.getBusinessUnit(),
+                    assignedToEmailByLogin, assignedToEmailByLogin,
+                    new HashSet<>(), new HashSet<>(),
+                    MODULE_NAME.RSK, false, forApprovals);
+            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
+            //Format assigned to ends
+
+            populateTemplateFieldsForRsk(notificationTemplate, rskRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
+
+            return sendCommonRecordEmail(notificationTemplate, templateDescription,
+                    primaryLogins, ccLogins, emailByLogin,
+                    "Failure Mode & Effects", rskRecord.getRskWhoResp(), rtype, rskRecord.getRsknumber(),
                     emailOptions, escalation);
         } else {
             return true;
@@ -4646,7 +4617,7 @@ public class NotificationTemplateService {
         String ccEmails1 = sb1.toString();
         String ccEmails2 = sb2.toString();
 
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
 
 
         String recipientCode = isNullorEmpty(whoResp) ? primlog : whoResp;
@@ -4669,6 +4640,19 @@ public class NotificationTemplateService {
         template.setContentText(populateFieldsForFme(template.getContentText(), fmeRecord, false, comments, emailOptions,
                 formattedWhoResp, taskPlanRecord));
         template.setSubject(populateFieldsForFme(template.getSubject(), fmeRecord, true, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        // to handle default notifications
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
+    public void populateTemplateFieldsForRsk(GNotificationTemplate template, RskRecord rskRecord, String comments,
+                                             TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlanDTO taskPlanRecord) {
+
+        template.setContentText(populateFieldsForRsk(template.getContentText(), rskRecord, false, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        template.setSubject(populateFieldsForRsk(template.getSubject(), rskRecord, true, comments, emailOptions,
                 formattedWhoResp, taskPlanRecord));
         // to handle default notifications
         if ("SMTP_USERNAME".equals(template.getFromEmail())) {
@@ -4747,6 +4731,85 @@ public class NotificationTemplateService {
 
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(fmeRecord.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "FME Summary"), sanitizeString(fmeRecord.getFmeSummary()));
+
+
+        if (!forSubject) {
+            // Extra fields to support default Notifications
+            text = text.replace(generateKeyForFields(forSubject, "AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
+            if (isNullorEmpty(comments)) {
+                text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "without comment");
+            } else {
+                text = text.replace(generateKeyForFields(forSubject, "WITH_COMMENTS"), "with comment: " + comments);
+            }
+        }
+        return text;
+    }
+
+    public String populateFieldsForRsk(String text, RskRecord rskRecord, boolean forSubject, String comments,
+                                       TEmailOptions emailOptions, String formattedWhoResp, RskTaskPlanDTO taskPlanRecord) {
+
+        if (text.contains(generateKeyForFields("Record Link"))) {
+//            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
+//                String recordLink = " <baseUrl>?state=app.failuremodeeffects" +
+//                        ".rskidentification&rsksn=<rsksn>&businessUnit=<businessUnit> ";
+//                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+//                recordLink = recordLink.replace("<rsksn>", String.valueOf(rskRecord.getRsksn()));
+//                recordLink = recordLink.replace("<businessUnit>", rskRecord.getBusinessUnit());
+//                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+//            } else {
+            text = text.replaceAll(generateKeyForFields(forSubject, "Record Link"), "");
+//            }
+        }
+        text = text.replace(generateKeyForFields(forSubject, "RSK Number"), rskRecord.getRsknumber());
+        text = text.replace(generateKeyForFields(forSubject, "RSK Type"), rskRecord.getRskType());
+        text = text.replace(generateKeyForFields(forSubject, "RSK Status"), rskRecord.getRskStatus());
+        text = text.replace(generateKeyForFields(forSubject, "Date Created"),
+                sanitizeString(getDateString(rskRecord.getRskDateCreat())));
+        text = text.replace(generateKeyForFields(forSubject, "Supplier Number"), sanitizeString(rskRecord.getRskSupplier()));
+        String supplierName = "";
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(rskRecord.getBusinessUnit());
+        GVendor vendor = supplierDAO.getSupplier(rskRecord.getRskSupplier(), rskRecord.getBusinessUnit(),
+                businessUnit.getParentBu());
+        if (vendor != null) {
+            supplierName = vendor.getVName();
+        }
+        text = text.replace(generateKeyForFields(forSubject, "Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields(forSubject, "Part Number"), sanitizeString(rskRecord.getRskPn()));
+        text = text.replace(generateKeyForFields(forSubject, "PO Number"), sanitizeString(rskRecord.getRskPo()));
+        text = text.replace(generateKeyForFields(forSubject, "Project"), sanitizeString(rskRecord.getRskProject()));
+        text = text.replace(generateKeyForFields(forSubject, "Owner"), sanitizeString(rskRecord.getOwner()));
+        text = text.replace(generateKeyForFields(forSubject, "Date Due"), getDateString(rskRecord.getDueDate()));
+        text = text.replace(generateKeyForFields(forSubject, "Date Extended"), getDateString(rskRecord.getRskExtension()));
+        text = text.replace(generateKeyForFields(forSubject, "Date Modified"), getDateString(rskRecord.getDateModified()));
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified"), sanitizeString(rskRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields(forSubject, "Who Modified Details"), getLoginIdDetailsString(rskRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields(forSubject, "RSK Who Resp"), sanitizeString(rskRecord.getRskWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "RSK Who Resp Details"), getLoginIdDetailsString(rskRecord.getRskWhoResp()));
+        text = text.replace(generateKeyForFields(forSubject, "Task Risk"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRisk() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Potential Areas Of Impact"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getPtAreasOfImp() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Severity"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getSeverity() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Likelihood"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getLikelihood() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task CA Required"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaRequired() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task CA Number"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaNumber() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task CA Status"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getCaStatus() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Impact"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRiskImpact() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Risk Ratio"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getRiskRatio() != null ? taskPlanRecord.getRiskRatio().toString() : null) : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Action"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAction() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Assigned To"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Assigned To Details"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Date Extended"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateExtended() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Re-Evaluation Severity"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalSeverity() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Re-Evaluation Likelihood"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalLikelihood() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Re-Evaluation Impact"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getReEvalRiskImpact() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Re-Evaluation Risk Ratio"), sanitizeString(taskPlanRecord != null ? (taskPlanRecord.getReEvalRiskRatio() != null ? taskPlanRecord.getReEvalRiskRatio().toString() : null) : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Next Escalation Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getNextEscDate() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Last Escalation ID"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getLastEscLoginid() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Date Completed"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateCompleted() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Completed By"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getCompletedBy() : null));
+
+        text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(rskRecord.getBusinessUnit()));
+        text = text.replace(generateKeyForFields(forSubject, "RSK Summary"), sanitizeString(rskRecord.getRskSummary()));
 
 
         if (!forSubject) {

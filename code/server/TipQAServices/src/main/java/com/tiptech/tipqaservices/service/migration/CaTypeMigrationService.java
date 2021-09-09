@@ -358,7 +358,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getCaTypeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<CaTypeMigrationDTO> caTypeMigrationDTOList = resultantMigrationDTO.getCaTypeList();
             List<String> types = caTypeMigrationDTOList.stream().map(CaTypeMigrationDTO::getCaType).map(CaType::getType).collect(Collectors.toList());
             Map<String, RecordIdentityInfo> pkMap = caTypeDAO.getCaTypeIdentityInfo(types, importTracker.getConfiguration().getBusinessUnitList());

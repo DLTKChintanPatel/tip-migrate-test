@@ -1,4 +1,4 @@
-// LINT_TAG 1E96271C0B4D9F9430AD20820A3F24EC389C4BD6EAD092AD6870C7BC51790177
+// LINT_TAG 4A732BA1C917B09774A0CB56B3BAC951F1C83821B99DF72C91CA057FB426D20F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -26,8 +27,8 @@ public class SfeWitnessTrans extends DomainBase{
     private String serialNum;
     private BigDecimal quantity;
     private String whoWitnessed;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateWitnessed;
     private Long witnessCommentMtsn;
     private String RStatus;

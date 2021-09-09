@@ -1,11 +1,11 @@
-// LINT_TAG 7BFEFF1C7EC86223DC95B70E40333B9DE989D01EF3EA6DC7CEDC29D027EC0FA7
+// LINT_TAG D2D11710D42148558FFFEBCC9364BC380F019516CF4762AAAE892A0B738CCA3D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -25,8 +25,8 @@ public class GApprReject extends DomainBase {
     private String appliesToDm;
     private String appliesToNc;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public GApprReject() {

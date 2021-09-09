@@ -1,10 +1,11 @@
-// LINT_TAG 43636FD614B2360B77C90BFE4AE8DEE36885E1C0D7A07FEE56B1AA77EE674425
+// LINT_TAG C98477FA0404BB13D8FB2B3A36F581CE6AA47FF49967FB3BE5E72DB8E5113B82
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> factoryCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredFactoryCodes = factoryCodes.stream().filter(factoryCode -> !exportTracker.getFactoryCodeSet().contains(factoryCode)).collect(Collectors.toSet());
+        Set<String> filteredFactoryCodes = factoryCodes.stream().filter(factoryCode -> !exportTracker.getFactoryCodeSet().contains(factoryCode) && !StringHelper.isNullorEmpty(factoryCode)).collect(Collectors.toSet());
         if (!filteredFactoryCodes.isEmpty()) {
             try {
                 List<GFactoryCode> gFactoryCodeList = factoryDAO.getFactoryCodeList(new ArrayList<>(filteredFactoryCodes), businessUnitList);
@@ -77,7 +78,7 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgFactoryCodeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GFactoryCode> existingFactoryCodeMap = getExistingFactoryCodeMap(resultantMigrationDTO.getgFactoryCodeList(), businessUnitList);
 
             for (GFactoryCode gFactoryCode : resultantMigrationDTO.getgFactoryCodeList()) {

@@ -1,10 +1,11 @@
-// LINT_TAG 55BC77F9D017DAF3335FE38737F23FA37022C5597BFC5F689C7C75CFAE37DD4
+// LINT_TAG D4067FAF638136CB31336272BB5E3CEB47337B4232CFB07A46E925CAB83DB04B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> categoryCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredCategoryCodes = categoryCodes.stream().filter(categoryCode -> !exportTracker.getCategoryCodeSet().contains(categoryCode)).collect(Collectors.toSet());
+        Set<String> filteredCategoryCodes = categoryCodes.stream().filter(categoryCode -> !exportTracker.getCategoryCodeSet().contains(categoryCode) && !StringHelper.isNullorEmpty(categoryCode)).collect(Collectors.toSet());
         if (!filteredCategoryCodes.isEmpty()) {
             try {
                 List<GCategory> gCategoryList = gCategoryDAO.getGCategoryList(new ArrayList<>(filteredCategoryCodes), businessUnitList, null);
@@ -77,7 +78,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgCategoryList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GCategory> existingCategoryCodeMap = getExistingCategoryCodeMap(resultantMigrationDTO.getgCategoryList(), businessUnitList);
             for (GCategory gCategory : resultantMigrationDTO.getgCategoryList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCategoryCodeMap.get(gCategory.getCategory()) != null, importTracker);

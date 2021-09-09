@@ -15,12 +15,13 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -71,7 +72,7 @@ public class IpGlobalParamsSetupService {
         boolean isModified = (PropertyHelper.isModified(ipSetupFromDb, requestData, false, excludedProperties));
         if(isModified){
             requestData.setRevisedBy(userInfo.getLoginId());
-            requestData.setRevisionDate(dateUtil.getCurrentDBDate());
+            requestData.setRevisionDate(dateUtil.getCurrentUTCDate());
             requestData.setIpsetupSn(ipSetupFromDb.getIpsetupSn());
             ipSetupDAO.saveUpdateIpSetup(requestData);
             requestData.setIsActive("T");

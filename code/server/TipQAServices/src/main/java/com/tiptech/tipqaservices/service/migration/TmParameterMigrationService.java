@@ -1,4 +1,4 @@
-// LINT_TAG 343DBFB208FBFF7EBEEC2196B6F23F0ED9DD97B0FD574CFDBE95BB347642DE1A
+// LINT_TAG 4ED7AEF1ACA601FF83DF456CD08928CCA98815F011CD4D55CECB077873423104
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -9,11 +9,10 @@ import com.tiptech.tipqaservices.dto.TmSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
-import com.tiptech.tipqaservices.service.GlobalProductSetupService;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.TmCodeMaintService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaservices.service.UtilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -35,16 +34,10 @@ public class TmParameterMigrationService extends BaseMigrationService {
     MemoService memoService;
 
     @Autowired
-    UtilService utilService;
-
-    @Autowired
     DateUtils dateUtils;
 
     @Autowired
     UserInfo userInfo;
-
-    @Autowired
-    GlobalProductSetupService globalProductSetupService;
 
     @Autowired
     TmCodeMaintDAO tmCodeMaintDAO;
@@ -56,7 +49,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
     TmPersonnelDAO tmPersonnelDAO;
 
     public static String getKey(TmSetup dto) {
-        return dto.getTmsetupSn() + "_" + dto.getBusinessUnit();
+        return MigrationEnums.BU_MIGRATION_OBJECTS.TmParameters.getFileName() + "_" + dto.getBusinessUnit();
     }
 
     public void exportSingleRecord(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker) throws SQLException {
@@ -67,7 +60,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
                 if (isNull(tmSetupLatest)) {
                     return;
                 }
-                if (tmSetupLatest.getCommentsMtsn() != null && tmSetupLatest.getCommentsMtsn()  > 0) {
+                if (tmSetupLatest.getCommentsMtsn() != null && tmSetupLatest.getCommentsMtsn() > 0) {
                     tmSetupLatest.setCommentsText(memoService.getMemoTextHtml(tmSetupLatest.getCommentsMtsn(), "TM", "A", userInfo.getBusinessUnit()));
                     tmSetupLatest.setIsCommentRevised("T");
                 }
@@ -77,6 +70,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
                 tmSetupLatest.setTmSetupPk(0L);
                 tmSetupLatest.setTmsetupSn(0L);
                 resultantMigrationDTO.setTmParameters(tmSetupLatest);
+                exportTracker.logExportSuccess(recordType, "No Record Details");
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, "No Record Details", ex);
                 throw ex;
@@ -89,7 +83,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
                 && !isNull(resultantMigrationDTO.getTmParameters())) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             TmSetup tmSetup = resultantMigrationDTO.getTmParameters();
             ImportTracker.OPERATION_TYPE operationType = ImportTracker.OPERATION_TYPE.OVERWRITE;
             try {
@@ -106,7 +100,6 @@ public class TmParameterMigrationService extends BaseMigrationService {
         tmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", userInfo.getBusinessUnit(), tmSetup.getCommentsText(), 0L));
         tmSetup.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, tmSetup.getAttachmentGrp(), "TM", tmSetup.getBusinessUnit(), userInfo.getBusinessUnit()));
 
-        tmSetup.setTmsetupSn(0L);
         tmSetup.setBusinessUnit(userInfo.getBusinessUnit());
         tmSetup.setRevisionDate(currentDate);
         tmSetup.setRevisedBy(userInfo.getLoginId());

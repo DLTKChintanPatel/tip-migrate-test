@@ -1,4 +1,4 @@
-// LINT_TAG 9F2D1B8B9970444B879444337D9FE73208039E426414D7D4CC03BFE22C535408
+// LINT_TAG C909E274BB9404CB009BB1B6EF6E7420635F99248C93D99593E9FC83560BB4B7
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
@@ -48,7 +49,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                                       List<String> apprGrps, List<String> businessUnitList) {
         boolean isSuccess = true;
         Set<String> newApprGrps = apprGrps.stream()
-                .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item) && !isNull(item))
+                .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item) && !StringHelper.isNullorEmpty(item))
                 .collect(Collectors.toSet());
 
         if (!newApprGrps.isEmpty()) {
@@ -89,7 +90,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getApprGroupList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             Map<String, GApprGroups> existingApprGroups = getExistingApprGroupMap(resultantMigrationDTO.getApprGroupList(), businessUnitList);
             for (GApprGroups gApprGroups : resultantMigrationDTO.getApprGroupList()) {
                 ImportTracker.OPERATION_TYPE operationType = getOperationType(existingApprGroups.get(gApprGroups.getApprovalGroup()) != null, importTracker);

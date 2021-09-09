@@ -56,7 +56,7 @@ public class IpTypeService {
             ipType = ipTypeDAO.getIpTypeRecord(requestData.getTypeCode(),requestData.getBusinessUnit());
             ipType.setRStatus("I");
             ipType.setRevisedBy(userInfo.getLoginId());
-            ipType.setRevisionDate(dateUtil.getCurrentDBDate());
+            ipType.setRevisionDate(dateUtil.getCurrentUTCDate());
             ipTypeDAO.saveUpdateDeleteIpType(ipType, null, false, true);
         }
         else if(request.isIsUpdating()){
@@ -114,7 +114,7 @@ public class IpTypeService {
             }
            
             
-            ipType.setRevisionDate(dateUtil.getCurrentDBDate());
+            ipType.setRevisionDate(dateUtil.getCurrentUTCDate());
             ipType.setRevisedBy(userInfo.getLoginId());
 
             //Setting Ext property

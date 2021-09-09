@@ -1,4 +1,4 @@
-// LINT_TAG 4743D1826686659C6F057FA2A10E8BA863ABFF2AA073E9A0C0E717A2340507DB
+// LINT_TAG F2DC3876050F90079F0B4D89F33BC54828BB1C45775C3D3D968EDFAB2408C911
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -207,6 +208,9 @@ public class CorrectiveActionReportService {
     @Autowired
     private UtilService utilService;
 
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
     private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session,
                                                                      List<Triple<Long, ReportResponseDTO, T>> reports,
                                                                      String busUnit, String reportType) {
@@ -272,7 +276,7 @@ public class CorrectiveActionReportService {
 
                     String body = pr.getCaHeaderMessage();
 
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
 
                     javax.mail.Session msession = NotificationService.createEmailSession(emailOptions.smtpServer,
                             emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
@@ -566,11 +570,12 @@ public class CorrectiveActionReportService {
 
     private JasperPrint fillJasperReport(Session session, String compiledReportFilePath, CaReportRequestDTO request,
                                          CaProcessReportFullDTO reportType,
-                                         AttachmentManager attachMgr) throws IOException, JRException,
-                                          IllegalArgumentException, IllegalAccessException, SQLException {
-
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getCaBusinessUnit());
+                                         AttachmentManager attachMgr) throws Exception {
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getCaBusinessUnit());
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
+        timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
@@ -695,6 +700,7 @@ public class CorrectiveActionReportService {
             if(appr.getLinkedApprGroup() == null) {
                 appr.setLinkedApprGroup("");
             }
+            appr.setDatetimeAppr(dateUtils.convertToBuTimeZone(appr.getDatetimeAppr(), buTimeZoneId));
         }
         JRBeanCollectionDataSource caApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         List<String> caApprovalAttachments = approvalData.getSectContent1().getAttachmentNames();
@@ -722,6 +728,7 @@ public class CorrectiveActionReportService {
 
         //CA Action History Data        
         List<CaAging> actionHistoryData = fillActionHistory(session, caRecord);
+        timeZoneConvertService.convertTimeZoneForCaActionHistory(actionHistoryData);
         JRBeanCollectionDataSource caActionHistoryDataSource = new JRBeanCollectionDataSource(actionHistoryData);
 
         //CA Task Plan Data        
@@ -903,8 +910,7 @@ public class CorrectiveActionReportService {
     private void fillCaDiscrepancyData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                        Map<String, String> reportLabels, AttachmentManager attachMgr,
                                        CaReportRequestDTO request, List<UiElemRecDTO> custRec,
-                                       List<CaCustomData> custData) throws IllegalArgumentException,
-                                        IllegalAccessException, SQLException {
+                                       List<CaCustomData> custData) throws Exception {
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caDiscrepancy", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
@@ -917,6 +923,7 @@ public class CorrectiveActionReportService {
          */
 
         List<CalineD> calineList = calineDDAO.getCalineDForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
+        timeZoneConvertService.convertTimeZoneForCaLine(calineList);
         for (CalineD caLetter : calineList) {
             ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());
@@ -1063,9 +1070,11 @@ public class CorrectiveActionReportService {
          *  Section3 - "Corrective Action section and description"
          *  Section4 - "Preventive action section description section"
          */
+        String butTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
 
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
         for (CalineCaCo caLetter : calineCaCo) {
+            caLetter.setRevisedDate(dateUtils.convertToBuTimeZone(caLetter.getRevisedDate(), butTimeZoneId));
             ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());
 
@@ -1322,13 +1331,14 @@ public class CorrectiveActionReportService {
 
         List<CalineCls> caClosure = calineClsDAO.getCaClosureForCa(session, caRecord.getBusinessUnit(),
                 caRecord.getCasn());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         for (CalineCls caLetter : caClosure) {
             ProcessReportDTO letter = new ProcessReportDTO();
+            caLetter.setRevisedDate(dateUtils.convertToBuTimeZone(caLetter.getRevisedDate(), buTimeZoneId));
             letter.setLetter(caLetter.getCaLetter());
 
             List<CaCustomData> custLetterData = custData.stream().filter(cd -> letter.getLetter().equals(cd.getLetter())).collect(
                     Collectors.toList());
-
             // Section 1  Closure
             ProcessRepSectDTO sect = new ProcessRepSectDTO();
             letter.setSectContent1(sect);
@@ -1893,8 +1903,7 @@ public class CorrectiveActionReportService {
     }
 
     public ReportResponseDTO fillLateLetter(String compiledReportFilePath,
-                                            CaLateLetterRequestDTO request) throws IOException, JRException,
-            IllegalArgumentException, IllegalAccessException, SQLException {
+                                            CaLateLetterRequestDTO request) throws Exception {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
         CaLetterDTO caLetter = correctiveActionDAO.getCaLetter(request.isActionLetter() ? "LTACTION" : "LTRESPONSE",
@@ -1910,6 +1919,7 @@ public class CorrectiveActionReportService {
 //        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForCorrect(correctData);
         List<Correct> correctFilteredList = filterCaRecordsListByReportType(
                 request.isActionLetter() ? "LTACTION" : "LTRESPONSE", correctData);
         JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctFilteredList);
@@ -1956,7 +1966,7 @@ public class CorrectiveActionReportService {
     private List<Correct> filterCaRecordsListByReportType(String reportType,
                                                           List<Correct> allCaList) throws SQLException {
         List<Correct> filteredList = new ArrayList<>();
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         if ("LTACTION".equals(reportType)) {
             for (Correct record : allCaList) {
                 if ("WFL".equals(record.getCaStatus()) && !isNull(
@@ -2018,7 +2028,7 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
 
-        parameters.put("date", dateUtils.getCurrentDBDate().toString());
+        parameters.put("date", dateUtils.getCurrentUTCDate().toString());
         parameters.put("dateRange", getDateRangeForCaReport(request.getDateOfActionFrom(), request.getDateOfActionTo()));
         parameters.put("groupByName", groupByMap.get("groupHeader"));
         parameters.put("reportHeader", "CA Aging");
@@ -2117,7 +2127,7 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
 
-        parameters.put("date", dateUtils.getCurrentDBDate().toString());
+        parameters.put("date", dateUtils.getCurrentUTCDate().toString());
         parameters.put("dateRange", getDateRangeForCaReport(request.getCaDateCreatFrom(), request.getCaDateCreatTo()));
         parameters.put("reportHeader", "CA Listing");
         parameters.put("caListingDataSource", caListingGroupDataSource);

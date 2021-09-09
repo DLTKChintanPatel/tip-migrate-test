@@ -1,4 +1,4 @@
-// LINT_TAG EF8EBB9B25D5A2A1D90BE96FFF0998F0C187CD4E2C95CDAB8230CAE72C14CFB2
+// LINT_TAG 3F988E1F24AE713BD61009AFAEDF8F240E7AEE9E8AD8C7B28B436FDBBE8F2C6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,7 +350,7 @@ public class QueryDAO extends BaseDAO {
                 if ( sql.contains( ":securityGroups" ) ) {
                     query.setParameter( "securityGroups", securityGroups );
                 }
-                if ( sql.contains( "NAME" ) ) {
+                if ( sql.contains( "\"NAME\"" ) ) {
                     List<Object[]> queryResponse = query.list();
                     choices = new ArrayList<>();
                     for ( Object[] line : queryResponse ) {
@@ -1292,7 +1292,7 @@ public class QueryDAO extends BaseDAO {
             // Date in last X days
             case "105":
                 fromDays = -(((int) objectTargetList.get(0)) + 1);
-                targetDateEnd= dateUtils.endDate(dateUtils.getCurrentDBDate());
+                targetDateEnd= dateUtils.endDate(dateUtils.getCurrentUTCDate());
                 targetDateBegin = dateUtils.addDay(targetDateEnd, fromDays);
                 conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
                 break;

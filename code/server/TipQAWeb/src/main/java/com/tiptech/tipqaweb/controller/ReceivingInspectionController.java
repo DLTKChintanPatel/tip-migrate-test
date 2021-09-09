@@ -1,4 +1,4 @@
-// LINT_TAG B543EC2367F00E740EC2541BD4E5955D9550921F4904323C78354A9942152EB6
+// LINT_TAG 294B6898BC109EFBAE3AE46AA8442C2E92D8EBF777D437616B25CAACA7A53F0D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -260,7 +260,7 @@ public class ReceivingInspectionController {
         RICriteriaListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
-                response = receivingInspectionService.getRiCriteriaList(req);
+                response = receivingInspectionService.getRiCriteriaList(req, false);
             }
         } catch (Throwable e) {
             response = new RICriteriaListResponseDTO();
@@ -508,7 +508,9 @@ public class ReceivingInspectionController {
         } catch (Throwable e) {
             response = new RiMaintainLocByInspListResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
@@ -1187,7 +1189,7 @@ public class ReceivingInspectionController {
         BaseDTO response = new BaseDTO();
         try {
             if (request != null) {
-                receivingInspectionService.SaveRiSubTierAssociation(request);
+                receivingInspectionService.SaveRiSubTierAssociation(request, false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

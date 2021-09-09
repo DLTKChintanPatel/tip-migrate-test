@@ -1,4 +1,4 @@
-// LINT_TAG 766FBE84CAABC825A80AE927692BF6EC176015FDBB06C7BAB3A20D4F1DC09301
+// LINT_TAG ACEFB351470F67831E8D041F5B83ADC2FEFEA89D784CBC2E8AA425317B2165C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,10 +9,12 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
+
 import static java.util.Objects.isNull;
 
 /**
@@ -28,8 +30,8 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
     private String supplier;
     private String poLineStatus;
     private String inspRequired;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateProcessed;
     private String rStatus;
     private String routeCode;
@@ -42,8 +44,8 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
     private String priorityRating;
     private long purchaseHeaderNotesMtsn;
     private long revision;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String siteCode;

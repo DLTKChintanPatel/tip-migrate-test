@@ -1,6 +1,11 @@
-// LINT_TAG 14AF1F0EA28F995DD5FDF31769B77C1BBADF172C00B94B296C66042BF6976D98
+// LINT_TAG B3E504336301ECE1777305D17C2B65222964695F9B511E6598024FDBD7C65C39
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -18,6 +23,8 @@ public class GWarehouseToItemRel extends DomainBase {
     private Long shelfLife;
     private String rStatus;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String hostOrganization;
 

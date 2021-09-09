@@ -1,4 +1,4 @@
-// LINT_TAG E56B0045A61A9B41A71ED34F8C0462D6AE831017C42CAD5225CA1A245463B71D
+// LINT_TAG 49ADD646CA7E0A17B20D6D65EB07A33511EF0AA4DB7C04DD635037EEBC71B6C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -371,7 +371,7 @@ public class GtMasterDAO extends BaseDAO {
                     gtMasterData.setToolFamily(request.getAssetFamily());
                 }
 
-                gtMasterData.setDateModified(dateUtils.getCurrentDBDate());
+                gtMasterData.setDateModified(dateUtils.getCurrentUTCDate());
                 gtMasterData.setWhoModified(revisedBy);
                 gtMasterData.setToolNumRev(gtMasterData.getToolNumRev() + 1);
                 session.update(gtMasterData);
@@ -840,7 +840,7 @@ public class GtMasterDAO extends BaseDAO {
         return newRec;
     }
     
-    public List<GtMasterDTO> queryGtMaster(List<String> buList, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType, List<String> securityGroups, String allowCombAccessToTooltypes) {
+    public List<GtMasterDTO> queryGtMaster(List<String> buList, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType, List<String> securityGroups, String allowCombAccessToTooltypes, int limit) {
         Session session = sessionFactory.getCurrentSession();
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -917,7 +917,9 @@ public class GtMasterDAO extends BaseDAO {
         logger.debug("queryGtMaster: " + sql.toString());
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
         query.setParameter("busUnit", buList.get(0));
         query.setParameter("active", active);
         query.setParameterList("securityGroups", securityGroups);

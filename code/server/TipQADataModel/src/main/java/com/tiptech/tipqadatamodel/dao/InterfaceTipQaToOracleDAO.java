@@ -1,4 +1,4 @@
-// LINT_TAG D3681CB0CDE6D12111A212B8D568FA5A8FDA0905AE6C9E1975142D6559189949
+// LINT_TAG 356E84F315440D5793AD616E22ED7379E2AB45292E80610592689FDDA5CF1382
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,8 +112,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         long success = -1;
         
         try {
-              
-            java.sql.Timestamp now = new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime());
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            Date currentDateInInterfaceTimeZone = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
+            java.sql.Timestamp now = new java.sql.Timestamp(currentDateInInterfaceTimeZone.getTime());
             Long transactionOwner = getTransactionOwner(agentInfo);
             StringBuilder sql = new StringBuilder();
             sql.append("BEGIN ");
@@ -147,10 +148,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setLong("transactionMode",3L);
             query.setLong("lastUpdatedBy", transactionOwner);
             query.setTimestamp("lastUpdateDate", now);
-            query.setTimestamp("creationDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
+            query.setTimestamp("creationDate",
+                    (java.sql.Timestamp) dateUtils.convertTimeZone(gHostTrans.getDateCompleted(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
             query.setLong("createdBy", transactionOwner);
             query.setLong("lastUpdateLogin", transactionOwner);
-            query.setTimestamp("transactionDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
+            query.setTimestamp("transactionDate",
+                    (java.sql.Timestamp) dateUtils.convertTimeZone(gHostTrans.getDateCompleted(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
             query.setLong("organizationId",Long.parseLong(gHostTrans.getWarehouse()));
             query.setBigDecimal("transactionQuantity", gHostTrans.getQtyAccepted());
             query.setString("transactionUom",gHostTrans.getInventoryUom());
@@ -248,7 +251,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     void insertIntoTransactionsLotInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx,long id, AgentInfoDTO agentInfo) throws Exception {
 
         try {
-            Date now = dateUtils.getDateTime();
+            String interfaceTimeZneId = getInterfaceTimeZoneId(agentInfo);
+            Date now = dateUtils.convertTimeZone(dateUtils.getDateTime(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZneId);
             Long transactionOwner = getTransactionOwner(agentInfo);
             StringBuilder sql = new StringBuilder();
             sql.append(" INSERT INTO APPS.MTL_TRANSACTION_LOTS_INTERFACE");
@@ -328,7 +332,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     void insertIntoSerialNumbersInterface (Session session, Session sessionOra,GHostTrans gHostTrans,GHostTransDisp gHostTransDisp,Transaction tx, long id, AgentInfoDTO agentInfo) throws Exception {
         
         try {
-            Date now = dateUtils.getDateTime();
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            Date now = dateUtils.convertTimeZone(dateUtils.getDateTime(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
             Long transactionOwner = getTransactionOwner(agentInfo);
             StringBuilder sql = new StringBuilder();
             sql.append(" INSERT INTO APPS.MTL_SERIAL_NUMBERS_INTERFACE");
@@ -351,7 +356,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("sourceLineId",1L);
             query.setParameter("lastUpdatedBy", transactionOwner);
             query.setParameter("lastUpdateDate",now);
-            query.setParameter("creationDate",(Date)gHostTrans.getDateCompleted());
+            query.setParameter("creationDate", dateUtils.convertTimeZone(gHostTrans.getDateCompleted(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
             query.setParameter("createdBy", transactionOwner);
             query.setParameter("lastUpdateLogin", transactionOwner);
             query.setParameter("fmSerialNumber",gHostTransDisp.getSerialNum());
@@ -411,7 +416,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                            tx = sessionOra.beginTransaction();
                            
                            tx.setTimeout(1000);
-                           
+
                            id = insertIntoTransactionsInterface (session, sessionOra,gHostTrans,gHostTransDisp,tx, agentInfo);
 
                             if (gHostTransDisp.getLotCode() != null) {
@@ -568,6 +573,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Out Agent", logs);
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
             GBusinessUnit buObject = getGBusinessUnit(agentInfo.getBusinessUnit());
 
             agentOptions = agentInfo.getInterfaceOptions().qaToOracleOptions;
@@ -614,7 +620,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     }
                     for (GHostVendorCommodityStatus status : statuses) {
                         Transaction tx = null;
-                        Date now = new Date();
+                        Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
                         try {
                             tx = session.beginTransaction();
                             tx.setTimeout(1000);  
@@ -1174,14 +1180,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     private void setErrorStatusToHostVendorCommodityStatus(GHostVendorCommodityStatus status, String errorMessage) throws SQLException {
         status.setErrorMsg(errorMessage);
-        status.setHostTransDate(dateUtils.getCurrentDBDate());
+        status.setHostTransDate(dateUtils.getCurrentUTCDate());
         status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
         status.setTranstat("E");
     }
 
     private void setErrorStatusToHostVendorPartStatus(GHostVendorPartStatus status, String errorMessage) {
         status.setErrorMsg(errorMessage);
-        status.setHostTransDate(dateUtils.getCurrentDBDate());
+        status.setHostTransDate(dateUtils.getCurrentUTCDate());
         status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
         status.setTranstat("E");
     }
@@ -3880,7 +3886,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session session = null;
         int transactionOption = agentInfo.getInterfaceOptions().getQAToOracleOptionsData().transactionOption;
-        Date now = dateUtils.getCurrentDBDate();
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
         int agentRecordProcessCount = 0;
         try {
             session = sessionFactoryORA.openSession();
@@ -3981,6 +3988,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Long response = null;
         Transaction tx = null;
         try {
+            String interfaceTimeZoneid = getInterfaceTimeZoneId(agentInfo);
+            Date gHostTransDateCompleted = dateUtils.convertTimeZone(record.getDateCompleted(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneid);
             tx = sessionOra.beginTransaction();
             
             boolean notNullFlag = false;
@@ -4003,11 +4012,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" VALUES ( ");
             //addSqlValue(sql, nextSequence, true);
             sql.append(" 'TIPQA', SYSDATE, 'TIPQA', ");
-            addSqlValue(sql, record.getDateCompleted(), true);
+            addSqlValue(sql, gHostTransDateCompleted, true);
             sql.append(" 1, 1, ");
             addSqlValue(sql, record.getWarehouse(), true);
             addSqlValue(sql, record.getQaOrderNumber(), true);
-            addSqlValue(sql, record.getDateCompleted(), true);
+            addSqlValue(sql, gHostTransDateCompleted, true);
             addSqlValue(sql, transQty, true);
             addSqlValue(sql, notNull(record.getInventoryUom()) ? record.getInventoryUom() : "Ea", true);
             
@@ -4069,7 +4078,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session sessionOra = null;
         Session session = null;
-        Date now = dateUtils.getCurrentDBDate();
+        String interfaceTimZoneId = getInterfaceTimeZoneId(agentInfo);
+        Date now = dateUtils.convertTimeZone(dateUtils.getCurrentUTCDate(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimZoneId);
         int agentRecordProcessCount = 0;
         try {
             sessionOra = sessionFactoryORA.openSession();

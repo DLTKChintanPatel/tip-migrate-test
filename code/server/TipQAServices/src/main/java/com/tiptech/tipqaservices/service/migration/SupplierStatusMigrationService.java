@@ -1,10 +1,11 @@
-// LINT_TAG 78B4A50EB881971823ADA410F1D3DCB3F112E74D01588417AABA90FF26CE24FB
+// LINT_TAG 526DDD421F075E43FF9C0ADB6919DBC0F9E069382B38B5B616CE211E2B5FDBEF
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class SupplierStatusMigrationService extends BaseMigrationService {
     private UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> statuses, List<String> businessUnitList) {
-        Set<String> newStatuses = statuses.stream().filter(code -> !exportTracker.getSupplierStatusSet().contains(code)).collect(Collectors.toSet());
+        Set<String> newStatuses = statuses.stream().filter(code -> !exportTracker.getSupplierStatusSet().contains(code) && !StringHelper.isNullorEmpty(code)).collect(Collectors.toSet());
         if (!newStatuses.isEmpty()) {
             try {
                 List<SrValidStatus> supplierStatusList = supplierStatusCodesDAO.getSupplierStatusList(new ArrayList<>(newStatuses), businessUnitList);
@@ -72,7 +73,7 @@ public class SupplierStatusMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getSupplierStatusList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, SrValidStatus> existingSupplierStatus = getExistingSupplierStatusMap(resultantMigrationDTO.getSupplierStatusList(), businessUnitList);
             for (SrValidStatus supplierStatus : resultantMigrationDTO.getSupplierStatusList()) {

@@ -1,10 +1,11 @@
-// LINT_TAG FF5FE2A494DD256FDF41D77290408E3C2E2DA99FBA6036E3C27A24B2D9716323
+// LINT_TAG BF6AF273878B017A6BDBE879BE6A13AB715402187DDA1765CFCFC6B2ECE3E974
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class GProgramCodeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> programCodes, List<String> businessUnitList) {
-        Set<String> newProgramCodes = programCodes.stream().filter(programCode -> !exportTracker.getProgramCodeSet().contains(programCode)).collect(Collectors.toSet());
+        Set<String> newProgramCodes = programCodes.stream().filter(programCode -> !exportTracker.getProgramCodeSet().contains(programCode) && !StringHelper.isNullorEmpty(programCode)).collect(Collectors.toSet());
         if (!newProgramCodes.isEmpty()) {
             try {
                 List<GProgramCode> programCodeObjList = programDAO.getGProgramCodeList(new ArrayList<>(newProgramCodes), businessUnitList);
@@ -62,7 +63,7 @@ public class GProgramCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgProgramCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, GProgramCode> existingProgramCode = getExistingProgramCodeMap(resultantMigrationDTO.getgProgramCodeList(), businessUnitList);
             for (GProgramCode programCode : resultantMigrationDTO.getgProgramCodeList()) {

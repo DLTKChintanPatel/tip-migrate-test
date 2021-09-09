@@ -1,10 +1,11 @@
-// LINT_TAG A895320101D09591975F9509E797222014A09163D04F5B63C6117F75863C4F20
+// LINT_TAG 9BB65D8037B0361E77E48D3E47C159D024E6A83C5907BDF612539BF79FE49D27
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class TmSurveyFreqMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> surveyFreqs, List<String> businessUnitList) {
-        Set<String> newSurveyFreqs = surveyFreqs.stream().filter(surveyFreq -> !exportTracker.getSurveyFreqSet().contains(surveyFreq)).collect(Collectors.toSet());
+        Set<String> newSurveyFreqs = surveyFreqs.stream().filter(surveyFreq -> !exportTracker.getSurveyFreqSet().contains(surveyFreq) && !StringHelper.isNullorEmpty(surveyFreq)).collect(Collectors.toSet());
         if (!newSurveyFreqs.isEmpty()) {
             try {
                 List<TmSurveyFreq> surveyFreqObjList = tmCodeMaintDAO.getTmSurveyFreqList(new ArrayList<>(newSurveyFreqs), businessUnitList);
@@ -62,7 +63,7 @@ public class TmSurveyFreqMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getTmSurveyFreqList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, TmSurveyFreq> existingSurveyFreq = getExistingSurveyFreqMap(resultantMigrationDTO.getTmSurveyFreqList(), businessUnitList);
             for (TmSurveyFreq surveyFreq : resultantMigrationDTO.getTmSurveyFreqList()) {

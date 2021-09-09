@@ -1,4 +1,4 @@
-// LINT_TAG CD39E26D1A8F99C1A446B361EB9A389150BCBD3101221CFBA2A285B22D6AF8A9
+// LINT_TAG 659AB86D33FE7F397BACD070A8A60010B3F3F26623B3D87D1B95337FDF5FDACC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -39,7 +39,7 @@ public class ChCustomerTypeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> customerTypes, List<String> businessUnitList) {
-        Set<String> newCustomerTypes = customerTypes.stream().filter(type -> !exportTracker.getChCustomerTypeSet().contains(type)).collect(Collectors.toSet());
+        Set<String> newCustomerTypes = customerTypes.stream().filter(type -> !exportTracker.getChCustomerTypeSet().contains(type) ).collect(Collectors.toSet());
         if (!newCustomerTypes.isEmpty()) {
             try {
                 List<ChCustomerType> customerTypeList = complaintHandlingDAO.getChTypeRelData(
@@ -66,7 +66,7 @@ public class ChCustomerTypeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChCustomerTypeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
             Map<String, ChCustomerType> existingChCustomerType = getExistingCustomerTypeMap(resultantMigrationDTO.getChCustomerTypeList(), businessUnitList);
             for (ChCustomerType customerType : resultantMigrationDTO.getChCustomerTypeList()) {

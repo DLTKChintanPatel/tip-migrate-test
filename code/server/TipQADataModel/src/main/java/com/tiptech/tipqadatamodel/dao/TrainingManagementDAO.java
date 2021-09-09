@@ -1,4 +1,4 @@
-// LINT_TAG 2C0D7A4F7667EE08C12C180E2333838D26ACA7236109FCDA049088373E7F5FA0
+// LINT_TAG 5DAF9EBFEC537E39FD7D8C745B9A01F4C3C682996CCD542BEDEB3C5DC20F7611
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -79,7 +79,10 @@ public class TrainingManagementDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit) {
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
         StringBuilder sql = new StringBuilder(1024);
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -162,7 +165,9 @@ public class TrainingManagementDAO extends BaseDAO {
                 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(qStr);
-        
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         query.setParameter("status", active);
         query.setParameterList("buList", buList);
         
@@ -936,7 +941,7 @@ public class TrainingManagementDAO extends BaseDAO {
         return tmClassSchedule;        
     }
     
-    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit) {
+    public List<TmPersonnelDTO> queryPersonnelMaster(QueryOptionsDTO qOptions, List<String> buList, String active, List<String> addCrit, int limit) {
         
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -1019,6 +1024,9 @@ public class TrainingManagementDAO extends BaseDAO {
         query.setParameter("bu", buList.get(0));
         if(qStr.contains("buList")) {
             query.setParameterList("buList", buList);
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         Map<String, List> vars = qOptions.getLists();
@@ -1503,6 +1511,7 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmSkillsExpirationReportSubGroupDTO> getSkillsExpirationRecords(TmSkillsReportRequestDTO request) {
         String sql = getSkillsExpirationReportSql(request);
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", request.getBusinessUnit());
@@ -1540,8 +1549,8 @@ public class TrainingManagementDAO extends BaseDAO {
             int index = 0;
             reportResponseDto.setSkillLevel((String) queryRecord[index++]);
             reportResponseDto.setLoginId((String) queryRecord[index++]);
-            reportResponseDto.setDateExpires((Date) queryRecord[index++]);
-            reportResponseDto.setDateExtended((Date) queryRecord[index++]);
+            reportResponseDto.setDateExpires(dateUtils.convertToBuTimeZone((Date) queryRecord[index++], buTimeZoneId));
+            reportResponseDto.setDateExtended(dateUtils.convertToBuTimeZone((Date) queryRecord[index++], buTimeZoneId));
             reportResponseDto.setName((String) queryRecord[index] + " "+ (String) queryRecord[index+1]);
             index++;
             index++;
@@ -1631,6 +1640,7 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmSkillLevelByPersonnelReportDTO> getSkillLevelByPersonnelReportData(TmSkillsReportRequestDTO request) {
         String sql = getSkillLevelByPersonnelReportSql(request);
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("loginId", request.getLoginId());
@@ -1662,7 +1672,7 @@ public class TrainingManagementDAO extends BaseDAO {
             personnelReportDTO.setSkillLevel((String) queryRecord[index++]);
             personnelReportDTO.setDateSkillObtained((Date) queryRecord[index++]);
             personnelReportDTO.setDateSkillExpires((Date) queryRecord[index++]);
-            personnelReportDTO.setDateExtended((Date)queryRecord[index++]);
+            personnelReportDTO.setDateExtended(dateUtils.convertToBuTimeZone((Date)queryRecord[index++], buTimeZoneId));
             personnelReportDTO.setReasonModified((String) queryRecord[index++]);
             personnelReportDTO.setTestScore((String) queryRecord[index++]);
             personnelReportDTO.setDateTested((Date) queryRecord[index++]);

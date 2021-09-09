@@ -1,4 +1,4 @@
-// LINT_TAG 65EB546411F91C9C1EA296E1028B8BFB5AD3D0DEB79633B6AB368481CEB4275
+// LINT_TAG F47AAC280E01DFDC237EBBD2FF8274EC7F581A8A3FEFB30CB159EFD640F53E81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,7 +99,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
+    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) throws SQLException {
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select B.BUSINESS_UNIT, ");
 		sql.append("P.PROFILE_NAME, ");
@@ -111,7 +111,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
-        sql.append("P.ERP_PROPERTIES ");
+        sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.PROFILE_NAME = :profileName");
@@ -126,7 +127,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, EnumTypes.MRP_VERSION mrpVersion) {
+    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, EnumTypes.MRP_VERSION mrpVersion) throws SQLException {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select B.BUSINESS_UNIT, ");
         sql.append("P.PROFILE_NAME, ");
@@ -138,7 +139,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
-        sql.append("P.ERP_PROPERTIES ");
+        sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -166,7 +168,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, String mrpVersion) {
+    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, String mrpVersion) throws SQLException {
         StringBuilder sql = new StringBuilder();
         sql.append("select B.BUSINESS_UNIT, ");
         sql.append("P.PROFILE_NAME, ");
@@ -178,7 +180,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
-        sql.append("P.ERP_PROPERTIES ");
+        sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID ");
         sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
         sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
         sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -206,7 +209,7 @@ public class InterfaceDAO {
         return response;
     }
 
-    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) {
+    public List<InterfaceProfileToBuDTO> getInterfaceProfiles(String businessUnit) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -220,7 +223,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
-        sql.append("P.ERP_PROPERTIES ");
+        sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -263,11 +267,11 @@ public class InterfaceDAO {
 //        return interfaceProfileList;
 //    }
     
-    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) {
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) throws SQLException {
         return getInterfaceProfilesByMrpAndBU(mrpType, null);
     }
 
-    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE mrpType, List<String> businessUnits) {
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrpAndBU(EnumTypes.MRP_TYPE mrpType, List<String> businessUnits) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -281,7 +285,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
-        sql.append("P.ERP_PROPERTIES ");
+        sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID ");
         sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
         sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
         sql.append("  and P.MRP_TYPE = :mrpType");
@@ -305,7 +310,7 @@ public class InterfaceDAO {
         return response;
     }
     
-    public List<InterfaceProfileToBuDTO> getInterfaceProfilesForList(List<String> mrpTypes) {
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesForList(List<String> mrpTypes) throws SQLException {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -319,7 +324,8 @@ public class InterfaceDAO {
         sql.append("P.SCHEMA_PASSWORD, ");
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
-        sql.append("P.ERP_PROPERTIES ");
+        sql.append("P.ERP_PROPERTIES, ");
+        sql.append("P.TIME_ZONE_ID ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
 		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
 		sql.append("  and P.MRP_TYPE IN (:mrpTypes)");
@@ -358,14 +364,14 @@ public class InterfaceDAO {
         GInterfaceProfile interfaceProfile = new GInterfaceProfile();
         BeanUtils.copyProperties(request, interfaceProfile);
         interfaceProfile.setRevisedBy(revisedBy);
-        interfaceProfile.setDateRevised(dateUtils.getCurrentDBDate());
+        interfaceProfile.setDateRevised(dateUtils.getCurrentUTCDate());
         interfaceProfile.setErpProperties(StringHelper.stringToClob(request.getErpPropertiesString()));
         
         GInterfaceProfileBu interfaceProfileBu = new GInterfaceProfileBu();
         interfaceProfileBu.setProfileName(interfaceProfile.getProfileName());
         interfaceProfileBu.setBusinessUnit(request.getBusinessUnit());
         interfaceProfileBu.setRevisedBy(revisedBy);
-        interfaceProfileBu.setDateRevised(dateUtils.getCurrentDBDate());
+        interfaceProfileBu.setDateRevised(dateUtils.getCurrentUTCDate());
                 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -798,8 +804,12 @@ public class InterfaceDAO {
 
         return response;
     }
-    
+
     public GHostTableDates getAgentHostTableDate(String businessUnit, String tableName) {
+        return getAgentHostTableDate(businessUnit, tableName, null);
+    }
+
+    public GHostTableDates getAgentHostTableDate(String businessUnit, String tableName, String interfaceTimeZoneId) {
         
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GHostTableDates.class);
@@ -816,6 +826,8 @@ public class InterfaceDAO {
         }
         if (Objects.isNull(response.getDateModified())) {
             response.setDateModified(dateUtils.getDateForMissingGHostTableDate());
+        } else if(!StringHelper.isNullorEmpty(interfaceTimeZoneId)){
+            response.setDateModified(dateUtils.convertTimeZone(response.getDateModified(), EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId));
         }
         return response;
     }
@@ -880,7 +892,7 @@ public class InterfaceDAO {
 
 
             if (shouldUpdateNextStartTime) {
-                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate());
+                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentUTCDate());
                 this.updateAgentStatusForAgent(agentStatus.getAgentStatusPk(), agentStatus.getAgentStatus(), nextStartTime);
             }
         } catch(Exception ex) {
