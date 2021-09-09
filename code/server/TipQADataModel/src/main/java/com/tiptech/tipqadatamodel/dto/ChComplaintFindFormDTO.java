@@ -1,4 +1,4 @@
-// LINT_TAG F0A3537B90D5B674E56CBFC54451C46E225E61554275CACC9C78025F324DF4E1
+// LINT_TAG C98C61A138AB39AD7C0A37F15624C709A1AB29C41419FBFDA33D47A3C155C40
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -13,6 +13,7 @@ public class ChComplaintFindFormDTO {
     private String businessUnit;
     private Date chDateCreat;
     private Date dateModified;
+    private String chStatus;
     
     public ChComplaintFindFormDTO() {
         
@@ -27,6 +28,7 @@ public class ChComplaintFindFormDTO {
         this.chType = (String)element[5];
         this.partNumber = (String)element[6];
         this.businessUnit = (String)element[7];
+        this.chStatus = (String) element[8];
     }
 
     public void setChnumber(String chnumber) {
@@ -91,5 +93,13 @@ public class ChComplaintFindFormDTO {
 
     public Date getDateModified() {
         return dateModified;
+    }
+
+    public String getChStatus() {
+        return chStatus;
+    }
+
+    public void setChStatus(String chStatus) {
+        this.chStatus = chStatus;
     }
 }
