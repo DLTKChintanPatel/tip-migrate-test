@@ -1,4 +1,4 @@
-// LINT_TAG C20B3A0F9D1618127E9EDF4EBE997939573D91123321CD12E54FE26DEC1B3BF4
+// LINT_TAG 8FB93BC533270098CB256A97A8939C89A59098DB38CAD50B00D27769EA82823E
 'use strict';
 
 import $log from 'hlog';
@@ -66,7 +66,7 @@ class PotentialAreasOfImpactController extends ComponentController {
             "rskPotAreaOfImpact": angular.copy(record),
             "businessUnit":       this.userData.businessUnit
         };
-        this.potentialAreasOfImpactService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(data => {
+        this.potentialAreasOfImpactService.updateSaveRskPotentialAreasOfImpactRecord(params).then(data => {
             $log.info("updateApprovalGroup:", data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

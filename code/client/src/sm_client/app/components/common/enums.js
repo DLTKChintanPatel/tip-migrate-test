@@ -1,4 +1,4 @@
-// LINT_TAG D63587B2508AB0BF61A6983A7400D611DB576969A139CD5C1A1B0D6D6AEE4DA5
+// LINT_TAG B1BAEE9F44DBD0BF17B086D27E5E8F28D278209486F0BF629748730098BA8FAF
 'use strict';
 
 class Enums {
@@ -1653,6 +1653,14 @@ class Enums {
         //RSK Type Approval Group Relation
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
+
+        // RSK Type Process Report Relation
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "rskTypeRelProcessReportGridGenericName";
+
+        // RSK Type Potential Areas of Impact Relation
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = "rskTypeRelPotentialAreasOfImpactGridContainer";
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = "rskTypeRelPotentialAreasOfImpactGridGenericName";
 
         // RSK Action History
         this.RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer";
