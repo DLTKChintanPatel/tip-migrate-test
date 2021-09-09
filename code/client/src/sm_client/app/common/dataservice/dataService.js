@@ -1,4 +1,4 @@
-// LINT_TAG A6098CD17F28447E2FFD08067C589A7B37216779B5F6CA8C105F531EEF0F0BF3
+// LINT_TAG D7B9FC6C991DFB5C8EC68D142E8C0AD85F5EF81D5B3FDE68F6647C17E9FF0D86
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2538,6 +2538,10 @@ class DataService {
 
     getRskTypeApprGroupRelList(params) {
         return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
+    getRskTypeCaTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeCaTypeRelList', params);
     }
 
     updateSaveCaApprGroupRelRecord(params) {
@@ -9960,6 +9964,10 @@ class DataService {
         return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
+    deleteRskTypePotAreaOfImpactRecord(params) {
+        return this.doPut('rsk/deleteRskTypePotAreaOfImpactRecord', params);
+    }
+
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
     }
@@ -10507,8 +10515,12 @@ class DataService {
         return this.doPut('rsk/getPotentialAreasOfImpactList', params);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    updateSaveRskPotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/saveUpdateRskPotentialAreasOfImpactRecord', params);
+    }
+
+    updateSaveRskTypePotAreaOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
     }
 
     getStgTableColumnsAndActiveDirMapping(params) {

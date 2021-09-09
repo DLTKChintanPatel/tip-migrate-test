@@ -1,3 +1,4 @@
+// LINT_TAG D965B886EB296680E029E80687F1B1E857E9F8A91C4CCA5164507F40B3CFA763
 'use strict';
 
 class RskTypeRelCaTypeService {
@@ -9,9 +10,8 @@ class RskTypeRelCaTypeService {
         return this.dataService.getCaTypeCurrentList(params).then(result => result.data);
     }
 
-
-    getRskTypeRelCaTypeList(params) {
-        return this.dataService.getRskTypeRelCaTypeList(params).then(result => result.data);
+    getRskTypeCaTypeRelList(params) {
+        return this.dataService.getRskTypeCaTypeRelList(params).then(result => result.data);
     }
 
     updateSaveRskTypeRelCaTypeRecord(params) {
@@ -46,13 +46,13 @@ class RskTypeRelCaTypeService {
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption": lang.REVISED_BY
+                "caption":   lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption": lang.DATE_REVISED,
-                "dataType": 'date'
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date'
             }
         ];
         return columns;

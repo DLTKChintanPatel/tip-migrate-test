@@ -1,4 +1,4 @@
-// LINT_TAG 72C9E523AB91A4702E43BA9DA75A0B165C044D74E63BF96F4B22D063352DABA6
+// LINT_TAG E58D2E20A7063A74760A64DEF82AB0D45572A7A4E3305297C88DB6F74BDA1871
 'use strict';
 
 import $log from 'hlog';
@@ -15,6 +15,7 @@ class RskTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
+        this.timeout = $timeout;
         this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {
