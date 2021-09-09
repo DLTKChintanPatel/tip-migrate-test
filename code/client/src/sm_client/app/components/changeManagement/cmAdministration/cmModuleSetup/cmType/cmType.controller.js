@@ -1,4 +1,4 @@
-// LINT_TAG EE5538FD327CDC04BBF79B0507DA31C26A705DDA147B4B280011334E5A814FA1
+// LINT_TAG D94CB824907D081C977CEDF225F2FCF0F3B18C0CAACF4CEBF60E64F3A7A44DE2
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -299,6 +299,11 @@ class CmTypeController extends ComponentController {
             "lockSiteCode":             "F",
             "lockBuyerFld":             "F",
             "ownerValidate":            "O",
+            "reqTaskActionDueDate":     "T",
+            "sendTaskEmailAssigned":    "T",
+            "sendTaskEmailPrior":       "F",
+            "sendEmailReassigned":      "T",
+            "attachmentGrp":            0,
             "businessUnit":             this.userData.businessUnit
         };
     }
