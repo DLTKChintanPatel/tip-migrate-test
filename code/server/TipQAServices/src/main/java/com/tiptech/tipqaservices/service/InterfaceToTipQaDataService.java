@@ -1,4 +1,4 @@
-// LINT_TAG BD831821ADC4313755528FAEC22B84CDB732890EF37AF14EA1267106F9A5455F
+// LINT_TAG BC9BBC7A4F6D6DCE1D77C5A90EE469A11F35532E474086631DE47766E1409BF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +135,6 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
-import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -143,6 +142,7 @@ import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
@@ -187,6 +187,7 @@ import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SAPOptions;
+import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -220,7 +221,6 @@ import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
 import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
 import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
-import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgNcDetail;
@@ -258,6 +258,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -285,6 +286,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -297,8 +299,11 @@ import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
@@ -325,7 +330,17 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.StringJoiner;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -475,6 +490,10 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private StgAslStatusDAO stgAslStatusDAO;
     private String errorSeparator = "___";
+
+    private static final String separatorOfSecurityGroup = ",";
+    private static final int securityGroupFieldLength = 10;
+    private static final int approvalGroupFieldLength = 8;
 
     @Autowired
     private WarehouseDAO warehouseDAO;
@@ -724,6 +743,12 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private ItemMasterService itemMasterService;
+
+    @Autowired
+    private SecurityGroupService securityGroupService;
+
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) ) {
@@ -1161,7 +1186,6 @@ public class InterfaceToTipQaDataService {
     private String processBomLower(String businessUnit, AgentInfoDTO agentInfo, long logId, boolean isWOSubAgent, List<AgentLogDTO> logs, String agentLogExceptionPrefix,
                                  boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev) throws SQLException, IOException {
         Boolean lowerBomResponse = false;
-        Boolean lowerBomExtResponse = false;
         SnBomLower snBomLower = null;
         SnBomLowerExt snBomLowerExt = null;
         SnBomUpper templateBomUpper = null;
@@ -1322,14 +1346,14 @@ public class InterfaceToTipQaDataService {
                     if(isWOSubAgent && shouldProcessLowerExt) {
                         if (templateBomUpper.getSnBomUpperPk() > 0) {
                             //Saving Cure Related fields from N/A Bom Template
-                            lowerBomExtResponse = processBomLowerExt(templateBomUpper, snBomLower);
+                            processBomLowerExt(templateBomUpper, snBomLower);
                         }else{
+
                             String missingPartNumber = String.format("Template Work Order is not available for BOM --> Part Number: %s Part Revision %s"
                                     ,snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev());
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, missingPartNumber, logs);
-                            lowerBomExtResponse = false;
                         }
-                        lowerBomResponse = lowerBomResponse && lowerBomExtResponse;
+
                     }
 
                 } catch (Exception ex) {
@@ -7161,6 +7185,12 @@ public class InterfaceToTipQaDataService {
         return loginId;
     }
 
+    public Boolean isIntegratingActiveDirectory (AgentInfoDTO agentInfo) {
+        return EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                && "Personnel".equals(agentInfo.getAgentType())
+                && "T".equals(agentInfo.getInterfaceOptions().hostToQAOptions.intWithActiveDirectory);
+    }
+
     public Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -7186,12 +7216,13 @@ public class InterfaceToTipQaDataService {
                             "Updating TM Personnel record: " + stgPersonnel.getPersonnelId(), logs);
                     //TM Personnel UPDATE Begins
                     TmPersonnel tmPersonnel = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) || isIntegratingActiveDirectory(agentInfo)) {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     } else {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
                                 stgPersonnel.getPersonnelId());
                     }
+
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
                     String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
@@ -7213,7 +7244,9 @@ public class InterfaceToTipQaDataService {
                     try {
                         savePersonnelOrAcids = insertOrUpdateTmPersonnel(tmPersonnel, stgPersonnel, agentInfo, logId,
                                 newRecord, logs);
-
+                        if(isIntegratingActiveDirectory(agentInfo)) {
+                            saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs);
+                        }
                         TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
                         applyOverwriteSettings(logId, agentInfo, tmPersonnel, tmPersonnelAudit, true, new HashMap<>(),
                                 defaultAuditPropToSkip);
@@ -7263,7 +7296,7 @@ public class InterfaceToTipQaDataService {
                             Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
                             tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit,
                                     tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
-                            
+
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
                                     || EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
                                 processPersonnelBumJob(agentInfo, logId, logs, stgPersonnel.getPersonnelId(), tmPersonnel
@@ -7327,6 +7360,9 @@ public class InterfaceToTipQaDataService {
                             insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(),
                                     EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
 
+                            if(!("B".equals(stgPersonnel.getTmAcRecord())) && isIntegratingActiveDirectory(agentInfo)) {
+                                saveSecurityGrpAndApprovalGrp(stgPersonnel, agentInfo, logId, logs);
+                            }
                             /*Inserting into AcIdsAudit*/
                             AcIdsAudit acIdsAudit = new AcIdsAudit();
                             copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
@@ -7507,6 +7543,128 @@ public class InterfaceToTipQaDataService {
         return saveResult;
     }
 
+
+    private void saveSecurityGrpAndApprovalGrp( StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        if(!isNullorEmpty(stgPersonnel.getSecurityGroups())) {
+            createSecurityGrp(stgPersonnel, agentInfo, logId, logs);
+        }
+        if(!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
+            createApprovalGrp(stgPersonnel, agentInfo, logId, logs);
+        }
+
+    }
+
+    private String [] getSecurityGrpNameList (String securityGrpNames) {
+        return  securityGrpNames.split(separatorOfSecurityGroup);
+    }
+
+    private AcSecurityGroupDTO populateSecurityGrp  (String securityGrp, String businessUnit) {
+        AcSecurityGroupDTO newSecurityGrp = new AcSecurityGroupDTO();
+        newSecurityGrp.setSecurityGroup(securityGrp);
+        newSecurityGrp.setBusinessUnit(businessUnit);
+        // Default Values
+        newSecurityGrp.setItarAllowFindPartForm("T");
+        newSecurityGrp.setItarAllowFindProcessForm("T");
+        newSecurityGrp.setAllowDashboardConfig("F");
+        newSecurityGrp.setAllowProprietaryAttachments("F");
+        newSecurityGrp.setAllowEnterpriseIdChange("F");
+        newSecurityGrp.setAllowToReprintSerialnum("F");
+        newSecurityGrp.setEnablePartControl("F");
+        newSecurityGrp.setAllowPartHoldRelease("F");
+        newSecurityGrp.setAllowCombAccessToTooltypes("F");
+        newSecurityGrp.setAllowWoCloseVerification("T");
+        newSecurityGrp.setAllowAmUseCriteriaStatus("F");
+        newSecurityGrp.setAllowGtUseCriteriaStatus("F");
+        newSecurityGrp.setAllowIpUseCriteriaStatus("F");
+        newSecurityGrp.setAllowRiUseCriteriaStatus("F");
+        newSecurityGrp.setAllowViewArchive("F");
+        newSecurityGrp.setAllowQueryLbuCodeMaint("F");
+        newSecurityGrp.setAllowModifyAltOperation("T");
+        newSecurityGrp.setLimitUserToCurrOp("T");
+        newSecurityGrp.setAllowDenyCaType("D");
+        newSecurityGrp.setAllowDenyChType("D");
+        newSecurityGrp.setAllowDenyDmType("D");
+        newSecurityGrp.setAllowDenyNcType("D");
+        newSecurityGrp.setAllowDenyAmType("D");
+        newSecurityGrp.setAllowDenySprType("D");
+        newSecurityGrp.setAllowDenyApqType("D");
+        newSecurityGrp.setRStatus("A");
+        newSecurityGrp.setPerformSkillOverride("F");
+        newSecurityGrp.setAllowAcAuditTrail("T");
+        newSecurityGrp.setAllowAcLabelPrint("T");
+        newSecurityGrp.setViewOnlySecurityGroup("T");
+        newSecurityGrp.setAllowFreeformToUser("F");
+        newSecurityGrp.setDenyAppAccess("F");
+        newSecurityGrp.setAllowShowSqlForReport("F");
+
+        return newSecurityGrp;
+    }
+
+    private SecurityGroupSaveRequestDTO getRequestDtoOfSecurityGrp(String securityGrp, String businessUnit) {
+        SecurityGroupSaveRequestDTO requestDTO = new SecurityGroupSaveRequestDTO();
+        requestDTO.setSecurityGroup(populateSecurityGrp(securityGrp, businessUnit));
+        requestDTO.setIsNewSecurityGroup(true);
+        return requestDTO;
+    }
+
+    private void createSecurityGrp(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
+        String[] listOfSecurityGroups = getSecurityGrpNameList(stgPersonnel.getSecurityGroups());
+        for(String securityGrp: listOfSecurityGroups) {
+            if(!isValidLength(securityGrp, securityGroupFieldLength)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Security group: " + stgPersonnel.getApprovalGroup() + " creation failed due to length is greater than database field length", logs);
+                continue;
+            }
+            SecurityGroupSaveRequestDTO request = getRequestDtoOfSecurityGrp(securityGrp, stgPersonnel.getDfltBusinessUnit());
+            SecurityGroupSaveResponseDTO response = securityGroupService.saveOrUpdateSecurityGroup( request );
+            if(!isNullorEmpty(response.getMessage()) && response.getMessageType().equals(EnumTypes.MESSAGE_TYPE.ERROR)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Security group: " + securityGrp + " creation failed due to " + readErrorMessageFromLanguageFile(response.getMessage()), logs);
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Created Security group: " + securityGrp, logs);
+            }
+        }
+    }
+
+    private ApprGroupsRequestDTO getRequestDtoOfApprovalGrp(String approvalGrp, String businessUnit) {
+        ApprGroupsRequestDTO requestDTO = new ApprGroupsRequestDTO();
+        requestDTO.setApprovalGroup(approvalGrp);
+        requestDTO.setBusinessUnit(businessUnit);
+        requestDTO.setForceLoginidUse("F");
+        requestDTO.setSendReminderEmail("F");
+        requestDTO.setRStatus("A");
+        requestDTO.setBeingUpdatedFromAgent(true);
+        return  requestDTO;
+    }
+
+    private boolean isValidLength(String field, int maxLength) {
+        return field.length() <= maxLength;
+    }
+
+    private String readErrorMessageFromLanguageFile(String keyOfMessage) {
+        return isNullorEmpty(PropertyUtil.getString(keyOfMessage)) ? keyOfMessage : PropertyUtil.getString(keyOfMessage);
+    }
+
+    private void createApprovalGrp(StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+        if(!isNullorEmpty(stgPersonnel.getApprovalGroup())) {
+            if(!isValidLength(stgPersonnel.getApprovalGroup(), approvalGroupFieldLength)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Approval group: " + stgPersonnel.getApprovalGroup() + " creation failed due to length is greater than database field length", logs);
+                return;
+            }
+            ApprGroupsRequestDTO request = getRequestDtoOfApprovalGrp(stgPersonnel.getApprovalGroup(), stgPersonnel.getDfltBusinessUnit());
+            ResultDTO response = approvalGroupService.updateApprovalGroup( request );
+            if(!isNullorEmpty(response.getMessage()) && response.getMessageType().equals(EnumTypes.MESSAGE_TYPE.ERROR)) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Approval group: " + stgPersonnel.getApprovalGroup() + " creation failed due to " + readErrorMessageFromLanguageFile(response.getMessage()), logs);
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Created Approval group: " + stgPersonnel.getApprovalGroup(), logs);
+            }
+        }
+    }
+
     public Boolean processAgentInventory(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         /*Boolean response = processSnTransaction(businessUnit, agentInfo, logId);
         response = processLotTransaction(businessUnit, agentInfo, logId) && response;*/
@@ -7521,7 +7679,21 @@ public class InterfaceToTipQaDataService {
 
             agentLog.pushAgentLogDetail(logId, agentInfo,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Processing Inventory Transactions");
-            List<STGInventoryTransaction> stgInventoryTransactionsList = stgInventoryTransactionsDAO.getSTGInventoryTransactions(businessUnit);
+            HostToQAOptions agentOptions = agentInfo.getInterfaceOptions().hostToQAOptions;
+            if ((agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue())) && isNullorEmpty(agentOptions.subInventories)) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Available Subinventories in the agent options tab is blank or empty.");
+                return false;
+            }
+            List<STGInventoryTransaction> stgInventoryTransactionsList;
+
+            if ((agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue()))) {
+                List<String> subInventories = Arrays.asList(agentOptions.subInventories.split(";"));
+                stgInventoryTransactionsList = stgInventoryTransactionsDAO.getSTGInventoryTransactions(businessUnit,subInventories);
+            } else {
+                stgInventoryTransactionsList = stgInventoryTransactionsDAO.getSTGInventoryTransactions(businessUnit,null);
+            }
+
             agentRecordProcessCount = stgInventoryTransactionsList.size();
 
             for (STGInventoryTransaction stgInvTransaction : stgInventoryTransactionsList) {

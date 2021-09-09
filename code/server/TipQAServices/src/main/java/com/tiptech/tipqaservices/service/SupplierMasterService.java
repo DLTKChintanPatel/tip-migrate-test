@@ -1,4 +1,4 @@
-// LINT_TAG 28CB401C5AF8A77C02B0EAD606F4875BE54676FEC82385155D27C4E608340D89
+// LINT_TAG DCBC7D774CF0500F63BAAC66E0EA98744A39CEEAE561BF2CE021B39EC48B2225
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2729,7 +2729,7 @@ public class SupplierMasterService {
        return response;
    }
 
-   private void insertIntoHostCommodityVendorTable(SrCommodityStatusSaveRequestDTO req){
+   private void insertIntoHostCommodityVendorTable(SrCommodityStatusSaveRequestDTO req) throws SQLException {
        if(interfaceService.interfaceExistsforBu(EnumTypes.MRP_TYPE.ORACLE.getValue(), req.getBusinessUnit())){
            srCommodityStatusDAO.updateGHostVendorCommodityStatus( req.getBusinessUnit(), req.getSupplierNumber(),
                    req.getSupplierStatus(), req.getSiteCode(), req.getCommRefNum(), "ORACLE", req.getHostOrganization());

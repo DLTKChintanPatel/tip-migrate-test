@@ -1,4 +1,4 @@
-// LINT_TAG A2F74E265353CED34712F0503FB7BF1D7D115621DA290CBF2364D91FC8325A26
+// LINT_TAG F803F30834D12A012FBADFA8DC80234AE2D0DC67F2FC0965EF65875E05A43A65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DrillDownData;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -1286,6 +1287,7 @@ public class DashboardService {
                     businessUnitList, false, null, null, allowedApprovalGroupsList)
                             .stream()
                             .filter(item -> item.getPlanApprovalStatus()==null)
+                            .filter(ListUtils.distinctByKey(GPlanAppr::getItemValue))
                             .collect(Collectors.toList());
                     if(approvalListForWorkOrder.size() > 0) {
                         DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), user.getLoginid(), result);
