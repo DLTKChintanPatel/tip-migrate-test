@@ -1,4 +1,4 @@
-// LINT_TAG AFCEF589EFD893A0BE854558DECB079E62E1CC5C8D357313BF96EFED19AC80AA
+// LINT_TAG FAD27BB6E13CCA2CFB229ED71448F362D8873238C57D8912F7A2202696FCFB1A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -6,6 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowInd
 import Enums from '../enums';
 
 var parentScope = {};
+var currentScope = {};
 
 class ChangeManagementFindFormController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService, messageDialogBoxService) {
@@ -19,6 +20,7 @@ class ChangeManagementFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+        currentScope = this;
     }
 
     initialize() {
@@ -45,27 +47,24 @@ class ChangeManagementFindFormController {
     findChangeManagement() {
         this.changeManagementListGridData = [];
         let params = {
-            "cmnumber":      this.findForm.cmnumber,
-            "cmSummary":     this.findForm.cmSummary,
-            "cmType":        this.findForm.cmType,
-            "cmStyle":       this.findForm.cmStyle,
-            "mfgPartNumber": this.findForm.mfgPartNumber,
-            "cmSupplier":    this.findForm.cmSupplier,
-            "businessUnit":  this.userData.businessUnit
+            "cmnumber":     this.findForm.cmnumber,
+            "cmSummary":    this.findForm.cmSummary,
+            "cmType":       this.findForm.cmType,
+            "cmStyle":      this.findForm.cmStyle,
+            "partNumber":   this.findForm.partNumber,
+            "cmSupplier":   this.findForm.cmSupplier,
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.findChangeManagement(params).then(data =>{
-            if (data.data.message) {
-                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.changeManagementListGridData = data.data.changeManagementList;
-                document.getElementById('findChangeManagementQueryResultTab').click();
-            }
-        });
-    }
-
-    convertDate(date) {
-        return `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear()}`;
+        this.dataService.findChangeManagement(params).then(data => data.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.changeManagementListGridData = data.changeManagementList;
+                    document.getElementById('findChangeManagementQueryResultTab').click();
+                }
+            });
     }
 
     getChangeManagementListGridConfig() {
@@ -121,12 +120,12 @@ class ChangeManagementFindFormController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'cmStyle',     // Could not found cmStyle
+                "dataField": 'cmStyle',
                 "caption":   lang.CM_STYLE
             },
             {
                 "alignment": 'center',
-                "dataField": 'mfgPartNumber',   // Not sure
+                "dataField": 'partNumber',
                 "caption":   lang.PART_NUMBER
             },
             {
@@ -157,12 +156,17 @@ class ChangeManagementFindFormController {
         this.findForm = {};
         this.changeManagementRowData = {};
     }
+
+    getVariMessage(message) {
+        return this.vari[0][message] ? this.vari[0][message] : message;
+    }
 }
 
 export function openChangeManagementFindForm(pageScope) {
     angular.element('#changeManagementQuery').modal('show');
     angular.element('#changeManagementQueryTab').trigger('click');
     parentScope = pageScope;
+    currentScope.initialize();
 }
 
 export default ChangeManagementFindFormController;
