@@ -1,4 +1,4 @@
-// LINT_TAG 1E7FED7230A7E159BE9729E3D027E7CFEB90231886272FCB2FE9DC908C243F98
+// LINT_TAG 5796848440E466E8C5BADA1932AC1074380FA37B50BCF9EB7AEF03C6B8D54552
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -46,6 +46,7 @@ class dmTypeListController extends dmTypeController {
                         } else {
                             this.dmTypeListGridData = [];
                             this.domain.dmTypeListGridData = [];
+                            this.domain.dmType = {};
                         }
                         this.domain.firstLoad = true;
                     }
