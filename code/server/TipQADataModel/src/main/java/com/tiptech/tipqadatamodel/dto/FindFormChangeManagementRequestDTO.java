@@ -1,4 +1,4 @@
-// LINT_TAG BC4400569966E25FB07C1D9843CB1F71F9670B3EBD76271CE3034D7DEE28F96E
+// LINT_TAG 517A18BAACA33C5D3BD3166CAC67BB248FD7261FDC74A4A3AB85AA562DEFB6FE
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -7,7 +7,7 @@ public class FindFormChangeManagementRequestDTO extends BaseRequestDTO {
     private String cmSummary;
     private String cmType;
     private String cmStyle;
-    private String mfgPartNumber;
+    private String partNumber;
     private String cmSupplier;
     private String businessUnit;
 
@@ -45,12 +45,12 @@ public class FindFormChangeManagementRequestDTO extends BaseRequestDTO {
         this.cmStyle = cmStyle;
     }
 
-    public String getMfgPartNumber() {
-        return mfgPartNumber;
+    public String getPartNumber() {
+        return partNumber;
     }
 
-    public void setMfgPartNumber(String mfgPartNumber) {
-        this.mfgPartNumber = mfgPartNumber;
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
     }
 
     public String getCmSupplier() {
