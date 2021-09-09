@@ -1,4 +1,4 @@
-// LINT_TAG C8430A3B0CCFCF9FCA6BAF9AB0776038AEAFDEEE80B21EA34E5D4B8A5C2E74BD
+// LINT_TAG 83653008DB1C0D01980C74952A571EAE928A60FB534490ECA36FB4CD7779F5A5
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,8 +8,6 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import changeManagementFindFormComponent from './changeManagementFindForm.component';
-import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let changeManagementFindFormModule = angular.module('changemanagementfindform', [
     'ui.router',
