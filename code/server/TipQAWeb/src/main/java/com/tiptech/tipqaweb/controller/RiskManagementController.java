@@ -1,4 +1,4 @@
-// LINT_TAG B14ED8BCDDB281DFB7CB5DD0E36FA7571EAE0B0451C8B608D7E438CFE497A940
+// LINT_TAG 4F54CAE4D9605AC570D26D23FA8077B3572058AAC2723D9403B3BD89999BCB86
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -551,12 +551,12 @@ public class RiskManagementController {
         return response;
     }
 
-    @RequestMapping(value = "rsk/saveUpdateRskTypePotentialAreasOfImpactRecord", method = RequestMethod.PUT)
+    @RequestMapping(value = "rsk/saveUpdateRskPotentialAreasOfImpactRecord", method = RequestMethod.PUT)
     public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskTypePotentialAreasOfImpactRecord(@RequestBody PotentialAreasOfImpactSaveUpdateRequestDTO request) {
         PotentialAreasOfImpactSaveUpdateResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = riskManagementService.saveUpdateRskTypePotentialAreasOfImpactRecord(request);
+                response = riskManagementService.saveUpdateRskPotentialAreasOfImpactRecord(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -1,4 +1,4 @@
-// LINT_TAG A5D651555E998F7F3E6EF9B14FF9ACA833CAA9D0C20586176723186B9627E5C2
+// LINT_TAG 53396EF95439F94EDE724D6065F7083A02DFF102456732724FE3402ECF355F96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -303,20 +303,18 @@ public class RskTypeService {
 
     public RskTypeRelProcessReportTypeSaveUpdateResponseDTO updateSaveRskTypeRelProcessReportRecord(RskTypeRelProcessReportTypeSaveUpdateRequestDTO request) {
         RskTypeRelProcessReportTypeSaveUpdateResponseDTO response = new RskTypeRelProcessReportTypeSaveUpdateResponseDTO();
-        Date now = dateUtils.getCurrentUTCDate();
-        RskTypeRptTypeRel rskTypeRptTypeRel = request.getRskTypeRptTypeRel();
-        String businessUnit = rskTypeRptTypeRel.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        if(rskTypeDAO.getRskProcessReport(rskTypeRptTypeRel.getReportSetupType(), businessUnitList) != null) {
-            rskTypeRptTypeRel.setBusinessUnit(businessUnit);
-            rskTypeRptTypeRel.setDateRevised(now);
-            rskTypeRptTypeRel.setRevisedBy(userInfo.getLoginId());
-            rskTypeDAO.saveUpdateRskTypeRelProcessReportType(rskTypeRptTypeRel);
-            RskTypeRptTypeRel updatedRskTypeRptTypeRel = rskTypeDAO.getRskTypeRptTypeRel(rskTypeRptTypeRel.getRskType(),rskTypeRptTypeRel.getReportSetupType(), businessUnit);
-            response.setRskTypeProcessReportRelRecord(updatedRskTypeRptTypeRel);
-        } else {
-            response.setMessage("PLEASE_ENTER_A_VALID_PROCESS_REPORT_TYPE_BEFORE_CONTINUING");
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        RskTypeRptTypeRel record = request.getRskTypeRptTypeRel();
+        RskTypeRptTypeRel existingRecord = rskTypeDAO.getRskReportType(record.getRskType(), record.getReportSetupType(), businessUnitList);
+        if (existingRecord != null){
+            response.setMessage("DUPLICATE");
+            return response;
         }
+        Date now = dateUtils.getCurrentUTCDate();
+        record.setDateRevised(now);
+        record.setRevisedBy(userInfo.getLoginId());
+        rskTypeDAO.saveOrUpdate(request.getRskTypeRptTypeRel());
+        response.setRskTypeProcessReportRelRecord(rskTypeDAO.getRskReportType(record.getRskType(), record.getReportSetupType(), businessUnitList));
         return response;
     }
 
