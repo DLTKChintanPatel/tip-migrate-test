@@ -1,4 +1,4 @@
-// LINT_TAG 86FDBD932AC9D564CE8F7B79A4FB14E36555037893F25D2D9A115D37166184FB
+// LINT_TAG 33E8CAB9311DC85088D1588585FF215679CD306C6E4D4F9729146D2AF02E263B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
@@ -9,9 +9,9 @@ import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.dto.RskCaRelationDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
-import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -444,10 +444,10 @@ public class RskTypeDAO extends BaseDAO {
         return rskProcessReport;
     }
 
-    public List<caRelationDTO> getRskTypeCaRelation(List<String> businessUnitList, String rskType) throws Exception{
-        List<caRelationDTO> response = new ArrayList<>();
+    public List<RskCaRelationDTO> getRskTypeCaRelation(List<String> businessUnitList, String rskType) throws Exception{
+        List<RskCaRelationDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2048);
-        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
+        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT, rskca.RISK_IMPACT  \n" +
                 " FROM  CA_TYPE_HIST ca \n" +
                 " INNER JOIN  \n" +
                 "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
@@ -456,8 +456,12 @@ public class RskTypeDAO extends BaseDAO {
                 "     GROUP BY TYPE ) cc \n" +
                 " ON ca.TYPE = cc.TYPE \n" +
                 " AND ca.TYPE_REV = cc.max_rev \n" +
-                " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
-                " AND ca.TYPE IN ( SELECT CA_TYPE FROM RSK_TYPE_CA_TYPE_REL WHERE RSK_TYPE = :rskType AND BUSINESS_UNIT in :businessUnitList) \n" );
+                " INNER JOIN \n" +
+                " RSK_TYPE_CA_TYPE_REL rskca \n" +
+                " ON ca.TYPE = rskca.CA_TYPE \n" +
+                " AND rskca.RSK_TYPE = :rskType \n" +
+                " AND rskca.BUSINESS_UNIT in :businessUnitList \n" +
+                " WHERE ca.BUSINESS_UNIT in :businessUnitList");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -465,10 +469,11 @@ public class RskTypeDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> queryResponse = query.list();
         for (Object item[] : queryResponse) {
-            caRelationDTO temp = new caRelationDTO();
+            RskCaRelationDTO temp = new RskCaRelationDTO();
             temp.setType((String) item[0]);
             temp.setTypeDesc((String) item[1]);
             temp.setBusinessUnit((String) item[2]);
+            temp.setRiskImpact((String) item[3]);
             response.add(temp);
         }
         return response;

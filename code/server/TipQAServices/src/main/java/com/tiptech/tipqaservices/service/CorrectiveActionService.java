@@ -1,4 +1,4 @@
-// LINT_TAG D9A2000E923742BBEF6B5EB1AEBC963AA82DD803FEC5BA41C5CF27C4E177D0F1
+// LINT_TAG 75AA8EBCB4CFC224C98CFC215AF7F45E492209ED3C3B65882DD5B9BE5B44DB36
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -90,6 +91,8 @@ import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -416,6 +419,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private FailureModeEffectsDAO failureModeEffectsDAO;
+
+    @Autowired
+    private RiskManagementDAO riskManagementDAO;
     
     @Autowired
     private AccessControlDAO accessControlDao;
@@ -3647,7 +3653,15 @@ public class CorrectiveActionService extends BaseDAO {
                     if (!isNullorEmpty(result.getCanumber()) && result.getCanumber().equals(ca.getCanumber())) {
                         result.setCanumber(null);
                         failureModeEffectsDAO.updateOrSaveObject(result);
-            }
+                    }
+                }
+            } else if("RSK".equals(ca.getModLinkFrom())) {
+                List<RskTaskPlan> results = riskManagementDAO.getRskTaskPlansFromDb(req.getBusinessUnit(), ca.getModLinkSn());
+                for(RskTaskPlan result : results) {
+                    if (!isNullorEmpty(result.getCaNumber()) && result.getCaNumber().equals(ca.getCanumber())) {
+                        result.setCaNumber(null);
+                        riskManagementDAO.updateOrSaveObject(result);
+                    }
                 }
             }
 
@@ -3851,6 +3865,13 @@ public class CorrectiveActionService extends BaseDAO {
         } else if ("FME".equals(request.getLinkedDocument().getModLinkFrom())) {
             FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(fmeRecord)) {
+                response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        } else if ("RSK".equals(request.getLinkedDocument().getModLinkFrom())) {
+            RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            if (isNull(rskRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;

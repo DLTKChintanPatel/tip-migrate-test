@@ -1,4 +1,4 @@
-// LINT_TAG C5CE27EBF753384A29FB26CFF3F65F85032F904AE352AAB66A9B48DC8470426D
+// LINT_TAG 9C0FA562072CAF83F6FD448E7FBD85900C8CEB8393E7311D2B8CE537027EDE61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -255,26 +255,29 @@ public class RskTypeService {
     public RskCaTypeRelSaveUpdateResponseDTO updateSaveRskTypeRelCaTypeRecord(RskCaTypeRelSaveUpdateRequestDTO request) {
         RskCaTypeRelSaveUpdateResponseDTO response = new RskCaTypeRelSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        RskTypeCaTypeRel updateRecord = request.getRskTypeCaTypeRelRecord();
         RskTypeCaTypeRel existingRecord = rskTypeDAO.getRskCaType(
                 request.getRskTypeCaTypeRelRecord().getRskType(),
                 request.getRskTypeCaTypeRelRecord().getCaType(),
                 request.getRskTypeCaTypeRelRecord().getRiskImpact(),
                 businessUnitList);
-        RskTypeCaTypeRel updateRecord = request.getRskTypeCaTypeRelRecord();
-        if (existingRecord != null) {
-            if (request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk() == 0) {
+        if (request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk() == 0) {
+            if (!isNull(existingRecord)) {
                 response.setMessage("DUPLICATE");
                 return response;
-            } else if (existingRecord.getRskTypeCaTypeRelPk() != request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk()) {
+            }
+        } else {
+            RskTypeCaTypeRel fetchedRecord = rskTypeDAO.getRskCaTypeByPk(request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk());
+            if (isNull(fetchedRecord)) {
+                response.setMessage("RSK_TYPE_CA_TYPE_RELATION_NOT_FOUND");
+                return response;
+            } else if (!isNull(existingRecord) && (fetchedRecord.getRskTypeCaTypeRelPk() != existingRecord.getRskTypeCaTypeRelPk())) {
                 response.setMessage("DUPLICATE");
                 return response;
             } else {
-                updateRecord = existingRecord;
+                updateRecord = fetchedRecord;
                 copyProperties(request.getRskTypeCaTypeRelRecord(), updateRecord);
             }
-        } else if (request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk() != 0) {
-            response.setMessage("RSK_TYPE_CA_TYPE_RELATION_NOT_FOUND");
-            return response;
         }
         Date now = dateUtils.getCurrentUTCDate();
         updateRecord.setDateRevised(now);
