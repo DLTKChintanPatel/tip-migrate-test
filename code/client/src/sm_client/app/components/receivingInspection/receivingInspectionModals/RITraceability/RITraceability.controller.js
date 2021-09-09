@@ -1,4 +1,4 @@
-// LINT_TAG 470208D7B353148C1B60B200FFE70C5CBECA22C3428AE96B744230A4368F5740
+// LINT_TAG 6609D562D93186C3687C0781A5F1C8AD0E345D7103B9ABAF54AF62B4D5E03F75
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -176,7 +176,12 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.saveEditData().then(() => {
             if (this.validateQty()) {
-                this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
+                if (this.domain.initiationRecordsSavedLocally) {
+                    this.saveTransactListLocally();
+                    this.updateRiRecordLocally(this.riTraceGridData, false);
+                } else {
+                    this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
+                }
             }
         });
     }
@@ -187,9 +192,14 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.refresh();
         angular.element('#riTraceabilityModal').modal('hide');
-        if (this.parentscope.cancelTraceableModal) {
+        if (this.parentscope.cancelTraceableModal && !this.domain.initiationRecordsSavedLocally) {
             this.parentscope.cancelTraceableModal();
         }
+    }
+
+    saveTransactListLocally() {
+        this.domain.modifiedRiIdentRec.transactList = angular.copy(this.riTraceGridData);
+        angular.element('#riTraceabilityModal').modal('hide');
     }
 
     validateQty() {
