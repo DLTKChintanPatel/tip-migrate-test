@@ -24,7 +24,7 @@
 	<field name="reEvalLikelihood" class="java.lang.String"/>
 	<field name="reEvalRiskImpact" class="java.lang.String"/>
 	<field name="reEvalRiskRatio" class="java.lang.Long"/>
-	<field name="reEvallRiskRatioColor" class="java.lang.String"/>
+	<field name="reEvalRiskRatioColor" class="java.lang.String"/>
 	<field name="nextEscDate" class="java.util.Date"/>
 	<field name="lastEscLoginid" class="java.lang.String"/>
 	<field name="dateCompleted" class="java.util.Date"/>
