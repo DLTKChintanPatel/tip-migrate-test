@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210909a'
+select @filename = 'm210909b'
 
 DECLARE @ServiceType NVARCHAR(25) = 'TIPQA';
 DECLARE @InterfaceType NVARCHAR(25) = 'HOSTTOQA';

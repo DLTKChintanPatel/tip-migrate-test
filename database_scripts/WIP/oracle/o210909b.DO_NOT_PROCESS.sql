@@ -25,7 +25,7 @@ DECLARE
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
 
 BEGIN
-filename := 'o210909a';
+filename := 'o210909b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
