@@ -1,4 +1,4 @@
-// LINT_TAG 53396EF95439F94EDE724D6065F7083A02DFF102456732724FE3402ECF355F96
+// LINT_TAG C5CE27EBF753384A29FB26CFF3F65F85032F904AE352AAB66A9B48DC8470426D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 /**
@@ -254,13 +255,36 @@ public class RskTypeService {
     public RskCaTypeRelSaveUpdateResponseDTO updateSaveRskTypeRelCaTypeRecord(RskCaTypeRelSaveUpdateRequestDTO request) {
         RskCaTypeRelSaveUpdateResponseDTO response = new RskCaTypeRelSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        RskTypeCaTypeRel existingRecord = rskTypeDAO.getRskCaType(request.getRskTypeCaTypeRelRecord().getRskType(), request.getRskTypeCaTypeRelRecord().getCaType(), businessUnitList);
-        if (existingRecord != null){
-            response.setMessage("DUPLICATE");
+        RskTypeCaTypeRel existingRecord = rskTypeDAO.getRskCaType(
+                request.getRskTypeCaTypeRelRecord().getRskType(),
+                request.getRskTypeCaTypeRelRecord().getCaType(),
+                request.getRskTypeCaTypeRelRecord().getRiskImpact(),
+                businessUnitList);
+        RskTypeCaTypeRel updateRecord = request.getRskTypeCaTypeRelRecord();
+        if (existingRecord != null) {
+            if (request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk() == 0) {
+                response.setMessage("DUPLICATE");
+                return response;
+            } else if (existingRecord.getRskTypeCaTypeRelPk() != request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk()) {
+                response.setMessage("DUPLICATE");
+                return response;
+            } else {
+                updateRecord = existingRecord;
+                copyProperties(request.getRskTypeCaTypeRelRecord(), updateRecord);
+            }
+        } else if (request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk() != 0) {
+            response.setMessage("RSK_TYPE_CA_TYPE_RELATION_NOT_FOUND");
             return response;
         }
-        rskTypeDAO.saveOrUpdate(request.getRskTypeCaTypeRelRecord());
-        response.setRskTypeCaTypeRelRecord(rskTypeDAO.getRskCaType(request.getRskTypeCaTypeRelRecord().getRskType(), request.getRskTypeCaTypeRelRecord().getCaType(), businessUnitList));
+        Date now = dateUtils.getCurrentUTCDate();
+        updateRecord.setDateRevised(now);
+        updateRecord.setRevisedBy(userInfo.getLoginId());
+        rskTypeDAO.saveOrUpdate(updateRecord);
+        response.setRskTypeCaTypeRelRecord(rskTypeDAO.getRskCaType(
+                request.getRskTypeCaTypeRelRecord().getRskType(),
+                request.getRskTypeCaTypeRelRecord().getCaType(),
+                request.getRskTypeCaTypeRelRecord().getRiskImpact(),
+                businessUnitList));
         return response;
     }
 
