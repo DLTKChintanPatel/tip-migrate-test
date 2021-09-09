@@ -1,6 +1,6 @@
 <!-- changeManagement Code Find Form -->
 <div class="modal" id="changeManagementQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].FIND_CHANGE_MANAGEMENT}}</h5>
@@ -28,15 +28,15 @@
                         </div>
                     </div>
                     </br>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="ChangeManagement">{{vm.vari[0].CM_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " maxlength="12" ng-model="vm.findForm.cmnumber"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase " maxlength="12" ng-model="vm.findForm.cmnumber"  name="none" autocomplete="off"/>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="ChangeManagement">{{vm.vari[0].SUMMARY}}</label>
                         </div>
@@ -44,15 +44,15 @@
                             <input type="text" class="form-control input-sm " maxlength="255" ng-model="vm.findForm.cmSummary" name="none" autocomplete="off"></input>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="ChangeManagement">{{vm.vari[0].CM_TYPE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " maxlength="4" ng-model="vm.findForm.cmType" name="none" autocomplete="off"></input>
+                            <input type="text" class="form-control input-sm uppercase " maxlength="4" ng-model="vm.findForm.cmType" name="none" autocomplete="off"></input>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="ChangeManagement">{{vm.vari[0].CM_STYLE}}</label>
                         </div>
@@ -60,15 +60,15 @@
                             <input type="text" class="form-control input-sm " maxlength="50" ng-model="vm.findForm.cmStyle" name="none" autocomplete="off"></input>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="ChangeManagement">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " maxlength="50" ng-model="vm.findForm.mfgPartNumber" name="none" autocomplete="off"></input>
+                            <input type="text" class="form-control input-sm " maxlength="50" ng-model="vm.findForm.partNumber" name="none" autocomplete="off"></input>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="ChangeManagement">{{vm.vari[0].SUPPLIER}}</label>
                         </div>

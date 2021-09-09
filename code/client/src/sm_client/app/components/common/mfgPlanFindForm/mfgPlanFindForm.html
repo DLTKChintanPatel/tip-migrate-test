@@ -112,7 +112,7 @@
                                 <label for="MfgPlan">{{vm.vari[0].PLAN_REVISION}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " maxlength="19" ng-model="vm.findForm.planRevision"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm " validate-number maxlength="9" ng-model="vm.findForm.planRevision"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                         <div class="row">
@@ -120,7 +120,7 @@
                                 <label for="MfgPlan">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " maxlength="50" ng-model="vm.findForm.planningApprovalType"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm uppercase " maxlength="50" ng-model="vm.findForm.planningApprovalType"  name="none" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
