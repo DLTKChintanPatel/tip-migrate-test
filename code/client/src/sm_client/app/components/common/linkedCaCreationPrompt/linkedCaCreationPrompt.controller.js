@@ -1,4 +1,4 @@
-// LINT_TAG C2AADC7894E2DF5B451D60017243D84098BAC9815EE2B54EA6D917E516A888CE
+// LINT_TAG 4EFA3B6A8DA286ED1F25D21EA91FF66117214302D4D498F610F53314E4188E23
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -151,6 +151,9 @@ class LinkedCaCreationPromptController {
                 } else {
                     let intersect = [];
                     if (data.caRelation && data.caRelation.length > 0 && data.caTypeList && data.caTypeList.length > 0) {
+                        if (this.parentModule == 'RSK') {
+                            data.caRelation = data.caRelation.filter(relation => relation.riskImpact == this.parentRecord.maxRiskImpact);
+                        }
                         for (let i = 0 ; i < data.caRelation.length ; i++ ) {
                             let res = data.caTypeList.find( item => {
                                 return item.type == data.caRelation[i].type;

@@ -1,4 +1,4 @@
-// LINT_TAG D965B886EB296680E029E80687F1B1E857E9F8A91C4CCA5164507F40B3CFA763
+// LINT_TAG 847727B7C9AE12494D40544D1AACC706B80539CFAD1EFA6A92E8B67A5B3F2C9B
 'use strict';
 
 class RskTypeRelCaTypeService {
@@ -18,8 +18,8 @@ class RskTypeRelCaTypeService {
         return this.dataService.updateSaveRskTypeRelCaTypeRecord(params).then(result => result.data);
     }
 
-    deleteRskTypeReportTypeRelRecord(params) {
-        return this.dataService.deleteRskTypeRelCaTypeRecord(params).then(result => result.data);
+    deleteRskTypeCaTypeRelRecord(params) {
+        return this.dataService.deleteRskTypeCaTypeRelRecord(params).then(result => result.data);
     }
 
     getGridColumns(lang) {
@@ -31,10 +31,15 @@ class RskTypeRelCaTypeService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'riskImpact',
-                "caption":      lang.RISK_IMPACT,
-                "allowEditing": false
-
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'riskImpact',
+                "caption":   lang.RISK_IMPACT
             },
             {
                 "alignment":    'center',
@@ -44,15 +49,19 @@ class RskTypeRelCaTypeService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "alignment":    'center',
+                "dataField":    'revisedBy',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "alignment":    'center',
+                "dataField":    'dateRevised',
+                "caption":      lang.DATE_REVISED,
+                "dataType":     'date',
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

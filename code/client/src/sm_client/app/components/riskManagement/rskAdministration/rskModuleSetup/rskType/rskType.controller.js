@@ -1,4 +1,4 @@
-// LINT_TAG E58D2E20A7063A74760A64DEF82AB0D45572A7A4E3305297C88DB6F74BDA1871
+// LINT_TAG EAF4BE760A8B286C7B6316721C5A2FE2C41A5D7A25164716DEAEAFB3C042C337
 'use strict';
 
 import $log from 'hlog';
@@ -503,13 +503,13 @@ class RskTypeController extends ComponentController {
             "riskEvalPossible":            null,
             "riskEvalProbable":            null,
             "specifiedRatio":              0,
-            "reqAllLinkedCaCls":           'F',
+            "reqAllLinkedCaCls":           false,
             "alwTaskPlanCompleteWoCa":     'N',
             "reqClsCaForTaskPlanComp":     'N',
-            "transferTextForCa":           'T',
-            "useRskTypeToCaTypeRel":       'F',
+            "transferTextForCa":           true,
+            "useRskTypeToCaTypeRel":       false,
             "limitTaskPlanComplete":       'N',
-            "usingCaTrace":                'F'
+            "usingCaTrace":                false
         };
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 13AA630E2CF0B8CEC84262B32F0D76FDB5140D3D9B1B11C902E0F12BBBAFF6C9
+// LINT_TAG 785C9C6B3E21D974071EC17426DA4A9BFAAF8E6DFE419741BD0B5E1CEE2C4E90
 'use strict';
 
 import $log from 'hlog';
@@ -78,14 +78,7 @@ class RskTypeRelCaTypeController extends RskTypeController {
                     } else {
                         this.gridData = [];
                     }
-                    for (let data of this.gridData) {
-                        let caType = this.caTypeList.find(item => item.type == data.caType);
-                        if (caType) {
-                            data.description = caType.typeDesc;
-                        } else {
-                            data.description = null;
-                        }
-                    }
+                    this.gridData.forEach(data => this.updateCaDescription(data));
                     this.createMapSource();
                 }
             });
@@ -211,23 +204,40 @@ class RskTypeRelCaTypeController extends RskTypeController {
                         "valueExpr":   'type',
                         "displayExpr": 'type'
                     };
+                } else if (col.dataField === 'riskImpact') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": [
+                                    { "riskImpact": self.getVariMessage('RISK_IMPACT_LOW') },
+                                    { "riskImpact": self.getVariMessage('RISK_IMPACT_MEDIUM') },
+                                    { "riskImpact": self.getVariMessage('RISK_IMPACT_HIGH') },
+                                    { "riskImpact": self.getVariMessage('RISK_IMPACT_EXTREME') }
+                                ]
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'riskImpact',
+                        "displayExpr": 'riskImpact'
+                    };
                 }
             } );
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.parentType == 'dataRow' && e.dataField == 'caType') {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.caType = args.value;
-                    self.domain.relationDataEdited = true;
-                    let caType = self.caTypeList.find(item => item.type == args.value);
-                    if (caType) {
-                        e.row.data.description = caType.typeDesc;
-                    } else {
-                        e.row.data.description = null;
-                    }
-                };
+            if (e.parentType == 'dataRow') {
+                if (e.dataField == 'caType') {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data.caType = args.value;
+                        self.domain.relationDataEdited = true;
+                        self.updateCaDescription(e.row.data);
+                    };
+                } else if (e.dataField == 'riskImpact') {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data.riskImpact = args.value;
+                        self.domain.relationDataEdited = true;
+                    };
+                }
             }
         };
 
@@ -265,6 +275,7 @@ class RskTypeRelCaTypeController extends RskTypeController {
         let newRelation = {
             "rskType":      this.domain.currentSelectedRecord.type,
             "caType":       "",
+            "riskImpact":   "",
             "businessUnit": this.userData.businessUnit
         };
         this.gridData.push(newRelation);
@@ -293,13 +304,22 @@ class RskTypeRelCaTypeController extends RskTypeController {
         this.createMapSource();
     }
 
+    updateCaDescription (row) {
+        let caType = this.caTypeList.find(item => item.type == row.caType);
+        if (caType) {
+            row.description = caType.typeDesc;
+        } else {
+            row.description = null;
+        }
+    }
+
     saveRelationChanges() {
         let params = {
             "rskTypeCaTypeRelRecord": this.selectedRelation,
             "businessUnit":           this.selectedRelation.businessUnit
         };
-        if (params.rskTypeCaTypeRelRecord.caType) {
-            this.rskTypeRelCaTypeService.updateSaveRskCaTypeRelRecord(params).then(data => {
+        if (params.rskTypeCaTypeRelRecord.caType && params.rskTypeCaTypeRelRecord.riskImpact) {
+            this.rskTypeRelCaTypeService.updateSaveRskTypeRelCaTypeRecord(params).then(data => {
                 if (data.message) {
                     if (data.message != 'DUPLICATE') {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -314,6 +334,7 @@ class RskTypeRelCaTypeController extends RskTypeController {
                     }
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
+                    this.updateCaDescription(data.rskTypeCaTypeRelRecord);
                     if (index != -1) {
                         this.gridData[index] = data.rskTypeCaTypeRelRecord;
                     } else {
@@ -325,7 +346,7 @@ class RskTypeRelCaTypeController extends RskTypeController {
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.getVariMessage("INVALID_CA_TYPE_RISK_IMPACT_COMBINATION"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(this.gridContainer);
                     dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "caType"));

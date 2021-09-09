@@ -1,4 +1,4 @@
-// LINT_TAG D7B9FC6C991DFB5C8EC68D142E8C0AD85F5EF81D5B3FDE68F6647C17E9FF0D86
+// LINT_TAG 2E9E10E1CFD28DE1F09B9C6061BBB7E730AA0C9769E5CAAC63C0C8B11F4D41A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2526,6 +2526,10 @@ class DataService {
 
     updateSaveCaTypeRecord(params) {
         return this.doPut('ca/updateSaveCaTypeRecord', params);
+    }
+
+    createOrUpdateRskApproval(params) {
+        return this.doPut('rsk/createOrUpdateRskApproval', params);
     }
 
     getCaProcessCodeListForCodeUsage(params) {
@@ -9239,6 +9243,10 @@ class DataService {
 
     deleteCaTypeReportTypeRelRecord(params) {
         return this.doPut('ca/deleteCaTypeReportTypeRelRecord', params);
+    }
+
+    deleteRskTypeCaTypeRelRecord(params) {
+        return this.doPut('rsk/deleteRskTypeCaTypeRelRecord', params);
     }
 
     getCaReportTypeList(params) {
