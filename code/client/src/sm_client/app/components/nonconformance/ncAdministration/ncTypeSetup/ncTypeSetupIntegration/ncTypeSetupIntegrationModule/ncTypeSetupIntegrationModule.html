@@ -25,7 +25,7 @@
                 <div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}">{{vm.vari[0].NCTYPE_CHILD_DOC_TYPE}}</label>
-                        <select class="form-control" ng-model="vm.domain.ncType.childDocType" style="max-width:80px" ng-options="x for x in vm.domain.ncTypeNameList" ng-disabled="vm.screenIsViewOnly"
+                        <select class="form-control" ng-model="vm.domain.ncType.childDocType" style="max-width:80px" ng-options="x for x in vm.domain.childNcTypeNameList" ng-disabled="vm.screenIsViewOnly"
                         ng-change="vm.domain.setEditedNcType('childDocType', vm.domain.ncType.childDocType);" ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_CHILD_DOC_TYPE, 'Child_Document_Type', '3f22824fe4e66038896512f6b24f096db04095d50b368e587ef40036d2d3f1d1:2')" >
                         </select>
                     </div>
