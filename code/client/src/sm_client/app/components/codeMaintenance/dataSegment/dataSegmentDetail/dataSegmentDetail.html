@@ -291,7 +291,7 @@
                         <div class="row margin-btn-rows" ng-show="vm.selectedElementType.id == 'timeLapseEvent'">
                             <div class='col-xs-12 text-right'>
                                 <button class="btn" title="New" ng-click="vm.addTimeLapseEvent()"
-                                    ng-disabled="vm.disableAddTimeLapseRow() || vm.domain.viewOnly">
+                                    ng-disabled="vm.disableAddTimeLapseRow() || vm.domain.viewOnly || vm.screenIsViewOnly">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                                 <!-- <button class="btn" title="Delete"  
@@ -326,7 +326,7 @@
                                 <div ng-show="vm.selectedElementType.id == 'timeControlled'">
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.oven">
                                         <div class="col-sm-6" style="padding-left: 0px">
-                                            <input type="text" ng-model="vm.segmentRecord.ovenAutoclave" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
+                                            <input type="text" ng-model="vm.segmentRecord.ovenAutoclave" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
@@ -339,28 +339,28 @@
                                                 <label>{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
                                                 <div class="row no-gutters has-feedback">
                                                     <div class="col-md-8">
-                                                        <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
+                                                        <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"  ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly"
                                                             width = "700px"
                                                             maxlength="60"
                                                             capitalize="true"
                                                             class="form-control"
                                                             ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
                                                         <span
-                                                            ng-click="!vm.domain.viewOnly || vm.openInventoryItemNumberFindForm()" 
+                                                            ng-click="!vm.domain.viewOnly || vm.openInventoryItemNumberFindForm()" ng-if="!vm.domain.viewOnly && !vm.screenIsViewOnly"
                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                                                             class="form-control-feedback">
                                                             <i class="fa fa-ellipsis-v">
                                                             </i>
                                                         </span>
                                                         <span
-                                                            ng-click="!vm.domain.viewOnly || vm.clearInventoryItemNumber()"
+                                                            ng-click="!vm.domain.viewOnly || vm.clearInventoryItemNumber()" ng-if="!vm.domain.viewOnly && !vm.screenIsViewOnly"
                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
                                                             class="form-control-feedback">
                                                             <i class="fa fa-eraser">
                                                             </i>
                                                         </span>
                                                         <span
-                                                            ng-click="!vm.domain.viewOnly || vm.getInvItemNumberGridDataList()"
+                                                            ng-click="!vm.domain.viewOnly || vm.getInvItemNumberGridDataList()" ng-if="!vm.domain.viewOnly && !vm.screenIsViewOnly"
                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
                                                             class="form-control-feedback">
                                                             <i class="fa fa-refresh">
@@ -370,11 +370,11 @@
                                                     
                                                     <div class="col-md-3">
                                                         <div class="pull-right">
-                                                            <button class="btn" title="New" ng-click="vm.addNew()"><i 
+                                                            <button class="btn" title="New" ng-click="vm.addNew()" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly"><i
                                                                 class="glyphicon glyphicon-plus noMargin"></i>
                                                             </button>
                                                             <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"
-                                                                    ng-disabled="vm.domain.buttonDisableState.delete || vm.domain.viewOnly"><i
+                                                                    ng-disabled="vm.domain.buttonDisableState.delete || vm.domain.viewOnly || vm.screenIsViewOnly"><i
                                                                     class="glyphicon glyphicon-minus noMargin"></i>
                                                             </button>
                                                         </div>
