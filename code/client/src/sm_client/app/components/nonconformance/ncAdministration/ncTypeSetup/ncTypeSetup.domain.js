@@ -1,4 +1,4 @@
-// LINT_TAG 136EEBDBC246370A27E1F779AD1D6F29B812FDD6F043E9E0C64240A161862F48
+// LINT_TAG 961730DC445AD1E60AAB1AF61B51701993DF1EDC30D51DE2214257682A82730A
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -14,6 +14,7 @@ class ncTypeSetupDomain {
         this.editedNcType = {};
         this.ncTypeHist = {};
         this.ncTypeNameList = [];
+        this.childNcTypeNameList = [];
         this.edited = false;
         this.saveDataDisable = true;
         this.dispositionCodeList = [];

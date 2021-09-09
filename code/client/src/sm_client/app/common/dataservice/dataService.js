@@ -1,4 +1,4 @@
-// LINT_TAG 8AD3B36B79046FEB5453B851F67AE396FC97666EDB039B5EEAF1B2BC62883855
+// LINT_TAG A6098CD17F28447E2FFD08067C589A7B37216779B5F6CA8C105F531EEF0F0BF3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9872,6 +9872,10 @@ class DataService {
         return this.doPut('fme/voidFmeDocument', params);
     }
 
+    voidRsk(params) {
+        return this.doPut('rsk/voidRskDocument', params);
+    }
+
     deleteFme(params) {
         return this.doPut('fme/delete', params);
     }
@@ -9982,6 +9986,18 @@ class DataService {
 
     deleteFmeSubscriptionRelation(params) {
         return this.doPut('subscription/deleteFmeSubscriptionRelation', params);
+    }
+
+    getRskSubscriptionList(params) {
+        return this.doPut('subscription/getRskSubscriptionList', params);
+    }
+
+    updateSaveRskSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveRskSubscriptionRelation', params);
+    }
+
+    deleteRskSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteRskSubscriptionRelation', params);
     }
 
     getFmeTaskPlanList(params) {
@@ -10238,6 +10254,10 @@ class DataService {
         return this.doPut('rsk/getRskAuxiliaryData', params);
     }
 
+    getRskApprovalsList(params) {
+        return this.doPut('rsk/getRskApprovalsList', params);
+    }
+
     getRskTypesForReport(params) {
         return this.doPut('rsk/getRskTypesForReport', params);
     }
@@ -10489,6 +10509,18 @@ class DataService {
 
     updateSaveRskTypePotentialAreasOfImpactRecord(params) {
         return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.doPut('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.doPut('interface/testActiveDirectoryConnection', params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.doPut('interface/getActiveDirectoryAttributesList', params);
     }
 
     static factory($q, $http, restService) {

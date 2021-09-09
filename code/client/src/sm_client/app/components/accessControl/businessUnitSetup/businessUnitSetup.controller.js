@@ -1,4 +1,4 @@
-// LINT_TAG 8621A94CB716211172936E3551131AAD60D22BBDE0D890CCF46A2C54CDD6E114
+// LINT_TAG AB5DC0FA4E71A30E5218BEC1EC3997E35D01B7A77BC5E557931A89CEDD060F5A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -582,7 +582,7 @@ class BusinessUnitSetupController extends ComponentController {
     }
 
     loadAllTimeZoneList() {
-        if (this.domain.allTimeZoneList.length === 0) {
+        if (this.domain.allTimeZoneList && this.domain.allTimeZoneList.length === 0) {
             this.dataService.getAllTimeZoneList()
                 .then(data => {
                     if (data.data.essage) {
