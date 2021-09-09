@@ -233,7 +233,7 @@
                 <h5 class="modal-title text-center">{{vm.vari[0].RSK_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" ng-disabled="(!vm.reportTypeList || vm.reportTypeList.length == 0) && vm.processReport.reportOption != 'listOfAllRsk'"
+                    <button type="button" class="btn-sm btn-primary" ng-disabled="(!vm.reportTypeList || vm.reportTypeList.length == 0 || !vm.processReport.reportType) && vm.processReport.reportOption != 'listOfAllRsk'"
                     ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
