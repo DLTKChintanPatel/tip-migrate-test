@@ -1,4 +1,4 @@
-// LINT_TAG 57613756BA4D7B08B500339E3C6971CB631A020B0586941D512CFCD15DE2BD1F
+// LINT_TAG 2AC727D432A33F988E34899E9E8A5D4887F42E3858132C83F9B4BAD08C1967F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -82,6 +82,7 @@ class ComplaintFindFormController {
         let params = {
             "chnumber":         this.findForm.chnumber,
             "chSummary":        this.findForm.chSummary,
+            "chType":           this.findForm.chType,
             "customerNumber":   this.findForm.customerNumber,
             "partNumber":       this.findForm.partNumber,
             "productGroup":     this.findForm.productGroup,
@@ -161,6 +162,16 @@ class ComplaintFindFormController {
         },
         {
             "alignment": 'center',
+            "dataField": 'chType',
+            "caption":   lang.CH_TYPE,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'partNumber',
+            "caption":   lang.PART_NUMBER,
+        },
+        {
+            "alignment": 'center',
             "dataField": 'chDateCreat',
             "dataType":  'date',
             "caption":   lang.DATE_CREATED
@@ -171,6 +182,11 @@ class ComplaintFindFormController {
             "dataType":  'date',
             "caption":   lang.DATE_MODIFIED
         },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        }
         ];
         return this.columns;
     }

@@ -106,7 +106,23 @@
                             <div class="col-sm-9">
                                 <input type="text" class="form-control input-sm " ng-model="vm.findForm.planNumber"  name="none" autocomplete="off"/>
                             </div>
-                        </div>    
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="MfgPlan">{{vm.vari[0].PLAN_REVISION}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " maxlength="19" ng-model="vm.findForm.planRevision"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="MfgPlan">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " maxlength="50" ng-model="vm.findForm.planningApprovalType"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
                     </div>
                     <div id="findMfgPlanQueryResult" class="tabcontentMfgPlan white-bk"
                         ng-keyup="$event.keyCode == 13 && vm.mfgPlanGridClickOK()">
