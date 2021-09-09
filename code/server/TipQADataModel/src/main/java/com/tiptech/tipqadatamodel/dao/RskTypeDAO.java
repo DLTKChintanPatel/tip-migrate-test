@@ -1,4 +1,4 @@
-// LINT_TAG 1C23F609F8FBF62AAA399866B553D9793CC57D2DB968F5663C527EE74BFE577A
+// LINT_TAG 86FDBD932AC9D564CE8F7B79A4FB14E36555037893F25D2D9A115D37166184FB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskApprovals;
@@ -98,10 +98,11 @@ public class RskTypeDAO extends BaseDAO {
         return querySingle(RskTypeCaTypeRel.class, conditions);
     }
 
-    public RskTypeCaTypeRel getRskCaType(String rskType, String caType, List<String> businessUnitList) {
+    public RskTypeCaTypeRel getRskCaType(String rskType, String caType, String riskImpact, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rskType", rskType));
         conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "riskImpact", riskImpact));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(RskTypeCaTypeRel.class, conditions);
     }

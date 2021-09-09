@@ -11005,4 +11005,5 @@ VERSION_9_1_X_1_5_INCLUDING_PART_NUMBER=Version 9\: 1" x 1.5" Including Part Num
 FIND_POTENTIAL_AREA_OF_IMPACT = Find Potential Area of Impact
 RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_NAME_NOT_FOUND = RSK Potential Areas of Impact Not Found
 DUPLICATE_RSK_TYPE_TO_POTENTIAL_AREA_OF_IMPACT_REL = Duplicate RSK Type to Potential Area of Impact Relation
-
+INVALID_CA_TYPE_RISK_IMPACT_COMBINATION = Please enter a valid active CA Type Risk Impact Combination
+RSK_TYPE_CA_TYPE_RELATION_NOT_FOUND = RSK Type CA Type Relation Not Found
