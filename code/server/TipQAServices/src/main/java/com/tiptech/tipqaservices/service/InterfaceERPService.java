@@ -1,4 +1,4 @@
-// LINT_TAG D15622433F6B2E9A5E3102A0872AAE751C82AFEFE2CE63419C846E9A37A63700
+// LINT_TAG 79374843136153525302896BB681E0CFFF51470CAF314D446AC5180E77805FC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
@@ -553,12 +552,6 @@ public class InterfaceERPService extends BaseBackgroundService {
             
             String completionLog = AgentUtil.getCompletionLog (agentInfo);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, completionLog,true);
-
-            for (AgentLogDTO log : interfaceAgentLogDTO.getLogs()) {
-                if (log.getLogLevel() == EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue()) {
-                    interfaceAgentNotificationService.handleAgentNotifications(log.getLogTrace(), null, interfaceAgentLogDTO.getAgentNotifications());
-                }
-            }
 
         } catch (Exception e) {
             String exceptionMessage = AgentUtil.getErrorLog(agentInfo) ;

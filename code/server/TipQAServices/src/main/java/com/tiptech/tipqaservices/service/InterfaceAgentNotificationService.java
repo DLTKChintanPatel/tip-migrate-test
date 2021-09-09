@@ -1,4 +1,4 @@
-// LINT_TAG 54BF3B13C4EDE229023D7A7BBDA17E929B2B432304AD1F53FBC8BE3C889713A8
+// LINT_TAG 91214E7F63F4AF2BDBACB32E3AF3648735420FCC969B62DE17A57D15FE012E91
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -27,6 +27,8 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Date;
 import java.util.List;
+
+import static com.tiptech.tipqaservices.service.NotificationTemplateService.generateKeyForFields;
 
 @Repository(value = "InterfaceAgentNotificationService")
 public class InterfaceAgentNotificationService {
@@ -58,13 +60,11 @@ public class InterfaceAgentNotificationService {
     }
 
     public void handleAgentNotifications(String errorMessage, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
-        if (!StringHelper.isNullorEmpty(errorMessage)) {
-            InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
-            agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentNotificationDTO.setErrorMsg(errorMessage);
-            agentNotificationDTO.setRecordIdentifier(identifier);
-            agentNotifications.add(agentNotificationDTO);
-        }
+        InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
+        agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+        agentNotificationDTO.setErrorMsg(errorMessage);
+        agentNotificationDTO.setRecordIdentifier(identifier);
+        agentNotifications.add(agentNotificationDTO);
     }
 
     public void sendAgentNotifications(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> notifications) throws Exception {
@@ -109,20 +109,13 @@ public class InterfaceAgentNotificationService {
     private String concatErrorLogs(String text, List<InterfaceAgentNotificationDTO> notifications, AgentInfoDTO agentInfo) {
         StringBuilder textBuilder = new StringBuilder(text);
         for (InterfaceAgentNotificationDTO log : notifications) {
-            String tmp = getFailureText(log, agentInfo);
-            textBuilder.append(tmp);
+            textBuilder.append(getFailureText(log, agentInfo));
         }
         return textBuilder.toString();
     }
 
     private String getFailureText(InterfaceAgentNotificationDTO log, AgentInfoDTO agentInfo) {
-        return "Agent Status: [" + agentInfo.getAgentStatus() + "] Record: [" + log.getRecordIdentifier() + "] Record Status: [E] <br>" +
-                "Error Message: " + log.getErrorMsg() + "<br><br>";
-    }
-
-    private String generateKeyForFields(boolean forSubject, String field) {
-        String prefix = forSubject ? "<" : "&lt;";
-        String suffix = forSubject ? ">" : "&gt;";
-        return prefix + field + suffix;
+        String errorMsg = StringHelper.isNullorEmpty(log.getErrorMsg()) ? "Error occurred while processing record." : log.getErrorMsg();
+        return "Agent Status: [" + agentInfo.getAgentStatus() + "] Record: [" + log.getRecordIdentifier() + "] Record Status: [E] <br>" + "Error Message: " + errorMsg + "<br><br>";
     }
 }

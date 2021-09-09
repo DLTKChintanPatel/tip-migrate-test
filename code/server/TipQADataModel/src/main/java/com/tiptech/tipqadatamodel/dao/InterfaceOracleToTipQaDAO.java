@@ -1,4 +1,4 @@
-// LINT_TAG AEC02B2A2541043B9C866AA571231A9512D352BAA7BA0647E6831DF0C03B46A3
+// LINT_TAG 89A8AFA2B5B8D1C86E0477983E839BE603DBF4AB8BBF106F884BA43DBCF0B83D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -949,7 +949,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         // Process WO as LotCode subagent
                         processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder);
-                        processSubAgentWoSNAssign(agentInfo, logId, snSetup, stgWorkOrder, orgIds, logs);
+                        processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
                         processedWorkOrder.add(stgWorkOrder.getWorkOrder());
 
                         if (hostRecordDate.after(currentDate)) {
@@ -1420,7 +1420,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return map;
     }
 
-    public Boolean processSubAgentWoSNAssign(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processSubAgentWoSNAssign(SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
         if (itemMaster == null) {
@@ -1525,10 +1529,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
             } catch (Exception e) {
-                String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceOracleToTipQaDAO.processSubAgentWoSNAssign Exception: " + e.getMessage(), logs, stackTrace);
-                logger.error("InterfaceOracleToTipQaDAO.processSubAgentWoSNAssign Exception[1324] ", e);
+                logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processSubAgentWoSNAssign", interfaceAgentLogDTO);
             } finally {
                 if (session != null) {
                     session.close();
@@ -2312,10 +2313,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             }
                         }
                     } catch (Exception e) {
-                        logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.Error in ASL Agent", interfaceAgentLogDTO);
+                        logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentASL", interfaceAgentLogDTO);
                     }
                 } catch (Exception e) {
-                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.Error in ASL Agent", interfaceAgentLogDTO);
+                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentASL", interfaceAgentLogDTO);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
                     if (session != null) {
@@ -3698,10 +3699,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             processSubAgentPoLineItemClause(sessionFactoryORA, agentOptions, agentInfo, logId);
 
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage(), stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentPoLine Exception[3565] ", e);
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentPoLine", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("PO Line", interfaceAgentLogDTO);
