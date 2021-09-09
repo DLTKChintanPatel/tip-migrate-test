@@ -1,4 +1,4 @@
-// LINT_TAG ED36A09AC2E82774EC1628F8001CB47DC33F3CEB6A96901C0716A978AFC97912
+// LINT_TAG A6098CD17F28447E2FFD08067C589A7B37216779B5F6CA8C105F531EEF0F0BF3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10509,6 +10509,18 @@ class DataService {
 
     updateSaveRskTypePotentialAreasOfImpactRecord(params) {
         return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.doPut('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.doPut('interface/testActiveDirectoryConnection', params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.doPut('interface/getActiveDirectoryAttributesList', params);
     }
 
     // CM Type API calls
