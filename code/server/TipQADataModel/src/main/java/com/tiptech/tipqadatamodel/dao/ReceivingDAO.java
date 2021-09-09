@@ -1,4 +1,4 @@
-// LINT_TAG 8A3B49A3F22A9C6FB101BA43A3884884476099C7126FFF4377DF6105D707F461
+// LINT_TAG FA6C10B818AF6BB3A55B97EA45F99E1920E58BA1540D3023E056C85F0D698162
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -620,14 +620,16 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<RiRecord> getMatchingSourceInspection(String businessUnit, String poNumber, String partNumber, String supplier, String siteCode, BigDecimal riLotQty) {
+    public List<RiRecord> getMatchingSourceInspection(String businessUnit, String poNumber, String partNumber, String supplier, String siteCode, BigDecimal riLotQty, boolean activateSupplierBySite) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
 
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("siteCode", siteCode));
+        if(activateSupplierBySite) {
+            cr.add(Restrictions.eq("siteCode", siteCode));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("inspOrigin", "S"));
         cr.add(Restrictions.eq("inspStatus", "C"));

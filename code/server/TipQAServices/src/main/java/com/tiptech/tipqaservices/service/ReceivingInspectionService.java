@@ -1,4 +1,4 @@
-// LINT_TAG A7FD866E059C50C14FA2F2630D2F9FBAF5A80ED2EFC50D40C5104AF242E3D1A2
+// LINT_TAG D357B98B84DF5B4A79D5B5EB04298C2674A761F052BACAEF41E063B79CF12A65
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2635,7 +2635,7 @@ public class ReceivingInspectionService {
                         }
                         //Check for automated completion using matching completed source inspection
                         if("T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
-                            List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+                            List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty(), "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
                             if ((!matchedSourceInspections.isEmpty()) && (matchedSourceInspections.size() > 0)) {
                                     RiRecord sourceInspection = matchedSourceInspections.get(0);
                                     response.setSourceInspection(sourceInspection.getReceiverNum());
@@ -8655,7 +8655,7 @@ public class ReceivingInspectionService {
                                 processedRi.add(riRecord.getReceiverNum());
                             }
                             //Find matching source inspection
-                            List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+                            List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty(), "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
                             if (matchedSourceInspections.isEmpty()) {
         //                        notAutomatedReceivers.put(riRecord.getReceiverNum(), "MATCHING_SOURCE_INSPECTION_NOT_FOUND");
                                 incompleteProcessList.add(riRecord.getReceiverNum());
@@ -9475,7 +9475,7 @@ public class ReceivingInspectionService {
                         "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()), supplierCertified);
 
                 List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(),
-                        riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+                        riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty(), "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
                 boolean sourceInspected = !matchedSourceInspections.isEmpty();
                 boolean lotSkippable = isLotSkippable(riRecord, gBusinessUnit);
                 if(!(supplierCertified && partCertified && sourceInspected && lotSkippable)) {
@@ -9512,7 +9512,7 @@ public class ReceivingInspectionService {
         }
         boolean receiverAutomated = false;
         List<String> buList = getBusinessUnitList(gBusinessUnit);
-        List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+        List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty(), "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
 
         if(!matchedSourceInspections.isEmpty()) {
             boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
