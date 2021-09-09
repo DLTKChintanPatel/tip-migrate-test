@@ -1,4 +1,4 @@
-// LINT_TAG 30362148BBCB256A52B6FA69FFAB1E7E842612E5C98685E1249A3A432AE13BA2
+// LINT_TAG D63587B2508AB0BF61A6983A7400D611DB576969A139CD5C1A1B0D6D6AEE4DA5
 'use strict';
 
 class Enums {
@@ -1822,6 +1822,10 @@ class Enums {
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer';
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName';
 
+        // Personnel Agent Active directory and Database Mapping grid
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer';
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName';
+
         //Change Disposition grid
         this.CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer';
         this.CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName';
@@ -1838,6 +1842,10 @@ class Enums {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
             "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
         };
+
+        //RI Traceable Element Select Grid
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER = 'riTraceableElementSelectGridContainer';
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME = 'riTraceableElementSelectGridGenericName';
 
         // CM Type List For CM Create
         this.SELECT_CM_TYPE_LIST_GRID_CONTAINER = "selectCMTypeListGridContainer";

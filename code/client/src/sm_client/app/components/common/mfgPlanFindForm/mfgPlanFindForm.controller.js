@@ -1,4 +1,4 @@
-// LINT_TAG E7A8E809A17C7C70B0143D070243E4A6ABCFF9021309496D6EC480E3342E346A
+// LINT_TAG 749DA4A6159D520A37F067FB409ED9FAAF2653BB214A231690844AA09BC5607D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -58,13 +58,15 @@ class MfgPlanFindFormController extends ComponentController {
 
         this.mfgPlanListGridData = [];
         let params = {
-            "partNumber":   this.findForm.partNumber,
-            "partRevision": this.findForm.partRevision,
-            "mrbRevision":  this.findForm.mrbRevision,
-            "alternate":    this.findForm.alternate,
-            "planNumber":   this.findForm.planNumber,
-            "rStatus":      'A',
-            "businessUnit": this.userData.businessUnit
+            "partNumber":           this.findForm.partNumber,
+            "partRevision":         this.findForm.partRevision,
+            "mrbRevision":          this.findForm.mrbRevision,
+            "alternate":            this.findForm.alternate,
+            "planNumber":           this.findForm.planNumber,
+            "planRevision":         this.findForm.planRevision,
+            "planningApprovalType": this.findForm.planningApprovalType,
+            "rStatus":              'A',
+            "businessUnit":         this.userData.businessUnit
         };
 
         this.dataService.getManufacturingPlanList(params).then(data =>{
@@ -137,6 +139,21 @@ class MfgPlanFindFormController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'planNumber',
                 "caption":   lang.PLAN_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang.PLAN_REVISION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planningApprovalType',
+                "caption":   lang.PLANNING_APPROVAL_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
 
         ];

@@ -1,4 +1,4 @@
-// LINT_TAG 7DE83F5B332F806B1DEFDED7702383B6A8F0B3FB911F61E593E1DD2608131204
+// LINT_TAG 92E993BBEFED21AC06FE66E98870BB3A41488FAE6DE199FD3D20221E5D6FD739
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -49,6 +49,8 @@ import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupF
 import { openRISerialNumberModal } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
+import { openTraceableElementSelectModal } from '../receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.controller';
+
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
     constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, riParametersDomain, notificationService) {
         super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, !$state.current.name.includes('uiconfiguration'), notificationService);
@@ -2093,11 +2095,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         } else {
             this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
-                    this.findFormLoaded.riserialnumbermodal = true;
-                    this.timeout(() => {
-                        openRISerialNumberModal();
-                        this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
-                    }, 0);
+                    this.openModalBasedOnTraceableElement();
                 } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -2105,9 +2103,33 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
     }
 
+    openModalBasedOnTraceableElement() {
+        let uniqueTraceableElementList = this.getUniqueTraceableElementList();
+        if (uniqueTraceableElementList.length > 0) {
+            this.takeConfirmationToOpenTraceableElementSelectModal().then(confirm => {
+                if (confirm) {
+                    this.findFormLoaded.riserialnumbermodal = true;
+                    this.findFormLoaded.riTraceableElementSelectModal = true;
+                    this.timeout(() => {
+                        openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                    }, 0);
+                } else {
+                    this.unlockRecord(this.domain.lockedSn);
+                }
+            });
+        } else {
+            this.findFormLoaded.riserialnumbermodal = true;
+            this.timeout(() => {
+                openRISerialNumberModal();
+            }, 0);
+        }
+    }
+
     cancelSerialModal() {
         this.unlockRecord(this.domain.lockedSn);
         angular.element('#riserialnumber').modal('hide');
+        this.findFormLoaded.riTraceableElementSelectModal = false;
+        this.findFormLoaded.riserialnumbermodal = false;
     }
 
     updateSerialList(data) {
@@ -2120,9 +2142,13 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
             angular.element('#riserialnumber').modal('hide');
+            this.findFormLoaded.riTraceableElementSelectModal = false;
+            this.findFormLoaded.riserialnumbermodal = false;
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riserialnumber').modal('hide');
+                this.findFormLoaded.riTraceableElementSelectModal = false;
+                this.findFormLoaded.riserialnumbermodal = false;
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
                 this.reinspectRecord();
             }
