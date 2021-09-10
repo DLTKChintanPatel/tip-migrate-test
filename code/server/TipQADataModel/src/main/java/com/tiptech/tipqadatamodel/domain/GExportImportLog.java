@@ -16,6 +16,7 @@ public class GExportImportLog extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date logDate;
     private String logTrace;
+    private int logLevel;
     private String businessUnit;
 
     public long getGExportImportLogPk() {
@@ -48,5 +49,13 @@ public class GExportImportLog extends DomainBase {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public int getLogLevel() {
+        return logLevel;
+    }
+
+    public void setLogLevel(int logLevel) {
+        this.logLevel = logLevel;
     }
 }

@@ -51,7 +51,7 @@ public class GComplaintCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gComplaintCode.getComplaintCode() + ", " + moduleType);
                 }
                 for (String complaintCode : filteredComplaintCodes) {
-                    exportTracker.logExportFailure(recordType, complaintCode + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, complaintCode + ", " + moduleType);
                 }
             }
             catch (Exception ex) {
@@ -64,36 +64,40 @@ public class GComplaintCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgComplaintCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GComplaintCode> existingComplaintCodeMap = getExistingComplaintCodeMap(resultantMigrationDTO.getgComplaintCodeList(), businessUnitList);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GComplaintCode> existingComplaintCodeMap = getExistingComplaintCodeMap(resultantMigrationDTO.getgComplaintCodeList(), businessUnitList);
 
-            for (GComplaintCode complaintCode : resultantMigrationDTO.getgComplaintCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingComplaintCodeMap.get(complaintCode.getComplaintCode()) != null, importTracker);
-                RecordAndStatus<GComplaintCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getComplaintCodeMap(), complaintCode.getComplaintCode(), complaintCode);
-                if (!isNull(operationType)) {
-                    try {
-                        complaintCode.setDateRevised(currentDate);
-                        complaintCode.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GComplaintCode previousRecord = existingComplaintCodeMap.get(complaintCode.getComplaintCode());
-                            complaintCode.setGComplaintCodePk(previousRecord.getGComplaintCodePk());
-                            complaintCode.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            complaintCode.setGComplaintCodePk(0);
-                            complaintCode.setBusinessUnit(userInfo.getBusinessUnit());
+                for (GComplaintCode complaintCode : resultantMigrationDTO.getgComplaintCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingComplaintCodeMap.get(complaintCode.getComplaintCode()) != null, importTracker);
+                    RecordAndStatus<GComplaintCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getComplaintCodeMap(), complaintCode.getComplaintCode(), complaintCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            complaintCode.setDateRevised(currentDate);
+                            complaintCode.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GComplaintCode previousRecord = existingComplaintCodeMap.get(complaintCode.getComplaintCode());
+                                complaintCode.setGComplaintCodePk(previousRecord.getGComplaintCodePk());
+                                complaintCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                complaintCode.setGComplaintCodePk(0);
+                                complaintCode.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            gComplaintCodeDAO.saveOrUpdate(complaintCode);
+                            importTracker.logSaveSuccessful(recordType, complaintCode.getComplaintCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, complaintCode.getComplaintCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        gComplaintCodeDAO.saveOrUpdate(complaintCode);
-                        importTracker.logSaveSuccessful(recordType, complaintCode.getComplaintCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, complaintCode.getComplaintCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, complaintCode.getComplaintCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, complaintCode.getComplaintCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

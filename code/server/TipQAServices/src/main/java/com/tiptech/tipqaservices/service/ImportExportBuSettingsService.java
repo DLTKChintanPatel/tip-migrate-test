@@ -546,7 +546,7 @@ public class ImportExportBuSettingsService {
                 AttachmentMigrationService.populateAttachmentGrpMapForImport(importTracker, migrationDTO);
                 importDataFromMigrationDtoToDb(migrationDTO, importTracker);
             } catch (IOException | ClassNotFoundException e) {
-                importTracker.getMigrationLoggerService().error("Cannot Extract / Read / Parse files", e);
+                importTracker.getMigrationLoggerService().exception("Cannot Extract / Read / Parse files", e);
             } finally {
                 // delete the temporary directory
                 importTracker.logComplete();

@@ -117,7 +117,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                     importRecordInBatch(importTracker, entry.getValue(), moduleType, businessUnitList);
                 } catch (Exception ex) {
                     importTracker.getMigrationLoggerService()
-                            .error("Error occurred while processing notification templates of module type " + moduleType, ex);
+                            .exception("Error occurred while processing notification templates of module type " + moduleType, ex);
                 }
             }
         }

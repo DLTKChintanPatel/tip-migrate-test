@@ -56,7 +56,7 @@ public class ChProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, chProcessReport.getChRptType());
                 }
                 for (String reportType : newReportTypes) {
-                    exportTracker.logExportFailure(recordType, reportType, null);
+                    exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", newReportTypes), ex);
@@ -75,24 +75,28 @@ public class ChProcessReportMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChProcessReportList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, ChProcessReport> existingReportMap = getExistingChProcessReportMap(resultantMigrationDTO.getChProcessReportList(), businessUnitList);
-            for (ChProcessReport chProcessReport : resultantMigrationDTO.getChProcessReportList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(chProcessReport.getChRptType()) != null, importTracker);
-                RecordAndStatus<ChProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChProcessReportMap(), chProcessReport.getChRptType(), chProcessReport);
-                if (!isNull(operationType)) {
-                    try {
-                        importChProcessReport(chProcessReport, operationType, existingReportMap);
-                        importTracker.logSaveSuccessful(recordType, chProcessReport.getChRptType(), operationType);
+            try {
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, ChProcessReport> existingReportMap = getExistingChProcessReportMap(resultantMigrationDTO.getChProcessReportList(), businessUnitList);
+                for (ChProcessReport chProcessReport : resultantMigrationDTO.getChProcessReportList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(chProcessReport.getChRptType()) != null, importTracker);
+                    RecordAndStatus<ChProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChProcessReportMap(), chProcessReport.getChRptType(), chProcessReport);
+                    if (!isNull(operationType)) {
+                        try {
+                            importChProcessReport(chProcessReport, operationType, existingReportMap);
+                            importTracker.logSaveSuccessful(recordType, chProcessReport.getChRptType(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, chProcessReport.getChRptType(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, chProcessReport.getChRptType());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, chProcessReport.getChRptType(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, chProcessReport.getChRptType());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

@@ -35,7 +35,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
     }
 
     private String getRecordDetails(MigrationAttachmentDTO record) {
-        return record.getBusinessUnit() + "," + record.getModuleType() + ", " + record.getAttachmentGrp() + ", " + record.getAtSn();
+        return record.getBusinessUnit() + "," + record.getModuleType() + ", " + record.getAttachmentGrp() + ", " + record.getAtSn() + ", " + record.getFilename();
     }
 
     public boolean exportAttachmentGrp(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
@@ -113,7 +113,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
                 getFilenameForAttachment(attachment), attachmentResponseDTO.getAttachment());
 
         resultantMigrationDTO.getAttachments().add(attachment);
-        // TODO: log export success
+        exportTracker.logExportSuccess(recordType, getRecordDetails(attachment));
     }
 
     private AttachmentRequestDTO convertAttachmentResponseToRequest(MigrationAttachmentDTO attachment) {
@@ -140,13 +140,14 @@ public class AttachmentMigrationService extends BaseMigrationService {
                 importedAttachmentGrp = importTracker.getImportedAttachmentGrpMap().get(key);
             } else if (!importTracker.getAttachmentListByAttachmentKey().containsKey(key)) {
                 importTracker.getMigrationLoggerService()
-                        .warning("Skipping attachment (" + srcBusinessUnit + "," + moduleType + ", " + attachmentGrp + " as no trace found in the imported file.");
+                        .warning("Skipping attachment (" + srcBusinessUnit + "," + moduleType + ", " + attachmentGrp + ") as no trace found in the imported file.");
                 importedAttachmentGrp = 0;
             } else {
                 List<MigrationAttachmentDTO> attachmentList = importTracker.getAttachmentListByAttachmentKey().get(key);
                 for (MigrationAttachmentDTO attachment : attachmentList) {
                     try {
                         importedAttachmentGrp = importSingleAttachment(importTracker, attachment, importedAttachmentGrp, destinationBusinessUnit);
+                        importTracker.logSaveSuccessful(recordType, getRecordDetails(attachment), ImportTracker.OPERATION_TYPE.INSERT);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, getRecordDetails(attachment), ImportTracker.OPERATION_TYPE.INSERT, ex);
                     }

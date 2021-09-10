@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.dto.migration;
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.domain.GExportImportLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,11 +13,11 @@ public class MigrationLoggerService {
 
     public static int EXPORT_IMPORT_LOG_FLUSH_LIMIT = 100;
     public static int LOG_TRACE_LIMIT = 255;
-    private List<GExportImportLog> logs = new ArrayList<>();
+    private final List<GExportImportLog> logs = new ArrayList<>();
 
-    private GExportImportLogDAO exportImportLogDAO;
-    private DateUtils dateUtils;
-    private String businessUnit;
+    private final GExportImportLogDAO exportImportLogDAO;
+    private final DateUtils dateUtils;
+    private final String businessUnit;
 
     public MigrationLoggerService(GExportImportLogDAO exportImportLogDAO, DateUtils dateUtils, String businessUnit) {
         this.exportImportLogDAO = exportImportLogDAO;
@@ -25,29 +26,30 @@ public class MigrationLoggerService {
     }
 
     public void info(String message) {
-        log("INFO: " + message);
+        log(message, EnumTypes.EXPORT_IMPORT_LOG_LEVEL.DETAIL);
     }
 
     public void warning(String message) {
-        log("WARNING: " + message);
+        log(message, EnumTypes.EXPORT_IMPORT_LOG_LEVEL.WARNING);
     }
 
-    public void error(String message, Throwable ex) {
-        log("ERROR: " + message);
+    public void exception(String message, Throwable ex) {
+        log(message, EnumTypes.EXPORT_IMPORT_LOG_LEVEL.EXCEPTION);
         if(ex != null) {
             ex.printStackTrace();
         }
     }
 
     public void debug(String message) {
-        log("DEBUG: " + message);
+        log(message, EnumTypes.EXPORT_IMPORT_LOG_LEVEL.DEBUG);
     }
 
-    public void log(String message) {
+    private void log(String message, EnumTypes.EXPORT_IMPORT_LOG_LEVEL logLevel) {
         GExportImportLog exportImportLog = new GExportImportLog();
         exportImportLog.setLogTrace(truncateTrace(message));
         exportImportLog.setBusinessUnit(businessUnit);
         exportImportLog.setLogDate(dateUtils.getCurrentUTCDate());
+        exportImportLog.setLogLevel(logLevel.getValue());
 
         pushLog(exportImportLog);
         System.out.println(message);

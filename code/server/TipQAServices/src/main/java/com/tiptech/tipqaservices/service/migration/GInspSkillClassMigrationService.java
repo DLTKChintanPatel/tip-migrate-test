@@ -51,7 +51,7 @@ public class GInspSkillClassMigrationService extends BaseMigrationService {
                     newSkillClasses.remove(skillClass.getSkillClass());
                 }
                 for (String skillClass : newSkillClasses) {
-                    exportTracker.logExportFailure(recordType, skillClass, null);
+                    exportTracker.logNotFound(recordType, skillClass);
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", newSkillClasses), ex);
@@ -63,35 +63,39 @@ public class GInspSkillClassMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getSkillClassList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GInspSkillClass> existingSkillClassMap = getExistingSkillClassMap(resultantMigrationDTO.getSkillClassList(), businessUnitList);
-            for (GInspSkillClass skillClass : resultantMigrationDTO.getSkillClassList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSkillClassMap.get(skillClass.getSkillClass()) != null, importTracker);
-                RecordAndStatus<GInspSkillClass> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getSkillClassMap(), skillClass.getSkillClass(), skillClass);
-                if (!isNull(operationType)) {
-                    try {
-                        skillClass.setDateRevised(currentDate);
-                        skillClass.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GInspSkillClass previousRecord = existingSkillClassMap.get(skillClass.getSkillClass());
-                            skillClass.setGInspSkillClassPk(previousRecord.getGInspSkillClassPk());
-                            skillClass.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            skillClass.setGInspSkillClassPk(0);
-                            skillClass.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GInspSkillClass> existingSkillClassMap = getExistingSkillClassMap(resultantMigrationDTO.getSkillClassList(), businessUnitList);
+                for (GInspSkillClass skillClass : resultantMigrationDTO.getSkillClassList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSkillClassMap.get(skillClass.getSkillClass()) != null, importTracker);
+                    RecordAndStatus<GInspSkillClass> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getSkillClassMap(), skillClass.getSkillClass(), skillClass);
+                    if (!isNull(operationType)) {
+                        try {
+                            skillClass.setDateRevised(currentDate);
+                            skillClass.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GInspSkillClass previousRecord = existingSkillClassMap.get(skillClass.getSkillClass());
+                                skillClass.setGInspSkillClassPk(previousRecord.getGInspSkillClassPk());
+                                skillClass.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                skillClass.setGInspSkillClassPk(0);
+                                skillClass.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            tmCodeMaintDAO.saveOrUpdate(skillClass);
+                            importTracker.logSaveSuccessful(recordType, skillClass.getSkillClass(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, skillClass.getSkillClass(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        tmCodeMaintDAO.saveOrUpdate(skillClass);
-                        importTracker.logSaveSuccessful(recordType, skillClass.getSkillClass(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, skillClass.getSkillClass());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, skillClass.getSkillClass(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, skillClass.getSkillClass());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

@@ -50,4 +50,8 @@ public class BaseMigrationService {
             return importTracker.getLoginIdMap().get(value) != null ? value : null;
         }
     }
+
+    protected String makeExistingRelationLabel(String singularRelationLabel) {
+        return "Existing " + singularRelationLabel + "s";
+    }
 }

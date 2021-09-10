@@ -53,7 +53,7 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, apqProcessReport.getApqRptType());
                 }
                 for (String reportType : filteredReportTypes) {
-                    exportTracker.logExportFailure(recordType, reportType, null);
+                    exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", filteredReportTypes), ex);
@@ -126,23 +126,27 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getApqProcessReportList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Map<String, ApqProcessReport> existingReportMap = getExistingApqProcessReportMap(resultantMigrationDTO.getApqProcessReportList(), businessUnitList);
-            for (ApqProcessReport apqProcessReport : resultantMigrationDTO.getApqProcessReportList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(apqProcessReport.getApqRptType()) != null, importTracker);
-                RecordAndStatus<ApqProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getApqProcessRptMap(), apqProcessReport.getApqRptType(), apqProcessReport);
-                if (!isNull(operationType)) {
-                    try {
-                        saveOrUpdateApqProcessReport(apqProcessReport, operationType, existingReportMap);
-                        importTracker.logSaveSuccessful(recordType, apqProcessReport.getApqRptType(), operationType);
+            try {
+                Map<String, ApqProcessReport> existingReportMap = getExistingApqProcessReportMap(resultantMigrationDTO.getApqProcessReportList(), businessUnitList);
+                for (ApqProcessReport apqProcessReport : resultantMigrationDTO.getApqProcessReportList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(apqProcessReport.getApqRptType()) != null, importTracker);
+                    RecordAndStatus<ApqProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getApqProcessRptMap(), apqProcessReport.getApqRptType(), apqProcessReport);
+                    if (!isNull(operationType)) {
+                        try {
+                            saveOrUpdateApqProcessReport(apqProcessReport, operationType, existingReportMap);
+                            importTracker.logSaveSuccessful(recordType, apqProcessReport.getApqRptType(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                            importTracker.logException(recordType, apqProcessReport.getApqRptType(), operationType, ex);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, apqProcessReport.getApqRptType());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                        importTracker.logException(recordType, apqProcessReport.getApqRptType(), operationType, ex);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, apqProcessReport.getApqRptType());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

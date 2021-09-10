@@ -1,9 +1,10 @@
-// LINT_TAG F8C9F4EFFB460C2E32685375921E1AF43F94874542C82614DD67D9D0C96E7866
+// LINT_TAG 1BC64A076749171197FB14087044A5628D29E0760117F14AEA6785EB9239608D
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.util.HashSet;
@@ -135,20 +136,33 @@ public class ExportTracker {
         if(!name.isEmpty()) {
             name = "(" + name + ")";
         }
-        this.migrationLoggerService.log("Started Export Parameters by " +loginId + name);
+        this.migrationLoggerService.info("Started Export Parameters by " +loginId + name);
     }
 
     public void logComplete() {
-        this.migrationLoggerService.log("Completed Export Parameters");
+        this.migrationLoggerService.info("Completed Export Parameters");
         this.migrationLoggerService.insertPendingLogsIntoDB();
     }
 
     public void logExportFailure(String recordType, String recordDetails, Exception ex) {
-        migrationLoggerService.error(recordType + " (" + recordDetails + ") cannot be exported.", ex);
+        if(!StringHelper.isNullorEmpty(recordDetails)) {
+            recordDetails = " (" + recordDetails + ")";
+        }
+        migrationLoggerService.exception(recordType + recordDetails + " cannot be exported.", ex);
+    }
+
+    public void logNotFound(String recordType, String recordDetails) {
+        if(!StringHelper.isNullorEmpty(recordDetails)) {
+            recordDetails = " (" + recordDetails + ")";
+        }
+        migrationLoggerService.warning(recordType + recordDetails + " cannot be exported because the record not found.");
     }
 
     public void logExportSuccess(String recordType, String recordDetails) {
-        migrationLoggerService.log(recordType + " (" + recordDetails + ") has been exported.");
+        if(!StringHelper.isNullorEmpty(recordDetails)) {
+            recordDetails = " (" + recordDetails + ")";
+        }
+        migrationLoggerService.info(recordType + recordDetails + " has been exported.");
     }
      
     public Set<String> getTaskCodeSet() {

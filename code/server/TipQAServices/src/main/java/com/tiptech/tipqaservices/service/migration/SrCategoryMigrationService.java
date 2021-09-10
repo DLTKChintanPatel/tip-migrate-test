@@ -164,7 +164,7 @@ public class SrCategoryMigrationService extends BaseMigrationService {
                     importSingleSrCategory(importTracker, resultantMigrationDTO, srCategoryMigrationDTO, currentDate, pkMap, typeRevMap);
                 }
             } catch (Exception ex) {
-                importTracker.getMigrationLoggerService().error("Error occurred while processing SR Categories", ex);
+                importTracker.getMigrationLoggerService().exception("Error occurred while processing SR Categories", ex);
             }
         }
     }

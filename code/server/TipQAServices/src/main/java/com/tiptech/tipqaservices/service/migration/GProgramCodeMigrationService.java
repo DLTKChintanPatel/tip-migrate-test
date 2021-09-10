@@ -51,7 +51,7 @@ public class GProgramCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, programCode.getProgramCode());
                 }
                 for (String programCode : newProgramCodes) {
-                    exportTracker.logExportFailure(recordType, programCode, null);
+                    exportTracker.logNotFound(recordType, programCode);
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", newProgramCodes), ex);
@@ -63,35 +63,39 @@ public class GProgramCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgProgramCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GProgramCode> existingProgramCode = getExistingProgramCodeMap(resultantMigrationDTO.getgProgramCodeList(), businessUnitList);
-            for (GProgramCode programCode : resultantMigrationDTO.getgProgramCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingProgramCode.get(programCode.getProgramCode()) != null, importTracker);
-                RecordAndStatus<GProgramCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getProgramCodeMap(), programCode.getProgramCode(), programCode);
-                if (!isNull(operationType)) {
-                    try {
-                        programCode.setDateRevised(currentDate);
-                        programCode.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GProgramCode previousRecord = existingProgramCode.get(programCode.getProgramCode());
-                            programCode.setGProgramCodePk(previousRecord.getGProgramCodePk());
-                            programCode.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            programCode.setGProgramCodePk(0);
-                            programCode.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GProgramCode> existingProgramCode = getExistingProgramCodeMap(resultantMigrationDTO.getgProgramCodeList(), businessUnitList);
+                for (GProgramCode programCode : resultantMigrationDTO.getgProgramCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingProgramCode.get(programCode.getProgramCode()) != null, importTracker);
+                    RecordAndStatus<GProgramCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getProgramCodeMap(), programCode.getProgramCode(), programCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            programCode.setDateRevised(currentDate);
+                            programCode.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GProgramCode previousRecord = existingProgramCode.get(programCode.getProgramCode());
+                                programCode.setGProgramCodePk(previousRecord.getGProgramCodePk());
+                                programCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                programCode.setGProgramCodePk(0);
+                                programCode.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            programDAO.saveOrUpdate(programCode);
+                            importTracker.logSaveSuccessful(recordType, programCode.getProgramCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, programCode.getProgramCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        programDAO.saveOrUpdate(programCode);
-                        importTracker.logSaveSuccessful(recordType, programCode.getProgramCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, programCode.getProgramCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, programCode.getProgramCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, programCode.getProgramCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

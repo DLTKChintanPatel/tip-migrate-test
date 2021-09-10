@@ -81,7 +81,7 @@ public class GStandardDispMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, standardDisp.getShortDesc());
                 }
                 for (String standardDisp : newShortDescs) {
-                    exportTracker.logExportFailure(recordType, standardDisp, null);
+                    exportTracker.logNotFound(recordType, standardDisp);
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", newShortDescs), ex);
@@ -93,26 +93,30 @@ public class GStandardDispMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgStandardDispList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GStandardDisp> existingStandardDisp = getExistingStandardDispMap(resultantMigrationDTO.getgStandardDispList(), businessUnitList);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GStandardDisp> existingStandardDisp = getExistingStandardDispMap(resultantMigrationDTO.getgStandardDispList(), businessUnitList);
 
-            for (GStandardDisp standardDisp : resultantMigrationDTO.getgStandardDispList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStandardDisp.get(standardDisp.getShortDesc()) != null, importTracker);
-                RecordAndStatus<GStandardDisp> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getStandardDispMap(), standardDisp.getShortDesc(), standardDisp);
-                if (!isNull(operationType)) {
-                    try {
-                        importGStandardDisp(standardDisp, currentDate, importTracker, operationType, existingStandardDisp);
-                        importTracker.logSaveSuccessful(recordType, standardDisp.getShortDesc(), operationType);
+                for (GStandardDisp standardDisp : resultantMigrationDTO.getgStandardDispList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStandardDisp.get(standardDisp.getShortDesc()) != null, importTracker);
+                    RecordAndStatus<GStandardDisp> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getStandardDispMap(), standardDisp.getShortDesc(), standardDisp);
+                    if (!isNull(operationType)) {
+                        try {
+                            importGStandardDisp(standardDisp, currentDate, importTracker, operationType, existingStandardDisp);
+                            importTracker.logSaveSuccessful(recordType, standardDisp.getShortDesc(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, standardDisp.getShortDesc(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, standardDisp.getShortDesc());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, standardDisp.getShortDesc(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, standardDisp.getShortDesc());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

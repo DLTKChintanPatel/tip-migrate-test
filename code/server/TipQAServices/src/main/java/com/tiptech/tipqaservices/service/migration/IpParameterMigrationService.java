@@ -87,9 +87,9 @@ public class IpParameterMigrationService extends BaseMigrationService {
                 mapAndExportChildData(resultantMigrationDTO, exportTracker, ipSetup, businessUnitList);
 
                 resultantMigrationDTO.setIpParameters(prepareIpSetupRequestDTO(ipSetup));
-                exportTracker.logExportSuccess(recordType, "No Record Details");
+                exportTracker.logExportSuccess(recordType, "");
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                exportTracker.logExportFailure(recordType, "", ex);
                 throw ex;
             }
         }
@@ -144,11 +144,9 @@ public class IpParameterMigrationService extends BaseMigrationService {
             IpSetupUpdateRequestDTO ipSetupDTO = resultantMigrationDTO.getIpParameters();
             try {
                 saveOrUpdateIpParameterMigrationData(ipSetupDTO, importTracker);
-                importTracker.logSaveSuccessful(recordType, "No Record Details", operationType);
+                importTracker.logSaveSuccessful(recordType, "Global", operationType);
             } catch (Exception ex) {
-                importTracker.logException(recordType, "No Record Details", operationType, ex);
-            } catch (Throwable th) {
-                importTracker.logException(recordType, "No Record Details", operationType, th);
+                importTracker.logException(recordType, "Global", operationType, ex);
             }
         }
     }
@@ -161,7 +159,7 @@ public class IpParameterMigrationService extends BaseMigrationService {
             gClassCodeMigrationService.importBatch(importTracker, resultantMigrationDTO);
             approvalGroupMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 

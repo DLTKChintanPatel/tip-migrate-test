@@ -69,10 +69,10 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
                     getAndSetAllMemoTexts(dmProcessReport);
                     resultantMigrationDTO.getDmProcessReportList().add(dmProcessReport);
                     newDmProcessReportHeaderSet.remove(dmProcessReport.getRptHeader());
-                    exportTracker.logExportSuccess(recordType, dmProcessReport.getRptHeader() + ", DM");
+                    exportTracker.logExportSuccess(recordType, dmProcessReport.getRptHeader());
                 }
                 for (String reportHeader : newDmProcessReportHeaderSet) {
-                    exportTracker.logExportFailure(recordType, reportHeader + ", DM", null);
+                    exportTracker.logNotFound(recordType, reportHeader);
                 }
 
             } catch (Exception ex) {
@@ -138,24 +138,28 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getDmProcessReportList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            Map<String, DmProcessReport> existingReportMap = getExistingDmProcessReportMap(resultantMigrationDTO.getDmProcessReportList(), businessUnitList);
-            for (DmProcessReport dmProcessReport : resultantMigrationDTO.getDmProcessReportList()) {
-                RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDmProcessReportMap(), getKey(dmProcessReport), dmProcessReport);
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(dmProcessReport.getRptHeader()) != null, importTracker);
-                if (!isNull(operationType)) {
-                    try {
-                        saveOrUpdateDmProcessReport(dmProcessReport, currentDate, operationType, existingReportMap);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, DmProcessReport> existingReportMap = getExistingDmProcessReportMap(resultantMigrationDTO.getDmProcessReportList(), businessUnitList);
+                for (DmProcessReport dmProcessReport : resultantMigrationDTO.getDmProcessReportList()) {
+                    RecordAndStatus recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDmProcessReportMap(), getKey(dmProcessReport), dmProcessReport);
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(dmProcessReport.getRptHeader()) != null, importTracker);
+                    if (!isNull(operationType)) {
+                        try {
+                            saveOrUpdateDmProcessReport(dmProcessReport, currentDate, operationType, existingReportMap);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                            importTracker.logSaveSuccessful(recordType, dmProcessReport.getRptHeader(), operationType);
+                        } catch (Exception ex) {
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                            importTracker.logException(recordType, dmProcessReport.getRptHeader(), operationType, ex);
+                        }
+                    } else {
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                        importTracker.logSaveSuccessful(recordType, dmProcessReport.getRptHeader(), operationType);
-                    } catch (Exception ex) {
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                        importTracker.logException(recordType, dmProcessReport.getRptHeader(), operationType, ex);
+                        importTracker.logDuplicate(recordType, dmProcessReport.getRptHeader());
                     }
-                } else {
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    importTracker.logDuplicate(recordType, dmProcessReport.getRptHeader());
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

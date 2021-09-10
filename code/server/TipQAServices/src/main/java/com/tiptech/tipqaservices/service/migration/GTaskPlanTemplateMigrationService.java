@@ -73,7 +73,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, upper.getTemplateName() + ", " + moduleType);
                 }
                 for (String templateName : filteredTemplateNames) {
-                    exportTracker.logExportFailure(recordType, templateName + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, templateName + ", " + moduleType);
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredTemplateNames), ex);
@@ -108,7 +108,13 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             GTaskPlanTemplateUpper previousRecord = existingTaskPlanTempUpperMap.get(upper.getTemplateName());
             // Delete Lower data if overwriting
-            gTaskPlanTemplateDAO.deleteLowerTemplateDataByULSN(previousRecord.getTemplateULSN(), previousRecord.getBusinessUnit());
+            try {
+                gTaskPlanTemplateDAO.deleteLowerTemplateDataByULSN(previousRecord.getTemplateULSN(), previousRecord.getBusinessUnit());
+                importTracker.logSaveSuccessful(makeExistingRelationLabel("Lower Template"), null, ImportTracker.OPERATION_TYPE.DELETE, true);
+            } catch (Exception ex) {
+                importTracker.logException(makeExistingRelationLabel("Lower Template"), null, ImportTracker.OPERATION_TYPE.DELETE, ex);
+                throw ex; // intentional; the save is transactional so if we cannot delete then save will act weirdly
+            }
             upper.setTemplateULSN(previousRecord.getTemplateULSN());
             upper.setBusinessUnit(previousRecord.getBusinessUnit());
         } else {
@@ -146,28 +152,32 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgTaskPlanTemplateUpperList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            Map<String, GTaskPlanTemplateUpper> existingTaskPlanTempUpperMap = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getgTaskPlanTemplateUpperList(), businessUnitList);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GTaskPlanTemplateUpper> existingTaskPlanTempUpperMap = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getgTaskPlanTemplateUpperList(), businessUnitList);
 
-            // Import Child Entity
-            gTaskCodeMigrationService.importBatch(importTracker, resultantMigrationDTO, businessUnitList);
+                // Import Child Entity
+                gTaskCodeMigrationService.importBatch(importTracker, resultantMigrationDTO, businessUnitList);
 
-            for (GTaskPlanTemplateUpper upper : resultantMigrationDTO.getgTaskPlanTemplateUpperList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskPlanTempUpperMap.get(upper.getTemplateName()) != null, importTracker);
-                RecordAndStatus<GTaskPlanTemplateUpper> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskPlanTempMap(), upper.getTemplateName(), upper);
-                if (!isNull(operationType)) {
-                    try {
-                        saveOrUpdateTaskPlanTemplate(importTracker, operationType, upper, existingTaskPlanTempUpperMap, currentDate);
-                        importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
+                for (GTaskPlanTemplateUpper upper : resultantMigrationDTO.getgTaskPlanTemplateUpperList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskPlanTempUpperMap.get(upper.getTemplateName()) != null, importTracker);
+                    RecordAndStatus<GTaskPlanTemplateUpper> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskPlanTempMap(), upper.getTemplateName(), upper);
+                    if (!isNull(operationType)) {
+                        try {
+                            saveOrUpdateTaskPlanTemplate(importTracker, operationType, upper, existingTaskPlanTempUpperMap, currentDate);
+                            importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                            importTracker.logException(recordType, upper.getTemplateName(), operationType, ex);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, upper.getTemplateName());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                        importTracker.logException(recordType, upper.getTemplateName(), operationType, ex);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, upper.getTemplateName());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

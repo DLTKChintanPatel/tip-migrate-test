@@ -130,6 +130,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
                             screensForUILayout, typeObj.getBusinessUnit(), businessUnitList);
 
                     resultantMigrationDTO.getIpTypeList().add(typeMigrationDTO);
+                    exportTracker.logExportSuccess(recordType, getRecordDetails(dbTypeObj));
                 }
                 gOperationStatusMigrationService.exportBatch(resultantMigrationDTO, exportTracker, operationStatusSet, businessUnitList);
 
@@ -169,7 +170,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
                 importRecordInBatch(tracker, migrationDTO, recordList);
             } catch (Exception ex) {
                 tracker.getMigrationLoggerService()
-                        .error("Error occurred while processing IP types", ex);
+                        .exception("Error occurred while processing IP types", ex);
             }
         }
     }

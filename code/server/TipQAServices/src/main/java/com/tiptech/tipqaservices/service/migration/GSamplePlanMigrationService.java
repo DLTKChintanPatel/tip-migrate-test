@@ -95,7 +95,7 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType + "(" + moduleType + ")", samplePlans.getPlanCode());
                 }
                 for (String samplePlan : samplePlanList) {
-                    exportTracker.logExportFailure(recordType, samplePlan + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, samplePlan + ", " + moduleType);
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", samplePlanList), ex);
@@ -118,26 +118,30 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgSamplePlanList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GSamplePlans> existingSamplePlans = getExistingSamplePlans(resultantMigrationDTO.getgSamplePlanList(), businessUnitList);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GSamplePlans> existingSamplePlans = getExistingSamplePlans(resultantMigrationDTO.getgSamplePlanList(), businessUnitList);
 
-            for (GSamplePlanMigrationDTO samplePlans : resultantMigrationDTO.getgSamplePlanList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSamplePlans.get(samplePlans.getgSamplePlans().getPlanCode()) != null, importTracker);
-                RecordAndStatus<GSamplePlanMigrationDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgSamplePlanMap(), getKey(samplePlans), samplePlans);
-                if (!isNull(operationType)) {
-                    try {
-                        importSamplePlans(samplePlans, currentDate, existingSamplePlans, operationType);
-                        importTracker.logSaveSuccessful(recordType, getKey(samplePlans), operationType);
+                for (GSamplePlanMigrationDTO samplePlans : resultantMigrationDTO.getgSamplePlanList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSamplePlans.get(samplePlans.getgSamplePlans().getPlanCode()) != null, importTracker);
+                    RecordAndStatus<GSamplePlanMigrationDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgSamplePlanMap(), getKey(samplePlans), samplePlans);
+                    if (!isNull(operationType)) {
+                        try {
+                            importSamplePlans(samplePlans, currentDate, existingSamplePlans, operationType, importTracker);
+                            importTracker.logSaveSuccessful(recordType, getKey(samplePlans), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, getKey(samplePlans), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, getKey(samplePlans));
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, getKey(samplePlans), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, getKey(samplePlans));
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -154,13 +158,19 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
         return existingPlans;
     }
 
-    private void importSamplePlans(GSamplePlanMigrationDTO dto, Date currentDate, Map<String, GSamplePlans> existingSamplePlans, ImportTracker.OPERATION_TYPE operationType) {
+    private void importSamplePlans(GSamplePlanMigrationDTO dto, Date currentDate, Map<String, GSamplePlans> existingSamplePlans, ImportTracker.OPERATION_TYPE operationType, ImportTracker importTracker) {
         GSamplePlans samplePlans = dto.getgSamplePlans();
+        String relationLabel = "Sample Plan to AQL Sample Relation";
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             GSamplePlans previousRecord = existingSamplePlans.get(samplePlans.getPlanCode());
             samplePlans.setGSamplePlansPk(previousRecord.getGSamplePlansPk());
             samplePlans.setBusinessUnit(previousRecord.getBusinessUnit());
-            gAqlSampleDAO.deleteGAqlSamplByPlanCode(previousRecord.getPlanCode(), previousRecord.getBusinessUnit());
+            try {
+                gAqlSampleDAO.deleteGAqlSamplByPlanCode(previousRecord.getPlanCode(), previousRecord.getBusinessUnit());
+                importTracker.logSaveSuccessful(makeExistingRelationLabel(relationLabel), null, ImportTracker.OPERATION_TYPE.DELETE, true);
+            } catch (Exception ex) {
+                importTracker.logException(makeExistingRelationLabel(relationLabel), null, ImportTracker.OPERATION_TYPE.DELETE, ex);
+            }
         } else {
             samplePlans.setGSamplePlansPk(0);
             samplePlans.setBusinessUnit(userInfo.getBusinessUnit());
@@ -175,16 +185,22 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
 
         if (!isNull(dto.getgAqlSampleMigrationDTOList())) {
             for (GAqlSampleMigrationDTO aqlDto : dto.getgAqlSampleMigrationDTOList()) {
-                GAqlSample gAqlSample = aqlDto.getgAqlSample();
-                gAqlSample.setgAqlSamplePk(0);
-                gAqlSample.setBusinessUnit(samplePlans.getBusinessUnit());
-                gAqlSampleDAO.saveOrUpdate(gAqlSample);
-                GAqlSampleExt aqlExt = isNull(aqlDto.getgAqlSampleExt()) ? new GAqlSampleExt() : aqlDto.getgAqlSampleExt();
-                aqlExt.setgAqlSamplePk(0);
-                aqlExt.setDateRevised(currentDate);
-                aqlExt.setRevisedBy(userInfo.getLoginId());
-                aqlExt.setBusinessUnit(samplePlans.getBusinessUnit());
-                gAqlSampleDAO.saveOrUpdate(aqlExt);
+                String details = "AQL: " + aqlDto.getgAqlSample().getAql() + ", Sample Code: " + aqlDto.getgAqlSample().getSampleCode();
+                try {
+                    GAqlSample gAqlSample = aqlDto.getgAqlSample();
+                    gAqlSample.setgAqlSamplePk(0);
+                    gAqlSample.setBusinessUnit(samplePlans.getBusinessUnit());
+                    gAqlSampleDAO.saveOrUpdate(gAqlSample);
+                    GAqlSampleExt aqlExt = isNull(aqlDto.getgAqlSampleExt()) ? new GAqlSampleExt() : aqlDto.getgAqlSampleExt();
+                    aqlExt.setgAqlSamplePk(0);
+                    aqlExt.setDateRevised(currentDate);
+                    aqlExt.setRevisedBy(userInfo.getLoginId());
+                    aqlExt.setBusinessUnit(samplePlans.getBusinessUnit());
+                    gAqlSampleDAO.saveOrUpdate(aqlExt);
+                    importTracker.logSaveSuccessful(relationLabel, details, ImportTracker.OPERATION_TYPE.INSERT);
+                } catch (Exception ex) {
+                    importTracker.logException(relationLabel, details, ImportTracker.OPERATION_TYPE.INSERT, ex);
+                }
             }
         }
     }

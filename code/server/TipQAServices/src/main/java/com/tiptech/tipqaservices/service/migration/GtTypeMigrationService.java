@@ -129,7 +129,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
                     customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, typeMigrationDTO,
                             typeObj.getGtype(), typeObj.getGtTypePk(), typeObj.getTypeRev(),1, moduleName,
                             screensForUILayout, typeObj.getBusinessUnit(), businessUnitList);
-
+                    exportTracker.logExportSuccess(recordType, getRecordDetails(typeObj));
                     resultantMigrationDTO.getGtTypeList().add(typeMigrationDTO);
                 }
                 notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, moduleName, businessUnitList);
@@ -174,7 +174,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
                 importRecordInBatch(tracker, migrationDTO, recordList);
             } catch (Exception ex) {
                 tracker.getMigrationLoggerService()
-                        .error("Error occurred while processing GT types", ex);
+                        .exception("Error occurred while processing GT types", ex);
             }
         }
     }
@@ -196,7 +196,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
             notificationTemplateMigrationService.importAllNotificationTemplates(migrationDTO, importTracker, importTracker.getConfiguration().getBusinessUnitList());
             gtToolFamilyMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 
@@ -229,10 +229,11 @@ public class GtTypeMigrationService extends BaseMigrationService {
                         typeMigrationDTO.getgUiRecordsToElementsList(),
                         typeMigrationDTO.getgUiLayoutList(),
                         importTracker);
+                importTracker.logSaveSuccessful(recordType, getRecordDetails(typeObj), operationType);
             }
         } catch (Throwable ex) {
             recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-            ex.printStackTrace();
+            importTracker.logException(recordType, getRecordDetails(typeObj), operationType, ex);
         }
     }
 
@@ -277,7 +278,6 @@ public class GtTypeMigrationService extends BaseMigrationService {
         typeObj.setCertReportMtsn(saveMemoHtml(businessUnit, typeMigrationDTO.getCertReportMtsnText()));
         typeObj.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, typeObj.getAttachmentGrp(), moduleName, srcBusinessUnit, typeObj.getBusinessUnit()));
         gtTypeDOA.saveOrUpdateGtType(typeObj, typeObj.getGtTypePk() == 0);
-        importTracker.logSaveSuccessful(recordType, getRecordDetails(typeObj), operationType);
     }
 
     private String validateNotificationTemplate(String template, ImportTracker tracker) {

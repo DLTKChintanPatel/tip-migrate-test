@@ -295,7 +295,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
                     importSingleType(importTracker, resultantMigrationDTO, ncTypeMigrationDTO, currentDate, existingNcTypeMap, maxRevMap);
                 }
             } catch (Exception ex) {
-                importTracker.getMigrationLoggerService().error("Error occurred while processing NC types", ex);
+                importTracker.getMigrationLoggerService().exception("Error occurred while processing NC types", ex);
             }
         }
     }
