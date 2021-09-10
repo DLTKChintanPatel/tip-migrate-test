@@ -6,7 +6,6 @@
       issue: TWJ-4668
        desc: Fix unique index for RSK_TYPE_CA_TYPE_REL.
 */
-set serveroutput on;
 
 DECLARE 
   filename varchar(10);
