@@ -288,17 +288,17 @@
             </column>
         </property>
         <property name="changePriority" type="string">
-            <column name="CHANGE_PRIORITY" length="3">
+            <column name="CHANGE_PRIORITY" length="20">
                 <comment>Record associated change priority</comment>
             </column>
         </property>
         <property name="changeClassification" type="string">
-            <column name="CHANGE_CLASSIFICATION" length="3">
+            <column name="CHANGE_CLASSIFICATION" length="20">
                 <comment>Record associated change classification</comment>
             </column>
         </property>
         <property name="changeDisposition" type="string">
-            <column name="CHANGE_DISPOSITION" length="3">
+            <column name="CHANGE_DISPOSITION" length="20">
                 <comment>Record change disposition</comment>
             </column>
         </property>

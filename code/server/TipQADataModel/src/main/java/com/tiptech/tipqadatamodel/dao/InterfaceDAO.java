@@ -112,7 +112,8 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
-        sql.append("P.TIME_ZONE_ID ");
+        sql.append("P.TIME_ZONE_ID, ");
+        sql.append("P.NOTIFI_TEMPLT ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.PROFILE_NAME = :profileName");
@@ -140,7 +141,8 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
-        sql.append("P.TIME_ZONE_ID ");
+        sql.append("P.TIME_ZONE_ID, ");
+        sql.append("P.NOTIFI_TEMPLT ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -181,7 +183,8 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
-        sql.append("P.TIME_ZONE_ID ");
+        sql.append("P.TIME_ZONE_ID, ");
+        sql.append("P.NOTIFI_TEMPLT ");
         sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
         sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
         sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -224,7 +227,8 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
-        sql.append("P.TIME_ZONE_ID ");
+        sql.append("P.TIME_ZONE_ID, ");
+        sql.append("P.NOTIFI_TEMPLT ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
@@ -286,7 +290,8 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
-        sql.append("P.TIME_ZONE_ID ");
+        sql.append("P.TIME_ZONE_ID, ");
+        sql.append("P.NOTIFI_TEMPLT ");
         sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
         sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
         sql.append("  and P.MRP_TYPE = :mrpType");
@@ -325,7 +330,8 @@ public class InterfaceDAO {
         sql.append("P.REVISED_BY, ");
         sql.append("P.DATE_REVISED, ");
         sql.append("P.ERP_PROPERTIES, ");
-        sql.append("P.TIME_ZONE_ID ");
+        sql.append("P.TIME_ZONE_ID, ");
+        sql.append("P.NOTIFI_TEMPLT ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
 		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
 		sql.append("  and P.MRP_TYPE IN (:mrpTypes)");

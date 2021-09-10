@@ -55,6 +55,7 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
         }
 
         super.setTimeZoneId((String) queryResult[11]);
+        super.setNotifiTemplt((String) queryResult[12]);
     }
     
     

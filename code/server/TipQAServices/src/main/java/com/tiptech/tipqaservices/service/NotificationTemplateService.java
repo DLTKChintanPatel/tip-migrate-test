@@ -1,4 +1,4 @@
-// LINT_TAG 4CB84D01C36BBEF3C296102EA0AF3854F3A0A1F05C947984ECE623628B6F8B41
+// LINT_TAG 9360EC8CEC7D2799F46E7A81518B2C5F71409DBBC7B5DF874E56158864B08180
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1020,7 +1020,8 @@ public class NotificationTemplateService {
     private String generateKeyForFields(String field) {
         return generateKeyForFields(false, field);
     }
-    private String generateKeyForFields(boolean forSubject, String field) {
+
+    static public String generateKeyForFields(boolean forSubject, String field) {
         String prefix = forSubject ? "<" : "&lt;";
         String suffix = forSubject ? ">" : "&gt;";
         return prefix + field + suffix; // <field>

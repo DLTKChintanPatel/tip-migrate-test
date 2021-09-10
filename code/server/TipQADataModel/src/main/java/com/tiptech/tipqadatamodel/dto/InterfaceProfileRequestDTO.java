@@ -24,6 +24,7 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
     private boolean isCreating;
     private String erpPropertiesString;
     private String timeZoneId;
+    private String notifiTemplt;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -119,5 +120,13 @@ public class InterfaceProfileRequestDTO extends BaseDTO {
 
     public void setTimeZoneId(String timeZoneId) {
         this.timeZoneId = timeZoneId;
+    }
+    
+    public String getNotifiTemplt() {
+        return notifiTemplt;
+    }
+
+    public void setNotifiTemplt(String notifiTemplt) {
+        this.notifiTemplt = notifiTemplt;
     }
 }
