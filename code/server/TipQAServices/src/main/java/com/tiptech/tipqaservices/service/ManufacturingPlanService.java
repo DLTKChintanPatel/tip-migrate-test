@@ -1,4 +1,4 @@
-// LINT_TAG DA53A860BF7EE6D66DA0083D2FF285FA71F594226DFF80A81DEA4BBAACC99AB8
+// LINT_TAG E9588FAC07EB06A7FDE8E47ACBD42E594852EDBCB86F1D36DC16D1F803451539
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1731,7 +1731,8 @@ public class ManufacturingPlanService {
         ManufacturingPlanListResponseDTO response = new ManufacturingPlanListResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
-        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(), req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(), req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList));
+        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(),
+                req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(), req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus()));
         return response;
     }
     
