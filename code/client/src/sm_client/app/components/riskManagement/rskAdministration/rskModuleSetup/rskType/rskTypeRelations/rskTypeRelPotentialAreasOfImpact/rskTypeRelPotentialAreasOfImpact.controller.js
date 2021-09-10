@@ -1,4 +1,4 @@
-// LINT_TAG 9FFD525433A1A3469A0F77049073BF282C4CB449586FAE48703D1AD8674D2824
+// LINT_TAG BD31467C05514D4767FC37BAA40D3BBA9F5B024AD029B35A125C92F8A23766D
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
@@ -10,11 +10,11 @@ import {
     gridDoubleClick
 } from '../../../../../../grid/grid.controller';
 
-import { openPotenialAreasOfImpactFindForm } from '../../../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
+import { openPotentialAreasOfImpactFindForm } from '../../../../../../common/potentialAreasOfImpactFindForm/potentialAreasOfImpactFindForm.controller';
 
-class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
+class RskTypeRelPotentialAreasOfImpactController extends RskTypeController {
     constructor(rskTypeRelPotentialAreasOfImpactService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelPotenialAreasOfImpact", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
+        super("rskTypeRelPotentialAreasOfImpact", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -31,7 +31,7 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.RSK_TYPE_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME;
+        this.gridContainerGenericName = this.enums.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME;
         if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -44,49 +44,45 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
     }
 
     loadGridData() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        let promise = this.rskTypeRelPotentialAreasOfImpactService.getPotentialAreasOfImpactList(params).then(data => {
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.rskTypeAreaOfImpactData = data.potentialAreasOfImpactList.map(item => item.potAreaOfImpactName);
+                this.gridConfig = this.getGridConfig();
+            }
+        });
+        promise.then(() => {
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+                let params = {
+                    "type":         this.domain.currentSelectedRecord.type,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                };
 
-        if (this.rskTypeAreaOfImpactData.length < 1) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.rskTypeRelPotentialAreasOfImpactService.getRskTypePotentialAreasOfImpactList(params).then(data => {
-                if (data.message) {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.rskTypeAreaOfImpactDataMap = data.rskTypePotAreaOfImpactRelList.reduce((acc, item) => Object.assign(acc, { [item.type]: item }), {});
-                    this.rskTypeAreaOfImpactData = data.rskTypePotAreaOfImpactRelList.map(item => item.type);
-                    this.gridConfig = this.getGridConfig();
-                }
-            });
-        } else {
-            this.gridConfig = this.getGridConfig();
-        }
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
-            let params = {
-                "type":         this.domain.currentSelectedRecord.type,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
-            };
-
-            this.rskTypeRelPotentialAreasOfImpactService.getRskTypePotentialAreasOfImpactList(params).then(data => {
-                if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.rskTypePotentialAreasOfImpactRelList != null) {
-                        this.gridData = data.rskTypePotentialAreasOfImpactRelList;
+                this.rskTypeRelPotentialAreasOfImpactService.getRskTypePotentialAreasOfImpactList(params).then(data => {
+                    if (data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.gridData = [];
+                        if (data.rskTypePotAreaOfImpactRelList != null) {
+                            this.gridData = data.rskTypePotAreaOfImpactRelList;
+                        } else {
+                            this.gridData = [];
+                        }
                     }
-                }
-            });
-        }
+                });
+            }
+        });
     }
 
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.rskTypeRelPotentialAreasOfImpactService.getGridColumns(this.vari[0]);
+        gridConfig.columns = self.rskTypeRelPotentialAreasOfImpactService.getGridColumns(this.vari[0], this.rskTypeAreaOfImpactData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -134,10 +130,10 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
         gridConfig.onCellClick = (e) => {
             if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("causeCode", "allowEditing", false);
+                e.component.columnOption("potentialAreasOfImpactName", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("causeCode", "allowEditing", true);
+                e.component.columnOption("potentialAreasOfImpactName", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
@@ -173,7 +169,7 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
                             container.append(`${""} `);
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridPotenialAreasOfImpactFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridPotentialAreasOfImpactFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -192,7 +188,7 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridPotenialAreasOfImpactFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridPotentialAreasOfImpactFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
@@ -209,14 +205,6 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-
-            // if (e.dataField == "causeCode") {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         e.row.data.causeCode = args.value;
-            //         self.domain.relationDataEdited = true;
-            //     };
-            // }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridContainerGenericName);
@@ -227,46 +215,47 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
         return gridConfig;
     }
 
-    openGridPotenialAreasOfImpactFindForm(index) {
+    openGridPotentialAreasOfImpactFindForm(index) {
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            angular.element('#causeCodeQuery').modal('show');
-            openPotenialAreasOfImpactFindForm(this, 'CA', this.selectMultipleRelation);
+            angular.element('#potentialAreasOfImpactQuery').modal('show');
+            openPotentialAreasOfImpactFindForm(this, 'RSK', this.selectMultipleRelation);
         }
     }
 
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
-        angular.element('#causeCodeQuery').modal('show');
-        openPotenialAreasOfImpactFindForm(this, 'CA', this.selectMultipleRelation);
+        angular.element('#potentialAreasOfImpactQuery').modal('show');
+        openPotentialAreasOfImpactFindForm(this, 'RSK', this.selectMultipleRelation);
     }
 
-    causeCodeFindFormGridMutipleClickOK(selectedRows) {
+    potentialAreasOfImpactFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows.length > 0) {
-            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.causeCode == item.causeCode));
+            let exist = selectedRows.some(item => this.gridData.some(item2 => item2.potAreaOfImpactName == item.potAreaOfImpactName));
             if (exist) {
-                let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_CAUSE_CD_REL;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_RSK_TYPE_TO_POTENTIAL_AREA_OF_IMPACT_REL'), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let self = this;
-                selectedRows.forEach(function(element) {
-                    if (element.causeCode) {
+                selectedRows.forEach(element => {
+                    if (element.potAreaOfImpactName) {
                         let params = {
-                            "rskTypeCauseCdRelRecord": {
-                                "rskType":           self.domain.currentSelectedRecord.type,
-                                "causeCode":        element.causeCode,
-                                "origBusinessUnit": element.businessUnit,
-                                "businessUnit":     self.userData.businessUnit
-                            },
-                            "isNew": true
+                            "rskTypePotAreaOfImpactRelRecord": {
+                                "rskType":                    this.domain.currentSelectedRecord.type,
+                                "potentialAreasOfImpactName": element.potAreaOfImpactName,
+                                "businessUnit":               this.userData.businessUnit
+                            }
                         };
 
-                        self.rskTypeRelPotentialAreasOfImpactService.updateSaveRskTypeCauseCdRelRecord(params).then(data => {
+                        this.rskTypeRelPotentialAreasOfImpactService.updateSaveRskTypePotAreaOfImpactRecord(params).then(data => {
                             if (data.message) {
-                                let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                self.gridData.push(data.rskTypeCauseCdRelRecord);
+                                if (this.isCreatingNewRelation) {
+                                    angular.merge(this.selectedRelation, params.rskTypePotAreaOfImpactRelRecord);
+                                    this.isCreatingNewRelation = false;
+                                    this.domain.relationDataEdited = false;
+                                } else {
+                                    this.gridData.push(params.rskTypePotAreaOfImpactRelRecord);
+                                }
                             }
                         });
                     }
@@ -288,18 +277,16 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "rskType":           this.domain.currentSelectedRecord.type,
-            "causeCode":        null,
-            "causeLongDesc":    null,
-            "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit
+            "rskType":                    this.domain.currentSelectedRecord.type,
+            "potentialAreasOfImpactName": null,
+            "businessUnit":               this.userData.businessUnit
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-        this.openGridPotenialAreasOfImpactFindForm(this.selectedRelationIndex);
+        this.openGridPotentialAreasOfImpactFindForm(this.selectedRelationIndex);
     }
 
     cancelRelationChanges() {
@@ -321,12 +308,11 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
 
     saveRelationChanges() {
         let params = {
-            "rskTypeCauseCdRelRecord": this.selectedRelation,
-            "isNew":                   this.isCreatingNewRelation
+            "rskTypePotAreaOfImpactRelRecord": this.selectedRelation
         };
 
         //   if (params.rskTypePotentialAreasOfImpactRelList.) {
-        this.rskTypeRelPotentialAreasOfImpactService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(data => {
+        this.rskTypeRelPotentialAreasOfImpactService.updateSaveRskTypePotAreaOfImpactRecord(params).then(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -356,15 +342,12 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
 
     deleteRelation() {
         let params = {
-            "rskType":       this.selectedRelation.rskType,
-            "causeCode":    this.selectedRelation.causeCode,
-            "businessUnit": this.selectedRelation.businessUnit
+            "rskTypePotAreaOfImpactRelRecord": this.selectedRelation
         };
 
-        this.rskTypeRelPotentialAreasOfImpactService.deleteRskTypeCauseCdRelRecord(params).then(data => {
+        this.rskTypeRelPotentialAreasOfImpactService.deleteRskTypePotAreaOfImpactRecord(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
@@ -392,4 +375,4 @@ class RskTypeRelPotenialAreasOfImpactController extends RskTypeController {
     }
 }
 
-export default RskTypeRelPotenialAreasOfImpactController;
+export default RskTypeRelPotentialAreasOfImpactController;

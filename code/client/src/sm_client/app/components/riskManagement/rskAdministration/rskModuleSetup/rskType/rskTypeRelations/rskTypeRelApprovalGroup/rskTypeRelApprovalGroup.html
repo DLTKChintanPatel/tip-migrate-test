@@ -5,23 +5,24 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.relationDataEdited == true || vm.relationIsScreenReadOnly"
-                    ng-click="vm.addRelation()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.relationDataEdited == true || vm.relationIsScreenReadOnly" ng-click="vm.addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.disableDeleteButton"
-                    ng-click="vm.openDeleteRelationConfirmation()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.isDeleteDisabled()" ng-click="vm.openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.relationDataEdited == false || vm.relationIsScreenReadOnly"
-                    ng-click="vm.saveRelationChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.relationDataEdited == false || vm.relationIsScreenReadOnly" ng-click="vm.saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.relationDataEdited == false || vm.relationIsScreenReadOnly"
-                    ng-mousedown="vm.cancelRelationChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.relationDataEdited == false || vm.relationIsScreenReadOnly" ng-click="vm.cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
+        </div>
+    </div>
+    <div class="row equal-margin">
+        <div class="col-sm-12">
+            <label>{{vm.vari[0].CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY}}</label>
         </div>
     </div>
     <div class="row">
@@ -42,5 +43,5 @@
     </div>
 </div>
 
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+<tiplocationfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.locationFindForm" pagescope="vm"></tiplocationfindform>
+<tipreassigneefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.reassigneeFindForm" pagescope="vm"></tipreassigneefindform>
