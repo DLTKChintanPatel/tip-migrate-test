@@ -1,4 +1,4 @@
-// LINT_TAG F2236B58EC9D909A68052861609CD065C2A3A3BD42C213E1949DD986851AE1DC
+// LINT_TAG FF307F9BF69C88F663239D7A8EB1893254CFA82F36CC54ED302CC76BE9AF8C32
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -648,12 +648,11 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     }
 
     openNotificationTemplateFindForm(profileName) {
-        for (let i = 0; i < this.interfaceProfiles.length; i++) {
-            if (this.interfaceProfiles[i].profileName === profileName) {
-                this.interfaceProfileEdited = this.interfaceProfiles[i];
-                break;
+        this.interfaceProfileEdited = this.interfaceProfiles.find(item => {
+            if (item.profileName == profileName) {
+                return item;
             }
-        }
+        });
         openNotificationTemplateFindForm(this, "INTERFACE");
     }
 
