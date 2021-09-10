@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 
+       date: 09/10/2021
    versions: 10.0.0.16
       issue: TWJ-2291
        desc: New Table CM_TYPE_HIST

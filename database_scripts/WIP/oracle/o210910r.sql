@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/03/2021
+       date: 09/10/2021
    versions: 10.0.0.16
       issue: TWJ-5829
        desc: Add column APPLIES_TO_CM to the G_TASK_CODE and G_TASK_PLAN_TEMPLATE_UPPER

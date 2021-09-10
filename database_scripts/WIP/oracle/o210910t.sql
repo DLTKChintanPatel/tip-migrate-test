@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date:08/26/2021
+       date: 09/10/2021
    versions: 10.0.0.16
       issue: TWJ-5858
        desc: New Table CM_CHANGE_CLASSIFICATION
