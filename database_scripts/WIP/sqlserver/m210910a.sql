@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/xx/2021
+       date: 09/10/2021
    versions: 10.0.0.16
       issue: TWJ-5634
        desc: 1) Added new column 'NOTIFI_TEMPLT' in 'G_INTERFACE_PROFILE' table.
@@ -13,7 +13,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm2109xxx'
+select @filename = 'm210910a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
