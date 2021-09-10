@@ -1,4 +1,4 @@
-// LINT_TAG 3F8864553E6D234A277B6F7A8FF14DB71A9420FEAA0758F22F96A1C6CB5B0481
+// LINT_TAG FF15C32757A49FD7F9EB250F511D1D4F2C60201E96D2C5EEBBFEF4B5B9823C22
 'use strict';
 import $log from 'hlog';
 
@@ -7,10 +7,14 @@ class transactionLogListService {
         this.dataService = dataService;
     }
 
+    getLoginIdList(params) {
+        return this.dataService.getLoginIdList(params).then(result => result.data);
+    }
+
     static factory (dataService) {
         return new transactionLogListService(dataService);
     }
 }
 
-transactionLogListService.factory.$inject = ['dataService'];
+transactionLogListService.factory.$inject = [ 'dataService' ];
 export default transactionLogListService;
