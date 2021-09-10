@@ -1,11 +1,11 @@
-// LINT_TAG 91610B3D191697F934BCC0D3E273AFCBABBBB43ACBD22500D3B6CE46EE11D215
+// LINT_TAG 1234C06576D839838AACC8552EED9B322BFDB61E485A68D783832873308F8649
 package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -16,8 +16,8 @@ public class RskSubscriptionRelation  extends DomainBase {
      private long rsksn;
      private String loginid;
      private String businessUnit;
-     @JsonSerialize(using= JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String subscriptionIdent;
