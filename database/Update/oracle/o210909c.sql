@@ -8,22 +8,27 @@
        desc: Adding Default RSK templates in G_NOTIFICATION_TEMPLATE table.
 */
 
-DECLARE @filename varchar(10)
-DECLARE @res int
-select @filename = 'm210909e'
+set define off;
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
-if @res = 1
-Begin
-  PRINT 'skipped ' + @filename 
-  RETURN
-End
-Else
-Begin
-	PRINT 'execute ' + @filename
-	-- ----------------------------------------------------------------------
-	--			Put all SQL statements here
-	-- ----------------------------------------------------------------------
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
+BEGIN
+  filename := 'o210909c';
+  res := update_begin_step(filename, '10.0.0.16');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
 
         INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT 'Default Warn User Template', BUSINESS_UNIT, 'RSK', 'TIPQA Alert - RSK Escalation - Warn User', 'SMTP_USERNAME', '<p><span style="font-size: 12px;">Risk Management RSK Document &lt;RSK Number&gt; at Status &lt;RSK Status&gt; in Business Unit &lt;Business Unit&gt; assigned to &lt;RSK Who Resp&gt; (&lt;RSK Who Resp Details&gt;) on &lt;DATE_MODIFIED&gt; by &lt;Who Modified&gt; ( &lt;Who Modified Details&gt; ) on &lt;Date Modified&gt; with action that is coming due.</span></p><p><br></p><p><span style="font-size: 12px;">Summary: &lt;RSK Summary&gt;</span></p><p><span style="font-size: 12px;">Date Action Due &lt;Date Due&gt;</span></p><p><br></p><p><span style="font-size: 12px;">&lt;Record Link&gt;</span></p>' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A' AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = 'Default Warn User Template' and MODULE_TYPE = 'RSK');
 
@@ -33,9 +38,14 @@ Begin
 
         INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT 'Default Reassignment Template', BUSINESS_UNIT, 'RSK', 'TIPQA Alert - RSK Assignment', 'SMTP_USERNAME', '<p><span style="font-size: 12px;">Risk Management RSK Document &lt;RSK Number&gt; at Status &lt;RSK Status&gt; in Business Unit </span>&lt;Business Unit&gt;<span style="font-size: 12px;"> was assigned to </span>&lt;RSK Who Resp&gt; (&lt;RSK Who Resp Details&gt;) <span style="font-size: 12px;"> on </span>&lt;Date Modified&gt; by &lt;Who Modified&gt; ( &lt;Who Modified Details&gt; ) on &lt;Date Modified&gt;.</p><p><br></p><p><span style="font-size: 12px;">Summary: &lt;RSK Summary&gt;</span></p><p><br></p><p><span style="font-size: 12px;">&lt;Record Link&gt;</span></p>' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A' AND BUSINESS_UNIT NOT IN (SELECT BUSINESS_UNIT FROM G_NOTIFICATION_TEMPLATE WHERE DESCRIPTION = 'Default Reassignment Template' and MODULE_TYPE = 'RSK');
 
-	-- ----------------------------------------------------------------------
-	-- This EXECUTE MUST be here to prevent this batch from running again
-	-- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
-end
-go
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+
+    end;
+  End If;
+END;
+/
+Exit;
