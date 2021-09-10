@@ -1,4 +1,4 @@
-// LINT_TAG 6FC2A831E9FD8459598E1254DDCBCBF1F0A7261BA6C26B0BFAAB108A34E36137
+// LINT_TAG D90E0E64D5374B73B26FEE2E5C16B1694A6D6D21C449FDAC98B88384760057B1
 'use strict';
 
 class PotentialAreasOfImpactService {
@@ -10,21 +10,17 @@ class PotentialAreasOfImpactService {
         return this.dataService.getRskTypePotentialAreasOfImpactList(params).then(result => result.data);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.dataService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(result => result.data);
-    }
-
-    deleteRskTypePotentialAreasOfImpactRecord(params) {
-        return this.dataService.deleteRskTypePotentialAreasOfImpactRecord(params).then(result => result.data);
+    updateSaveRskPotentialAreasOfImpactRecord(params) {
+        return this.dataService.updateSaveTypePotentialAreasOfImpactRecord(params).then(result => result.data);
     }
 
     getGridColumns(lang) {
         let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'potentialAreasOfImpactName',
-                caption: lang.POTENTIAL_AREAS_OF_IMPACT_NAME
+                "alignment": 'center',
+                "dataField": 'potentialAreasOfImpactName',
+                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT_NAME
             }
         ];
         return columns;

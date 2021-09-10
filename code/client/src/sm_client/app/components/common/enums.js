@@ -1,4 +1,4 @@
-// LINT_TAG D63587B2508AB0BF61A6983A7400D611DB576969A139CD5C1A1B0D6D6AEE4DA5
+// LINT_TAG 23DEB5FD378BE34CBA71EF54BE9F97D2D03556CA748493981D37B4C9A8942045
 'use strict';
 
 class Enums {
@@ -13,6 +13,7 @@ class Enums {
         this.MODULE_NAME.SFE = 'SFE';
         this.MODULE_NAME.APQ = 'APQ';
         this.MODULE_NAME.FME = 'FME';
+        this.MODULE_NAME.RSK = 'RSK';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
@@ -1653,6 +1654,14 @@ class Enums {
         //RSK Type Approval Group Relation
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
+
+        // RSK Type Process Report Relation
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "rskTypeRelProcessReportGridGenericName";
+
+        // RSK Type Potential Areas of Impact Relation
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = "rskTypeRelPotentialAreasOfImpactGridContainer";
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = "rskTypeRelPotentialAreasOfImpactGridGenericName";
 
         // RSK Action History
         this.RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer";

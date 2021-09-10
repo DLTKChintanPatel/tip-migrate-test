@@ -1,4 +1,4 @@
-// LINT_TAG 1F8F886CF0015C591C531DB0B094D4F9511E209F6089749234061F492489F5C0
+// LINT_TAG 8420E0AACB18CA413565A02E7A0A2DB8F266433D3A875A99D01D0B399E9D32AC
 'use strict';
 
 class RskTaskPlanService {
@@ -165,7 +165,7 @@ class RskTaskPlanService {
                     },
                     {
                         "alignment":    'center',
-                        "dataField":    'canumber',
+                        "dataField":    'caNumber',
                         "caption":      lang.CANUMBER,
                         "allowEditing": false,
                         "width":        130

@@ -1,80 +1,87 @@
-// LINT_TAG A976A6544CE7B434BF062288D18DA2B63525D630E541EB1CA03CC8148962C5E1
+// LINT_TAG A6226E04CFF96B63609884F3DD2EE9BBF9DD94B00FB310FE13A4CADE657320A2
 'use strict';
+
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
-import GridController from '../../../../../../grid/grid.controller';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring,
-    gridDoubleClick
-} from '../../../../../../grid/grid.controller';
-
+import GridController from './../../../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../../../../../grid/grid.controller';
 import { openLocationFindForm } from '../../../../../../common/locationFindForm/locationFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class RskTypeRelApprovalGroupController extends RskTypeController {
     constructor(rskTypeRelApprovalGroupService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, $compile, rskTypeService, messageDialogBoxService) {
         super("rskTypeRelApprovalGroup", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.$state = $state;
-        this.$compile = $compile;
         this.rskTypeRelApprovalGroupService = rskTypeRelApprovalGroupService;
-        this.parentScope = $scope.$parent.$parent;
-        let self = this;
         this.gridData = [];
+        this.$compile = $compile;
+        this.currentRelationGridResults = [];
+        this.selectedRelation = {};
+        this.selectedRelationIndex = 0;
+        this.isFilteredOrSorted = false;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
-        this.selectedRelationIndex = 0;
-        this.selectedRelation = {};
+        this.findFormLoaded = {};
         this.isAddingApprovalGroupRelation = true;
         this.gridContainer = this.enums.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = this.enums.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
-        if (this.userData.menuAccessMap.CAtsApprovalGroupRelations182 && this.userData.menuAccessMap.CAtsApprovalGroupRelations182.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
-        } else {
-            this.relationIsScreenReadOnly = true;
-        }
-        this.scope.$on('RSK_TYPE_RECORD_CHANGED', function(event, arg) {
-            self.loadGridData.call(self);
-        });
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+        this.createMapSource();
         this.loadGridData();
+
+        this.scope.$on('RSK_TYPE_RECORD_CHANGED', (event, arg) => {
+            this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.loadGridData();
+        });
     }
 
     loadGridData() {
-        this.gridConfig = this.getGridConfig();
+        if (!this.gridConfig) {
+            this.gridConfig = this.getGridConfig();
+        } else {
+            getGridInstance(this.gridContainer).option('columns', this.getGridColumns());
+        }
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "type":         this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
-
             this.rskTypeRelApprovalGroupService.getRskTypeApprGroupRelList(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.rskTypeApprGroupRelList != null) {
                         this.gridData = data.rskTypeApprGroupRelList;
                     } else {
                         this.gridData = [];
                     }
+                    this.createMapSource();
                 }
             });
         }
     }
 
-    getGridConfig() {
-        let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();
-        let gridColumns = self.rskTypeRelApprovalGroupService.getGridColumns(this.vari[0]);
-        if (!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.gridData.slice(),
+            "paginate": false
+        });
+    }
+
+    getGridColumns () {
+        let gridColumns = this.rskTypeRelApprovalGroupService.getGridColumns(this.vari[0]);
+        if (!this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.enableApprovalRelationValue) {
             let locationCodeColumnIndex = gridColumns.findIndex(item => item.dataField == 'locateCode');
             if (locationCodeColumnIndex != -1) {
                 gridColumns.splice(locationCodeColumnIndex, 1);
             }
         }
-        gridConfig.columns = gridColumns;
+        return gridColumns;
+    }
+
+    getGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getGridColumns();
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -88,23 +95,48 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.gridData.length > 0) {
-                var keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && !self.selectedRelationIndex) {
-                    $log.info("Selecting First Row");
+                let filter = e.component.getCombinedFilter();
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let keys = e.component.getSelectedRowKeys();
+                let lastSelectedRow = self.selectedRelation;
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.selectedRelationIndex = 0;
-                    self.selectedRelation = self.gridData[self.selectedRelationIndex];
-                } else {
-                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                    self.selectedRelation = e.component.getSelectedRowsData()[0];
+                } else if (lastSelectedRow) {
+                    self.changeSelectedRow();
+                }
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.currentRelationGridResults = self.mapSource.store()._array.slice();
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load().done(function(items) {
+                        self.currentRelationGridResults = items;
+                        if (!self.firstLoad) {
+                            let oldSelectedRelationIndex = self.selectedRelationIndex;
+                            let oldSelectedRelation = self.selectedRelation;
+                            self.selectedRelationIndex = self.currentRelationGridResults.indexOf(self.domain.currentSelectedRecord);
+                            if (self.selectedRelationIndex < 0) {
+                                self.selectedRelationIndex = 0;
+                                self.selectedRelation = null;
+                            } else {
+                                self.selectedRelation = self.currentRelationGridResults[self.selectedRelationIndex];
+                                if (oldSelectedRelationIndex != oldCurrentRecordIndex || self.domain.currentSelectedRecord != oldSelectedRelation) {
+                                    self.changeSelectedRow();
+                                }
+                            }
+                        } else {
+                            self.firstLoad = false;
+                        }
+                    });
                 }
             }
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (self.domain.relationDataEdited == false) {
                 self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.gridData[self.selectedRelationIndex];
@@ -134,8 +166,8 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
-                    self.selectedRecordIndex = self.gridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                    self.selectedRelationIndex = self.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
                 }
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             } else {
@@ -144,8 +176,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            var index = self.gridData.indexOf(e.data);
+            let index = self.gridData.indexOf(e.data);
             if (self.domain.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
             }
@@ -178,24 +209,19 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value.toUpperCase());
                                     self.domain.relationDataEdited = true;
-                                }
+                                },
+                                "maxLength": 8
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
-                    col.validationRules = [
-                        {
-                            "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
-                        },
-                    ];
                 } else if (col.dataField === 'locateCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.locateCode) {
@@ -216,13 +242,13 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value.toUpperCase());
                                     self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
@@ -239,28 +265,14 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
-
-            // if (e.dataField == "groupId") {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         e.row.data.groupId = args.value;
-            //         self.domain.relationDataEdited = true;
-            //     };
-            if (e.dataField == 'asmntOrder') {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.asmntOrder = args.value;
-                    self.domain.relationDataEdited = true;
-                };
+            if (e.parentType == "dataRow") {
+                if (e.dataField == 'asmntOrder') {
+                    e.editorOptions.onValueChanged = function (args) {
+                        e.row.data.asmntOrder = args.value >= 0 ? (args.value <= 9999999999 ? args.value : 9999999999) : 0;
+                        self.domain.relationDataEdited = true;
+                    };
+                }
             }
-            // } else if (e.dataField == 'locateCode') {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         e.row.data.locateCode = args.value;
-            //         self.domain.relationDataEdited = true;
-            //     };
-            // }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridContainerGenericName);
@@ -271,14 +283,37 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
         return gridConfig;
     }
 
-    openLocationCodeFindForm(index) {
-        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            angular.element('#locationQuery').modal('show');
-            openLocationFindForm(this);
+    isDeleteDisabled () {
+        return this.disableDeleteButton || !this.selectedRelation || Object.keys(this.selectedRelation).length == 0;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.selectedRelation, false);
+        this.scrollToSelectedListRow(dataGrid, this.selectedRelationIndex);
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
         }
     }
 
-    locationFindFormGridClickOK (selectedRows) {
+    openLocationCodeFindForm(index) {
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+            this.findFormLoaded.locationFindForm = true;
+            this.timeout(() => {
+                angular.element('#locationQuery').modal('show');
+                openLocationFindForm(this);
+            }, 0);
+        }
+    }
+
+    locationFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0] && selectedRows[0].locateCode) {
             angular.element('#locationQuery').modal('hide');
             this.selectedRelation.locateCode = selectedRows[0].locateCode;
@@ -290,14 +325,20 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
         this.selectMultipleRelation = false;
         this.isAddingApprovalGroupRelation = true;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openPersonApprovalGroupModal(this, "CA_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
+            this.findFormLoaded.reassigneeFindForm = true;
+            this.timeout(() => {
+                openPersonApprovalGroupModal(this, "RSK_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
+            }, 0);
         }
     }
 
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
         this.isAddingApprovalGroupRelation = true;
-        openPersonApprovalGroupModal(this, "CA_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
+        this.findFormLoaded.reassigneeFindForm = true;
+        this.timeout(() => {
+            openPersonApprovalGroupModal(this, "RSK_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
+        }, 0);
     }
 
     approvalGroupFindFormGridClickOK(selectedRows) {
@@ -305,8 +346,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
             if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.groupId == item.apprGrp));
                 if (exist) {
-                    let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_APPR_GROUP_REL;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let self = this;
                     selectedRows.forEach(function(element) {
@@ -315,17 +355,10 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                                 "rskTypeApprGroupRelRecord": {
                                     "rskType":          self.domain.currentSelectedRecord.type,
                                     "groupId":          element.apprGrp,
-                                    "asmntOrder":       null,
-                                    "groupDesc":        null,
-                                    "locateCode":       null,
-                                    "dateModifiedText": null,
-                                    "whoModified":      null,
                                     "origBusinessUnit": element.businessUnit,
                                     "businessUnit":     self.userData.businessUnit
-                                },
-                                "isNew": true
+                                }
                             };
-
                             self.rskTypeRelApprovalGroupService.updateSaveRskApprGroupRelRecord(params).then(data => {
                                 if (data.message) {
                                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
@@ -363,6 +396,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
             "businessUnit":     this.userData.businessUnit
         };
         this.gridData.push(newRelation);
+        this.createMapSource();
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
@@ -385,19 +419,27 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
         }
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.createMapSource();
     }
 
     saveRelationChanges() {
         let params = {
-            "rskTypeApprGroupRelRecord": this.selectedRelation,
-            "isNew":                     this.isCreatingNewRelation
+            "rskTypeApprGroupRelRecord": this.selectedRelation
         };
-
         if (params.rskTypeApprGroupRelRecord.groupId) {
             this.rskTypeRelApprovalGroupService.updateSaveRskApprGroupRelRecord(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message != 'DUPLICATE') {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                let dataGrid = getGridInstance(this.gridContainer);
+                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
+                                dataGrid.editCell(this.selectedRelationIndex, 'groupId');
+                            }, 100);
+                        });
+                    }
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -405,34 +447,36 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
+                    this.createMapSource();
                 }
             });
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_GROUP_ID;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(this.gridContainer);
+                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "groupId"));
+                    dataGrid.editCell(this.selectedRelationIndex, 'groupId');
+                }, 0);
+            });
         }
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteRelation();
-                }
-            });
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteRelation();
+            }
+        });
     }
 
     deleteRelation() {
         let params = {
-            "rskType":      this.selectedRelation.rskType,
-            "groupId":      this.selectedRelation.groupId,
-            "businessUnit": this.selectedRelation.businessUnit
+            "rskTypeApprGroupRelRecord": this.selectedRelation,
+            "businessUnit":              this.selectedRelation.businessUnit
         };
-
         this.rskTypeRelApprovalGroupService.deleteRskTypeApprGroupRelRecord(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
@@ -457,6 +501,7 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
                 }
             }
         }
+        this.createMapSource();
     }
 }
 
