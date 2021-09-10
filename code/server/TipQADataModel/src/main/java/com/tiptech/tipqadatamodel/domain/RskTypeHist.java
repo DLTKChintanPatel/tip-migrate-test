@@ -1,12 +1,12 @@
-// LINT_TAG D73D664EE843FDDE279DEE0147EC85E02A702661892E967FB0B0D2B267E6A7C7
+// LINT_TAG 719B839FCC46766C33CD2AC6AF48529D17B09C5DED82991DD1C8A1507C52A332
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -115,8 +115,8 @@ public class RskTypeHist  extends DomainBase {
     private String rskTypeClass;
     private String mustEnterRskDesc;
     private String appliesToPs;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private Long typeOrder;
@@ -255,8 +255,8 @@ public class RskTypeHist  extends DomainBase {
     private String transferTextForCa;
     private String useRskTypeToCaTypeRel;
     private long rskTypeHistPk;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date nextRunDate;
     private Long riskEvalAcceptable;
     private Long riskEvalTolerable;
