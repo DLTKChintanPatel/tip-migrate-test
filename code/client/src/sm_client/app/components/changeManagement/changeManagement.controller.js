@@ -1,4 +1,4 @@
-// LINT_TAG C18A4DC8D91449D2A65DC9B419EBCD1FAAEE31A06ACDDF03BB751BE4368F2B3C
+// LINT_TAG 885FDA6D390003CAA1677439D935EE528F4D9F3A03598F26FDAA4C0B984382DD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,15 +15,6 @@ import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentF
 import { openMfgPlanFindForm } from '../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
-export const CHANAGE_MANAGEMENT_ENUMS = {
-    "screenNames": {
-        "Header":         "changemanagement",
-        "List":           "cmList",
-        "Identification": "cmIdentification",
-    },
-    "ModuleShortName":         "CM",
-    "CustomDataSegmentModule": "APQ" //TODO: need to change
-};
 class ChangeManagementController extends ComponentController {
     constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super( name, dataService, $state, $q, $scope, changeManagementDomain);
@@ -59,7 +50,7 @@ class ChangeManagementController extends ComponentController {
     }
 
     isHeaderScreen() {
-        return this.name == CHANAGE_MANAGEMENT_ENUMS.screenNames.Header;
+        return this.name == this.domain.CHANAGE_MANAGEMENT_ENUMS.screenNames.Header;
     }
 
     doesUserHasEditMenuAccessOnScreen() {
@@ -404,6 +395,8 @@ class ChangeManagementController extends ComponentController {
             }
         });
     }
+
+    //TODO: Refactor
     navigateCmRecord(indexMove) {
         if (this.domain.currentGridResults) {
             if (indexMove == 0) {
@@ -558,7 +551,7 @@ class ChangeManagementController extends ComponentController {
     /**Called when user click on Add Data segment from CM Type setup*/
     addDataSegment() {
         let findFormParams = {
-            "appliesTo": CHANAGE_MANAGEMENT_ENUMS.CustomDataSegmentModule
+            "appliesTo": this.domain.CHANAGE_MANAGEMENT_ENUMS.CustomDataSegmentModule
         };
         openDataSegmentFindForm(this, false, findFormParams);
     }
@@ -648,7 +641,7 @@ class ChangeManagementController extends ComponentController {
     getAttachmentSettings(isReadOnly) {
         let attachmentSetting = {
             "isViewOnly":          isReadOnly,
-            "moduleType":          CHANAGE_MANAGEMENT_ENUMS.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+            "moduleType":          this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "canInsertAttachment": isReadOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -671,7 +664,7 @@ class ChangeManagementController extends ComponentController {
             "moduleRev":    moduleRev,
             "moduleSn":     moduleSn,
             "businessUnit": this.userData.businessUnit,
-            "moduleName":   CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+            "moduleName":   this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "screenName":   this.name
         };
         this.customElementData = {};
@@ -711,7 +704,7 @@ class ChangeManagementController extends ComponentController {
         if (cmRecord && cmRecord.cmsn && elementIdList.length > 0) {
             let params = {
                 "elementIdList": elementIdList,
-                "moduleName":    CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+                "moduleName":    this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
                 "moduleSn":      cmRecord.cmsn,
                 "screenName":    this.name,
                 "businessUnit":  cmRecord.businessUnit
@@ -780,7 +773,7 @@ class ChangeManagementController extends ComponentController {
     getMemoTextByMtsn( mtsn ) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+            "moduleType":   this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "rStatus":      'A',
             "mtsn":         mtsn
         };
@@ -888,7 +881,7 @@ class ChangeManagementController extends ComponentController {
                 "enableDataCapture": true,
                 "moduleFk":          moduleFk,
                 "moduleRev":         moduleRev,
-                "moduleName":        CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+                "moduleName":        this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
                 "loginId":           this.userData.loginId,
                 "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
@@ -1210,7 +1203,7 @@ class ChangeManagementController extends ComponentController {
         if (this.notificationService) {
             this.unsubscribeCmRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentCmRecord(), this);
-            this.subscribedRecords.push(this.getCurrentRecordSn());
+            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
         }
     }
 
@@ -1228,7 +1221,7 @@ class ChangeManagementController extends ComponentController {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
-                        if (this.name != CHANAGE_MANAGEMENT_ENUMS.screenNames.Header) {
+                        if (this.name != this.domain.CHANAGE_MANAGEMENT_ENUMS.screenNames.Header) {
                             this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                         }
                         break;

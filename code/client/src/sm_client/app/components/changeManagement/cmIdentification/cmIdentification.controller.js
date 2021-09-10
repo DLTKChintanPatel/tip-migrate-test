@@ -1,4 +1,4 @@
-// LINT_TAG 51AE0B8BA7E4D5416162E4BCBF47F907CF3F7500D7D09AD7ADD7EC2F4DFC91F5
+// LINT_TAG 2E079B0D8BE4F16E4F84C6D141C90961C95794BD94085C3A98C50DB5BBE9E213
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -16,7 +16,6 @@ import { openProjectFindForm } from '../../common/projectFindForm/projectFindFor
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import lodash from 'lodash';
-import { CHANAGE_MANAGEMENT_ENUMS } from './../changeManagement.controller';
 
 class ChangeManagementIdentificationController extends ChangeManagementController {
     constructor(cmIdentificationService, dataService, $state, changeManagementDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, cmTypeDomain, changeManagementService, notificationService) {
@@ -415,7 +414,8 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 this.saveCustomElementsData(this.domain.getCmRecord())
                     .then(() => {
                         if (cmRecordParams.isCreating) {
-                            this.navigateToProcessing();
+                            //TODO: Need to uncomment this when processing tab is ready
+                            // this.navigateToProcessing();
                         } else {
                             this.initializeUILayout();
                         }
