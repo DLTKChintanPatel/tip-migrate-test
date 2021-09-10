@@ -1,4 +1,4 @@
-// LINT_TAG 53429D91681E1C2597CF0E61727235D97D4CF59174F50E24C0E1E797B58A33FF
+// LINT_TAG F525D3006AAD858A206C9EB81747043C7EFE421F204F4C1EBDE136E62CFA4F81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -148,7 +148,12 @@ class RiTraceableElementSelectController extends ReceivingInspectionController {
     }
 
     openAddOrRemoveSerialModal() {
-        openRISerialNumberModal(this);
+        if (parentScope.name != "RIInitiation") {
+            parentScope.findFormLoaded.riserialnumbermodal = true;
+        }
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openRISerialNumberModal(this);
+        }, 0);
     }
 
     isFromRiIdentification() {
