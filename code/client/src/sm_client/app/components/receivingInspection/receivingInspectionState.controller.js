@@ -221,7 +221,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                             case this.enums.MESSAGE_DIALOG_BOX.YES:
                                 this.findFormLoaded.riserialmodal = true;
                                 this.timeout(() => {
-                                    openRISerialNumberModal(this);
+                                    openRISerialNumberModal({ "parentscope": this, "saveevent": 'updateSiSerialList' });
                                 }, 0);
                                 break;
                             case this.enums.MESSAGE_DIALOG_BOX.NO:

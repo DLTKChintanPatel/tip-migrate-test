@@ -2528,7 +2528,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     openRITraceabilityModal() {
-        openRITraceabilityModal();
+        openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
     }
 
     updateTransactList(data) {

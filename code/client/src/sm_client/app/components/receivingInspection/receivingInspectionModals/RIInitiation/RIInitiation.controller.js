@@ -1,4 +1,4 @@
-// LINT_TAG 32BA283A42CC6D1B8F8EE6709907396EF904B71317CD0B0A6E51C2CD43C8AA92
+// LINT_TAG 4E43F670BF9642E8660E97546F9E43A89270A53165D9163734B936BDA80357E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -701,7 +701,11 @@ class RIInitiationController extends ReceivingInspectionController {
                     }
                 });
             } else {
-                openRISerialNumberModal();
+                openRISerialNumberModal({ "parentscope":          this,
+                    "saveevent":            "updateSerialList",
+                    "confirmModalYesEvent": "reinspectRecord",
+                    "confirmModalNoEvent":  "",
+                    "warningModalOkEvent":  "reinspectRecord" });
             }
         } else {
             this.messageDialogBoxService.show(this.getVariMessage("SERIAL_NUMBERS_CANNOT_BE_ASSIGNED_WITH_ONLY_PARTIAL_TRACEABLE_ELEMENTS"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -710,7 +714,7 @@ class RIInitiationController extends ReceivingInspectionController {
 
     openRITraceabilityModal() {
         if (this.isEligibleToOpenTraceabilityModal()) {
-            openRITraceabilityModal(true);
+            openRITraceabilityModal(true, { "parentscope": this, "saveevent": 'updateTransactList' });
         } else {
             this.messageDialogBoxService.show(this.getVariMessage("TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }

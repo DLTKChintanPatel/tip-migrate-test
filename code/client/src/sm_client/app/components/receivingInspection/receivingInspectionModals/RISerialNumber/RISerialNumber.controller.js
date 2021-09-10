@@ -1,11 +1,10 @@
-// LINT_TAG 2026B1593D6C307430AE5E145E0436630435D0F3DAC6B214B12D1AC7390EB1FD
+// LINT_TAG EEF906F6A777ED1E93D1C090211402417BD6534E5AFC47E9B85E74948BC4F32D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ReceivingInspectionController from '../../receivingInspection.controller';
-import GridController from '../../../grid/grid.controller';
+import GridController, { getGridInstance } from '../../../grid/grid.controller';
 let childScope;
-let importerPageScope = {};
 class RISerialNumberController extends ReceivingInspectionController {
     constructor(RISerialNumberService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
         super("RISerialNumber", RISerialNumberService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
@@ -22,14 +21,32 @@ class RISerialNumberController extends ReceivingInspectionController {
         this.itemMaster = {};
         this.RISerialGridContainer = this.enums.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
         childScope = this;
+        this.clearScopeAttributes();
         this.loadSerialGrid();
         this.loadItemMaster();
     }
 
-    loadSerialGrid() {
+    clearScopeAttributes() {
+        this.parentscope = null;
+        this.saveevent = null;
+        this.confirmModalYesEvent = null;
+        this.confirmModalNoEvent = null;
+        this.warningModalOkEvent = null;
+    }
+
+    loadSerialGrid(parentscope, saveevent, confirmModalYesEvent, confirmModalNoEvent, warningModalOkEvent) {
+        this.parentscope = parentscope;
+        this.saveevent = saveevent;
+        this.confirmModalYesEvent = confirmModalYesEvent;
+        this.confirmModalNoEvent = confirmModalNoEvent;
+        this.warningModalOkEvent = warningModalOkEvent;
         this.serialGridConfig = this.getSerialGridConfig();
         this.RISerialData = this.getRiSerialData();
         this.clearSerialFields();
+        let dataGrid = getGridInstance(this.RISerialGridContainer);
+        if (dataGrid) {
+            dataGrid.refresh();
+        }
     }
 
     loadItemMaster () {
@@ -66,7 +83,7 @@ class RISerialNumberController extends ReceivingInspectionController {
     clickOK() {
         if (this.validateSerialList()) {
             if (this.isFromRiTraceableElementSelectModal()) {
-                importerPageScope.serialNumberModalClickOk(angular.copy(this.RISerialData));
+                this.parentscope.serialNumberModalClickOk(angular.copy(this.RISerialData));
                 angular.element('#riserialnumber').modal('hide');
             } else if (this.domain.initiationRecordsSavedLocally) {
                 this.saveTransactListLocally();
@@ -78,11 +95,9 @@ class RISerialNumberController extends ReceivingInspectionController {
     }
 
     clickCancel() {
-        //if (!this.isFromRiTraceableElementSelectModal()) {
-        if (this.parentscope.cancelSerialModal) {
+        if (this.parentscope.cancelSerialModal && !this.isFromRiTraceableElementSelectModal()) {
             this.parentscope.cancelSerialModal();
         }
-        //}
     }
 
     saveTransactListLocally() {
@@ -304,7 +319,7 @@ class RISerialNumberController extends ReceivingInspectionController {
     getRiSerialData() {
         let riSerialData = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
         if (this.isFromRiTraceableElementSelectModal()) {
-            let selectedUniqueTraceElement = importerPageScope.currentSelectedTraceableElement;
+            let selectedUniqueTraceElement = this.parentscope.currentSelectedTraceableElement;
             riSerialData = this.getSerialsForCurSelectedUniqueTrace(selectedUniqueTraceElement);
         }
         return riSerialData;
@@ -318,18 +333,18 @@ class RISerialNumberController extends ReceivingInspectionController {
     }
 
     getLotQuantity() {
-        return this.isFromRiTraceableElementSelectModal() ? importerPageScope.lotQty : this.domain.currentSelectedRI.lotQty;
+        return this.isFromRiTraceableElementSelectModal() ? this.parentscope.lotQty : this.domain.currentSelectedRI.lotQty;
     }
 
     isFromRiTraceableElementSelectModal() {
-        return importerPageScope && importerPageScope.name == "riTraceableElementSelect";
+        return this.parentscope && this.parentscope.name == "riTraceableElementSelect";
     }
 }
 
-export function openRISerialNumberModal(pageScope) {
+export function openRISerialNumberModal({ parentscope, saveevent, confirmModalYesEvent, confirmModalNoEvent, warningModalOkEvent } = {}) {
+    childScope.RISerialData = [];
+    childScope.loadSerialGrid(parentscope, saveevent, confirmModalYesEvent, confirmModalNoEvent, warningModalOkEvent);
     angular.element('#riserialnumber').modal('show');
-    importerPageScope = pageScope;
-    childScope.loadSerialGrid();
 }
 
 export default RISerialNumberController;

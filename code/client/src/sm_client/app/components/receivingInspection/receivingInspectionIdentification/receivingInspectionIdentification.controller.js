@@ -1,4 +1,4 @@
-// LINT_TAG 92E993BBEFED21AC06FE66E98870BB3A41488FAE6DE199FD3D20221E5D6FD739
+// LINT_TAG DBB8C7D249395B68BC0125290787D53EE31A895E71807D34563F48FE5424BBE8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -2097,7 +2097,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         } else {
             this.findFormLoaded.riserialnumbermodal = true;
             this.timeout(() => {
-                openRISerialNumberModal();
+                openRISerialNumberModal({ "parentscope":          this,
+                    "saveevent":            'updateSerialList',
+                    "confirmModalYesEvent": 'reinspectRecord',
+                    "confirmModalNoEvent":  "",
+                    "warningModalOkEvent":  "reinspectRecord" });
             }, 0);
         }
                 }
@@ -2149,7 +2153,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
                     this.findFormLoaded.ritraceabilitymodal = true;
                     this.timeout(() => {
-                        openRITraceabilityModal();
+                        openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
                     }, 0);
                 } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);

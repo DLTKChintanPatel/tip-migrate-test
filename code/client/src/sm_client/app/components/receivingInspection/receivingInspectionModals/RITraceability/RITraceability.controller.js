@@ -1,4 +1,4 @@
-// LINT_TAG 6609D562D93186C3687C0781A5F1C8AD0E345D7103B9ABAF54AF62B4D5E03F75
+// LINT_TAG 242703E67F0CD85737C45D11C872128A8A8FE90728CD0C90B5E3BBD3B34D343E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -53,10 +53,27 @@ class RITraceabilityController extends ReceivingInspectionController {
         }
     }
 
-    loadTraceableGrid() {
+    refreshMainGrid() {
+        let grid = getGridInstance(this.RTraceabilityGridContainer);
+        if (grid) {
+            grid.refresh();
+        }
+    }
+
+    loadTraceableGrid(parentscope,
+        saveevent,
+        confirmModalYesEvent,
+        confirmModalNoEvent,
+        warningModalOkEvent) {
         this.timeout(() => {
+            this.parentscope = parentscope;
+            this.saveevent = saveevent;
+            this.confirmModalYesEvent = confirmModalYesEvent;
+            this.confirmModalNoEvent = confirmModalNoEvent;
+            this.warningModalOkEvent = warningModalOkEvent;
             let self = this;
             this.riTraceGridData = [];
+            this.refreshMainGrid();
             this.loadTraceFromHost();
             this.traceability();
             let promise;
@@ -462,13 +479,21 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 }
 
-export function openRITraceabilityModal(childModal) {
+export function openRITraceabilityModal(childModal, { parentscope,
+    saveevent,
+    confirmModalYesEvent,
+    confirmModalNoEvent,
+    warningModalOkEvent } = {}) {
     ritc.riTraceGridData = [];
     if (childModal) {
         angular.element('#riTraceabilityModal').modal( { "backdrop": false } );
     }
     angular.element('#riTraceabilityModal').modal('show');
-    ritc.loadTraceableGrid();
+    ritc.loadTraceableGrid(parentscope,
+        saveevent,
+        confirmModalYesEvent,
+        confirmModalNoEvent,
+        warningModalOkEvent);
 }
 
 export default RITraceabilityController;

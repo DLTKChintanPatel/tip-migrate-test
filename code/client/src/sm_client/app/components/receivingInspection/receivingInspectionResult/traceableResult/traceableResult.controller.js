@@ -833,7 +833,7 @@ class TraceableResultController extends RIResultController {
     openRITraceabilityModal() {
         this.findFormLoaded.ritraceabilitymodal = true;
         this.timeout(() => {
-            openRITraceabilityModal();
+            openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
         }, 0);
     }
 
