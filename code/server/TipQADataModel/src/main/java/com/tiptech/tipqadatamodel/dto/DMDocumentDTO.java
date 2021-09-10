@@ -1,4 +1,4 @@
-// LINT_TAG 2B3102C627B037CC9462E73905F3DA240DBAE8E876201EABCB6AA5BB7DBF1A02
+// LINT_TAG 5B7DE6B94520AF783129F60292AD5B5A75336F484D2482A6CE8C2DE8F89C6FD6
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -15,6 +15,7 @@ import java.util.Date;
 public class DMDocumentDTO {
     
     private BigDecimal dmsn;
+    private long revision;
     private String docTitle;
     private String docRev;
     private String filename;
@@ -289,5 +290,13 @@ public class DMDocumentDTO {
 
     public void setReceiverNum(String receiverNum) {
         this.receiverNum = receiverNum;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
     }
 }

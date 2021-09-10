@@ -1,4 +1,4 @@
-// LINT_TAG B7789BBB817D6AF8012CD3DA4DCC9CFD1074EEA705E0FA0ECA2D175D29B569F1
+// LINT_TAG 2A4E63E69FE64C86A64736A79EA3C49EA97FB2D1E1EFBA7A08C488DCCD6B1FA2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmType;
@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -70,5 +71,16 @@ public class CmTypeDAO extends BaseDAO {
         CmTypeHist cmTypeHist = new CmTypeHist();
         BeanUtils.copyProperties(cmType, cmTypeHist);
         session.save(cmTypeHist);
+    }
+
+    public List<CmType> getCmTypeList(List<String> cmTypes, String businessUnit) {
+        return getCmTypeList(cmTypes, Collections.singletonList(businessUnit));
+    }
+
+    public List<CmType> getCmTypeList(List<String> cmTypes, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "type", cmTypes));
+        return queryList(CmType.class, conditions);
     }
 }
