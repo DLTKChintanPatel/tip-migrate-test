@@ -23,7 +23,7 @@
             <column name="RECIPNT_EMAIL_ADDR" length="255"/>
         </property>
         <property name="messageType" type="string">
-            <column name="MESSAGE_TYPE" length="6"/>
+            <column name="MESSAGE_TYPE" length="20"/>
         </property>
         <property name="messageText" type="string">
             <column name="MESSAGE_TEXT" length="255"/>

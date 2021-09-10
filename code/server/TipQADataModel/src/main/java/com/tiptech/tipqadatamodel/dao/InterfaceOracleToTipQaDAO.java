@@ -1,4 +1,4 @@
-// LINT_TAG 4E37C91FB52C6C2565ADCE3C6177B4D8D58902E4CF74D5E479E1C3994738E711
+// LINT_TAG 89A8AFA2B5B8D1C86E0477983E839BE603DBF4AB8BBF106F884BA43DBCF0B83D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,8 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessSubAgentDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberRangeResponseDTO;
@@ -224,11 +226,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         HostConnectionUtils.destroyConnectionFactories();
     }
 
-    public Boolean processAgentBom(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         StgBomUpper lastStgUpperProcessed = new StgBomUpper();
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
            
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
@@ -409,13 +413,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
            
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentBom Exception[384] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentBom", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("Bom", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -442,10 +442,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
 
-    public Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentCommodity(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
@@ -512,21 +513,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs, stackTrace);       
-            logger.error("InterfaceOracleToTipQaDAO.processAgentCommodity Exception[476] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentCommodity", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+            completeAgentLogForAgent("Commodity", interfaceAgentLogDTO);
         }
         return response;
     }
 
-    public Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
@@ -698,13 +696,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentItemMaster[675] Exception ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentItemMaster", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+            completeAgentLogForAgent("Item Master", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -770,11 +764,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     }
 
-    public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
+    public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
             throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         List<String> processedWorkOrder = new ArrayList<>();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
 
@@ -952,7 +949,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         // Process WO as LotCode subagent
                         processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder);
-                        processSubAgentWoSNAssign(agentInfo, logId, snSetup, stgWorkOrder, orgIds, logs);
+                        processSubAgentWoSNAssign(snSetup, stgWorkOrder, orgIds, interfaceAgentLogDTO);
                         processedWorkOrder.add(stgWorkOrder.getWorkOrder());
 
                         if (hostRecordDate.after(currentDate)) {
@@ -960,10 +957,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception ex) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs, stackTrace);
-                    logger.error("InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception[869] ", ex);
+                    logExceptionForAgent(ex, "nterfaceOracleToTipQaDAO.processAgentWorkOrder", interfaceAgentLogDTO);
                 } finally {
                     if (session != null) {
                         session.close();
@@ -981,7 +975,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 //WO Customer
                 if (agentOptions.activateWOCustomer != null && agentOptions.activateWOCustomer == true && isNull(subAgentWorkOrder)) {
-                    response = processWorkOrderCustomerAgent(agentOptions, agentInfo, logId, orgIds, response, logs);
+                    response = processWorkOrderCustomerAgent(orgIds, response, interfaceAgentLogDTO);
                 }
 
                 // WO Routing
@@ -991,26 +985,22 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 // WO Operations
                 if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true && isNull(subAgentWorkOrder)) {
-                    processSubAgentOperations(agentInfo, logId, logs);
+                    processSubAgentOperations(interfaceAgentLogDTO);
                 }
 
                 if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData() != null && agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 1 && isNull(subAgentWorkOrder)) {
-                    processSerialNumberForWorkOrderWipOperation(agentInfo, logId, logs);
+                    processSerialNumberForWorkOrderWipOperation(interfaceAgentLogDTO);
                 }
 
                 /*Work Order BOM*/
                 if (agentOptions.activateWOBOM != null && agentOptions.activateWOBOM && isNull(subAgentWorkOrder)) {
-                    response = processAgentWorkOrderBom(processedWorkOrder, agentInfo, logId, agentOptions, logs);
+                    response = processAgentWorkOrderBom(processedWorkOrder, interfaceAgentLogDTO);
                 }
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception[1062] ", ex);
+            logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentWorkOrder", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("Work Order", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -1221,8 +1211,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Boolean processAgentWorkOrderBom(List<String> processedWorkOrder, AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processAgentWorkOrderBom(List<String> processedWorkOrder, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+
         try {
 
             StgBomUpper lastStgUpperProcessed = new StgBomUpper();
@@ -1369,10 +1364,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception[1225] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentWorkOrderBom", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -1428,7 +1420,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return map;
     }
 
-    public Boolean processSubAgentWoSNAssign(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processSubAgentWoSNAssign(SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
         if (itemMaster == null) {
@@ -1533,10 +1529,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
             } catch (Exception e) {
-                String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceOracleToTipQaDAO.processSubAgentWoSNAssign Exception: " + e.getMessage(), logs, stackTrace);
-                logger.error("InterfaceOracleToTipQaDAO.processSubAgentWoSNAssign Exception[1324] ", e);
+                logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processSubAgentWoSNAssign", interfaceAgentLogDTO);
             } finally {
                 if (session != null) {
                     session.close();
@@ -1546,7 +1539,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return true;
     }
 
-    public boolean processSerialNumberForWorkOrderWipOperation(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, IOException, IOException {
+    public boolean processSerialNumberForWorkOrderWipOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
@@ -1667,10 +1664,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception: " + e.getMessage(), logs);
-            logger.error("InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception[1454] ", e, stackTrace);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation", interfaceAgentLogDTO);
         } finally {
             interfaceDAO.setAgentHostTableDate(hostDateObj, dateUtils.getCurrentUTCDate(), lastRan);
             if (session != null) {
@@ -2150,7 +2144,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return true;
     }
 
-    public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         boolean isHostASLEnabled;
         boolean isSuccessful = false;
 
@@ -2163,7 +2157,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         OracleToQAOptions agentOptions;
         GHostTableDates hostDate;
 
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Agent", logs);
             isHostASLEnabled = "T".equals(
@@ -2316,38 +2313,33 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             }
                         }
                     } catch (Exception e) {
-                        String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "Error in ASL Agent: " + e.getMessage(), logs);
-                        logger.error("InterfaceOracleToTipQaDAO.Error in ASL Agent Exception[2280] ", e,stackTrace);
+                        logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentASL", interfaceAgentLogDTO);
                     }
                 } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "Error in ASL Agent: " + e.getMessage(), logs);
-                    logger.error("InterfaceOracleToTipQaDAO.Error in ASL Agent Exception[2285] ", e, stackTrace);
+                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentASL", interfaceAgentLogDTO);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
                     if (session != null) {
                         session.close();
                     }
-                    processAgentASLStatus(agentInfo, logId, logs);
+                    processAgentASLStatus(interfaceAgentLogDTO);
                 }
 
             }
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs);
-            logger.error("InterfaceOracleToTipQaDAO.Error in ASL Agent Exception[2296] ", ex, stackTrace);
+            logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentASL", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Agent", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("ASL", interfaceAgentLogDTO);
         }
         return isSuccessful;
 
     }
 
-    public Boolean processAgentASLStatus(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
+    public Boolean processAgentASLStatus(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL_STATUS", interfaceTimeZoneId);
@@ -2410,10 +2402,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceOracleToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage(), logs, stackTrace);
-                    logger.error("InterfaceOracleToTipQaDAO.processAgentASLStatus Exception[2372] ", e);
+                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentASLStatus", interfaceAgentLogDTO);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     if (session != null) {
@@ -2421,13 +2410,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
             }
-        } catch(Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                "InterfaceOracleToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage(), logs);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentASLStatus Exception[2381] ", e, stackTrace);
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentASLStatus", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status", logs);
+            completeAgentLogForAgent("ASL Status", interfaceAgentLogDTO);
         }
         return true;
     }
@@ -2478,11 +2464,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
 
-    public Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentVendor(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-        List<AgentLogDTO> logs = new ArrayList<>();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             Date lastRan = null;
@@ -2572,12 +2560,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             response = processSubAgentVendorSite(sessionFactoryORA, agentInfo, agentOptions, logId, logs, gBusinessUnit) && response;
             response = processSubAgentVendorSiteContact(sessionFactoryORA, agentInfo, agentOptions, logId, logs);
 
-        } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentVendor Exception: " + e.getMessage() , stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentVendor Exception[2681] ", e);
-
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentVendor", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Vendor", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -2838,10 +2824,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
 
-    public Boolean processAgentProject(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             Date lastRan = null;
@@ -2906,10 +2893,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     }
                 } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs,stackTrace);
-                    logger.error("InterfaceOracleToTipQaDAO.processAgentProject Exception[2765] ", e);
+                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentProject", interfaceAgentLogDTO);
                 }
                 finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -2921,14 +2905,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
              
         }
         catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentProject Exception[2777] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentProject", interfaceAgentLogDTO);
         }
         finally{
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
+            completeAgentLogForAgent("Project", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -2959,10 +2939,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     }
 
-    public Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentCustomer(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -3040,10 +3022,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception e) {
-                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
-                    logger.error("InterfaceOracleToTipQaDAO.processAgentCustomer Exception[2885] ", e);
+                    logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentCustomer", interfaceAgentLogDTO);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     if (session != null) {
@@ -3059,14 +3038,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             response = processSubAgentCustomerSiteContact(sessionFactoryORA, agentInfo, logId, logs) && response;
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentCustomer Exception[3062] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentCustomer", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Completed Customer");
+            completeAgentLogForAgent("Customer", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -3543,9 +3517,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
     
-    public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentPoLine(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try{
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -3723,10 +3699,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             processSubAgentPoLineItemClause(sessionFactoryORA, agentOptions, agentInfo, logId);
 
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage(), stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentPoLine Exception[3565] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentPoLine", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("PO Line", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -3894,10 +3869,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
 
-    public Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId)
-            throws  Exception {
+    public Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws  Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
 
@@ -3998,16 +3974,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             // process Operations SubAgent
-            processSubAgentOperations(agentInfo, logId, logs);
+            processSubAgentOperations(interfaceAgentLogDTO);
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentRouting Exception[3696] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentRouting", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
+            completeAgentLogForAgent("Routing", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -4035,9 +4007,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
     
-    public Boolean processSubAgentOperations(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, IOException {
+    public Boolean processSubAgentOperations(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         // OPERATION
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation Subagent", logs);
 
@@ -4103,10 +4078,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processSubAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processSubAgentOperation Exception[3787] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processSubAgentOperation", interfaceAgentLogDTO);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
         }
@@ -4114,7 +4086,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private boolean processWorkOrderCustomerAgent(OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId, List<String> orgIds, boolean response, List<AgentLogDTO> logs) throws Exception {
+    private boolean processWorkOrderCustomerAgent(List<String> orgIds, boolean response, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Customer", logs);
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -4189,14 +4166,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Customer", logs);
                 }
             }
-            return  response;
         } catch (Exception ex) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception[3877] ", ex);
-            throw ex;
+            logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processWorkOrderCustomerAgent", interfaceAgentLogDTO);
         }
+        return response;
     }
 
     private List<Object[]> getHostRepiarOrders(Session session, String viewName, Date lastRan, OracleToQAOptions agentOptions) {
@@ -4239,10 +4212,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  query.list();
     }
 
-    public Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
 
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder", logs);
@@ -4325,22 +4299,20 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
         }
         catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentRepairOrder Exception[3990] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentRepairOrder", interfaceAgentLogDTO);
         } finally {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder", logs);
-            agentLog.pushAgentLog(logs, true);
+            completeAgentLogForAgent("Repair Order", interfaceAgentLogDTO);
         }
         return response;
     }
 
 
 
-    public Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId)
-            throws Exception{
+    public Boolean processAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -4358,11 +4330,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentReceiver Exception[4021] ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentReceiver", interfaceAgentLogDTO);
 
+        } finally {
+            completeAgentLogForAgent("Reciever", interfaceAgentLogDTO);
         }
         return  response;
     }
@@ -5196,8 +5167,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent PO Distribution", logs);
     }
 
-    public Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {
-        Boolean response = processInventoryTransaction(agentInfo,logId);
+    public Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = processInventoryTransaction(interfaceAgentLogDTO);
         //response = processLotTransaction(agentInfo,logId) && response;
         return response;
     }
@@ -5355,8 +5326,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  response;
     }
 
-    private Boolean processInventoryTransaction(AgentInfoDTO agentInfo, long logId) throws Exception {
-        List<AgentLogDTO> logs = new ArrayList<>();
+    private Boolean processInventoryTransaction(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory Transactions");
@@ -5514,14 +5487,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
         } catch (Exception e) {
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processInventoryTransaction Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processInventoryTransaction Exception[5540] ", e);
-
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processInventoryTransaction", interfaceAgentLogDTO);
         } finally {
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed StgInvTransactions");
+            completeAgentLogForAgent("StgInvTransactions", interfaceAgentLogDTO);
         }
         return  response;
 
@@ -5697,9 +5665,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return projectQuery;
     }
 
-    public Boolean processAgentPoClause(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
+    public Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try{
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -5712,10 +5681,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Clause");
 
         } catch (Exception e) {
-            String stackTrace = AgentUtil.getStackTraceMessage(e);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentPoClause Exception: " + e.getMessage(), stackTrace);
-            logger.error("InterfaceOracleToTipQaDAO.processAgentPoClause Exception ", e);
+            logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentPoClause", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -6375,5 +6341,26 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sbEndingSn.append(endingSn);
         }
         return new ImmutableTriple<String, String, String>(sbSnPattern.toString(), sbStartingSn.toString(), !isNull(sbEndingSn) ? sbEndingSn.toString() : null);
+    }
+
+    private void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception {
+        String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+        String errorMessage = functionName + " Exception: " + ex.getMessage();
+        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        handleAgentNotifications(errorMessage, null, logDTO.getAgentNotifications());
+        logger.error(errorMessage, ex);
+    }
+
+    private void completeAgentLogForAgent(String agentName, InterfaceAgentLogDTO logDTO) throws Exception {
+        agentLog.pushAgentLog(logDTO.getLogs(), true);
+        agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
+    }
+
+    private void handleAgentNotifications(String errorMessage, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
+        InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
+        agentNotificationDTO.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+        agentNotificationDTO.setErrorMsg(errorMessage);
+        agentNotificationDTO.setRecordIdentifier(identifier);
+        agentNotifications.add(agentNotificationDTO);
     }
 }

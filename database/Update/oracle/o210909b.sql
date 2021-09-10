@@ -6,7 +6,6 @@
       issue: TWJ-4668
        desc: Fix unique index for RSK_TYPE_CA_TYPE_REL.
 */
-set serveroutput on;
 
 DECLARE 
   filename varchar(10);
@@ -18,7 +17,7 @@ DECLARE
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
 BEGIN
-  filename := 'o210909d';
+  filename := 'o210909b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

@@ -11012,6 +11012,7 @@ RISK_IMPACT_MEDIUM=Medium
 RISK_IMPACT_HIGH=High
 RISK_IMPACT_EXTREME=Extreme
 
+ADMIN_LOGIN_HAS_NO_EMAIL = The Adminstrator Login ID has no email address specified
 CHANGE_MANAGEMENT = Change Management
 CHANGE_CLASSIFICATION = Change Classification
 CHANGE_DISPOSITION = Change Disposition
