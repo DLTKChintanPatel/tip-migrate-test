@@ -1,4 +1,4 @@
-// LINT_TAG E5D9E11173AD882DABE8A3924BACD57FEC93521CE82F81363172E4EDB3560F46
+// LINT_TAG 51AE0B8BA7E4D5416162E4BCBF47F907CF3F7500D7D09AD7ADD7EC2F4DFC91F5
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -587,10 +587,11 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.cmRecord.cmCommodity = rec.commRefNum;
             this.cmRecord.cmModelNumber = rec.modelNumber;
             this.cmRecord.cmPartCriticality = rec.partCriticalityCode;
-            this.cmRecord.cmMslLevel = rec.cmMslLevel;
-            this.cmRecord.productGroup = rec.partGroup;
+            this.cmRecord.cmMslLevel = rec.mslLevel;
+            this.cmRecord.productGroup = rec.prodGroup;
             this.cmRecord.productSubgroup = rec.productSubgroup;
             this.cmRecord.cmDrawNum = rec.drawingNumber;
+            this.cmRecord.cmDrawRev =  ""; //Clear drawing revision when drawing number changes
             this.cmRecord.planner = rec.partPlanner;
             this.cmRecord.cmBuyer = rec.partBuyer;
         }

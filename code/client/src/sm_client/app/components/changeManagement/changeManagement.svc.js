@@ -1,4 +1,4 @@
-// LINT_TAG 1A0526312D4C092BADC5D21F59DB4D9E429F50EDE23DFED30E4FC389C531A022
+// LINT_TAG 1025F37F3DD52C236F5022DA1E43A85830CA8CBBF6535746173BB9D7A10228DC
 'use strict';
 
 import { result } from "lodash";
@@ -47,6 +47,11 @@ class ChangeManagementService {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
                 "caption":   lang.TYPE_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cmStyle',
+                "caption":   lang.CM_STYLE
             },
             {
                 "alignment": 'center',

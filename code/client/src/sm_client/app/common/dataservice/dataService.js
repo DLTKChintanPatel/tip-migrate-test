@@ -1,4 +1,4 @@
-// LINT_TAG 2E9E10E1CFD28DE1F09B9C6061BBB7E730AA0C9769E5CAAC63C0C8B11F4D41A5
+// LINT_TAG 13886CD666AD5931CADA5BA5B424EB6303234828BAA7CD661DF9002435E5958A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10622,6 +10622,10 @@ class DataService {
 
     findChangeManagement(params) {
         return this.doPut('find/changeManagement', params);
+    }
+
+    deleteCm(params) {
+        return this.doPut("cm/delete", params);
     }
 
     static factory($q, $http, restService) {
