@@ -73,6 +73,16 @@
                 <comment>Treat Inventory Item Number as Single Item: A boolean parameter for Item Master records.</comment>
             </column>
         </property>
+        <property name="intervalControlledItem" type="string">
+            <column name="INTERVAL_CONTROLLED_ITEM" length="1" default="'F'">
+                <comment>Item is interval-controlled.</comment>
+            </column>
+        </property>
+        <property name="availableForMtbfReporting" type="string">
+            <column name="AVAILABLE_FOR_MTBF_REPORTING" length="1" default="'F'">
+                <comment>Item is available for MTBF reporting.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
