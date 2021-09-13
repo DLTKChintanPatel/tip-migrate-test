@@ -1,6 +1,8 @@
-// LINT_TAG BFD040C344815D4AC16B8ABF772BE8FF596CFDCAC4F46D626CAD2903A99C71B
+// LINT_TAG A969266750D2F5225539B0096015F75E0BA4898921A78C8E614619A8B8A1CD8
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
+import moment from 'moment';
 import ChangeManagementController from '../changeManagement.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openDmNumberFindForm } from '../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
@@ -56,7 +58,7 @@ class CmProcessingController extends ChangeManagementController {
         });
 
         $scope.$on(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED, () => {
-            // this.subscribeForRecordLockNotification();
+            this.subscribeForRecordLockNotification();
             this.initializeCmProcessingFields();
         });
 
@@ -351,6 +353,7 @@ class CmProcessingController extends ChangeManagementController {
     initializeCmProcessingFields() {
         this.getCmRecordForProcessing();
         this.populateDropdownLists();
+        this.populateDefaultFields();
         this.populateStatusFields();
         this.initializeUILayout();
     }
@@ -368,6 +371,20 @@ class CmProcessingController extends ChangeManagementController {
         this.getChangeDispositionList();
         this.getChangeClassificationList();
         this.getChangePriorityList();
+    }
+
+    populateDefaultFields() {
+        let cmType = this.domain.getCmType();
+
+        if (!this.cmRecord.dueDate && this.isCmStatusNew() && lodash.get(cmType, "defaultDateDue", 0) > 0) {
+            this.dataService.getCurrentDBTime().then(result => {
+                if (!result.data.message) {
+                    let currentDate = new Date(result.data.currentDate);
+                    this.cmRecord.dueDate = moment(currentDate).add(cmType.defaultDateDue, "days").toDate();
+                    this.dataModified();
+                }
+            });
+        }
     }
 
     getCategoryList() {
@@ -435,7 +452,7 @@ class CmProcessingController extends ChangeManagementController {
     }
 
     saveData(userAcceptedAllWarnings) {
-        if (!this.validateCommentFields() && !this.validateRequiredCustomFields()) {
+        if (!this.validateCommentFields() || !this.validateRequiredCustomFields()) {
             return;
         }
 
@@ -464,7 +481,7 @@ class CmProcessingController extends ChangeManagementController {
                 }
             } else {
                 this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
-                // this.subscribeForRecordLockNotification();
+                this.subscribeForRecordLockNotification();
                 this.cmRecord = angular.copy(this.domain.getCmRecord());
                 this.saveCustomElementsData(this.domain.getCmRecord())
                     .then(() => this.initializeCmProcessingFields());
