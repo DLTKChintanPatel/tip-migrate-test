@@ -1,4 +1,4 @@
-// LINT_TAG 595AEF462A8E0A5822B388C677A3D01641E63FDC0EDB363D7AE7D05231874A99
+// LINT_TAG 5557B419FD623354A8C9EF98564404C01D7D4AD6D5195AD6E2E2E5CA780E957B
 'use strict';
 
 class PotentialAreasOfImpactQueryService {
@@ -10,8 +10,8 @@ class PotentialAreasOfImpactQueryService {
         return this.dataService.getPotentialAreasOfImpactList(params).then(result => result.data);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.dataService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(result => result.data);
+    updateSaveRskPotentialAreasOfImpactRecord(params) {
+        return this.dataService.updateSaveRskPotentialAreasOfImpactRecord(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -1,4 +1,4 @@
-// LINT_TAG B6D309CA4C90D62CD759E607D37CECB4E1196D9E858D6C66E0D4C38BFE4A75CB
+// LINT_TAG A1DB9FFA58BDBA9752C87F2131FAD3D6A4F1DC53DC949F6FECE8DC89549C3AED
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -72,8 +72,8 @@ class LoginIdQueryController extends LoginIdController {
             "inspStampId":              this.domain.loginIdQuery.inspStampId,
             "email":                    this.domain.loginIdQuery.email,
             "dfltBusinessUnit":         this.domain.loginIdQuery.dfltBusinessUnit,
-            "lastLoggedInDateFrom":     lastLoggedInDateFrom,
-            "lastLoggedInDateTo":       lastLoggedInDateTo,
+            "lastLoggedInDateFrom":     this.dateToFrmtDate(lastLoggedInDateFrom),
+            "lastLoggedInDateTo":       this.dateToFrmtDate(lastLoggedInDateTo),
             "failedLogins":             this.domain.loginIdQuery.failedLogins,
             "departmentNumber":         this.domain.loginIdQuery.departmentNumber,
             "supervisorId":             this.domain.loginIdQuery.supervisorId,

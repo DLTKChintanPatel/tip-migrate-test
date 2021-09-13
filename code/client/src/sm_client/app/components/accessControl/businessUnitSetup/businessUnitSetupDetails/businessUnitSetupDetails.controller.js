@@ -1,4 +1,4 @@
-// LINT_TAG B47A75EB52F82A11E88448CC9D527875EA0DA5FB36BC308832EC24F62822CEEB
+// LINT_TAG 29EE55070C5E11A5A6172391CC1D0834BC39AC348480432E6633210DFF9ECF7D
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -28,8 +28,8 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.initAttachmentBars();
+        this.loadAllTimeZoneList();
         this.loadData();
-
         let self = this;
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.initAttachmentBars();
@@ -47,6 +47,10 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             self.changeState(event);
+        });
+
+        $scope.$on('RECORD_SAVED', function (event, arg) {
+            self.updateTimeZone();
         });
     }
 
@@ -94,6 +98,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             this.screenIsViewOnly = true;
         }
         this.getCommentText();
+        this.updateTimeZone();
         this.homeScreenCommentsAttachSettings.isViewOnly = this.screenIsViewOnly;
         // this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
     }
@@ -233,6 +238,14 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    updateTimeZone() {
+        let timezoneId = this.domain.currentServerTimeZone;
+        if (this.domain.currentBuRecord.gBusinessUnitExt) {
+            timezoneId = this.domain.currentBuRecord.gBusinessUnitExt.timeZoneId;
+        }
+        this.domain.currentBuRecord.timeZoneInfo = this.domain.allTimeZoneList.find(timezone => timezone.zoneId === timezoneId);
     }
 }
 

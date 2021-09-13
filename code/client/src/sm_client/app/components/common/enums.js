@@ -1,4 +1,4 @@
-// LINT_TAG 81B13DC910B3A3BA61CF714E719211C8A2152BCAF6E93D7606858CAE8336CDB2
+// LINT_TAG 23DEB5FD378BE34CBA71EF54BE9F97D2D03556CA748493981D37B4C9A8942045
 'use strict';
 
 class Enums {
@@ -13,6 +13,7 @@ class Enums {
         this.MODULE_NAME.SFE = 'SFE';
         this.MODULE_NAME.APQ = 'APQ';
         this.MODULE_NAME.FME = 'FME';
+        this.MODULE_NAME.RSK = 'RSK';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
@@ -1654,6 +1655,14 @@ class Enums {
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
 
+        // RSK Type Process Report Relation
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "rskTypeRelProcessReportGridGenericName";
+
+        // RSK Type Potential Areas of Impact Relation
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = "rskTypeRelPotentialAreasOfImpactGridContainer";
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = "rskTypeRelPotentialAreasOfImpactGridGenericName";
+
         // RSK Action History
         this.RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer";
         this.RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName";
@@ -1808,10 +1817,18 @@ class Enums {
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer';
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName';
 
+        // Personnel Agent Active directory and Database Mapping grid
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer';
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName';
+
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
             "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
         };
+
+        //RI Traceable Element Select Grid
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER = 'riTraceableElementSelectGridContainer';
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME = 'riTraceableElementSelectGridGenericName';
     }
 }
 

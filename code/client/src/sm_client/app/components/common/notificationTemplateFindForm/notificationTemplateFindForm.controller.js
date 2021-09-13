@@ -1,4 +1,4 @@
-// LINT_TAG 9400C5588358D54F59851EDC80AD630291D8E681260300A39CDBB1FC7AD31D3F
+// LINT_TAG AA6F511DF0F0E59DE3AA652F5E792A225913FC7AACF002B0AAA2041665764EE3
 'use strict';
 import {
     cloneDeep,
@@ -84,6 +84,8 @@ class NotificationTemplateFindFormController {
             this.readOnly = !this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"] || this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"].accessType !== 'E';
         } else if (this.moduleType == 'AM') {
             this.readOnly = !this.userData.menuAccessMap["AMfrmNotificationTemplate472"] || this.userData.menuAccessMap["AMfrmNotificationTemplate472"].accessType !== 'E';
+        } else {
+            this.readOnly = false;
         }
         this.currentSelectedTemplate = {};
         this.recordEdited = false;
@@ -594,6 +596,15 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Task Completed By', 'displayValue': 'Task Completed By' },
                 { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
                 { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' },
+            ];
+        }
+        if (moduleType == 'INTERFACE') {
+            return [
+                { 'displayKey': 'INTERFACE_PROFILE', 'displayValue': 'Interface Profile' },
+                { 'displayKey': 'AGENT_NAME', 'displayValue': 'Agent Name' },
+                { 'displayKey': 'AGENT_STATUS', 'displayValue': 'Agent Status' },
+                { 'displayKey': 'ERROR_CODE', 'displayValue': 'Error Code' },
+                { 'displayKey': 'RECORD_STATUS', 'displayValue': 'Record Status' }
             ];
         }
 

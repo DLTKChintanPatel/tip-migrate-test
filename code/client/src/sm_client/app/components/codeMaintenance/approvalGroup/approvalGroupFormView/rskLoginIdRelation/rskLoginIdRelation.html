@@ -1,4 +1,4 @@
-<div role="tabpanel" class="tab-pane active white-bk" id="tab_secGrpToNcType">
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_secGrpToRskType">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.domain.screenIsViewOnly)" ng-click="vm.openLoginIdFindFormToInsertMultiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
@@ -37,6 +37,35 @@
                 deletestate="vm.onGridConfigDeleteClick"
                 pagescope="vm">
             </tipgrid>
+        </div>
+    </div>
+</div>
+
+<!-- General Warning -->
+<div class="modal" id="rskLoginIdRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General routing yes model -->
+<div class="modal" id="yesNoApprovalGroupRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space: pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+            </div>
         </div>
     </div>
 </div>

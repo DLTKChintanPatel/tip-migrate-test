@@ -1,4 +1,4 @@
-// LINT_TAG 9ECB87DC457478938F3D9E0E2930894817969833D10F13C65EB232A632C56047
+// LINT_TAG 8420E0AACB18CA413565A02E7A0A2DB8F266433D3A875A99D01D0B399E9D32AC
 'use strict';
 
 class RskTaskPlanService {
@@ -20,60 +20,40 @@ class RskTaskPlanService {
         this.potentialAreasOfImpactList = [];
     }
 
-    getTaskPlanGridTemplateUpperColumns(lang) {
+    getTaskPlanRecordsForCaColumns(lang, self) {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'gtaskPlanTemplateUpper.templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
+                "dataField": 'risk',
+                "caption":   lang.RISK,
             },
             {
                 "alignment": 'center',
-                "dataField": 'gtaskPlanTemplateUpper.templateDesc',
-                "caption":   lang.TASK_PLAN_DESCRIPTION
+                "dataField": 'ptAreasOfImp',
+                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT,
             },
             {
                 "alignment": 'center',
-                "dataField": 'gtaskPlanTemplateUpper.businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            }
-        ];
-        return columns;
-    }
-
-    getTaskPlanGridTemplateLowerColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'taskCode',
-                "caption":   lang.TASK_CODE
+                "dataField": 'severity',
+                "caption":   lang.SEVERITY,
             },
             {
                 "alignment": 'center',
-                "dataField": 'taskDesc',
-                "caption":   lang.TASK_CODE_DESC
+                "dataField": 'likelihood',
+                "caption":   lang.LIKELIHOOD,
             },
             {
-                "alignment": 'center',
-                "dataField": 'taskSequence',
-                "caption":   lang.TASK_SEQUENCE
+                "alignment":    'center',
+                "dataField":    'riskImpact',
+                "dataType":     'number',
+                "caption":      lang.RISK_IMPACT,
+                "cellTemplate": (container, options) => {
+                    if (options.data.riskRatio || options.data.riskRatio == 0) {
+                        container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
+                        container.append(options.data.riskImpact ? options.data.riskImpact : '');
+                    }
+                }
             },
-            {
-                "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            }
         ];
         return columns;
     }
@@ -92,11 +72,13 @@ class RskTaskPlanService {
                 "alignment": 'center',
                 "dataField": 'risk',
                 "caption":   lang.RISK,
+                "width":     300
             },
             {
                 "alignment": 'center',
                 "dataField": 'ptAreasOfImp',
                 "caption":   lang.POTENTIAL_AREAS_OF_IMPACT,
+                "width":     300,
                 "lookup":    {
                     "dataSource":  this.potentialAreasOfImpactList,
                     "valueExpr":   "potAreaOfImpactName",
@@ -138,9 +120,9 @@ class RskTaskPlanService {
                 "caption":      lang.RISK_IMPACT,
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
-                    if (options.data.riskRatio) {
+                    if (options.data.riskRatio || options.data.riskRatio == 0) {
                         container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
-                        container.append(options.data.riskRatio);
+                        container.append(options.data.riskImpact ? options.data.riskImpact : '');
                     }
                 }
             },
@@ -151,9 +133,9 @@ class RskTaskPlanService {
                 "caption":      lang.RISK_RATIO,
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
-                    if (options.data.riskRatio) {
+                    if (options.data.riskRatio || options.data.riskRatio == 0) {
                         container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
-                        container.append(options.data.riskRatio);
+                        container.append(options.data.riskRatio || options.data.riskRatio == 0 ? options.data.riskRatio : '');
                     }
                 }
             },
@@ -163,8 +145,9 @@ class RskTaskPlanService {
                 "caption":   lang.OWNER
             },
             {
-                "caption": lang.RECOMMENDED_ACTION,
-                "columns": [
+                "alignment": 'center',
+                "caption":   lang.RECOMMENDED_ACTION,
+                "columns":   [
                     {
                         "alignment":          'center',
                         "dataField":          'caRequired',
@@ -182,7 +165,7 @@ class RskTaskPlanService {
                     },
                     {
                         "alignment":    'center',
-                        "dataField":    'canumber',
+                        "dataField":    'caNumber',
                         "caption":      lang.CANUMBER,
                         "allowEditing": false,
                         "width":        130
@@ -252,8 +235,9 @@ class RskTaskPlanService {
                 ]
             },
             {
-                "caption": lang.REEVALUATION,
-                "columns": [
+                "alignment": 'center',
+                "caption":   lang.REEVALUATION,
+                "columns":   [
                     {
                         "alignment":    'center',
                         "dataField":    'reEvalSeverity',
@@ -284,9 +268,9 @@ class RskTaskPlanService {
                         "caption":      lang.RISK_IMPACT,
                         "allowEditing": true,
                         "cellTemplate": (container, options) => {
-                            if (options.data.riskRatio) {
-                                container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
-                                container.append(options.data.riskRatio);
+                            if (options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0) {
+                                container.css('background-color', self.getRiskRatioColor(options.data.reEvalRiskRatio));
+                                container.append(options.data.reEvalRiskImpact ? options.data.reEvalRiskImpact : '');
                             }
                         }
                     },
@@ -297,9 +281,9 @@ class RskTaskPlanService {
                         "caption":      lang.RISK_RATIO,
                         "allowEditing": false,
                         "cellTemplate": (container, options) => {
-                            if (options.data.reEvalRiskRatio) {
+                            if (options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0) {
                                 container.css('background-color', self.getRiskRatioColor(options.data.reEvalRiskRatio));
-                                container.append(options.data.reEvalRiskRatio);
+                                container.append(options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0 ? options.data.reEvalRiskRatio : '');
                             }
                         },
                     },

@@ -1,4 +1,4 @@
-// LINT_TAG 1D1FF8D7A4D7194AA9845F4FBB1A7948B47CCD597B54E446C11453FCC2FD8C30
+// LINT_TAG 42818619C1787D1C118212C0EC2BDB080289C6A548A77035A2AA5D2E82DA14C5
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2654,11 +2654,10 @@ class tcDetailService {
                 thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckCount.ulSerialNumber).replace("(%2%)", dupCheckCount.ulPartNumber).replace("(%3%)", dupCheckCount.ulRev);
             }
             if ( thisScope.snSetupObj.allowDupLl != "F" ) {
-                let errorMessage = thisScope.vari[0].WARN_PART_NUMBER_SERIAL_NUMBER_COMBINATION_EXCEEDS_MAX_ALLOWED;
-                errorMessage = errorMessage.replace("(%1%)",  rowdata.llSerialNumbe).replace("(%2%)", rowdata.llPartNumber).replace("(%3%)", maxDups);
-                thisScope.warningMessage = thisScope.warningMessage.concat("\n" + errorMessage );
+                thisScope.warningMessage = thisScope.warningMessage.concat( "This serial number " ).concat( rowdata.llSerialNumber ).concat( " / part number " ).concat( rowdata.llPartNumber )
+                    .concat( " combination exceeded the maximum allowed of " ).concat( maxDups ).concat( ".  \n" );
             }
-            thisScope.warningMessage = thisScope.warningMessage.concat( thisScope.vari[0].REENTER_CORRECT_DATA_ON_SELECTED_ROW );
+            thisScope.warningMessage = thisScope.warningMessage.concat( "Please re-enter the correct data on the selected row." );
 
             let grid = getGridInstance( thisScope.tcLowerLevelGridContainer );
             let key = grid.keyOf( rowdata );

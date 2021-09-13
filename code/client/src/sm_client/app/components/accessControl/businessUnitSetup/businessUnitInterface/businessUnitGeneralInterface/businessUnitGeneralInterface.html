@@ -24,11 +24,15 @@
                                 <div class="col-xs-12 col-sm-6 col-md-1" style="padding-top: 0; padding-bottom: 0;">
                                     <label ng-focus="vm.helpModalListener(query.businessUnit, 'Business_Unit', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:0')" >{{query.businessUnit}}</label>
                                 </div>
-                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
+                                <div class="col-xs-12 col-sm-6 col-md-2" style="padding-top: 0; padding-bottom: 0;">
                                     <button style="width:30px" ng-disabled="vm.acPwadmin.alwAddEditInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" ng-click="vm.editProfile(query)" ng-attr-title="{{vm.vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
                                     <button style="width:30px;color: black" class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].CONFIGURE_SCHEMA}}"><i class="fa fa-database"></i></button>
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.redirectTo('CONFIGURE', query)" ng-attr-title="{{vm.vari[0].CONFIGURE_AGENTS}}"><i class="fa fa-gears"></i></button>
                                     <button style="width:30px" ng-disabled="vm.screenIsViewOnly || vm.acPwadmin.alwDeleteInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" ng-click="vm.removeQuery(query)" ng-attr-title="{{vm.vari[0].DELETE_CONFIGURATION}}"><i class="fa fa-remove"></i></button>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
+                                    <input type="text" class="form-control" ng-model="query.notifiTemplt" ng-change="" ng-disabled="vm.screenIsViewOnly" ng-blur="" />
+                                    <span ng-click="vm.openNotificationTemplateFindForm(query.profileName)" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -267,6 +271,15 @@
                         ng-focus="vm.helpModalListener(vm.vari[0].INTERFACE_VERSION, 'INTERFACE_VERSION', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:17')">
                             <option ng-repeat="select in vm.mrpVersions" value="{{select}}">{{select}}</option>
                         </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TIMEZONE}}">{{vm.vari[0].INTERFACE_TIMEZONE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select ng-model="vm.queryData.timeZoneInfo" ng-disabled="vm.screenIsViewOnly"
+                                class="form-control" ng-options="timezone.label for timezone in vm.domain.allTimeZoneList"></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'SAP'">
@@ -610,3 +623,4 @@
 </div>
 
 <tipsecuritygroupfindform lang="vm.vari[0]" pagescope="vm"></tipsecuritygroupfindform>
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
