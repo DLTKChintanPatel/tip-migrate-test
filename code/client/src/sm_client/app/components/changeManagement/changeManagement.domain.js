@@ -22,6 +22,9 @@ class ChangeManagementDomain {
         this.recordLockStatusMessage = "";
         this.cmData = {};
         this.categoryList = [];
+        this.changeDispositionList = [];
+        this.changeClassificationList = [];
+        this.changePriorityList = [];
         this.currentTab = "";
         this.gridSettings = {};
         this.CHANAGE_MANAGEMENT_ENUMS = {
