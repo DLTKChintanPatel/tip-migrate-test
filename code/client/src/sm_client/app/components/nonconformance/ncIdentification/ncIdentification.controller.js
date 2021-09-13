@@ -1,4 +1,4 @@
-// LINT_TAG FF5DD53AEAEC52E27142B65BD2B2717669FA3D26A6A7052BECBC4FA54F8EB3A5
+// LINT_TAG 7F3CC1A3A6FD1DCB64C6F8FA5693A698F4D753980314AF6A0CF67DB15FD2C963
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5367,6 +5367,9 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.planner = selectedRow.planner;
             this.ncRecord.ncPnDesc = selectedRow.partDesc;
             this.ncRecord.customerNumber = selectedRow.customerNumber;
+            if (this.ncRecord.ncFactoryCode != selectedRow.factoryCode) {
+                this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
+            }
             this.updateSiteCode();
             this.loadPartNumberDetails(this.ncRecord.ncPn);
             this.dataModified();
@@ -5408,6 +5411,9 @@ class NcIdentificationController extends NonconformanceController {
                     this.ncRecord.planner = receiverData.planner;
                     this.ncRecord.ncPnDesc = receiverData.partDesc;
                     this.ncRecord.customerNumber = receiverData.customerNumber;
+                    if (this.ncRecord.ncFactoryCode != receiverData.factoryCode) {
+                        this.ncRecord.ncFactoryCode = receiverData.factoryCode;
+                    }
                     this.updateSiteCode();
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
                 }
