@@ -1,4 +1,4 @@
-// LINT_TAG E631A16AF5CF17BAE1E956C18B3B0B87AF4685A8B99549C8D97A4E1F7092A6BF
+// LINT_TAG FEE2D8FB84DF457FA9036F30284C8E6F3DA35EB746E2817BECF764E191AB6ABF
 /**
  * Base controller class
  */
@@ -2681,7 +2681,7 @@ class ComponentController {
         }
 
         if (!addon) {
-            return [];
+            return gridColumns;
         }
 
         let state = dataGrid.state();

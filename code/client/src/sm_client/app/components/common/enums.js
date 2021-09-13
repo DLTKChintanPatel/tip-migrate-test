@@ -1809,6 +1809,20 @@ class Enums {
         this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
         this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
 
+        // CM Process List
+        this.CM_PROCESS_LIST_GRID_CONTAINER = 'cmProcessListGridContainer';
+        this.CM_PROCESS_LIST_GRID_GENERIC_NAME = 'cmProcessListGridGenericName';
+        this.CM_LIST_PIVOT_CONTAINER = 'cmProcessListPivotGridContainer';
+        this.CM_LIST_PIVOT_GENERIC_NAME = 'cmProcessListPivotGridGenericName';
+
+        // CM Action History
+        this.CM_ACTION_HISTORY_GRID_CONTAINER = "cmActionHistoryGridContainer";
+        this.CM_ACTION_HISTORY_GENERIC_NAME = "cmActionHistoryGenericName";
+
+        // CM Type
+        this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
+        this.CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName';
+
         //RSK LIST
         this.RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER = 'rskProductQualityListGridContainer';
         this.RSK_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = 'rskProductQualityListGridGenericName';
@@ -1821,6 +1835,18 @@ class Enums {
         this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer';
         this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName';
 
+        //Change Disposition grid
+        this.CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer';
+        this.CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName';
+
+        //Change Classification grid
+        this.CM_CHANGE_CLASSIFICATION_LIST_GRID_CONTAINER = 'cmChangeClassificationListGridContainer';
+        this.CM_CHANGE_CLASSIFICATION_LIST_GENERIC_NAME = 'cmChangeClassificationListGenericName';
+
+        //Change Priority grid
+        this.CM_CHANGE_PRIORITY_LIST_GRID_CONTAINER = 'cmChangePriorityListGridContainer';
+        this.CM_CHANGE_PRIORITY_LIST_GENERIC_NAME = 'cmChangePriorityListGenericName';
+
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
             "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
@@ -1829,6 +1855,10 @@ class Enums {
         //RI Traceable Element Select Grid
         this.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER = 'riTraceableElementSelectGridContainer';
         this.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME = 'riTraceableElementSelectGridGenericName';
+
+        // CM Type List For CM Create
+        this.SELECT_CM_TYPE_LIST_GRID_CONTAINER = "selectCMTypeListGridContainer";
+        this.SELECT_CM_TYPE_LIST_GRID_GENERIC_NAME = "selectCMTypeListGridGenericName";
     }
 }
 

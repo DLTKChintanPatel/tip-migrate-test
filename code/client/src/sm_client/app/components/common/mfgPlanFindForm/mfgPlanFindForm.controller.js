@@ -1,4 +1,4 @@
-// LINT_TAG 6B190139294360B00AA042A7DF4040FFE7F52582181C20466963E84D6235E2E9
+// LINT_TAG D9F24EF3714CBC22FE7A9C4910BFEF891CCF00C132D86D8726521AA670221939
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -40,7 +40,6 @@ class MfgPlanFindFormController extends ComponentController {
             this.setupDone = true;
         }
         this.mfgPlanListGridData = [];
-        this.findForm = {};
         this.findForm.routingReleased = true;
         this.mfgPlanRowData = {};
     }
@@ -58,13 +57,16 @@ class MfgPlanFindFormController extends ComponentController {
 
         this.mfgPlanListGridData = [];
         let params = {
-            "partNumber":   this.findForm.partNumber,
-            "partRevision": this.findForm.partRevision,
-            "mrbRevision":  this.findForm.mrbRevision,
-            "alternate":    this.findForm.alternate,
-            "planNumber":   this.findForm.planNumber,
-            "rStatus":      'A',
-            "businessUnit": this.userData.businessUnit
+            "partNumber":           this.findForm.partNumber,
+            "partRevision":         this.findForm.partRevision,
+            "mrbRevision":          this.findForm.mrbRevision,
+            "alternate":            this.findForm.alternate,
+            "planNumber":           this.findForm.planNumber,
+            "planRevision":         this.findForm.planRevision,
+            "planningApprovalType": this.findForm.planningApprovalType,
+            "rStatus":              'A',
+            "businessUnit":         this.userData.businessUnit,
+            "planApprovalStatus":   this.findForm.planApprovalStatus
         };
 
         this.dataService.getManufacturingPlanList(params).then(data =>{
@@ -138,6 +140,21 @@ class MfgPlanFindFormController extends ComponentController {
                 "dataField": 'planNumber',
                 "caption":   lang.PLAN_NUMBER,
             },
+            {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang.PLAN_REVISION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planningApprovalType',
+                "caption":   lang.PLANNING_APPROVAL_TYPE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+            },
 
         ];
 
@@ -152,6 +169,7 @@ class MfgPlanFindFormController extends ComponentController {
     mfgPlanGridClickCancel() {
         this.clearFields();
         parentScope.mfgPlanFindFormGrindClickCancel();
+        angular.element('#mfgPlanQuery').modal('hide');
     }
 
     clearFields() {
@@ -161,8 +179,9 @@ class MfgPlanFindFormController extends ComponentController {
     }
 }
 
-export function openMfgPlanFindForm(pageScope) {
+export function openMfgPlanFindForm(pageScope, findForm = {}) {
     parentScope = pageScope;
+    ffo.findForm = findForm;
     ffo.setup();
 
     angular.element( '#mfgPlanQuery' ).modal( 'show' );

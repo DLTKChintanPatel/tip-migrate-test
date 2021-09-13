@@ -1,4 +1,4 @@
-// LINT_TAG 2E9E10E1CFD28DE1F09B9C6061BBB7E730AA0C9769E5CAAC63C0C8B11F4D41A5
+// LINT_TAG 13886CD666AD5931CADA5BA5B424EB6303234828BAA7CD661DF9002435E5958A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10541,6 +10541,91 @@ class DataService {
 
     getActiveDirectoryAttributesList(params) {
         return this.doPut('interface/getActiveDirectoryAttributesList', params);
+    }
+
+    // CM Type API calls
+    getCmTypeList(params) {
+        return this.doPut('cm/getCmTypeList', params);
+    }
+
+    getCmTypeHistList(params) {
+        return this.doPut('cm/getCmTypeHistList', params);
+    }
+
+    saveOrUpdateCmType(params) {
+        return this.doPut('cm/saveOrUpdateCmType', params);
+    }
+
+    deleteCmType(params) {
+        return this.doPut('cm/deleteCmType', params);
+    }
+
+    saveOrUpdateChangeManagementModule(params) {
+        return this.doPut('saveOrUpdateChangeManagementModule', params);
+    }
+
+    queryCmList(params) {
+        return this.doPut('cm/queryCmList', params);
+    }
+
+    saveUpdateChangeDisposition(params) {
+        return this.doPut('cm/updateSaveChangeDisposition', params);
+    }
+
+    getChangeDispositionList(params) {
+        return this.doPut('cm/getChangeDispositionList', params);
+    }
+
+    saveUpdateChangeClassification(params) {
+        return this.doPut('cm/updateSaveChangeClassification', params);
+    }
+
+    getChangeClassificationList(params) {
+        return this.doPut('cm/getChangeClassificationList', params);
+    }
+
+    saveUpdateChangePriority(params) {
+        return this.doPut('cm/updateSaveChangePriority', params);
+    }
+
+    getChangePriorityList(params) {
+        return this.doPut('cm/getChangePriorityList', params);
+    }
+
+    getCmAuxiliaryData(params) {
+        return this.doPut('cm/getCmAuxiliaryData', params);
+    }
+
+    getCmData(params) {
+        return this.doPut('cm/getCmData', params);
+    }
+
+    getSavedCustomElementData(params) {
+        return this.doPut('generic/dataCapture/getSavedDataa', params);
+    }
+
+    saveCustomElementDataForCm(params) {
+        return this.doPut('cm/dataCapture/saveData', params);
+    }
+
+    getCmTypesToCreate(params) {
+        return this.doPut("cm/getCmTypesToCreate", params);
+    }
+
+    saveOrUpdateCmRecord(params) {
+        return this.doPut('cm/createOrUpdate', params);
+    }
+
+    getCmActionHistoryList(params) {
+        return this.doPut('cm/getCmActionHistoryList', params);
+    }
+
+    findChangeManagement(params) {
+        return this.doPut('find/changeManagement', params);
+    }
+
+    deleteCm(params) {
+        return this.doPut("cm/delete", params);
     }
 
     static factory($q, $http, restService) {
