@@ -1,4 +1,4 @@
-// LINT_TAG CE911E726C629D84D85314CCF48F8C3F633A55623407B6B0C8ED1FC1F6922CA0
+// LINT_TAG FF5DD53AEAEC52E27142B65BD2B2717669FA3D26A6A7052BECBC4FA54F8EB3A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5255,8 +5255,12 @@ class NcIdentificationController extends NonconformanceController {
         if (flowableCustomElements && flowableCustomElements.length > 0) {
             this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
         }
-        if (this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
-            this.ncRecord.ncFactoryCode = rec.factoryCode;
+        this.setFactoryCode(rec.factoryCode);
+    }
+
+    setFactoryCode(factoryCode) {
+        if (!this.isNcPopulatedFromRI() && !this.isNcPopulatedFromIP() && this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
+            this.ncRecord.ncFactoryCode = factoryCode;
         }
     }
 
@@ -7388,6 +7392,14 @@ class NcIdentificationController extends NonconformanceController {
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
         }, 0);
+    }
+
+    isNcPopulatedFromRI() {
+        return this.ncRecord.modLinkFrom == "RI" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
+    }
+
+    isNcPopulatedFromIP() {
+        return this.ncRecord.modLinkFrom == "IP" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
     }
 }
 
