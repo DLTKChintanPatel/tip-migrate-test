@@ -129,7 +129,7 @@ public class TcmParameterMigrationService extends BaseMigrationService {
             gtStockRoomMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
             gtTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, resultantMigrationDTO);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 

@@ -209,10 +209,8 @@ public class RiParameterMigrationService extends BaseMigrationService {
             try {
                 saveOrUpdateRiParameterMigrationData(resultantMigrationDTO, riParameterMigrationDTO, importTracker);
                 importTracker.logSaveSuccessful(recordType, "No Record Details", operationType);
-            } catch (Exception ex) {
+            } catch (Throwable ex) {
                 importTracker.logException(recordType, "No Record Details", operationType, ex);
-            } catch (Throwable th) {
-                importTracker.logException(recordType, "No Record Details", operationType, th);
             }
         }
     }
@@ -226,7 +224,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
             approvalGroupMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
             customElementMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 

@@ -169,8 +169,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
             try {
                 importRecordInBatch(tracker, migrationDTO, recordList);
             } catch (Exception ex) {
-                tracker.getMigrationLoggerService()
-                        .exception("Error occurred while processing IP types", ex);
+                tracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -192,7 +191,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
         try {
             gOperationStatusMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 
@@ -209,6 +208,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 importTracker.logDuplicate(recordType, getRecordDetails(typeMigrationDTO.getIpType()));
             } else {
+                importTracker.logProcessing(recordType, getRecordDetails(typeObj));
                 importTypeMainRecord(typeMigrationDTO, existingRecord, importTracker, operationType);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
@@ -223,11 +223,11 @@ public class IpTypeMigrationService extends BaseMigrationService {
                         typeMigrationDTO.getgUiRecordsToElementsList(),
                         typeMigrationDTO.getgUiLayoutList(),
                         importTracker);
+                importTracker.logSaveSuccessful(recordType, getRecordDetails(typeObj), operationType);
             }
         } catch (Throwable ex) {
             recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
             importTracker.logException(recordType, getRecordDetails(typeObj), operationType, ex);
-            ex.printStackTrace();
         }
     }
 
@@ -275,7 +275,6 @@ public class IpTypeMigrationService extends BaseMigrationService {
 
         typeObj.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, typeObj.getAttachmentGrp(), moduleName, srcBusinessUnit, typeObj.getBusinessUnit()));
         ipTypeDAO.saveUpdateDeleteIpType(typeObj, existingRecord, existingRecord == null, false);
-        importTracker.logSaveSuccessful(recordType, getRecordDetails(typeObj), operationType);
     }
 
     private long saveMemoHtml(String businessUnit, String htmlText) throws IOException {

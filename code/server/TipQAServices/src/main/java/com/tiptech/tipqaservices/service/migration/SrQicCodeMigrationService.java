@@ -52,7 +52,7 @@ public class SrQicCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, srQICCodes.getQicCode());
                 }
                 for (String srQICCodes : srQicCodeList) {
-                    exportTracker.logExportFailure(recordType, srQICCodes, null);
+                    exportTracker.logNotFound(recordType, srQICCodes);
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType, String.join(", ", srQicCodeList), ex);
@@ -64,36 +64,40 @@ public class SrQicCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getSrQicCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, SrQICCodes> existingCodeMap = getExistingSrQICodesMap(resultantMigrationDTO.getSrQicCodeList(), businessUnitList);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, SrQICCodes> existingCodeMap = getExistingSrQICodesMap(resultantMigrationDTO.getSrQicCodeList(), businessUnitList);
 
-            for (SrQICCodes code : resultantMigrationDTO.getSrQicCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCodeMap.get(code.getQicCode()) != null, importTracker);
-                RecordAndStatus<SrQICCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getSrQicCodesMap(), code.getQicCode(), code);
-                if (!isNull(operationType)) {
-                    try {
-                        code.setDateRevised(currentDate);
-                        code.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            SrQICCodes previousRecord = existingCodeMap.get(code.getQicCode());
-                            code.setQicCodesPk(previousRecord.getQicCodesPk());
-                            code.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            code.setQicCodesPk(0);
-                            code.setBusinessUnit(userInfo.getBusinessUnit());
+                for (SrQICCodes code : resultantMigrationDTO.getSrQicCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCodeMap.get(code.getQicCode()) != null, importTracker);
+                    RecordAndStatus<SrQICCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getSrQicCodesMap(), code.getQicCode(), code);
+                    if (!isNull(operationType)) {
+                        try {
+                            code.setDateRevised(currentDate);
+                            code.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                SrQICCodes previousRecord = existingCodeMap.get(code.getQicCode());
+                                code.setQicCodesPk(previousRecord.getQicCodesPk());
+                                code.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                code.setQicCodesPk(0);
+                                code.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            srQICCodesDAO.saveOrUpdate(code);
+                            importTracker.logSaveSuccessful(recordType, code.getQicCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, code.getQicCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        srQICCodesDAO.saveOrUpdate(code);
-                        importTracker.logSaveSuccessful(recordType, code.getQicCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, code.getQicCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, code.getQicCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, code.getQicCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

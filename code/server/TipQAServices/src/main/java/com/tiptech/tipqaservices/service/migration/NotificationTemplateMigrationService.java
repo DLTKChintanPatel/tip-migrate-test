@@ -81,7 +81,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, clonedTemplate.getDescription() + ", " + moduleType);
                 }
                 for (String description : filteredDescriptions) {
-                    exportTracker.logExportFailure(recordType, description + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, description + ", " + moduleType);
                 }
             } catch (Exception ex) {
                 exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDescriptions), ex);
@@ -116,8 +116,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                 try {
                     importRecordInBatch(importTracker, entry.getValue(), moduleType, businessUnitList);
                 } catch (Exception ex) {
-                    importTracker.getMigrationLoggerService()
-                            .exception("Error occurred while processing notification templates of module type " + moduleType, ex);
+                    importTracker.logExceptionInBatch(recordType + "(" + moduleType + ")", ex);
                 }
             }
         }
