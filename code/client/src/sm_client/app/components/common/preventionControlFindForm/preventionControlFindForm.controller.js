@@ -1,4 +1,4 @@
-// LINT_TAG 92F3B31CE1AC75F88C5510F1660A83E87632A074809E9114214843D9A88A001F
+// LINT_TAG 57BE96DEB4F1B7D202A0D9D38BA6B27BFDE04CFE3D20A91906F09A3AA82535FA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -40,6 +40,10 @@ class PreventionControlFindFormController {
         this.isOKDisabled = false;
     }
 
+    ready () {
+        this.preventionControlMRUValues = this.dataService.getMRUList("preventionControlMRU");
+    }
+
     isNullOrEmpty ( field ) {
         if ( field == '' || field == null || field == 0 ) {
             return true;
@@ -59,7 +63,7 @@ class PreventionControlFindFormController {
         this.preventionControlListGridData = [];
         let params = {
             "preventionControl": this.findForm.preventionControl,
-            "RStatus":           'A',
+            "rStatus":           'A',
             "businessUnit":      this.userData.businessUnit
         };
         this.dataService.getPreventionControlList( params ).then( data =>{
@@ -137,6 +141,7 @@ class PreventionControlFindFormController {
     clickPreventionControlOkFunction () {
         let dataGrid = getGridInstance( this.preventionControlListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
+        selectedRows.forEach(row => this.dataService.addMRUEntry('preventionControlMRU', row.preventionControl));
         parentScope.preventionControlFindFormGridClickOK( selectedRows );
         angular.element('#preventionControlQuery').modal('hide');
     }
@@ -159,6 +164,7 @@ export function openPreventionControlFindForm ( pageScope, preventionControl, mu
     parentScope = pageScope;
     ffc.preventionControl = preventionControl;
     ffc.multi = multiSelect;
+    ffc.ready();
 }
 
 export default PreventionControlFindFormController;

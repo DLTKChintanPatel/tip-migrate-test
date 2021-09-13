@@ -1,4 +1,4 @@
-// LINT_TAG 85F7283779F22A6A00CE4370D4C94365E012B6BCE8F7065FA5966DC52FCBEE3D
+// LINT_TAG 5B138C22F2EB78F4DDABA2F3CE266B26F9892A11669CD04C3409445B36C0AF46
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -200,6 +200,7 @@ class FailureModeEffectsController extends ComponentController {
         if (this.isNullOrEmpty(this.fmeTypeSelect)) {
             return;
         }
+        angular.element('#fmeTypeSelectId').modal('hide');
         let fmeType = this.fmeTypeSelect;
         let fmeData = this.getEmptyFmeData();
         fmeData.fmeRecord = this.getNewFmeRecord(fmeType);
@@ -337,6 +338,7 @@ class FailureModeEffectsController extends ComponentController {
             'printRelatedAttachments': false,
             'headerImage':             true,
             'includeTaskPlanning':     true,
+            'reportType':              null
         };
         this.fmeReportOptionChanged();
         angular.element('#processReport').modal('show');
@@ -364,41 +366,41 @@ class FailureModeEffectsController extends ComponentController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        if (this.domain.fmeProcessReportTypeList == null || this.domain.fmeProcessReportTypeList.length < 1) {
-            this.failureModeEffectsService.getFmeProcessReportTypeList(params).then(data => {
-                console.log(data);
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let tempFmeProcessTypeList = [];
-                    if (data.fmeProcessReportList) {
-                        tempFmeProcessTypeList = data.fmeProcessReportList.sort((a, b) => a.fmeRptTypeOrder - b.fmeRptTypeOrder);
-                    }
-                    this.domain.fmeProcessReportTypeList = tempFmeProcessTypeList;
-                    if (this.domain.fmeTypeToFmeProcessReportList == null || this.domain.fmeTypeToFmeProcessReportList.length < 1) {
-                        this.failureModeEffectsService.getFmeTypeToRptTypeRelList(params).then(data => {
-                            console.log(data);
-                            if (data.message) {
-                                let warningMessage = data.message;
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                this.domain.fmeTypeToFmeProcessReportList = data.fmeTypeToFmeProcessReportList;
-                                this.filterReportSetup();
-                            }
-                        });
-                    }
+        this.failureModeEffectsService.getFmeProcessReportTypeList(params).then(data => {
+            console.log(data);
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let tempFmeProcessTypeList = [];
+                if (data.fmeProcessReportList) {
+                    tempFmeProcessTypeList = data.fmeProcessReportList.sort((a, b) => {
+                        if (a.fmeRptTypeOrder - b.fmeRptTypeOrder != 0) {
+                            return a.fmeRptTypeOrder - b.fmeRptTypeOrder;
+                        } else {
+                            return a.fmeRptType > b.fmeRptType ? 1 : -1;
+                        }
+                    });
                 }
-            });
-        } else {
-            this.filterReportSetup();
-        }
+                this.domain.fmeProcessReportTypeList = tempFmeProcessTypeList;
+                this.failureModeEffectsService.getFmeTypeToRptTypeRelList(params).then(data => {
+                    console.log(data);
+                    if (data.message) {
+                        let warningMessage = data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.fmeTypeToFmeProcessReportList = data.fmeTypeToFmeProcessReportList;
+                        this.filterReportSetup();
+                    }
+                });
+            }
+        });
     }
 
     filterReportSetup() {
         let selectedFmeType = [];
-        if (this.processReport.reportOption == "selectedCurFme") {
-            selectedFmeType.push(this.domain.fmeData.fmeType);
+        if (this.processReport.reportOption == "selectedCurFme" && this.domain.fmeData && this.domain.fmeData.fmeType) {
+            selectedFmeType.push(this.domain.fmeData.fmeType.type);
         } else if (this.processReport.reportOption == "selectedFme") {
             selectedFmeType = this.domain.allSelectedFmeListRows.map(item => item.fmeType);
         } else {
@@ -419,7 +421,7 @@ class FailureModeEffectsController extends ComponentController {
                  || (this.processReport.reportType
                     && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
             )) {
-            this.processReport.reportType = this.reportTypeList[0];
+            // this.processReport.reportType = this.reportTypeList[0];
         }
         this.fmeProcessReportTypeChanged();
     }
@@ -437,7 +439,8 @@ class FailureModeEffectsController extends ComponentController {
     prepParamsForReport() {
         let params = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'reportBusinessUnit': this.fmeProcessReport.businessUnit,
+            'businessUnit':       this.userData.businessUnit
         };
         if (this.processReport.reportOption == "selectedCurFme") {
             params.fmesnList = [];

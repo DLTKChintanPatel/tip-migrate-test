@@ -1,4 +1,4 @@
-// LINT_TAG 20AC1A27CD9BC93B233B37284B953690A2306C9E726D4F9091373949C50BE53
+// LINT_TAG C55D410E3AAD863F81B0681A054F40CDF156358BC7CFCDE3EE613674D7F66E61
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1767,6 +1767,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     if (ncLineList[i].ncDesc) {
                         ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
                     }
+                    if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
+                        ncLineList[i].isLetterUpdating = "T";
+                    }
                 }
                 let params = {
                     "ncLineList":   ncLineList,
@@ -1796,7 +1799,9 @@ class ncDiscrepancyController extends NonconformanceController {
                                 if (data.ncLineC) {
                                     this.ncData.nclinesCaCo = data.ncLineC;
                                 }
-                                self.saveCustomElementsData(self.ncLineItem.ncLetter).then(() => {
+                                let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineList);
+
+                                self.saveCustomElementsData(self.ncLineItem.ncLetter, null, null, docRevision).then(() => {
                                     self.ncData.nclines = data.ncLineList;
                                     self.ncLineItem = self.getNCLine(self.scope.currentNumber);
                                     self.resetMemoTextFlags();
@@ -1967,7 +1972,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         };
         let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = "";
+        let modLinkFrom = "NC";
 
         this.ncDiscrepancyService.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {

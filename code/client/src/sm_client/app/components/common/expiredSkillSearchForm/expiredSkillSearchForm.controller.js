@@ -1,4 +1,4 @@
-// LINT_TAG FF5A42A792C07F9E8C3DD256317F7CB92223F13EFC7751DA92C457C2DE402115
+// LINT_TAG 2660A6206B2C1BF1883A0A2ED3606CB5AECF4E8F839F5AA4D7603D6957DB51
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -62,6 +62,9 @@ class ExpiredSkillSearchFormController {
                         item.dateSkillExpires = item.dateSkillExpires ? new Date(item.dateSkillExpires) : null;
                         item.dateExtended = item.dateExtended ? new Date(item.dateExtended) : null;
                     });
+                    var dataGrid = getGridInstance(this.expiredSkillSearchListGridContainer);
+                    dataGrid.deselectAll();
+                    dataGrid.selectRowsByIndexes(0);
                 }
                 if (!this.expiredSkillSearchListGridData || !(this.expiredSkillSearchListGridData.length > 0) ) {
                     this.isOKDisabled = true;

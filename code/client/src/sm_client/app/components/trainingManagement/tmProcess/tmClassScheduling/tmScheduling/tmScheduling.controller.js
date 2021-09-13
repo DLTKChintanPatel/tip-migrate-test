@@ -1,4 +1,4 @@
-// LINT_TAG 6707546FA6DA8095921CB4C6C8439231DCD217D87580B4463A9FD5E49FE6F7B2
+// LINT_TAG 7FD72505514075E94C827548325048E76EF54B0BF9D5ECFF75E3128CF610443
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -18,6 +18,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.tmClassSchedulingListGridContainer = this.enums.TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER;
         this.tmClassSchedulingListGenericName = this.enums.TM_SCHEDULING_LIST_GENERIC_NAME;
         this.tmClassSchedulingListData = [];
+        this.newlyCreatedTmClassSchedulingListData = [];
         this.newRelation = false;
         this.selectedRelationKey = null;
         this.clickOkAction = null;
@@ -257,14 +258,6 @@ class TmSchedulingController extends TmClassSchedulingController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
 
-            if ( e.dataField == "personnelId" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    e.row.data.personnelId = args.value;
-                    self.domain.recordEdited = true;
-                    self.domain.saveDataDisable = false;
-                };
-            }
-
             if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'personnelId' ) {
                     e.editorElement.addClass( "uppercase" );
@@ -272,9 +265,8 @@ class TmSchedulingController extends TmClassSchedulingController {
             }
 
             e.editorOptions.disabled = e.parentType == "dataRow" && e.dataField == "reasonForAbsence" && e.row.data.attendance != "A";
-
-            e.editorOptions.onValueChanged = function ( args ) {
-                if ( e.parentType == 'dataRow' ) {
+            if (e.parentType == 'dataRow') {
+                e.editorOptions.onValueChanged = function ( args ) {
                     $log.info('onValueChanged', args);
                     if (e.dataField == "personnelId") {
                         e.row.data.personnelId = args.value;
@@ -301,8 +293,8 @@ class TmSchedulingController extends TmClassSchedulingController {
                     }
                     self.domain.recordEdited = true;
                     self.domain.saveDataDisable = false;
-                }
-            };
+                };
+            }
         };
 
         let superOnRowScroll = gridConfig.onRowScroll;
@@ -381,6 +373,7 @@ class TmSchedulingController extends TmClassSchedulingController {
             "revision":        0
         };
         this.tmClassSchedulingListData.push(entry);
+        this.newlyCreatedTmClassSchedulingListData.push(entry);
         this.selectedRelationKey = entry;
         this.newRelation = true;
         this.domain.recordIsEdited();
@@ -397,7 +390,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 if (!this.selectedRelationKey.dateAdded) {
                     this.selectedRelationKey.dateAdded = new Date();
                 }
-                this.domain.currentSelectedRecord.tmSchedulingDTO = [ this.selectedRelationKey ];
+                this.domain.currentSelectedRecord.tmSchedulingDTO = this.newlyCreatedTmClassSchedulingListData;
                 this.domain.currentSelectedRecord.numRegistered = this.tmClassSchedulingListData.length;
                 this.domain.currentSelectedRecord.newRelationInserted = this.newRelation;
                 let params = {
@@ -429,11 +422,13 @@ class TmSchedulingController extends TmClassSchedulingController {
                                 this.tmClassSchedulingListData = angular.copy(this.originalClassSchedulingData);
                                 this.domain.recordEdited = false;
                                 this.domain.saveDataDisable = true;
+                                this.newlyCreatedTmClassSchedulingListData = [];
                             } else if (data.message == 'CANCELING_DUPLICATE_PERSONNEL_ID_EXIST') {
                                 this.tmClassSchedulingListData = angular.copy(data.tmClassScheduleDTO[0].tmSchedulingDTO);
                                 this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                                 this.domain.recordEdited = false;
                                 this.domain.saveDataDisable = true;
+                                this.newlyCreatedTmClassSchedulingListData = [];
                                 this.selectedRelationKey = null;
                                 this.newRelation = false;
                                 this.updateHeaderData();
@@ -444,6 +439,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                             this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
+                            this.newlyCreatedTmClassSchedulingListData = [];
                             this.selectedRelationKey = null;
                             this.newRelation = false;
                             this.updateHeaderData();
@@ -516,6 +512,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.tmClassSchedulingListData = angular.copy(this.originalClassSchedulingData);
         this.domain.recordEdited = false;
         this.domain.saveDataDisable = true;
+        this.newlyCreatedTmClassSchedulingListData = [];
         this.selectedRelationKey = null;
         this.newRelation = false;
         let dataGrid = getGridInstance( this.tmClassSchedulingListGridContainer );
@@ -694,7 +691,7 @@ class TmSchedulingController extends TmClassSchedulingController {
             this.findFormLoaded.tipexpiredskillsearchform = true;
             this.timeout(() => {
                 angular.element("#expiredSkillSearchQuery").modal("show");
-                openExpiredSkillSearchForm(this, this.domain.currentSelectedRecord.skillLevel, this.domain.currentSelectedRecord.skillDesc, this.domain.currentSelectedRecord.businessUnit, false);
+                openExpiredSkillSearchForm(this, this.domain.currentSelectedRecord.skillLevel, this.domain.currentSelectedRecord.skillDesc, this.domain.currentSelectedRecord.businessUnit, true);
             }, 0);
         } else {
             this.warningMessage = this.vari[0].SKILL_LEVEL_MUST_BE_ENTERTED_ON_CLASS_TAB;
@@ -703,8 +700,11 @@ class TmSchedulingController extends TmClassSchedulingController {
     }
 
     expiredSkillSearchFormGridClickOK(selectedListRow) {
-        if (selectedListRow && selectedListRow[0]) {
-            this.createNewRelation(selectedListRow[0]);
+        this.newlyCreatedTmClassSchedulingListData = [];
+        if (selectedListRow) {
+            for (let i = 0; i < selectedListRow.length; i++) {
+                this.createNewRelation(selectedListRow[i]);
+            }
         }
         angular.element("#expiredSkillSearchQuery").modal("hide");
     }

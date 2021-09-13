@@ -1,4 +1,4 @@
-// LINT_TAG 1729FC0EF04E626D99D11C05CC2FB34D543F5F12600189477AB624150CFDCE46
+// LINT_TAG 221FB5F16D4F501DC585FAD5A0F36FD2E103377154178231B0DA219BCFA8A37E
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -410,13 +410,18 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
-        this.measurementReqDisable = true;
-        this.measurementShowDisable = true;
+        this.measurementReqDisable = false;
+        this.measurementShowDisable = false;
         this.critRecord = this.specificcalibrationdomain.modifiedCritRecord ? angular.copy( this.specificcalibrationdomain.modifiedCritRecord ) : angular.copy( this.specificcalibrationdomain.selectedListRow );
         if ( this.critRecord ) {
             this.specificcalibrationdomain.toolNum = this.critRecord.toolNum;
@@ -433,7 +438,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.classCodeChanged();
             this.skillLevelChanged();
             //this.enableDisableFrequencyFields();
-            this.enableDisableMeasurmentReq();
             this.numberRowsPerPiece = this.critRecord.preloadQtyType == "S" ? false : true;
             this.handleTolearenceTypeSelection();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
@@ -482,33 +486,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
 
     convertStringToBoolean ( property ) {
         return property == "T" ? true : false;
-    }
-
-    enableDisableMeasurmentReq (updateMeasurement = false) {
-        if ( this.critRecord.measurementType == "A" ) {
-        // if ( this.DataCapture == "A" ) {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.measurementShowDisable = false;
-            if (updateMeasurement) {
-                this.critRecord.measurementReq = "F";
-            }
-            this.critRecord.allowAttributeSpecs = "F";
-            this.emptyCharecteristicFields();
-        } else {
-            this.measurementReqDisable = false;
-            this.measurementShowDisable = true;
-            if (updateMeasurement) {
-                this.critRecord.measurementReq = "T";
-            }
-            this.critRecord.allowAttributeSpecs = "F";
-            this.toleranceControlDisable = false;
-            if ( !this.dataLoading ) {
-                this.critRecord.measurementReq == "F";
-            }
-        }
-        //this.defaultPreloadDataCaptureInfo();
-        this.dataChanged();
     }
 
     changeMeasurementReq () {
@@ -794,7 +771,6 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.critRecord.instText = "";
         this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
-        this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );

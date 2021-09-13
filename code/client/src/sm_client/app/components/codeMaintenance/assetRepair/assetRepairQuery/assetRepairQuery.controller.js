@@ -1,4 +1,4 @@
-// LINT_TAG 48610A32B8FEAA63FFADB4EB56373CFD24602D17788736FC4963D132B5ECBD89
+// LINT_TAG FDDE3FC7D88ACD5F32A7BD1474732F9D9C457565E547B8EF6C372D2FA38FF700
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -163,7 +163,7 @@ class AssetRepairQueryController extends AssetRepairController {
         this.dataService.listAssetRepair( params )
             .then( data => {
                 $log.info( 'listAssetRepair: ', data );
-                if ( data.data.message ) {
+                if ( data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.domain.messageDialogBoxService)) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.domain.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

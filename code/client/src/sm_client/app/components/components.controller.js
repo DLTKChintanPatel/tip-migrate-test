@@ -1,4 +1,4 @@
-// LINT_TAG 6F06513213C7A14A8235C83C88257B7346B3E449FA5CDC4DCEFAD125331800B8
+// LINT_TAG E631A16AF5CF17BAE1E956C18B3B0B87AF4685A8B99549C8D97A4E1F7092A6BF
 /**
  * Base controller class
  */
@@ -39,6 +39,7 @@ class ComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.auditTrailModule = "";
+        this.auditCustomElementListByAuditIndex = [];
         this.selectedGridColumnsWithOriginalOrder = null;
         //Added to clear domain on business Unit change
         if (domain) {
@@ -137,6 +138,10 @@ class ComponentController {
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
+        };
+
+        this.moduleAuditTablesMapper = {
+            "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
         };
 
         this.initModal();
@@ -1348,6 +1353,9 @@ class ComponentController {
             str = "" + date.getSeconds();
             let seconds = pad.substring(0, pad.length - str.length) + str;
             let amOrPm = hours >= 12 ? ' pm' : ' am';
+            if (hours > 12) {
+                hours = hours - 12;
+            }
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             if (frmtDate.includes("NaN")) {
@@ -1519,12 +1527,14 @@ class ComponentController {
             this.initAuditTrailGridData();
             this.initAuditTrailMemoAttach();
             this.currentResultRemarkMemoText = "";
+            this.auditCustomElementListByAuditIndex = [];
             setTimeout(() => {
                 for (let i = 0; i < this.allAuditTrails.length; i++) {
                     let gridInstanceTmp = getGridInstance(this.auditTrailGridContainers[i]);
                     if (gridInstanceTmp !== undefined) {
                         getGridInstance(this.auditTrailGridContainers[i]).updateDimensions();
                     }
+                    this.auditCustomElementListByAuditIndex.push([]);
                 }
                 MYSCOPE.get(this).$apply();
             }, 0);
@@ -1670,6 +1680,7 @@ class ComponentController {
             $log.info('onSelectionChanged', e);
             this.loadAuditGridMemoAttach(e);
             this.loadAuditResultRemark(e.selectedRowsData[0]);
+            this.loadAuditDataSegments(e);
         };
 
         return gridConfig;
@@ -1688,6 +1699,28 @@ class ComponentController {
                     self.loadMemoText(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
                     self.setupAttachment(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
                 }
+            }
+        }
+    }
+
+    loadAuditDataSegments(e) {
+        let table = e.model.vm.gridcontainer.slice(14);
+
+        if (this.isNullOrUndefined(this.moduleAuditTablesMapper[this.auditTrailModule]) || !this.moduleAuditTablesMapper[this.auditTrailModule].includes(table)) {
+            return;
+        }
+
+        let selectedAuditRecord = e.selectedRowsData[0];
+
+        for (let i = 0; i < this.allAuditTrails.length; i++) {
+            if (this.allAuditTrails[i].tableName == table) {
+                let param = {
+                    "auditTrailIndex":     i,
+                    "tableName":           table,
+                    "selectedAuditRecord": selectedAuditRecord,
+                };
+                MYSCOPE.get(this).$broadcast('LOAD_DATA_SEGMENT_FOR_AUDIT_REV', param);
+                break;
             }
         }
     }
@@ -2547,6 +2580,24 @@ class ComponentController {
         });
     }
 
+    // Get SFE PwAdmin Data
+    getSfePwadmin(messageDialogBoxService) {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+        };
+        return this.dataService.getSFEPwAdmin(params)
+            .then(result => result.data)
+            .then(data => {
+                $log.info('get sfepwadmin: ', data);
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                return data;
+            });
+    }
+
     //Creates a general topic name for record lock subscription
     createRecordLockSubscriptionTopic(moduleName, uniqueIdentifier, busienssUnit) {
         return moduleName + uniqueIdentifier + busienssUnit;
@@ -2822,6 +2873,25 @@ class ComponentController {
                 this.commonLogoutEventListener();
             }
         });
+    }
+
+    fillUpFromToDatesIfNull(record, fromField, toField) {
+        if (this.isNullOrEmpty(record[toField])) {
+            record[toField] = new Date();
+            record[toField] = !this.isNullOrEmpty(record[fromField]) && record[fromField] > record[toField] ? record[fromField] : record[toField];
+        }
+        if (this.isNullOrEmpty(record[fromField])) {
+            record[fromField] = new Date();
+            record[fromField] = !this.isNullOrEmpty(record[toField]) && record[toField] < record[fromField] ? record[toField] : record[fromField];
+        }
+    }
+
+    isMessageTypeInfo(message, messageType, messageDialogBoxService) {
+        if (messageType == "INFO") {
+            messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 }
 

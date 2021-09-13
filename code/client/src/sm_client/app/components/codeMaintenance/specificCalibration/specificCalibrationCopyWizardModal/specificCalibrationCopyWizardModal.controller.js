@@ -1,4 +1,4 @@
-// LINT_TAG DF717668D3DC69A6822348CACDCEC2A9D35D624228431800772C061DB2D0FC8D
+// LINT_TAG 47B374C29AAE6047DEC8525E82025089E6C729C8589278CF355A89865C2F183E
 'use strict';
 import $log from 'hlog';
 
@@ -351,7 +351,7 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             "mode":               'multiple',
             "showCheckBoxesMode": 'none'
         };
-        gridConfig.height = 350;
+        gridConfig.height = window.innerHeight - 205;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -506,7 +506,7 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             "mode":          'cell',
             'allowUpdating': true
         };
-        gridConfig.height = 350;
+        gridConfig.height = 400;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -551,7 +551,7 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height = 350;
+        gridConfig.height = 400;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

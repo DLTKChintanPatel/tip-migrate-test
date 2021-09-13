@@ -1,4 +1,4 @@
-// LINT_TAG D67607C8D656D37B6FD7256D1963D2F6C70785775F574BD06F0017DC1145F120
+// LINT_TAG 1C0AF4CE937D5E435186DD45136969555112BD4439738BAFBB589EDDF7445680
 
 'use strict';
 
@@ -80,7 +80,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
 
         this.tmCourseTemplateListService.queryTmCourseTemplate(params).then( data => {
             $log.info("queryRIList result: ", data);
-            if ( data.message ) {
+            if ( data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

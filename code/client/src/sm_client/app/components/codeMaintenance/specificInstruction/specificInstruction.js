@@ -1,11 +1,11 @@
-// LINT_TAG DAFAA3EC8DED94F1FD65096D69530DCAAAA62BC132ED63E3F908D6CC5E1587FD
+// LINT_TAG 5F0A4AD5B563E2D00259A84386FBD3E573CF351EA3721AFD6DEDDE2C918F83B4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import specificInstructionComponent from './specificInstruction.component';
 import specificInstructionDomain from './specificInstruction.domain';
-import specificInstructionService from './specificInstruction.svc';
+import SpecificInstructionService from './specificInstruction.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -38,7 +38,7 @@ let specificInstruction = angular.module('app.codemaintenance.specificinstructio
             });
     })
     .directive('specificinstruction', specificInstructionComponent)
-    .factory('specificInstructionService', specificInstructionService.factory)
+    .factory('specificInstructionService', SpecificInstructionService.factory)
     .factory('specificInstructionDomain', specificInstructionDomain.factory);
 
 export default specificInstruction;

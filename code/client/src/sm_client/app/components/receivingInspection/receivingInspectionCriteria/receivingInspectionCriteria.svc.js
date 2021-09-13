@@ -1,4 +1,4 @@
-// LINT_TAG 13665DC28D120E5381DF589FB202DDDEE84F13043C3369AB8D1DC7AF8C897076
+// LINT_TAG D7B44922B1653C6FB06FF0B7561DAA60011286624C2EEBA24C729C5AE9D0F1B3
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -192,17 +192,6 @@ class ReceivingInspectionCriteriaService {
                 }
             },
             "cssClass": 'readonly',
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'gdtPrimary',
-            "caption":      lang.GDT,
-            "cellTemplate": function (cellElement, cellInfo) {
-                cellElement.append("<div>" + cellInfo.text + "</div>")
-                    .css("font-family", "verisurfgdt");
-            },
-            "allowEditing": false,
-            "cssClass":     'readonly'
         },
         {
             "alignment":    'center',
@@ -612,6 +601,52 @@ class ReceivingInspectionCriteriaService {
                 let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
                 return cellvalue;
             }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'gdtPrimary',
+            "caption":      lang.GDT,
+            "cellTemplate": function (cellElement, cellInfo) {
+                cellElement.append("<div>" + cellInfo.text + "</div>")
+                    .css("font-family", "verisurfgdt");
+            },
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'gdtDescription',
+            "caption":      lang.GDT_DESC,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'negativeTolerance',
+            "caption":      lang.NEGATIVE_TOLERANCE,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'bilateralTolerance',
+            "caption":      lang.BILETERAL_TOLERANCE,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'positiveTolerance',
+            "caption":      lang.POSITIVE_TOLERANCE,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'toleranceType',
+            "caption":      lang.TOLERANCE_CONTROL,
+            "allowEditing": false,
+            "cssClass":     'readonly'
         }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 4EC46E71A59EE0C9B012E71259F7CC63BDC8AB07F501B816B46DBF608780F3FD
+// LINT_TAG 2E39B1F18641624C917362EA5EC89B0F0B87725D97937DBB6F93BA311DF41701
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -528,17 +528,6 @@ class IpDefaultCriteriaController extends ComponentController {
     }
 
     enableDisableMeasurmentReq() {
-        if (this.critRecord.measurementType == "A") {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.critRecord.measurementReq = "F";
-            this.emptyCharecteristicFields();
-        } else {
-            this.measurementReqDisable = false;
-            if (!this.dataLoading) {
-                this.critRecord.measurementReq == "F";
-            }
-        }
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }

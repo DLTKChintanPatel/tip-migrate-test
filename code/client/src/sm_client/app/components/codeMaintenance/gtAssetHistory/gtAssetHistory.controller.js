@@ -1,4 +1,4 @@
-// LINT_TAG EA9741D1CCD0F5DF3D159581551666657A21105E69F881671B6D807CFFAE1685
+// LINT_TAG 51C4B04DA9394B160A96AAE6082248087BAB714154189F60A01EC44EC09E4110
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -13,6 +13,7 @@ import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCent
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 
 class gtAssetHistoryController extends CodeMaintenanceController {
     constructor(gtAssetHistoryService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -146,19 +147,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
     }
 
     downloadReport () {
-        var params = this.prepParamsForReport();
-        this.dataService.printGTAssetHistory(params).then(result => {
-            var contentDispositionHeader = result.headers('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'octet/stream' });
-            let dllink = document.createElement('a');
-            dllink.href = window.URL.createObjectURL(file);
-            dllink.setAttribute("download", fileName);
-            document.body.appendChild(dllink);
-            dllink.click();
-            document.body.removeChild(dllink);
-            angular.element('#downloadCommentsModel').modal('hide');
-        });
+        let params = this.prepParamsForReport();
+        angular.element('#downloadCommentsModel').modal('hide');
+        downloadFileFromServer('PUT', 'gt/gtAssetHistory', params);
     }
 
     validateDates(a, b) {

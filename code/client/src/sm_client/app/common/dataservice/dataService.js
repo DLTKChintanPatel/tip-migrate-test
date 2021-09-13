@@ -1,4 +1,4 @@
-// LINT_TAG 9041B9D8CB5790149F7BD5F1961B7C99633DEB76C67358A77D71572EA89D73B1
+// LINT_TAG 8AD3B36B79046FEB5453B851F67AE396FC97666EDB039B5EEAF1B2BC62883855
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -212,6 +212,10 @@ class DataService {
 
     getCurrentDBTime() {
         return this.doPut('getCurrentDBDate', {});
+    }
+
+    getAllTimeZoneList() {
+        return this.doPut('getAllTimeZoneList', {});
     }
 
     initStartMs() {
@@ -5061,6 +5065,10 @@ class DataService {
         return this.doPut('nc/dataCapture/getSavedData', params);
     }
 
+    getSavedCustomElementAuditDataForNc(params) {
+        return this.doPut('nc/dataCapture/getSavedAuditData', params);
+    }
+
     saveCustomElementDataForNc(params) {
         return this.doPut('nc/dataCapture/saveData', params);
     }
@@ -5960,6 +5968,10 @@ class DataService {
 
     getFmeTypeCaRelation(params) {
         return this.doPut('fme/getFmeTypeCaRelation', params);
+    }
+
+    getRskTypeCaRelation(params) {
+        return this.doPut('rsk/getRskTypeCaRelation', params);
     }
 
     findBinLocList(params) {
@@ -9792,6 +9804,14 @@ class DataService {
         return this.doPut('fme/dataCapture/saveData', params);
     }
 
+    getSavedCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/saveData', params);
+    }
+
     getSecGrpToFmeTypeRelList(params) {
         return this.doPut("securityGroup/fmeTypeRel/list", params);
     }
@@ -9936,14 +9956,6 @@ class DataService {
         return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
-    }
-
-    deleteRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
-    }
-
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
     }
@@ -9978,6 +9990,10 @@ class DataService {
 
     saveFmeTaskPlans(params) {
         return this.doPut('fme/saveFmeTaskPlans', params);
+    }
+
+    saveRskTaskPlans(params) {
+        return this.doPut('rsk/saveRskTaskPlans', params);
     }
 
     saveOrUpdateSrLetterDistribution(params) {
@@ -10082,6 +10098,10 @@ class DataService {
 
     saveLabelData(params) {
         return this.doPut('saveLabelData', params);
+    }
+
+    getRskTypeToRptTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeToRptTypeRelList', params);
     }
 
     exportGanttChart(params) {
@@ -10449,6 +10469,26 @@ class DataService {
 
     updateActionHistory(params) {
         return this.doPut('nc/updateActionHistory', params);
+    }
+
+    queryRskList(params) {
+        return this.doPut('rsk/queryRskList', params);
+    }
+
+    processToNextRSKStatus(params) {
+        return this.doPut('rsk/processToNextStatus', params);
+    }
+
+    getRskData(params) {
+        return this.doPut('rsk/getRiskManagementData', params);
+    }
+
+    getPotentialAreasOfImpactList(params) {
+        return this.doPut('rsk/getPotentialAreasOfImpactList', params);
+    }
+
+    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3F3AEAB36597F448D89DFE8FB094CA19BDD42184DDED70EFCD6CD6E1C9FC5C63
+// LINT_TAG 731B31E1D6EB05219DD82FC71908B44478F853C72153E8C47F46A9308322D185
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2019,6 +2019,45 @@ class IpInspectInspectController extends IpInspectController {
                                 angular.merge(rowData[i], result.ipCrit[i]);
                                 angular.merge(rowData[i], saveChecks); //Reset criteria save state.
                             }
+                            for (let i = 0; i < result.ipCrit.length; i++) {
+                                for (let j = 0; j < this.inspectionData.specificCriteriaDTOList.length; j++) {
+                                    if (result.ipCrit[i].numResultSn) {
+                                        if (this.inspectionData.specificCriteriaDTOList[j].numResultSn == result.ipCrit[i].numResultSn &&
+                                            this.inspectionData.specificCriteriaDTOList[j].businessUnit == result.ipCrit[i].businessUnit) {
+                                            this.inspectionData.specificCriteriaDTOList[j].kQualityIndex = result.ipCrit[i].kQualityIndex;
+                                            this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
+                                            this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
+                                        }
+                                    } else {
+                                        if (this.inspectionData.specificCriteriaDTOList[j].riResultPk == result.ipCrit[i].riResultPk) {
+                                            this.inspectionData.specificCriteriaDTOList[j].kQualityIndex = result.ipCrit[i].kQualityIndex;
+                                            this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
+                                            this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        let milStd1916Message = "";
+                        if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {
+                            milStd1916Message = (this.vari[0].K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
+                        }
+                        if (result.failedCritList && result.failedCritList.length > 0) {
+                            if (milStd1916Message.length > 0) {
+                                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                            } else {
+                                milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                            }
+                        }
+                        if (result.passedCritList && result.passedCritList.length > 0) {
+                            if (milStd1916Message.length > 0) {
+                                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                            } else {
+                                milStd1916Message = (this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                            }
+                        }
+                        if (milStd1916Message.length > 0) {
+                            this.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
                     this.domain.setFlagChange(false);
@@ -2103,7 +2142,16 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     manageRows () {
-        angular.element( '#ipInspectManageRows' ).modal( 'show' );
+        if (this.selectedCriteria.critIs100PctRequired == "T") {
+            let message = this.vari[0].MANAGE_ROWS_FAILED_CRITERIA_1916.replace( "%1%", this.selectedCriteria.critCode );
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.addRemainingMeasureRows();
+                }
+            });
+        } else {
+            angular.element( '#ipInspectManageRows' ).modal( 'show' );
+        }
     }
 
     saveRecordRow () {

@@ -36,11 +36,11 @@
         <div class="col-md-4"></div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.disableBtn.New"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.disableBtn.New  || vm.record.businessUnit != vm.userData.businessUnit"
                     ng-click="vm.newRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableBtn.Delete"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableBtn.Delete || vm.record.businessUnit != vm.userData.businessUnit"
                     ng-click="vm.deleteRecord()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
@@ -65,6 +65,7 @@
             securitygroups="vm.gridParameters.securityGroups"
             savestate="vm.gridParameters.savestate"
             deletestate="vm.gridParameters.deletestate"
+            gridcanedit= "!vm.domain.screenIsViewOnly && this.record && this.record.businessUnit && this.record.businessUnit == this.userData.businessUnit"
             pagescope="vm">
         </tipgrid>
     </div>

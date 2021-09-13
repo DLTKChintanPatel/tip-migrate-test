@@ -1,4 +1,4 @@
-// LINT_TAG 273D06BB985314AEB6399B311CB2A48232DA15CEC51ADDC8F3C9560BC6AE547F
+// LINT_TAG D842264111A7D6B9065738A52639927D0747FFAFD57E1220EE671456A2ABB4B6
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -11,8 +11,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openZoomMemoForm } from '../../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRel {
-    constructor(internalCustSerialNumRelFormViewService, dataService, $state, internalcustserialnumreldomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('internalCustSerialNumRelFormView', dataService, internalcustserialnumreldomain, internalCustSerialNumRelFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(internalCustSerialNumRelFormViewService, dataService, $state, internalcustserialnumreldomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('internalCustSerialNumRelFormView', dataService, internalcustserialnumreldomain, internalCustSerialNumRelFormViewService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

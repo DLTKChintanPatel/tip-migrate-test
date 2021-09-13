@@ -1,4 +1,4 @@
-// LINT_TAG F8A0DC637FE448C20AB75EAF7BF1D9C36ED9D4AA38860BD2E684867E0271ECE2
+// LINT_TAG 3BCB4CB2D2D70620B97DE9A781EA55E234DC5E6CEA72EDC44B33F71BDD0B91F0
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -83,7 +83,14 @@ class RskClosureController extends RiskManagementController {
             if (this.isClosureViewOnly()) {
                 this.setScreenViewOnly();
             }
+            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         });
+    }
+
+    getAllAttachmentBarSettings () {
+        let attachmentSettingsArray = [];
+        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        return attachmentSettingsArray.filter(settings => settings);
     }
 
     isClosureViewOnly() {
@@ -373,7 +380,7 @@ class RskClosureController extends RiskManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {
                 "id":                      "dateModified",
@@ -389,7 +396,7 @@ class RskClosureController extends RiskManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
                 "id":                      "rskDocumentCompleted",
@@ -405,7 +412,7 @@ class RskClosureController extends RiskManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "RSKP_DOCUMENT_COMPLETE"
+                "helpdoc_key":             "RSKP_DOCUMENT_COMPLETE"
             },
             {
                 "id":                      "closureComment",
@@ -426,7 +433,7 @@ class RskClosureController extends RiskManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key": "CLOSURE_COMMENTS"
+                "helpdoc_key":             "CLOSURE_COMMENTS"
             }
         ];
         if (this.isViewOnlyUIConfig()) {

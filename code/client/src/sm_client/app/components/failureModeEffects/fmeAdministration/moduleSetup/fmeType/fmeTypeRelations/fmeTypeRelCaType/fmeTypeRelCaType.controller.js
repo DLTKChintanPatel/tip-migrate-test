@@ -1,4 +1,4 @@
-// LINT_TAG 3106D88EBD9D323000578F5B5AC3711599EB6B73DFDA0D8790240C1E17D84674
+// LINT_TAG D525C54C07F5A034AF550131CC657BF485E89B30FB761C6657CA3E40F4245501
 'use strict';
 
 import $log from 'hlog';
@@ -182,8 +182,8 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
-                    self.selectedRecordIndex = self.gridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                    self.selectedRelationIndex = self.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
                 }
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             } else {
@@ -308,6 +308,7 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
                             this.timeout(() => {
                                 let dataGrid = getGridInstance(this.gridContainer);
                                 dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "caType"));
+                                dataGrid.editCell(this.selectedRelationIndex, 'caType');
                             }, 100);
                         });
                     }
@@ -328,6 +329,7 @@ class FmeTypeRelCaTypeController extends FmeTypeController {
                 this.timeout(() => {
                     let dataGrid = getGridInstance(this.gridContainer);
                     dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "caType"));
+                    dataGrid.editCell(this.selectedRelationIndex, 'caType');
                 }, 0);
             });
         }

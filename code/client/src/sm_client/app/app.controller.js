@@ -1,4 +1,4 @@
-// LINT_TAG DE843D03996D748D43678D54A7D41606AEE51702AC91F34F0D3692645263AD65
+// LINT_TAG 1E92FD2CA8706F8344DDA987D0CFA9B6785D5DD44BF147954840030779064407
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4026,11 +4026,11 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPageMatch('FMEfrmFmeProcess'),
+                                        "isVisible":  this.userCanViewPage('FMEfrmFmeProcess1098'),
                                         "name":       lang.FAILURE_MODE_EFFECTS,
                                         "url":        "app.failuremodeeffects.fmelist",
                                         "parentName": "app.failuremodeeffects",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeProcess')
+                                        "accessType": this.userData && this.userData.menuAccessMap.FMEfrmFmeProcess1098 ? this.userData.menuAccessMap.FMEfrmFmeProcess1098.accessType : "N"
                                     }
                                 ]
                             }

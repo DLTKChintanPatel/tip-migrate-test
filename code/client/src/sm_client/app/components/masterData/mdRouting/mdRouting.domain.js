@@ -1,4 +1,4 @@
-// LINT_TAG 108A55772291B4DBC099FCC68D899F84195A3731697DF6DD4DE63FFD798FBBFF
+// LINT_TAG A6377CAE899B75239BD799080DBE6DFCDB8628C330199106E23FB840EA57F4E3
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,8 @@ class mdRoutingDomain {
         this.gridDataResults = [];
         this.selectedRoutingIndex = -1;
         this.selectedRouting = null;
+        this.alwEditRouteInspStepOnly = false;
+        this.allowedOpMethods = [ "I", "S" ];
     }
 
     clear () {

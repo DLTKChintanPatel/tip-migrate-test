@@ -1,4 +1,4 @@
-// LINT_TAG 7EF1689BC6F2662352654B5A506D1B8B05B1205D3FB30943543AE71530083D20
+// LINT_TAG B19693975B35F3AD6BB04DB28B6214B220E0548AE4990B91BE0BAB6ECD2F6CEE
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -42,6 +42,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+
+        if ($state.previousState.name != "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting") {
+            this.getSfeSetup();
+        }
 
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', ( event, arg ) => {
             this.getManufacturingPlanRouteCodeData();
@@ -94,16 +98,17 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     getRouteCodeData(routeData) {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         routeData.routeCode,
-            "alternate":         routeData.alternate,
-            "routingSequenceId": routeData.routingSequenceId,
-            "routeRev":          routeData.routeRev,
-            "routeNumber":       routeData.routeNumber,
-            "planNumber":        routeData.planNumber,
-            "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
-            "rStatus":           "A"
+            "businessUnit":           this.userData.businessUnit,
+            "routeCode":              routeData.routeCode,
+            "alternate":              routeData.alternate,
+            "routingSequenceId":      routeData.routingSequenceId,
+            "routeRev":               routeData.routeRev,
+            "routeNumber":            routeData.routeNumber,
+            "planNumber":             routeData.planNumber,
+            "planRevision":           routeData.planRevision,
+            "mrpRouteRev":            routeData.mrpRouteRev,
+            "rStatus":                "A",
+            "launchExternalTypeList": this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null
         };
         return this.dataService.getRoutingData(params)
             .then(data => {
@@ -119,6 +124,16 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     navigateToRouteTab() {
         this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+    }
+
+    getSfeSetup() {
+        return this.getSfePwadmin(this.messageDialogBoxService)
+            .then(data => {
+                if (this.isNullOrEmptyString(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                }
+            });
     }
 
     allowCreate() {
@@ -582,6 +597,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.fromCopyPlan = true;
                 this.currentSelectedIndex = null;
                 this.defaultSelectAll = true;
+                this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
                 openRouteCodeFindForm(this, false, false);
             }
         });

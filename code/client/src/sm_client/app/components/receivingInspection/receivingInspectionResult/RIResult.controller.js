@@ -1,4 +1,4 @@
-// LINT_TAG 52715A006B11CB03E9998559643258F756F562F4723AF847BA15819752C93F77
+// LINT_TAG 22DDDC37F716F887DC5039E35CE1A4925C3615DE3977F44648B4F22407AAEF43
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -423,6 +423,9 @@ class RIResultController extends ReceivingInspectionController {
         if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);
+            return;
+        }
+        if (!this.performMilStd1916Validation()) {
             return;
         }
         let params = {
@@ -1852,6 +1855,25 @@ class RIResultController extends ReceivingInspectionController {
                 angular.element('#warningMessRiIdent').modal('show');
             }
         });
+    }
+
+    performMilStd1916Validation() {
+        let isValid = true;
+        let specificCriteriaList = this.riCriteriaRecordList;
+        let failedcriteriaCodes = [];
+
+        for (var i = 0; i < specificCriteriaList.length; i++) {
+            if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V" && specificCriteriaList[i].critIs100PctRequired == "T" && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.domain.riIdentRec.riRecord.lotQty) {
+                failedcriteriaCodes = specificCriteriaList[i].critCode;
+            }
+        }
+        if (failedcriteriaCodes.length > 0) {
+            isValid = false;
+            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+
+        return isValid;
     }
 }
 

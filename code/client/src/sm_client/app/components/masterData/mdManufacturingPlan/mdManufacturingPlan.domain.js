@@ -1,4 +1,4 @@
-// LINT_TAG C5377310FD37105E031CCF8F086EA29A5460ADC4ADD71E121755B23A45D80D1A
+// LINT_TAG 211588C9B7B327C7691F5C9C9BA17CC4F562A27CB42665F65E69BE022E55E8E5
 'use strict';
 const AP = new WeakMap();
 import Enums from "../../common/enums";
@@ -42,6 +42,8 @@ class MdManufacturingPlanDomain {
             this.includeAttachments = window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS) && window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS) == "true" ? true : false;
             this.includeGraphicImage = window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE) && window.localStorage.getItem(this.enums.LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE) == "true" ? true : false;
         }
+        this.alwEditRouteInspStepOnly = false;
+        this.allowedOpMethods = [ "I", "S" ];
     }
 
     ifMfgPlanLatest() {

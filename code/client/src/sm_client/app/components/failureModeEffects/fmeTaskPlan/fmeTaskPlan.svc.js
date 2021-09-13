@@ -1,4 +1,4 @@
-// LINT_TAG F1C7D6636AE7B99790844BC040BB2A597F3CE3DFED17AD866E6DD75095F60812
+// LINT_TAG 2D6F81FE311109511728C813FFB13D3BF1865CC65E8F480D2A0C6A1276F51201
 'use strict';
 
 class FmeTaskPlanService {
@@ -232,155 +232,156 @@ class FmeTaskPlanService {
                 "allowEditing": true,
                 "width":        300
             },
-            // {
-            //     "caption":   lang.CONTROL_METHODS,
-            //     "columns":   [
             {
-                "alignment":          'center',
-                "dataField":          'preventionControl',
-                "caption":            lang.PREVENTION_CONTROL,
-                "allowEditing":       true,
-                "width":              300,
-                "headerCellTemplate": (columnHeader, headerInfo) => {
-                    if (self.domain.getFmeType() && self.domain.getFmeType().preventionControlVal == 'V') {
-                        columnHeader.addClass("red-color");
-                        columnHeader.append(`${lang.PREVENTION_CONTROL} *`);
-                    } else {
-                        columnHeader.append(lang.PREVENTION_CONTROL);
-                    }
-                },
-                "cellTemplate": (container, options) => {
-                    if (options.data.preventionControl) {
-                        container.append(`${options.data.preventionControl} `);
-                    }
-                    if (!self.isScreenReadOnly()) {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPreventionControlFindForm(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.preventionControl,
-                            "maxLength":      255,
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value);
+                "alignment": 'center',
+                "caption":   lang.CONTROL_METHODS,
+                "columns":   [
+                    {
+                        "alignment":          'center',
+                        "dataField":          'preventionControl',
+                        "caption":            lang.PREVENTION_CONTROL,
+                        "allowEditing":       true,
+                        "width":              300,
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            if (self.domain.getFmeType() && self.domain.getFmeType().preventionControlVal == 'V') {
+                                columnHeader.addClass("red-color");
+                                columnHeader.append(`${lang.PREVENTION_CONTROL} *`);
+                            } else {
+                                columnHeader.append(lang.PREVENTION_CONTROL);
                             }
-                        });
-                    if (!self.isScreenReadOnly()) {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                                    style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPreventionControlFindForm(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'occurrence',
-                "dataType":           'number',
-                "caption":            lang.OCCURRENCE,
-                "allowEditing":       true,
-                "headerCellTemplate": (columnHeader, headerInfo) => {
-                    columnHeader.addClass("red-color");
-                    columnHeader.append(`${lang.OCCURRENCE} *`);
-                },
-                "lookup": {
-                    "dataSource":  this.oneToTen,
-                    "valueExpr":   "value",
-                    "displayExpr": "label"
-                }
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'detectionControl',
-                "caption":            lang.DETECTION_CONTROL,
-                "allowEditing":       true,
-                "width":              300,
-                "headerCellTemplate": (columnHeader, headerInfo) => {
-                    if (self.domain.getFmeType() && self.domain.getFmeType().detectionControlVal == 'V') {
-                        columnHeader.addClass("red-color");
-                        columnHeader.append(`${lang.DETECTION_CONTROL} *`);
-                    } else {
-                        columnHeader.append(lang.DETECTION_CONTROL);
-                    }
-                },
-                "cellTemplate": (container, options) => {
-                    if (options.data.preventionControl) {
-                        container.append(`${options.data.detectionControl} `);
-                    }
-                    if (!self.isScreenReadOnly()) {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDetectionControlFindForm(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.detectionControl,
-                            "maxLength":      255,
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value);
+                        },
+                        "cellTemplate": (container, options) => {
+                            if (options.data.preventionControl) {
+                                container.append(`${options.data.preventionControl} `);
                             }
-                        });
-                    if (!self.isScreenReadOnly()) {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                                    style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDetectionControlFindForm(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'detection',
-                "dataType":           'number',
-                "caption":            lang.DETECTION,
-                "allowEditing":       true,
-                "headerCellTemplate": (columnHeader, headerInfo) => {
-                    columnHeader.addClass("red-color");
-                    columnHeader.append(`${lang.DETECTION} *`);
-                },
-                "lookup": {
-                    "dataSource":  this.oneToTen,
-                    "valueExpr":   "value",
-                    "displayExpr": "label"
-                }
+                            if (!self.isScreenReadOnly()) {
+                                container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPreventionControlFindForm(${options.rowIndex})"></i>`)($scope));
+                            }
+                        },
+                        "editCellTemplate": (cellElement, options) => {
+                            $('<div>')
+                                .appendTo(cellElement)
+                                .dxTextBox({
+                                    "value":          options.data.preventionControl,
+                                    "maxLength":      255,
+                                    "onValueChanged": (e) => {
+                                        options.setValue(e.value);
+                                    }
+                                });
+                            if (!self.isScreenReadOnly()) {
+                                let template = "";
+                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPreventionControlFindForm(${options.rowIndex})">`;
+                                template += `</i>`;
+                                cellElement.append($compile(template)($scope));
+                            }
+                        }
+                    },
+                    {
+                        "alignment":          'center',
+                        "dataField":          'occurrence',
+                        "dataType":           'number',
+                        "caption":            lang.OCCURRENCE,
+                        "allowEditing":       true,
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            columnHeader.addClass("red-color");
+                            columnHeader.append(`${lang.OCCURRENCE} *`);
+                        },
+                        "lookup": {
+                            "dataSource":  this.oneToTen,
+                            "valueExpr":   "value",
+                            "displayExpr": "label"
+                        }
+                    },
+                    {
+                        "alignment":          'center',
+                        "dataField":          'detectionControl',
+                        "caption":            lang.DETECTION_CONTROL,
+                        "allowEditing":       true,
+                        "width":              300,
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            if (self.domain.getFmeType() && self.domain.getFmeType().detectionControlVal == 'V') {
+                                columnHeader.addClass("red-color");
+                                columnHeader.append(`${lang.DETECTION_CONTROL} *`);
+                            } else {
+                                columnHeader.append(lang.DETECTION_CONTROL);
+                            }
+                        },
+                        "cellTemplate": (container, options) => {
+                            if (options.data.detectionControl) {
+                                container.append(`${options.data.detectionControl} `);
+                            }
+                            if (!self.isScreenReadOnly()) {
+                                container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDetectionControlFindForm(${options.rowIndex})"></i>`)($scope));
+                            }
+                        },
+                        "editCellTemplate": (cellElement, options) => {
+                            $('<div>')
+                                .appendTo(cellElement)
+                                .dxTextBox({
+                                    "value":          options.data.detectionControl,
+                                    "maxLength":      255,
+                                    "onValueChanged": (e) => {
+                                        options.setValue(e.value);
+                                    }
+                                });
+                            if (!self.isScreenReadOnly()) {
+                                let template = "";
+                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDetectionControlFindForm(${options.rowIndex})">`;
+                                template += `</i>`;
+                                cellElement.append($compile(template)($scope));
+                            }
+                        }
+                    },
+                    {
+                        "alignment":          'center',
+                        "dataField":          'detection',
+                        "dataType":           'number',
+                        "caption":            lang.DETECTION,
+                        "allowEditing":       true,
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            columnHeader.addClass("red-color");
+                            columnHeader.append(`${lang.DETECTION} *`);
+                        },
+                        "lookup": {
+                            "dataSource":  this.oneToTen,
+                            "valueExpr":   "value",
+                            "displayExpr": "label"
+                        }
 
+                    },
+                    {
+                        "alignment":          'center',
+                        "dataField":          'caRequired',
+                        "dataType":           'boolean',
+                        "caption":            lang.CA_REQUIRED,
+                        "allowEditing":       self.isEditCaRequiredAllowed(),
+                        "calculateCellValue": function(data) {
+                            let cellvalue = (data.caRequired == 'T' || data.caRequired == true) ? true : false;
+                            return cellvalue;
+                        },
+                        "setCellValue": function(rowData, value) {
+                            var newValue = (value == true ? 'T' : 'F');
+                            this.defaultSetCellValue(rowData, newValue);
+                        }
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'canumber',
+                        "caption":      lang.CANUMBER,
+                        "allowEditing": false,
+                        "width":        100
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'caStatus',
+                        "caption":      lang.CA_STATUS,
+                        "allowEditing": false,
+                        "width":        100,
+                    },
+                ]
             },
-            {
-                "alignment":          'center',
-                "dataField":          'caRequired',
-                "dataType":           'boolean',
-                "caption":            lang.CA_REQUIRED,
-                "allowEditing":       self.isEditCaRequiredAllowed(),
-                "calculateCellValue": function(data) {
-                    let cellvalue = (data.caRequired == 'T' || data.caRequired == true) ? true : false;
-                    return cellvalue;
-                },
-                "setCellValue": function(rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'canumber',
-                "caption":      lang.CANUMBER,
-                "allowEditing": false,
-                "width":        100
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'caStatus',
-                "caption":      lang.CA_STATUS,
-                "allowEditing": false,
-                "width":        50
-            },
-            //     ]
-            // },
             {
                 "alignment":    'center',
                 "dataField":    'rpn',
@@ -394,121 +395,123 @@ class FmeTaskPlanService {
                     }
                 }
             },
-            // {
-            //     "caption":   lang.RECOMMENDED_ACTION,
-            //     "columns":   [
             {
-                "alignment":    'center',
-                "dataField":    'action',
-                "caption":      lang.ACTION,
-                "width":        300,
-                "allowEditing": true
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'assignTo',
-                "caption":      lang.ASSIGNED_TO,
-                "cellTemplate": (container, options) => {
-                    if (options.data.assignTo) {
-                        container.append(`${options.data.assignTo} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
-                    }
-                    if (!self.isScreenReadOnly() && options.data.dateActionDue) {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.assignTo,
-                            "maxLength":      8,
-                            "onValueChanged": (e) => {
-                                if (self.validateAssignTo(e.value, options.data, options.rowIndex, cellElement, self)) {
-                                    if (!e.value && options.data.assignTo) {
-                                        self.clearEscalation(options.data);
-                                    }
-                                    options.setValue(e.value);
-                                }
+                "alignment": 'center',
+                "caption":   lang.RECOMMENDED_ACTION,
+                "columns":   [
+                    {
+                        "alignment":    'center',
+                        "dataField":    'action',
+                        "caption":      lang.ACTION,
+                        "width":        300,
+                        "allowEditing": true
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'assignTo',
+                        "caption":      lang.ASSIGNED_TO,
+                        "cellTemplate": (container, options) => {
+                            if (options.data.assignTo) {
+                                container.append(`${options.data.assignTo} `);
+                                container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                             }
-                        });
-                    if (!self.isScreenReadOnly() && options.data.dateActionDue) {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                                    style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
+                            if (!self.isScreenReadOnly() && (options.data.dateActionDue || (self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate != 'T'))) {
+                                container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
+                            }
+                        },
+                        "editCellTemplate": (cellElement, options) => {
+                            $('<div>')
+                                .appendTo(cellElement)
+                                .dxTextBox({
+                                    "value":          options.data.assignTo,
+                                    "maxLength":      8,
+                                    "onValueChanged": (e) => {
+                                        if (self.validateAssignTo(e.value, options.data, options.rowIndex, cellElement, self)) {
+                                            if (!e.value && options.data.assignTo) {
+                                                self.clearEscalation(options.data);
+                                            }
+                                            options.setValue(e.value);
+                                        }
+                                    }
+                                });
+                            if (!self.isScreenReadOnly() && (options.data.dateActionDue || (self.domain.getFmeType() && self.domain.getFmeType().reqTaskActionDueDate != 'T'))) {
+                                let template = "";
+                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                                template += `</i>`;
+                                cellElement.append($compile(template)($scope));
+                            }
+                        }
+                    },
+                    {
+                        "alignment": 'center',
+                        "dataField": 'dateActionDue',
+                        "caption":   lang.DATE_ACTION_DUE,
+                        "dataType":  "date"
+                    },
+                    {
+                        "alignment": 'center',
+                        "dataField": 'dateExtended',
+                        "caption":   lang.DATE_EXTENDED,
+                        "dataType":  "date"
+                    },
+                ]
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateActionDue',
-                "caption":   lang.DATE_ACTION_DUE,
-                "dataType":  "date"
+                "caption":   lang.RE_EVALUATION,
+                "columns":   [
+                    {
+                        "alignment":    'center',
+                        "dataField":    'reEvalSeverity',
+                        "dataType":     'number',
+                        "caption":      lang.SEVERITY,
+                        "allowEditing": true,
+                        "lookup":       {
+                            "dataSource":  this.oneToTen,
+                            "valueExpr":   "value",
+                            "displayExpr": "label"
+                        }
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'reEvalOccurrence',
+                        "dataType":     'number',
+                        "caption":      lang.OCCURRENCE,
+                        "allowEditing": true,
+                        "lookup":       {
+                            "dataSource":  this.oneToTen,
+                            "valueExpr":   "value",
+                            "displayExpr": "label"
+                        }
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'reEvalDetection',
+                        "dataType":     'number',
+                        "caption":      lang.DETECTION,
+                        "allowEditing": true,
+                        "lookup":       {
+                            "dataSource":  this.oneToTen,
+                            "valueExpr":   "value",
+                            "displayExpr": "label"
+                        }
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'reEvalRpn',
+                        "dataType":     'number',
+                        "caption":      lang.RPN,
+                        "allowEditing": false,
+                        "cellTemplate": (container, options) => {
+                            if (options.data.reEvalRpn) {
+                                container.css('background-color', self.getRpnColor(options.data.reEvalRpn));
+                                container.append(options.data.reEvalRpn);
+                            }
+                        },
+                    },
+                ]
             },
-            {
-                "alignment": 'center',
-                "dataField": 'dateExtended',
-                "caption":   lang.DATE_EXTENDED,
-                "dataType":  "date"
-            },
-            //     ]
-            // },
-            // {
-            //     "caption":   lang.RE_EVALUATION,
-            //     "columns":   [
-            {
-                "alignment":    'center',
-                "dataField":    'reEvalSeverity',
-                "dataType":     'number',
-                "caption":      lang.SEVERITY,
-                "allowEditing": true,
-                "lookup":       {
-                    "dataSource":  this.oneToTen,
-                    "valueExpr":   "value",
-                    "displayExpr": "label"
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'reEvalOccurrence',
-                "dataType":     'number',
-                "caption":      lang.OCCURRENCE,
-                "allowEditing": true,
-                "lookup":       {
-                    "dataSource":  this.oneToTen,
-                    "valueExpr":   "value",
-                    "displayExpr": "label"
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'reEvalDetection',
-                "dataType":     'number',
-                "caption":      lang.DETECTION,
-                "allowEditing": true,
-                "lookup":       {
-                    "dataSource":  this.oneToTen,
-                    "valueExpr":   "value",
-                    "displayExpr": "label"
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'reEvalRpn',
-                "dataType":     'number',
-                "caption":      lang.RPN,
-                "allowEditing": false,
-                "cellTemplate": (container, options) => {
-                    if (options.data.reEvalRpn) {
-                        container.css('background-color', self.getRpnColor(options.data.reEvalRpn));
-                        container.append(options.data.reEvalRpn);
-                    }
-                },
-            },
-            //     ]
-            // },
             {
                 "alignment":    'center',
                 "dataField":    'nextEscDate',
