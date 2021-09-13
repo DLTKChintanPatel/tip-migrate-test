@@ -1,4 +1,4 @@
-// LINT_TAG A969266750D2F5225539B0096015F75E0BA4898921A78C8E614619A8B8A1CD8
+// LINT_TAG 70C87193D412C3C419144E775EDC9A0FEA232573481F43287FBF8E59D13D5AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -590,7 +590,7 @@ class CmProcessingController extends ChangeManagementController {
     // }
 
     showNonEngineeringRequestFields() {
-        return this.domain.getCmType() && this.domain.getCmType().cmStyle != 'engineeringChangeRequest';
+        return this.isFromUIConfig || (this.domain.getCmType() && this.domain.getCmType().cmStyle != 'engineeringChangeRequest');
     }
 
     defaultUiFields() {
@@ -830,7 +830,7 @@ class CmProcessingController extends ChangeManagementController {
             },
             {
                 "id":                      "dmNum",
-                "elementType":             "uppercaseSearchableInputWithDesc",
+                "elementType":             "searchableInputWithStatus",
                 "displayLabelID":          "DM_NUMBER",
                 "isVisible":               this.showNonEngineeringRequestFields(),
                 "isReadOnly":              true,
@@ -841,7 +841,7 @@ class CmProcessingController extends ChangeManagementController {
                 "bindValue2":              "dmStatus",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openDmNumberFindForm",
-                "maxlength":               8,
+                "maxlength":               9,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -851,7 +851,7 @@ class CmProcessingController extends ChangeManagementController {
             },
             {
                 "id":                      "ncNum",
-                "elementType":             "uppercaseSearchableInputWithDesc",
+                "elementType":             "searchableInputWithStatus",
                 "displayLabelID":          "NC_NUMBER",
                 "isVisible":               this.showNonEngineeringRequestFields(),
                 "isReadOnly":              true,
@@ -862,7 +862,7 @@ class CmProcessingController extends ChangeManagementController {
                 "bindValue2":              "ncStatus",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openNcNumberFindForm",
-                "maxlength":               8,
+                "maxlength":               10,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -872,7 +872,7 @@ class CmProcessingController extends ChangeManagementController {
             },
             {
                 "id":                      "caNum",
-                "elementType":             "uppercaseSearchableInputWithDesc",
+                "elementType":             "searchableInputWithStatus",
                 "displayLabelID":          "CA_NUMBER",
                 "isVisible":               this.showNonEngineeringRequestFields(),
                 "isReadOnly":              true,
@@ -883,7 +883,7 @@ class CmProcessingController extends ChangeManagementController {
                 "bindValue2":              "caStatus",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openCaNumberFindForm",
-                "maxlength":               8,
+                "maxlength":               10,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -893,7 +893,7 @@ class CmProcessingController extends ChangeManagementController {
             },
             {
                 "id":                      "chNum",
-                "elementType":             "uppercaseSearchableInputWithDesc",
+                "elementType":             "searchableInputWithStatus",
                 "displayLabelID":          "CH_NUMBER",
                 "isVisible":               this.showNonEngineeringRequestFields(),
                 "isReadOnly":              true,
@@ -904,7 +904,7 @@ class CmProcessingController extends ChangeManagementController {
                 "bindValue2":              "chStatus",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openChNumberFindForm",
-                "maxlength":               8,
+                "maxlength":               10,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -914,7 +914,7 @@ class CmProcessingController extends ChangeManagementController {
             },
             {
                 "id":                      "cmNum",
-                "elementType":             "uppercaseSearchableInputWithDesc",
+                "elementType":             "searchableInputWithStatus",
                 "displayLabelID":          "CM_NUMBER",
                 "isVisible":               this.showNonEngineeringRequestFields(),
                 "isReadOnly":              true,
@@ -925,7 +925,7 @@ class CmProcessingController extends ChangeManagementController {
                 "bindValue2":              "cmNumStatus",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openChangeManagementFindForm",
-                "maxlength":               8,
+                "maxlength":               12,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1046,7 +1046,6 @@ class CmProcessingController extends ChangeManagementController {
             };
             this.dataService.findDmNumberList(params).then(data => {
                 if (data.data.dmDocumentList && data.data.dmDocumentList.length > 0) {
-                    this.cmRecord.dmNum = data.data.dmDocumentList[0].dmsn;
                     this.cmRecord.dmStatus = data.data.dmDocumentList[0].dmStatus;
                 }
             });
@@ -1061,7 +1060,6 @@ class CmProcessingController extends ChangeManagementController {
             };
             this.dataService.findNonconformanceList(params).then(data =>{
                 if (data.data.nonconformanceList && data.data.nonconformanceList.length > 0) {
-                    this.cmRecord.ncNum = data.data.nonconformanceList[0].ncnumber;
                     this.cmRecord.ncStatus = data.data.nonconformanceList[0].ncStatus;
                 }
             });
@@ -1076,7 +1074,6 @@ class CmProcessingController extends ChangeManagementController {
             };
             this.dataService.findCorrectiveAction(params).then(data =>{
                 if (data.data.correctiveActionList && data.data.correctiveActionList.length > 0) {
-                    this.cmRecord.caNum = data.data.correctiveActionList[0].canumber;
                     this.cmRecord.caStatus = data.data.correctiveActionList[0].caStatus;
                 }
             });
@@ -1091,7 +1088,6 @@ class CmProcessingController extends ChangeManagementController {
             };
             this.dataService.findFormGetComplaintList(params).then(data => {
                 if (data.data.complaintList && data.data.complaintList.length > 0) {
-                    this.cmRecord.chNum = data.data.complaintList[0].chnumber;
                     this.cmRecord.chStatus = data.data.complaintList[0].chStatus;
                 }
             });
@@ -1106,7 +1102,6 @@ class CmProcessingController extends ChangeManagementController {
             };
             this.dataService.findChangeManagement(params).then(data => data.data).then(data => {
                 if (data.changeManagementList && data.changeManagementList.length > 0) {
-                    this.cmRecord.cmNum = data.changeManagementList[0].cmnumber;
                     this.cmRecord.cmNumStatus = data.changeManagementList[0].cmStatus;
                 }
             });

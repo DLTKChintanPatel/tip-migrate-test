@@ -1,4 +1,4 @@
-// LINT_TAG 4D7E9B461411BBCE37BA77DE97D7C360E39A648DAB58CB40205C7097E4124785
+// LINT_TAG 49EEFF8222C8FBF1BCF3D678BC3C9ED5591AC86763AFFBC2BA8E11C9148E7AC6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,6 +20,7 @@ import nonconformanceFindFormModule  from '../common/nonconformanceFindForm/nonc
 import correctiveActionFindForm from '../common/correctiveActionFindForm/correctiveActionFindForm';
 import complaintFindForm from '../common/complaintFindForm/complaintFindForm';
 import changeManagementFindForm from '../common/changeManagementFindForm/changeManagementFindForm';
+import reassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm';
 
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
@@ -32,6 +33,7 @@ let changeManagement = angular.module('app.changemanagement', [
     correctiveActionFindForm.name,
     complaintFindForm.name,
     changeManagementFindForm.name,
+    reassigneeFindForm.name,
     changeManagementIdentification.name,
     cmList.name,
     cmActionHistory.name,
