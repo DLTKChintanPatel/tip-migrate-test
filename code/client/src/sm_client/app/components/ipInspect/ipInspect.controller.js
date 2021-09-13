@@ -1,4 +1,4 @@
-// LINT_TAG C29DFF6EB071D3BF417EBFEE2721CBE31E7993502BD0E792216A4FFA3CD360BE
+// LINT_TAG 7AB7CC830429A18B765688380AC3585B469602ECCEA9607575AA672CFA391BEA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3986,33 +3986,33 @@ class IpInspectController extends ComponentController {
                     }
                     ncLotQty = nonconformanceListDto.lotQty;
                     let params = {
-                        "ncnumber":                "",
-                        "businessUnit":            inspectionData.ipRec.businessUnit,
-                        "loginId":                 this.userData.loginId,
-                        "modLinkFrom":             "IP",
-                        "modLinkSn":               inspectionData.ipRec.ipsn,
-                        "defects":                 nonconformanceListDto.defects,
-                        "traceableElements":       nonconformanceListDto.traceableElements,
-                        "seralized":               nonconformanceListDto.isSerialized,
-                        "lotControlled":           nonconformanceListDto.lotControlled,
-                        "operationCode":           inspectionData.ipRec.operationCode,
-                        "stepOrder":               inspectionData.ipRec.stepOrder,
-                        "stepOrderSub":            inspectionData.ipRec.stepOrderSub,
-                        "workOrder":               inspectionData.ipRec.workOrder,
-                        "ncPn":                    inspectionData.ipRec.partNumber,
-                        "ncPnRev":                 inspectionData.ipRec.partRevision,
-                        "workCenter":              inspectionData.ipRec.workCenter,
-                        "ncLocation":              inspectionData.ipRec.location,
-                        "ncFactoryCode":           inspectionData.ipRec.factoryCode,
-                        "ncType":                  selectedNcType.typeCode,
-                        "ncTypeRev":               selectedNcType.typeRev,
-                        "ncQtyInsp":               ncInspQty,
-                        "ncQtyNc":                 ncQtyNc,
-                        "ncLotQty":                ncLotQty,
-                        "isFromSFE":               true,
-                        "isIPReinspect":           (inspectionData.ipRec.reinspect == "T" ? true : false),
-                        "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false),
-                        "fromModuleName":          "IP",
+                        "ncnumber":                                   "",
+                        "businessUnit":                               inspectionData.ipRec.businessUnit,
+                        "loginId":                                    this.userData.loginId,
+                        "modLinkFrom":                                "IP",
+                        "modLinkSn":                                  inspectionData.ipRec.ipsn,
+                        "defects":                                    nonconformanceListDto.defects,
+                        "traceableElements":                          nonconformanceListDto.traceableElements,
+                        "seralized":                                  nonconformanceListDto.isSerialized,
+                        "lotControlled":                              nonconformanceListDto.lotControlled,
+                        "operationCode":                              inspectionData.ipRec.operationCode,
+                        "stepOrder":                                  inspectionData.ipRec.stepOrder,
+                        "stepOrderSub":                               inspectionData.ipRec.stepOrderSub,
+                        "workOrder":                                  inspectionData.ipRec.workOrder,
+                        "ncPn":                                       inspectionData.ipRec.partNumber,
+                        "ncPnRev":                                    inspectionData.ipRec.partRevision,
+                        "workCenter":                                 inspectionData.ipRec.workCenter,
+                        "ncLocation":                                 inspectionData.ipRec.location,
+                        "ncFactoryCode":                              inspectionData.ipRec.factoryCode,
+                        "ncType":                                     selectedNcType.typeCode,
+                        "ncTypeRev":                                  selectedNcType.typeRev,
+                        "ncQtyInsp":                                  ncInspQty,
+                        "ncQtyNc":                                    ncQtyNc,
+                        "ncLotQty":                                   ncLotQty,
+                        "isFromSFE":                                  true,
+                        "isIPReinspect":                              (inspectionData.ipRec.reinspect == "T" ? true : false),
+                        "userAcceptedAllWarnings":                    (acceptedAllWarnings ? true : false),
+                        "fromModuleName":                             "IP",
                         "preventPopulatingFactoryCodeFromPartNumber": true
                     };
                     if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
