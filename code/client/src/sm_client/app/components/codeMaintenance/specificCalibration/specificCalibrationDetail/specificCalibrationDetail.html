@@ -405,14 +405,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM}}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.specMinDisable || vm.isScreenReadOnly"
+                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.toleranceControlDisable || vm.specMinDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.specMin" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM, 'Minimum_Measurement', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:43')" />
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                                ng-disabled="vm.negativeToleranceDisable || vm.isScreenReadOnly"
+                                ng-disabled="vm.toleranceControlDisable || vm.negativeToleranceDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.negativeTolerance" id="negativeTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="negativeTolerance"
                                 autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:44')" />
                         </div>
@@ -421,14 +421,14 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                                ng-disabled="vm.targetDisable || vm.isScreenReadOnly"
+                                ng-disabled="vm.toleranceControlDisable || vm.targetDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.target" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].TARGET, 'Target', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:45')" />
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                                ng-disabled="vm.bilateralToleranceDisable || vm.isScreenReadOnly"
+                                ng-disabled="vm.toleranceControlDisable || vm.bilateralToleranceDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.bilateralTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].BILETERAL_TOLERANCE, 'Tolerance', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:46')" />
                         </div>
@@ -436,14 +436,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM}}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.specMaxDisable || vm.isScreenReadOnly"
+                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.toleranceControlDisable || vm.specMaxDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.specMax" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM, 'Maximum_Measurement', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:47')"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                                ng-disabled="vm.positiveToleranceDisable || vm.isScreenReadOnly"
+                                ng-disabled="vm.toleranceControlDisable || vm.positiveToleranceDisable || vm.isScreenReadOnly"
                                 ng-model="vm.critRecord.positiveTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].POSITIVE_TOLERANCE, 'Tolerance', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:48')"/>
                         </div>
