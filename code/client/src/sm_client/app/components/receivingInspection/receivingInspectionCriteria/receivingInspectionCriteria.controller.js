@@ -1,4 +1,4 @@
-// LINT_TAG E988053D610E83F88B79BCACA689A8C4B138167E3BB74C9B770F745ACD4FABAE
+// LINT_TAG 24F0C34497B027183E2E570D24B0DFB74B8DB4461DBE3484D01537E447BAA9BA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -452,7 +452,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.originatingBusinessUnit : "",
+            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.businessUnit : "",
             "attachmentGrp":       this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.resultAttachmentGrp : 0,
             "viewingDoc":          false
         };
