@@ -1,4 +1,4 @@
-// LINT_TAG F2DC3876050F90079F0B4D89F33BC54828BB1C45775C3D3D968EDFAB2408C911
+// LINT_TAG 325442ED6D14795F0BD294BC359B607E91B084DE848207B2D155FAF2D15FE7DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -586,8 +586,9 @@ public class CorrectiveActionReportService {
         Map<String, String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         // get assigned custom data elements
-        List<UiElemRecDTO> custRec = customElementDAO.getCaCustomeElementsByType(session, caRecord.getCaType(),
-                caRecord.getTypeRev(), caRecord.getBusinessUnit());
+        //List<UiElemRecDTO> custRec = customElementDAO.getCaCustomeElementsByType(session, caRecord.getCaType(),
+           //     caRecord.getTypeRev(), caRecord.getBusinessUnit());
+        List<UiElemRecDTO> custRec = customElementDAO.getCaCustomeElementsForAllScreens(session, caRecord.getBusinessUnit(),caType);
         // get actual data provided, if any
         List<CaCustomData> custData = customElementDAO.getCaCustomElementsData(session, caRecord.getCasn(),
                 caRecord.getBusinessUnit());
