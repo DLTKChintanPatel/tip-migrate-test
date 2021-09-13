@@ -1,4 +1,4 @@
-// LINT_TAG A5D651555E998F7F3E6EF9B14FF9ACA833CAA9D0C20586176723186B9627E5C2
+// LINT_TAG 9C0FA562072CAF83F6FD448E7FBD85900C8CEB8393E7311D2B8CE537027EDE61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
 
 /**
@@ -254,13 +255,39 @@ public class RskTypeService {
     public RskCaTypeRelSaveUpdateResponseDTO updateSaveRskTypeRelCaTypeRecord(RskCaTypeRelSaveUpdateRequestDTO request) {
         RskCaTypeRelSaveUpdateResponseDTO response = new RskCaTypeRelSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        RskTypeCaTypeRel existingRecord = rskTypeDAO.getRskCaType(request.getRskTypeCaTypeRelRecord().getRskType(), request.getRskTypeCaTypeRelRecord().getCaType(), businessUnitList);
-        if (existingRecord != null){
-            response.setMessage("DUPLICATE");
-            return response;
+        RskTypeCaTypeRel updateRecord = request.getRskTypeCaTypeRelRecord();
+        RskTypeCaTypeRel existingRecord = rskTypeDAO.getRskCaType(
+                request.getRskTypeCaTypeRelRecord().getRskType(),
+                request.getRskTypeCaTypeRelRecord().getCaType(),
+                request.getRskTypeCaTypeRelRecord().getRiskImpact(),
+                businessUnitList);
+        if (request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk() == 0) {
+            if (!isNull(existingRecord)) {
+                response.setMessage("DUPLICATE");
+                return response;
+            }
+        } else {
+            RskTypeCaTypeRel fetchedRecord = rskTypeDAO.getRskCaTypeByPk(request.getRskTypeCaTypeRelRecord().getRskTypeCaTypeRelPk());
+            if (isNull(fetchedRecord)) {
+                response.setMessage("RSK_TYPE_CA_TYPE_RELATION_NOT_FOUND");
+                return response;
+            } else if (!isNull(existingRecord) && (fetchedRecord.getRskTypeCaTypeRelPk() != existingRecord.getRskTypeCaTypeRelPk())) {
+                response.setMessage("DUPLICATE");
+                return response;
+            } else {
+                updateRecord = fetchedRecord;
+                copyProperties(request.getRskTypeCaTypeRelRecord(), updateRecord);
+            }
         }
-        rskTypeDAO.saveOrUpdate(request.getRskTypeCaTypeRelRecord());
-        response.setRskTypeCaTypeRelRecord(rskTypeDAO.getRskCaType(request.getRskTypeCaTypeRelRecord().getRskType(), request.getRskTypeCaTypeRelRecord().getCaType(), businessUnitList));
+        Date now = dateUtils.getCurrentUTCDate();
+        updateRecord.setDateRevised(now);
+        updateRecord.setRevisedBy(userInfo.getLoginId());
+        rskTypeDAO.saveOrUpdate(updateRecord);
+        response.setRskTypeCaTypeRelRecord(rskTypeDAO.getRskCaType(
+                request.getRskTypeCaTypeRelRecord().getRskType(),
+                request.getRskTypeCaTypeRelRecord().getCaType(),
+                request.getRskTypeCaTypeRelRecord().getRiskImpact(),
+                businessUnitList));
         return response;
     }
 
@@ -303,20 +330,18 @@ public class RskTypeService {
 
     public RskTypeRelProcessReportTypeSaveUpdateResponseDTO updateSaveRskTypeRelProcessReportRecord(RskTypeRelProcessReportTypeSaveUpdateRequestDTO request) {
         RskTypeRelProcessReportTypeSaveUpdateResponseDTO response = new RskTypeRelProcessReportTypeSaveUpdateResponseDTO();
-        Date now = dateUtils.getCurrentUTCDate();
-        RskTypeRptTypeRel rskTypeRptTypeRel = request.getRskTypeRptTypeRel();
-        String businessUnit = rskTypeRptTypeRel.getBusinessUnit();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        if(rskTypeDAO.getRskProcessReport(rskTypeRptTypeRel.getReportSetupType(), businessUnitList) != null) {
-            rskTypeRptTypeRel.setBusinessUnit(businessUnit);
-            rskTypeRptTypeRel.setDateRevised(now);
-            rskTypeRptTypeRel.setRevisedBy(userInfo.getLoginId());
-            rskTypeDAO.saveUpdateRskTypeRelProcessReportType(rskTypeRptTypeRel);
-            RskTypeRptTypeRel updatedRskTypeRptTypeRel = rskTypeDAO.getRskTypeRptTypeRel(rskTypeRptTypeRel.getRskType(),rskTypeRptTypeRel.getReportSetupType(), businessUnit);
-            response.setRskTypeProcessReportRelRecord(updatedRskTypeRptTypeRel);
-        } else {
-            response.setMessage("PLEASE_ENTER_A_VALID_PROCESS_REPORT_TYPE_BEFORE_CONTINUING");
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        RskTypeRptTypeRel record = request.getRskTypeRptTypeRel();
+        RskTypeRptTypeRel existingRecord = rskTypeDAO.getRskReportType(record.getRskType(), record.getReportSetupType(), businessUnitList);
+        if (existingRecord != null){
+            response.setMessage("DUPLICATE");
+            return response;
         }
+        Date now = dateUtils.getCurrentUTCDate();
+        record.setDateRevised(now);
+        record.setRevisedBy(userInfo.getLoginId());
+        rskTypeDAO.saveOrUpdate(request.getRskTypeRptTypeRel());
+        response.setRskTypeProcessReportRelRecord(rskTypeDAO.getRskReportType(record.getRskType(), record.getReportSetupType(), businessUnitList));
         return response;
     }
 

@@ -612,7 +612,8 @@ public class GtReportService {
     public ReportResponseDTO downloadTransactionOutPdf(GtTransactionOutCvsDTO request) throws Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtTransactionOut" + File.separator + "gtTransactionOut.jasper";
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator
+                + "gtTransactionOut" + File.separator + ("v7".equals(request.getLabelType()) ?  "gtTransactionOut.jasper" : "gtTransactionOut_V9.jasper");
         List<ReportRequestToWriteDTO> fileListToZip = new ArrayList<>();
         for(int i=0;i<request.getCvsList().size();i++) {
             GtTransactionOutCvsDTO singleRequest = new GtTransactionOutCvsDTO();
@@ -637,13 +638,15 @@ public class GtReportService {
         for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
             Map parameters = new HashMap();
             parameters.put("toolNum", csv.getToolNum());
-            parameters.put("locationCode", csv.getLocationCode());
+            if ("v7".equals(request.getLabelType())) {
+                parameters.put("locationCode", csv.getLocationCode());
+            } else {
+                parameters.put("partNumber", csv.getPartNumber());
+            }
             parameters.put("calDueDate", csv.getCalDueDate());
 
-            JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(new ArrayList<>());
-
             long start = System.currentTimeMillis();
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
             System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
             printList.add(jasperPrint);
         }
