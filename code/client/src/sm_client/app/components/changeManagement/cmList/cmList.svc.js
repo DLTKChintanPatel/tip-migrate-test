@@ -1,4 +1,4 @@
-// LINT_TAG 2F9691F0552AD939E14F60336365064825C8DA3ED1D47704A62788251AF163F5
+// LINT_TAG 7F982DC62F0B5D159C92BA75B4D1F2B31CDA1AC6C1117C38F1E57DC9843D0ACE
 'use strict';
 
 class cmListService {
@@ -286,12 +286,6 @@ class cmListService {
                 "dataField": 'cmSupplier',
                 "dataType":  'string',
                 "caption":   lang.SUPPLIER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'cmSupplier',
-                "dataType":  'string',
-                "caption":   lang.SUPPLIER_NAME
             },
             {
                 "alignment": 'center',
