@@ -388,8 +388,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             else{
                 maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
-                if(request.getUseHistory()){ 
+                if(request.getUseHistory()){
                     org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, requestData, PropertyHelper.getNullPropertyNames(maxRevCritHist));
+                    if (maxRevCritHist.getInstMtsn() != null && !maxRevCritHist.getInstMtsn().equals(0L)) {
+                        String htmlText = memoService.getMemoText(new MemoRequestDTO("RI", "A", maxRevCritHist.getInstMtsn()), requestData.getBusinessUnit(), true).getMemoHtml();
+                        long instMtsnNew = memoService.saveMemoHtml("RI", requestData.getBusinessUnit(), htmlText, 0L);
+                        requestData.setInstMtsn(instMtsnNew);
+                    }
                 }
             }
 

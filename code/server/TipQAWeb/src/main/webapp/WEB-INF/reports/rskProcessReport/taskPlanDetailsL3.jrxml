@@ -58,7 +58,7 @@
 				<textFieldExpression><![CDATA["Severity"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="120" y="0" width="225" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="ab0642a5-7d71-44ef-be3f-26caf10c4ac3">
+				<reportElement positionType="Float" mode="Opaque" x="120" y="0" width="209" height="20" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="ab0642a5-7d71-44ef-be3f-26caf10c4ac3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -71,7 +71,7 @@
 				<textFieldExpression><![CDATA["Re-Evaluation"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="345" y="0" width="51" height="54" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="f865f641-0ce7-4d84-82fd-0d5ba5b9a16a">
+				<reportElement positionType="Float" mode="Opaque" x="329" y="0" width="61" height="54" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="f865f641-0ce7-4d84-82fd-0d5ba5b9a16a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="inch"/>
 				</reportElement>
@@ -84,7 +84,7 @@
 				<textFieldExpression><![CDATA["Date Next Escalation Due"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="396" y="0" width="51" height="54" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="53b500e7-3352-4eb8-8d2d-fc231e68dd6e">
+				<reportElement positionType="Float" mode="Opaque" x="390" y="0" width="40" height="54" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="53b500e7-3352-4eb8-8d2d-fc231e68dd6e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="inch"/>
 					<property name="com.jaspersoft.studio.unit.x" value="inch"/>
@@ -98,7 +98,7 @@
 				<textFieldExpression><![CDATA["Last Escalation ID"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="446" y="0" width="51" height="54" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="ebd35542-d929-4a7a-be5d-5575e10fb7ba">
+				<reportElement positionType="Float" mode="Opaque" x="430" y="0" width="67" height="54" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="ebd35542-d929-4a7a-be5d-5575e10fb7ba">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -134,7 +134,7 @@
 				<textFieldExpression><![CDATA["Risk Impact"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="295" y="20" width="50" height="34" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="5e29c2c1-563e-4e69-ab4f-4ff4f7f6137c">
+				<reportElement positionType="Float" mode="Opaque" x="295" y="20" width="34" height="34" isPrintWhenDetailOverflows="true" backcolor="#9E9E9E" uuid="5e29c2c1-563e-4e69-ab4f-4ff4f7f6137c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -175,7 +175,7 @@
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="19">
+		<band height="15">
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="34" y="0" width="86" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a8aa71ea-0719-4a53-b69e-73ffde92722b">
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
@@ -202,7 +202,7 @@
 				<textFieldExpression><![CDATA[$F{reEvalSeverity}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="345" y="0" width="51" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="17cdc1c7-e413-491f-8ab3-b114423b2230">
+				<reportElement positionType="Float" mode="Transparent" x="329" y="0" width="61" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="17cdc1c7-e413-491f-8ab3-b114423b2230">
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 				</reportElement>
 				<box>
@@ -214,7 +214,7 @@
 				<textFieldExpression><![CDATA[$F{nextEscDate}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="396" y="0" width="51" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="148473c6-f1d8-4c9c-ad21-23ee0bd433a8">
+				<reportElement positionType="Float" mode="Transparent" x="390" y="0" width="40" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="148473c6-f1d8-4c9c-ad21-23ee0bd433a8">
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 					<property name="com.jaspersoft.studio.unit.width" value="inch"/>
 					<property name="com.jaspersoft.studio.unit.x" value="inch"/>
@@ -228,7 +228,7 @@
 				<textFieldExpression><![CDATA[$F{lastEscLoginid}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Transparent" x="446" y="0" width="51" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="3de57bea-0439-43da-af6d-b6758ea71780">
+				<reportElement positionType="Float" mode="Transparent" x="430" y="0" width="67" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="3de57bea-0439-43da-af6d-b6758ea71780">
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 					<property name="com.jaspersoft.studio.unit.width" value="inch"/>
 				</reportElement>
@@ -266,7 +266,7 @@
 				<textFieldExpression><![CDATA[$F{reEvalRiskImpact}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="295" y="0" width="50" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a748bc7c-030c-4be9-a7a3-2f9d03d60ff3">
+				<reportElement positionType="Float" mode="Opaque" x="295" y="0" width="34" height="14" isPrintWhenDetailOverflows="true" backcolor="#C2C2C2" uuid="a748bc7c-030c-4be9-a7a3-2f9d03d60ff3">
 					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{reEvalRiskRatioColor}]]></propertyExpression>
 				</reportElement>

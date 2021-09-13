@@ -1,4 +1,4 @@
-// LINT_TAG 202328C2703850B0FD281ADF6BA8DB39D3F179CBF9A0EB8DA6F53852226476D
+// LINT_TAG F2E8D8518231F6FC8F5FF7CBED5E93B666F20A119846239780FE379B9209CFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,7 @@ import java.util.List;
  * @author rs
  */
 public class RskTypeCaRelationResponseDTO extends BaseDTO{
-    private List<caRelationDTO> caRelation;
+    private List<RskCaRelationDTO> caRelation;
     private List<CaType> caTypeList;
 
     public List<CaType> getCaTypeList() {
@@ -26,11 +26,11 @@ public class RskTypeCaRelationResponseDTO extends BaseDTO{
         this.caTypeList = caTypeList;
     }
 
-    public List<caRelationDTO> getCaRelation() {
+    public List<RskCaRelationDTO> getCaRelation() {
         return caRelation;
     }
 
-    public void setCaRelation(List<caRelationDTO> caRelation) {
+    public void setCaRelation(List<RskCaRelationDTO> caRelation) {
         this.caRelation = caRelation;
     }
     

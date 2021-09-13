@@ -1,4 +1,4 @@
-// LINT_TAG EB6126B8A60CCB4D123A8D526615797F04A011038F7181E21D2B2FA96CC2B0DC
+// LINT_TAG 6FDE4AFD72FEEAC624F0104CF08B6C8D476558BF52E4912CA9274BC4CD601554
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -82,6 +82,22 @@ public class CmTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypesToCreate", method = RequestMethod.PUT)
+    public CmTypeListResponseDTO getApqTypesToCreate(@RequestBody BaseRequestDTO request) {
+        CmTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = cmTypeService.getCmTypesToCreate(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

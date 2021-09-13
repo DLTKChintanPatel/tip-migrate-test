@@ -1,4 +1,4 @@
-// LINT_TAG 9D5B138570B42AF8519DE782D4046261C945EE8AD9D6BB85E7E612812C364299
+// LINT_TAG 1250789946B9335C8DDFA2EC969901D82947D1C8D64461CDFD5072FE7544C59F
  // LINT_TAG 2D93DF2BD653E2F465DC229309B1C9FE19FA87F9412DFC53C84738D9ED2DA6B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -128,6 +128,14 @@ public class DmDocument extends DomainBase {
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date ncDateCls;
     private String checkedoutDocPath;
+    private String cmNumber;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date cmDateCreated;
+    private String cmStatus;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date cmDateClosed;
     
     public DmDocument () {
     }
@@ -952,6 +960,38 @@ public class DmDocument extends DomainBase {
 
     public void setDmDocumentToKeywordList(List<DmDocumentToKeyword> dmDocumentToKeywordList) {
         this.dmDocumentToKeywordList = dmDocumentToKeywordList;
+    }
+
+    public String getCmNumber() {
+        return cmNumber;
+    }
+
+    public void setCmNumber(String cmNumber) {
+        this.cmNumber = cmNumber;
+    }
+
+    public Date getCmDateCreated() {
+        return cmDateCreated;
+    }
+
+    public void setCmDateCreated(Date cmDateCreated) {
+        this.cmDateCreated = cmDateCreated;
+    }
+
+    public String getCmStatus() {
+        return cmStatus;
+    }
+
+    public void setCmStatus(String cmStatus) {
+        this.cmStatus = cmStatus;
+    }
+
+    public Date getCmDateClosed() {
+        return cmDateClosed;
+    }
+
+    public void setCmDateClosed(Date cmDateClosed) {
+        this.cmDateClosed = cmDateClosed;
     }
     
 }

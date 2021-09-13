@@ -1,7 +1,8 @@
-// LINT_TAG 814B7710A2A19583994AB74F046FAACF49FC9CEA969B210B95CEC6FE5D1847FD
+// LINT_TAG 35B2B2B8106A875D7509DBB8EF21D3B1A4D5049ECDA9D0DDC5E8B79D11D54909
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Service;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import static java.util.Objects.isNull;
 
@@ -42,6 +44,9 @@ public class CmTypeService {
 
     @Autowired
     private CmTypeDAO cmTypeDAO;
+
+    @Autowired
+    private SecurityDAO securityDAO;
 
     public CmTypeListResponseDTO getCmTypeList(BaseRequestDTO request) {
         CmTypeListResponseDTO response = new CmTypeListResponseDTO();
@@ -117,6 +122,23 @@ public class CmTypeService {
             response.setMessage("CM_TYPE_NOT_FOUND");
         } else {
             cmTypeDAO.deleteObject(cmType);
+        }
+        return response;
+    }
+
+    public CmTypeListResponseDTO getCmTypesToCreate(BaseRequestDTO request) {
+        CmTypeListResponseDTO response = new CmTypeListResponseDTO();
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        List<String> cmTypesToCreate = securityDAO.getUserCMypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        //Update the allow deny map in userInfo
+        allowDenyMap.put("CMTypesCreate", cmTypesToCreate);
+        if(cmTypesToCreate.size() > 0) {
+            List<CmType> cmTypes = cmTypeDAO.getCmTypeList(cmTypesToCreate, request.getBusinessUnit());
+            response.setCmTypeList(cmTypes);
         }
         return response;
     }

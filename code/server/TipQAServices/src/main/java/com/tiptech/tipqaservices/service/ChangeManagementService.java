@@ -1,4 +1,4 @@
-// LINT_TAG B3D93E20B9F9CC405C575A73D305C05F804165A1654E83AD44AD47378976D0E5
+// LINT_TAG 3C583278D2ED806945F2F7556815B2861D43A6FE585E7EAE97DEE5899D235DF0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -8,10 +8,12 @@ import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
 import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
@@ -20,7 +22,9 @@ import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.GCategory;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -34,6 +38,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.ApqDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.CmAdditionalInfoDTO;
@@ -42,6 +47,7 @@ import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -142,6 +148,12 @@ public class ChangeManagementService {
 
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private ManufacturingPlanDAO manufacturingPlanDAO;
 
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -463,6 +475,8 @@ public class ChangeManagementService {
                         this.updateActionHistory(session, cmRecordToSave, businessUnit, userInfo.getLoginId(), cmRecordToSave.getCmStatus(),
                                 "-", "", 0);
                         creatingCustomElementsForCmRecord(session, cmRecordToSave, cmTypeHist);
+                        //update change management reference documents
+                        updateChangeManagementReferenceDocuments(cmRecordToSave);
                     }
                     session.flush();
                     response.setCmData(getCmDataForCmRecord(session, cmRecordToSave, cmTypeHist, businessUnitList));
@@ -472,6 +486,38 @@ public class ChangeManagementService {
         }
 
         return response;
+    }
+
+    private void updateChangeManagementReferenceDocuments(CmRecord cmRecord) throws Exception {
+        if(cmRecord.getRefDocModuleCode() != null && "DM".equals(cmRecord.getRefDocModuleCode()) && cmRecord.getRefDocSequence() != null) {
+            //Reference document is a DM document
+            DmDocument referenceDmDoc = dmDocumentDAO.getDmDocument(cmRecord.getBusinessUnit(), cmRecord.getRefDocSequence());
+            //if the dm document already has a CM record associated to it, do not overwrite it
+            if(!isNull(referenceDmDoc) && isNullorEmpty(referenceDmDoc.getCmNumber())) {
+                referenceDmDoc.setCmNumber(cmRecord.getCmnumber());
+                referenceDmDoc.setCmDateCreated(cmRecord.getCmDateCreat());
+                referenceDmDoc.setCmStatus(cmRecord.getCmStatus());
+                referenceDmDoc.setRevision(referenceDmDoc.getRevision() + 1);
+                referenceDmDoc.setWhoModified(userInfo.getLoginId());
+                referenceDmDoc.setDateModified(dateUtils.getCurrentUTCDate());
+                dmDocumentDAO.saveOrUpdateDmDocument(referenceDmDoc);
+            }
+        } else if(cmRecord.getPlanNumber() != null && cmRecord.getPlanRevision() != null) {
+            //Reference document is a manufacturing plan
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(cmRecord.getBusinessUnit());
+            GManufacturingPlan referenceMfgPlan = manufacturingPlanDAO.getManufacturingPlan(cmRecord.getPlanNumber(), cmRecord.getPlanRevision(),businessUnitList, null);
+            //if the plan already has a CM record associated to it, do not overwrite it
+            if(!isNull(referenceMfgPlan) && isNullorEmpty(referenceMfgPlan.getCmNumber())) {
+                referenceMfgPlan.setCmNumber(cmRecord.getCmnumber());
+                referenceMfgPlan.setCmDateCreated(cmRecord.getCmDateCreat());
+                referenceMfgPlan.setCmStatus(cmRecord.getCmStatus());
+                referenceMfgPlan.setAuditRevision(referenceMfgPlan.getAuditRevision() + 1);
+                referenceMfgPlan.setWhoModified(userInfo.getLoginId());
+                referenceMfgPlan.setDateModified(dateUtils.getCurrentUTCDate());
+                manufacturingPlanDAO.saveOrUpdateManufacturingPlan(referenceMfgPlan, null);
+            }
+        }
     }
 
     private void updateMemoTextsForCmRecord(Session session, CmCreateOrUpdateRequestDTO req, CmRecord cmRecordToSave) throws Exception {
@@ -639,5 +685,9 @@ public class ChangeManagementService {
         response.setChangeClassificationList(changeClassificationList);
         response.setChangePriorityList(changePriorityList);
         return response;
+    }
+
+    public void deleteCm(CmDeleteRequestDTO req) {
+        cmRecordDAO.deleteCm(req.getBusinessUnit(), req.getCmsn());
     }
 }

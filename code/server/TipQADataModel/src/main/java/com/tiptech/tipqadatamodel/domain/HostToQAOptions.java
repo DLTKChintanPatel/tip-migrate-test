@@ -66,4 +66,7 @@ public class HostToQAOptions {
 
     @JsonProperty("ActiveDirDatabaseFieldMapForPersonnel")
     public List<ActiveDirectoryAndDatabaseFieldMap> activeDirDatabaseFieldMapForPersonnel;
+
+    @JsonProperty("SubInventories")
+    public String subInventories;
 }
