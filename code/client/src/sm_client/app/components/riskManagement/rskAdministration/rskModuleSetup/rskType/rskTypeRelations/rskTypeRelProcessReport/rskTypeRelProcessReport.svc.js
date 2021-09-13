@@ -1,4 +1,4 @@
-// LINT_TAG AE1A6E0C7BB4EF157C030EFAD03B4ADD3DB3B30607B10F16BDCFA088ED58CA07
+// LINT_TAG AA64E08D11BBFE86CCC19E916B41BD55FAD99742F048E3FA46AA5B3B8265FEF5
 'use strict';
 
 class RskTypeRelProcessReportService {
@@ -9,7 +9,6 @@ class RskTypeRelProcessReportService {
     getRskProcessReportList(params) {
         return this.dataService.getRskProcessReportList(params).then(result => result.data);
     }
-
 
     getRskTypeRelProcessReportList (params) {
         return this.dataService.getRskTypeRelProcessReportList (params).then(result => result.data);
@@ -23,14 +22,14 @@ class RskTypeRelProcessReportService {
         return this.dataService.deleteRskTypeRelProcessReportType(params).then(result => result.data);
     }
 
-    getGridColumns(lang,processRepeortTypes) {
+    getGridColumns(lang, processReportTypes) {
         let columns = [
             {
                 "alignment": 'center',
                 "dataField": 'reportSetupType',
                 "caption":   lang.REPORT_SETUP_TYPE,
                 "lookup":    {
-                    "dataSource": processRepeortTypes
+                    "dataSource": processReportTypes
                 }
             },
             {
@@ -41,18 +40,20 @@ class RskTypeRelProcessReportService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "alignment":    'center',
+                "dataField":    'revisedBy',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "alignment":    'center',
+                "dataField":    'dateRevised',
+                "format":       'MM/dd/yyyy HH:mm:ss',
+                "caption":      lang.DATE_REVISED,
+                "dataType":     'date',
+                "allowEditing": false,
             }
-        ]
+        ];
         return columns;
     }
 
@@ -61,5 +62,5 @@ class RskTypeRelProcessReportService {
     }
 }
 
-RskTypeRelProcessReportService.factory.$inject = ['dataService'];
+RskTypeRelProcessReportService.factory.$inject = [ 'dataService' ];
 export default RskTypeRelProcessReportService;

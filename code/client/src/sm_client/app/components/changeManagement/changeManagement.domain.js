@@ -1,4 +1,4 @@
-// LINT_TAG 8F2CE756C37EF7E1912F6FCE55B0335DD340BD4A7B03718657A4EB69D78E4ADA
+// LINT_TAG 45E2F20735496E001EBFB516AA822913EA74650FCB09C29545C7592C01CA4D66
 'use strict';
 import $log from 'hlog';
 
@@ -27,6 +27,15 @@ class ChangeManagementDomain {
         this.changePriorityList = [];
         this.currentTab = "";
         this.gridSettings = {};
+        this.CHANAGE_MANAGEMENT_ENUMS = {
+            "screenNames": {
+                "Header":         "changemanagement",
+                "List":           "cmList",
+                "Identification": "cmIdentification",
+            },
+            "ModuleShortName":         "CM",
+            "CustomDataSegmentModule": "APQ" //TODO: need to change
+        };
         this.clear ();
     }
 
