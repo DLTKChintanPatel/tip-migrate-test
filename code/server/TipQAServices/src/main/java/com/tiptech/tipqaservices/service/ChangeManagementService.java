@@ -3,17 +3,25 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
+import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
+import com.tiptech.tipqadatamodel.domain.CmChangePriority;
 import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -22,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -127,6 +136,18 @@ public class ChangeManagementService {
 
     @Autowired
     private ProjectAccess projectAccess;
+
+    @Autowired
+    private CmChangeClassificationDAO cmChangeClassificationDAO;
+
+    @Autowired
+    private CmChangePriorityDAO cmChangePriorityDAO;
+
+    @Autowired
+    private CmChangeDispositionDAO cmChangeDispositionDAO;
+
+    @Autowired
+    private MemosDAO memosDAO;
 
     @Autowired
     private DMDocumentDAO dmDocumentDAO;
@@ -310,7 +331,10 @@ public class ChangeManagementService {
 
         this.validateCmRecordIdentification(session, cmRecord, cmTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
         if(!fromIdentification) { // While creating there will be no owner field in identification
-            // TODO: handle validation from other screens
+            this.validateCmRecordAtNew(session, cmRecord, cmTypeHist, userAcceptAllWarning, fails);
+            if ("WP".equals(cmRecord.getCmStatus())) {
+                this.validateCmRecordAtWp(cmRecord, cmTypeHist, fails);
+            }
         }
 
         String tempMessage = "";
@@ -319,6 +343,34 @@ public class ChangeManagementService {
         }
 
         return tempMessage.trim();
+    }
+
+    private void validateCmRecordAtNew(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning, Map<String, String> fails) {
+        ResultAndMessage resultPair;
+        ValidationType validation;
+        validation = ValidationType.fromString(cmTypeHist.getOwnerValidate());
+        resultPair = validationService.validateLoginidBumOrApprGrp(session, cmRecord.getOwner(), cmRecord.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
+            fails.put("owner", validation.getText());
+        }
+        if (cmRecord.getDueDate() == null) {
+            fails.put("dueDate", "V");
+        }
+        if ("T".equals(cmTypeHist.getReqChangePriority()) && isNullorEmpty(cmRecord.getChangePriority())) {
+            fails.put("changePriority", "V");
+        }
+    }
+
+    private void validateCmRecordAtWp(CmRecord cmRecord, CmTypeHist cmTypeHist, Map<String, String> fails) {
+        if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmRecord.getCategory())) {
+            fails.put("category", "V");
+        }
+        if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmRecord.getChangeClassification())) {
+            fails.put("changeClassification", "V");
+        }
+        if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmRecord.getChangeDisposition())) { // TODO: need to have reqChangeDisposition in CM_TYPE
+            fails.put("changeDisposition", "V");
+        }
     }
 
     private Long getWarnUserDays(CmTypeHist typeHist, EnumTypes.CM_RECORD_STATUS cmStatus) {
@@ -469,21 +521,21 @@ public class ChangeManagementService {
     }
 
     private void updateMemoTextsForCmRecord(Session session, CmCreateOrUpdateRequestDTO req, CmRecord cmRecordToSave) throws Exception {
-//        if("T".equals(cmRecordToSave.getIsProcessingTextRevised())) {
-//            cmRecordToSave.setProcessingMtsn(
-//                    memosDAO.updateMemo(session, moduleShortName, req.getProcessingCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
-//            );
-//        }
-//        if("T".equals(cmRecordToSave.getIsRiskTextRevised())) {
-//            cmRecordToSave.setRiskMtsn(
-//                    memosDAO.updateMemo(session, moduleShortName, req.getRiskAssessmentCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
-//            );
-//        }
-//        if("T".equals(cmRecordToSave.getIsClosureTextRevised())) {
-//            cmRecordToSave.setClosureMtsn(
-//                    memosDAO.updateMemo(session, moduleShortName, req.getClosureCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
-//            );
-//        }
+        if ("T".equals(cmRecordToSave.getIsProcessingTextRevised())) {
+            cmRecordToSave.setProcessingMtsn(
+                    memosDAO.updateMemo(session, moduleShortName, req.getProcessingCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
+            );
+        }
+        if ("T".equals(cmRecordToSave.getIsChangeDescTextRevised())) {
+            cmRecordToSave.setChangeDescMtsn(
+                    memosDAO.updateMemo(session, moduleShortName, req.getChangeDescCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
+            );
+        }
+        if ("T".equals(cmRecordToSave.getIsReasonChangeTextRevised())) {
+            cmRecordToSave.setReasonChangeMtsn(
+                    memosDAO.updateMemo(session, moduleShortName, req.getReasonForChangeCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
+            );
+        }
     }
 
     private ChangeManagementResponseDTO getCmDataForCmRecord(Session session, CmRecord cmRecord, CmTypeHist typeHist, List<String> businessUnitList) {
@@ -618,14 +670,20 @@ public class ChangeManagementService {
 
     public CmAuxiliaryDataResponseDTO getCmAuxiliaryData(BaseRequestDTO request) throws Exception {
         CmAuxiliaryDataResponseDTO response = new CmAuxiliaryDataResponseDTO();
-        CmPwadmin cmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CmPwadmin.class);
-        response.setCmPwadmin(cmPwAdmin);
+        List<String> buList = new ArrayList<>();
+        buList.add(request.getBusinessUnit());
 
-//       TODO: Once applies to CM is available in Category Code we can fetch data
-//        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
-//                "A", null, null,null, null), buList);
-//        response.setCategoryList(categoryList);
+        CmPwadmin cmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CmPwadmin.class);
+        List<GCategory> categoryList = gCategoryDAO.getGCategoryList(new GCategoryListRequestDTO(null, null,
+                "A", null, "T",null, null), buList); // TODO: need to fetch category for appliesToCM
+        List<CmChangeDisposition> changeDispositionList = cmChangeDispositionDAO.getChangeDispositions(null, null, "A", buList);
+        List<CmChangeClassification> changeClassificationList = cmChangeClassificationDAO.getChangeClassifications(null, null, "A", buList);
+        List<CmChangePriority> changePriorityList = cmChangePriorityDAO.getChangePrioritys(null, null, "A", buList);
+
+        response.setCmPwadmin(cmPwadmin);
+        response.setChangeDispositionList(changeDispositionList);
+        response.setChangeClassificationList(changeClassificationList);
+        response.setChangePriorityList(changePriorityList);
         return response;
     }
 
