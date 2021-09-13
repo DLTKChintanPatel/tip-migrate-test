@@ -1,4 +1,4 @@
-// LINT_TAG A6098CD17F28447E2FFD08067C589A7B37216779B5F6CA8C105F531EEF0F0BF3
+// LINT_TAG 13886CD666AD5931CADA5BA5B424EB6303234828BAA7CD661DF9002435E5958A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2528,6 +2528,10 @@ class DataService {
         return this.doPut('ca/updateSaveCaTypeRecord', params);
     }
 
+    createOrUpdateRskApproval(params) {
+        return this.doPut('rsk/createOrUpdateRskApproval', params);
+    }
+
     getCaProcessCodeListForCodeUsage(params) {
         return this.doPut('ca/getCaProcessCodeList', params);
     }
@@ -2538,6 +2542,10 @@ class DataService {
 
     getRskTypeApprGroupRelList(params) {
         return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
+    getRskTypeCaTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeCaTypeRelList', params);
     }
 
     updateSaveCaApprGroupRelRecord(params) {
@@ -9237,6 +9245,10 @@ class DataService {
         return this.doPut('ca/deleteCaTypeReportTypeRelRecord', params);
     }
 
+    deleteRskTypeCaTypeRelRecord(params) {
+        return this.doPut('rsk/deleteRskTypeCaTypeRelRecord', params);
+    }
+
     getCaReportTypeList(params) {
         return this.doPut('ca/getCaReportTypeList', params);
     }
@@ -9960,6 +9972,10 @@ class DataService {
         return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
+    deleteRskTypePotAreaOfImpactRecord(params) {
+        return this.doPut('rsk/deleteRskTypePotAreaOfImpactRecord', params);
+    }
+
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
     }
@@ -10507,8 +10523,12 @@ class DataService {
         return this.doPut('rsk/getPotentialAreasOfImpactList', params);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    updateSaveRskPotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/saveUpdateRskPotentialAreasOfImpactRecord', params);
+    }
+
+    updateSaveRskTypePotAreaOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
     }
 
     getStgTableColumnsAndActiveDirMapping(params) {
@@ -10521,6 +10541,91 @@ class DataService {
 
     getActiveDirectoryAttributesList(params) {
         return this.doPut('interface/getActiveDirectoryAttributesList', params);
+    }
+
+    // CM Type API calls
+    getCmTypeList(params) {
+        return this.doPut('cm/getCmTypeList', params);
+    }
+
+    getCmTypeHistList(params) {
+        return this.doPut('cm/getCmTypeHistList', params);
+    }
+
+    saveOrUpdateCmType(params) {
+        return this.doPut('cm/saveOrUpdateCmType', params);
+    }
+
+    deleteCmType(params) {
+        return this.doPut('cm/deleteCmType', params);
+    }
+
+    saveOrUpdateChangeManagementModule(params) {
+        return this.doPut('saveOrUpdateChangeManagementModule', params);
+    }
+
+    queryCmList(params) {
+        return this.doPut('cm/queryCmList', params);
+    }
+
+    saveUpdateChangeDisposition(params) {
+        return this.doPut('cm/updateSaveChangeDisposition', params);
+    }
+
+    getChangeDispositionList(params) {
+        return this.doPut('cm/getChangeDispositionList', params);
+    }
+
+    saveUpdateChangeClassification(params) {
+        return this.doPut('cm/updateSaveChangeClassification', params);
+    }
+
+    getChangeClassificationList(params) {
+        return this.doPut('cm/getChangeClassificationList', params);
+    }
+
+    saveUpdateChangePriority(params) {
+        return this.doPut('cm/updateSaveChangePriority', params);
+    }
+
+    getChangePriorityList(params) {
+        return this.doPut('cm/getChangePriorityList', params);
+    }
+
+    getCmAuxiliaryData(params) {
+        return this.doPut('cm/getCmAuxiliaryData', params);
+    }
+
+    getCmData(params) {
+        return this.doPut('cm/getCmData', params);
+    }
+
+    getSavedCustomElementData(params) {
+        return this.doPut('generic/dataCapture/getSavedDataa', params);
+    }
+
+    saveCustomElementDataForCm(params) {
+        return this.doPut('cm/dataCapture/saveData', params);
+    }
+
+    getCmTypesToCreate(params) {
+        return this.doPut("cm/getCmTypesToCreate", params);
+    }
+
+    saveOrUpdateCmRecord(params) {
+        return this.doPut('cm/createOrUpdate', params);
+    }
+
+    getCmActionHistoryList(params) {
+        return this.doPut('cm/getCmActionHistoryList', params);
+    }
+
+    findChangeManagement(params) {
+        return this.doPut('find/changeManagement', params);
+    }
+
+    deleteCm(params) {
+        return this.doPut("cm/delete", params);
     }
 
     static factory($q, $http, restService) {

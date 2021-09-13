@@ -1,4 +1,4 @@
-// LINT_TAG 6A97DFF26FD27A267445AE3D1776667C698D17B9DF14981DC690296FFBE1B500
+// LINT_TAG AEEBE16D74C278D7FB230C067AE4812BD8DB53C66F5644D086E6FD1BDD1C02F7
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -61,7 +61,6 @@ class CharManagementController extends ComponentController {
             await self.domain.tesseractWorker.load();
             await self.domain.tesseractWorker.loadLanguage('gdt_model_16');
             await self.domain.tesseractWorker.initialize('gdt_model_16');
-            self.languageLoaded = true;
             $("#myLoadPanel").dxLoadPanel("instance").hide();
         })();
     }

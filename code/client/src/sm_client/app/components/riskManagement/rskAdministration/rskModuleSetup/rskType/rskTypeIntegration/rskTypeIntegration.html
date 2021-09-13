@@ -5,8 +5,8 @@
                 <legend class="scheduler-border">{{vm.vari[0].CORRECTIVE_ACTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                            ng-model="vm.domain.currentSelectedRecord.usingCaTrace" >
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.usingCaTrace" ></div>
                         <label ng-attr-title="{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}">{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
                     </div>
                 </div>
