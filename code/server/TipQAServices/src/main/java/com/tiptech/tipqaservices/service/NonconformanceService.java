@@ -1,4 +1,4 @@
-// LINT_TAG 93F19C5C31155B02484551B6D916C5CFFE21C8F3948D74C469D532863EEDC7BD
+// LINT_TAG CA13E219E13888F9A7650049C0E128E8AA8DF9C63E0E16375EA2D03B8666C2DB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -974,7 +974,8 @@ public class NonconformanceService {
                     nonconformance.setPlanner(part.getPartPlanner());
                 }
 
-                if (isNullorEmpty(nonconformance.getNcFactoryCode()) && nonNull(part.getFactoryCode())) {
+                if (isNullorEmpty(nonconformance.getNcFactoryCode()) && nonNull(part.getFactoryCode())
+                        && !aRequest.isPreventPopulatingFactoryCodeFromPartNumber()) { // For a Mod Link NC with IP populated, if Factory Code is blank, do not pull factory code from Item Master
                     nonconformance.setNcFactoryCode(part.getFactoryCode());
                 }
 
