@@ -24,7 +24,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">
-                    <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
+                    <input id="AdminLoginId" type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
                         ng-model="vm.interfaceAgentOptionsData.AdminLoginId" ng-change="vm.valueChanged()" name="none"
                         autocomplete="off"><span ng-hide="vm.screenIsViewOnly"
                         ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"

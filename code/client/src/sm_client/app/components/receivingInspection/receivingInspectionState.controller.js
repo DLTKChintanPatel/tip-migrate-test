@@ -1,4 +1,4 @@
-// LINT_TAG CD627E6D6C82BB1ABBEE03D6DC98D28F29177CD9004ED8540FBBBC66F0700CCE
+// LINT_TAG 45A2E4812870E902A59D1ED08AE0E9BCF50B5103DBD650471D295D4D3E8A1A75
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -232,7 +232,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                             case this.enums.MESSAGE_DIALOG_BOX.YES:
                                 this.findFormLoaded.riserialmodal = true;
                                 this.timeout(() => {
-                                    openRISerialNumberModal(this);
+                                    openRISerialNumberModal({ "parentscope": this, "saveevent": 'updateSiSerialList' });
                                 }, 0);
                                 break;
                             case this.enums.MESSAGE_DIALOG_BOX.NO:

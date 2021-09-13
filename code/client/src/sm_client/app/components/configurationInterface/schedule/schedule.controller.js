@@ -1,4 +1,4 @@
-// LINT_TAG 884EEF69EE9DECFD03E087A84B19EFF5EBFCEE98EC1DEB187EF0D27AFE37F820
+// LINT_TAG EA5C4A551635E1F3916D382031BF1EFBFF1462105B607D9A69F99A91249D8652
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -249,32 +249,40 @@ class scheduleController extends configurationInterface {
     saveScheduleData() {
         let agentOptionsString = this.queryData.agentOptionsString;
         if (agentOptionsString && this.interfaceAgentOptionsData) {
-            let agentOptionsJson = JSON.parse(agentOptionsString);
-            agentOptionsJson["TInterfaceAgentOptions.Data"] = angular.copy(this.interfaceAgentOptionsData);
-            this.validateScheduleTime();
-            agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
-            agentOptionsString = JSON.stringify(agentOptionsJson);
-            let params = {
-                "agentStatusPk":  this.queryData.agentStatusPk,
-                "businessUnit":   this.domain.originalGridDataFromInterface.businessUnit,
-                "agentOptions":   agentOptionsString,
-                "updateSchedule": true,
-                "updateOptions":  false,
-                "agentServer":    this.queryData.agentServer
-            };
-            this.dataService.saveAgentsInfo(params)
-                .then(result => result.data)
-                .then(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else {
-                        this.domain.recordEdited = false;
-                        lodash.merge(this.queryData, data.agentInfo);
-                        this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
-                        this.setScheduleTime();
-                        this.getResults();
-                    }
-                });
+            this.validateLoginIdHasEmail(this.interfaceAgentOptionsData.AdminLoginId).then(validationResponse => {
+                if (validationResponse) {
+                    let agentOptionsJson = JSON.parse(agentOptionsString);
+                    agentOptionsJson["TInterfaceAgentOptions.Data"] = angular.copy(this.interfaceAgentOptionsData);
+                    this.validateScheduleTime();
+                    agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
+                    agentOptionsString = JSON.stringify(agentOptionsJson);
+                    let params = {
+                        "agentStatusPk":  this.queryData.agentStatusPk,
+                        "businessUnit":   this.domain.originalGridDataFromInterface.businessUnit,
+                        "agentOptions":   agentOptionsString,
+                        "updateSchedule": true,
+                        "updateOptions":  false,
+                        "agentServer":    this.queryData.agentServer
+                    };
+                    this.dataService.saveAgentsInfo(params)
+                        .then(result => result.data)
+                        .then(data => {
+                            if (data.message) {
+                                this.showWarningMessage(data.message);
+                            } else {
+                                this.domain.recordEdited = false;
+                                lodash.merge(this.queryData, data.agentInfo);
+                                this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+                                this.setScheduleTime();
+                                this.getResults();
+                            }
+                        });
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage("ADMIN_LOGIN_HAS_NO_EMAIL"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        $('#AdminLoginId').focus();
+                    });
+                }
+            });
         }
     }
 
@@ -338,6 +346,29 @@ class scheduleController extends configurationInterface {
             return 1;
         }
         return null;
+    }
+
+    validateLoginIdHasEmail(adminLoginId) {
+        if (this.isNullOrEmptyString(adminLoginId)) {
+            return Promise.resolve(false);
+        } else {
+            let params = {
+                "loginId":      adminLoginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.scheduleService.getLoginIdList(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    if (!data.loginIdList || data.loginIdList.length == 0) {
+                        return false;
+                    } else {
+                        return !this.isNullOrEmptyString(data.loginIdList[0].email);
+                    }
+                }
+            });
+        }
     }
 }
 
