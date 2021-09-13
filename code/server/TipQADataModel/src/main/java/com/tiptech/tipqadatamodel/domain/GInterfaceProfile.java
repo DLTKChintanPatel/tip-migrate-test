@@ -36,6 +36,7 @@ public class GInterfaceProfile extends DomainBase {
     private Clob erpProperties;
     private String erpPropertiesString;
     private String timeZoneId;
+    private String notifiTemplt;
 
     public String getProfileName() {
         return profileName;
@@ -131,6 +132,14 @@ public class GInterfaceProfile extends DomainBase {
 
     public void setTimeZoneId(String timeZoneId) {
         this.timeZoneId = timeZoneId;
+    }
+
+    public String getNotifiTemplt() {
+        return notifiTemplt;
+    }
+
+    public void setNotifiTemplt(String notifiTemplt) {
+        this.notifiTemplt = notifiTemplt;
     }
 
     @Override

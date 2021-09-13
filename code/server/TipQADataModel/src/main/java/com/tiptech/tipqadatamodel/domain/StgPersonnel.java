@@ -1,5 +1,13 @@
-// LINT_TAG 94FF43B06099E0AD931F030669ED98A8257242E4407EB10A55D377772ABDAC88
+// LINT_TAG D710F2D4CBADA44D78E53D71846DE28067B06EB8B44A93E1BFF4F8D85641FD81
 package com.tiptech.tipqadatamodel.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import java.sql.Clob;
 import java.util.Date;
 
 public class StgPersonnel extends StgMasterBase {
@@ -41,6 +49,14 @@ public class StgPersonnel extends StgMasterBase {
     private Date nextAssessmentDate;
     private String receiveFmeEmail;
     private String receiveRskEmail;
+    private String approvalGroup;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "SECURITY_GROUPS", columnDefinition = "CLOB", nullable = true)
+    private Clob securityGroupsClob;
+    //non-db field
+    private String securityGroups;
 
     public String getReceiveFmeEmail() {
         return receiveFmeEmail;
@@ -355,4 +371,30 @@ public class StgPersonnel extends StgMasterBase {
     public Date getNextAssessmentDate() { return nextAssessmentDate; }
 
     public void setNextAssessmentDate(Date nextAssessmentDate) { this.nextAssessmentDate = nextAssessmentDate; }
+
+    public String getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(String securityGroups) throws Exception {
+        this.securityGroups = securityGroups;
+        this.securityGroupsClob = StringHelper.stringToClob(securityGroups);
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public Clob getSecurityGroupsClob() {
+        return securityGroupsClob;
+    }
+
+    public void setSecurityGroupsClob(Clob securityGroupsClob) throws Exception {
+        this.securityGroupsClob = securityGroupsClob;
+        this.securityGroups = StringHelper.clobToString(securityGroupsClob);
+    }
 }
