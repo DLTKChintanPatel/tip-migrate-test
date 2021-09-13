@@ -1,4 +1,4 @@
-// LINT_TAG 583714FF9721892AE425FECB95F60722DA89762051C585CA91DB7520BB9F5EFB
+// LINT_TAG 65854A3F0E74948D5A1499E75A914F0DED2A04CEF5F0BCF702C566153DC991AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1002,6 +1002,7 @@ public class DMDocumentService {
             dmTypeToCatRel.setDmTypeCode(req.getDmTypeCode());
             dmTypeDAO.saveOrUpdateDmTypeToCatRel(dmTypeToCatRel);
             success = dmTypeToCatRel.getDmTypeToCatRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
+            response.setPkValue(Long.valueOf(dmTypeToCatRel.getDmTypeToCatRelPk()));
             response.setMessage(success);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
