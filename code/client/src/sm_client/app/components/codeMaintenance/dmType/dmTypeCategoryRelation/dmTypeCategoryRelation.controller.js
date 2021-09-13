@@ -1,4 +1,4 @@
-// LINT_TAG 530A209C63E26E4D39DDFBBB79BB11B50D594141DBB2BAD75BC36DA75FBCD8B7
+// LINT_TAG 41A747770EA96FFE82FB9B6688E60525967553115BE79AFC7CBA86F5F4765C53
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -245,7 +245,6 @@ class dmCategoryController extends dmTypeController {
 
             if (self.isGridDataModified == false) {
                 if (e.data) {
-                    self.newRecIndex = 0;
                     e.component.selectRowsByIndexes(e.rowIndex);
                     self.selectedRelationIndex = self.categoryDmTypeList.indexOf(e.data);
                 }
