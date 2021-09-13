@@ -1,4 +1,4 @@
-// LINT_TAG AD42687B020A6E8C33754232576433A2F717B0AFBFEF10A892B1C9CFA8FB4757
+// LINT_TAG C29DFF6EB071D3BF417EBFEE2721CBE31E7993502BD0E792216A4FFA3CD360BE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4013,6 +4013,7 @@ class IpInspectController extends ComponentController {
                         "isIPReinspect":           (inspectionData.ipRec.reinspect == "T" ? true : false),
                         "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false),
                         "fromModuleName":          "IP",
+                        "preventPopulatingFactoryCodeFromPartNumber": true
                     };
                     if (this.customElementsDataforNC && this.customElementsDataforNC.length > 0) {
                         params.customElementsData = this.customElementsDataforNC;
