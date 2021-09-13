@@ -1,19 +1,21 @@
-// LINT_TAG 25212BD2113A2F9C5DD68F89263BE84B69B3DE93F9E0AE74C3A0712B7279C000
+// LINT_TAG CDFF9E6F6345C3EFF3E168E7609387B1CFAF6E3869A9A4E72994F504A71A195
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
+import com.tiptech.tipqaservices.dto.GetIntervalControlRequestDTO;
+import com.tiptech.tipqaservices.dto.GetIntervalControlResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "ItemMasterController")
 public class ItemMasterController {
@@ -33,6 +35,22 @@ public class ItemMasterController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ItemMasterResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "itemMaster/getIntervalControl", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetIntervalControlResponseDTO getIntervalControl(@RequestBody GetIntervalControlRequestDTO req) {
+        GetIntervalControlResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return itemMasterService.getIntervalControl( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GetIntervalControlResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

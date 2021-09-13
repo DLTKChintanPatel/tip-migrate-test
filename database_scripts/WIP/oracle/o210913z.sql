@@ -1,12 +1,14 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Selva
-       date: 07/13/2021
+    mods by: tab
+       date: 09/13/2021
    versions: 10.0.0.16
       issue: TWJ-4719
        desc: Update G_DEFECT_CODES table to ADD APPLIES_TO_MTBF_REPORTING column
 */
+
+set serveroutput on;
 
 DECLARE
   filename varchar(10);
@@ -14,7 +16,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'fleetmanagement_gdefectcodes';
+  filename := 'o210913z';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -29,7 +31,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	BEGIN
-	  Execute Immediate 'ALTER TABLE G_DEFECT_CODES ADD APPLIES_TO_MTBF_REPORTING VARCHAR(1 CHAR) DEFAULT ''F'' NOT NULL';
+	  Execute Immediate 'ALTER TABLE G_DEFECT_CODES ADD APPLIES_TO_MTBF_REPORTING VARCHAR(1 CHAR) DEFAULT ''F''';
 
 	EXCEPTION
 	  WHEN column_exists THEN

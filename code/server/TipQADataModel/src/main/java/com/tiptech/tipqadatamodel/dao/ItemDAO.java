@@ -1,4 +1,4 @@
-// LINT_TAG FDA6FF2AB5A445819AA9CE39483F1D943C8FD3169D6B327EA47122818DC74123
+// LINT_TAG 14D6F4C6B5660BDDC2AA48CBE2143DAD3DEA1296C37B89937053A29D673DCEB6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -86,6 +87,14 @@ public class ItemDAO extends BaseDAO {
         List approvalList = cr.list();
 
         return approvalList;
+    }
+
+    @Transactional
+    public List<GItemMasterIntControl> getIntervalControl(String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GItemMasterIntControl.class, conditions);
     }
     
     @Transactional

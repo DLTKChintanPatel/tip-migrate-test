@@ -1,4 +1,4 @@
-// LINT_TAG 1A151FD41AE52467EBEE1E6F82660EB68B3A61D9A55AE2D79393FB2808F7AC52
+// LINT_TAG B65B6912E79E94FD9C3DD7E76F970086229DA17A8555C5AF0AD2022EE6D540DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,32 +10,31 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
-import com.tiptech.tipqadatamodel.domain.ImCustomData;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.ImCustomData;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateOpportunityCountRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -43,6 +42,8 @@ import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetIntervalControlRequestDTO;
+import com.tiptech.tipqaservices.dto.GetIntervalControlResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
@@ -51,13 +52,7 @@ import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
-import java.lang.reflect.InvocationTargetException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-
-import static java.util.Objects.isNull;
+import com.tiptech.tipqaservices.dto.SaveUpdateIntervalControlRequestDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -68,6 +63,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service( value = "ItemMasterService" )
 @Scope( "singleton" )
@@ -137,11 +142,11 @@ public class ItemMasterService {
         GItemMaster item = itemDAO.getItemMaster( req.getPartNumber(), buList, session );
         if(item!=null) {
             dto = new ItemMasterDTO();
-            PropertyHelper.copyProperties(item, dto);
+            copyProperties(item, dto);
             GItemMasterExt ext = itemDAO.getItemMasterExt( req.getPartNumber(), item.getBusinessUnit(), session );
             if(ext != null) {
                 String[] exclude = { "partNumber", "businessUnit", "gItemMasterPk" };
-                PropertyHelper.copyProperties(ext, dto, exclude);
+                copyProperties(ext, dto, exclude);
             }
         }
         response.setItemMaster( dto );
@@ -273,7 +278,7 @@ public class ItemMasterService {
                         request.setDateModified(itemMasterRecord.getDateModified());
                         request.setWhoModified(itemMasterRecord.getWhoModified());
                         GItemMasterExt itemMasterExt = new GItemMasterExt();
-                        PropertyHelper.copyProperties(request, itemMasterExt);
+                        copyProperties(request, itemMasterExt);
                         
                         itemMasterExt.setgItemMasterPk(GItemMasterPkTemp);
                         itemDAO.saveOrUpdate(itemMasterExt);
@@ -295,7 +300,7 @@ public class ItemMasterService {
                         request.setWhoModified(itemMasterRecord.getWhoModified());
                         //GItemMasterExt itemMasterExt = req.getgItemMasterExt();
                         GItemMasterExt itemMasterExt = new GItemMasterExt();
-                        PropertyHelper.copyProperties(request, itemMasterExt);
+                        copyProperties(request, itemMasterExt);
                         
                         itemMasterExt.setgItemMasterPk(GItemMasterPkTemp);
                         itemDAO.saveOrUpdate(itemMasterExt);
@@ -585,6 +590,44 @@ public class ItemMasterService {
         
         response.setgItemMasterList(res);
         
+        return response;
+    }
+
+    public GetIntervalControlResponseDTO getIntervalControl(GetIntervalControlRequestDTO req) {
+        GetIntervalControlResponseDTO response = new GetIntervalControlResponseDTO();
+        response.setIntervalControlList(itemDAO.getIntervalControl(req.getPartNumber(), req.getBusinessUnit()));
+        return response;
+    }
+
+    public GetIntervalControlResponseDTO saveUpdateIntervalControl(SaveUpdateIntervalControlRequestDTO req) {
+        GetIntervalControlResponseDTO response = new GetIntervalControlResponseDTO();
+        List<GItemMasterIntControl> oldIntervalControlList = itemDAO.getIntervalControl(req.getPartNumber(), req.getBusinessUnit());
+        List<GItemMasterIntControl> newIntervalControlList = req.getIntervalControlList();
+        List<GItemMasterIntControl> saveUpdateIntervalControlList = new ArrayList<>();
+        List<GItemMasterIntControl> deleteIntervalControlList = new ArrayList<>();
+        for (GItemMasterIntControl intervalControl : oldIntervalControlList) {
+            boolean found = false;
+            for (int i = 0; i < newIntervalControlList.size(); i++) {
+                GItemMasterIntControl newIntervalControl = newIntervalControlList.get(i);
+                if (!isNull(intervalControl.getControlType()) && intervalControl.getControlType().equals(newIntervalControl.getControlType())){
+                    copyProperties(newIntervalControl, intervalControl, new String[]{ "gItemMasterIntControlPk", "partNumber", "businessUnit" });
+                    saveUpdateIntervalControlList.add(intervalControl);
+                    newIntervalControlList.remove(i);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                deleteIntervalControlList.add(intervalControl);
+            }
+        }
+        for (GItemMasterIntControl intervalControl : newIntervalControlList) {
+            intervalControl.setgItemMasterIntControlPk(0);
+            saveUpdateIntervalControlList.add(intervalControl);
+        }
+        itemDAO.saveOrUpdateObjects(saveUpdateIntervalControlList);
+        itemDAO.deleteObjects(deleteIntervalControlList);
+        response.setIntervalControlList(itemDAO.getIntervalControl(req.getPartNumber(), req.getBusinessUnit()));
         return response;
     }
     
