@@ -1,4 +1,4 @@
-// LINT_TAG BDD918F375A86C63D1EBA9DCFA92353A288E428608033A3F706DBB5333E11663
+// LINT_TAG 45A2E4812870E902A59D1ED08AE0E9BCF50B5103DBD650471D295D4D3E8A1A75
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -232,7 +232,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                             case this.enums.MESSAGE_DIALOG_BOX.YES:
                                 this.findFormLoaded.riserialmodal = true;
                                 this.timeout(() => {
-                                    openRISerialNumberModal(this);
+                                    openRISerialNumberModal({ "parentscope": this, "saveevent": 'updateSiSerialList' });
                                 }, 0);
                                 break;
                             case this.enums.MESSAGE_DIALOG_BOX.NO:
@@ -246,6 +246,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.domain.riAssociatedSubTierSuppliersGridData = [];
                     this.riSelectSIModalHasClosed = false;
                     this.findFormLoaded.riinitiationmodal = true;
+                    this.domain.initiationRecordsSavedLocally = true;
                     this.timeout(() => {
                         openRIInitiationModal(this);
                     }, 0);
@@ -426,7 +427,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     RIInitiationClickCancel() {
         this.unlockRecord(this.domain.currentSelectedRI.risn);
-        angular.element('#riinitiationmodal').modal('hide');
+        this.hideRiInitiationModal();
     }
 
     RIInitiationClickOK() {
@@ -434,7 +435,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
                 this.selectSI().then(() => {
                     this.integrateInventory().then(() => {
-                        // angular.element('#riinitiationmodal').modal('hide');
                         if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
                             && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T") {
                             let qlotReq = (this.domain.skipMaster.qualLotsReq ? this.domain.skipMaster.qualLotsReq : 0);
@@ -556,7 +556,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
             "riSubTierAssociations":    this.riSubTierAssociationsToSave,
             "checkForAutomation":       checkForAutomation,
-            "selectedSourceInspection": this.selectedSIRecord.risn
+            "selectedSourceInspection": this.selectedSIRecord ? this.selectedSIRecord.risn : null
         };
         this.saveFunction = this.RIInitiationClickOK;
         return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
@@ -589,7 +589,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.handleValidationErrors(data.message);
                 }
             } else {
-                angular.element('#riinitiationmodal').modal('hide');
+                this.hideRiInitiationModal();
                 this.openRiNcHistoryModal();
                 this.domain.initiationCriteria = true;
                 let promise;
@@ -731,7 +731,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.handleValidationErrors(data.message);
             } else {
                 angular.element('#riskiplotmodal').modal('hide');
-                angular.element('#riinitiationmodal').modal('hide');
+                this.hideRiInitiationModal();
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
@@ -1585,6 +1585,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDateDetailed(currentDate);
         return currentDate;
+    }
+
+    hideRiInitiationModal() {
+        this.domain.initiationRecordsSavedLocally = false;
+        angular.element('#riinitiationmodal').modal('hide');
     }
 }
 

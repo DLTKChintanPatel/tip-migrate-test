@@ -1,4 +1,4 @@
-// LINT_TAG E623CB446F5BB1DAAE3ACA68AD1E4A38A72E1F2D0ED4113686EAB9BF21D09C81
+// LINT_TAG 152ED60BAA0823F58EB0E634A4F1644E041C728486F23EB8B9E79CA1C5DAD555
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,13 +6,13 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import rskTypeRelPotenialAreasOfImpactComponent from './rskTypeRelPotenialAreasOfImpact.component';
-import rskTypeRelPotentialAreasOfImpactService from './rskTypeRelPotenialAreasOfImpact.svc';
-import causeCodeFindFormModule from '../../../../../../common/causeCodeFindForm/causeCodeFindForm';
+import rskTypeRelPotentialAreasOfImpactComponent from './rskTypeRelPotentialAreasOfImpact.component';
+import rskTypeRelPotentialAreasOfImpactService from './rskTypeRelPotentialAreasOfImpact.svc';
+import potentialAreasOfImpactFindForm from '../../../../../../common/potentialAreasOfImpactFindForm/potentialAreasOfImpactFindForm';
 
-let rskTypeRelPotenialAreasOfImpact = angular.module('rskTypeRelPotenialAreasOfImpact', [
+let rskTypeRelPotentialAreasOfImpact = angular.module('rskTypeRelPotentialAreasOfImpact', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-    causeCodeFindFormModule.name
+    potentialAreasOfImpactFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
@@ -23,6 +23,6 @@ let rskTypeRelPotenialAreasOfImpact = angular.module('rskTypeRelPotenialAreasOfI
                 "template": '<rsktyperelpotentialareasofimpact></rsktyperelpotentialareasofimpact>'
             });
     })
-    .directive('rsktyperelpotentialareasofimpact', rskTypeRelPotenialAreasOfImpactComponent)
+    .directive('rsktyperelpotentialareasofimpact', rskTypeRelPotentialAreasOfImpactComponent)
     .factory('rskTypeRelPotentialAreasOfImpactService', rskTypeRelPotentialAreasOfImpactService.factory);
-export default rskTypeRelPotenialAreasOfImpact;
+export default rskTypeRelPotentialAreasOfImpact;

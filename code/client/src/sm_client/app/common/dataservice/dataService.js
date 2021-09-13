@@ -1,4 +1,4 @@
-// LINT_TAG 86B4A504FBE083C3DEE98D9B7D5EFEAF2E8EE56EF621772801B3ADAD6711D3E7
+// LINT_TAG 2E9E10E1CFD28DE1F09B9C6061BBB7E730AA0C9769E5CAAC63C0C8B11F4D41A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2528,6 +2528,10 @@ class DataService {
         return this.doPut('ca/updateSaveCaTypeRecord', params);
     }
 
+    createOrUpdateRskApproval(params) {
+        return this.doPut('rsk/createOrUpdateRskApproval', params);
+    }
+
     getCaProcessCodeListForCodeUsage(params) {
         return this.doPut('ca/getCaProcessCodeList', params);
     }
@@ -2538,6 +2542,10 @@ class DataService {
 
     getRskTypeApprGroupRelList(params) {
         return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
+    getRskTypeCaTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeCaTypeRelList', params);
     }
 
     updateSaveCaApprGroupRelRecord(params) {
@@ -9237,6 +9245,10 @@ class DataService {
         return this.doPut('ca/deleteCaTypeReportTypeRelRecord', params);
     }
 
+    deleteRskTypeCaTypeRelRecord(params) {
+        return this.doPut('rsk/deleteRskTypeCaTypeRelRecord', params);
+    }
+
     getCaReportTypeList(params) {
         return this.doPut('ca/getCaReportTypeList', params);
     }
@@ -9960,6 +9972,10 @@ class DataService {
         return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
+    deleteRskTypePotAreaOfImpactRecord(params) {
+        return this.doPut('rsk/deleteRskTypePotAreaOfImpactRecord', params);
+    }
+
     saveApqTaskPlans(params) {
         return this.doPut('apq/saveApqTaskPlans', params);
     }
@@ -10507,8 +10523,24 @@ class DataService {
         return this.doPut('rsk/getPotentialAreasOfImpactList', params);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/saveUpdateRskTypePotentialAreasOfImpactRecord', params);
+    updateSaveRskPotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/saveUpdateRskPotentialAreasOfImpactRecord', params);
+    }
+
+    updateSaveRskTypePotAreaOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.doPut('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.doPut('interface/testActiveDirectoryConnection', params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.doPut('interface/getActiveDirectoryAttributesList', params);
     }
 
     static factory($q, $http, restService) {
