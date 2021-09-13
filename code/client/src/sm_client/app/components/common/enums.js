@@ -1,4 +1,4 @@
-// LINT_TAG 23DEB5FD378BE34CBA71EF54BE9F97D2D03556CA748493981D37B4C9A8942045
+// LINT_TAG E34A9E5F69F8BC957D8EC54DDC26C315C6CF77221097EDBD6A39D7F526AEDC99
 'use strict';
 
 class Enums {
@@ -1859,6 +1859,10 @@ class Enums {
         // CM Type List For CM Create
         this.SELECT_CM_TYPE_LIST_GRID_CONTAINER = "selectCMTypeListGridContainer";
         this.SELECT_CM_TYPE_LIST_GRID_GENERIC_NAME = "selectCMTypeListGridGenericName";
+
+        // Item Master Interval Control List Grid
+        this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
+        this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 80F94464492406B2AEC64FD6D467A6BEB0C54D61FE91AB65AF65DB056F2077C8
+// LINT_TAG B318A21E72AC61EC63FF7DBC3C066970156A6CBB063653721B71DED04BE209D4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -55,6 +55,7 @@ class DefectCodeFindFormController {
             "appliesToSpr":             this.findForm.appliesToSpr  == true ? 'T' : (this.findForm.appliesToSpr == false ? 'F' : this.findForm.appliesToSpr),
             "appliesToSn":              this.findForm.appliesToSn  == true ? 'T' : (this.findForm.appliesToSn == false ? 'F' : this.findForm.appliesToSn),
             "appliesToFracas":          this.findForm.appliesToFracas  == true ? 'T' : (this.findForm.appliesToFracas == false ? 'F' : this.findForm.appliesToFracas),
+            "appliesToMtbfReporting":   this.findForm.appliesToMtbfReporting == true ? 'T' : (this.findForm.appliesToMtbfReporting == false ? 'F' : this.findForm.appliesToMtbfReporting),
             "excludeFromDpm":           this.findForm.excludeFromDpm  == true ? 'T' : (this.findForm.excludeFromDpm == false ? 'F' : this.findForm.excludeFromDpm),
             "forceFailChain":           this.findForm.forceFailChain  == true ? 'T' : (this.findForm.forceFailChain == false ? 'F' : this.findForm.forceFailChain),
             "forceNcCreation":          this.findForm.forceNcCreation  == true ? 'T' : (this.findForm.forceNcCreation == false ? 'F' : this.findForm.forceNcCreation),
@@ -203,6 +204,16 @@ class DefectCodeFindFormController {
             },
             {
                 "alignment":          'center',
+                "dataField":          'appliesToMtbfReporting',
+                "caption":            lang.APPLIES_TO_MTBF_REPORTING,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToMtbfReporting == 'T' || data.appliesToMtbfReporting == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
                 "dataField":          'excludeFromDpm',
                 "caption":            lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS,
                 "dataType":           'boolean',
@@ -293,6 +304,10 @@ class DefectCodeFindFormController {
             },
 
         ];
+        if (!this.userData.licenseInfo.fleetManagement) {
+            let index = columns.findIndex(column => column.dataField == 'appliesToMtbfReporting');
+            columns.splice(index, 1);
+        }
         return columns;
     }
 

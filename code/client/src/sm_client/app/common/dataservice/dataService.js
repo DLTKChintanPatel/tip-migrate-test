@@ -1,4 +1,4 @@
-// LINT_TAG 13886CD666AD5931CADA5BA5B424EB6303234828BAA7CD661DF9002435E5958A
+// LINT_TAG 71A5F8FBC68C2FC04FA52AC2C70330E8AB8D977D81FAB5F9A969FEEA75807C20
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4590,6 +4590,14 @@ class DataService {
 
     getItemMaster(params, hideLoadPanel) {
         return this.doPut('itemMaster/getItemMaster', params, hideLoadPanel);
+    }
+
+    getIntervalControl(params) {
+        return this.doPut('itemMaster/getIntervalControl', params);
+    }
+
+    saveUpdateIntervalControl(params) {
+        return this.doPut('itemMaster/saveUpdateIntervalControl', params);
     }
 
     getOpportunityCountDataForItemMaster(params) {
