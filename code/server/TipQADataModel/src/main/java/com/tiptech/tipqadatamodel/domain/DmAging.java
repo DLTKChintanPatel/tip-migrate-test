@@ -1,4 +1,4 @@
-// LINT_TAG 42CD3B5C534DC28EB21FD6D61AEB4CBCE8D2E811497570F827E5BE31D2CDC31E
+// LINT_TAG 941702720AEE8A0B911B346C098471BD30C5658019AA8A305F1E9ED51979024F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,9 +6,10 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -19,8 +20,8 @@ public class DmAging  extends DomainBase {
 
      private long dmAgingPk;
      private long dmsn;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date actionDate;
      private String beforeStat;
      private String afterStat;

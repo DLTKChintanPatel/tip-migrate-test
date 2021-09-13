@@ -1,12 +1,13 @@
-// LINT_TAG 6327D6F7EB9CBEB124D4385459D7C1528042FDC3ADBCF60DB5DD867EB2583D91
+// LINT_TAG A612C96AFC5853CAEE78A358A4B9E3D6A1BA856F22DC820E953E4B1BD43A2F92
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -24,8 +25,8 @@ public class SrPCodeStatus  extends DomainBase {
     @JsonProperty("RStatus")
     private String RStatus;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
      
     public SrPCodeStatus() {

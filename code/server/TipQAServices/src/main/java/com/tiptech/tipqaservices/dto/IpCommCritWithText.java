@@ -1,4 +1,4 @@
-// LINT_TAG F3948F47FD277CBB802F796F74AF75AABF3F2A836D828EB8DFEDA6776BAE582C
+// LINT_TAG EE67B7D3A4A2F58A0D48700846AC3D55AA98C26E7FB0708E8D58ED3099269F8C
 package com.tiptech.tipqaservices.dto;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,11 +7,10 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -26,8 +25,8 @@ public class IpCommCritWithText  implements java.io.Serializable, IpCommCritIntf
     private String critDesc;
     private BigDecimal aql;
     private String measurementReq;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date critDate;
     private String whoModified;
     private BigDecimal specMin;
@@ -51,8 +50,8 @@ public class IpCommCritWithText  implements java.io.Serializable, IpCommCritIntf
     private String referenceLocation;
     private String accountability;
     private String approvedBy;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateApproved;
     private String critStatus;
     private long attachmentGrpTemplate;
@@ -73,8 +72,8 @@ public class IpCommCritWithText  implements java.io.Serializable, IpCommCritIntf
     private Long reviewCommentsMtsn;
     private String isReviewTextRevised;
     private String completedBy;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateCompleted;
     private String prvntIfPriorCritIncmp;
     private Long critCodeOrder;

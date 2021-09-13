@@ -58,6 +58,16 @@
                 <comment> Addition properties needed for ERP connection </comment>
             </column>
         </property>
+        <property name="timeZoneId" type="string">
+            <column name="TIME_ZONE_ID" length="35" not-null="true" default="'UTC'">
+                <comment> Time Zone of ERP</comment>
+            </column>
+        </property>
+	<property name="notifiTemplt" type="string">
+            <column name="NOTIFI_TEMPLT" length="100" default="'DEFAULT Agent Error Notification'">
+                <comment>Notification template used to send error report via mail.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

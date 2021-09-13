@@ -59,7 +59,7 @@ public class GDmItemMasterService {
                 return response;
             } else {
                 gDmItemMasterRelObj.setDmsn(req.getDmsn());
-                gDmItemMasterRelObj.setDateModified(dateUtils.getCurrentDBDate());
+                gDmItemMasterRelObj.setDateModified(dateUtils.getCurrentUTCDate());
                 gDmItemMasterRelObj.setWhoModified(userInfo.getLoginId());
                 gDmItemMasterDAO.saveGDmItemMasterRel(gDmItemMasterRelObj);
                 //response.setMessage(success);

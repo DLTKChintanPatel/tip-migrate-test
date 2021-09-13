@@ -1,12 +1,13 @@
-// LINT_TAG FD87A86A0277568083B60EADF12E92E915069F0B54773077CA212A7F8778A883
+// LINT_TAG 9D10F67B7C2F41733B77F8DCEA540229001122771EBCE97E98208959DE983529
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -25,8 +26,8 @@ public class GtRrHeader  extends DomainBase {
     protected BigDecimal nominal;
     protected BigDecimal tolerancePlus;
     protected BigDecimal toleranceMinus;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     protected Date dateModified;
     protected String whoModified;
     protected BigDecimal repEv;

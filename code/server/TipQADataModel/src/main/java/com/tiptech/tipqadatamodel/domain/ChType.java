@@ -1,7 +1,12 @@
-// LINT_TAG 4278A60B57E38CBAC1CCE5C956033946BB35E01554B2E53D9BAD6E9FE0B802EF
+// LINT_TAG 9CFB25725570ACED1F5736354116453BB1CBF946C387BE680D2724056BE8BF7B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -16,6 +21,8 @@ public class ChType  extends DomainBase {
      private String chType;
      private String businessUnit;
      private long typeRev;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateRevised;
      private String whoModified;
      private String RStatus;

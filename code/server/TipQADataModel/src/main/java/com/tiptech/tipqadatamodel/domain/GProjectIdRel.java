@@ -1,7 +1,12 @@
-// LINT_TAG 17E747F9F9E41D1EDEA7BD50E064EAE02682974D030F633FA188DCFCC9597405
+// LINT_TAG 454C0E3D75C58A9BD94E4687A9C7066825435AB9D6C90C416617939D28B43FE3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -15,6 +20,8 @@ public class GProjectIdRel  extends DomainBase {
      private String loginid;
      private String project;
      private String businessUnit;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String recordStatus;

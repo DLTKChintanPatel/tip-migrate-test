@@ -9,16 +9,17 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.domain.GKeyword;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.KeywordResponseDTO;
 import com.tiptech.tipqaservices.dto.KeywordRequestDTO;
-import java.util.ArrayList;
-import java.util.List;
+import com.tiptech.tipqaservices.dto.KeywordResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -59,7 +60,7 @@ public class KeywordService {
     public KeywordResponseDTO deleteGKeywordRecord(KeywordRequestDTO request) throws Exception {
         KeywordResponseDTO response = new KeywordResponseDTO();
         GKeyword keyword = request.getGKeyword();
-        keywordDAO.deleteOrReactivateGKeyword(keyword.getGKeywordPk(), userInfo.getLoginId(), dateUtils.getCurrentDBDate());
+        keywordDAO.deleteOrReactivateGKeyword(keyword.getGKeywordPk(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate());
         return response;
     }
 
@@ -86,7 +87,7 @@ public class KeywordService {
             keyword.setRStatus(rstat);
         }
         keyword.setWhoModified(userInfo.getLoginId());
-        keyword.setDateModified(dateUtils.getCurrentDBDate());
+        keyword.setDateModified(dateUtils.getCurrentUTCDate());
         keywordDAO.saveOrUpdate(keyword);
 
         //Get again

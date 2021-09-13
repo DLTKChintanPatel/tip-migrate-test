@@ -1,4 +1,4 @@
-// LINT_TAG 2955D5AB849B1138E88302FA764CFE1A886A90F6B252A65EE38CB60DF532968E
+// LINT_TAG D3776DCD8CD85836229D54F0261630DBB01645402471653042B5A6ABFFBCE7FA
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -26,11 +26,12 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
     public String getMaxStepSnSqlToGetLatestSteps(String workOrderAlias, String routeRevAlias, String businessUnitCondition, String changeEventAlias) {
         StringBuilder sb = new StringBuilder();
         sb.append(" SELECT MAX(STEP_SN)\n")
-                .append("FROM G_WORK_ORDER_OPERATION_STEPS B\n");
+                .append("FROM G_WORK_ORDER_OPERATION_STEPS B WHERE \n");
         if (!isNullorEmpty(workOrderAlias)) {
-            sb.append("WHERE B.WORK_ORDER = ").append(workOrderAlias).append("\n");
+            sb.append("B.WORK_ORDER = ").append(workOrderAlias).append("\n");
+            sb.append("AND ");
         }
-        sb.append("AND B.BUSINESS_UNIT ").append(businessUnitCondition).append("\n");
+        sb.append("B.BUSINESS_UNIT ").append(businessUnitCondition).append("\n");
         if (!isNullorEmpty(routeRevAlias)) {
             sb.append("AND B.ROUTE_REV <= ").append(routeRevAlias).append("\n");
         }

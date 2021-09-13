@@ -1,4 +1,4 @@
-// LINT_TAG 274A94A77B2DE17D2CA621043706422B62C16FACE048103278BD7FD71CC49C4E
+// LINT_TAG B59587138C6EF09BAE284CCC7F27DE8CA4A6134735EC4602E0AAAF14CC143202
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -27,8 +30,8 @@ public class ChComplaint  extends DomainBase {
      private String deviceSiteLoc;
      private Long eventProbMtsn;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private long attachmentGrp;
      private String popupComplete;

@@ -1,12 +1,13 @@
-// LINT_TAG F03915F0637ECB7F46AD082109DF9EBD5E49A392BCD815E32536AED3F19283F9
+// LINT_TAG 52BC45A35D88B1FF0327B9D339AB683A2B909ADA72C1AA7480B8D807229633C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -25,8 +26,8 @@ public class GPartCriticality  extends DomainBase {
      private String RStatus;
      private String businessUnit;
     private String revisedBy;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateRevised;
 
     public GPartCriticality() {

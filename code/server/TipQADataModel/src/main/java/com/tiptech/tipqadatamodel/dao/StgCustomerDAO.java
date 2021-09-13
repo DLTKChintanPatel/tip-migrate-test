@@ -288,19 +288,19 @@ public class StgCustomerDAO {
     
     // validation
     private void validateCustomer(StgCustomer stgCustomer, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgCustomer, logId, agentInfo, currentTime, logs);
         stgCustomer.validateAllStringColumns(validationDto);
     }
     
     private void validateCustomerSites(StgCustomerSites stgCustomerSites, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgCustomerSites, logId, agentInfo, currentTime, logs);
         stgCustomerSites.validateAllStringColumns(validationDto);
     }
     
     private void validateCustomerSiteContacts(StgCustomerSiteContacts stgCustomerSiteContacts, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgCustomerSiteContacts, logId, agentInfo, currentTime, logs);
         stgCustomerSiteContacts.validateAllStringColumns(validationDto);
     }

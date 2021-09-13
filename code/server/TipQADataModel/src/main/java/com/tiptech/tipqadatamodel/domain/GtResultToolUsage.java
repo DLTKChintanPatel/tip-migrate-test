@@ -1,7 +1,12 @@
-// LINT_TAG 2FF7EF7703DD031D32CEF7405CA2B85338DAB7B249155B8ED84832445B06CA3E
+// LINT_TAG A6B18E926333FDA8EA446385E851E4E4E2DA5E44EB96B4FBA25822B729CC2B4F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -19,6 +24,8 @@ public class GtResultToolUsage  extends DomainBase {
      private String critType;
      private Long critSn;
      private String loginid;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateUsed;
      private String businessUnit;
      private long revision;

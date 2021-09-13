@@ -1,10 +1,13 @@
-// LINT_TAG CDC7A68751FF202647314E696A7CB61554B56EDBB8E51B92ABC44C61F90292A8
+// LINT_TAG 2BD82DBD5F6B0759BCA9CEC0587D2D56BE707C8F1AC828391CF077F756A91DD4
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -35,8 +38,8 @@ public class SpcPointDTO {
     private String receiverNum;
     private String employeeName;
     private BigDecimal aql;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date critDate;
     private String whoModified;
     private Long sampleSize;
@@ -54,8 +57,8 @@ public class SpcPointDTO {
     private String chartSubtype;
     private Long attachmentGrp;
     private BigDecimal measure;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private Long resultCounter;
 

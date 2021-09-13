@@ -1,5 +1,10 @@
-// LINT_TAG 21F78FA4FE1266FEA927EC8E93741210B37F03B116F086F5154F58AA373C78B7
+// LINT_TAG 3967897E48B71BCE0D839822DD3E72AD79EC1D51EA9111694DE3A070DFD3D9CF
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -11,6 +16,8 @@ public class GProjectTask extends StgMasterBase {
     private String taskNumber;
     private String taskName;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private long projectId;
 

@@ -1,4 +1,4 @@
-// LINT_TAG FA45B68321548410A6084AADBF6474C74A2F1F931506B2757384618DC7DEA41C
+// LINT_TAG 49390A153BBFDDEDFF6916572FAF3C1DAADEE9E5783AADC75F863D593D49F01B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class RiSubTierAssociation extends DomainBase {
@@ -20,8 +21,8 @@ public class RiSubTierAssociation extends DomainBase {
     private String subTierName;
     private String subTierNumber;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private Long riRecordRevision;
     private String RStatus;

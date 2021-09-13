@@ -1,10 +1,11 @@
-// LINT_TAG 32E2D6BA47D60AB7B1635E13614B29E6F2B6459D260BB178B7E8073A5D5FA3D1
+// LINT_TAG FDB12A884A596525FE67C7FFF302F03B64F84E3E2EE496E290BE1A0ABC33135D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -25,8 +26,8 @@ public class RiTransactDTO {
     private String whoResp;
     private BigDecimal qtySn;
     private Long riNcsn;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateTransact;
     private long riTransactSn;
     private String businessUnit;
@@ -51,8 +52,8 @@ public class RiTransactDTO {
     private String manufacturer;
     private String systemLot;
     private String hostOrderNumber;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeExpire;
     private String inventoryItemNumber;
     

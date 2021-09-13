@@ -1,4 +1,4 @@
-// LINT_TAG 4479EE3C3E4817382A35478F30227F722DC55AA27B873D589ABD6DF31F94BEC9
+// LINT_TAG CFCDFC270CD1EC4398A81850240D21CCD1A8A890EDFC287D86569B1610129405
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -387,6 +387,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case RSK:
+                    if ( "T".equals( acidsRec.getReceiveRskEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -429,7 +434,8 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.IP.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.APQ.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RI.toString(), new HashSet<>() );
-        approvalGrpByModule.put( EnumTypes.MODULE_NAME.FME.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.FME.toString(), new HashSet<>() );;
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.RSK.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
@@ -483,7 +489,7 @@ public class ApprovalGroupService {
         return response;
     }
 
-    public ResultDTO updateApprovalGroup(ApprGroupsRequestDTO req) throws Throwable {
+    public ResultDTO updateApprovalGroup(ApprGroupsRequestDTO req) throws Exception {
         ResultDTO response = new ResultDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -494,6 +500,11 @@ public class ApprovalGroupService {
             PropertyHelper.copyProperties(req, group);
             isNew = true;
         } else {
+            if(req.getBeingUpdatedFromAgent()) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Duplicate Approval Group Already Exists.");
+                return response;
+            }
             group.setGroupName(req.getGroupName());
             if(req.getForceLoginidUse() != null) {
                 group.setForceLoginidUse(req.getForceLoginidUse());
@@ -576,7 +587,7 @@ public class ApprovalGroupService {
                 result = "T";
                 break;
             case "RSK":
-                result = "T";
+                result = loginIdObj.getReceiveRskEmail();
                 break;
             case "FME":
                 result = loginIdObj.getReceiveFmeEmail();
@@ -593,7 +604,7 @@ public class ApprovalGroupService {
         List<String> invalidLoginIds = new ArrayList<>();
 
         String modBy = userInfo.getLoginId();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         for (int i = 0; i < req.getRelations().size(); i++) {
             AcIds loginIdObj = accessControlDao.getLoginId(req.getRelations().get(i).getLoginid());
             if (!isNull(loginIdObj)) {

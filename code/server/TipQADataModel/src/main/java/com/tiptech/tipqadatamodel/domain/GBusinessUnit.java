@@ -1,4 +1,4 @@
-// LINT_TAG C33D68D902CF97E5A517D22320046E73BEC425226709D40E51B50D2A8CE468FA
+// LINT_TAG A46B756D4DE82368B227DA0E9E9DF3CEBD250C9A45848A80974659E1E610C440
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,8 +6,8 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -28,8 +28,8 @@ public class GBusinessUnit  extends DomainBase {
      private String businessUnitDesc;
      private String administrator;
      private String revisedBy;
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
      private String businessName;
      private String businessAdd1;
@@ -201,6 +201,10 @@ public class GBusinessUnit  extends DomainBase {
      //Non DB
      private String isCommentRevised;
      private String commentText;
+
+     //Extenstion
+
+    private GBusinessUnitExt gBusinessUnitExt;
 
     public Long getEscLevelLimit() {
         return escLevelLimit;
@@ -1429,5 +1433,13 @@ public class GBusinessUnit  extends DomainBase {
 
     public void setAllowClockMultipleOp(String allowClockMultipleOp) {
         this.allowClockMultipleOp = allowClockMultipleOp;
+    }
+
+    public GBusinessUnitExt getgBusinessUnitExt() {
+        return gBusinessUnitExt;
+    }
+
+    public void setgBusinessUnitExt(GBusinessUnitExt gBusinessUnitExt) {
+        this.gBusinessUnitExt = gBusinessUnitExt;
     }
 }

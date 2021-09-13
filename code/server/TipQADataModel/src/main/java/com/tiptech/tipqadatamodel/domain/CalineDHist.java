@@ -1,12 +1,13 @@
-// LINT_TAG F4B51CF2E77803163A13F14108036E09B250C83DF715FE5F60C8FD02D73107D5
+// LINT_TAG 5C6EA456F42948FFDCFCD031DE7AB1C87B0C735D05BDB9B8ACFC61F4EF4CCADA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,8 +21,8 @@ public class CalineDHist  extends DomainBase {
      private String caLetter;
      private Long discrepMtsn;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisedDate;
      private String popupComplete;
      private Long attachmentGrp;
@@ -35,8 +36,8 @@ public class CalineDHist  extends DomainBase {
      private String isAttachmentRevised;
      private String eraImplemented;
      private String eraPerformedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateEraComplete;
      private Long eraMtsn;
      private long eraAttachmentGrp;
@@ -44,23 +45,23 @@ public class CalineDHist  extends DomainBase {
      private String isEraAttachmentRevised;
      private String containImplemented;
      private String containPerformedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateContainComplete;
      private Long containMtsn;
      private long containAttachmentGrp;
      private String isContainTextRevised;
      private String isContainAttachmentRevised;
      private String d2ProblemDefined;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateContainmentDue;
      private String isLetterDeleted;
      private String defectLocation;
      private String riskCompleted;
      private String riskCompletedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateRiskCompleted;
      private Long riskMtsn;
      private long riskAttachmentGrp;

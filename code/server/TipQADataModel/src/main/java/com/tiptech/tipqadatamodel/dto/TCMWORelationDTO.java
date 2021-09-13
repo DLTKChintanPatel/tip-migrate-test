@@ -1,4 +1,4 @@
-// LINT_TAG D078477CF4130D89AEACA12C65B32E10B5C4FCB8D8E9FF54E0CD5CA1A45D4419
+// LINT_TAG 7FA7A24339744CE5253DEFD32B71DE4B4041E2513E9FCE6EB406133099EB04D3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -7,8 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class TCMWORelationDTO extends TCMWORelationChildDTO {
@@ -18,8 +19,8 @@ public class TCMWORelationDTO extends TCMWORelationChildDTO {
     @JsonProperty(value = "revisedBy")
     private String author;
     @JsonProperty(value = "revisedAt")
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date authoredAt;
     
     public TCMWORelationDTO() { 

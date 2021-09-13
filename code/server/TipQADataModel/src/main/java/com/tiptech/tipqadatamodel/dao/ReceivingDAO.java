@@ -1,4 +1,4 @@
-// LINT_TAG 8A3B49A3F22A9C6FB101BA43A3884884476099C7126FFF4377DF6105D707F461
+// LINT_TAG FA6C10B818AF6BB3A55B97EA45F99E1920E58BA1540D3023E056C85F0D698162
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,9 @@ public class ReceivingDAO extends BaseDAO {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     @Transactional
     public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
@@ -508,7 +511,7 @@ public class ReceivingDAO extends BaseDAO {
             riRecord.setRevision(riRecord.getRevision() + 1);
         }
 
-        riRecord.setDateModified(utilDAO.getDBCurrentDate(session));
+        riRecord.setDateModified(utilDAO.getCurrentUTCDate());
 
         if (!isNullorEmpty(riRecord.getSupplier()) && riRecord.getDateRec() != null) {
             GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), riRecord.getBusinessUnit());
@@ -617,14 +620,16 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<RiRecord> getMatchingSourceInspection(String businessUnit, String poNumber, String partNumber, String supplier, String siteCode, BigDecimal riLotQty) {
+    public List<RiRecord> getMatchingSourceInspection(String businessUnit, String poNumber, String partNumber, String supplier, String siteCode, BigDecimal riLotQty, boolean activateSupplierBySite) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
 
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("siteCode", siteCode));
+        if(activateSupplierBySite) {
+            cr.add(Restrictions.eq("siteCode", siteCode));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("inspOrigin", "S"));
         cr.add(Restrictions.eq("inspStatus", "C"));
@@ -1674,7 +1679,7 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         List<Object[]> queryResponse = query.list();
-        Date d = dateUtils.getCurrentDBDate();
+        Date d = dateUtils.getCurrentUTCDate();
         for(Object item[] : queryResponse) {
             ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
 
@@ -3353,7 +3358,7 @@ public class ReceivingDAO extends BaseDAO {
     
     public RiTime saveRiTime(Session session, RiTime riTime) throws Exception {
         if(riTime.getEndDateTime() == null) {
-            riTime.setEndDateTime(dateUtils.getCurrentDBDate());
+            riTime.setEndDateTime(dateUtils.getCurrentUTCDate());
         }
         session.save(riTime);
         return riTime;
@@ -3839,7 +3844,7 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public List<RiPriority> getRiPriorityList(String poNumber, Long lineNumber, String project, String partNumber, List<String> businessUnits) {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT PO_NUMBER, LINE_NUMBER, PART_NUMBER, PROJECT, INSP_PRIORITY FROM RI_PRIORITY ");
         sql.append(" WHERE ( (PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber) ");
@@ -3892,6 +3897,7 @@ public class ReceivingDAO extends BaseDAO {
 
     @Transactional
     public List<as9102DTO> getAs9102InitialData(RiFaiReportRequestDTO req, List<String> buList) {
+        String buTimeZoneInfo = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
@@ -4060,7 +4066,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setCompletedByName(name);
                 }
                 if (item[18] != null) {
-                    dto.setCompletedByDate(sdf.format((Date) item[18]));
+                    dto.setCompletedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[18], buTimeZoneInfo)));
                 }
                 dto.setReviewedBy((String) item[19]);
                 name = StringHelper.getConcatenatedString((String) item[20], (String) item[21]);
@@ -4068,7 +4074,7 @@ public class ReceivingDAO extends BaseDAO {
                     dto.setReviewedByName(name);
                 }
                 if (item[22] != null) {
-                    dto.setReviewedByDate(sdf.format((Date) item[22]));
+                    dto.setReviewedByDate(sdf.format(dateUtils.convertToBuTimeZone((Date) item[22], buTimeZoneInfo)));
                 }
                 dto.setName(item[23].toString() + item[24].toString() + "-" + item[25].toString());
                 dto.setWorkOrder((String) item[26]);

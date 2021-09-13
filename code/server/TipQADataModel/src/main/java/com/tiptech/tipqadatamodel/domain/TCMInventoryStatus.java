@@ -1,10 +1,11 @@
-// LINT_TAG 25701F615A0148F2D0982237F66FF67D5998FE0AC0A29AB2E5391F53798C4137
+// LINT_TAG 75A660F96013BDC6D132C14E50FB1A820A070DBE8423B45F3E25B2C1D515BFFD
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class TCMInventoryStatus extends DomainBase {
@@ -15,8 +16,8 @@ public class TCMInventoryStatus extends DomainBase {
     private String description;
     private String businessUnit;
     private String author;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date authoredAt;
     private String preventCheckIn;
     private String preventCheckOut;

@@ -1,4 +1,4 @@
-// LINT_TAG B641FA1BC249053843138F11A7784265DD6EDC66A9C9CC20E28DB4C667040190
+// LINT_TAG 648BC7097894A85316A813EE481C70E79FB9133B6EBD61834E9192F6107F0EA4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -8,10 +8,10 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -41,8 +41,8 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private BigDecimal aql;
      private String measurementReq;
      private String planCode;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private Long sampleSize;
@@ -79,8 +79,8 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private Date dateNextLoad;
      private BigDecimal quantityCount;
      private String approvedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private String accountability;

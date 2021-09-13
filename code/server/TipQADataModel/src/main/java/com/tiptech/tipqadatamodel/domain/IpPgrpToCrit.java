@@ -1,6 +1,11 @@
-// LINT_TAG A9541B9445ED6675D919ECBD4BB76F3DF4BBAC633B45DAC9022271763FC7591D
+// LINT_TAG 9135467A94E18335A8F9D36878325B3B58B61F3AE57409D39EAFD7B20E090BB7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -20,6 +25,8 @@ public class IpPgrpToCrit  extends DomainBase {
     //extension table values, not included in hibernate mapping.
     //not included in constructors
     private String revisedBy;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateRevised;
     private String rStatus;
     
