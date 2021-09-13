@@ -76,6 +76,7 @@ class dmTypeListController extends dmTypeController {
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
+                let rowData = e.component.getSelectedRowsData(0)[0];
                 // $log.info('filter', filter);
                 //let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
@@ -83,10 +84,11 @@ class dmTypeListController extends dmTypeController {
                 if (this.domain.dmType.businessUnit != this.userData.businessUnit) {
                     lastSelectedRow = null;
                 }
+                if (lastSelectedRow && rowData && lastSelectedRow.dmTypeCode != rowData.dmTypeCode) {
+                    lastSelectedRow = null;
+                }
                 //let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
-                    e.component.selectRowsByIndexes(0);
-                    let rowData = e.component.getSelectedRowsData(0)[0];
+                if ((lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.setDMType(rowData);
