@@ -1,4 +1,4 @@
-// LINT_TAG 3E05F11EFBF157A58043075C27229D19E0FA0BBE59159D4B15B8B7BADD0337EE
+// LINT_TAG 56EEFFF974D7F80ED897E9CD334CB7D3956AEB46DBE65D3FD84C4E82040F7AAE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
@@ -55,7 +55,7 @@ public class GClassCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, classCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newClassCodes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newClassCodes, ex);
                 throw ex;
             }
         }

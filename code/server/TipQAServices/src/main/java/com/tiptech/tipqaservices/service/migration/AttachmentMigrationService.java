@@ -1,4 +1,4 @@
-// LINT_TAG 11955705BD137846AE94A44F6475872B91518403AB0D88F8D5F916292F1C2363
+// LINT_TAG 7A44607F8122975CFA19E78C0D2B79DE4C3FD02A064B7631438142D3ADADA228
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -187,7 +187,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
     }
 
     private byte[] getBytesForImportingFile(ImportTracker importTracker, MigrationAttachmentDTO attachment) throws Exception {
-        String buString = "AC".equals(attachment.getModuleType())? MigrationEnums.BU_STRING.ALT_AC.getValue() : attachment.getBusinessUnit();
+        String buString = "AC".equals(attachment.getModuleType()) ? MigrationEnums.BU_STRING.ALT_AC.getValue() : attachment.getBusinessUnit();
         return FileUtils.getAllBytesOfFile(importTracker.getTemporaryExtractDirPath()
                 + File.separator
                 + getRelativeDirForAttachment(attachment.getAttachmentGrp(), attachment.getModuleType(), buString)

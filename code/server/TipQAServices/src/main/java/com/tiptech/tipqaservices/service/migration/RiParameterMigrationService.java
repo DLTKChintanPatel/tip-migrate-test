@@ -1,4 +1,4 @@
-// LINT_TAG 1B578FFFCB17B2938440358C540B729A9051387CC68A5C902544C9A7999B43FB
+// LINT_TAG A3F058D824D3A2D85BBD0DD93CA344620EACBC6E5264A77E33F021776C3B8EA9
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -105,7 +105,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
                 // Attachments
                 attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, riSetupLatest.getAttachmentGrp(), "RI", userInfo.getBusinessUnit());
                 // Data Segments & UI Layouts
-                addDataSegmentsAndUILayout(resultantMigrationDTO,exportTracker, riParameterMigrationDTO, businessUnitList);
+                addDataSegmentsAndUILayout(resultantMigrationDTO, exportTracker, riParameterMigrationDTO, businessUnitList);
 
                 prepareRiSetupRequestDTO(riSetupLatest, riSetupRequestDTO);
                 riParameterMigrationDTO.setRiSetupDTO(riSetupRequestDTO);
@@ -267,6 +267,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
 
         Date currentDate = dateUtils.getCurrentUTCDate();
         long sn = receivingDAO.getMaxRisetupSn(userInfo.getBusinessUnit());
+        importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, null);
         customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                 migrationDTO,
                 "RI",
@@ -297,6 +298,6 @@ public class RiParameterMigrationService extends BaseMigrationService {
                 "skipLotRunDate",
                 "autoSampRunDate"
         };
-        return  propertiesToIgnore;
+        return propertiesToIgnore;
     }
 }

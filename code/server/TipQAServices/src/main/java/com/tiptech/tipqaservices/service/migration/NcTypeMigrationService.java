@@ -1,4 +1,4 @@
-// LINT_TAG 91FAEE5BEB665501399A4B83567F904AA2CE89DD812D24EB39BF4E409390C4EE
+// LINT_TAG 4FF4450D519DA26C75482D39ADF8E10640BB9B16C62B910DFE7642BFFE5CDF84
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -166,7 +166,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newNcTypes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newNcTypes, ex);
                 throw ex;
             }
         }
@@ -211,7 +211,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcApprovals>> getApprovalsRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                            List<String> ncTypes, List<String> businessUnitList) {
+                                                              List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcApprovals> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcApprovals.class);
         Set<String> approvalGroups = new HashSet<>();
@@ -241,7 +241,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                            List<String> ncTypes, List<String> businessUnitList) throws SQLException {
+                                                               List<String> ncTypes, List<String> businessUnitList) throws SQLException {
 
         List<NcTypeCaTypeRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeCaTypeRel.class);
         Set<String> caTypes = list.stream().map(NcTypeCaTypeRel::getCaType).collect(Collectors.toSet());
@@ -250,7 +250,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                               List<String> ncTypes, List<String> businessUnitList) {
+                                                                    List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcTypeRptTypeRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeRptTypeRel.class);
         Set<String> reportTypes = list.stream().map(NcTypeRptTypeRel::getNcRptType).collect(Collectors.toSet());
@@ -259,7 +259,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypeCcCdRel>> getCauseCodeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                    List<String> ncTypes, List<String> businessUnitList) {
+                                                                List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcTypeCcCdRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeCcCdRel.class);
         Set<String> causeCodes = list.stream().map(NcTypeCcCdRel::getCauseCode).collect(Collectors.toSet());
@@ -268,7 +268,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypDefCdRel>> getDefectCodeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                List<String> ncTypes, List<String> businessUnitList) {
+                                                                 List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcTypDefCdRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypDefCdRel.class);
         Set<String> defectCodes = list.stream().map(NcTypDefCdRel::getDefectCode).collect(Collectors.toSet());
@@ -277,7 +277,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypDisCdRel>> getDispCodeRelmap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                 List<String> ncTypes, List<String> businessUnitList) {
+                                                               List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcTypDisCdRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypDisCdRel.class);
         Set<String> dispCodes = list.stream().map(NcTypDisCdRel::getDisCode).collect(Collectors.toSet());
@@ -324,7 +324,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private void importSingleType(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, NcTypeMigrationDTO ncTypeMigrationDTO,
-                                  Date currentDate,  Map<String, NcType> existingNcTypeMap, Map<String, RecordIdentityInfo> maxRevMap) {
+                                  Date currentDate, Map<String, NcType> existingNcTypeMap, Map<String, RecordIdentityInfo> maxRevMap) {
         importTracker.logProcessing(recordType, getKey(ncTypeMigrationDTO));
         RecordAndStatus<NcTypeMigrationDTO> recordAndStatus = getRecordAndStatus(
                 importTracker.getRecordMapForImport().getNcTypeMap(),
@@ -346,6 +346,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
                 importDefectCodeRels(importTracker, ncTypeMigrationDTO, currentDate);
                 importDispCodeRels(importTracker, ncTypeMigrationDTO, currentDate);
                 importCaTypeRels(importTracker, ncTypeMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getKey(ncTypeMigrationDTO));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         ncTypeMigrationDTO.getNcType().getTypeCode(),

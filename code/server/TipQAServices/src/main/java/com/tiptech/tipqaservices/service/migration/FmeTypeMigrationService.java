@@ -1,4 +1,4 @@
-// LINT_TAG 4375DD0BA6254A20DA7A51DBEF9B8AC14DB132262122D21CDAE3D7B3FC58D91
+// LINT_TAG 70C71DC7E7CD8960F1D7B9B01B887BB81F5B46AC47E2993D7637B601D22A5F89
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
@@ -126,14 +126,14 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newFmeTypes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newFmeTypes, ex);
                 throw ex;
             }
         }
     }
 
     private Map<String, List<FmeApprovals>> getApprovalGroupRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                               List<String> fmeTypes, List<String> businessUnitList) {
+                                                                   List<String> fmeTypes, List<String> businessUnitList) {
         List<FmeApprovals> fmeApprovals = fmeTypeDAO.getFmeRelDataList(businessUnitList, fmeTypes, "fmeType", FmeApprovals.class);
         Set<String> approvalGroups = fmeApprovals.stream().map(FmeApprovals::getGroupId).collect(Collectors.toSet());
         approvalGroupMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(approvalGroups), businessUnitList);
@@ -141,7 +141,7 @@ public class FmeTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<FmeTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                   List<String> fmeTypes, List<String> businessUnitList) throws SQLException {
+                                                                List<String> fmeTypes, List<String> businessUnitList) throws SQLException {
         List<FmeTypeCaTypeRel> caTypeRels = fmeTypeDAO.getFmeRelDataList(businessUnitList, fmeTypes, "fmeType", FmeTypeCaTypeRel.class);
         caTypeMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -153,7 +153,7 @@ public class FmeTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<FmeTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                List<String> fmeTypes, List<String> businessUnitList) {
+                                                                     List<String> fmeTypes, List<String> businessUnitList) {
         List<FmeTypeRptTypeRel> reportTypeRels = fmeTypeDAO.getFmeRelDataList(businessUnitList, fmeTypes, "fmeType", FmeTypeRptTypeRel.class);
         fmeProcessReportMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -221,6 +221,7 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                 importApprovalGroupRels(importTracker, fmeTypeMigrationDTO);
                 importReportTypeRels(importTracker, fmeTypeMigrationDTO);
                 importCaTypeRels(importTracker, fmeTypeMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, fmeTypeMigrationDTO.getFmeType().getType());
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         fmeTypeMigrationDTO.getFmeType().getType(),

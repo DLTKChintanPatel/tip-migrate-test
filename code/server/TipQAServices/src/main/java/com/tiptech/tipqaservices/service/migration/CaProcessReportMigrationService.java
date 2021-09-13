@@ -1,4 +1,4 @@
-// LINT_TAG 575D4FDED3A3E447AF35A8FA452C979FE24A044C3D86D4F439B750B8E75D9FE8
+// LINT_TAG F0BF4AE058D284E0F22A8AF02BD29B6CB17F877EB58CE0146175143885192EF7
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -40,7 +40,7 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
     private UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> reportTypes, List<String> businessUnitList) {
-        Set<String> filteredReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getCaProcessReportSet().contains(reportType)&& !StringHelper.isNullorEmpty(reportType)).collect(Collectors.toSet());
+        Set<String> filteredReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getCaProcessReportSet().contains(reportType) && !StringHelper.isNullorEmpty(reportType)).collect(Collectors.toSet());
         if (!filteredReportTypes.isEmpty()) {
             try {
                 List<CaProcessReport> caProcessReportList = correctiveActionDAO.getCaProcessReportListByReportTypes(new ArrayList<>(filteredReportTypes), businessUnitList);

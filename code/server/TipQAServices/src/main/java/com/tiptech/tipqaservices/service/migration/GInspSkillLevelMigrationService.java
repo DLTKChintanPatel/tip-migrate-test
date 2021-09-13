@@ -1,4 +1,4 @@
-// LINT_TAG 120A894DABB1074CC72E0EDA6D2465FC6CE3FF07C2493B5C81A783A4EBC41E06
+// LINT_TAG BEB212D978E75B916F235093B73D1BC50A37AD439F191AB09232343273B03698
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
@@ -108,7 +108,7 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, skillLevel);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newSkillLevels, ex);
+                exportTracker.logExportFailureInBatch(recordType, newSkillLevels, ex);
                 throw ex;
             }
         }
@@ -231,9 +231,9 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
             skillLevel.setBusinessUnit(previousRecord.getBusinessUnit());
             skillLevel.setRevision(previousRecord.getRevision() + 1);
             // Delete relational data
-            deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToCourseTemplate.class, courseTemplateRelation,importTracker);
-            deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToPrereqSkill.class, preReqSkillRelation,importTracker);
-            deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToProc.class, skillToProcRelation,importTracker);
+            deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToCourseTemplate.class, courseTemplateRelation, importTracker);
+            deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToPrereqSkill.class, preReqSkillRelation, importTracker);
+            deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToProc.class, skillToProcRelation, importTracker);
         } else {
             skillLevel.setGInspSkillLevelPk(0);
             skillLevel.setBusinessUnit(userInfo.getBusinessUnit());
@@ -269,7 +269,7 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
             } catch (Exception ex) {
                 importTracker.logException(courseTemplateRelation, rel.getCourseId(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
-       }
+        }
     }
 
     private void importPreReqSkillRel(SkillLevelMigrationDTO dto, ImportTracker importTracker) {

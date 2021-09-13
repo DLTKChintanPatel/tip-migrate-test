@@ -1,4 +1,4 @@
-// LINT_TAG 226026F81D0C1D6AF0F8144135990334F53BABC24ED5D4D4587014261D43DF6A
+// LINT_TAG 5BFAF4587C556CB08D69AAEF1FF7049F021E8106107E8EA1E55F89249F91A436
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
@@ -84,7 +84,7 @@ public class GStandardDispMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, standardDisp);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newShortDescs, ex);
+                exportTracker.logExportFailureInBatch(recordType, newShortDescs, ex);
                 throw ex;
             }
         }

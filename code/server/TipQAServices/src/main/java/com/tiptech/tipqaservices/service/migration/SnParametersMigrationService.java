@@ -1,4 +1,4 @@
-// LINT_TAG FC3F19355E0E92E9801D22DE6861A08B7023C514B5B6ECAB4C6496CEB10BE86E
+// LINT_TAG F4FBACBE6C58A7DFA20F5E5455F9FC7BE8D83684417056E09F7A1C3DD7E3CAB9
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
@@ -91,7 +91,7 @@ public class SnParametersMigrationService extends BaseMigrationService {
         snSetup.setBusinessUnit(userInfo.getBusinessUnit());
         snSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
         snSetup.setCommentsMtsn(memoService.saveMemoHtml("SN", snSetup.getBusinessUnit(), snSetup.getCommentsText(), snSetup.getCommentsMtsn()));
-        snSetup.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, snSetup.getAttachmentGrp(),"SN", srcBusinessUnit, snSetup.getBusinessUnit()));
+        snSetup.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, snSetup.getAttachmentGrp(), "SN", srcBusinessUnit, snSetup.getBusinessUnit()));
         snSetup.setDeviceApprSkillLevel(validateImportedRecord(importTracker.getRecordMapForImport().getSkillLevelMap(), snSetup.getDeviceApprSkillLevel(), snSetup.getDeviceApprSkillLevel()));
         snSetupDAO.saveSnSetup(snSetup);
     }

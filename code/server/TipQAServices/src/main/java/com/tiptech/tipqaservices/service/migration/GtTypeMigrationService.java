@@ -1,4 +1,4 @@
-// LINT_TAG 6B1FB0E037981AEED87C0F9AF83B1944C065922A3442886545A11AD5AA03D081
+// LINT_TAG FA1C27EC91A305A071FB73EE276C1C039C4DE607C152EC1816403E63D23BAB8A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
@@ -110,7 +110,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
                     GtType typeObj = new GtType();
                     BeanUtils.copyProperties(dbTypeObj, typeObj);
 
-                    if(typeObj.getGtTypeExt() == null) {
+                    if (typeObj.getGtTypeExt() == null) {
                         GtTypeExt ext = gageAndToolService.getDefaultGtTypeExt(typeObj);
                         typeObj.setGtTypeExt(ext);
                     }
@@ -127,7 +127,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
                         toolFamilies.add(typeObj.getToolFamily());
                     }
                     customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, typeMigrationDTO,
-                            typeObj.getGtype(), typeObj.getGtTypePk(), typeObj.getTypeRev(),1, moduleName,
+                            typeObj.getGtype(), typeObj.getGtTypePk(), typeObj.getTypeRev(), 1, moduleName,
                             screensForUILayout, typeObj.getBusinessUnit(), businessUnitList);
                     exportTracker.logExportSuccess(recordType, getRecordDetails(typeObj));
                     resultantMigrationDTO.getGtTypeList().add(typeMigrationDTO);
@@ -136,7 +136,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
                 gtToolFamilyMigrationService.exportBatch(resultantMigrationDTO, exportTracker, toolFamilies, businessUnitList);
 
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  filteredRecords, ex);
+                exportTracker.logExportFailureInBatch(recordType, filteredRecords, ex);
                 throw ex;
             }
         }
@@ -215,8 +215,10 @@ public class GtTypeMigrationService extends BaseMigrationService {
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 importTracker.logDuplicate(recordType, getRecordDetails(typeMigrationDTO.getGtType()));
             } else {
+                importTracker.logProcessing(recordType, getRecordDetails(typeObj));
                 importTypeMainRecord(typeMigrationDTO, pkInfo, revInfo, importTracker, operationType);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getRecordDetails(typeObj));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         typeObj.getGtype(),
@@ -258,7 +260,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
         GtTypeExt ext = typeObj.getGtTypeExt();
         if (ext != null) {
             ext.setGtType(typeObj);
-            if(pkInfo != null) {
+            if (pkInfo != null) {
                 ext.setGtTypePk(pkInfo.getExtPk());
             } else {
                 ext.setGtTypePk(0);
@@ -287,7 +289,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
     }
 
     private long saveMemoHtml(String businessUnit, String htmlText) throws IOException {
-        if(StringHelper.isNullorEmpty(htmlText)) {
+        if (StringHelper.isNullorEmpty(htmlText)) {
             return 0;
         }
         return memoService.saveMemoHtml(moduleName, businessUnit, htmlText, 0L);

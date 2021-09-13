@@ -1,4 +1,4 @@
-// LINT_TAG F9FDFC9120C22A7F8416CAB1664A4F998B88922ABC7EE4111A380CB12DA0E55D
+// LINT_TAG 64227E3747F00853E670DD2943A3464A803556978344E4F00F704D9AB80F8514
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -176,20 +176,20 @@ public class CustomElementMigrationService extends BaseMigrationService {
                     }
                 }
             } catch (Exception ex) {
-              importTracker.logExceptionInBatch(recordType, ex);
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
 
     public void saveCustomElementRelRecordsAndUILayout(ResultantMigrationDTO migrationDTO, String typeCode,
-                                            long typePk,
-                                            long typeRevForCustomRecord,
-                                            long typeRevForUiLayout,
-                                            String businessUnit,
-                                            Date currentDate,
-                                            GUiCustomRecords gUiCustomRecords,
-                                            List<GUiRecordsToElements> gUiRecordsToElements,
-                                            List<GUiLayoutDTO> gUiLayoutDTOS, ImportTracker importTracker) {
+                                                       long typePk,
+                                                       long typeRevForCustomRecord,
+                                                       long typeRevForUiLayout,
+                                                       String businessUnit,
+                                                       Date currentDate,
+                                                       GUiCustomRecords gUiCustomRecords,
+                                                       List<GUiRecordsToElements> gUiRecordsToElements,
+                                                       List<GUiLayoutDTO> gUiLayoutDTOS, ImportTracker importTracker) {
         importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         if (!isNull(gUiCustomRecords)) {
             // Custom Record
@@ -197,7 +197,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
             ImportTracker.OPERATION_TYPE customRecordOperationType = ImportTracker.OPERATION_TYPE.INSERT;
             try {
                 GUiCustomRecords lastRec = customElementDAO.getLatestCustomRecord(typePk, gUiCustomRecords.getModuleName());
-                if(lastRec != null) {
+                if (lastRec != null) {
                     customRecordOperationType = ImportTracker.OPERATION_TYPE.OVERWRITE;
                 }
                 gUiCustomRecords.setGUiCustomRecordsPk(0);
@@ -214,7 +214,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
             }
 
             // Custom Record To Elements
-            if(customRecordSaved) {
+            if (customRecordSaved) {
                 for (GUiRecordsToElements recToElem : gUiRecordsToElements) {
                     String oldUiElementPkAsString = String.valueOf(recToElem.getGUiElementsPk());
                     try {
@@ -231,7 +231,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
                                 importTracker.logSaveSuccessful("UI Records To Element", oldUiElementPkAsString, ImportTracker.OPERATION_TYPE.INSERT);
                             }
                         }
-                        if(skipped) {
+                        if (skipped) {
                             importTracker.logSkipRecord("UI Records To Element", oldUiElementPkAsString, "UI Element");
                         }
                     } catch (Exception ex) {

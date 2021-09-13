@@ -1,4 +1,4 @@
-// LINT_TAG C909E274BB9404CB009BB1B6EF6E7420635F99248C93D99593E9FC83560BB4B7
+// LINT_TAG BB15F024DE2820049DCDBBFAAAA9A002583D6AC93D5D7C58670C96AC6E6ABE17
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
@@ -46,7 +46,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
     private UserInfo userInfo;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                      List<String> apprGrps, List<String> businessUnitList) {
+                               List<String> apprGrps, List<String> businessUnitList) {
         boolean isSuccess = true;
         Set<String> newApprGrps = apprGrps.stream()
                 .filter(item -> TipUtils.isApprovalGroup(item) && !exportTracker.getApprovalGroupSet().contains(item) && !StringHelper.isNullorEmpty(item))

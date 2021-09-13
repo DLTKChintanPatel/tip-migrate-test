@@ -1,4 +1,4 @@
-// LINT_TAG A307236D8374DD15CA8CC2518ACF583D561847D0B4AF6DA39741BDA15DA7DAA0
+// LINT_TAG A93CD987EF3C0C8FDDFB18979773166BC152717D1D230C894CFACC94EC6C5D05
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
@@ -165,9 +165,9 @@ public class ApqTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ApqApprovals>> getApqApprovalsRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                 ExportTracker exportTracker,
-                                                                 List<String> apqTypes,
-                                                                 List<String> businessUnitList) {
+                                                                  ExportTracker exportTracker,
+                                                                  List<String> apqTypes,
+                                                                  List<String> businessUnitList) {
 
         List<ApqApprovals> relations = apqTypeDAO.getApqApprovalsList(apqTypes, businessUnitList);
         if (!relations.isEmpty()) {
@@ -330,9 +330,9 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         saveOrUpdateApqType(apqType, apqTypeMigration.getApqTypeCommentText(), currentDate, existingApqTypes, importTracker, operationType);
 
         // Delete existing relations
-       deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqApprovals.class, approvalRelationLabel, importTracker);
-       deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqTaskPlanTmplt.class, taskPlanTemplateRelationLabel, importTracker);
-       deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqTypeRptTypeRel.class, reportTypeRelationLabel, importTracker);
+        deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqApprovals.class, approvalRelationLabel, importTracker);
+        deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqTaskPlanTmplt.class, taskPlanTemplateRelationLabel, importTracker);
+        deleteApqTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), apqType.getType(), "apqType", ApqTypeRptTypeRel.class, reportTypeRelationLabel, importTracker);
 
         // Approval Group Relations
         saveApprovalGroupRelations(apqType, apqTypeMigration.getApqApprovals(), currentDate, importTracker);
@@ -341,7 +341,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
         // Process Report Relations
         saveProcessReportRelations(apqType, apqTypeMigration.getApqTypeRptTypeRelList(), importTracker);
         // Custom Element & UI Layout
-        importTracker.logProcessing("APQ Type " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, "");
+        importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, apqType.getType());
         customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                 migrationDTO,
                 apqType.getType(),
@@ -354,7 +354,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                 apqTypeMigration.getgUiRecordsToElementsList(),
                 apqTypeMigration.getgUiLayoutList(),
                 importTracker);
-                importTracker.logSaveSuccessful(recordType, apqTypeMigration.getApqType().getType(), operationType);
+        importTracker.logSaveSuccessful(recordType, apqTypeMigration.getApqType().getType(), operationType);
     }
 
     private void importChildEntityRecords(ImportTracker importTracker, ResultantMigrationDTO migrationDTO) {

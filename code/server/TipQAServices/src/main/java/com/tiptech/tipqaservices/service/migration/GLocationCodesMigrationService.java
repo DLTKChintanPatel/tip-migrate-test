@@ -1,4 +1,4 @@
-// LINT_TAG 8305DA0E514C0C924524F104C10F277B46D7E4097ADF3BE28BBE53B3AAB665C5
+// LINT_TAG DCFAED1D79620E85FC7BB1F81DFACE88C8F48D408FC1BEB68E28A6E6CAF8287E
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
@@ -54,7 +54,7 @@ public class GLocationCodesMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, locationCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newLocationCodes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newLocationCodes, ex);
                 throw ex;
             }
         }

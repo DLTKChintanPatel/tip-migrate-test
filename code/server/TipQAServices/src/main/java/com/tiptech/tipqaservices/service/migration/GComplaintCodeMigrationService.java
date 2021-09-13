@@ -1,4 +1,4 @@
-// LINT_TAG 5B64E089A92160AE4338D3B9F4D808A50CB840B134A5ACE1DA60F783D0F065CB
+// LINT_TAG A7FDE9C865A1821B0BBF87CD8F0E7415927C963660683E82FF889C961A325FCC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
@@ -53,8 +53,7 @@ public class GComplaintCodeMigrationService extends BaseMigrationService {
                 for (String complaintCode : filteredComplaintCodes) {
                     exportTracker.logNotFound(recordType, complaintCode + ", " + moduleType);
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredComplaintCodes, ex);
                 throw ex;
             }

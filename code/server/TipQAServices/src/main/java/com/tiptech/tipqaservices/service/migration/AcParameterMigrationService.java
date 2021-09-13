@@ -1,4 +1,4 @@
-// LINT_TAG B949B195962BD13898F9DFCF20A897A0347E0044E6FEAC2FEDEC66FA13D5FC73
+// LINT_TAG 5F03F75A9DD714FFE7021264F9509932CEA923A1BE8BEEB5F4E69715FEEF1B87
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -48,7 +48,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
             try {
                 String dfltAcBuString = MigrationEnums.BU_STRING.DFLT_AC.getValue();
                 GSetupDTO gSetupDTO = globalProductSetupService.getGSetup("", "");
-                if(isNull(gSetupDTO)) {
+                if (isNull(gSetupDTO)) {
                     return;
                 }
                 if (gSetupDTO.getCommentsMtsn() != null && gSetupDTO.getCommentsMtsn() > 0) {
@@ -89,7 +89,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
                 "clientModuleList",
                 "clientEnabledModules"
         };
-        return  propertiesToIgnore;
+        return propertiesToIgnore;
     }
 
 

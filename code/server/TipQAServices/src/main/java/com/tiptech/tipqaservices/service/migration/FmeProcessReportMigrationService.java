@@ -1,4 +1,4 @@
-// LINT_TAG 59547F972EAAC9FED9118AEE5B898C9153AEB5850396366025E760B4C4213FA0
+// LINT_TAG 1DD4787BE6767755FD356EA989706B291C07F7E713978B11F54E6337FBB85FD6
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FmeProcessReportDAO;
@@ -55,7 +55,7 @@ public class FmeProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newTypes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newTypes, ex);
                 throw ex;
             }
         }
@@ -109,7 +109,7 @@ public class FmeProcessReportMigrationService extends BaseMigrationService {
     }
 
     private void importFmeProcesReport(FmeProcessReport fmeProcessReport, ImportTracker.OPERATION_TYPE operationType,
-                                      Map<String, FmeProcessReport> existingReportMap) throws IOException {
+                                       Map<String, FmeProcessReport> existingReportMap) throws IOException {
 
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             FmeProcessReport previousRecord = existingReportMap.get(fmeProcessReport.getFmeRptType());

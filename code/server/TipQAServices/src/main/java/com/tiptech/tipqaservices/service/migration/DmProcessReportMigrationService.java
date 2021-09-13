@@ -1,4 +1,4 @@
-// LINT_TAG EEC138BAFAC6BB3C0355ED7D80DFB54A86AA5A82FEFEECEE386A1B4D62CBD5A
+// LINT_TAG 1E7B30AEFC78E64847139A07A3DF652868F9730CCB7311695402742BAF894964
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
@@ -55,9 +55,9 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                 List<String> dmProcessReportHeaderSet, List<String> businessUnitList) {
+                            List<String> dmProcessReportHeaderSet, List<String> businessUnitList) {
         Set<String> newDmProcessReportHeaderSet = dmProcessReportHeaderSet.stream()
-                .filter(item -> !exportTracker.getDmProcessReportHeaderSet().contains(item)  && !StringHelper.isNullorEmpty(item))
+                .filter(item -> !exportTracker.getDmProcessReportHeaderSet().contains(item) && !StringHelper.isNullorEmpty(item))
                 .collect(Collectors.toSet());
 
         if (!newDmProcessReportHeaderSet.isEmpty()) {
@@ -76,7 +76,7 @@ public class DmProcessReportMigrationService extends BaseMigrationService {
                 }
 
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newDmProcessReportHeaderSet, ex);
+                exportTracker.logExportFailureInBatch(recordType, newDmProcessReportHeaderSet, ex);
                 throw ex;
             }
         }

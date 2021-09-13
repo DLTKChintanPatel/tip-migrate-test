@@ -1,4 +1,4 @@
-// LINT_TAG 7538218CB992209E498794EB759510E2A4C31DFE084D03FECA3C67F293E952AE
+// LINT_TAG F3818603A318D7F802CEE1A27D389A2E78E58C86138DF202C0AB9D9E19867168
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -40,7 +40,7 @@ public class ChEventLocationMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> eventLocations, List<String> businessUnitList) {
-        Set<String> newEventLocations = eventLocations.stream().filter(loc -> !exportTracker.getChEventLocationSet().contains(loc)  && !StringHelper.isNullorEmpty(loc)).collect(Collectors.toSet());
+        Set<String> newEventLocations = eventLocations.stream().filter(loc -> !exportTracker.getChEventLocationSet().contains(loc) && !StringHelper.isNullorEmpty(loc)).collect(Collectors.toSet());
         if (!newEventLocations.isEmpty()) {
             try {
                 List<ChEventLocation> eventLocationList = complaintHandlingDAO.getChTypeRelData(
@@ -58,7 +58,7 @@ public class ChEventLocationMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, eventLocation);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newEventLocations, ex);
+                exportTracker.logExportFailureInBatch(recordType, newEventLocations, ex);
                 throw ex;
             }
         }

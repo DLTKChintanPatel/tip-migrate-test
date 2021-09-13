@@ -1,4 +1,4 @@
-// LINT_TAG 4AF0002B516BFA3D93EF4CEBCD2EF678E34BE849485283687A2E93FE41A0A2E8
+// LINT_TAG 9A8C20F1456D54A73F7C30A64F1C71EF78C816389F7C31542A77A6E866F9EE9B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -52,16 +52,16 @@ import static java.util.Objects.isNull;
 public class CaTypeMigrationService extends BaseMigrationService {
     final String recordType = "CA Type";
     final String ImportExportKeyForList = "caTypeList";
-    final String approvalGroupRelsLabel ="CA Type to approval  Relation";
-    final String categoryCodeRelsLabel ="CA Type to categoryCode Relation";
-    final String causeCodeRelsLabel ="CA Type to causeCode Relation";
-    final String correctiveActionRelsLabel ="CA Type to correctiveAction Relation";
-    final String defectLocationRelsLabel ="CA Type to defectLocation Relation";
-    final String factoryCodeRelsLabel ="CA Type to factoryCode Relation";
-    final String processCodeRelsLabel ="CA Type to processCode Relation";
-    final String standardTextRelsLabel ="CA Type to standardText Relation";
-    final String taskPlanTempRelsLabel ="CA Type to taskPlanTemp Relation";
-    final String reportTypeRelsLabel ="CA Type to reportType Relation";
+    final String approvalGroupRelsLabel = "CA Type to approval  Relation";
+    final String categoryCodeRelsLabel = "CA Type to categoryCode Relation";
+    final String causeCodeRelsLabel = "CA Type to causeCode Relation";
+    final String correctiveActionRelsLabel = "CA Type to correctiveAction Relation";
+    final String defectLocationRelsLabel = "CA Type to defectLocation Relation";
+    final String factoryCodeRelsLabel = "CA Type to factoryCode Relation";
+    final String processCodeRelsLabel = "CA Type to processCode Relation";
+    final String standardTextRelsLabel = "CA Type to standardText Relation";
+    final String taskPlanTempRelsLabel = "CA Type to taskPlanTemp Relation";
+    final String reportTypeRelsLabel = "CA Type to reportType Relation";
     final List<String> screensForUILayout = Arrays.asList(
             "caIdentification",
             "caCauseCorrectiveAction",
@@ -102,7 +102,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
 
     @Autowired
     CaTaskPlanTemplateMigrationService caTaskPlanTemplateMigrationService;
-    
+
     @Autowired
     CaProcessReportMigrationService caProcessReportMigrationService;
 
@@ -189,7 +189,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newCaTypes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newCaTypes, ex);
                 throw ex;
             }
         }
@@ -217,7 +217,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private void mapProcessCodesAndExport(ResultantMigrationDTO resultantMigrationDTO,
-                                             ExportTracker exportTracker, List<CaType> caTypeList, List<String> businessUnitList) {
+                                          ExportTracker exportTracker, List<CaType> caTypeList, List<String> businessUnitList) {
         Set<String> processCodes = caTypeList.stream().map(CaType::getForceProcessDis).collect(Collectors.toSet());
         gProcessCodeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, "CA", processCodes, businessUnitList);
     }
@@ -255,7 +255,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeCategoryCdRel>> getCategoryCodeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                         ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeCategoryCdRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeCategoryCdRel.class);
         if (!relations.isEmpty()) {
             Set<String> categoryCodes = relations.stream().map(CaTypeCategoryCdRel::getCaCategory).collect(Collectors.toSet());
@@ -265,7 +265,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeCcCdRel>> getCauseCodeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                         ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeCcCdRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeCcCdRel.class);
         if (!relations.isEmpty()) {
             Set<String> causeCodes = relations.stream().map(CaTypeCcCdRel::getCauseCode).collect(Collectors.toSet());
@@ -275,7 +275,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeCaCdRel>> getCorrectiveActionRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                       ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeCaCdRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeCaCdRel.class);
         if (!relations.isEmpty()) {
             Set<String> correctCodes = relations.stream().map(CaTypeCaCdRel::getCorrectCode).collect(Collectors.toSet());
@@ -285,7 +285,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeDefectLocationRel>> getDefectLocationRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                       ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                               ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeDefectLocationRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeDefectLocationRel.class);
         if (!relations.isEmpty()) {
             Set<String> defectLocations = relations.stream().map(CaTypeDefectLocationRel::getDefectLocation).collect(Collectors.toSet());
@@ -295,7 +295,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeFactoryCodeRel>> getFactoryCodeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                               ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                         ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeFactoryCodeRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeFactoryCodeRel.class);
         if (!relations.isEmpty()) {
             Set<String> factoryCodes = relations.stream().map(CaTypeFactoryCodeRel::getFactoryCode).collect(Collectors.toSet());
@@ -305,7 +305,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeProcessCdRel>> getProcessCodeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                         ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                       ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeProcessCdRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeProcessCdRel.class);
         if (!relations.isEmpty()) {
             Set<String> processCodes = relations.stream().map(CaTypeProcessCdRel::getProcessCode).collect(Collectors.toSet());
@@ -325,7 +325,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeTaskPlanTemplate>> getTaskPlanTempRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                    ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                            ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeTaskPlanTemplate> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeTaskPlanTemplate.class);
         if (!relations.isEmpty()) {
             Set<String> templateNames = relations.stream().map(CaTypeTaskPlanTemplate::getTemplateName).collect(Collectors.toSet());
@@ -335,7 +335,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                            ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                    ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeRptTypeRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeRptTypeRel.class);
         if (!relations.isEmpty()) {
             Set<String> reportTypes = relations.stream().map(CaTypeRptTypeRel::getCaRptType).collect(Collectors.toSet());
@@ -411,6 +411,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
                 importStandardTextRels(importTracker, caTypeMigrationDTO);
                 importTaskPlanTempRels(importTracker, caTypeMigrationDTO);
                 importReportTypeRels(importTracker, caTypeMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getKey(caTypeMigrationDTO));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         caTypeMigrationDTO.getCaType().getType(),

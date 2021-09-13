@@ -1,4 +1,4 @@
-// LINT_TAG DA7721B8039F710973B0F7FC72F270F4DA6FF716874BB9EF2B31817CD802E84C
+// LINT_TAG 885AD9B3262FB4576CC39A8D2118D478AEB61BA876CDF80DE57D2E8940276924
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
@@ -54,7 +54,7 @@ public class ChSourceMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, chSource);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  chSourceCodeList, ex);
+                exportTracker.logExportFailureInBatch(recordType, chSourceCodeList, ex);
                 throw ex;
             }
         }

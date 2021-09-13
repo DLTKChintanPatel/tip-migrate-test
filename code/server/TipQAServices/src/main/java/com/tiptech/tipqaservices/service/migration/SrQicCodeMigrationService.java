@@ -1,4 +1,4 @@
-// LINT_TAG 3AB78CBEBFB8289F23BE125D6941D97321A49E873ACD1289078068424CCFBBBF
+// LINT_TAG 8D00DE6EB959D48A8F65C1D46F0FC9A63410A0CA379C1AB51EC338FD3D0B8AE3
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.SrQICCodesDAO;
@@ -55,7 +55,7 @@ public class SrQicCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, srQICCodes);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  srQicCodeList, ex);
+                exportTracker.logExportFailureInBatch(recordType, srQicCodeList, ex);
                 throw ex;
             }
         }

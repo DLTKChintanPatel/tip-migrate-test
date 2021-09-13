@@ -1,4 +1,4 @@
-// LINT_TAG A33E939A97F3FF324F9AF78F54B43C2ED54EBDE6AD718FB02D329C02BC1BD721
+// LINT_TAG B858C737258930C06B364DC7CEE6D995922310B75943359A9CDFFF3352417A16
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -189,14 +189,14 @@ public class ChTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newChTypes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newChTypes, ex);
                 throw ex;
             }
         }
     }
 
     private void mapAndExportChildData(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                          List<ChType> chTypes, List<String> businessUnitList) throws SQLException {
+                                       List<ChType> chTypes, List<String> businessUnitList) throws SQLException {
 
         Set<String> templates = new HashSet<>();
         Set<String> manufacturers = new HashSet<>();
@@ -226,7 +226,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                          List<String> chTypes, List<String> businessUnitList) throws SQLException {
+                                                               List<String> chTypes, List<String> businessUnitList) throws SQLException {
         List<ChTypeCaTypeRel> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeCaTypeRel.class);
         caTypeMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -238,7 +238,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeToCause>> getCauseRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                               List<String> chTypes, List<String> businessUnitList) {
+                                                            List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeToCause> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeToCause.class);
         gCauseCodeMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -251,7 +251,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeToSource>> getChSourceRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                            List<String> chTypes, List<String> businessUnitList) {
+                                                                List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeToSource> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeToSource.class);
         chSourceMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -276,7 +276,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeRptTypeRel>> getProcessReportRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                    List<String> chTypes, List<String> businessUnitList) {
+                                                                       List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeRptTypeRel> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeRptTypeRel.class);
         chProcessReportMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -300,7 +300,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeToProductSubgroup>> getProductSubGroupRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                             List<String> chTypes, List<String> businessUnitList) {
+                                                                                List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeToProductSubgroup> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeToProductSubgroup.class);
         chProductSubgroupMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -312,7 +312,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeToProgramCode>> getProgramCodeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                                List<String> chTypes, List<String> businessUnitList) {
+                                                                        List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeToProgramCode> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeToProgramCode.class);
         gProgramCodeMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -324,7 +324,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChApprovals>> getApprovalGroupRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                List<String> chTypes, List<String> businessUnitList) {
+                                                                  List<String> chTypes, List<String> businessUnitList) {
         List<ChApprovals> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChApprovals.class);
         Set<String> approvalGroups = list.stream().map(ChApprovals::getGroupId).collect(Collectors.toSet());
         approvalGroupMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(approvalGroups), businessUnitList);
@@ -375,7 +375,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private void importSingleType(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, ChTypeMigrationDTO chTypeMigrationDTO,
-                                  Date currentDate, Map<String, ChType> existingChTypeMap,  Map<String, RecordIdentityInfo> maxRevMap) {
+                                  Date currentDate, Map<String, ChType> existingChTypeMap, Map<String, RecordIdentityInfo> maxRevMap) {
         importTracker.logProcessing(recordType, getKey(chTypeMigrationDTO));
         RecordAndStatus<ChTypeMigrationDTO> recordAndStatus = getRecordAndStatus(
                 importTracker.getRecordMapForImport().getChTypeMap(),
@@ -398,6 +398,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
                 importProductGroupRels(importTracker, chTypeMigrationDTO);
                 importProductSubGroupRels(importTracker, chTypeMigrationDTO);
                 importProgramCodeRels(importTracker, chTypeMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getKey(chTypeMigrationDTO));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         chTypeMigrationDTO.getChType().getChType(),

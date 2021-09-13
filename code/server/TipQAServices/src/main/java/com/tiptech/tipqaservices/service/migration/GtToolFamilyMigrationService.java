@@ -1,4 +1,4 @@
-// LINT_TAG 805EF99CCACA013B873634D6585927F4D3051DE14DA37915D3B57C2690D19628
+// LINT_TAG C22E7DCB4D64D760F2E4CE326522EF32AFCD75616E906B97210517179855E7DC
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
@@ -29,7 +29,7 @@ import static java.util.Objects.isNull;
 public class GtToolFamilyMigrationService extends BaseMigrationService {
     final String recordType = "GT Asset/Tool Family";
     final String ImportExportKeyForList = "gtToolFamilyList";
-    
+
     @Autowired
     private GtToolFamilyDAO gtToolFamilyDAO;
 
@@ -42,7 +42,7 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
     public static String getKey(GtToolFamily toolFamily) {
         return toolFamily.getToolFamily();
     }
-    
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> toolFamily, List<String> businessUnitList) {
         boolean success = true;
         Set<String> filteredToolFamily = toolFamily.stream().filter(tool -> !exportTracker.getGtToolFamilySet().contains(tool) && !StringHelper.isNullorEmpty(tool)).collect(Collectors.toSet());

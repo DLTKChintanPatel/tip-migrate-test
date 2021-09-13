@@ -1,4 +1,4 @@
-// LINT_TAG 4ED7AEF1ACA601FF83DF456CD08928CCA98815F011CD4D55CECB077873423104
+// LINT_TAG B3035140189B1478B1F9CCF85FCC2CDDDE478D0A577BE6EF400A8DE1F76AF259
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -105,7 +105,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
         tmSetup.setRevisedBy(userInfo.getLoginId());
 
         //Validate Personnel Id
-        if(!isNullorEmpty(tmSetup.getTrainingCoordinatorId()) && !tmPersonnelDAO.validPersonnelID(tmSetup.getTrainingCoordinatorId())) {
+        if (!isNullorEmpty(tmSetup.getTrainingCoordinatorId()) && !tmPersonnelDAO.validPersonnelID(tmSetup.getTrainingCoordinatorId())) {
             tmSetup.setTrainingCoordinatorId(null);
         }
 

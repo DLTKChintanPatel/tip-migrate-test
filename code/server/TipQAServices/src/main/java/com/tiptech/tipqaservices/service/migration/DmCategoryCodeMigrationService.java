@@ -1,4 +1,4 @@
-// LINT_TAG 54C81DB4F80135FFE990210E4D8542D73BA2BDB857ADF13B4DB231440ECA5D8B
+// LINT_TAG 6706FD08494676C226D6EC05D02781FB16354811AC8B3824549096EB71FE786A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
@@ -57,7 +57,7 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
         }
 
         Set<String> newDmCategoryCodes = dmCategoryCodes.stream()
-                .filter(item -> !exportTracker.getDmCategoryCodeSet().contains(item)  && !StringHelper.isNullorEmpty(item))
+                .filter(item -> !exportTracker.getDmCategoryCodeSet().contains(item) && !StringHelper.isNullorEmpty(item))
                 .collect(Collectors.toSet());
 
         try {
@@ -80,24 +80,23 @@ public class DmCategoryCodeMigrationService extends BaseMigrationService {
                 exportTracker.logNotFound(recordType, dmCategory + ", DM");
             }
         } catch (Exception ex) {
-            exportTracker.logExportFailureInBatch(recordType,  newDmCategoryCodes, ex);
+            exportTracker.logExportFailureInBatch(recordType, newDmCategoryCodes, ex);
             throw ex;
         }
-        return  isSuccess;
+        return isSuccess;
     }
 
     private void addApprovalFromDmCatToApprovals(ResultantMigrationDTO resultantMigrationDTO,
                                                  List<DmCatToAprovals> dmCatToApprovalsList,
                                                  ExportTracker tracker,
                                                  List<String> businessUnitList) {
-        if(dmCatToApprovalsList.isEmpty())
-        {
+        if (dmCatToApprovalsList.isEmpty()) {
             return;
         }
         List<String> approvalKeys = dmCatToApprovalsList.stream()
                 .map(DmCatToAprovals::getApprovalGroup)
                 .collect(Collectors.toList());
-        if(!approvalKeys.isEmpty()) {
+        if (!approvalKeys.isEmpty()) {
             approvalGroupMigrationService.exportBatch(resultantMigrationDTO, tracker, approvalKeys, businessUnitList);
         }
     }

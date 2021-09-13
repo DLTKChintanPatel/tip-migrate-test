@@ -1,4 +1,4 @@
-// LINT_TAG 4A2D0A0081D79D823FB9E20D0E68BDAE72851F55617D97D2CF68E68BBD76577B
+// LINT_TAG 255B42A994529B079EB9205E1C0DCB90425E3749D63796F706581E2D63F2359A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
@@ -131,7 +131,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
     }
 
     private void mapNotifcationTempltAndExport(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                            List<AmType> amTypes, List<String> businessUnitList) {
+                                               List<AmType> amTypes, List<String> businessUnitList) {
         Set<String> notificationTemplts = new HashSet<>();
         for (AmType amType : amTypes) {
             notificationTemplts.add(amType.getAmTypeExt().getNotiTempltAssigned());
@@ -198,7 +198,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
                 importTracker.logProcessing(recordType, getKey(amTypeMigrationDTO));
                 importAmTypeRecord(importTracker, amTypeMigrationDTO, currentDate, existingAmType, histInfo, operationType);
                 importAmTypeToCaTypeRelations(importTracker, amTypeMigrationDTO);
-                importTracker.logProcessing("AM Type " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, "");
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getKey(amTypeMigrationDTO));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         amTypeMigrationDTO.getAmType().getAuditTypeCode(),

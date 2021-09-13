@@ -1,4 +1,4 @@
-// LINT_TAG 1864B94AFE4AB5A5C4437111CCC07675749C5CBE6007C605EF538D0F2F8A1E7A
+// LINT_TAG 2420007922BAA20886153759F066DE7EAA25ADABE0BC7358E6C610388A20D261
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
@@ -123,14 +123,14 @@ public class SrCategoryMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, category);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newSrCategories, ex);
+                exportTracker.logExportFailureInBatch(recordType, newSrCategories, ex);
                 throw ex;
             }
         }
     }
 
     private Map<String, List<SrNcScale>> getSrNcScaleRel(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                  List<String> srCategoryList, List<String> businessUnitList) {
+                                                         List<String> srCategoryList, List<String> businessUnitList) {
         List<SrNcScale> list = srSetupDAO.getSrSetupRelData(srCategoryList, businessUnitList, SrNcScale.class);
         dispCodesMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -183,7 +183,7 @@ public class SrCategoryMigrationService extends BaseMigrationService {
     }
 
     private void importSingleSrCategory(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, SrCategoryMigrationDTO srCategoryMigrationDTO,
-                                     Date currentDate, Map<String, RecordIdentityInfo> pkMap, Map<String, RecordIdentityInfo> typeRevMap) {
+                                        Date currentDate, Map<String, RecordIdentityInfo> pkMap, Map<String, RecordIdentityInfo> typeRevMap) {
         RecordAndStatus<SrCategoryMigrationDTO> recordAndStatus = getRecordAndStatus(
                 importTracker.getRecordMapForImport().getSrCategoryMap(),
                 getKey(srCategoryMigrationDTO),
@@ -197,6 +197,7 @@ public class SrCategoryMigrationService extends BaseMigrationService {
             try {
                 importSrSetupRecord(importTracker, srCategoryMigrationDTO, currentDate, operationType, pkInfo, revInfo);
                 importSrSetupRelData(importTracker, srCategoryMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, srCategoryMigrationDTO.getSrSetup().getSrCategory());
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         srCategoryMigrationDTO.getSrSetup().getSrCategory(),

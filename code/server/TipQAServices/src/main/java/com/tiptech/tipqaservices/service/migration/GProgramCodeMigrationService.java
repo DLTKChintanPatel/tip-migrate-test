@@ -1,4 +1,4 @@
-// LINT_TAG BF6AF273878B017A6BDBE879BE6A13AB715402187DDA1765CFCFC6B2ECE3E974
+// LINT_TAG B680363FFB177D4DD40667EC45B849D2F5407E9DB12BDD73DFBF665F49D826CE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -54,7 +54,7 @@ public class GProgramCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, programCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newProgramCodes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newProgramCodes, ex);
                 throw ex;
             }
         }

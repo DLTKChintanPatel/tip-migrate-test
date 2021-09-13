@@ -1,4 +1,4 @@
-// LINT_TAG 7930F4F15411AEF35CFF264674E9F46E442AC09160661B3BF6FA320F6E926B72
+// LINT_TAG FE38912257E26BEACB26DC578D6BD1641CDC284765F79602830B6FDB10065C1
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
@@ -136,7 +136,7 @@ public class ImportTracker {
     }
 
     public void logException(String recordType, String recordDetails, OPERATION_TYPE opType, Throwable ex) {
-        if(opType == null) {
+        if (opType == null) {
             opType = OPERATION_TYPE.PROCESS;
         }
         this.migrationLoggerService.exception("Error encountered while " + opType.Continuous + " " + recordType + wrapWithParenthesis(recordDetails) + ".", ex);

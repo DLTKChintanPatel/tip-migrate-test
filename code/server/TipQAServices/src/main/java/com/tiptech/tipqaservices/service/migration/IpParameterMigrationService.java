@@ -1,4 +1,4 @@
-// LINT_TAG DC77A2B1666959CC4A1F1FA8E16E42612D56B124558D83FE6BE14683CB4B0FB6
+// LINT_TAG 5811F9778B5BB45ED2DA6675614F0116C43444D683A524BE80C88151B6262CB1
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.IpSetupDAO;
@@ -182,7 +182,7 @@ public class IpParameterMigrationService extends BaseMigrationService {
 
         ipSetup.setIpInitAutoLevel(validateImportedRecord(importTracker.getRecordMapForImport().getgAutoLevelMap(), ipSetup.getIpInitAutoLevel(), ipSetup.getIpInitAutoLevel()));
         ipSetup.setDfltClassification(validateImportedRecord(importTracker.getRecordMapForImport().getClassCodeMap(), ipSetup.getDfltClassification(), ipSetup.getDfltClassification()));
-        
+
         IpSetup ipSetupCurr = ipSetupDAO.getIpSetupObject(userInfo.getBusinessUnit());
         copyProperties(ipSetup, ipSetupCurr, getIpSetupIgnoreProperties());
 
@@ -198,6 +198,6 @@ public class IpParameterMigrationService extends BaseMigrationService {
                 "businessUnit",
                 "autoSampRunDate"
         };
-        return  propertiesToIgnore;
+        return propertiesToIgnore;
     }
 }

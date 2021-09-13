@@ -1,4 +1,4 @@
-// LINT_TAG 5C9650143D1BB2DB41B050D78A9BEAEFDE622AA3EF9718EEACAE5F2C8AE9E34F
+// LINT_TAG F518CEEFA2AA3636B434C050C6BD0B762772434D918EBECC702E1ECBAEB86AFD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -54,7 +54,7 @@ public class TmTrainingTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, tmTrainingType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newTrainingTypes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newTrainingTypes, ex);
                 throw ex;
             }
         }

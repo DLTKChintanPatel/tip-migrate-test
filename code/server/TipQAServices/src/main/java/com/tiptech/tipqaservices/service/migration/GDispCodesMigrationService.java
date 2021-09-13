@@ -1,4 +1,4 @@
-// LINT_TAG E45365CB909BA86B4058950231BC4E86741F13E19C06C4381424E200C31B3C31
+// LINT_TAG 732289E173074CA9187439DDF5CFA9E585DDA10B3334BC09676EFFFAF8A18D28
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
@@ -54,7 +54,7 @@ public class GDispCodesMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, dispCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newDispCodes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newDispCodes, ex);
                 throw ex;
             }
         }

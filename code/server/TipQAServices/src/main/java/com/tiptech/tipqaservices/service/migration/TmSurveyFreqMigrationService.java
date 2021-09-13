@@ -1,4 +1,4 @@
-// LINT_TAG 9BB65D8037B0361E77E48D3E47C159D024E6A83C5907BDF612539BF79FE49D27
+// LINT_TAG 1EC43DBD42F41D945FF6B3CB108DDB6F7EF4A8315868250AC5C6648825641FBA
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -54,7 +54,7 @@ public class TmSurveyFreqMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, surveyFreq);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newSurveyFreqs, ex);
+                exportTracker.logExportFailureInBatch(recordType, newSurveyFreqs, ex);
                 throw ex;
             }
         }

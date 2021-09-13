@@ -1,4 +1,4 @@
-// LINT_TAG 97607E4A9884E222192D0E0304E72599D7147B85DBCEA552B9A4D7B3F982E616
+// LINT_TAG C4BA4DC849B437B94823549F659852BFAD42BCDB5CC05DA940FBB421258FF4F1
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -58,7 +58,7 @@ public class ChProductSubgroupMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, productSubgroup);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newProductSubgroups, ex);
+                exportTracker.logExportFailureInBatch(recordType, newProductSubgroups, ex);
                 throw ex;
             }
         }

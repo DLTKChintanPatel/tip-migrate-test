@@ -1,4 +1,4 @@
-// LINT_TAG 8709AD26197ACD1D747A755E261000B19F08DF30C27BC7F6E63DC921127B1FC0
+// LINT_TAG F44DFCB452CD34863B3CCF5496D6DE2FD3D4DF2068C201E15B8421278CB7011B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
@@ -80,7 +80,7 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, templateName);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newTemplates, ex);
+                exportTracker.logExportFailureInBatch(recordType, newTemplates, ex);
                 throw ex;
             }
         }

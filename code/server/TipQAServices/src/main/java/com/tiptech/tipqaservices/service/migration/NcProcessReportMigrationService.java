@@ -1,4 +1,4 @@
-// LINT_TAG 537804E9092B8F3B1D75A49BD1EE105A99EE600714089DDAFBE81FC4C9C9497F
+// LINT_TAG 877420DF9C8815A4FCAC4D55415E6730C59CC63942BE360887929479821CE8DD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
@@ -55,7 +55,7 @@ public class NcProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  newTypes, ex);
+                exportTracker.logExportFailureInBatch(recordType, newTypes, ex);
                 throw ex;
             }
         }

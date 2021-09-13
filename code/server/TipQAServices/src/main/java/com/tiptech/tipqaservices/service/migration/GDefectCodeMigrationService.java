@@ -1,4 +1,4 @@
-// LINT_TAG 73485FCDDDB45C9BEDC1603794CA80B78293D5DBC85D76AC46D83AFC44275CA1
+// LINT_TAG 562FD07AE88B5930908D7FD725698DA8ED6406E0AFA2DA84AF7FF4E38990C21B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
@@ -40,7 +40,7 @@ public class GDefectCodeMigrationService extends BaseMigrationService {
     private UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                 List<String> defectCodes, String moduleType, List<String> businessUnitList) {
+                            List<String> defectCodes, String moduleType, List<String> businessUnitList) {
 
         Set<String> newDefectCodes = defectCodes.stream()
                 .filter(item -> !exportTracker.getDefectCodeSet().contains(item) && !StringHelper.isNullorEmpty(item))

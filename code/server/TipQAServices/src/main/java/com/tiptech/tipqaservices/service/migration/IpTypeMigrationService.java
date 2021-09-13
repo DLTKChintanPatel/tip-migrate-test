@@ -1,4 +1,4 @@
-// LINT_TAG D69394D5F5F18036FEFB9AAE0F2B44AB4D42FA14BEB986EDEEF9CF741554A9F2
+// LINT_TAG 144EA0863DDA1D2980591B6768347065B66A1D1BE1A3249BD32E11FB492ECE23
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
@@ -108,7 +108,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
                     IpTypeMigrationDTO typeMigrationDTO = new IpTypeMigrationDTO();
                     IpType typeObj = new IpType();
                     BeanUtils.copyProperties(dbTypeObj, typeObj);
-                    if(typeObj.getIpTypeExt() == null) {
+                    if (typeObj.getIpTypeExt() == null) {
                         IpTypeExt ext = ipTypeService.getIpExtensionProperty(typeObj);
                         ext.setIpTypePk(typeObj.getIpTypePk());
                         ext.setIpType(typeObj);
@@ -125,8 +125,8 @@ public class IpTypeMigrationService extends BaseMigrationService {
 
                     customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, typeMigrationDTO,
                             typeObj.getTypeCode(),
-                            typeObj.getIpTypeKey() == null ? 0: typeObj.getIpTypeKey(),
-                            typeObj.getTypeRev(),typeObj.getTypeRev(), moduleName,
+                            typeObj.getIpTypeKey() == null ? 0 : typeObj.getIpTypeKey(),
+                            typeObj.getTypeRev(), typeObj.getTypeRev(), moduleName,
                             screensForUILayout, typeObj.getBusinessUnit(), businessUnitList);
 
                     resultantMigrationDTO.getIpTypeList().add(typeMigrationDTO);
@@ -135,7 +135,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
                 gOperationStatusMigrationService.exportBatch(resultantMigrationDTO, exportTracker, operationStatusSet, businessUnitList);
 
             } catch (Exception ex) {
-                exportTracker.logExportFailureInBatch(recordType,  filteredRecords, ex);
+                exportTracker.logExportFailureInBatch(recordType, filteredRecords, ex);
                 throw ex;
             }
         }
@@ -211,6 +211,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
                 importTracker.logProcessing(recordType, getRecordDetails(typeObj));
                 importTypeMainRecord(typeMigrationDTO, existingRecord, importTracker, operationType);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getRecordDetails(typeObj));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         typeObj.getTypeCode(),
@@ -246,9 +247,9 @@ public class IpTypeMigrationService extends BaseMigrationService {
             typeObj.setIpTypeKey(null);
         }
         typeObj.setIpTypePk(0);
-        if(typeObj.getIpTypeKey() == null || typeObj.getIpTypeKey() == 0) {
-                long res = zGlobalIdDAO.getNextId("IP_TYPE_KEY");
-                typeObj.setIpTypeKey(res);
+        if (typeObj.getIpTypeKey() == null || typeObj.getIpTypeKey() == 0) {
+            long res = zGlobalIdDAO.getNextId("IP_TYPE_KEY");
+            typeObj.setIpTypeKey(res);
         }
         IpTypeExt ext = typeObj.getIpTypeExt(); // should not be null since the case handled in export
         if (ext != null) {
@@ -278,7 +279,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
     }
 
     private long saveMemoHtml(String businessUnit, String htmlText) throws IOException {
-        if(StringHelper.isNullorEmpty(htmlText)) {
+        if (StringHelper.isNullorEmpty(htmlText)) {
             return 0;
         }
         return memoService.saveMemoHtml(moduleName, businessUnit, htmlText, 0L);

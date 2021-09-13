@@ -1,10 +1,9 @@
-// LINT_TAG 1BC64A076749171197FB14087044A5628D29E0760117F14AEA6785EB9239608D
+// LINT_TAG 163DA23FF4CE91F4722AFA7CF9BC6A24FC80702ABCABBE814BD867DC02C0375B
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.util.ArrayList;
@@ -135,10 +134,10 @@ public class ExportTracker {
 
     public void logStart(String loginId, String firstName, String lastName) {
         String name = (StringHelper.denull(firstName) + " " + StringHelper.denull(lastName)).trim();
-        if(!name.isEmpty()) {
+        if (!name.isEmpty()) {
             name = "(" + name + ")";
         }
-        this.migrationLoggerService.info("Started Export Parameters by " +loginId + name);
+        this.migrationLoggerService.info("Started Export Parameters by " + loginId + name);
     }
 
     public void logComplete() {
@@ -147,7 +146,7 @@ public class ExportTracker {
     }
 
     public void logExportFailure(String recordType, String recordDetails, Exception ex) {
-        if(!StringHelper.isNullorEmpty(recordDetails)) {
+        if (!StringHelper.isNullorEmpty(recordDetails)) {
             recordDetails = " (" + recordDetails + ")";
         }
         migrationLoggerService.exception(recordType + recordDetails + " cannot be exported.", ex);
@@ -158,7 +157,7 @@ public class ExportTracker {
     }
 
     private void logExportFailInBatch(String recordType, List<String> failedRecords, Exception ex) {
-        migrationLoggerService.exception("Error occurred while exporting " + recordType + " in batch. The last failed record: " + failedRecords.get(0), ex);
+        migrationLoggerService.exception("Error occurred while exporting " + recordType + " in batch. The last failed record: " + wrapWithParenthesis(failedRecords.get(0)), ex);
     }
 
     public void logExportFailureInBatch(String recordType, Set<String> failedRecords, Exception ex) {
@@ -166,19 +165,19 @@ public class ExportTracker {
     }
 
     public void logNotFound(String recordType, String recordDetails) {
-        if(!StringHelper.isNullorEmpty(recordDetails)) {
+        if (!StringHelper.isNullorEmpty(recordDetails)) {
             recordDetails = " (" + recordDetails + ")";
         }
         migrationLoggerService.warning(recordType + recordDetails + " cannot be exported because the record not found.");
     }
 
     public void logExportSuccess(String recordType, String recordDetails) {
-        if(!StringHelper.isNullorEmpty(recordDetails)) {
+        if (!StringHelper.isNullorEmpty(recordDetails)) {
             recordDetails = " (" + recordDetails + ")";
         }
         migrationLoggerService.info(recordType + recordDetails + " has been exported.");
     }
-     
+
     public Set<String> getTaskCodeSet() {
         return taskCodeSet;
     }
@@ -402,7 +401,7 @@ public class ExportTracker {
     public void setAttachmentSet(Set<String> attachmentSet) {
         this.attachmentSet = attachmentSet;
     }
-    
+
     public Set<Long> getCustomElementPkSet() {
         return customElementPkSet;
     }

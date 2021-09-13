@@ -1,4 +1,4 @@
-// LINT_TAG 337BC2D7C3D3ADE04EA1BEC25F329F86E1E6FBAE922FB86431FEB4C99AFE99CF
+// LINT_TAG 5B3C7CB6CB058A058F71D6D271F4614D3F56E8D2D5712C120563F0AF8BF5A162
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
@@ -148,8 +148,8 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
 
     private Map<String, GSamplePlans> getExistingSamplePlans(List<GSamplePlanMigrationDTO> samplePlans, List<String> businessUnitList) {
         List<GSamplePlans> existingPlanList = gSamplePlanDAO.getSamplePlanList(
-            samplePlans.stream().map(GSamplePlanMigrationDTO::getgSamplePlans).map(GSamplePlans::getPlanCode).collect(Collectors.toList()),
-            businessUnitList
+                samplePlans.stream().map(GSamplePlanMigrationDTO::getgSamplePlans).map(GSamplePlans::getPlanCode).collect(Collectors.toList()),
+                businessUnitList
         );
         Map<String, GSamplePlans> existingPlans = new HashMap<>();
         if (!isNull(existingPlanList)) {
