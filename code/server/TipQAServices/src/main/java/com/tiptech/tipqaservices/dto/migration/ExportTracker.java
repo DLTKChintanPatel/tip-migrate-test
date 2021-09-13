@@ -7,7 +7,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class ExportTracker {
@@ -149,6 +151,18 @@ public class ExportTracker {
             recordDetails = " (" + recordDetails + ")";
         }
         migrationLoggerService.exception(recordType + recordDetails + " cannot be exported.", ex);
+    }
+
+    private String wrapWithParenthesis(String str) {
+        return StringHelper.isNullorEmpty(str) ? "" : ("(" + str + ")");
+    }
+
+    private void logExportFailInBatch(String recordType, List<String> failedRecords, Exception ex) {
+        migrationLoggerService.exception("Error occurred while exporting " + recordType + " in batch. The last failed record: " + failedRecords.get(0), ex);
+    }
+
+    public void logExportFailureInBatch(String recordType, Set<String> failedRecords, Exception ex) {
+        logExportFailInBatch(recordType, new ArrayList<>(failedRecords), ex);
     }
 
     public void logNotFound(String recordType, String recordDetails) {

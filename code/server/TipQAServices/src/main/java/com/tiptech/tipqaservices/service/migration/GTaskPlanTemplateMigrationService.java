@@ -76,7 +76,7 @@ public class GTaskPlanTemplateMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, templateName + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredTemplateNames), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredTemplateNames, ex);
                 success = false;
             }
         }

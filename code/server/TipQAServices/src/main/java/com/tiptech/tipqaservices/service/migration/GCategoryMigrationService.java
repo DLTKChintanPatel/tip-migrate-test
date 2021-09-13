@@ -55,7 +55,7 @@ public class GCategoryMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, categoryCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCategoryCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredCategoryCodes, ex);
                 success = false;
             }
         }

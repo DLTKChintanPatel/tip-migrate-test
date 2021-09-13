@@ -55,7 +55,7 @@ public class SrQicCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, srQICCodes);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", srQicCodeList), ex);
+                exportTracker.logExportFailureInBatch(recordType,  srQicCodeList, ex);
                 throw ex;
             }
         }

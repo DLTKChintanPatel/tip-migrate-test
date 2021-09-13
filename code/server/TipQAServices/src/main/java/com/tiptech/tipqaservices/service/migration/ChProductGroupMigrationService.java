@@ -58,7 +58,7 @@ public class ChProductGroupMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, productGroup);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newProductGroups), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newProductGroups, ex);
                 throw ex;
             }
         }

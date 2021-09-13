@@ -70,7 +70,7 @@ public class GManufacturerMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, manufacturer + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", newManufacturers), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", newManufacturers, ex);
                 throw ex;
             }
         }

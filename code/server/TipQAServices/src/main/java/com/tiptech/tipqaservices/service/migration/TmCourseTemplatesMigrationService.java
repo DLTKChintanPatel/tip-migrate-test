@@ -91,7 +91,7 @@ public class TmCourseTemplatesMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, courseTemplate);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newCourseTemplates), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newCourseTemplates, ex);
                 throw ex;
             }
         }

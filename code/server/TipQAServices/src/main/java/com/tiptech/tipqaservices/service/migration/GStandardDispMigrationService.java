@@ -84,7 +84,7 @@ public class GStandardDispMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, standardDisp);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newShortDescs), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newShortDescs, ex);
                 throw ex;
             }
         }

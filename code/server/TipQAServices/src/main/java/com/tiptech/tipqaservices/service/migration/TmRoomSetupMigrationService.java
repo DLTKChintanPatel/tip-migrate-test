@@ -54,7 +54,7 @@ public class TmRoomSetupMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, roomSetup);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newRoomSetups), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newRoomSetups, ex);
                 throw ex;
             }
         }

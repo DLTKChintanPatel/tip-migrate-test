@@ -108,7 +108,7 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, skillLevel);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newSkillLevels), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newSkillLevels, ex);
                 throw ex;
             }
         }

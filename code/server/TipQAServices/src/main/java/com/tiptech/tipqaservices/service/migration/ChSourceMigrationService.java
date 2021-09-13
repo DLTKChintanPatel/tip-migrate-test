@@ -54,7 +54,7 @@ public class ChSourceMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, chSource);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", chSourceCodeList), ex);
+                exportTracker.logExportFailureInBatch(recordType,  chSourceCodeList, ex);
                 throw ex;
             }
         }

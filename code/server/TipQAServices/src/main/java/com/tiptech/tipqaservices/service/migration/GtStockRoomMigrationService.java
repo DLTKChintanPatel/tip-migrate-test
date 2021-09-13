@@ -49,7 +49,7 @@ public class GtStockRoomMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, stockRoom + ", GT");
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(GT)", String.join(", ", filteredStockRooms), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(GT)", filteredStockRooms, ex);
                 throw ex;
             }
         }

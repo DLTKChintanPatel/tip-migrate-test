@@ -54,7 +54,7 @@ public class TmSurveyFreqMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, surveyFreq);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newSurveyFreqs), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newSurveyFreqs, ex);
                 throw ex;
             }
         }

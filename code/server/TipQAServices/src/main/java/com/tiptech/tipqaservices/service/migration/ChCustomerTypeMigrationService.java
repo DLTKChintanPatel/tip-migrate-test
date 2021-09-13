@@ -57,7 +57,7 @@ public class ChCustomerTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newCustomerTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newCustomerTypes, ex);
                 throw ex;
             }
         }

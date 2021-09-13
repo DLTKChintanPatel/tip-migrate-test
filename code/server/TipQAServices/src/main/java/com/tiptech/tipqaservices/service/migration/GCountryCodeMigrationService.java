@@ -54,7 +54,7 @@ public class GCountryCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, countryCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", newCountryCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", newCountryCodes, ex);
                 throw ex;
             }
         }

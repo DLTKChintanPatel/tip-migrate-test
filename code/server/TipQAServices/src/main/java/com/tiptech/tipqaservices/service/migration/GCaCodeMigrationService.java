@@ -55,7 +55,7 @@ public class GCaCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, correctCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCorrectCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredCorrectCodes, ex);
                 success = false;
             }
         }

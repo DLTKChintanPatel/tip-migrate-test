@@ -55,7 +55,7 @@ public class FmeProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newTypes, ex);
                 throw ex;
             }
         }

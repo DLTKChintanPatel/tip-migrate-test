@@ -98,7 +98,7 @@ public class GSamplePlanMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, samplePlan + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", samplePlanList), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", samplePlanList, ex);
                 throw ex;
             }
         }

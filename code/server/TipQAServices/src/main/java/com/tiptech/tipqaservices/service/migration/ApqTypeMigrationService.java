@@ -132,7 +132,7 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newApqTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newApqTypes, ex);
                 throw ex;
             }
         }

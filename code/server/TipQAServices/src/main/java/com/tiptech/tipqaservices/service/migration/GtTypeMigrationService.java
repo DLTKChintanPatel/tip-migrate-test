@@ -136,7 +136,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
                 gtToolFamilyMigrationService.exportBatch(resultantMigrationDTO, exportTracker, toolFamilies, businessUnitList);
 
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", filteredRecords), ex);
+                exportTracker.logExportFailureInBatch(recordType,  filteredRecords, ex);
                 throw ex;
             }
         }

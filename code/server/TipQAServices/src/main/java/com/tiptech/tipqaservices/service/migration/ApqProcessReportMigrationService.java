@@ -56,7 +56,7 @@ public class ApqProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", filteredReportTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, filteredReportTypes, ex);
                 throw ex;
             }
         }

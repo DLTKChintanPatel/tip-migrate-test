@@ -166,7 +166,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newNcTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newNcTypes, ex);
                 throw ex;
             }
         }

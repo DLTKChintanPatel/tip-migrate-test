@@ -54,7 +54,7 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, causeCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCauseCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredCauseCodes, ex);
                 throw ex;
             }
         }

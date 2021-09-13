@@ -55,7 +55,7 @@ public class GFactoryCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, factoryCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredFactoryCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredFactoryCodes, ex);
                 success = false;
             }
         }

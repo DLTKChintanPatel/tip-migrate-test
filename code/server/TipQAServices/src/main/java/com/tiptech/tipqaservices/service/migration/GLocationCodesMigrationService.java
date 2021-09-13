@@ -54,7 +54,7 @@ public class GLocationCodesMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, locationCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newLocationCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newLocationCodes, ex);
                 throw ex;
             }
         }

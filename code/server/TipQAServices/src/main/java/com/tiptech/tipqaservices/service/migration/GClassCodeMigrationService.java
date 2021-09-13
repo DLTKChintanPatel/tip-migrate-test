@@ -55,7 +55,7 @@ public class GClassCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, classCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newClassCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newClassCodes, ex);
                 throw ex;
             }
         }

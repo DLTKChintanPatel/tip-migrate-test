@@ -189,7 +189,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newChTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newChTypes, ex);
                 throw ex;
             }
         }

@@ -189,7 +189,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newCaTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newCaTypes, ex);
                 throw ex;
             }
         }

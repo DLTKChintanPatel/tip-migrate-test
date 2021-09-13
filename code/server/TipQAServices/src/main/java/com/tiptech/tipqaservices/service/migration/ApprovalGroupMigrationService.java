@@ -67,7 +67,7 @@ public class ApprovalGroupMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, approvalGroup);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newApprGrps), ex);
+                exportTracker.logExportFailureInBatch(recordType, newApprGrps, ex);
                 throw ex;
             }
         }

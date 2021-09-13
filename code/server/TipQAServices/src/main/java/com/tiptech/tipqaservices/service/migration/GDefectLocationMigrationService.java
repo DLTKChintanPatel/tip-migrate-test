@@ -55,7 +55,7 @@ public class GDefectLocationMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, defectLocation + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDefectLocations), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredDefectLocations, ex);
                 throw ex;
             }
         }

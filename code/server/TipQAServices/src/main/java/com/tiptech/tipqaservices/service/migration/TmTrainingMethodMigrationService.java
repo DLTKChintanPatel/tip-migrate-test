@@ -54,7 +54,7 @@ public class TmTrainingMethodMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, trainingMethod);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTrainingMethods), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newTrainingMethods, ex);
                 throw ex;
             }
         }

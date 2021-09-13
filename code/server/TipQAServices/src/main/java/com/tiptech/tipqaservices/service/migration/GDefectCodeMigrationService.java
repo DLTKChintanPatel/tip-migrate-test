@@ -59,7 +59,7 @@ public class GDefectCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, defectCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", newDefectCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", newDefectCodes, ex);
                 throw ex;
             }
         }

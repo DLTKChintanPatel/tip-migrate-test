@@ -151,7 +151,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                 dmProcessReportMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(processReports), businessUnitList);
 
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", filteredRecords), ex);
+                exportTracker.logExportFailureInBatch(recordType,  filteredRecords, ex);
                 throw ex;
             }
         }

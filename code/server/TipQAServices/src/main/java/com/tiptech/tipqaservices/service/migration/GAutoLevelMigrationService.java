@@ -68,7 +68,7 @@ public class GAutoLevelMigrationService extends BaseMigrationService {
                 gSamplePlanMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, sampleMethods, businessUnitList);
                 gSampleLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, inspectionLevels, businessUnitList);
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", autoLevelList), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", autoLevelList, ex);
                 throw ex;
             }
         }

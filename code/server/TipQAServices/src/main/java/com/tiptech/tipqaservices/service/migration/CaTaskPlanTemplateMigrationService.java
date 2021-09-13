@@ -77,7 +77,7 @@ public class CaTaskPlanTemplateMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, templateName);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", filteredTemplateNames), ex);
+                exportTracker.logExportFailureInBatch(recordType, filteredTemplateNames, ex);
                 success = false;
             }
         }

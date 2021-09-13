@@ -72,7 +72,7 @@ public class NcTaskCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, taskCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTaskCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newTaskCodes, ex);
                 throw ex;
             }
         }

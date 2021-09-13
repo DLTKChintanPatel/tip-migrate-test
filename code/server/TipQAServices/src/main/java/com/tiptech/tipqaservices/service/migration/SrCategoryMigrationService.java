@@ -123,7 +123,7 @@ public class SrCategoryMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, category);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newSrCategories), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newSrCategories, ex);
                 throw ex;
             }
         }

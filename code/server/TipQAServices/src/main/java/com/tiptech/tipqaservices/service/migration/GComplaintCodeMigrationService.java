@@ -55,7 +55,7 @@ public class GComplaintCodeMigrationService extends BaseMigrationService {
                 }
             }
             catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredComplaintCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredComplaintCodes, ex);
                 throw ex;
             }
         }

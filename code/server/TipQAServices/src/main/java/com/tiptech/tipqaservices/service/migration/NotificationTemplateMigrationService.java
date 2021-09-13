@@ -84,7 +84,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, description + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDescriptions), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredDescriptions, ex);
                 throw ex;
             }
         }

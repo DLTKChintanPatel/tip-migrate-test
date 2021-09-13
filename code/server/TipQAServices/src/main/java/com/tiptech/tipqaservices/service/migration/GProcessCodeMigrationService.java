@@ -55,7 +55,7 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, processCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredProcessCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredProcessCodes, ex);
                 throw ex;
             }
         }

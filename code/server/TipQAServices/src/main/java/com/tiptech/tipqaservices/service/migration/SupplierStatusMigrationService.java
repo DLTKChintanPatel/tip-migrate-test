@@ -54,7 +54,7 @@ public class SupplierStatusMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, supplierStatus + ", AM");
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(AM)", String.join(", ", newStatuses), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(AM)", newStatuses, ex);
                 throw ex;
             }
         }

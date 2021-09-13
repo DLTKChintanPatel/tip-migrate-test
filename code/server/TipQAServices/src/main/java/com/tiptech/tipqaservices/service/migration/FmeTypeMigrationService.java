@@ -126,7 +126,7 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newFmeTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newFmeTypes, ex);
                 throw ex;
             }
         }

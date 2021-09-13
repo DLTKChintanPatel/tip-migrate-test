@@ -114,7 +114,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newAmTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newAmTypes, ex);
                 throw ex;
             }
         }

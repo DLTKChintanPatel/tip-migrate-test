@@ -64,7 +64,7 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, taskCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredTaskCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredTaskCodes, ex);
                 success = false;
             }
         }

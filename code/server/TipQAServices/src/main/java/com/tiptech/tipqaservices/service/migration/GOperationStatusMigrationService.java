@@ -62,7 +62,7 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
                 }
             } catch (Exception ex) {
                 success = false;
-                exportTracker.logExportFailure(recordType, String.join(", ", operationStatusList), ex);
+                exportTracker.logExportFailureInBatch(recordType,  operationStatusList, ex);
             }
         }
         return success;

@@ -78,7 +78,7 @@ public class GSampleLevelMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, sampleLevel + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", sampleLevelList), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", sampleLevelList, ex);
                 throw ex;
             }
         }

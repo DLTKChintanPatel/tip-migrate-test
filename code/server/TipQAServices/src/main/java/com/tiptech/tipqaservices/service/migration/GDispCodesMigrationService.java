@@ -54,7 +54,7 @@ public class GDispCodesMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, dispCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newDispCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newDispCodes, ex);
                 throw ex;
             }
         }

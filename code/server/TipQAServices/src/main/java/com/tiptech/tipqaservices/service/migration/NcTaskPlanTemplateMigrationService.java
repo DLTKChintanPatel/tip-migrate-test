@@ -80,7 +80,7 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, templateName);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTemplates), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newTemplates, ex);
                 throw ex;
             }
         }

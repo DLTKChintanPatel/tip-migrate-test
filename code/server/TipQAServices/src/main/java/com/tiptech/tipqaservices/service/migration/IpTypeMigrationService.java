@@ -135,7 +135,7 @@ public class IpTypeMigrationService extends BaseMigrationService {
                 gOperationStatusMigrationService.exportBatch(resultantMigrationDTO, exportTracker, operationStatusSet, businessUnitList);
 
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", filteredRecords), ex);
+                exportTracker.logExportFailureInBatch(recordType,  filteredRecords, ex);
                 throw ex;
             }
         }

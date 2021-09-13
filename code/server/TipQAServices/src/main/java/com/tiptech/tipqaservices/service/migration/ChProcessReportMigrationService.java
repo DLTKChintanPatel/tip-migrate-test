@@ -59,7 +59,7 @@ public class ChProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newReportTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newReportTypes, ex);
                 throw ex;
             }
         }

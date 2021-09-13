@@ -58,7 +58,7 @@ public class ChEventLocationMigrationService extends BaseMigrationService {
                     exportTracker.logNotFound(recordType, eventLocation);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newEventLocations), ex);
+                exportTracker.logExportFailureInBatch(recordType,  newEventLocations, ex);
                 throw ex;
             }
         }
