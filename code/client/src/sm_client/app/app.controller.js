@@ -1,4 +1,4 @@
-// LINT_TAG 1E92FD2CA8706F8344DDA987D0CFA9B6785D5DD44BF147954840030779064407
+// LINT_TAG 414D4C204B19DD5FD6D111068A425068F90B188B2CE1EDEF1E6716D0380D131
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -268,6 +268,7 @@ class AppController extends ComponentController {
                 self.isSPCEnabled = self.isModuleEnabled('SPC');
                 self.isTCMEnabled = self.isModuleEnabled('TCM');
                 self.isTMEnabled = self.isModuleEnabled('TM');
+                self.isCMEnabled = self.isModuleEnabled('CM');
 
                 let li = this.userData.licenseInfo;
                 if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
@@ -1768,6 +1769,9 @@ class AppController extends ComponentController {
                 case 'APQ':
                     availableMenuItems = this.getAPQMenu();
                     break;
+                case 'CM':
+                    availableMenuItems = this.getCMMenu();
+                    break;
                 default:
                     availableMenuItems = [];
                     break;
@@ -1942,6 +1946,11 @@ class AppController extends ComponentController {
         return this.buildFavoritesMenu(menu);
     }
 
+    getCMMenu() {
+        let menu = this.getChangeManagement(this.vari[0]).megaMenu.menuItem;
+        return this.buildFavoritesMenu(menu);
+    }
+
     buildFavoritesMenu(acMenu) {
         let acFavs = [];
         let keyId = 1;
@@ -2083,6 +2092,11 @@ class AppController extends ComponentController {
             case 'CA': {
                 $("#caMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getCorrectiveAction(this.vari[0]);
+                break;
+            }
+            case 'CM': {
+                $("#cmMenuLink").addClass("bold-main-menu");
+                this.megaMenuItem = this.getChangeManagement(this.vari[0]);
                 break;
             }
             case 'NC': {
@@ -5954,6 +5968,129 @@ class AppController extends ComponentController {
                                         "parentName": "app.apqprocessreporttype",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqPrcessReport1080 ? this.userData.menuAccessMap.APQfrmApqPrcessReport1080.accessType : "N"
                                     },
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+        return megaMenu;
+    }
+
+    //TODO: Change url and parent for menu items
+    getChangeManagement(lang) {
+        let megaMenu = {
+            "megaMenu": {
+                "heading":  lang.CHANGE_MANAGEMENT,
+                "menuItem": [
+                    {
+                        "menuName": lang.PROCESS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmProcess1130'),
+                                        "name":       lang.CHANGE_MANAGEMENT,
+                                        "url":        "app.changemanagement.cmlist",
+                                        "parentName": "app.changemanagement",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcess1130 ? this.userData.menuAccessMap.CMfrmCmProcess1130.accessType : "N",
+                                        "module":     "CM"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                        ]
+                    },
+                    {
+                        "menuName": lang.ADMINISTRATION,
+                        "ul":       [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li":   [
+                                    // {
+                                    //     "isVisible":  true,
+                                    //     "name":       lang.CATEGORY_CODE,
+                                    //     "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                    //     "parentName": "app.codemaintenance.mdcategorycode",
+                                    //     "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                    //     "module":     "CM"
+                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmChangeClassification1133'),
+                                        "name":       lang.CHANGE_CLASSIFICATION,
+                                        "url":        "app.codemaintenance.changeclassification.changeclassificationquery",
+                                        "parentName": "app.codemaintenance.changeclassification",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangeClassification1133 ? this.userData.menuAccessMap.CMfrmChangeClassification1133.accessType : "N",
+                                        "module":     "CM"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmChangeDisposition1133'),
+                                        "name":       lang.CHANGE_DISPOSITION,
+                                        "url":        "app.codemaintenance.changedisposition.changedispositionquery",
+                                        "parentName": "app.codemaintenance.changedisposition",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangeDisposition1133 ? this.userData.menuAccessMap.CMfrmChangeDisposition1133.accessType : "N",
+                                        "module":     "CM"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmChangePriority1133'),
+                                        "name":       lang.CHANGE_PRIORITY,
+                                        "url":        "app.codemaintenance.changepriority.changepriorityquery",
+                                        "parentName": "app.codemaintenance.changepriority",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangePriority1133 ? this.userData.menuAccessMap.CMfrmChangePriority1133.accessType : "N",
+                                        "module":     "CM"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": lang.GENERAL,
+                                "li":   [
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
+                                    //     "name":       lang.ESCALATION,
+                                    //     "url":        "app.apqescalation.apqescalationquery",
+                                    //     "parentName": "app.apqescalation",
+                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
+                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmTaskPlanTemplate1134'),
+                                        "name":       lang.TASK_PLAN_TEMPLATE,
+                                        "url":        "app.dmtaskplantemplate.dmtaskplantemplatequery",
+                                        "parentName": "app.dmtaskplantemplate",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134 ? this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134.accessType : "N",
+                                        "module":     "CM"
+                                    },
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
+                                    //     "name":       lang.VOID_CM,
+                                    //     "url":        "app.apqvoid.apqvoidquery",
+                                    //     "parentName": "app.apqvoid",
+                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
+                                    // },
+
+                                ]
+                            },
+                            {
+                                "name": lang.MODULE_SETUP,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmType1135'),
+                                        "name":       lang.CM_TYPE,
+                                        "url":        "app.cmtype.cmtypelist",
+                                        "parentName": "app.cmtype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmType1135 ? this.userData.menuAccessMap.CMfrmCmType1135.accessType : "N"
+                                    },
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
+                                    //     "name":       lang.CM_PROCESS_REPORT_TYPE,
+                                    //     "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
+                                    //     "parentName": "app.apqprocessreporttype",
+                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
+                                    // },
                                 ]
                             }
                         ]
