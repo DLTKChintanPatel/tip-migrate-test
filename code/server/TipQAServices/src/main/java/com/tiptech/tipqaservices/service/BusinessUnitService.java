@@ -1,4 +1,4 @@
-// LINT_TAG CF4662E44FD165E11835BC9ED8FE442E724DA0834A35F1598C22129D4B586627
+// LINT_TAG 772F4ED05BB63E66B0DCDB90A99774ECEB155ED03D3C25ECAF05936BE4341B42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -685,7 +686,8 @@ public class BusinessUnitService {
         ApqPwadmin apqPwadmin = new ApqPwadmin();
         FmePwadmin fmePwadmin = new FmePwadmin();
         RskPwadmin rskPwadmin = new RskPwadmin();
-        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, rskPwadmin, ADMIN_GROUP, businessUnit);
+        CmPwadmin cmPwadmin = new CmPwadmin();
+        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, rskPwadmin, cmPwadmin, ADMIN_GROUP, businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "F", "F");
         businessUnitHelperDao.saveOrUpdateObjectInDb(secGroup, session);

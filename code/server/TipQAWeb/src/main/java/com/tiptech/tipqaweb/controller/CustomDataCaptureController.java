@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.CmCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -61,6 +62,8 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
@@ -883,6 +886,37 @@ public class CustomDataCaptureController {
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.saveImCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "generic/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody GenericCustomDataGetResponseDTO getGenericCustomElementsData(@RequestBody GenericCustomDataGetRequestDTO request) {
+        GenericCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getGenericCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new GenericCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCmCustomData(@RequestBody CustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveCmCustomData(request);
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG 6D1C875DF1C8935663E3675EECD8220522EAA551EAF7E1307C28EBBE2BB79DD6
+// LINT_TAG 264C95897C36FA06A526F645EBD7665B9E6D12410E34D3C9D1BA4CD69806EF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +28,8 @@ public enum ModuleMask {
     TCM  (0x1000000, "TEMPERATURE_CONTROLLED_MATERIAL"),
     APQ  (0x2000000, "ADVANCE_PRODUCT_QUALITY"),
     RSK  (0x4000000, "RISK_MANAGEMENT"),
-    FME  (0x8000000, "FAILURE_MODE_EFFECTS"),;
+    FME  (0x8000000, "FAILURE_MODE_EFFECTS"),
+    CM   ( 0x10000000, "CHANGE_MANAGEMENT");
 
     private long mask;
     private String displayKey;
