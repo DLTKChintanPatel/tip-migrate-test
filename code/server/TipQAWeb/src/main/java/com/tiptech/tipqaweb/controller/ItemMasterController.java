@@ -1,4 +1,4 @@
-// LINT_TAG CDFF9E6F6345C3EFF3E168E7609387B1CFAF6E3869A9A4E72994F504A71A195
+// LINT_TAG 8521A9DBB4B8FE30C4D9A247E251DD87C5460698478EACEF1A742595EEE5DB6C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqaservices.dto.GetIntervalControlRequestDTO;
 import com.tiptech.tipqaservices.dto.GetIntervalControlResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateIntervalControlRequestDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -55,7 +56,23 @@ public class ItemMasterController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "itemMaster/saveUpdateIntervalControl", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetIntervalControlResponseDTO saveUpdateIntervalControl(@RequestBody SaveUpdateIntervalControlRequestDTO req) {
+        GetIntervalControlResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return itemMasterService.saveUpdateIntervalControl( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GetIntervalControlResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "itemMaster/getPartFamilies", method = RequestMethod.PUT)
     public @ResponseBody FindPartNumberResponseDTO getPartFamilies(@RequestBody FindPartNumberRequestDTO req) {
         FindPartNumberResponseDTO response = null;

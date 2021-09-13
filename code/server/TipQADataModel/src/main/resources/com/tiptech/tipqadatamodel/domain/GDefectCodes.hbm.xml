@@ -114,14 +114,8 @@
         <comment>Date Revised</comment>
       </column>
     </property>
-    <property name="appliesToIp" type="string">
-      <column length="1" name="APPLIES_TO_IP" not-null="true">
-        <comment>Applies To IP : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the IP module. When false it is not used in
-          IP module.</comment>
-      </column>
-    </property>
     <property name="appliesToMtbfReporting" type="string">
-      <column length="1" name="APPLIES_TO_MTBF_REPORTING" not-null="true"/>
+      <column length="1" name="APPLIES_TO_MTBF_REPORTING" default="'F'"/>
     </property>
   </class>
 
