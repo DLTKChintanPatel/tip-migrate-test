@@ -1,4 +1,4 @@
-// LINT_TAG 76715D3359F811B655555F66F5D8442F0E2B2C48EDAE213CEAFBCDDAAF3CF8A9
+// LINT_TAG BE7F9CF9F9783134C90B1113B28B7A126F3C5E3D034F0707246DB010DB97529F
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -483,12 +483,7 @@ class CharManagementFormViewController extends CharManagementController {
         });
 
         self.stage.update();
-
-        if (self.charManagementRecord.gCharManagementPk && !self.toggledOverlay) {
-            self.loadBubbles();
-        } else {
-            $("#myLoadPanel").dxLoadPanel("instance").hide();
-        }
+        self.loadBubbles();
     }
 
     cropAndDetect(x, y, height, width, rectangle, selectCommand) {
@@ -624,7 +619,7 @@ class CharManagementFormViewController extends CharManagementController {
 
         let bubble = this.getBubble(this.newBubbleNo, this.domain.bubbleList);
         if (bubble && bubble.bubbleType == "H") {
-            self.drawLinkedIcon(newElement, this.detectionParams.x + this.detectionParams.width - 10, this.detectionParams.y - 30);
+            self.drawLinkedIcon(bubbleElement, this.detectionParams.x + this.detectionParams.width - 10, this.detectionParams.y - 30);
         }
         this.stage.addChild(container);
         this.stage.update();
@@ -1395,7 +1390,7 @@ class CharManagementFormViewController extends CharManagementController {
     loadBubbles() {
         let self = this;
         if (!this.objectIsEmpty(this.charManagementRecord)
-            && this.charManagementRecord.gCharManagementPk && !this.pageChanging) {
+            && this.charManagementRecord.gCharManagementPk && !this.pageChanging && !this.toggledOverlay) {
             let params = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit
@@ -1413,11 +1408,14 @@ class CharManagementFormViewController extends CharManagementController {
                     }
                 });
         } else if (this.pageChanging) {
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
             this.drawBubbles(this);
             if (this.autoScanOngoing) {
                 this.autoScan(this.pageChanging);
             }
             this.pageChanging = false;
+        } else {
+            $("#myLoadPanel").dxLoadPanel("instance").hide();
         }
     }
 
