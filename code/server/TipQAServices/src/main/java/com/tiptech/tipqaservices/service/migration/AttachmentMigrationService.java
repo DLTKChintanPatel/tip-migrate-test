@@ -109,9 +109,14 @@ public class AttachmentMigrationService extends BaseMigrationService {
             attachment.setFilename(getFilenameWithinLimit(responseFilename));
         }
 
-        FileUtils.uploadFileToDirectory(exportTracker.getTemporaryZipDirPath(), relativeDir,
-                getFilenameForAttachment(attachment), attachmentResponseDTO.getAttachment());
+        String outputFileName = getFilenameForAttachment(attachment);
 
+        if (attachmentResponseDTO.getAttachment() == null) {
+            exportTracker.getMigrationLoggerService().warning("The attachment " + getRecordDetails(attachment) + " does not have any content.");
+        } else {
+            FileUtils.uploadFileToDirectory(exportTracker.getTemporaryZipDirPath(), relativeDir,
+                    outputFileName, attachmentResponseDTO.getAttachment());
+        }
         resultantMigrationDTO.getAttachments().add(attachment);
         exportTracker.logExportSuccess(recordType, getRecordDetails(attachment));
     }
@@ -180,7 +185,11 @@ public class AttachmentMigrationService extends BaseMigrationService {
         updateReq.setAttachmentGrp(importedAttachmentGrp);
         updateReq.setBusinessUnit(destinationBusinessUnit);
 
-        updateReq.setAttachment(getBytesForImportingFile(importTracker, attachment));
+        try {
+            updateReq.setAttachment(getBytesForImportingFile(importTracker, attachment));
+        } catch (Exception ex) {
+            importTracker.getMigrationLoggerService().warning("Setting the attachment content as null as the file for attachment" + getRecordDetails(attachment) + " cannot be found.");
+        }
 
         AttachmentResponseDTO response = attachmentsService.updateAttachment(updateReq);
         return response.getAttachmentGrp();

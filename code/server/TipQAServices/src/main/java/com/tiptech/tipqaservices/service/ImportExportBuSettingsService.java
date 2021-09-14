@@ -511,12 +511,19 @@ public class ImportExportBuSettingsService {
                 zipOutputStream.close();
                 zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
                 zipByteArr = Files.readAllBytes(zipFile.toPath());
+            } catch (Exception ex) {
+                tracker.getMigrationLoggerService().exception("Exception occurred while preparing data from db for export.", ex);
+                throw ex;
             } finally {
-                if (zipDir.exists()) {
-                    FileUtils.forceDelete(zipDir);
-                }
-                if (zipFile != null && zipFile.exists()) {
-                    FileUtils.forceDelete(zipFile);
+                try {
+                    if (zipDir.exists()) {
+                        FileUtils.forceDelete(zipDir);
+                    }
+                    if (zipFile != null && zipFile.exists()) {
+                        FileUtils.forceDelete(zipFile);
+                    }
+                } catch (Exception ex) {
+                    tracker.getMigrationLoggerService().exception("Exception occurred while deleting temporary directories.", ex);
                 }
                 tracker.logComplete();
             }
