@@ -1,4 +1,4 @@
-// LINT_TAG 1FEDED1C8841F696689467A0A3E36DDA0909152D4A4A5A99EF6CDADA18BCD1C1
+// LINT_TAG C87D7266011BE0E820F21EA7D62D074257C1578363AFFF0903866EC8F56419B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProductGroupRequestDTO;
@@ -223,6 +225,22 @@ public class LookupController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new FindFormPartCriticalityListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/changeManagement", method = RequestMethod.PUT)
+    public @ResponseBody FindFormChangeManagementListResponseDTO findChangeManagement(@RequestBody FindFormChangeManagementRequestDTO req) throws Exception{
+        FindFormChangeManagementListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getChangeManagementFindFormList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new FindFormChangeManagementListResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

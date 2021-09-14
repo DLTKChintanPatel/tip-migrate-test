@@ -1,4 +1,4 @@
-// LINT_TAG A77187F46ED9F39F8D929846CF1D9D645152D022DF44FAF6A5FE562BB32120E3
+// LINT_TAG BCAFF562950A200865E12FA4319DAA0AC0C975CC4DB57C13761D7611D51A20E7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.dto.ApqPwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmPwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmePwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
@@ -228,6 +230,9 @@ public class AccessController {
                     break;
                 case "RSK":
                     response = accessService.getRiskManagementModuleData(request);
+                    break;
+                case "CM":
+                    response = accessService.getChangeManagementModuleData(request);
                     break;
                 default:
                     break;
@@ -676,6 +681,22 @@ public class AccessController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ApqPwAdminResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveOrUpdateChangeManagementModule", method = RequestMethod.PUT)
+    public CmPwAdminResponseDTO saveOrUpdateChangeManagementModule(@RequestBody CmPwAdminRequestDTO request) {
+        CmPwAdminResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = accessService.saveOrUpdateChangeManagementModule(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmPwAdminResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

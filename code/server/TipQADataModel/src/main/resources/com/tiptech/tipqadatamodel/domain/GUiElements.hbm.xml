@@ -118,6 +118,26 @@
                 <comment> Tolerance validation type of data segment </comment>
             </column>
         </property>
+        <property name="appliesToFleetManagement" type="string">
+            <column name="APPLIES_TO_FLEET_MANAGEMENT" length="1" default="'F'">
+                <comment>Applies to Fleet Management</comment>
+            </column>
+        </property>
+        <property name="segmentStyle" type="string">
+            <column name="SEGMENT_STYLE" length="1" default="'F'">
+                <comment>Segment style: 'F' for Form Data, 'I' for Incremental</comment>
+            </column>
+        </property>
+        <property name="segmentStyleFormData" type="string">
+            <column name="SEGMENT_STYLE_FORM_DATA" length="1" default="'O'">
+                <comment>Segment style: 'O' for Data Only, 'H' for Maintain Maximum, 'L' for Maintain Minimum</comment>
+            </column>
+        </property>
+        <property name="segmentStyleIncremental" type="string">
+            <column name="SEGMENT_STYLE_INCREMENTAL" length="1" default="'H'">
+                <comment>Segment style: 'H' for Hours, 'U' for Use</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
