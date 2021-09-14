@@ -420,7 +420,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
-        this.measurementReqDisable = false;
+        this.measurementReqDisable = true;
         this.measurementShowDisable = false;
         this.critRecord = this.specificcalibrationdomain.modifiedCritRecord ? angular.copy( this.specificcalibrationdomain.modifiedCritRecord ) : angular.copy( this.specificcalibrationdomain.selectedListRow );
         if ( this.critRecord ) {
@@ -447,6 +447,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.getRequiredToolsGridList(this.critRecord);
             this.toolNumberBtnDisable.add = !this.critRecord || this.critRecord.toolNumbersRequired === 'F';
             this.specificcalibrationdomain.allowCopyHeader = true;
+            this.enableDisableMeasurmentReq();
         } else {
             this.specificcalibrationdomain.deleteDisable = true;
             this.specificcalibrationdomain.allowCopyHeader = false;
@@ -489,7 +490,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     changeMeasurementReq () {
-        if ( this.critRecord.measurementReq == "T" ) {
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
@@ -497,7 +498,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 this.critRecord.units2 = null;
             }
         } else {
-            this.toleranceControlDisable = false;
+            this.toleranceControlDisable = true;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
@@ -773,6 +774,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         //this.enableDisableFrequencyFields();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
+        this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.updateHeaderInfo( this.critRecord );
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
@@ -1085,6 +1088,11 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         } else {
             this.htmlEditor.option('height', '250px');
         }
+    }
+
+    enableDisableMeasurmentReq() {
+        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.dataChanged();
     }
 }
 

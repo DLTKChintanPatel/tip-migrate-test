@@ -1,4 +1,4 @@
-// LINT_TAG 333DA1118955CADFAB9CB6046A9B7598D05EBAA68E693115D81606440299D677
+// LINT_TAG D04181E4C7407707AC42B3E4E74E5F9FE3BFF1D319A7E4CD711C7B1F46783C70
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -12,7 +12,6 @@ import { openRskSubscriptionPrompt } from './rskSubscription/rskSubscription.con
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
-//import { openRskStatusPresentationModal } from "./rskTaskPlan/rskStatusPresentationModal/rskStatusPresentationModal.controller";
 
 class RiskManagementController extends ComponentController {
     constructor ( name, dataService, riskManagementDomain, riskManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -34,6 +33,9 @@ class RiskManagementController extends ComponentController {
         this.domain.userHasEditAccess = this.userData.menuAccessMap.RSKfrmRskProcess1114.accessType == 'E';
         this.findFormLoaded = {};
         this.getRskAuxiliaryData();
+        if (this.domain.rskData && this.domain.rskData.rskType) {
+            this.getPotentialAreasOfImpactList();
+        }
         this.subscribeForRecordLockNotification();
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createRskApprovalGroup method called in this class
         this.rskTypeToRskProcessReportList = null;
@@ -513,11 +515,6 @@ class RiskManagementController extends ComponentController {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.categoryList = data.categoryList ? data.categoryList : [];
-                if (data.riskAssessmentLevelList) {
-                    this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
-                        .map(item => item.riskAssessmentLevel)
-                        .sort();
-                }
                 if (data.rskPwadmin) {
                     this.domain.rskPwadmin = data.rskPwadmin;
                 }
@@ -535,8 +532,7 @@ class RiskManagementController extends ComponentController {
             .then( data => {
                 $log.info( 'getPotentialAreasOfImpactList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.potentialAreasOfImpactList = data.data.potentialAreasOfImpactList;
                 }
@@ -1711,10 +1707,6 @@ class RiskManagementController extends ComponentController {
                 }
             } );
     }
-
-    // openPresentationModal() {
-    //     openRskStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
-    // }
 
     getRskReportTypeByBU() {
         var deferred = this.$q.defer();

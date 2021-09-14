@@ -1,4 +1,4 @@
-// LINT_TAG A3C2C3937E87186A198395146F9B502601970769C932907DA7EA6AD12D29C2C6
+// LINT_TAG 8234DAA108B24C614898C38C55FFBC4147DF9A37D4FBC9D0D62A4D488431A31A
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2508,7 +2508,6 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     fetchLabels() {
-        var self = this;
         let selectedRows = [];
         if (this.domain.currentSelectedRecord) {
             selectedRows.push(this.domain.currentSelectedRecord);
@@ -2516,9 +2515,8 @@ class GTMasterIdentificationController extends GTMasterController {
 
         if (this.userData.businessUnitObj.printCsvLblFile == "P") {
             if (selectedRows.length > 0) {
-                let form = self.constructDownloadForm(selectedRows);
-                form.submit();
-                document.body.removeChild( form );
+                this.gtLabelVersion = "v7";
+                angular.element('#gtLabelVersionSelectModal').modal('show');
             }
         } else {
             let form = this.constructDownloadCvsForm(selectedRows);
@@ -2556,13 +2554,19 @@ class GTMasterIdentificationController extends GTMasterController {
 
     prepParamsForReportCvs (rows) {
         return {
-            "toolNum": rows[0].toolNum,
-            "cvsList": rows.map( entry => {
-                return {
-                    "toolNum":      entry.toolNum,
-                    "calDueDate":   entry.calDueDate,
-                    "locationCode": entry.locationCode
+            "toolNum":   rows[0].toolNum,
+            "labelType": this.gtLabelVersion,
+            "cvsList":   rows.map( entry => {
+                let params = {
+                    "toolNum":    entry.toolNum,
+                    "calDueDate": this.dateToFrmtDate(entry.calDueDate)
                 };
+                if (this.gtLabelVersion == "v9") {
+                    params.partNumber = entry.partNumber;
+                } else {
+                    params.locationCode = entry.locationCode;
+                }
+                return params;
             } )
         };
     }
@@ -2591,6 +2595,16 @@ class GTMasterIdentificationController extends GTMasterController {
         hiddenField.setAttribute( "name", "data" );
         hiddenField.setAttribute( "value", params );
         form.appendChild( hiddenField );
+    }
+
+    gtLabelVersionSelected() {
+        let selectedRows = [];
+        if (this.domain.currentSelectedRecord) {
+            selectedRows.push(this.domain.currentSelectedRecord);
+        }
+        let form = this.constructDownloadForm(selectedRows);
+        form.submit();
+        document.body.removeChild( form );
     }
 }
 

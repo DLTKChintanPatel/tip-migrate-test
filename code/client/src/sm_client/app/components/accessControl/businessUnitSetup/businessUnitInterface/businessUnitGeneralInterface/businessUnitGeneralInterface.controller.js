@@ -1,6 +1,7 @@
-// LINT_TAG F2236B58EC9D909A68052861609CD065C2A3A3BD42C213E1949DD986851AE1DC
+// LINT_TAG FF307F9BF69C88F663239D7A8EB1893254CFA82F36CC54ED302CC76BE9AF8C32
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
+import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
 
 class businessUnitGeneralInterfaceController extends BusinessUnitSetupController {
@@ -644,6 +645,29 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             return;
         }
         queryData.timeZoneInfo = this.domain.allTimeZoneList.find(timezone => timezone.zoneId === queryData.timeZoneId);
+    }
+
+    openNotificationTemplateFindForm(profileName) {
+        this.interfaceProfileEdited = this.interfaceProfiles.find(item => {
+            if (item.profileName == profileName) {
+                return item;
+            }
+        });
+        openNotificationTemplateFindForm(this, "INTERFACE");
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.interfaceProfileEdited.notifiTemplt = template.description;
+            let params = {
+                ...this.interfaceProfileEdited
+            };
+            this.dataService.saveInterFaceProfile(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
     }
 }
 

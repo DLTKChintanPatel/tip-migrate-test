@@ -1,23 +1,17 @@
-// LINT_TAG C51319318E77C0A4B520D2855430FA7C6C8F13A0DDFB393A8F0DFC9CBECB27FC
+// LINT_TAG C864B4BD327ACD3C650EB22CD91B933202CC1067B880A0B2F3F2C34458069816
 'use strict';
 import template from './RISerialNumber.html!text';
 import controller from './RISerialNumber.controller';
 
-let RISerialNumberComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {
-			parentscope: '=',
-			saveevent: '@',
-			confirmModalYesEvent: '@',
-			confirmModalNoEvent: '@',
-			warningModalOkEvent: '@'
-		},
-		bindToController: true
-	};
+let RISerialNumberComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default RISerialNumberComponent;

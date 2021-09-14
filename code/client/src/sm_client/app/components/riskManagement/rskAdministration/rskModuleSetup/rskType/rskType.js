@@ -1,4 +1,4 @@
-// LINT_TAG 4A174AD8B25673F3D7400ACA889DCB7C490971F7CCC92A3159DD12E8D0DC2293
+// LINT_TAG 3A93BADDF54D472CB93F251C055AA893FEA7D62E637A13BB8108744CD2C247F3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,7 +18,7 @@ import uiConfig from './uiConfig/uiConfig';
 import rskTypeVoidRevisionReassignment from './rskTypeVoidRevisionReassignment/rskTypeVoidRevisionReassignment';
 import rskTypeRelations from './rskTypeRelations/rskTypeRelations';
 import rskTypeRelApprovalGroup from './rskTypeRelations/rskTypeRelApprovalGroup/rskTypeRelApprovalGroup';
-import rskTypeRelPotenialAreasOfImpact from './rskTypeRelations/rskTypeRelPotenialAreasOfImpact/rskTypeRelPotenialAreasOfImpact';
+import rskTypeRelPotentialAreasOfImpact from './rskTypeRelations/rskTypeRelPotentialAreasOfImpact/rskTypeRelPotentialAreasOfImpact';
 import rskTypeRelProcessReport from './rskTypeRelations/rskTypeRelProcessReport/rskTypeRelProcessReport';
 import rskTypeRelCaType from './rskTypeRelations/rskTypeRelCaType/rskTypeRelCaType';
 import rskTypeComments from './rskTypeComments/rskTypeComments';
@@ -36,7 +36,7 @@ let rskType = angular.module('app.rskType', [
     uiConfig.name,
     rskTypeRelations.name,
     rskTypeRelApprovalGroup.name,
-    rskTypeRelPotenialAreasOfImpact.name,
+    rskTypeRelPotentialAreasOfImpact.name,
     rskTypeRelProcessReport.name,
     rskTypeRelCaType.name,
     rskTypeComments.name,

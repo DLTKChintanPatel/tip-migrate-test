@@ -1,4 +1,4 @@
-// LINT_TAG 61136113B7C1393BF6D43F617542F61799E9EE02B7C319AFE9974B9AC0A313FF
+// LINT_TAG 2C553A1E43D6D938991EFBF94975F6AA58DC363F516C9B732CE35A67BAAE615
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -392,7 +392,7 @@ class ReassigneeFindFormController {
                 this.showReassignCommentRequired = true;
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
-        }
+            }
         }
         if (!this.userData.restrictSupplier && !this.newWhoResp) {
             $("#newAssigneeId").css("border-color", "red");
@@ -710,7 +710,7 @@ class ReassigneeFindFormController {
                         parentScope.approvalGroupFindFormGridClickOK(assigneeRowData);
                         angular.element('#findAssigneeModel').modal('hide');
                     }
-                } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == 'FME_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE") {
+                } else if (fromModuleScreen == 'DM_VOID_DOCUMENT' || fromModuleScreen == 'FME_VOID_DOCUMENT' || fromModuleScreen == "CA_TYPE" || fromModuleScreen == "CM_TYPE") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else if (fromModuleScreen == 'DM') {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);

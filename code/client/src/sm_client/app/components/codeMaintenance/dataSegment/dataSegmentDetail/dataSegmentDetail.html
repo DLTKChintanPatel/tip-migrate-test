@@ -41,7 +41,7 @@
                     <input type="text" class="form-control" ng-model="vm.segmentRecord.radioGroupOptions" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'dropdown'">
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span> <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROPDOWN_OPTION_LIMIT}}">({{vm.vari[0].DROPDOWN_OPTION_LIMIT}})</label>
                     <input type="text" class="form-control" ng-model="vm.segmentRecord.dropDownOptions" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" name="none" autocomplete="off">
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id != 'timeControlled'">
@@ -79,75 +79,79 @@
                     <div class="row">
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToAM"
-                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAM"
                             ng-focus="vm.helpModalListener('AM', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:2')" ></div>
                             <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}" >AM</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToCA"
-                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCA"
                             ng-focus="vm.helpModalListener('CA', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:3')" ></div>
                             <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" >CA</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToCH"
-                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly ||  vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly ||  vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCH"
                             ng-focus="vm.helpModalListener('CH', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:4')" ></div>
                             <label ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}" >CH</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToDM"
-                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToDM"
                             ng-focus="vm.helpModalListener('DM', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:5')" ></div>
                             <label ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}" >DM</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToGT"
-                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToGT"
                             ng-focus="vm.helpModalListener('GT', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:6')" ></div>
                             <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}" >GT</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToIP"
-                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToIP"
                             ng-focus="vm.helpModalListener('IP', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:7')" ></div>
                             <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}">IP</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToNC"
-                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToNC"
                             ng-focus="vm.helpModalListener('NC', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:8')" ></div>
                             <label ng-attr-title="{{vm.vari[0].NC}}" >NC</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToRI"
-                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}"
                             ng-change="vm.dataModified(); vm.updatePreviewEvent; vm.onRICheckBoxSelect()" ng-model="vm.segmentRecord.appliesToRI"
                             ng-focus="vm.helpModalListener('RI', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:9')" ></div>
                             <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}" >RI</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToSR" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToSR" ng-focus="vm.helpModalListener('SR', 'Applies_to')"></div>
+                            <div id="appliesToSR" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToSR" ng-focus="vm.helpModalListener('SR', 'Applies_to')"></div>
                             <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING}}">{{vm.vari[0].SR_MODULE}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToAPQ" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAPQ" ng-focus="vm.helpModalListener('APQ', 'Applies_to')"></div>
+                            <div id="appliesToAPQ" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAPQ" ng-focus="vm.helpModalListener('APQ', 'Applies_to')"></div>
                             <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APQ_MODULE}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToRSK" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRSK" ng-focus="vm.helpModalListener('RSK', 'Applies_to')"></div>
+                            <div id="appliesToRSK" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRSK" ng-focus="vm.helpModalListener('RSK', 'Applies_to')"></div>
                             <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">{{vm.vari[0].RSK_MODULE}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToFME" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly' }}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToFME" ng-focus="vm.helpModalListener('FME', 'Applies_to')"></div>
+                            <div id="appliesToFME" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly' }}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToFME" ng-focus="vm.helpModalListener('FME', 'Applies_to')"></div>
                             <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">{{vm.vari[0].FME_MODULE}}</label>
+                        </div>
+                        <div class="col-sm-3 col-md-3" ng-hide="!vm.userData.licenseInfo.fleetManagement">
+                            <div id="appliesToFleetManagement" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly' }}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToFleetManagement"></div>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].FLEET_MANAGEMENT}}">{{vm.vari[0].FLEET_MANAGEMENT}}</label>
                         </div>
                     </div>
                     <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
@@ -204,12 +208,73 @@
                 </div>
             </fieldset>
         </div><br>
+        <div class="col-md-4 col-sm-4" ng-hide="!vm.userData.licenseInfo.fleetManagement || !vm.segmentRecord.appliesToFleetManagement">
+            <label class="section-font-size-header">{{vm.vari[0].SEGMENT_STYLE}}</label>
+            <div class="tipitem margin-betn-divs">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="radio" ng-model="vm.segmentRecord.segmentStyle" value="F" ng-attr-title="{{vm.vari[0].FORM_DATA}}"
+                                ng-disabled="vm.isSegmentStyleDisabled() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
+                        <label>{{vm.vari[0].FORM_DATA}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="radio" ng-model="vm.segmentRecord.segmentStyle" value="I" ng-attr-title="{{vm.vari[0].INCREMENTAL}}"
+                                ng-disabled="vm.isSegmentStyleDisabled() || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
+                        <label>{{vm.vari[0].INCREMENTAL}}</label>
+                    </div>
+                </div>
+            </div>
+            <br>
+        </div>
+        <div class="col-md-4 col-sm-4" ng-hide="!vm.userData.licenseInfo.fleetManagement || !vm.segmentRecord.appliesToFleetManagement">
+            <label class="section-font-size-header">{{vm.vari[0].FORM_DATA}}</label>
+            <div class="tipitem margin-betn-divs">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <input type="radio" ng-model="vm.segmentRecord.segmentStyleFormData" value="O" ng-attr-title="{{vm.vari[0].DATA_ONLY}}"
+                                ng-disabled="vm.segmentRecord.segmentStyle != 'F' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
+                        <label>{{vm.vari[0].DATA_ONLY}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="radio" ng-model="vm.segmentRecord.segmentStyleFormData" value="H" ng-attr-title="{{vm.vari[0].MAINTAIN_MAXIMUM}}"
+                                ng-disabled="vm.segmentRecord.segmentStyle != 'F'|| vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
+                        <label>{{vm.vari[0].MAINTAIN_MAXIMUM}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="radio" ng-model="vm.segmentRecord.segmentStyleFormData" value="L" ng-attr-title="{{vm.vari[0].MAINTAIN_MINIMUM}}"
+                                ng-disabled="vm.segmentRecord.segmentStyle != 'F'|| vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
+                        <label>{{vm.vari[0].MAINTAIN_MINIMUM}}</label>
+                    </div>
+                </div>
+            </div>
+            <br>
+        </div>
+        <div class="col-md-4 col-sm-4" ng-hide="!vm.userData.licenseInfo.fleetManagement || !vm.segmentRecord.appliesToFleetManagement">
+            <label class="section-font-size-header">{{vm.vari[0].INCREMENTAL}}</label>
+            <div class="tipitem margin-betn-divs">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <input type="radio" ng-model="vm.segmentRecord.segmentStyleIncremental" value="H" ng-attr-title="{{vm.vari[0].HOURS}}"
+                                ng-disabled="vm.segmentRecord.segmentStyle != 'I' || vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
+                        <label>{{vm.vari[0].HOURS}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="radio" ng-model="vm.segmentRecord.segmentStyleIncremental" value="U" ng-attr-title="{{vm.vari[0].USE}}"
+                                ng-disabled="vm.segmentRecord.segmentStyle != 'I'|| vm.domain.viewOnly || vm.screenIsViewOnly" ng-change="vm.dataModified();"/>
+                        <label>{{vm.vari[0].USE}}</label>
+                    </div>
+                </div>
+            </div>
+            <br>
+        </div>
         <div class="col-md-4 col-sm-4" ng-hide="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry')">
             <label class="section-font-size-header">{{ vm.vari[0].MACHINE_DATA }}</label>
             <div class="tipitem margin-betn-divs">
                 <div class="row">
                     <div class="col-sm-6">
-                        <label><input type="checkbox" ng-disabled="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry') || vm.domain.viewOnly || vm.screenIsViewOnly" ng-model="vm.segmentRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName(); vm.updatePreviewElement();"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
+                        <label><input type="checkbox" ng-disabled="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry') || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly || vm.screenIsViewOnly" ng-model="vm.segmentRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName(); vm.updatePreviewElement();"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
@@ -299,7 +364,7 @@
                         <div class="row margin-btn-rows" ng-show="vm.selectedElementType.id == 'timeLapseEvent'">
                             <div class='col-xs-12 text-right'>
                                 <button class="btn" title="New" ng-click="vm.addTimeLapseEvent()"
-                                    ng-disabled="vm.disableAddTimeLapseRow() || vm.domain.viewOnly">
+                                    ng-disabled="vm.disableAddTimeLapseRow() || vm.domain.viewOnly || vm.screenIsViewOnly">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                                 <!-- <button class="btn" title="Delete"
@@ -334,7 +399,7 @@
                                 <div ng-show="vm.selectedElementType.id == 'timeControlled'">
                                     <div class="row" style="margin-bottom: 10px;" ng-if="vm.segmentRecord.oven">
                                         <div class="col-sm-6" style="padding-left: 0px">
-                                            <input type="text" ng-model="vm.segmentRecord.ovenAutoclave" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
+                                            <input type="text" ng-model="vm.segmentRecord.ovenAutoclave" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly" class="form-control col-md-6" readonly name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>
@@ -347,28 +412,28 @@
                                                 <label>{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label>
                                                 <div class="row no-gutters has-feedback">
                                                     <div class="col-md-8">
-                                                        <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
+                                                        <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"  ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly"
                                                             width = "700px"
                                                             maxlength="60"
                                                             capitalize="true"
                                                             class="form-control"
                                                             ng-keydown="vm.keypressOnInvItemNumber($event)" name="invItemNumberMaterialAllocation" autocomplete="off">
                                                         <span
-                                                            ng-click="!vm.domain.viewOnly || vm.openInventoryItemNumberFindForm()"
+                                                            ng-click="!vm.domain.viewOnly || vm.openInventoryItemNumberFindForm()" ng-if="!vm.domain.viewOnly && !vm.screenIsViewOnly"
                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                                                             class="form-control-feedback">
                                                             <i class="fa fa-ellipsis-v">
                                                             </i>
                                                         </span>
                                                         <span
-                                                            ng-click="!vm.domain.viewOnly || vm.clearInventoryItemNumber()"
+                                                            ng-click="!vm.domain.viewOnly || vm.clearInventoryItemNumber()" ng-if="!vm.domain.viewOnly && !vm.screenIsViewOnly"
                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
                                                             class="form-control-feedback">
                                                             <i class="fa fa-eraser">
                                                             </i>
                                                         </span>
                                                         <span
-                                                            ng-click="!vm.domain.viewOnly || vm.getInvItemNumberGridDataList()"
+                                                            ng-click="!vm.domain.viewOnly || vm.getInvItemNumberGridDataList()" ng-if="!vm.domain.viewOnly && !vm.screenIsViewOnly"
                                                             style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
                                                             class="form-control-feedback">
                                                             <i class="fa fa-refresh">
@@ -378,11 +443,11 @@
 
                                                     <div class="col-md-3">
                                                         <div class="pull-right">
-                                                            <button class="btn" title="New" ng-click="vm.addNew()"><i
+                                                            <button class="btn" title="New" ng-click="vm.addNew()" ng-disabled="vm.domain.viewOnly || vm.screenIsViewOnly"><i
                                                                 class="glyphicon glyphicon-plus noMargin"></i>
                                                             </button>
                                                             <button class="btn" title="Delete" ng-click="vm.openDeleteConfirmModal()"
-                                                                    ng-disabled="vm.domain.buttonDisableState.delete || vm.domain.viewOnly"><i
+                                                                    ng-disabled="vm.domain.buttonDisableState.delete || vm.domain.viewOnly || vm.screenIsViewOnly"><i
                                                                     class="glyphicon glyphicon-minus noMargin"></i>
                                                             </button>
                                                         </div>
