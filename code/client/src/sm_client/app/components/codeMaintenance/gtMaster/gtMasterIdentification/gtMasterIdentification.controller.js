@@ -1,4 +1,4 @@
-// LINT_TAG 8234DAA108B24C614898C38C55FFBC4147DF9A37D4FBC9D0D62A4D488431A31A
+// LINT_TAG DC3AB46FA41CE06D49DC1AD8FDD33CB0485A2291D6007C722533C4FE57569054
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -41,6 +41,12 @@ class GTMasterIdentificationController extends GTMasterController {
         } else {
             this.gtType = this.domain.gtType || {};
             this.isFromGtMasterUIConfig = false;
+        }
+
+        if (window.localStorage.getItem('gtLabelVersion')) {
+            this.gtLabelVersion = window.localStorage.getItem('gtLabelVersion');
+        } else {
+            this.gtLabelVersion = "v7";
         }
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -2515,7 +2521,6 @@ class GTMasterIdentificationController extends GTMasterController {
 
         if (this.userData.businessUnitObj.printCsvLblFile == "P") {
             if (selectedRows.length > 0) {
-                this.gtLabelVersion = "v7";
                 angular.element('#gtLabelVersionSelectModal').modal('show');
             }
         } else {
@@ -2526,8 +2531,8 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     constructDownloadCvsForm (rows) {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/gt/downloadTransactionOutCSV';
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'gt/downloadTransactionOutCSV';
         var form = document.createElement( "form" );
         form.target = '_blank';
         form.method = "POST";
@@ -2537,7 +2542,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.addFieldsToDownloadCvsForm( form, rows );
 
         document.body.appendChild( form );
-        this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+        this.scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
         angular.element('#warningMess').modal('show');
 
         return form;
@@ -2561,7 +2566,7 @@ class GTMasterIdentificationController extends GTMasterController {
                     "toolNum":    entry.toolNum,
                     "calDueDate": this.dateToFrmtDate(entry.calDueDate)
                 };
-                if (this.gtLabelVersion == "v9") {
+                if (this.gtLabelVersion == "v9" && this.userData.businessUnitObj.printCsvLblFile == "P") {
                     params.partNumber = entry.partNumber;
                 } else {
                     params.locationCode = entry.locationCode;
@@ -2605,6 +2610,9 @@ class GTMasterIdentificationController extends GTMasterController {
         let form = this.constructDownloadForm(selectedRows);
         form.submit();
         document.body.removeChild( form );
+        if (this.gtLabelVersion != window.localStorage.getItem('gtLabelVersion')) {
+            window.localStorage.setItem('gtLabelVersion', this.gtLabelVersion);
+        }
     }
 }
 
