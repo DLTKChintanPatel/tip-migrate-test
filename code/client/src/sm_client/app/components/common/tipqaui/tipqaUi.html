@@ -179,15 +179,15 @@
 				<div class="row">
 					<div class="col-sm-4">
 						<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.element.ngClickEvent()" ng-attr-title="{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}">
-						<label>{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}</label>
+						<label>{{vm.lang.INTERVAL_CONTROLLED_ITEM}}</label>
 					</div>
 					<div class="col-sm-4">
 						<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-disabled="!vm.element.isAvailableForMtbfReportingEnabled || vm.element.isReadOnly" ng-true-value="'T'" ng-click="vm.element.ngClickEvent()" ng-false-value="'F'" ng-attr-title="{{vm.vari[0].AVAILABLE_FOR_MTBF_REPORTING}}">
-						<label>{{vm.vari[0].AVAILABLE_FOR_MTBF_REPORTING}}</label>
+						<label>{{vm.lang.AVAILABLE_FOR_MTBF_REPORTING}}</label>
 					</div>
 					<div class="col-sm-4">
-						<button class="btn pull-right" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.isAddEnabled || vm.domain.isReadOnly" ng-click="vm.element.addClickEvent()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-						<button class="btn pull-right" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.isDeleteEnabled || vm.domain.isReadOnly" ng-click="vm.element.deleteClickEvent()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+						<button class="btn pull-right" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.element.isDeleteEnabled || vm.element.isReadOnly" ng-click="vm.element.deleteClickEvent()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+						<button class="btn pull-right" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.element.isAddEnabled || vm.element.isReadOnly" ng-click="vm.element.addClickEvent()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
 					</div>
 				</div>
 				<div class="row">
@@ -197,6 +197,7 @@
 							gridconfig="vm.element.gridConfig"
 							results="vm.element.results"
 							disabled="vm.element.isGridDisabled"
+							gridcanedit="vm.element.isGridCanEdit"
 							stategenericname="vm.element.genericName"
 							selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.element.gridContainer]"
 							lang="vm.vari[0]"
