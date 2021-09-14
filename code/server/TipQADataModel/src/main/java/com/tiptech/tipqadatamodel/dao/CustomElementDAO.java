@@ -1,4 +1,4 @@
-// LINT_TAG 25D3C0E62B440F01A4CC1ABDB4672B5F9E102E69C8CB35BE646CCED830823FE2
+// LINT_TAG 2453940F672833C9F51007A67786503291458A39A05E4501466F05ECA9A1DB32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -706,6 +706,30 @@ public class CustomElementDAO extends BaseDAO {
         if (result == null) {
             result = new ArrayList<>();
         }
+        return result;
+    }
+
+    public List<CaCustomData> getCaCustomElementsData(long caSn, List<Long> elementIdList, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                "FROM CA_CUSTOM_DATA A\n" +
+                "LEFT JOIN CA_CUSTOM_DATA B\n" +
+                "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
+                "AND A.CASN        = B.CASN\n" );
+        sql.append( "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
+                "AND A.REVISION    < B.REVISION\n" +
+                "WHERE B.REVISION  IS NULL\n" +
+                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                "AND A.CASN = :caSn \n" +
+                "AND A.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(CaCustomData.class);
+        query.setParameter("caSn", caSn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("elementIdList", elementIdList);
+        List<CaCustomData> result = query.list();
         return result;
     }
     
@@ -1622,7 +1646,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("    AND UCR.R_STATUS = 'A' \n");
         sql.append("WHERE UE.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND UCR.MODULE_NAME = 'CA' \n");
-        sql.append("AND UCR.MODULE_REV < :typeRev\n");
+        sql.append("AND UCR.MODULE_REV <= :typeRev\n");
         sql.append("AND UCR.MODULE_FK = :typeCode\n");
         sql.append("AND UCR.REVISION = (SELECT MAX(REVISION) FROM G_UI_CUSTOM_RECORDS UCR2 \n");
         sql.append("    WHERE UCR2.MODULE_FK = UCR.MODULE_FK AND UCR2.MODULE_REV = UCR.MODULE_REV \n");

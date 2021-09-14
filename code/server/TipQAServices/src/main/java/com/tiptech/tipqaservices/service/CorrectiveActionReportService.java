@@ -1,4 +1,4 @@
-// LINT_TAG 325442ED6D14795F0BD294BC359B607E91B084DE848207B2D155FAF2D15FE7DE
+// LINT_TAG C85F29252934539532096AB75E71A59EA7501EC3B278EBD94826137990B9D2AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,8 +31,8 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -55,8 +55,6 @@ import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
-import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
@@ -69,8 +67,11 @@ import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
+import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessRepSectDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
@@ -554,8 +555,8 @@ public class CorrectiveActionReportService {
     private void mergeCustDatatoCustRec(List<UiElemRecDTO> custRec, List<CaCustomData> custData) {
         if (custRec != null && !custRec.isEmpty() && custData != null && !custData.isEmpty()) {
             for (UiElemRecDTO elem : custRec) {
-                List<CaCustomData> res = custData.stream().filter(data -> data.getScreenName().equals(
-                        elem.getScreenName()) && data.getGUiElementsFk() == elem.getgUiElementsPk()).collect(
+                List<CaCustomData> res = custData.stream().filter(data -> (data.getScreenName().equals(
+                        elem.getScreenName()) || data.getScreenName().equals( "popup") ) && data.getElementId() == elem.getgUiElementsPk()).collect(
                         Collectors.toList());
                 if (res != null && !res.isEmpty()) {
                     CustomResultsDTO cr = new CustomResultsDTO();
@@ -566,6 +567,22 @@ public class CorrectiveActionReportService {
                 }
             }
         }
+    }
+
+    public List<UiElemRecDTO> getCustomElementsWithoutDrawerElements( String screenName, String drawerView, String typeCode, long typeRev, String businessUnit, List<UiElemRecDTO> custRec) {
+
+        List<Long> excludeCustom = null;
+        LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, typeCode, typeRev, businessUnit);
+
+        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName(drawerView);
+            excludeCustom = reportService.getCustomId(excludeView);
+        }
+
+        List<Long> finalExcludeCustom = excludeCustom;
+        List<UiElemRecDTO> temp = custRec.stream().filter(item -> ((item.getScreenName().equals(screenName)) && (finalExcludeCustom.contains(item.getElementId()) == false))).collect(
+                Collectors.toList());
+        return temp;
     }
 
     private JasperPrint fillJasperReport(Session session, String compiledReportFilePath, CaReportRequestDTO request,
@@ -589,9 +606,16 @@ public class CorrectiveActionReportService {
         //List<UiElemRecDTO> custRec = customElementDAO.getCaCustomeElementsByType(session, caRecord.getCaType(),
            //     caRecord.getTypeRev(), caRecord.getBusinessUnit());
         List<UiElemRecDTO> custRec = customElementDAO.getCaCustomeElementsForAllScreens(session, caRecord.getBusinessUnit(),caType);
+        List<Long> elementIdList = new ArrayList<>();
+        for (int i = 0; i < custRec.size(); i++) {
+            elementIdList.add(custRec.get(i).getgUiElementsPk());
+        }
         // get actual data provided, if any
-        List<CaCustomData> custData = customElementDAO.getCaCustomElementsData(session, caRecord.getCasn(),
+        List<CaCustomData> custData = customElementDAO.getCaCustomElementsData( caRecord.getCasn(),elementIdList,
                 caRecord.getBusinessUnit());
+
+        //List<CaCustomData> custData = customElementDAO.getCaCustomElementsData( session,caRecord.getCasn(),
+            //  caRecord.getBusinessUnit());
 
         //CA Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
@@ -601,8 +625,9 @@ public class CorrectiveActionReportService {
         DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
 
         //CA Identification Data
-        List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "caIdentification".equals(item.getScreenName())).collect(
-                Collectors.toList());
+        //List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "caIdentification".equals(item.getScreenName())).collect(
+              //  Collectors.toList());
+        List<UiElemRecDTO> identTemp = getCustomElementsWithoutDrawerElements("caIdentification","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
         List<UiElemRecDTO> identCustRec = new ArrayList<>();
         for (UiElemRecDTO item : identTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -631,7 +656,8 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caDiscrepancyDataSource = null;
         if ("T".equals(reportType.getShowDiscrepancy())) {
             List<ProcessReportDTO> caDiscrepancyData = new ArrayList<>();
-            List<UiElemRecDTO> discTemp = custRec.stream().filter(item -> "caDiscrepancy".equals(item.getScreenName())).collect(Collectors.toList());
+            //List<UiElemRecDTO> discTemp = custRec.stream().filter(item -> "caDiscrepancy".equals(item.getScreenName())).collect(Collectors.toList());
+            List<UiElemRecDTO> discTemp = getCustomElementsWithoutDrawerElements("caDiscrepancy","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
             List<UiElemRecDTO> discrepancyCustRec = new ArrayList<>();
             for (UiElemRecDTO item : discTemp) {
                 UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -649,7 +675,8 @@ public class CorrectiveActionReportService {
 
         //CA cause/corrective action Data
         ArrayList<ProcessReportDTO> caCauseCorrectiveData = new ArrayList<>();
-        List<UiElemRecDTO> causeTemp = custRec.stream().filter(item -> "caCauseCorrectiveAction".equals(item.getScreenName())).collect(Collectors.toList());
+       // List<UiElemRecDTO> causeTemp = custRec.stream().filter(item -> "caCauseCorrectiveAction".equals(item.getScreenName())).collect(Collectors.toList());
+        List<UiElemRecDTO> causeTemp = getCustomElementsWithoutDrawerElements("caCauseCorrectiveAction","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
         List<UiElemRecDTO> causeCustRec = new ArrayList<>();
         for (UiElemRecDTO item : causeTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -670,7 +697,8 @@ public class CorrectiveActionReportService {
 
         //CA Followup data
         ArrayList<ProcessReportDTO> ncFollowupData = new ArrayList<>();
-        List<UiElemRecDTO> followTemp = custRec.stream().filter(item -> "caFollowUp".equals(item.getScreenName())).collect(Collectors.toList());
+       // List<UiElemRecDTO> followTemp = custRec.stream().filter(item -> "caFollowUp".equals(item.getScreenName())).collect(Collectors.toList());
+        List<UiElemRecDTO> followTemp = getCustomElementsWithoutDrawerElements("caFollowUp","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
         List<UiElemRecDTO> followCustRec = new ArrayList<>();
         for (UiElemRecDTO item : followTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -709,7 +737,8 @@ public class CorrectiveActionReportService {
 
         //CA Closure Data        
         ArrayList<ProcessReportDTO> caClosureData = new ArrayList<>();
-        List<UiElemRecDTO> closeTemp = custRec.stream().filter(item -> "caClosure".equals(item.getScreenName())).collect(Collectors.toList());
+       // List<UiElemRecDTO> closeTemp = custRec.stream().filter(item -> "caClosure".equals(item.getScreenName())).collect(Collectors.toList());
+        List<UiElemRecDTO> closeTemp = getCustomElementsWithoutDrawerElements("caClosure","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
         List<UiElemRecDTO> closeCustRec = new ArrayList<>();
         for (UiElemRecDTO item : closeTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
