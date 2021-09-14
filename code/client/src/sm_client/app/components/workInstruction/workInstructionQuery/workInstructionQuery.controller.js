@@ -1,4 +1,4 @@
-// LINT_TAG E97070BC03118CF291E6548FD007646B5590239555928DB2EE5AC255AFE89A63
+// LINT_TAG 40F2CEDB8826154AA595AF90A64E7E7E2882E0CF32310FAF96C29D1EE23BA2C8
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -241,8 +241,9 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
         //isFromDashBoard
         if (this.stateParam && this.stateParam.data) {
-            params.dashboardBU = this.stateParam.data.businessUnit;
+            params.dashboardBU = this.stateParam.data.params.businessUnit;
             params.isFromDashboard = true;
+            params.dashboardSelectedGroup = this.stateParam.data.params.approvalGroup ? this.stateParam.data.params.approvalGroup : "";
         }
 
         this.dataService.getWOQueryResult( params ).then( data => {

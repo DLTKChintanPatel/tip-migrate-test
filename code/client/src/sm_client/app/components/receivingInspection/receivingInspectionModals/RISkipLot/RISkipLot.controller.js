@@ -1,4 +1,4 @@
-// LINT_TAG A8475939BC137FD325CA27BEAB95EC5EEF58F272E53640560B57EFD9E190FF49
+// LINT_TAG 3A1CF03D6BFB0835D97028CEA562B2628ED63BA02A75467439B89668400ADA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -347,7 +347,7 @@ class RISkipLotController extends ReceivingInspectionController {
     }
 
     openRITraceabilityModal() {
-        openRITraceabilityModal();
+        openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
     }
 
     updateTransactList(data) {

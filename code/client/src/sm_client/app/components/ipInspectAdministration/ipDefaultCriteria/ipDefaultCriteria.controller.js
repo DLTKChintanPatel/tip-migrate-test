@@ -189,6 +189,7 @@ class IpDefaultCriteriaController extends ComponentController {
             this.skillLevelChanged();
             // this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
             this.methodChanged();
             this.loadInstructionMemoText();
@@ -528,6 +529,8 @@ class IpDefaultCriteriaController extends ComponentController {
     }
 
     enableDisableMeasurmentReq() {
+        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
@@ -782,6 +785,11 @@ class IpDefaultCriteriaController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    changeMeasurementReq () {
+        this.toleranceControlDisable = this.critRecord.measurementReq != "T" && this.critRecord.allowAttributeSpecs != "T";
+        this.dataChanged();
     }
 }
 

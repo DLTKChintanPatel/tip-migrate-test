@@ -232,6 +232,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.skillLevelChanged();
             // this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
             this.isToleranceTypeCustom = this.domain.selectedListRow.toleranceType == "C";
             this.methodChanged();
@@ -280,16 +281,20 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     enableDisableMeasurmentReq () {
+        this.measurementReqDisable = this.domain.selectedListRow.measurementType == 'A';
+        this.domain.selectedListRow.measurementReq = this.domain.selectedListRow.measurementType == 'A' ? "F" : this.domain.selectedListRow.measurementType;
         this.defaultPreloadDataCaptureInfo();
         this.setDfltMachineDataTestName();
         this.dataChanged();
     }
 
     changeMeasurementReq() {
-        if (this.domain.selectedListRow.measurementReq != "T") {
-            this.domain.selectedListRow.allowAttributeSpecs = 'F';
+        if (this.domain.selectedListRow.measurementReq != "T" && this.domain.selectedListRow.allowAttributeSpecs != "T") {
+            this.toleranceControlDisable = true;
             this.domain.selectedListRow.machineCapable = 'F';
             this.resetMachineData(this.domain.selectedListRow);
+        } else {
+            this.toleranceControlDisable = false;
         }
         this.dataChanged();
     }
@@ -794,6 +799,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.instructionMemoText = "";
         this.emptyDescriptionFields();
         this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         // this.updateHeaderInfo( this.critRecord );

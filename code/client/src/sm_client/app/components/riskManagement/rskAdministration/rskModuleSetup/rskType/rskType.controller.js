@@ -1,4 +1,4 @@
-// LINT_TAG 72C9E523AB91A4702E43BA9DA75A0B165C044D74E63BF96F4B22D063352DABA6
+// LINT_TAG EAF4BE760A8B286C7B6316721C5A2FE2C41A5D7A25164716DEAEAFB3C042C337
 'use strict';
 
 import $log from 'hlog';
@@ -15,6 +15,7 @@ class RskTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
+        this.timeout = $timeout;
         this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {
@@ -502,13 +503,13 @@ class RskTypeController extends ComponentController {
             "riskEvalPossible":            null,
             "riskEvalProbable":            null,
             "specifiedRatio":              0,
-            "reqAllLinkedCaCls":           'F',
+            "reqAllLinkedCaCls":           false,
             "alwTaskPlanCompleteWoCa":     'N',
             "reqClsCaForTaskPlanComp":     'N',
-            "transferTextForCa":           'T',
-            "useRskTypeToCaTypeRel":       'F',
+            "transferTextForCa":           true,
+            "useRskTypeToCaTypeRel":       false,
             "limitTaskPlanComplete":       'N',
-            "usingCaTrace":                'F'
+            "usingCaTrace":                false
         };
     }
 

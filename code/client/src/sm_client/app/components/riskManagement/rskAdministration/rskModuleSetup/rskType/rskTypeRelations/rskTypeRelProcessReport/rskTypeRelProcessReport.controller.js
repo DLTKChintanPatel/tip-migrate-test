@@ -1,119 +1,106 @@
-// LINT_TAG AFC9312F9E130BEE756B0C4E9A45F1A3B0821B4CBA86274BE11A35380957F5F6
+// LINT_TAG 867140F074011CA0A2DD57C3E15F93DCC48B66A83A9B1AC2DC7273B1AF8F7159
 'use strict';
+
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
-import GridController from '../../../../../../grid/grid.controller';
+import GridController from './../../../../../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
     gridDoubleClick
-} from '../../../../../../grid/grid.controller';
-
-import { openProcessCodeFindForm } from '../../../../../../common/processCodeFindForm/processCodeFindForm.controller';
+} from './../../../../../../grid/grid.controller';
 
 class RskTypeRelProcessReportController extends RskTypeController {
-    constructor(rskTypeRelProcessReportService, dataService, $state, rskTypeDomain, $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelProcessReportService", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelProcessReportService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelProcessReport", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
         this.$compile = $compile;
         this.rskTypeRelProcessReportService = rskTypeRelProcessReportService;
-        this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.gridData = [];
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.currentRelationGridResults = [];
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
-        this.selectMultipleRelation = false;
-        this.processRepeortTypes = [];
-        this.gridContainer = this.enums.RSK_TYPE_REL_PROCESS_REPORT_GRID_CONTAINER;
-        this.gridGenericName = this.enums.RSK_TYPE_REL_PROCESS_REPORT_GENERIC_NAME;
-        //this.rskTypeRelProcessReportGridContainer =
-        //this.rskTypeRelProcessReportGenericName =
-        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
-        } else {
-            this.relationIsScreenReadOnly = true;
-        }
-        this.scope.$on('RSK_TYPE_RECORD_CHANGED', function(event, arg) {
-            self.loadGridData.call(self);
+        this.isFilteredOrSorted = false;
+        this.findFormLoaded = {};
+        this.isAddingProcessReportRelation = true;
+        this.gridContainer = this.enums.RSK_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER;
+        this.rskTypeRelProcessReportListGenericName = this.enums.RSK_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME;
+        this.createMapSource();
+        this.loadProcessReportList();
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+
+        this.scope.$on('RSK_TYPE_RECORD_CHANGED', (event, arg) => {
+            this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.loadGridData();
         });
-        this.loadGridData();
     }
 
-    // loadGridData() {
-    //     this.gridConfig = this.getGridConfig();
-    //     if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
-    //         let params = {
-    //             "type":         this.domain.currentSelectedRecord.type,
-    //             "businessUnit": this.domain.currentSelectedRecord.businessUnit
-    //         };
-
-    //         this.rskTypeRelProcessReportService.getRskProcessReportList(params).then(data => {
-    //             if (data.message) {
-    //                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-    //                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             } else {
-    //                 if (data.rskTypeProcessCdRelList != null) {
-    //                     this.gridData = data.rskTypeProcessCdRelList;
-    //                 } else {
-    //                     this.gridData = [];
-    //                 }
-    //             }
-    //         });
-    // //     }
-    // }
-
-    loadGridData() {
-        if (this.processRepeortTypes.length < 1) {
+    loadProcessReportList() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.rskTypeRelProcessReportService.getRskProcessReportList(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.processRepeortTypes = data.rskProcessReportList.map(item => item.rskRptType);
-                    this.gridConfig = this.getGridConfig();
+                    if (data.rskProcessReportList != null) {
+                        this.processReportList = data.rskProcessReportList.map(item => item.rskRptType);
+                    } else {
+                        this.processReportList = [];
+                    }
+                    this.loadGridData();
                 }
             });
         } else {
-            this.gridConfig = this.getGridConfig();
+            this.processReportList = [];
+            this.loadGridData();
         }
+    }
+
+    loadGridData() {
+        this.gridConfig = this.getGridConfig();
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
                 "rskType":      this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
-
             this.rskTypeRelProcessReportService.getRskTypeRelProcessReportList(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.rskTypeReportTypeRelList  != null) {
-                        this.gridData = data.rskTypeReportTypeRelList ;
+                    if (data.rskTypeReportTypeRelList != null) {
+                        this.gridData = data.rskTypeReportTypeRelList;
                     } else {
                         this.gridData = [];
                     }
+                    this.createMapSource();
                 }
             });
         }
     }
 
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.gridData.slice(),
+            "paginate": false
+        });
+    }
+
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.rskTypeRelProcessReportService.getGridColumns(this.vari[0], this.processRepeortTypes);
+        let gridColumns = self.rskTypeRelProcessReportService.getGridColumns(this.vari[0], this.processReportList);
+        gridConfig.columns = gridColumns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": true
         };
 
         gridConfig.bindingOptions = {
@@ -122,131 +109,138 @@ class RskTypeRelProcessReportController extends RskTypeController {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.gridData.length > 0) {
-                var keys = e.component.getSelectedRowKeys();
+                let filter = e.component.getCombinedFilter();
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelation;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes(0);
+                    self.selectedRelationIndex = 0;
                     self.selectedRelation = e.component.getSelectedRowsData()[0];
-                } else {
-                    e.component.selectRows(self.selectedRelation, false);
+                } else if (lastSelectedRow) {
+                    self.changeSelectedRow();
                 }
-            }
-        };
-
-        gridConfig.onCellClick = (e) => {
-            if (self.domain.relationDataEdited == false) {
-                if (e.data) {
-                    self.selectedRelation = e.data;
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.currentRelationGridResults = self.mapSource.store()._array.slice();
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.mapSource.load().done(function(items) {
+                        self.currentRelationGridResults = items;
+                        if (!self.firstLoad) {
+                            let oldSelectedRelationIndex = self.selectedRelationIndex;
+                            let oldSelectedRelation = self.selectedRelation;
+                            self.selectedRelationIndex = self.currentRelationGridResults.indexOf(self.domain.currentSelectedRecord);
+                            if (self.selectedRelationIndex < 0) {
+                                self.selectedRelationIndex = 0;
+                                self.selectedRelation = null;
+                            } else {
+                                self.selectedRelation = self.currentRelationGridResults[self.selectedRelationIndex];
+                                if (oldSelectedRelationIndex != oldCurrentRecordIndex || self.domain.currentSelectedRecord != oldSelectedRelation) {
+                                    self.changeSelectedRow();
+                                }
+                            }
+                        } else {
+                            self.firstLoad = false;
+                        }
+                    });
                 }
-            }
-            e.component.selectRows(self.selectedRelation, false);
-            if (self.relationIsScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
-                self.disableDeleteButton = true;
-                e.component.columnOption("reportSetupType", "allowEditing", false);
-            } else {
-                self.disableDeleteButton = false;
-                e.component.columnOption("reportSetupType", "allowEditing", true);
-            }
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                e.component.selectRows(self.selectedRelation, false);
             }
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            if (self.domain.relationDataEdited == false) {
+                self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
+                self.selectedRelation = self.gridData[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+            }
+            if (self.relationIsScreenReadOnly || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
+                self.disableDeleteButton = true;
+            } else {
+                self.disableDeleteButton = false;
+            }
         };
 
-        gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            if (self.domain.relationDataEdited == false) {
-                self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
+        gridConfig.onCellClick = (e) => {
+            if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("rskRptType", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("rskRptType", "allowEditing", true);
             }
-            if (self.domain.relationDataEdited == true && self.selectedRelation != e.data) {
+            if (self.domain.relationDataEdited == false) {
+                if (e.data) {
+                    self.selectedRelationIndex = self.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                }
+                self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
+            } else {
                 e.cancel = true;
             }
         };
-        gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
-            e.editorOptions.onValueChanged = function (args) {
-                if ( e.dataField == "reportSetupType" ) {
-                    e.row.data.reportSetupType = args.value;
+
+        gridConfig.onEditingStart = (e) => {
+            let index = self.gridData.indexOf(e.data);
+            if (self.domain.relationDataEdited == true && index != self.selectedRelationIndex) {
+                e.cancel = true;
+            }
+        };
+
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            $.each( columns, function ( index, col ) {
+                if (col.dataField === 'rskRptType') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": self.processReportList
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'rskRptType',
+                        "displayExpr": 'rskRptType'
+                    };
                 }
-            };
+            } );
         };
 
-        gridConfig.onRowUpdated = (row) => {
-            self.domain.relationDataEdited = true;
+        gridConfig.onEditorPreparing = (e) => {
+            if (e.parentType == 'dataRow' && e.dataField == 'rskRptType') {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.rskRptType = args.value;
+                    self.domain.relationDataEdited = true;
+                };
+            }
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.rskTypeRelProcessReportListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridContainer, self.gridGenericName, self.gridConfig, self.vari[0], false, gridConfig.columns);
+            getToolBarConfig(e, self, self.gridContainer, self.rskTypeRelProcessReportListGenericName, self.gridConfigList, self.vari[0], false);
         };
 
         return gridConfig;
     }
 
-    openGridProcessCodeFindForm(index) {
-        this.selectMultipleRelation = false;
-        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            angular.element('#processCodeQuery').modal('show');
-            openProcessCodeFindForm(this, this.selectMultipleRelation);
-        }
+    isDeleteDisabled () {
+        return this.disableDeleteButton || !this.selectedRelation || Object.keys(this.selectedRelation).length == 0;
     }
 
-    insertMultipleRelation() {
-        this.selectMultipleRelation = true;
-        angular.element('#processCodeQuery').modal('show');
-        openProcessCodeFindForm(this, this.selectMultipleRelation);
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.selectedRelation, false);
+        this.scrollToSelectedListRow(dataGrid, this.selectedRelationIndex);
     }
 
-    processCodeFindFormGridClickOK(selectedRows) {
-        angular.element('#processCodeQuery').modal('hide');
-        if (this.selectMultipleRelation) {
-            if (selectedRows && selectedRows.length > 0) {
-                let exist = selectedRows.some(item => this.gridData.some(item2 => item2.processCode == item.processCode));
-                if (exist) {
-                    let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_PROCESS_CD_REL;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let self = this;
-                    selectedRows.forEach(function(element) {
-                        if (element.processCode) {
-                            let params = {
-                                "rskTypeProcessCdRelRecord": {
-                                    "rskType":          self.domain.currentSelectedRecord.type,
-                                    "processCode":      element.processCode,
-                                    "origBusinessUnit": element.businessUnit,
-                                    "businessUnit":     self.userData.businessUnit
-                                },
-                                "isNew": true
-                            };
-
-                            self.rskTypeRelProcessReportService.updateSaveRskTypeProcessCdRelRecord(params).then(data => {
-                                if (data.message) {
-                                    let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
-                                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-                                    self.gridData.push(data.rskTypeProcessCdRelRecord);
-                                }
-                            });
-                        }
-                    });
-                }
-            }
-        } else {
-            if (selectedRows && selectedRows[0] && selectedRows[0].processCode) {
-                this.selectedRelation.processCode = selectedRows[0].processCode;
-                this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
-                this.selectedRelation.processDesc = selectedRows[0].processDesc;
-                this.domain.relationDataEdited = true;
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
             }
         }
     }
@@ -255,14 +249,16 @@ class RskTypeRelProcessReportController extends RskTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "rskType":      this.domain.currentSelectedRecord.type,
-            "businessUnit": this.userData.businessUnit
+            "rskType":         this.domain.currentSelectedRecord.type,
+            "reportSetupType": '',
+            "businessUnit":    this.userData.businessUnit
         };
         this.gridData.push(newRelation);
+        this.createMapSource();
         this.selectedRelation = newRelation;
-        let index = this.gridData.length - 1;
+        this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
-        dataGrid.selectRowsByIndexes(index);
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
     }
 
     cancelRelationChanges() {
@@ -280,66 +276,67 @@ class RskTypeRelProcessReportController extends RskTypeController {
         }
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.createMapSource();
     }
 
     saveRelationChanges() {
-        let dataGrid = getGridInstance(this.gridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData();
         let params = {
-            "rskTypeRptTypeRel": selectedRows[0],
-            "isNew":             this.isCreatingNewRelation
+            "rskTypeRptTypeRel": this.selectedRelation,
+            "businessUnit":      this.userData.businessUnit
         };
-
         if (params.rskTypeRptTypeRel.reportSetupType) {
-            if (this.gridData.map(item => {
-                return item.reportSetupType;
-            }).indexOf(this.selectedRelation.reportSetupType) == this.gridData.map(item => {
-                return item.reportSetupType;
-            }).lastIndexOf(this.selectedRelation.reportSetupType)) {
-                this.rskTypeRelProcessReportService.updateSaveRskTypeRelProcessReportRecord(params).then(data => {
-                    if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.rskTypeRelProcessReportService.updateSaveRskTypeRelProcessReportRecord(params).then(data => {
+                if (data.message) {
+                    if (data.message != 'DUPLICATE') {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        let index = this.gridData.indexOf(this.selectedRelation);
-                        if (index != -1) {
-                            this.selectedRelation = data.rskTypeProcessReportRelRecord;
-                            this.gridData[index] = this.selectedRelation;
-                        }
-                        this.isCreatingNewRelation = false;
-                        this.domain.relationDataEdited = false;
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                let dataGrid = getGridInstance(this.gridContainer);
+                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "reportSetupType"));
+                                dataGrid.editCell(this.selectedRelationIndex, 'reportSetupType');
+                            }, 100);
+                        });
                     }
-                });
-            } else {
-                let warningMessage = this.vari[0].DUPLICATE_RSK_TYPE_TO_PROCESS_REPORT_TYPE_REL;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
+                } else {
+                    let index = this.gridData.indexOf(this.selectedRelation);
+                    if (index != -1) {
+                        this.gridData[index] = data.rskTypeReportTypeRelRecord;
+                    } else {
+                        this.gridData.push(data.rskTypeReportTypeRelRecord);
+                    }
+                    this.isCreatingNewRelation = false;
+                    this.domain.relationDataEdited = false;
+                    this.createMapSource();
+                }
+            });
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_PROCESS_REPORT_TYPE;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(this.gridContainer);
+                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "reportSetupType"));
+                    dataGrid.editCell(this.selectedRelationIndex, 'reportSetupType');
+                }, 0);
+            });
         }
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteRelation();
-                }
-            });
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteRelation();
+            }
+        });
     }
 
     deleteRelation() {
         let params = {
             "rskTypeRptTypeRel": this.selectedRelation,
-            "businessUnit":      this.userData.businessUnit
+            "businessUnit":      this.selectedRelation.businessUnit
         };
-
-
         this.rskTypeRelProcessReportService.deleteRskTypeRelProcessReportType(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
@@ -364,6 +361,7 @@ class RskTypeRelProcessReportController extends RskTypeController {
                 }
             }
         }
+        this.createMapSource();
     }
 }
 

@@ -88,6 +88,17 @@
                         <div class="col-sm-1">
                             <div id="defectCodeForceFailChain" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.findForm.forceFailChain"></div>
                         </div>
+                        <div class="col-sm-offset-1 col-sm-4" ng-hide="!vm.userData.licenseInfo.fleetManagement">
+                            <div class="">
+                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}">{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1" ng-hide="!vm.userData.licenseInfo.fleetManagement">
+                            <div id="defectCodeAppliesToMtbfReporting" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.findForm.appliesToMtbfReportingDisabled'}}"  ng-model="vm.findForm.appliesToMtbfReporting"></div>
+                        </div>
+
+
+
 <!--                        <div class="col-sm-offset-1 col-sm-4">-->
 <!--                            <div class="">-->
 <!--                                <label >{{vm.vari[0].APPLIES_TO_SPR}}</label>-->
