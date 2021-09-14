@@ -3492,9 +3492,11 @@ public class NonconformanceService {
                 subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
             }
         }
-        GVendor gVendor = gVendorDAO.getGVendor(aRequest.getSupplierNumber(), businessUnits);
-        if(!isNull(gVendor)){
-            nonconformance.setSupplierName(gVendor.getVName());
+        if(!isNullorEmpty(aRequest.getSupplierNumber())) {
+            GVendor gVendor = gVendorDAO.getGVendor(aRequest.getSupplierNumber(), businessUnits);
+            if (!isNull(gVendor)) {
+                nonconformance.setSupplierName(gVendor.getVName());
+            }
         }
 
         List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnits);
