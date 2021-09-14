@@ -343,7 +343,7 @@
                                 </datalist>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">{{vm.vari[0].SERIAL_NUMBERS}}</label>
+                                <label for="serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">{{vm.vari[0].SERIAL_NUMBERS}}</label><span ng-show="vm.validations.comSn.required" class="required">*</span>
                                 <input class="form-control  input-sm" id="serialNumber" ng-model="vm.componentDetails.serialNumber"  ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'" ng-disabled="vm.inspectionViewOnly" capitalize="true">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">

@@ -1,4 +1,4 @@
-// LINT_TAG F49DEAA229C42FE9F480DB307AAD31D6D91AD5B1935FC9AC1E7DC96196616CC9
+// LINT_TAG 40A6D16BE96ADBA68BCCFB31596A05BB77CAA39ADD3374EB50C460E76D2094D0
 'use strict';
 
 class dataSegmentListService {
@@ -18,8 +18,7 @@ class dataSegmentListService {
         return levelTypes;
     }
 
-    getListGridColumns(lang, segmentTypeList) {
-        let self = this;
+    getListGridColumns(lang, segmentTypeList, self) {
         let columns = [
             {
                 "alignment": 'center',
@@ -66,6 +65,16 @@ class dataSegmentListService {
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToAM == 'T' || data.appliesToAM == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToFleetManagement',
+                "caption":            lang.APPLIES_TO_FLEET_MANAGEMENT,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToFleetManagement == 'T' || data.appliesToFleetManagement == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -180,6 +189,10 @@ class dataSegmentListService {
                 }
             }
         ];
+        if (!self.userData.licenseInfo.fleetManagement) {
+            let index = columns.findIndex(column => column.dataField == 'appliesToFleetManagement');
+            columns.splice(index, 1);
+        }
         return columns;
     }
 

@@ -235,6 +235,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.skillLevelChanged();
             //this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
             this.isToleranceTypeCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
@@ -521,12 +522,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     // }
 
     enableDisableMeasurmentReq () {
+        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
 
     changeMeasurementReq () {
-        if ( this.critRecord.measurementReq == "T" ) {
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
@@ -999,6 +1002,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );

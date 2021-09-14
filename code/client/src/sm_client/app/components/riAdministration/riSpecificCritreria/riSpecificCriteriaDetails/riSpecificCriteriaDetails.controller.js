@@ -255,6 +255,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.skillLevelChanged();
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
             this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
@@ -367,12 +368,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     enableDisableMeasurmentReq () {
+        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
 
     changeMeasurementReq () {
-        if ( this.critRecord.measurementReq == "T" ) {
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
@@ -385,7 +388,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
-                this.critRecord.allowAttributeSpecs = 'F';
                 this.critRecord.machineCapable = 'F';
                 this.resetMachineData(this.critRecord);
             }
@@ -914,6 +916,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.emptyDescriptionFields();
         this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );

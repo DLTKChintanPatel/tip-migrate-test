@@ -1,4 +1,4 @@
-// LINT_TAG 5C0728C8EE0166F7D81E167DE08413AE6965A824D14DE90CA8469BEFABDC95D1
+// LINT_TAG 31630462FD317D9337813023DF724687E564E0C59C9800735B271EB43B76EE3D
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -50,6 +50,7 @@ class DefectCodeQueryController extends DefectCodeController {
             "componentDefect":          this.domain.queryData.componentDefect ? this.domain.queryData.componentDefect == true ? "T" : "F" : null,
             "assembly":                 this.domain.queryData.assembly ? this.domain.queryData.assembly == true ? "T" : "F" : null,
             "operErrorDefect":          this.domain.queryData.operErrorDefect ? this.domain.queryData.operErrorDefect == true ? "T" : "F" : null,
+            "appliesToMtbfReporting":   this.domain.queryData.appliesToMtbfReporting ? this.domain.QueryData.appliesToMtbfReporting == true ? "T" : "F" : null
         };
         this.dataService.getDefectCodesList( params )
             .then( data => {
@@ -59,6 +60,11 @@ class DefectCodeQueryController extends DefectCodeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.gDefectCodes;
+                    this.domain.originalGridData.forEach(item => {
+                        if (item.appliesToMtbfReporting != 'T' && item.appliesToMtbfReporting != 'F') {
+                            item.appliesToMtbfReporting = 'F';
+                        }
+                    });
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};
