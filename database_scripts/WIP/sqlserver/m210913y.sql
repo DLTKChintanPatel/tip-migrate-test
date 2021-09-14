@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Selva
-       date: 07/13/2021
+    mods by: tab
+       date: 09/13/2021
    versions: 10.0.0.16
       issue: TWJ-4719
        desc: Adding menu item entry for Fleet Management Feature in SN Module
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'fleetmanagement_acmenuweb'
+select @filename = 'm210913y'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -26,32 +26,32 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    select @cnt = count(1) from ac_menu_web where menu_id = 1127;
+    select @cnt = count(1) from ac_menu_web where menu_id = 1130;
     if @cnt < 1
     BEGIN
         insert into ac_menu_web (menu_id, module_type, module_seq, parent_menu_id, menu_type, menu_item, menu_item_desc)
-        values (1127, 'SN', 116, 5, 'F', 'frmSnLogEvents', 'Log Events');
+        values (1130, 'SN', 7, 5, 'F', 'frmSnLogEvents', 'Log Events');
     End;
 
-	SELECT @CNT = COUNT(1) FROM AC_MENU_WEB WHERE MENU_ID = 1128;
+	SELECT @CNT = COUNT(1) FROM AC_MENU_WEB WHERE MENU_ID = 1131;
     IF @CNT < 1
     BEGIN
-        INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	VALUES (1128, 'SN', 117, 214, 'F', 'frmSnEvents', 'Events');
+        insert into AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+       	values (1131, 'SN', 34, 214, 'F', 'frmSnEvents', 'Events');
     End;
 
-    SELECT @CNT = COUNT(1) FROM AC_MENU_WEB WHERE MENU_ID = 1129;
+    SELECT @CNT = COUNT(1) FROM AC_MENU_WEB WHERE MENU_ID = 1132;
     IF @CNT < 1
     BEGIN
-        INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	VALUES (1129, 'SN', 118, 0, 'M', '', 'Reports');
+        insert into AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+       	values (1132, 'SN', 7, 0, 'M', '', 'Reports');
     End;
 
-    SELECT @CNT = COUNT(1) FROM AC_MENU_WEB WHERE MENU_ID = 1130;
+    SELECT @CNT = COUNT(1) FROM AC_MENU_WEB WHERE MENU_ID = 1133;
     IF @CNT < 1
     BEGIN
-        INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	VALUES (1130, 'SN', 119, 1129, 'F', 'frmMTBFReporting', 'MTBF Reporting');
+        insert into AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+       	values (1133, 'SN', 8, 1132, 'F', 'frmMTBFReporting', 'MTBF Reporting');
     End;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

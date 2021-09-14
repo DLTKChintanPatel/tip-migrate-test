@@ -1,4 +1,4 @@
-// LINT_TAG 846DDC97690BD721E2E029100CAAF2DAF5B7ED3CE64B3E7EB0816A7A36342062
+// LINT_TAG C31655FB81931AD114E86BC8D95C9ED9C70779649B5F78117929711FA97064D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -354,6 +354,11 @@ public class TipQALicenseInfo {
     @JsonIgnore
     public boolean hasSupplierSeatsLicense() {
         return (this.qaLicense.supplierseats > 0);
+    }
+
+    @JsonIgnore
+    public boolean hasFleetManagement() {
+        return (this.qaLicense.fleetManagement);
     }
     
     @JsonIgnore

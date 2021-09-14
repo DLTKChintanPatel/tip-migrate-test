@@ -1,4 +1,4 @@
-// LINT_TAG E8DBCC55266CE370A8973FF015494158419801FBDF8493E9FFF108F343442326
+// LINT_TAG 203EBF13DD962C45FE418EDF5D23C71F805223B309113C765B3E07C9DF21677C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,8 @@ public class GetItemMasterQueryResponseObject {
     private Long warnDaysPastManufacture;
     private Long lifeLimitDays;
     private String treatInventoryAsSingleItem;
+    private String intervalControlledItem;
+    private String availableForMtbfReporting;
     
      // Non db fields
      private boolean itemMakeBoolean;
@@ -146,6 +148,22 @@ public class GetItemMasterQueryResponseObject {
      private String itemTypeFullName;
      private String modelLoginId;
      private String suppressMatAllocToHost;
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
+    }
+
+    public String getAvailableForMtbfReporting() {
+        return availableForMtbfReporting;
+    }
+
+    public void setAvailableForMtbfReporting(String availableForMtbfReporting) {
+        this.availableForMtbfReporting = availableForMtbfReporting;
+    }
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -280,6 +298,8 @@ public class GetItemMasterQueryResponseObject {
         this.suppressMatAllocToHost = (String)queryResult[107];
         this.lifeLimitDays = (queryResult[108] != null) ? ((BigDecimal)queryResult[108]).longValue() : 0;
         this.treatInventoryAsSingleItem = (String)queryResult[109];
+        this.intervalControlledItem = (String)queryResult[110];
+        this.availableForMtbfReporting = (String)queryResult[111];
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
     }

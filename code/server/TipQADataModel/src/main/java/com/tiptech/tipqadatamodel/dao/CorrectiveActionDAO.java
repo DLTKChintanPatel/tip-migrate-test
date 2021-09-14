@@ -1,4 +1,4 @@
-// LINT_TAG 40FB7E79977101D332C5BC5E37CEE7126754017655D208C5F3A6E34AC3F68A68
+// LINT_TAG E3CE9F1BB289108C0275C8B068F461D8D2E38E60915932D48C67FFE400BA983
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -753,7 +753,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (CORRECT.CA_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (CORRECT.CA_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (CORRECT.CA_SUPPLIER = G_VENDOR.V_NUMBER) \n");
-            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (CORRECT.BUSINESS_UNIT, '')) \n");
+            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (:buList)) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (CORRECT.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (CORRECT.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = CORRECT.CA_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
