@@ -11098,4 +11098,9 @@ LIFE_LIMITED = Life Limited
 LIFE_LIMIT = Life Limit
 LIFE_LIMIT_WARN_AT = Life Limit Warn at
 INTERVAL_CONTROLLED_ITEM = Interval Controlled Item
-
+CM_TYPE_RELATIONS = CM Type Relations
+DUPLICATE_CM_TYPE_TO_APPR_GROUP_REL = A duplicate CM Type to Approval Group Relationship already exists. Please select a different relationship.
+CM_TYPE_APPR_GROUP_REL_NOT_FOUND = CM Type to Approval Group Relationship not found.
+DUPLICATE_CM_TYPE_TO_PROCESS_REPORT_REL = A duplicate CM Type to Process Report Relationship already exists. Please select a different relationship.
+CM_TYPE_PROCESS_REPORT_REL_NOT_FOUND = CM Type to Process Report Relationship not found.
+PLEASE_ENTER_VALID_PROCESS_REPORT = Please enter valid Process Report before continuing.
