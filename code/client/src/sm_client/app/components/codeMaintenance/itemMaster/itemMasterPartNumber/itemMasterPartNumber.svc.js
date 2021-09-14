@@ -47,7 +47,7 @@ class itemMasterPartNumberService {
                 "dataType":  'string',
                 "caption":   lang.CONTROL_TYPE,
                 "lookup":    {
-                    "dataSource":  controlTypeList,
+                    "dataSource":  this.controlTypeList,
                     "valueExpr":   "value",
                     "displayExpr": "label"
                 }
