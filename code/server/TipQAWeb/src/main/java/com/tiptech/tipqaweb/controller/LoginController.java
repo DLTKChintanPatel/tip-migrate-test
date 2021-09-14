@@ -1,4 +1,4 @@
-// LINT_TAG 1130AFA6DCFA8596226A3AE31DBD518BB33EB8D24A6901EB0A79AF6AF0347951
+// LINT_TAG DC1A7F5DCDBE7256EA6CEA5C115C0CBA7CACF717F76E8C589B723EA45CE3F492
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -275,6 +275,9 @@ public class LoginController {
             System.out.println(userLoginRequestDTO.toString());
             SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
+            return response;
+        } catch (Exception e) {
+            e.printStackTrace();
             return response;
         }
         logger.info("response: "+ response);

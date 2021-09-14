@@ -1,4 +1,4 @@
-// LINT_TAG F917F1ABBBEB8CF9BF42FB283F0A163B7848AF12AD33A13308E542315376E012
+// LINT_TAG 3CCC7E941F899874F376E67DC2DA213F266637416228BC614BCABEE5B03510C9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -44,6 +44,15 @@ public class GDefectCodes  extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
+    private String appliesToMtbfReporting;
+
+    public String getAppliesToMtbfReporting() {
+        return appliesToMtbfReporting;
+    }
+
+    public void setAppliesToMtbfReporting(String appliesToMtbfReporting) {
+        this.appliesToMtbfReporting = appliesToMtbfReporting;
+    }
 
     public GDefectCodes() {
     }

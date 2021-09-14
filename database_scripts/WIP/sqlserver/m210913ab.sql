@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Selva
-       date: 07/13/2021
+    mods by: tab
+       date: 09/13/2021
    versions: 10.0.0.16
       issue: TWJ-4719
       desc: Create new table G_ITEM_MASTER_INT_CONTROL
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'fleetmanagement_gitemmasterintcontrol'
+select @filename = 'm210913ab'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -33,21 +33,21 @@ Begin
 		CREATE TABLE G_ITEM_MASTER_INT_CONTROL (
 			G_ITEM_MASTER_INT_CONTROL_PK NUMERIC(10,0) NOT NULL,
 			PART_NUMBER NVARCHAR(50) NOT NULL,
- 			BUSINESS_UNIT NVARCHAR(3)  NOT NULL,
-			INT_CONTROL_ITEM NVARCHAR(1 CHAR),
-			FOR_MTBF_REPORTING NVARCHAR(1 CHAR),
-			USE_INT_VAL NUMERIC(10,0) NULL,
-       		USE_WARNAT_VAL NUMERIC(10,0) NULL,
-        	USE_LIFE_LIMIT_CHECK NVARCHAR(1 CHAR),
-        	USE_LIFE_LIMIT_VAL NUMERIC(10,0) NULL,
-        	USE_LIFE_LIMIT_WARN_AT_VAL NUMERIC(10,0) NULL,
-        	HR_INT_VAL NUMERIC(10,0) NULL,
-        	HR_WARNAT_VAL NUMERIC(10,0) NULL,
-        	HR_LIFE_LIMIT_CHECK NVARCHAR(1 CHAR),
-        	HR_LIFE_LIMIT_VAL NUMERIC(10,0) NULL,
-        	HR_LIFE_LIMIT_WARN_AT_VAL NUMERIC(10,0) NULL,
+ 			BUSINESS_UNIT NVARCHAR(3) NOT NULL,
+			CONTROL_TYPE NVARCHAR(5) NOT NULL,
+			INTERVAL NUMERIC(10, 0) NULL,
+			WARN_AT NUMERIC(10, 0) NULL,
+			LIFE_LIMITED NVARCHAR(1) NOT NULL,
+			LIFE_LIMIT NUMERIC(10, 0) NULL,
+			LIFE_LIMIT_WARN_AT NUMERIC(10, 0) NULL,
 			CONSTRAINT G_ITEM_MASTER_INT_CONTROL_PK PRIMARY KEY (G_ITEM_MASTER_INT_CONTROL_PK)
 		);
+	end;
+
+	set @ex = dbo.indexExists('G_ITEM_MASTER_INT_CONTROL', 'G_ITEM_MASTER_INT_CONTROL001');
+	if @ex < 1
+	begin
+		CREATE UNIQUE INDEX "G_ITEM_MASTER_INT_CONTROL001" ON "G_ITEM_MASTER_INT_CONTROL" ("PART_NUMBER", "BUSINESS_UNIT", "CONTROL_TYPE");
 	end;
 
 	-- ----------------------------------------------------------------------

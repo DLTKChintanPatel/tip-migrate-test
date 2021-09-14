@@ -1,4 +1,4 @@
-// LINT_TAG CB725DC294EE8368735E7E7BFE353AEA77CA87A565D5E6677217A612D15F316
+// LINT_TAG 1FB624171313A495D1647B5820610C7E13FE505D3B3E4104936B997ABA0A6915
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,7 @@ import java.util.Objects;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "10.0.0.15";
+    public static final String TARGET_TIPQA_VERSION = "10.0.0.15"; //NOPMD
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -482,6 +482,7 @@ public class LicenseService {
         licenseResponseDTO.setMes(licenseInfo.hasMESLicense());
         licenseResponseDTO.setFme(licenseInfo.hasFMELicense());
         licenseResponseDTO.setRsk(licenseInfo.hasRSKLicense());
+        licenseResponseDTO.setFleetManagement(licenseInfo.hasFleetManagement());
         licenseResponseDTO.setiDeltek(licenseInfo.hasIDeltekLicense());
         licenseResponseDTO.setiMSDAX(licenseInfo.hasIMSDAXLicense());
         licenseResponseDTO.setiManu(licenseInfo.hasIManuLicense());
