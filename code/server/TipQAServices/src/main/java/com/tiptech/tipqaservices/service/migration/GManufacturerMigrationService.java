@@ -137,8 +137,12 @@ public class GManufacturerMigrationService extends BaseMigrationService {
         );
         gManufacturerDAO.saveOrUpdate(manufacturer);
         GManufacturerExt ext = dto.getgManufacturerExt();
-        ext.setGManufacturerPk(manufacturer.getGManufacturerPk());
-        ext.setBusinessUnit(manufacturer.getBusinessUnit());
-        gManufacturerDAO.saveOrUpdate(ext);
+        if(ext != null) {
+            ext.setGManufacturerPk(manufacturer.getGManufacturerPk());
+            ext.setBusinessUnit(manufacturer.getBusinessUnit());
+            gManufacturerDAO.saveOrUpdate(ext);
+        } else {
+            importTracker.getMigrationLoggerService().warning("Manufacturer record (" + getKey(dto) + ") has been saved without extension record as it does not exist in imported file.");
+        }
     }
 }
