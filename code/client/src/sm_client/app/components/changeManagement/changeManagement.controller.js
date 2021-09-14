@@ -1,4 +1,4 @@
-// LINT_TAG E050D548150D5BF3E6A61D518999596489CA2D78EC6D201CA3173702AF62D907
+// LINT_TAG 885FDA6D390003CAA1677439D935EE528F4D9F3A03598F26FDAA4C0B984382DD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -15,15 +15,6 @@ import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentF
 import { openMfgPlanFindForm } from '../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 
-export const CHANAGE_MANAGEMENT_ENUMS = {
-    "screenNames": {
-        "Header":         "changemanagement",
-        "List":           "cmList",
-        "Identification": "cmIdentification",
-    },
-    "ModuleShortName":         "CM",
-    "CustomDataSegmentModule": "APQ" //TODO: need to change
-};
 class ChangeManagementController extends ComponentController {
     constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super( name, dataService, $state, $q, $scope, changeManagementDomain);
@@ -33,6 +24,7 @@ class ChangeManagementController extends ComponentController {
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.changeManagementService = changeManagementService;
+        this.notificationService = notificationService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
         this.BROADCAST_MESSAGES = {
@@ -46,7 +38,7 @@ class ChangeManagementController extends ComponentController {
         if (this.isHeaderScreen()) {
             this.getCmAuxiliaryData(this.isComingFromDifferentScreen());
         }
-        // this.subscribeForRecordLockNotification();
+        this.subscribeForRecordLockNotification();
         // this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createCmApprovalGroup method called in this class
         // this.cmTypeToCmProcessReportList = null;
         // this.cmProcessReportTypeList = null;
@@ -58,19 +50,19 @@ class ChangeManagementController extends ComponentController {
     }
 
     isHeaderScreen() {
-        return this.name == CHANAGE_MANAGEMENT_ENUMS.screenNames.Header;
+        return this.name == this.domain.CHANAGE_MANAGEMENT_ENUMS.screenNames.Header;
     }
 
     doesUserHasEditMenuAccessOnScreen() {
         return this.domain.userHasEditAccess;
     }
 
-    // drilldownAssignedTo() {
-    //     this.findFormLoaded.infoDrillDown = true;
-    //     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-    //         this.viewInfoDrilldown(this.domain.getCmRecord().cmWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    //     }, 0);
-    // }
+    drilldownAssignedTo() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.domain.getCmRecord().cmWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
 
     // drilldownRevisedBy() {
     //     this.findFormLoaded.infoDrillDown = true;
@@ -167,9 +159,6 @@ class ChangeManagementController extends ComponentController {
     getCmTypeListGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.vari[0] );
-        gridConfig.editing = {
-            "mode": 'row'
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
@@ -233,7 +222,6 @@ class ChangeManagementController extends ComponentController {
                     }, 0);
                     break;
                 case "manufacturingPlanChangeRequest":
-                    //TODO:
                     this.findFormLoaded.mfgPlanFindForm = true;
                     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                         openMfgPlanFindForm(this, {
@@ -326,9 +314,9 @@ class ChangeManagementController extends ComponentController {
         }
     }
 
-    // navigateToProcessing() {
-    //     this.$state.go('app.changemanagement.cmprocessing');
-    // }
+    navigateToProcessing() {
+        this.$state.go('app.changemanagement.cmprocessing');
+    }
 
     // navigateToApproval() {
     //     this.$state.go('app.changemanagement.cmapprovals');
@@ -342,10 +330,6 @@ class ChangeManagementController extends ComponentController {
         angular.element( '#cmTypeSelectId' ).modal( 'show' );
     }
 
-    hideCmTypeModal() {
-        angular.element( '#cmTypeSelectId' ).modal( 'hide' );
-    }
-
     setDomainFlagsForCmCreation() {
         this.domain.setIsCmCreating(true);
         this.domain.setIsCmUpdating(false);
@@ -356,42 +340,42 @@ class ChangeManagementController extends ComponentController {
         this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
     }
 
-    // deleteCmRecord() {
-    //     this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
-    //         if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
-    //             this.doDeleteRecord();
-    //         }
-    //     });
-    // }
+    deleteCmRecord() {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.doDeleteRecord();
+            }
+        });
+    }
 
-    // doDeleteRecord () {
-    //     let params = {
-    //         "cmsn":        this.domain.selectedCmListRow.cmsn,
-    //         "businessUnit": this.domain.selectedCmListRow.businessUnit ? this.domain.selectedCmListRow.businessUnit : this.userData.businessUnit,
-    //     };
-    //     this.dataService.deleteCm(params).then(result => result.data).then(data => {
-    //         if (data.message) {
-    //             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             // deal with real result list here
-    //             let index = this.domain.originalCmGridData.indexOf(this.domain.selectedCmListRow);
-    //             if (index >= 0) {
-    //                 this.domain.originalCmGridData.splice(index, 1);
-    //             }
-    //             let visibleIndex = this.domain.currentGridResults.indexOf(this.domain.selectedCmListRow);
-    //             if (visibleIndex >= 0) {
-    //                 this.domain.currentGridResults.splice(visibleIndex, 1);
-    //             }
-    //             if (this.domain.currentGridResults.length) {
-    //                 this.domain.currentCmRecordIndex--;
-    //                 this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
-    //             } else {
-    //                 this.domain.currentCmRecordIndex = 0;
-    //                 this.$state.go("app.changemanagement.cmlist");
-    //             }
-    //         }
-    //     });
-    // }
+    doDeleteRecord () {
+        let params = {
+            "cmsn":         this.domain.selectedCmListRow.cmsn,
+            "businessUnit": this.domain.selectedCmListRow.businessUnit ? this.domain.selectedCmListRow.businessUnit : this.userData.businessUnit,
+        };
+        this.dataService.deleteCm(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // deal with real result list here
+                let index = this.domain.originalCmGridData.indexOf(this.domain.selectedCmListRow);
+                if (index >= 0) {
+                    this.domain.originalCmGridData.splice(index, 1);
+                }
+                let visibleIndex = this.domain.currentGridResults.indexOf(this.domain.selectedCmListRow);
+                if (visibleIndex >= 0) {
+                    this.domain.currentGridResults.splice(visibleIndex, 1);
+                }
+                if (this.domain.currentGridResults.length) {
+                    this.domain.currentCmRecordIndex--;
+                    this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
+                } else {
+                    this.domain.currentCmRecordIndex = 0;
+                    this.$state.go("app.changemanagement.cmlist");
+                }
+            }
+        });
+    }
 
     saveChanges() {
         saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
@@ -411,6 +395,8 @@ class ChangeManagementController extends ComponentController {
             }
         });
     }
+
+    //TODO: Refactor
     navigateCmRecord(indexMove) {
         if (this.domain.currentGridResults) {
             if (indexMove == 0) {
@@ -445,7 +431,7 @@ class ChangeManagementController extends ComponentController {
         this.cleanUpForPreviousRecord();
         this.domain.selectedCmListRow = record;
         this.setOriginalCurrentCmRecord(this.domain.selectedCmListRow);
-        this.domain.currentCmRecordIndex = this.domain.currentGridResults.indexOf(record);
+        this.domain.currentCmRecordIndex = this.domain.currentGridResults.findIndex(row => row.cmsn == record.cmsn && row.businessUnit == record.businessUnit);
         this.domain.setCmData({});
 
         return this.getCmData(record).then(data => {
@@ -484,10 +470,13 @@ class ChangeManagementController extends ComponentController {
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.categoryList = data.categoryList ? data.categoryList : []; // needed in processing tab
                         if (data.cmPwadmin) {
                             this.domain.cmPwadmin = data.cmPwadmin;
                         }
+                        this.domain.categoryList = data.categoryList ? data.categoryList : [];
+                        this.domain.changeDispositionList = data.changeDispositionList ? data.changeDispositionList : [];
+                        this.domain.changeClassificationList = data.changeClassificationList ? data.changeClassificationList : [];
+                        this.domain.changePriorityList = data.changePriorityList ? data.changePriorityList : [];
                     }
                 });
         }
@@ -565,7 +554,7 @@ class ChangeManagementController extends ComponentController {
     /**Called when user click on Add Data segment from CM Type setup*/
     addDataSegment() {
         let findFormParams = {
-            "appliesTo": CHANAGE_MANAGEMENT_ENUMS.CustomDataSegmentModule
+            "appliesTo": this.domain.CHANAGE_MANAGEMENT_ENUMS.CustomDataSegmentModule
         };
         openDataSegmentFindForm(this, false, findFormParams);
     }
@@ -655,7 +644,7 @@ class ChangeManagementController extends ComponentController {
     getAttachmentSettings(isReadOnly) {
         let attachmentSetting = {
             "isViewOnly":          isReadOnly,
-            "moduleType":          CHANAGE_MANAGEMENT_ENUMS.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+            "moduleType":          this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "canInsertAttachment": isReadOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -678,7 +667,7 @@ class ChangeManagementController extends ComponentController {
             "moduleRev":    moduleRev,
             "moduleSn":     moduleSn,
             "businessUnit": this.userData.businessUnit,
-            "moduleName":   CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+            "moduleName":   this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "screenName":   this.name
         };
         this.customElementData = {};
@@ -718,7 +707,7 @@ class ChangeManagementController extends ComponentController {
         if (cmRecord && cmRecord.cmsn && elementIdList.length > 0) {
             let params = {
                 "elementIdList": elementIdList,
-                "moduleName":    CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+                "moduleName":    this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
                 "moduleSn":      cmRecord.cmsn,
                 "screenName":    this.name,
                 "businessUnit":  cmRecord.businessUnit
@@ -787,7 +776,7 @@ class ChangeManagementController extends ComponentController {
     getMemoTextByMtsn( mtsn ) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+            "moduleType":   this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
             "rStatus":      'A',
             "mtsn":         mtsn
         };
@@ -895,7 +884,7 @@ class ChangeManagementController extends ComponentController {
                 "enableDataCapture": true,
                 "moduleFk":          moduleFk,
                 "moduleRev":         moduleRev,
-                "moduleName":        CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
+                "moduleName":        this.domain.CHANAGE_MANAGEMENT_ENUMS.ModuleShortName,
                 "loginId":           this.userData.loginId,
                 "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
@@ -1008,217 +997,217 @@ class ChangeManagementController extends ComponentController {
 
     // // #Record Lock
 
-    // shouldCheckRecordLockInThisScreen() {
-    //     return this.name != 'advproductquality' && this.getCurrentRecordSn() > 0;
-    // }
+    shouldCheckRecordLockInThisScreen() {
+        return this.name != 'changemanagement' && this.getCurrentRecordSn() > 0;
+    }
 
-    // shouldSubscribeToRecordLockForCurrentRecord() {
-    //     return this.isCurrentRecordLockedByCurrentSession() || !this.isCurrentRecordLocked();
-    // }
+    shouldSubscribeToRecordLockForCurrentRecord() {
+        return this.isCurrentRecordLockedByCurrentSession() || !this.isCurrentRecordLocked();
+    }
 
-    // subscribeForRecordLockNotification() {
-    //     if (this.shouldCheckRecordLockInThisScreen()) {
-    //         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-    //         this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
-    //             .then( () => {
-    //                 if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
-    //                     this.subscribeCmRecord();
-    //                 }
-    //             });
-    //     }
-    // }
+    subscribeForRecordLockNotification() {
+        if (this.shouldCheckRecordLockInThisScreen()) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
+                .then( () => {
+                    if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
+                        this.subscribeCmRecord();
+                    }
+                });
+        }
+    }
 
-    // checkRecordLockStatus(lockSn, showInfoMessageIfLockedByOther) {
-    //     this.resetRecordLockInformation();
-    //     let params = {
-    //         "businessUnit": this.userData.businessUnit,
-    //         "loginId":      this.userData.loginId,
-    //         "lockSN":       lockSn,
-    //         "moduleCode":   "CM"
-    //     };
-    //     return this.dataService.recordLockStatus(params)
-    //         .then( result => result.data)
-    //         .then(data => {
-    //             this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
-    //         });
-    // }
+    checkRecordLockStatus(lockSn, showInfoMessageIfLockedByOther) {
+        this.resetRecordLockInformation();
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "CM"
+        };
+        return this.dataService.recordLockStatus(params)
+            .then( result => result.data)
+            .then(data => {
+                this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+            });
+    }
 
-    // handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther) {
-    //     if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-    //         this.setRecordLockedByOther(data);
-    //         if (showInfoMessageIfLockedByOther) {
-    //             this.showWarningMessage(this.getRecordLockStatusMessage());
-    //         }
-    //     } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
-    //         return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
-    //     } else {
-    //         this.resetRecordLockInformation();
-    //     }
-    // }
+    handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setRecordLockedByOther(data);
+            if (showInfoMessageIfLockedByOther) {
+                this.showWarningMessage(this.getRecordLockStatusMessage());
+            }
+        } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
+            return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
+        } else {
+            this.resetRecordLockInformation();
+        }
+    }
 
-    // handleRecordLockedByLoggedInUser(lockSn, lockedInOtherSession, recordLockStatus) {
-    //     if (lockedInOtherSession === 'T') {
-    //         return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
-    //             .then(response => {
-    //                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-    //                     return this.updateRecordLockWithNewSession("CM", lockSn);
-    //                 } else {
-    //                     this.setRecordLockedByOther(recordLockStatus);
-    //                 }
-    //             });
-    //     } else {
-    //         this.setRecordLockedInCurrentSession(lockSn, recordLockStatus);
-    //     }
-    //     return Promise.resolve();
-    // }
+    handleRecordLockedByLoggedInUser(lockSn, lockedInOtherSession, recordLockStatus) {
+        if (lockedInOtherSession === 'T') {
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        return this.updateRecordLockWithNewSession("CM", lockSn);
+                    } else {
+                        this.setRecordLockedByOther(recordLockStatus);
+                    }
+                });
+        } else {
+            this.setRecordLockedInCurrentSession(lockSn, recordLockStatus);
+        }
+        return Promise.resolve();
+    }
 
-    // onNotificationArrived(data) {
-    //     if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-    //         this.setRecordLockedByOther(data);
-    //         this.showWarningMessage(this.getRecordLockStatusMessage());
-    //     } else {
-    //         this.handleRecordLockForSameUserOnNotificationArrived(data, "CM", {
-    //             "showPromptIfLockedInOtherSession": true,
-    //             "messageDialogBoxService":          this.messageDialogBoxService,
-    //             "handleLockInSameSession":          () => {
-    //                 this.setRecordLockedInCurrentSession(data.lockSn, data);
-    //             },
-    //             "handleLockInOtherSession": () => {
-    //                 this.setRecordLockedByOther(data);
-    //             },
-    //             "onClickOkInPrompt": () => this.resetEditFlags()
-    //         });
-    //     }
-    // }
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setRecordLockedByOther(data);
+            this.showWarningMessage(this.getRecordLockStatusMessage());
+        } else {
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "CM", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.setRecordLockedInCurrentSession(data.lockSn, data);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setRecordLockedByOther(data);
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
+        }
+    }
 
-    // updateRecordLockWithNewSession(moduleCode, lockSn) {
-    //     let params = {
-    //         "businessUnit": this.userData.businessUnit,
-    //         "loginId":      this.userData.loginId,
-    //         "lockSN":       lockSn,
-    //         "moduleCode":   moduleCode
-    //     };
-    //     return this.dataService.updateRecordLockWithNewSession(params)
-    //         .then(result => result.data)
-    //         .then(data => {
-    //             if (data) {
-    //                 if (data.message) {
-    //                     this.showWarningMessage(data.message);
-    //                     this.setRecordLockedByOther(data.lockStatus);
-    //                 } else if (data.recordLock) {
-    //                     this.setRecordLockedInCurrentSession(data.recordLock.lockSn, data.lockStatus);
-    //                 } else {
-    //                     this.setRecordLockedByOther(data.lockStatus);
-    //                 }
-    //             }
-    //         });
-    // }
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+        return this.dataService.updateRecordLockWithNewSession(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data) {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                        this.setRecordLockedByOther(data.lockStatus);
+                    } else if (data.recordLock) {
+                        this.setRecordLockedInCurrentSession(data.recordLock.lockSn, data.lockStatus);
+                    } else {
+                        this.setRecordLockedByOther(data.lockStatus);
+                    }
+                }
+            });
+    }
 
     lockCm ( lockSn ) {
-        // if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
-        //     if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
-        //         cleanUpPromise = this.unlockCm(this.getRecordLockedInCurrentSession(), true);
-        //     }
-        //     let params = {
-        //         "businessUnit": this.userData.businessUnit,
-        //         "loginId":      this.userData.loginId,
-        //         "lockSN":       lockSn,
-        //         "moduleCode":   "CM",
-        //     };
+        if (lockSn && this.getRecordLockedInCurrentSession() != lockSn) { // not need to lock record which is already locked in current session
+            if (this.getRecordLockedInCurrentSession() > 0 ) { // if current session already locked some record and tries to lock anther one then will unlock the previous one
+                cleanUpPromise = this.unlockCm(this.getRecordLockedInCurrentSession(), true);
+            }
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "CM",
+            };
 
-        //     return this.dataService.lockRecord(params)
-        //         .then( result => result.data)
-        //         .then(data => {
-        //             this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
-        //         });
-        // } else {
-        //     return Promise.resolve(false);
-        // }
+            return this.dataService.lockRecord(params)
+                .then( result => result.data)
+                .then(data => {
+                    this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
+                });
+        } else {
+            return Promise.resolve(false);
+        }
     }
 
     unlockCm ( lockSn, cleanup ) {
-        // if (lockSn != 0 && lockSn == this.getRecordLockedInCurrentSession()) {
-        //     let params = {
-        //         "businessUnit": this.userData.businessUnit,
-        //         "loginId":      this.userData.loginId,
-        //         "lockSN":       lockSn,
-        //         "moduleCode":   "CM"
-        //     };
-        //     this.dataService.unLockRecord( params, cleanup );
-        //     this.resetRecordLockInformation();
-        // }
+        if (lockSn != 0 && lockSn == this.getRecordLockedInCurrentSession()) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "CM"
+            };
+            this.dataService.unLockRecord( params, cleanup );
+            this.resetRecordLockInformation();
+        }
     }
 
-    // getRecordLockedInCurrentSession() {
-    //     return this.domain.lockedSnInCurrentSession;
-    // }
+    getRecordLockedInCurrentSession() {
+        return this.domain.lockedSnInCurrentSession;
+    }
 
-    // isCurrentRecordLockedByOther() {
-    //     return this.domain.currentRecordLockedByOther;
-    // }
+    isCurrentRecordLockedByOther() {
+        return this.domain.currentRecordLockedByOther;
+    }
 
-    // isCurrentRecordLockedByCurrentSession() {
-    //     return this.getRecordLockedInCurrentSession() > 0;
-    // }
+    isCurrentRecordLockedByCurrentSession() {
+        return this.getRecordLockedInCurrentSession() > 0;
+    }
 
-    // getRecordLockStatusMessage() {
-    //     return this.domain.recordLockStatusMessage;
-    // }
+    getRecordLockStatusMessage() {
+        return this.domain.recordLockStatusMessage;
+    }
 
-    // isCurrentRecordLocked() {
-    //     return this.isCurrentRecordLockedByCurrentSession() || this.isCurrentRecordLockedByOther();
-    // }
+    isCurrentRecordLocked() {
+        return this.isCurrentRecordLockedByCurrentSession() || this.isCurrentRecordLockedByOther();
+    }
 
-    // setRecordLockedByOther(recordLockStatus) {
-    //     this.domain.lockedSnInCurrentSession = 0;
-    //     this.domain.currentRecordLockedByOther = true;
-    //     if (!this.objectIsEmpty(recordLockStatus)) {
-    //         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
-    //     }
-    //     this.makeScreenViewOnly();
-    // }
+    setRecordLockedByOther(recordLockStatus) {
+        this.domain.lockedSnInCurrentSession = 0;
+        this.domain.currentRecordLockedByOther = true;
+        if (!this.objectIsEmpty(recordLockStatus)) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
+        }
+        this.makeScreenViewOnly();
+    }
 
-    // resetRecordLockInformation() {
-    //     this.domain.lockedSnInCurrentSession = 0;
-    //     this.domain.currentRecordLockedByOther = false;
-    //     this.domain.recordLockStatusMessage = "";
-    // }
+    resetRecordLockInformation() {
+        this.domain.lockedSnInCurrentSession = 0;
+        this.domain.currentRecordLockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+    }
 
-    // setRecordLockedInCurrentSession(sn, recordLockStatus) {
-    //     this.domain.lockedSnInCurrentSession = sn;
-    //     this.domain.currentRecordLockedByOther = false;
-    //     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
-    // }
+    setRecordLockedInCurrentSession(sn, recordLockStatus) {
+        this.domain.lockedSnInCurrentSession = sn;
+        this.domain.currentRecordLockedByOther = false;
+        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(recordLockStatus);
+    }
 
-    // getSubscriptionTokenForCurrentCmRecord(cmsn) {
-    //     if (!cmsn) {
-    //         cmsn = this.getCurrentRecordSn();
-    //     }
-    //     return "CM" + cmsn + this.userData.businessUnit;
-    // }
+    getSubscriptionTokenForCurrentCmRecord(cmsn) {
+        if (!cmsn) {
+            cmsn = this.getCurrentRecordSn();
+        }
+        return "CM" + cmsn + this.userData.businessUnit;
+    }
 
-    // getCurrentRecordSn() {
-    //     return lodash.get(this, "domain.selectedCmListRow.cmsn", 0);
-    // }
+    getCurrentRecordSn() {
+        return lodash.get(this, "domain.selectedCmListRow.cmsn", 0);
+    }
 
     isScreenReadOnly() {
         return !this.doesUserHasEditMenuAccessOnScreen() || this.objectIsEmpty(this.domain.cmData) || this.domain.isCmRecordViewOnly();
     }
 
     unsubscribeCmRecord() {
-        // if (this.notificationService) {
-        //     this.domain.subscribedRecords.forEach(cmsn => {
-        //         this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentCmRecord(cmsn), this);
-        //     });
-        // }
+        if (this.notificationService) {
+            this.domain.subscribedRecords.forEach(cmsn => {
+                this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentCmRecord(cmsn), this);
+            });
+        }
     }
 
     subscribeCmRecord() {
-        // if (this.notificationService) {
-        //     this.unsubscribeCmRecord(); // to make sure only one subscription at a time
-        //     this.notificationService.subscribe(this.getSubscriptionTokenForCurrentCmRecord(), this);
-        //     this.subscribedRecords.push(this.getCurrentRecordSn());
-        // }
+        if (this.notificationService) {
+            this.unsubscribeCmRecord(); // to make sure only one subscription at a time
+            this.notificationService.subscribe(this.getSubscriptionTokenForCurrentCmRecord(), this);
+            this.domain.subscribedRecords.push(this.getCurrentRecordSn());
+        }
     }
 
     isGoingToIdentificationToCreate() {
@@ -1235,7 +1224,7 @@ class ChangeManagementController extends ComponentController {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
-                        if (this.name != CHANAGE_MANAGEMENT_ENUMS.screenNames.Header) {
+                        if (this.name != this.domain.CHANAGE_MANAGEMENT_ENUMS.screenNames.Header) {
                             this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                         }
                         break;
@@ -1448,15 +1437,21 @@ class ChangeManagementController extends ComponentController {
 
     getAllValidationRequiredFieldWithDisplayLabel() {
         return {
-            'cmSummary':      'CM_SUMMARY',
-            'cmPo':           'PO_NUMBER',
-            'cmSupplier':     'SUPPLIER',
-            'siteCode':       'SITE_CODE',
-            'cmPn':           'PART_NUMBER',
-            'cmProgramcode':  'PROGRAM_CODE',
-            'cmProject':      'PROJECT',
-            'cmContract':     'CONTRACT',
-            'customerNumber': 'CUSTOMER',
+            'cmSummary':            'CM_SUMMARY',
+            'cmPo':                 'PO_NUMBER',
+            'cmSupplier':           'SUPPLIER',
+            'siteCode':             'SITE_CODE',
+            'cmPn':                 'PART_NUMBER',
+            'cmProgramcode':        'PROGRAM_CODE',
+            'cmProject':            'PROJECT',
+            'cmContract':           'CONTRACT',
+            'customerNumber':       'CUSTOMER',
+            'owner':                'OWNER',
+            'dueDate':              'DATE_DUE',
+            'category':             'CATEGORY_CODE',
+            'changeClassification': 'CHANGE_CLASSIFICATION',
+            'changeDisposition':    'CHANGE_DISPOSITION',
+            'changePriority':       'CHANGE_PRIORITY',
         };
     }
 

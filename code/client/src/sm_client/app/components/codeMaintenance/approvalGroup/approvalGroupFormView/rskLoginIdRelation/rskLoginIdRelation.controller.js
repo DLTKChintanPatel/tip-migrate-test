@@ -1,61 +1,87 @@
-// LINT_TAG 646FF99CE6C05A02657F1182D1BF7C38D7B140FAFB752644DC3205F15AF47C22
+// LINT_TAG 214487E0B91E8A0C4956BF78AF776424F58FE80ED28552EB4317280EF5A0E0E3
 'use strict';
-
 import $log from 'hlog';
-import ApprovalGroupController from '../../approvalGroup.controller';
-import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../grid/grid.controller';
+import ApprovalGroupController from './../../approvalGroup.controller';
+import GridController from './../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from './../../../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class RskLoginIdRelationController extends ApprovalGroupController {
-    constructor(rskLoginIdRelationService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
-        super('rskLoginIdRelation', dataService, approvalgroupdomain, rskLoginIdRelationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskLoginIdRelationService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        // super(rskLoginIdRelationService, dataService, $state, approvalgroupdomain, $stateParams, $q, $scope, $location, $timeout, approvalgroupservice);
+        super('rskLoginIdRelation', dataService, approvalgroupdomain, rskLoginIdRelationService, $state, $stateParams, $q, $scope, $timeout, $location);
+
+        this.dataService = dataService;
+        this.scope = $scope;
         this.$compile = $compile;
+        this.domain = approvalgroupdomain;
         this.rskLoginIdRelationService = rskLoginIdRelationService;
+        this.userData = this.dataService.getUser().getUserData();
         this.appliesToModule = "RSK";
         this.rskLoginIdRelationGridData = [];
+        this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
+
         if (this.domain.currentSelectedRecord) {
             this.loadRskLoginIdRelationGridData();
         }
         this.getLoginIdInfoList();
+        // this.getRskTypeList();
         this.relationDataEdited = false;
+        this.relationNewRecord = false;
         this.disableDeleteButton = false;
         this.multiSelectFindForm = false;
-        this.selectedRelationIndex = 0;
-        let self = this;
+        this.newRec = 0;
+        this.continueModel = [];
 
-        $scope.$on('RECORD_CHANGED', function(event, arg) {
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
+        var self = this;
+        $scope.$on('RECORD_CHANGED', function (event, arg) {
             if (self.domain.currentSelectedRecord) {
-                self.gridDataCopyBeforeInserting = null;
                 self.loadRskLoginIdRelationGridData();
             }
             self.relationDataEdited = false;
         });
 
-        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            console.log('save: ' + 'rskLoginIdRelation');
+            // if(self.domain.currentSelectedRecord.securityGroup) {
+            //     self.saveSecurityGroup(self.domain.currentSelectedRecord);
+            // } else {
+            //     self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_SECURITY_GROUP);
+            //     angular.element('#warningMess').modal('show');
+            // }
+        } );
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
             if (self.relationDataEdited) {
                 event.preventDefault();
-                self.messageDialogBoxService.show(self.getVariMessage("SAVE_DATA_WARNING"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#rskLoginIdRelationWarningModal').modal('show');
             }
         });
     }
 
     loadRskLoginIdRelationGridData() {
-        if (!this.gridDataCopyBeforeInserting) {
-            let params = {
-                "businessUnit":  this.userData.businessUnit,
-                "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-            };
-            this.rskLoginIdRelationService.getApprovalLoginIdRelation(params).then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
+        };
+        this.dataService.getApprovalLoginIdRelation(params)
+            .then(data => {
+                $log.info('rskLoginIdRelationGridData: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#rskLoginIdRelationWarningModal').modal('show');
                 } else {
-                    if (data.relations) {
-                        this.rskLoginIdRelationGridData = this.getLoginIdRelationByModule(data.relations, this.appliesToModule);
+                    if (data.data.relations) {
+                        this.rskLoginIdRelationGridData = this.getLoginIdRelationByModule(data.data.relations, this.appliesToModule);
                     } else {
                         this.rskLoginIdRelationGridData = [];
                     }
@@ -63,43 +89,42 @@ class RskLoginIdRelationController extends ApprovalGroupController {
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
-        } else {
-            this.rskLoginIdRelationGridData = angular.copy(this.gridDataCopyBeforeInserting);
-        }
     }
 
     initDefaultRow() {
         let params = {
-            "approvalGroup":           this.domain.currentSelectedRecord.approvalGroup,
-            "businessUnit":            this.userData.businessUnit,
-            "loginid":                 "",
-            "firstName":               "",
-            "lastName":                "",
-            "appliesToModule":         this.appliesToModule,
-            "useAsPrimary":            this.rskLoginIdRelationGridData.length > 0 ? "F" : "T",
-            "useAsEscalation":         this.rskLoginIdRelationGridData.length > 0 ? "F" : "T",
-            "appliesToApprovals":      "T",
-            "gapprGroupsToLoginRelPk": 0,
+            "approvalGroup":      this.domain.currentSelectedRecord.approvalGroup,
+            "businessUnit":       this.userData.businessUnit,
+            "loginid":            "",
+            "firstName":          "",
+            "lastName":           "",
+            "appliesToModule":    this.appliesToModule,
+            "useAsPrimary":       this.rskLoginIdRelationGridData.length > 0 ? "F" : "T",
+            "useAsEscalation":    this.rskLoginIdRelationGridData.length > 0 ? "F" : "T",
+            "appliesToApprovals": "T"
         };
         return params;
     }
 
     addRelation() {
         this.relationDataEdited = true;
+        this.relationNewRecord = true;
         let params = this.initDefaultRow();
         this.rskLoginIdRelationGridData.push(params);
         this.selectedRelationIndex = this.rskLoginIdRelationGridData.length - 1;
         this.selectedRelation = this.rskLoginIdRelationGridData[this.selectedRelationIndex];
+        this.newRec = this.selectedRelationIndex;
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
     }
 
     deleteRelationWarning() {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#yesNoApprovalGroupRelWarningModal').modal('show');
+    }
+
+    modelClickYes() {
+        this.deleteRelation();
     }
 
     deleteRelation() {
@@ -109,9 +134,10 @@ class RskLoginIdRelationController extends ApprovalGroupController {
             "appliesToModule": this.appliesToModule,
             "loginid":         this.selectedRelation.loginid
         };
-        this.rskLoginIdRelationService.removeApprovalLoginIdRelation(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.dataService.removeApprovalLoginIdRelation(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#rskLoginIdRelationWarningModal').modal('show');
             } else {
                 this.rskLoginIdRelationGridData.splice(this.selectedRelationIndex, 1);
                 if (this.rskLoginIdRelationGridData.length > 0) {
@@ -119,25 +145,27 @@ class RskLoginIdRelationController extends ApprovalGroupController {
                         this.selectedRelation = this.rskLoginIdRelationGridData[this.selectedRelationIndex];
                     } else {
                         this.selectedRelationIndex--;
+                        this.newRec = this.selectedRelationIndex;
                         this.selectedRelation = this.rskLoginIdRelationGridData[this.selectedRelationIndex];
                     }
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedRelation, false);
                 }
                 this.gridDataCopyBeforeInserting = angular.copy(this.rskLoginIdRelationGridData);
+                // this.rskLoginIdRelationGridData = data.data.relations;
+                // getGridInstance(this.gridListContainer).refresh();
             }
         });
     }
 
+    //Find Form Start
     openLoginIdFindForm(index) {
-        if (index != this.selectedRelationIndex) {
+        if (this.domain.screenIsViewOnly) {
             return;
         }
         let datagrid = getGridInstance(this.gridListContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if (!this.relationDataEdited) {
-            this.gridDataCopyBeforeInserting = angular.copy(this.rskLoginIdRelationGridData);
-        }
+        this.gridDataCopyBeforeInserting = angular.copy(this.rskLoginIdRelationGridData);
         this.oldRecord = this.gridKey;
         this.multiSelectFindForm = false;
         angular.element("#loginIdQuery").modal("show");
@@ -145,6 +173,7 @@ class RskLoginIdRelationController extends ApprovalGroupController {
     }
 
     openLoginIdFindFormToInsertMultiple() {
+        // angular.element('#locationQuery').modal('show');
         this.multiSelectFindForm = true;
         angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this, true);
@@ -152,31 +181,36 @@ class RskLoginIdRelationController extends ApprovalGroupController {
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        if (this.multiSelectFindForm) {
-            // For multiple
-            if (data && data.length > 0) {
-                let newRows = data.map(row => {
+        if ( this.multiSelectFindForm ) {
+            //For multiple
+            if ( data && data.length > 0) {
+                let newRows = [];
+                for (let i = 0; i < data.length; i++) {
                     let params = this.initDefaultRow();
-                    params.loginid = row.loginId;
-                    params.firstName = row.firstName;
-                    params.lastName = row.lastName;
-                    return params;
-                });
+                    params.loginid = data[i].loginId;
+                    params.firstName = data[i].firstName;
+                    params.lastName = data[i].lastName;
+                    newRows.push(params);
+                }
+                this.relationNewRecord = true;
                 this.saveRskLoginIdRel(newRows);
             }
+            this.multiSelectFindForm = false;
         } else {
-            // For Single
-            if (data && data[0]) {
+            //For Single
+            if ( data && data[0] ) {
                 this.gridKey.loginid = data[0].loginId;
                 this.gridKey.firstName = data[0].firstName;
                 this.gridKey.lastName = data[0].lastName;
                 this.gridKey.businessUnit = this.userData.businessUnit;
                 this.relationDataEdited = true;
+                this.relationNewRecord = true;
             }
         }
     }
 
     saveRelation() {
+        $log.info("saveRelation");
         let data = [];
         let param = angular.copy(this.selectedRelation);
         data.push(param);
@@ -188,6 +222,7 @@ class RskLoginIdRelationController extends ApprovalGroupController {
     rowCancelChanges() {
         this.loadRskLoginIdRelationGridData();
         this.relationDataEdited = false;
+        this.relationNewRecord = false;
     }
 
     drilldownLoginId(index) {
@@ -200,57 +235,64 @@ class RskLoginIdRelationController extends ApprovalGroupController {
         }
     }
 
-    viewInfoDrilldown(value, caption, type) {
-        if (!this.isNullOrEmpty(value) && type != null) {
+    viewInfoDrilldown ( value, caption, type ) {
+        //caption is the title for said drilldown
+        if ( !this.isNullOrEmpty( value ) && type != null ) {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params);
+            showInfoDrilldown( this, caption, params );
         }
     }
 
     getListGridConfigs() {
-        let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.rskLoginIdRelationService.getListGridColumns(self.vari[0], self.userData);
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = self.rskLoginIdRelationService.getListGridColumns(this.vari[0], this.userData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,
         };
-
-        let onContentReadySuper = gridConfig.onContentReady;
+        var onContentReadySuper = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             onContentReadySuper(e);
             $log.info('onContentReady', e);
-            self.rskLoginIdRelationGridDataResult = e.component.getVisibleRows().map(row => row.data);
-            let keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
                 self.selectedRelationIndex = 0;
-                self.selectedRelation = self.rskLoginIdRelationGridDataResult[self.selectedRelationIndex];
+                self.selectedRelation = self.rskLoginIdRelationGridData[self.selectedRelationIndex];
             } else {
-                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                e.component.selectRowsByIndexes(self.newRec);
             }
         };
-
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (!self.relationDataEdited) {
-                self.selectedRelation = e.selectedRowsData[0];
-                self.selectedRelationIndex = self.rskLoginIdRelationGridDataResult.indexOf(e.selectedRowsData[0]);
+            if (self.relationDataEdited == false) {
+                self.selectedRelationIndex = self.rskLoginIdRelationGridData.indexOf(e.selectedRowsData[0]);
+                self.selectedRelation = self.rskLoginIdRelationGridData[self.selectedRelationIndex];
             } else {
-                self.selectedRelationIndex = self.rskLoginIdRelationGridDataResult.indexOf(self.selectedRelation);
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
+            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+                self.disableDeleteButton = true;
+            } else {
+                self.disableDeleteButton = false;
+            }
+
+            getGridInstance( this.gridListContainer ).repaint();
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit || self.domain.screenIsViewOnly) {
+            if (e.data && e.data.businessUnit != self.userData.businessUnit || this.domain.screenIsViewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("loginid", "allowEditing", false);
             } else {
@@ -258,19 +300,20 @@ class RskLoginIdRelationController extends ApprovalGroupController {
                 e.component.columnOption("loginid", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
-                self.selectedRelationIndex = self.rskLoginIdRelationGridDataResult.indexOf(e.data);
-                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                self.newRec = self.rskLoginIdRelationGridData.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRec);
             } else {
                 e.cancel = true;
             }
+            self.selectedRelationCopy = angular.copy(self.selectedRelation);
         };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            let index = self.rskLoginIdRelationGridDataResult.indexOf(e.data);
+            var index = self.rskLoginIdRelationGridData.indexOf(e.data);
             if (!this.domain.screenIsViewOnly) {
                 if (index != self.selectedRelationIndex) {
-                    if (e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals') {
+                    if (e.column.dataField == 'useAsPrimary' || e.column.dataField == 'useAsEscalation' || e.column.dataField == 'appliesToApprovals' ) {
                         e.cancel = true;
                     }
                     if (self.relationDataEdited == true) {
@@ -282,6 +325,8 @@ class RskLoginIdRelationController extends ApprovalGroupController {
             } else {
                 e.cancel = true;
             }
+
+            // self.gridDataCopyBeforeInserting = angular.copy(self.rskLoginIdRelationGridData);
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -290,7 +335,7 @@ class RskLoginIdRelationController extends ApprovalGroupController {
             if (refreshColumnOnly) {
                 return;
             }
-            $.each(columns, function(index, col) {
+            $.each(columns, function (index, col) {
                 if (col.dataField === 'loginid') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.loginid) {
@@ -299,8 +344,7 @@ class RskLoginIdRelationController extends ApprovalGroupController {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})">
-                            </i><i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i><i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -326,7 +370,7 @@ class RskLoginIdRelationController extends ApprovalGroupController {
                                         options.data.firstName = '';
                                         options.data.lastName = '';
                                     }
-                                    self.dataModified(true);
+                                    self.dataModified(true, true);
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -341,91 +385,144 @@ class RskLoginIdRelationController extends ApprovalGroupController {
             });
         };
 
-        gridConfig.onEditorPreparing = (e) => {
-            if (e.parentType === "dataRow" && e.dataField == "useAsPrimary") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            // self.selectedRelationIndex = e.row.rowIndex;
+            // self.selectedRow = self.rskLoginIdRelationGridData[self.selectedRelationIndex];
+            // e.component.selectRowsByIndexes( this.selectedRelationIndex );
+
+            // if ( e.dataField == "loginid" ) {
+            //     e.editorElement.addClass( "lowercase" );
+            //     e.editorOptions.onValueChanged = function ( args ) {
+            //         $log.info( 'onValueChanged', args );
+            //         if ( args.value ) {
+            //             e.row.data.loginid = args.value.toLowerCase();
+            //         }
+            //         self.dataModified(true, true);
+            //     };
+            // }
+            if ( e.parentType === "dataRow" && e.dataField == "useAsPrimary" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
                     e.row.data.useAsPrimary = args.value == true ? 'T' : 'F';
-                    self.dataModified(true);
+                    self.dataModified(true, false);
                 };
             }
-            if (e.parentType === "dataRow" && e.dataField == "useAsEscalation") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
+            if ( e.parentType === "dataRow" && e.dataField == "useAsEscalation" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
                     e.row.data.useAsEscalation = args.value == true ? 'T' : 'F';
-                    self.dataModified(true);
+                    self.dataModified(true, false);
                 };
             }
-            if (e.parentType === "dataRow" && e.dataField == "appliesToApprovals") {
-                e.editorOptions.onValueChanged = function (args) {
+            if ( e.parentType === "dataRow" && e.dataField == "appliesToApprovals" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
                     e.row.data.appliesToApprovals = args.value == true ? 'T' : 'F';
-                    self.dataModified(true);
+                    self.dataModified(true, false);
                 };
             }
         };
+
         return gridConfig;
     }
 
-    dataModified(edited) {
+    dataModified(edited, newRecord) {
         this.relationDataEdited = edited;
+        this.relationNewRecord = newRecord;
     }
 
     saveRskLoginIdRel(data) {
+        this.newRec = this.selectedRelationIndex;
+
         let params = {
             "relations":       [],
-            "approvalGroup":   this.domain.currentSelectedRecord.approvalGroup,
+            "approvalGroup":   null,
             "businessUnit":    this.userData.businessUnit,
             "appliesToModule": this.appliesToModule
         };
-        this.warningMessage = null;
-        for (let i = 0; i < data.length; i++) {
+        for (var i = 0; i < data.length; i++) {
             if (data[i].loginid) {
-                let exists = this.gridDataCopyBeforeInserting.some(x => x.loginid && x.loginid == data[i].loginid && x.gapprGroupsToLoginRelPk != data[i].gapprGroupsToLoginRelPk);
+                var exists = false;
+                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                    exists = false;
+
+                    if (this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == data[i].loginid) && this.relationNewRecord) {
+                        exists = true;
+                        break;
+                    }
+                }
                 if (!exists) {
                     let rskLoginIdRel = angular.copy(data[i]);
                     params.relations.push(rskLoginIdRel);
                 } else {
-                    this.warningMessage = this.getVariMessage("DUPLICATE_LOGIN_ID_REL_EXIST");
-                    break;
+                    this.warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_REL_EXIST;
+                    angular.element('#rskLoginIdRelationWarningModal').modal('show');
+                    if (data[i].gapprGroupsToLoginRelPk == 0) {
+                        this.setParamOnError();
+                    } else {
+                        this.multiSelectFindForm = false;
+                    }
                 }
+                params.approvalGroup = this.domain.currentSelectedRecord.approvalGroup;
             } else {
-                this.warningMessage = this.getVariMessage("ENTER_VALID_LOGIN_ID");
-                break;
+                this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                angular.element('#rskLoginIdRelationWarningModal').modal('show');
+                exists = true;
+                this.setParamOnError();
             }
         }
-        if (!this.warningMessage) {
-            this.rskLoginIdRelationService.updateApprovalLoginIdRelation(params).then(data => {
-                if (data.message) {
-                    if (data.message == "LOGIN_ID_NOT_CONFIGURED") {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        this.warningMessage = this.warningMessage.replace("%1%", this.appliesToModule);
-                        data.invalidLoginIds.forEach(x => {
-                            this.warningMessage = this.warningMessage.concat("\n" + x);
-                        });
-                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (!exists) {
+            this.dataService.updateApprovalLoginIdRelation(params).then(result => {
+                if (result.data.message) {
+                    if (result.data.message == "ENTER_VALID_LOGIN_ID") {
+                        this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                        angular.element('#rskLoginIdRelationWarningModal').modal('show');
+                        if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
+                            this.loadRskLoginIdRelationGridData();
+                        }
+                    } else if (result.data.message == "LOGIN_ID_NOT_CONFIGURED") {
+                        let warningMessage = this.vari[0].LOGIN_ID_NOT_CONFIGURED;
+                        this.warningMessage = warningMessage.replace( "%1%", this.appliesToModule );
+                        for (let k = 0; k < result.data.invalidLoginIds.length; k++) {
+                            this.warningMessage = this.warningMessage.concat( "\n" + result.data.invalidLoginIds[k] );
+                        }
+                        angular.element('#rskLoginIdRelationWarningModal').modal('show');
+                        if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
+                            this.loadRskLoginIdRelationGridData();
+                        }
                     } else {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.warningMessage = result.data.message;
+                        angular.element('#rskLoginIdRelationWarningModal').modal('show');
                     }
                 } else {
-                    this.multiSelectFindForm = false;
+                    if (this.multiSelectFindForm) {
+                        this.multiSelectFindForm = false;
+                    }
                     this.relationDataEdited = false;
-                    this.rskLoginIdRelationGridData = this.getLoginIdRelationByModule(data.relations, this.appliesToModule);
+                    this.relationNewRecord = false;
+                    this.rskLoginIdRelationGridData = this.getLoginIdRelationByModule(result.data.relations, this.appliesToModule);
                     this.gridDataCopyBeforeInserting = angular.copy(this.rskLoginIdRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
-        } else {
-            if (this.multiSelectFindForm) {
-                this.relationDataEdited = false;
-                this.multiSelectFindForm = false;
-            }
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
+    setParamOnError() {
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDate(currentDate);
+        return currentDate;
+    }
+
     isDeleteButtonDisabled() {
-        let datagrid = getGridInstance(this.gridListContainer);
-        let keys = datagrid ? datagrid.getSelectedRowKeys() : [];
+        var datagrid = getGridInstance(this.gridListContainer);
+        var keys = datagrid ? datagrid.getSelectedRowKeys() : [];
         return this.objectIsEmpty(this.domain.currentSelectedRecord) ||
             this.relationDataEdited == true  ||
             this.domain.screenIsViewOnly ||
@@ -439,11 +536,12 @@ class RskLoginIdRelationController extends ApprovalGroupController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.rskLoginIdRelationService.getLoginIdList(params).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.dataService.getLoginIdList(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#rskLoginIdRelationWarningModal').modal('show');
             } else {
-                this.loginIdLookUp = data.loginIdList;
+                this.loginIdLookUp = data.data.loginIdList;
             }
         });
     }

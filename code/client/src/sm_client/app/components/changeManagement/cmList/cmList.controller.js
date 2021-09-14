@@ -1,10 +1,9 @@
-// LINT_TAG B44AAE22A61573E9BB028197B2C8AF32416FF3776B0AE8A8EBCEEDC97DEEACF0
+// LINT_TAG C791361FDD3983199A52C71AB74FD4E2E0270CB2873361E5003DEBED9EBEE09E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions, gridDoubleClick, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import ChangeManagementController from '../changeManagement.controller';
-import { CHANAGE_MANAGEMENT_ENUMS } from './../changeManagement.controller';
 
 class CmListController extends ChangeManagementController {
     constructor(cmListService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -192,7 +191,7 @@ class CmListController extends ChangeManagementController {
             if (e.selectedRowsData.length > 0) {
                 self.domain.allSelectedCmListRows = e.selectedRowsData;
                 self.domain.selectedCmListRow = e.selectedRowsData[0];
-                self.domain.currentCmRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.currentCmRecordIndex = self.domain.currentGridResults.findIndex(row => row.cmsn == e.selectedRowsData[0].cmsn && row.businessUnit == e.selectedRowsData[0].businessUnit);
             } else {
                 self.clearGridSelection();
             }

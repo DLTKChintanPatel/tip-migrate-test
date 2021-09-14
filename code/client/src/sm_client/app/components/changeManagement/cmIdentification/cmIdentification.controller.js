@@ -1,4 +1,4 @@
-// LINT_TAG E5D9E11173AD882DABE8A3924BACD57FEC93521CE82F81363172E4EDB3560F46
+// LINT_TAG 2E079B0D8BE4F16E4F84C6D141C90961C95794BD94085C3A98C50DB5BBE9E213
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -16,7 +16,6 @@ import { openProjectFindForm } from '../../common/projectFindForm/projectFindFor
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import lodash from 'lodash';
-import { CHANAGE_MANAGEMENT_ENUMS } from './../changeManagement.controller';
 
 class ChangeManagementIdentificationController extends ChangeManagementController {
     constructor(cmIdentificationService, dataService, $state, changeManagementDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, cmTypeDomain, changeManagementService, notificationService) {
@@ -415,7 +414,8 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 this.saveCustomElementsData(this.domain.getCmRecord())
                     .then(() => {
                         if (cmRecordParams.isCreating) {
-                            this.navigateToProcessing();
+                            //TODO: Need to uncomment this when processing tab is ready
+                            // this.navigateToProcessing();
                         } else {
                             this.initializeUILayout();
                         }
@@ -587,10 +587,11 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.cmRecord.cmCommodity = rec.commRefNum;
             this.cmRecord.cmModelNumber = rec.modelNumber;
             this.cmRecord.cmPartCriticality = rec.partCriticalityCode;
-            this.cmRecord.cmMslLevel = rec.cmMslLevel;
-            this.cmRecord.productGroup = rec.partGroup;
+            this.cmRecord.cmMslLevel = rec.mslLevel;
+            this.cmRecord.productGroup = rec.prodGroup;
             this.cmRecord.productSubgroup = rec.productSubgroup;
             this.cmRecord.cmDrawNum = rec.drawingNumber;
+            this.cmRecord.cmDrawRev =  ""; //Clear drawing revision when drawing number changes
             this.cmRecord.planner = rec.partPlanner;
             this.cmRecord.cmBuyer = rec.partBuyer;
         }

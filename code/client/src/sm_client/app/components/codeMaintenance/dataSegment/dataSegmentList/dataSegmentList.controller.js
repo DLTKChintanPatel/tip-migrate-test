@@ -1,4 +1,4 @@
-// LINT_TAG 4283EBF673F36CD1DAD0D14D2EB088831F6E167F1777F026B354CEC91482A0B
+// LINT_TAG EC79B4459E82FD46B8B489FEE51DBDADDE099E8BF365F55BABC19084FA6E749A
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -53,7 +53,7 @@ class DataSegmentListController extends DataSegmentController {
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.vari[0], this.segmentTypeList);
+        gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.vari[0], this.segmentTypeList, this);
         gridConfig.scrolling = {
             "mode": 'standard'
         };
