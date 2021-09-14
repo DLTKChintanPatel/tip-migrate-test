@@ -1,4 +1,4 @@
-// LINT_TAG A02FA90483C7C24AA4B02D7662EBDE1E8F13E6B76ED40BD01BFFBA18BFA7FF17
+// LINT_TAG A36971CD2E39A09E48B1DB33661D5CD23553BA22B00EE4C70E7657AE429EAADB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,11 @@ import com.tiptech.tipqaservices.dto.FmeSubscriptionSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeSubscriptionSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionListRequestDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.SubscriptionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -345,6 +350,54 @@ public class SubscriptionController {
         try {
             if (request != null && request.validate()) {
                 response = subscriptionService.deleteFmeSubscriptionRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/getRskSubscriptionList", method = RequestMethod.PUT)
+    public RskSubscriptionListResponseDTO getRskSubscriptionList(@RequestBody RskSubscriptionListRequestDTO request) {
+        RskSubscriptionListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.getRskSubscriptionList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskSubscriptionListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/updateSaveRskSubscriptionRelation", method = RequestMethod.PUT)
+    public RskSubscriptionSaveUpdateResponseDTO updateSaveRskSubscriptionRelation(@RequestBody RskSubscriptionSaveUpdateRequestDTO request) {
+        RskSubscriptionSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.updateSaveRskSubscriptionRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskSubscriptionSaveUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/deleteRskSubscriptionRelation", method = RequestMethod.PUT)
+    public BaseDTO deleteRskSubscriptionRelation(@RequestBody RskSubscriptionDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.deleteRskSubscriptionRelation(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

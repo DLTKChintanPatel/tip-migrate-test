@@ -893,6 +893,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/RskType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RskTypeHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RskTypeRptTypeRel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RskTypePotAreaOfImpact.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/FmeAging.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/FmeAppr.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/FmeApprovals.hbm.xml"/>
@@ -947,5 +948,21 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/RskCustomData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RskTypeCaTypeRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GBusinessUnitExt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmPwadmin.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmMemoText.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmMemoHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmRecord.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmRecordHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmAging.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmAppr.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmChangeDisposition.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmType.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmTypeHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmChangeClassification.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmChangePriority.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CmCustomData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterIntControl.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

@@ -1,4 +1,4 @@
-// LINT_TAG 58EE1E4EF091A24E9F7CCA172E7F410E3D6371F0E15DC8542B5134FFF66B6475
+// LINT_TAG 79374843136153525302896BB681E0CFFF51470CAF314D446AC5180E77805FC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -77,6 +78,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     private InterfaceService interfaceService;
+
+    @Autowired
+    private InterfaceAgentNotificationService interfaceAgentNotificationService;
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -354,13 +358,21 @@ public class InterfaceERPService extends BaseBackgroundService {
                 purgeInterfaceRecords(agentInfo);
                 logger.log(Level.DEBUG, "DONE PURGING INTERFACE RECORDS");
             }
+
+
+
+
             logger.log(Level.DEBUG, "ABOUT TO PROCESS AGENT. :"+agentInfo);
-            response = processSpecificAgent(agentInfo);
+            List<InterfaceAgentNotificationDTO> agentNotifications = new ArrayList<>();
+
+            response = processSpecificAgent(agentInfo, agentNotifications);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
                 logger.log(Level.DEBUG, "CALLING INTERFACE TO QA SERVICe. :"+agentInfo);
-                response = (interfaceToTipQaService.processSpecificAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
+                response = (interfaceToTipQaService.processSpecificAgent(agentInfo, agentNotifications) && ((response != null) ? response:Boolean.FALSE));
             }
+
+            interfaceAgentNotificationService.sendAgentNotifications(agentInfo, agentNotifications);
 
         } catch (Exception e) {
             logger.error("InterfaceERPService.processAgent Exception ", e);
@@ -424,7 +436,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
 
-    public Boolean processSpecificAgent(AgentInfoDTO agentInfo) throws Exception {
+    public Boolean processSpecificAgent(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
@@ -436,61 +448,63 @@ public class InterfaceERPService extends BaseBackgroundService {
             String startingLog = AgentUtil.getStartingLog(agentInfo); 
            
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, startingLog,true);
+            InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
+
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
                 case ASL_OUT:
-                    response = processAgentASL(agentInfo, logId);
+                    response = processAgentASL(interfaceAgentLogDTO);
                     break;
                 case RCEIVER_OUT:
-                    response = processAgentReceiverOut(agentInfo, logId);
+                    response = processAgentReceiverOut(interfaceAgentLogDTO);
                     break;
                 case BOM:
-                    response = processAgentBom(agentInfo, logId);
+                    response = processAgentBom(interfaceAgentLogDTO);
                     break;
                 case COMMODITY:
-                    response = processAgentCommodity(agentInfo, logId);
+                    response = processAgentCommodity(interfaceAgentLogDTO);
                     break;
                 case CONTRACT:
-                    response = processAgentProject(agentInfo, logId);
+                    response = processAgentProject(interfaceAgentLogDTO);
                     break;
                 case CUSTOMER:
-                    response = processAgentCustomer(agentInfo, logId);
+                    response = processAgentCustomer(interfaceAgentLogDTO);
                     break;
                 case ITEM_MASTER:
-                    response = processAgentItemMaster(agentInfo, logId);
+                    response = processAgentItemMaster(interfaceAgentLogDTO);
                     break;
                 case PO_LINE:
-                    response = processAgentPoLine(agentInfo, logId);
+                    response = processAgentPoLine(interfaceAgentLogDTO);
                     break;
                 case RI_ROUTINGS:
                     response = processAgentRiROutings(agentInfo, logId);
                     break;
                 case RECEIVER:
-                    response = processAgentReceiver(agentInfo, logId);
+                    response = processAgentReceiver(interfaceAgentLogDTO);
                     break;
                 case REPAIR_ORDER:
-                    response = processAgentRepairOrder(agentInfo, logId);
+                    response = processAgentRepairOrder(interfaceAgentLogDTO);
                     break;
                 case ROUTING:
-                    response = processAgentRouting(agentInfo, logId);
+                    response = processAgentRouting(interfaceAgentLogDTO);
                     break;
                 case VENDOR:
-                    response = processAgentVendor(agentInfo, logId);
+                    response = processAgentVendor(interfaceAgentLogDTO);
                     break;
                 case WORK_ORDER:
-                    response = processAgentWorkOrder(agentInfo, logId);
+                    response = processAgentWorkOrder(interfaceAgentLogDTO);
                     break;
                 case DEPARTMENT:
-                    response = processAgentDepartment(agentInfo, logId);
+                    response = processAgentDepartment(interfaceAgentLogDTO);
                     break;
 		        case OPERATION:
-                    response = processAgentOperation(agentInfo, logId);
+                    response = processAgentOperation(interfaceAgentLogDTO);
                     break;
                 case WORK_CENTER:
-                    response = processAgentWorkCenter(agentInfo, logId);
+                    response = processAgentWorkCenter(interfaceAgentLogDTO);
                     break;
                 case PERSONNEL:
-                    response = processAgentPersonnel(agentInfo, logId);
+                    response = processAgentPersonnel(interfaceAgentLogDTO);
                 case ESCALATION:
                     response = processAgentEscalation(agentInfo, logId);
                     break;
@@ -510,27 +524,27 @@ public class InterfaceERPService extends BaseBackgroundService {
                     response = processAgentPODetail(agentInfo, logId);
                     break;
                 case INVENTORY:
-                    response = processAgentInventory(agentInfo,logId);
+                    response = processAgentInventory(interfaceAgentLogDTO);
                     break;
                 case MATERIAL_TRANSACTIONS:
-                    response = processAgentMaterialTransactions(agentInfo,logId);
+                    response = processAgentMaterialTransactions(interfaceAgentLogDTO);
                     break;
                 case AUTOSAMP:
                     response = processAgentAutoSamp(agentInfo, logId);
                     break;
                 case VENDOR_APPROVAL:
-                    response = processAgentVendorApproval(agentInfo, logId);
+                    response = processAgentVendorApproval(interfaceAgentLogDTO);
                     break;
                 case SN_ASSIGN:
-                    response = processAgentSnAssign(agentInfo, logId);
+                    response = processAgentSnAssign(interfaceAgentLogDTO);
                 case MANUFACTURING:
-                    response = processAgentManufacturing(agentInfo, logId);
+                    response = processAgentManufacturing(interfaceAgentLogDTO);
                     break;
 		        case SN_ASSING_OUT:
-                    response = processAgentSnAssignOut(agentInfo, logId);
+                    response = processAgentSnAssignOut(interfaceAgentLogDTO);
                     break;
                 case PO_CLAUSE:
-                    response = processAgentPoClause(agentInfo, logId);
+                    response = processAgentPoClause(interfaceAgentLogDTO);
                     break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -565,12 +579,14 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
     }
 
-    public void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception{
+    public void logExceptionForAgent(Exception ex, String functionName, InterfaceAgentLogDTO logDTO) throws Exception {
         String stackTrace =  com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(ex);
-        agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                functionName + " Exception: " + ex.getMessage() +"\n" + stackTrace);
+        String errorMessage = functionName + " Exception: " + ex.getMessage();
+        agentLog.addAgentLogDetails(logDTO.getAgentInfo(), logDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logDTO.getLogs(), stackTrace);
+        interfaceAgentNotificationService.handleAgentNotifications(errorMessage, null, logDTO.getAgentNotifications());
         logger.error(functionName + " Exception: ", ex);
     }
+    
     public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         return interfaceProfile.getTimeZoneId();
@@ -582,39 +598,39 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
 
-    Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentBom(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentCommodity(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentCustomer(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentPoLine(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentProject(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
@@ -622,35 +638,35 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentVendor(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentDepartment(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentDepartment(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentWorkCenter(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentWorkCenter(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentPersonnel(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentPersonnel(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentReceiverOut(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentReceiverOut(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
     
@@ -678,11 +694,11 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentInventory(AgentInfoDTO agentInfoDTO, long logId) throws Exception {
+    Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
     
-    Boolean processAgentMaterialTransactions(AgentInfoDTO agentInfoDTO, long logId) throws Exception {
+    Boolean processAgentMaterialTransactions(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     } 
 
@@ -690,24 +706,24 @@ public class InterfaceERPService extends BaseBackgroundService {
         return true;
     }
 
-    Boolean processAgentVendorApproval(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentVendorApproval(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentSnAssign(AgentInfoDTO agentInfoDTO, long logId) throws Exception{
+    Boolean processAgentSnAssign(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception{
         return true;
 
     }
     
-    Boolean processAgentManufacturing(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentManufacturing(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentSnAssignOut(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentSnAssignOut(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 
-    Boolean processAgentPoClause(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
     }
 

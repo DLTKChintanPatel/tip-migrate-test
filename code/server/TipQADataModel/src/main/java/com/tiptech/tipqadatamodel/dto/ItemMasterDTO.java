@@ -1,4 +1,4 @@
-// LINT_TAG 24AAA66A2A08829267EBE712560FB194EF8E81E3A1B42116E61215A6F801578
+// LINT_TAG 6EDE2E54F4659F94F7F4C03EA7101F062391D6BFD590512FE0DDF9E484BC50FF
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -138,6 +138,8 @@ public class ItemMasterDTO {
     private Long minimumWarmupMinutes;
     private String treatInventoryAsSingleItem;
     private String dfltLocationAccept;
+    private String intervalControlledItem;
+    private String availableForMtbfReporting;
 
 
     // non-db fields
@@ -146,7 +148,23 @@ public class ItemMasterDTO {
     private boolean inspRequiredBoolean;
     private boolean riPlanningRequiredBoolean;
     private String itemTypeFullName;
-    
+
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
+    }
+
+    public String getAvailableForMtbfReporting() {
+        return availableForMtbfReporting;
+    }
+
+    public void setAvailableForMtbfReporting(String availableForMtbfReporting) {
+        this.availableForMtbfReporting = availableForMtbfReporting;
+    }
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
