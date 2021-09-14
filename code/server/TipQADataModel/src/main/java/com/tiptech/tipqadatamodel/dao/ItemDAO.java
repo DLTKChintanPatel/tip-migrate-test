@@ -1,4 +1,4 @@
-// LINT_TAG D7BC5AD0716CE2CFC39E3C3A818D5977B93B4AA2F7536FC2813950D1DFE58D1
+// LINT_TAG DA1BDAE591C2820812E081792AB24193346E75D2AD6EE4ADFC8B0BD41C513EC5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2933,7 +2933,15 @@ public class ItemDAO extends BaseDAO {
                 sql.append(" AND (UNIT_OF_MEASURE = :unitOfMeasure)\n");
             }
         }
-        
+
+        if(!isNullorEmpty(request.getIntervalControlledItem())){
+            sql.append(" AND (INTERVAL_CONTROLLED_ITEM = :intervalControlledItem) ");
+        }
+
+        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
+            sql.append(" AND (AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbfReporting) ");
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         Session session = sessionFactory.getCurrentSession();
@@ -3231,6 +3239,15 @@ public class ItemDAO extends BaseDAO {
         if (!isNullorEmpty(request.getUnitOfMeasure())) {
             query.setParameter( "unitOfMeasure",  request.getUnitOfMeasure());
         }
+
+        if(!isNullorEmpty(request.getIntervalControlledItem())){
+            query.setParameter( "intervalControlledItem", request.getIntervalControlledItem());
+        }
+
+        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
+            query.setParameter( "availableForMtbfReporting", request.getAvailableForMtbfReporting());
+        }
+
 //        query.setParameter("rStatus", request.getrStatus());
         
         List<Object[]> resultList = query.list();
