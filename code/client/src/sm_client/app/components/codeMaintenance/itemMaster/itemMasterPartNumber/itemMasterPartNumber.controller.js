@@ -1,4 +1,4 @@
-// LINT_TAG 36FEFD099BD82B6E6BA5255C2D3E74A7C41424543D3FBC0FD831779C00D960FF
+// LINT_TAG E9BB9BED1439E075D012D098ADD092063CFAD5E1351E27036DF77F2D7948E467
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -31,6 +31,14 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.$state = $state;
         this.isFromUIConfig = false;
         this.findFormLoaded = {};
+        this.intervalControlListGridContainer = this.enums.INTERVAL_CONTROL_LIST_GRID_CONTAINER;
+        this.intervalControlListGridGenericName = this.enums.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME;
+        this.intervalControlListGridData = [];
+        this.intervalControlListGridResults = [];
+        this.intervalControlFilter = null;
+        this.intervalControlSortOptions = null;
+        this.firstLoad = true;
+        this.updateIntervalControlMapSource();
 
         var self = this;
 
@@ -86,6 +94,10 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         $scope.$on('SAVE_CONFIGURATION', function () {
             self.saveConfiguration();
+        });
+
+        $scope.$on('SAVE_INTERVAL_CONTROL', (event, arg) => {
+            this.saveIntervalControl();
         });
 
         $scope.$on('SAVE_CUSTOM_ELEMENT_DATA', function (event, arg) {
@@ -155,11 +167,79 @@ class ItemMasterPartNumber extends ItemMasterController {
 
         this.isDataModified = false;
 
+        this.intervalControlListGridConfig = this.getIntervalControlListGridConfig();
         this.initUISortingOptions();
         this.getSnSetUp();
         if (!this.isFromUIConfig) {
             this.getUiConfig();
         }
+    }
+
+    updateIntervalControlMapSource () {
+        this.intervalControlMapSource = new DevExpress.data.DataSource({
+            "store":    this.intervalControlListGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    getIntervalControlListGridConfig () {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.itemMasterPartNumberService.getIntervalControlListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+            "disabled":   'vm.disabled'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            if (self.intervalControlListGridData.length > 0) {
+                if (self.firstLoad) {
+                    self.firstLoad = false;
+                    let selectedKeys = e.component.getSelectedRowKeys();
+                    if (selectedKeys.length == 0) {
+                        e.component.selectedRowsByIndexes(0);
+                    }
+                }
+                let newFilter = e.component.getCombinedFilter();
+                let newSortOptions = getAllSortOptions(e.component);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.intervalControlFilter, newFilter, self.intervalControlSortOptions, newSortOptions);
+                if (isFilterOrSortChanged) {
+                    self.intervalControlFilter = newFilter;
+                    self.intervalControlSortOptions = newSortOptions;
+                    self.intervalControlMapSource.filter(self.filter ? self.filter : null);
+                    self.intervalControlMapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.intervalControlMapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.intervalControlListGridResults = items;
+                    });
+                }
+            }
+        };
+        gridConfig.onEditingStart = (e) => {
+            if (!e.data.lifeLimited && (e.column.dataField == 'lifeLimit' || e.column.dataField == 'lifeLimitWarnAt')) {
+                e.cancel = true;
+            }
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            if (e.parentType == 'dataRow') {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    e.row.data[e.dataField] = args.value;
+                    self.dataChanged();
+                };
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.intervalControlListGridContainer, self.intervalControlListGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.intervalControlListGridContainer, self.intervalControlListGridGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return gridConfig;
     }
 
     updateUiConfigFromUiConfig () {
@@ -844,6 +924,9 @@ class ItemMasterPartNumber extends ItemMasterController {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 }
                 this.loadCustomElementsData();
+                if (!this.isFromUIConfig) {
+                    this.loadIntervalControl();
+                }
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 // this.showHideQtySection();
@@ -1038,6 +1121,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.setElementState("durationOnlyLabel", "F", "O", "F");
         this.setElementState("traceByLabel", "F", "O", "F");
         this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
+
+        this.setElementState("intervalControl", "F", "O", "F");
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -2439,6 +2524,33 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isValidationIconVisible": false,
             "helpdoc_key":             "SOFTWARE_TYPE"
         },
+        {
+            "id":                                 "intervalControl",
+            "elementType":                        "intervalControl",
+            "displayLabelID":                     "INTERVAL_CONTROL",
+            "isVisible":                          true,
+            "drawRedBorder":                      false,
+            "isReadOnly":                         false,
+            "dataSourceName":                     "itemMasterRecord",
+            "bindValue":                          "intervalControlledItem",
+            "bindValue2":                         "availableForMtbfReporting",
+            "ngClickEventName":                   "intervalControlUpdated",
+            "addClickEventName":                  "addIntervalControl",
+            "deleteClickEventName":               "deleteIntervalControl",
+            "isGridDisabled":                     true,
+            "isAvailableForMtbfReportingEnabled": false,
+            "isAddEnabled":                       false,
+            "isDeleteEnabled":                    false,
+            "gridContainer":                      this.intervalControlListGridContainer,
+            "gridConfig":                         this.intervalControlListGridConfig,
+            "results":                            this.intervalControlListGridData,
+            "genericName":                        this.intervalControlListGridGenericName,
+            "isLockIconVisible":                  false,
+            "isRequiredIconVisible":              false,
+            "isLookupIconVisible":                false,
+            "isNullIconVisible":                  false,
+            "isValidationIconVisible":            false
+        },
         ];
         // this.setDefaultWidths();
     }
@@ -3042,6 +3154,94 @@ class ItemMasterPartNumber extends ItemMasterController {
                 element.dataSource[element.bindValue] = "";
                 this.dataChanged();
             }
+        }
+    }
+
+    loadIntervalControl () {
+        let params = {
+            "businessUnit": this.itemMasterRecord.businessUnit,
+            "partNumber":   this.itemMasterRecord.partNumber
+        };
+        this.dataService.getIntervalControl(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                data.intervalControlList.forEach(intervalControl => {
+                    intervalControl.lifeLimited = intervalControl.lifeLimited == 'T';
+                });
+                this.intervalControlListGridData = data.intervalControlList;
+                this.updateIntervalControlMapSource();
+            }
+            this.updateIntervalControlEnabled();
+        });
+    }
+
+    saveIntervalControl () {
+        let intervalControlList = angular.copy(intervalControlListGridData);
+        intervalControlList.forEach(intervalControl => {
+            intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' : 'F';
+        });
+        let params = {
+            "partNumber":          this.itemMasterRecord.partNumber,
+            "businessUnit":        this.itemMasterRecord.businessUnit,
+            "intervalControlList": intervalControlList
+        };
+        this.dataService.saveUpdateIntervalControl(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    updateIntervalControlEnabled () {
+        let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+        this.lookUpUIElementById.intervalControl.isGridDisabled = this.lookUpUIElementById.intervalControl.isReadOnly || this.itemMasterPartNumberService.intervalControlledItem != 'T';
+        this.lookUpUIElementById.intervalControl.isAvailableForMtbfReportingEnabled = this.itemMasterRecord.traceBySerialNumber == 'T' && this.itemMasterPartNumberService.intervalControlledItem == 'T';
+        this.lookUpUIElementById.intervalControl.isAddEnabled = this.itemMasterRecord.traceBySerialNumber == 'T' && this.intervalControlListGridData.length < 2;
+        if (dataGrid) {
+            let data = dataGrid.getSelectedRowsData();
+            this.lookUpUIElementById.intervalControl.isDeleteEnabled = this.itemMasterRecord.traceBySerialNumber == 'T' && data && data.length > 0;
+        }
+    }
+
+    intervalControlUpdate () {
+        this.timeout(() => {
+            if (this.itemMasterRecord.intervalControlledItem == 'F') {
+                this.itemMasterRecord.availableForMtbfReporting = 'F';
+            }
+            this.updateIntervalControlEnabled();
+        }, 0);
+        this.dataChanged();
+    }
+
+    addIntervalControl () {
+        if (this.intervalControlListGridData.length < 2) {
+            let item = {
+                "controlType":     'Hours',
+                "interval":        null,
+                "warnAt":          null,
+                "lifeLimited":     false,
+                "lifeLimit":       null,
+                "lifeLimitWarnAt": null
+            };
+            let index = this.intervalControlListGridData.findIndex(item => {
+                return item.controlType == 'Hours';
+            });
+            if (index != -1) {
+                item.controlType == 'Use';
+            }
+            this.intervalControlListGridData.push(item);
+        }
+    }
+
+    deleteIntervalControl () {
+        let dataGrid = getGridInstance(this.internalControlListGridContainer);
+        let data = dataGrid.getSelectedRowsData();
+        if (data && data.length > 0) {
+            let index = this.intervalControlListGridData.indexOf(data[0]);
+            this.intervalControlListGridData.splice(index, 1);
+            dataGrid.selectRowsByIndexes(0);
+            this.dataChanged();
         }
     }
 }

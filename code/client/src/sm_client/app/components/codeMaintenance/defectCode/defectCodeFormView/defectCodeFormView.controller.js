@@ -1,4 +1,4 @@
-// LINT_TAG 42856F33BAA0A61F3ACEECC60A64BA45D839873B91E1B2CD8377212155431D7E
+// LINT_TAG E1F051AB6A63756B85329B346DDD881362690210E8E0D9F6B4941D24199990EE
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -38,6 +38,7 @@ class DefectCodeFormViewController extends DefectCodeController {
                 "componentDefect":          "F",
                 "assembly":                 "F",
                 "operErrorDefect":          "F",
+                "appliesToMtbfReporting":   "F"
             };
         }
 
@@ -76,6 +77,7 @@ class DefectCodeFormViewController extends DefectCodeController {
                 "componentDefect":          "F",
                 "assembly":                 "F",
                 "operErrorDefect":          "F",
+                "appliesToMtbfReporting":   "F"
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {

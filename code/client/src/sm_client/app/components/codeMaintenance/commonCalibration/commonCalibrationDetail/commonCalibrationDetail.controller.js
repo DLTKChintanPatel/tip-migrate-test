@@ -376,6 +376,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         let self = this;
         this.dataLoading = true;
         this.critRecord = this.commoncalibrationdomain.modifiedCritRecord ? angular.copy(this.commoncalibrationdomain.modifiedCritRecord) : angular.copy(this.commoncalibrationdomain.selectedListRow);
+        this.measurementReqDisable = true;
         if (this.critRecord) {
             this.critDate = this.frmtDateToDate(this.critRecord.critDate);
             this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
@@ -389,6 +390,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.classCodeChanged();
             this.skillLevelChanged();
             //this.enableDisableFrequencyFields();
+            this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
@@ -476,7 +478,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     }
 
     changeMeasurementReq() {
-        if (this.critRecord.measurementReq == "T") {
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
             this.minimumDecimalDisable = false;
             this.toleranceControlDisable = false;
             //this.critRecord.minimumDecimalPrecision = "F";
@@ -490,7 +492,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         } else if (this.critRecord.allowAttributeSpecs == "T") {
             this.mesureMentClicks = false;
             this.minimumDecimalDisable = false;
-            this.toleranceControlDisable = true;
+            this.toleranceControlDisable = false;
             //this.critRecord.minimumDecimalPrecision = "F";
             this.fieldSet = false;
             if (!this.dataLoading) {
@@ -784,6 +786,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
         //this.enableDisableFrequencyFields();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
+        this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.updateHeaderInfo(this.critRecord);
         if (this.critRecord.classification) {
             this.populateDescriptionField("classificationCodeDesc", "description", "classification", this.classCodeList);
@@ -1112,6 +1116,11 @@ class CommonCalibrationListController extends CommonCalibrationController {
         } else {
             this.htmlEditor.option('height', '250px');
         }
+    }
+
+    enableDisableMeasurmentReq() {
+        this.measurementReqDisable = this.critRecord.measurementType != 'V';
+        this.dataChanged();
     }
 }
 

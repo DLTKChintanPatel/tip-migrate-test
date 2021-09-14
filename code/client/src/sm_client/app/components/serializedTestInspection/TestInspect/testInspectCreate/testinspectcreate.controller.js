@@ -1,4 +1,4 @@
-// LINT_TAG 6CB3137E80C1B6947080D1D7E6DE71DD3A5C2601CFF6ED1C9F4C6C53B8FCBCB4
+// LINT_TAG B1AB5D8B0DB7CFB928FFCB62ABF557F008BEACC1B4224387E87B009E10E539E1
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -886,9 +886,11 @@ class TetsInspectionCreateController extends TestInspectController {
         if (selectedDefect) {
             this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T"));
             this.validations.comRefDes.required = selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T";
+            this.validations.comSn.required = selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T";
         } else {
             this.validations.comPartNumber.required = this.dataObject.snSetup.componentValidate === "V";
             this.validations.comRefDes.required = false;
+            this.validations.comSn.required = false;
         }
     }
 
