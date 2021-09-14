@@ -8,7 +8,6 @@
        desc: Adding menu item entry for Fleet Management Feature in SN Module
 */
 
-set serveroutput on;
 
 DECLARE
   filename varchar(10);
@@ -30,7 +29,7 @@ BEGIN
 
 	BEGIN
         insert into ac_menu_web (menu_id, module_type, module_seq, parent_menu_id, menu_type, menu_item, menu_item_desc)
-        values (1130, 'SN', 7, 5, 'F', 'frmSnLogEvents', 'Log Events');
+        values (1145, 'SN', 7, 5, 'F', 'frmSnLogEvents', 'Log Events');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
@@ -38,7 +37,7 @@ BEGIN
 
 	BEGIN
         insert into AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	values (1131, 'SN', 34, 214, 'F', 'frmSnEvents', 'Events');
+       	values (1146, 'SN', 34, 214, 'F', 'frmSnEvents', 'Events');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
@@ -46,7 +45,7 @@ BEGIN
 
 	BEGIN
         insert into AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	values (1132, 'SN', 7, 0, 'M', '', 'Reports');
+       	values (1147, 'SN', 7, 0, 'M', '', 'Reports');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
@@ -54,7 +53,7 @@ BEGIN
 
 	BEGIN
         insert into AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	values (1133, 'SN', 8, 1132, 'F', 'frmMTBFReporting', 'MTBF Reporting');
+       	values (1148, 'SN', 8, 1147, 'F', 'frmMTBFReporting', 'MTBF Reporting');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;

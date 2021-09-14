@@ -8,7 +8,6 @@
        desc: Update G_DEFECT_CODES table to ADD APPLIES_TO_MTBF_REPORTING column
 */
 
-set serveroutput on;
 
 DECLARE
   filename varchar(10);

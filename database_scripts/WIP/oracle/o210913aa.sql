@@ -8,7 +8,6 @@
        desc: Update G_UI_ELEMENTS table to ADD APPLIES_TO_FLEET_MANAGEMENT column
 */
 
-set serveroutput on;
 
 DECLARE
   filename varchar(10);
