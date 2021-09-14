@@ -441,6 +441,56 @@
                     validated against the table, however, a blank entry will be acceptable).</comment>
             </column>
         </property>
+        <property name="notifiTempltWarnUser" type="string">
+            <column name="NOTIFI_TEMPLT_WARN_USER" length="100">
+                <comment>Notification template to be used when warn user for overdue</comment>
+            </column>
+        </property>
+        <property name="notifiTempltEscalation" type="string">
+            <column name="NOTIFI_TEMPLT_ESCALATION" length="100">
+                <comment>Notification template to be used for escalation</comment>
+            </column>
+        </property>
+        <property name="reqTaskActionDueDate" type="string">
+            <column name="REQ_TASK_ACTION_DUE_DATE" length="1" not-null="true">
+                <comment>When true, an action due date is required for any task assigned to a login ID. (Default = 'T')</comment>
+            </column>
+        </property>
+        <property name="sendTaskEmailAssigned" type="string">
+            <column name="SEND_TASK_EMAIL_ASSIGNED" length="1" not-null="true">
+                <comment>When checked (true) an email is sent when the task is assigned to a login ID. (Default = 'T')</comment>
+            </column>
+        </property>
+        <property name="sendTaskEmailPrior" type="string">
+            <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true">
+                <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
+            </column>
+        </property>
+        <property name="notifiTempltTaskCompleted" type="string">
+            <column name="NOTIFI_TEMPLT_TASK_COMPLETED" length="100">
+                <comment>Notification template to be used when sending task completed</comment>
+            </column>
+        </property>
+        <property name="notifiTempltReassigned" type="string">
+            <column name="NOTIFI_TEMPLT_REASSIGNED" length="100">
+                <comment>Notification template to be used when reassign document</comment>
+            </column>
+        </property>
+        <property name="sendEmailReassigned" type="string">
+            <column name="SEND_EMAIL_REASSIGNED" length="1" not-null="true">
+                <comment>Send Emails with APQ Assignments</comment>
+            </column>
+        </property>
+        <property name="commentsMtsn" type="java.lang.Long">
+            <column name="COMMENTS_MTSN" precision="10" scale="0">
+                <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+            </column>
+        </property>
+        <property name="attachmentGrp" type="long">
+            <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true">
+                <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

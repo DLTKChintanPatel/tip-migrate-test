@@ -1,4 +1,4 @@
-// LINT_TAG EAF7BBF568BD462ABDA155FD005471B3733946B6014F433D14001F39DD03F66D
+// LINT_TAG 3EDF8CD608407DFAD53CBF82FFE27DB6004C7C67EEC60C4B9DFBBBF541DE5B85
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -39,6 +39,14 @@ public class GManufacturingPlanAudit extends DomainBase {
     private Long approvalMtsn;
     private Long attachGrpAppr;
     private String mrpRouteRev;
+    private String cmNumber;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date cmDateCreated;
+    private String cmStatus;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date cmDateClosed;
 
     public void setgManufacturingPlanAuditPk(long gManufacturingPlanAuditPk) {
         this.gManufacturingPlanAuditPk = gManufacturingPlanAuditPk;
@@ -223,5 +231,38 @@ public class GManufacturingPlanAudit extends DomainBase {
     public void setMrpRouteRev(String mrpRouteRev) {
         this.mrpRouteRev = mrpRouteRev;
     }
-    
+
+    public String getCmNumber() {
+        return cmNumber;
+    }
+
+    public void setCmNumber(String cmNumber) {
+        this.cmNumber = cmNumber;
+    }
+
+    public Date getCmDateCreated() {
+        return cmDateCreated;
+    }
+
+    public void setCmDateCreated(Date cmDateCreated) {
+        this.cmDateCreated = cmDateCreated;
+    }
+
+    public String getCmStatus() {
+        return cmStatus;
+    }
+
+    public void setCmStatus(String cmStatus) {
+        this.cmStatus = cmStatus;
+    }
+
+    public Date getCmDateClosed() {
+        return cmDateClosed;
+    }
+
+    public void setCmDateClosed(Date cmDateClosed) {
+        this.cmDateClosed = cmDateClosed;
+    }
+
+
 }

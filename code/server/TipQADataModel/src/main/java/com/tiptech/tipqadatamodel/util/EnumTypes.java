@@ -1,4 +1,4 @@
-// LINT_TAG DEF76D3EAFAE135987DCF2B071DE1E452B8B79B31E2A5AD720555EC500A395EC
+// LINT_TAG E551BA59D5D8DD00DE06197A08AB195131BF930DCDB1B1611CD6581813D58B8
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -202,6 +202,7 @@ public final class EnumTypes {
                 case "APQ":
                 case "FME":
                 case "RSK":
+                case "CM":
                     isSupported = true;
                 default:
                     break;

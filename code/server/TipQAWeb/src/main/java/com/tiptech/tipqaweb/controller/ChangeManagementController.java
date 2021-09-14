@@ -1,6 +1,7 @@
-// LINT_TAG 3C59FC2DA263B47262198635BEF602FD48F894952474EC1077B5EE439BE78038
+// LINT_TAG F1C6E219EBEE1F5C0C76448539538E87D641BC7C8C6C02F38CECF68819A8E5
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
@@ -12,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import org.apache.commons.lang.StringUtils;
@@ -109,6 +111,22 @@ public class ChangeManagementController {
             }
         } catch (Exception e) {
             response = new CmAuxiliaryDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/delete", method = RequestMethod.PUT)
+    public BaseDTO deleteApq(@RequestBody CmDeleteRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (req != null && req.validate()) {
+                changeManagementService.deleteCm(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
