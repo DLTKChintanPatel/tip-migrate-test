@@ -21,7 +21,7 @@
       </column>
     </property>
     <property name="controlType" type="string">
-      <column length="5" name="INT_CONTROL_ITEM" not-null="true">
+      <column length="5" name="CONTROL_TYPE" not-null="true">
         <comment>Interval control type</comment>
       </column>
     </property>
