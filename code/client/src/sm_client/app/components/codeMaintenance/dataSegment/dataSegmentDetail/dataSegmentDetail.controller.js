@@ -1,4 +1,4 @@
-// LINT_TAG 1A957511F97364663DD5B29707CC179E2C1363D38974CA734A97567EC4979BB8
+// LINT_TAG B4A6B31283C9E6886FCC86D3CBF4C4CA8593FA840E4778C4AD32B2BA3302CB35
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -50,6 +50,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
         this.isTimeLapseRowInsertEditing = false;
+        this.oldSegmentStyle = null;
         this.loadTimeLapseEventListGrid();
         this.loadData();
         $scope.$on('LANGUAGE_READY', function (event, arg) {
@@ -313,8 +314,10 @@ class DataSegmentDetailController extends DataSegmentController {
             }
             this.updatePreviewElement();
             this.methodChanged();
+            this.oldSegmentStyle = this.segmentRecord.segmentStyle;
         } else {
             this.segmentRecord = {};
+            this.oldSegmentStyle = null;
         }
         this.setUserAccess();
     }
@@ -460,6 +463,10 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.machineDataRetrievalMethod = "S";
         this.segmentRecord.dataCaptureLevel = "O";
         this.segmentRecord.toleranceValidation = "N";
+        this.segmentRecord.segmentStyle = "F";
+        this.segmentRecord.segmentStyleFormData = "O";
+        this.segmentRecord.segmentStyleHours = "F";
+        this.segmentRecord.segmentStyleUse = "F";
         this.screenIsViewOnly = false;
         this.newRecord = true;
         this.isFirstTimeLapseRow = true;
@@ -473,6 +480,24 @@ class DataSegmentDetailController extends DataSegmentController {
         this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
         this.dataModified();
         this.initializeAppliesTo();
+    }
+
+    defaultSegmentStyle () {
+        this.segmentRecord.segmentStyle = 'F';
+        this.segmentRecord.segmentStyleFormData = 'O';
+        this.segmentRecord.segmentStyleHours = 'F';
+        this.segmentRecord.segmentStyleUse = 'F';
+    }
+
+    segmentStyleChanged() {
+        this.timeout(() => {
+            if (this.segmentRecord.segmentStyle != this.oldSegmentStyle) {
+                this.segmentRecord.segmentStyleFormData = 'O';
+                this.segmentRecord.segmentStyleHours = 'F';
+                this.segmentRecord.segmentStyleUse = 'F';
+                this.oldSegmentStyle = this.segmentRecord.segmentStyle;
+            }
+        }, 0);
     }
 
     initializeAppliesTo() {
@@ -533,6 +558,24 @@ class DataSegmentDetailController extends DataSegmentController {
                  (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false) ||
                  (this.segmentRecord.appliesToFME != 'F' && this.segmentRecord.appliesToFME != false) ||
                  (this.segmentRecord.appliesToFleetManagement != 'F' && this.segmentRecord.appliesToFleetManagement != false));
+    }
+
+    isNotFleetManagement () {
+        return this.segmentRecord &&
+                ((this.segmentRecord.appliesToAM != 'F' && this.segmentRecord.appliesToAM != false) ||
+                 (this.segmentRecord.appliesToCA != 'F' && this.segmentRecord.appliesToCA != false) ||
+                 (this.segmentRecord.appliesToCH != 'F' && this.segmentRecord.appliesToCH != false) ||
+                 (this.segmentRecord.appliesToDM != 'F' && this.segmentRecord.appliesToDM != false) ||
+                 (this.segmentRecord.appliesToGT != 'F' && this.segmentRecord.appliesToGT != false) ||
+                 (this.segmentRecord.appliesToIP != 'F' && this.segmentRecord.appliesToIP != false) ||
+                 (this.segmentRecord.appliesToNC != 'F' && this.segmentRecord.appliesToNC != false) ||
+                 (this.segmentRecord.appliesToRI != 'F' && this.segmentRecord.appliesToRI != false) ||
+                 (this.segmentRecord.appliesToSN != 'F' && this.segmentRecord.appliesToSN != false) ||
+                 (this.segmentRecord.appliesToSR != 'F' && this.segmentRecord.appliesToSR != false) ||
+                 (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false) ||
+                 (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false) ||
+                 (this.segmentRecord.appliesToFME != 'F' && this.segmentRecord.appliesToFME != false) ||
+                 (this.segmentRecord.appliesToOperation != 'F' && this.segmentRecord.appliesToOperation != false));
     }
 
     dataModified() {
