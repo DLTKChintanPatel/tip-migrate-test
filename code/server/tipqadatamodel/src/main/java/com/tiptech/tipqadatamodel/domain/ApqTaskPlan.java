@@ -53,6 +53,8 @@ public class ApqTaskPlan extends DomainBase {
     private Long escsn;
     private String isHeader;
     private BigDecimal percentComplete;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date scheduledStartDate;
     private String riskAssessmentLevel;
     private BigDecimal occurrence;
