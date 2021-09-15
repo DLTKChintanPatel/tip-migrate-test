@@ -1,4 +1,4 @@
-// LINT_TAG 56D7C4BFD7BC0DA033ED9D449C9C163621A277F97189A1849D487C6DF16CCFCB
+// LINT_TAG FA2F49CD2B9EBCA5C93BCBB846DE13133B3D5F8F01E9C0A39183815BF7AB714A
 'use strict';
 import $log from 'hlog';
 
@@ -73,7 +73,10 @@ class ApqRiskStatusGanttChartController {
                 this.getEndTime(task, this.getChildTasks(task, childTaskListMap)),
                 this.getPercentage(task, this.getChildTasks(task, childTaskListMap)),
                 this.getColor(task.scheduleStatus, task && task.isHeader ? task.isHeader : null),
-                task.dateActionDue, );
+                task.dateActionDue,
+                this.getScheduleValue(task),
+                task.scheduleStatus,
+                task.dateCompleted);
             if (taskToBeAdded) {
                 ganttTaskList.push(taskToBeAdded);
                 if (task && task.isHeader == "T") {
@@ -83,6 +86,10 @@ class ApqRiskStatusGanttChartController {
             }
         });
         return ganttTaskList;
+    }
+
+    getScheduleValue(apqTask) {
+        return apqTask.dateActionDue ? moment(apqTask.dateActionDue).format('MM/DD/YYYY hh:mm:ss') : apqTask.daysRequired ? 'Days ' + apqTask.daysRequired : null;
     }
 
     getDependencyListForGantt(apqTaskList, childTaskListMap, ganttTaskList) {
@@ -214,8 +221,20 @@ class ApqRiskStatusGanttChartController {
             {
                 "dataField": "title",
                 "caption":   this.lang.TASK,
-                "width":     300,
+                "width":     180,
                 "alignment": "center"
+            },
+            {
+                "dataField":    "schedule",
+                "caption":      this.lang.SCHEDULE,
+                "width":        120,
+                "alignment":    "center",
+                "cellTemplate": (container, options) => {
+                    container[0].innerText = options.data.schedule;
+                    if (options.data.scheduleStatus == "Late") {
+                        container.css('background-color', '#ff3333');
+                    }
+                }
             }
         ];
 
@@ -248,7 +267,7 @@ class ApqRiskStatusGanttChartController {
         angular.element("#apqStatusGanttChartModal").modal("hide");
     }
 
-    getColor(scheduleStatus, isHeader) {
+    getColor(scheduleStatus) {
         switch (scheduleStatus) {
             case 'Pending':
                 return '#ffff00';
@@ -257,7 +276,7 @@ class ApqRiskStatusGanttChartController {
             case null:
             case "":
             default:
-                return isHeader === "T" ? '#66ff66' : '#3693F8';
+                return '#3693F8';
         }
     }
 }

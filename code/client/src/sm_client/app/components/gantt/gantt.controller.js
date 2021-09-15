@@ -1,4 +1,4 @@
-// LINT_TAG 301C33BDE163492CF01339969BA604C3B8430D88D426D529C93459D8BA662493
+// LINT_TAG EB0A59B2315D45014A48B98EFED20964864717714C1C0AEAD16BCB763C7C2BE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -153,7 +153,7 @@ export class GanttController {
  * @param {*} color intended color of the bar
  * @param {*} milestoneTime time value specified for a milestone task(Diamond on the chart)
  */
-export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime) {
+export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime, schedule, scheduleStatus, dateCompleted) {
     if (startTime && (!endTime || new Date(startTime) < new Date(endTime))) {
         return {
             id,
@@ -163,6 +163,8 @@ export function makeGanttTask(id, parentId, title, startTime, endTime, progress,
             'end':   endTime ? new Date(endTime) : undefined,
             progress,
             'color': color,
+            schedule,
+            scheduleStatus
         };
     } else if (milestoneTime) {
         return {
@@ -171,7 +173,9 @@ export function makeGanttTask(id, parentId, title, startTime, endTime, progress,
             title,
             'start': new Date(milestoneTime),
             'end':   new Date(milestoneTime),
-            'color': color,
+            'color': dateCompleted ? '#000000' : '#3693F8',
+            schedule,
+            scheduleStatus
         };
     }
 }
