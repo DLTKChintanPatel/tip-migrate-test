@@ -1,11 +1,7 @@
-// LINT_TAG D5CED07B4B188CF74384722C0B057C2E44081B5F23D0749BA5C7D2D90BC3931D
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG B17EBC7221045EB0BBA5DA2DA9C601F2958D243769757E0A926D300B35164A9
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -64,17 +60,20 @@ import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.dto.BaseCursorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExportImportLogsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
@@ -158,6 +157,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
@@ -273,6 +273,12 @@ public class ImportExportBuSettingsService {
 
     @Autowired
     private SpcParameterMigrationService spcParameterMigrationService;
+
+    @Autowired
+    private GExportImportLogDAO exportImportLogDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     public ExportTypeListResponseDTO getExportTypeLists(BaseRequestDTO request) {
         ExportTypeListResponseDTO responseDTO = new ExportTypeListResponseDTO();
@@ -482,15 +488,15 @@ public class ImportExportBuSettingsService {
     }
 
     public byte[] exportBuSettings(ExportBuSettingsRequestDTO req) throws Exception {
-        ExportTracker tracker = new ExportTracker();
+        ExportTracker tracker = new ExportTracker(exportImportLogDAO, dateUtils, req.getBusinessUnit());
         tracker.setRequestParams(req);
-        tracker.setBusinessUnit(req.getBusinessUnit());
         tracker.setParentDirPath(getParentDirForMigration());
         tracker.setTemporaryZipDirPath(getTemporaryFolderNameForBuSettings(tracker.getBusinessUnit(), tracker.getParentDirPath(), true));
 
         File parentDir = new File(tracker.getParentDirPath());
         File zipDir = new File(tracker.getTemporaryZipDirPath());
         byte[] zipByteArr;
+        tracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
         if (zipDir.mkdirs() && parentDir.exists() && parentDir.canWrite()) {
 
             File zipFile = null;
@@ -505,15 +511,25 @@ public class ImportExportBuSettingsService {
                 zipOutputStream.close();
                 zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
                 zipByteArr = Files.readAllBytes(zipFile.toPath());
+            } catch (Exception ex) {
+                tracker.getMigrationLoggerService().exception("An exception occurred while preparing data from db for export.", ex);
+                throw ex;
             } finally {
-                if (zipDir.exists()) {
-                    FileUtils.forceDelete(zipDir);
+                try {
+                    if (zipDir.exists()) {
+                        FileUtils.forceDelete(zipDir);
+                    }
+                    if (zipFile != null && zipFile.exists()) {
+                        FileUtils.forceDelete(zipFile);
+                    }
+                } catch (Exception ex) {
+                    tracker.getMigrationLoggerService().exception("An exception occurred while deleting temporary directories.", ex);
                 }
-                if (zipFile != null && zipFile.exists()) {
-                    FileUtils.forceDelete(zipFile);
-                }
+                tracker.logComplete();
             }
         } else {
+            tracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
+            tracker.logComplete();
             throw new IOException("No write permission");
         }
         return zipByteArr;
@@ -522,7 +538,7 @@ public class ImportExportBuSettingsService {
     public void importBuSettings(MultipartFile file, ImportConfiguration importConfiguration) throws IOException {
         importConfiguration.setBusinessUnit(userInfo.getBusinessUnit());
         importConfiguration.setBusinessUnitList(businessUnitService.getBusinessUnitList(importConfiguration.getBusinessUnit()));
-        ImportTracker importTracker = new ImportTracker();
+        ImportTracker importTracker = new ImportTracker(exportImportLogDAO, dateUtils, userInfo.getBusinessUnit());
         importTracker.setConfiguration(importConfiguration);
         String parentDirPath = getParentDirForMigration();
         importTracker.setTemporaryExtractDirPath(getTemporaryFolderNameForBuSettings(importConfiguration.getBusinessUnit(),
@@ -530,6 +546,7 @@ public class ImportExportBuSettingsService {
 
         File parentDir = new File(parentDirPath);
         File extractDir = new File(importTracker.getTemporaryExtractDirPath());
+        importTracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
         if(parentDir.exists() && parentDir.canWrite() && extractDir.mkdirs()) {
             try {
                 com.tiptech.tipqadatamodel.util.FileUtils.unzip(file, importTracker.getTemporaryExtractDirPath());
@@ -538,15 +555,17 @@ public class ImportExportBuSettingsService {
                 AttachmentMigrationService.populateAttachmentGrpMapForImport(importTracker, migrationDTO);
                 importDataFromMigrationDtoToDb(migrationDTO, importTracker);
             } catch (IOException | ClassNotFoundException e) {
-                e.printStackTrace();
-                importTracker.getMigrationLoggerService().error("Cannot Extract / Read / Parse files", e);
+                importTracker.getMigrationLoggerService().exception("Cannot Extract / Read / Parse files.", e);
             } finally {
                 // delete the temporary directory
+                importTracker.logComplete();
                 if(extractDir.exists()) {
                     FileUtils.forceDelete(extractDir);
                 }
             }
         } else {
+            importTracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
+            importTracker.logComplete();
             throw new IOException("No write permission");
         }
     }
@@ -749,5 +768,14 @@ public class ImportExportBuSettingsService {
         if (loginIdList != null) {
             importTracker.setLoginIdMap(ListUtils.listToMap(loginIdList, FindFormLoginIdDTO::getLoginId));
         }
+    }
+
+    public ExportImportLogsResponseDTO getExportImportLogs(BaseCursorRequestDTO request) throws SQLException, IOException {
+        ExportImportLogsResponseDTO responseDTO = new ExportImportLogsResponseDTO();
+        responseDTO.setLogs(exportImportLogDAO.getExportImportLogs(request.getBusinessUnit(), request.getSkipRows(), request.getTakeRows()));
+        if(request.getRequireTotalCount()) {
+            responseDTO.setTotalCount(exportImportLogDAO.getLogCount(request.getBusinessUnit()));
+        }
+        return responseDTO;
     }
 }

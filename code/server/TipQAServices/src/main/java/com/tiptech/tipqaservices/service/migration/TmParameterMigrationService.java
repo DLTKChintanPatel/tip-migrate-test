@@ -105,7 +105,7 @@ public class TmParameterMigrationService extends BaseMigrationService {
         tmSetup.setRevisedBy(userInfo.getLoginId());
 
         //Validate Personnel Id
-        if(!isNullorEmpty(tmSetup.getTrainingCoordinatorId()) && !tmPersonnelDAO.validPersonnelID(tmSetup.getTrainingCoordinatorId())) {
+        if (!isNullorEmpty(tmSetup.getTrainingCoordinatorId()) && !tmPersonnelDAO.validPersonnelID(tmSetup.getTrainingCoordinatorId())) {
             tmSetup.setTrainingCoordinatorId(null);
         }
 
