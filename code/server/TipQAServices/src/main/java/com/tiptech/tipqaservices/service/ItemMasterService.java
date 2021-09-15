@@ -1,4 +1,4 @@
-// LINT_TAG 6BBE66470AD2490A099BFA6F7F965FD335F0D19093C6AF46017786196BBBDA5D
+// LINT_TAG 5FA66EADA348BE80554A449F7ED0EC2D850752239631FB6C5DCCE2ACC703908C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -625,8 +625,8 @@ public class ItemMasterService {
             intervalControl.setgItemMasterIntControlPk(0);
             intervalControl.setPartNumber(req.getPartNumber());
             intervalControl.setBusinessUnit(req.getBusinessUnit());
-            saveUpdateIntervalControlList.add(intervalControl);
         }
+        itemDAO.saveObjects(newIntervalControlList);
         itemDAO.saveOrUpdateObjects(saveUpdateIntervalControlList);
         itemDAO.deleteObjects(deleteIntervalControlList);
         response.setIntervalControlList(itemDAO.getIntervalControl(req.getPartNumber(), req.getBusinessUnit()));

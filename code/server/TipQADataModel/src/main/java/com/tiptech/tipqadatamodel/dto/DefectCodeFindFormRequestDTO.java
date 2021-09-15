@@ -1,4 +1,4 @@
-// LINT_TAG 68E1F3015F8A1666C780407C768229688C7D01D35D3B76C211040061F702D755
+// LINT_TAG EBD7D78FF7770FD2486380E9926A9E6CD023DEDDE9009A584C1F1076887C7DDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ public class DefectCodeFindFormRequestDTO extends BaseRequestDTO{
     private String appliesToIp;
     private String appliesToSpr;
     private String appliesToNc;
+    private String appliesToMtbfReporting;
 
     public String getDefectCode() {
         return defectCode;
@@ -173,7 +174,12 @@ public class DefectCodeFindFormRequestDTO extends BaseRequestDTO{
     public void setAppliesToNc(String appliesToNc) {
         this.appliesToNc = appliesToNc;
     }
-    
-    
-    
+
+    public String getAppliesToMtbfReporting() {
+        return appliesToMtbfReporting;
+    }
+
+    public void setAppliesToMtbfReporting(String appliesToMtbfReporting) {
+        this.appliesToMtbfReporting = appliesToMtbfReporting;
+    }
 }
