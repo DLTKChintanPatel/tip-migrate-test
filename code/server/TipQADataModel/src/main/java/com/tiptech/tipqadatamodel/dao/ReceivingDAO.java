@@ -4193,13 +4193,13 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public void updateReceiverRelatedTablesForCombinedReceiver(String tableName, String receiptNum, String receiverNum, String businessUnit) {
+    public void updateReceiverRelatedTablesForCombinedReceiver(String tableName, String receiptNum, String receiverNum, String businessUnit, String poNumber, Long lineNumber) {
         Session session = null;
         Transaction tx = null;
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" UPDATE  ").append(tableName);
         sql.append(" SET RECEIVER_NUM = :receiverNum ");
-        sql.append(" WHERE  RECEIVER_NUM LIKE :receiptNum ");
+        sql.append(" WHERE RECEIVER_NUM IN (SELECT RECEIVER_NUM FROM RI_RECORD WHERE BUSINESS_UNIT = :businessUnit AND PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber AND RECEIVER_NUM LIKE :receiptNum )");
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
         try{
             session = sessionFactory.openSession();
@@ -4208,6 +4208,8 @@ public class ReceivingDAO extends BaseDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("receiverNum", receiverNum);
             query.setParameter("receiptNum", receiptNum + "-%");
+            query.setParameter("poNumber", poNumber);
+            query.setParameter("lineNumber", lineNumber);
             query.setParameter("businessUnit", businessUnit);
             query.executeUpdate();
             tx.commit();

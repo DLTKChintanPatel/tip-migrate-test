@@ -1,4 +1,4 @@
-// LINT_TAG CA13E219E13888F9A7650049C0E128E8AA8DF9C63E0E16375EA2D03B8666C2DB
+// LINT_TAG 3F71028B3679240B7475F237D885473EB72747C0E01BEC961823F4C18663C67E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3490,6 +3490,12 @@ public class NonconformanceService {
             if (nonconformance != null) {
                 siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? nonconformance.getSiteCode() : bu.getDefaultSiteCode();
                 subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
+            }
+        }
+        if(!isNullorEmpty(aRequest.getSupplierNumber())) {
+            GVendor gVendor = gVendorDAO.getGVendor(aRequest.getSupplierNumber(), businessUnits);
+            if (!isNull(gVendor)) {
+                nonconformance.setSupplierName(gVendor.getVName());
             }
         }
 

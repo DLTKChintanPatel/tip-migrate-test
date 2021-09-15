@@ -1,4 +1,4 @@
-// LINT_TAG 54C70C5524FD0564A778964CA940FD0B4EB336FEE7CE3434598239CAA46ADA63
+// LINT_TAG 6ABC0F20E9428831EEC875D63AF6FC4AEF8202AFBCD410EE4DF9C15DB5D7719E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToAPQ;
     private String appliesToRSK;
     private String appliesToFME;
+    private String appliesToFleetManagement;
     private String dataCaptureLevel;
     private String carryForwardData;
     private String machineCapable;
@@ -351,6 +352,14 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setToleranceValidation(String toleranceValidation) {
         this.toleranceValidation = toleranceValidation;
+    }
+
+    public String getAppliesToFleetManagement() {
+        return appliesToFleetManagement;
+    }
+
+    public void setAppliesToFleetManagement(String appliesToFleetManagement) {
+        this.appliesToFleetManagement = appliesToFleetManagement;
     }
 
     @Override

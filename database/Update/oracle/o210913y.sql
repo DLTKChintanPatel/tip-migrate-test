@@ -1,20 +1,19 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
-    mods by: Selva
-       date: 07/13/2021
+    mods by: tab
+       date: 09/13/2021
    versions: 10.0.0.16
       issue: TWJ-4719
-       desc: Adding menu item entry for APQ Task Plan Template, ADV. Product Quality, APQ Tracking, APQ PROCESS REPORT TYPE, APQ Type
+       desc: Adding menu item entry for Fleet Management Feature in SN Module
 */
 
-set serveroutput on;
 
 DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'fleetmanagement_acmenuweb';
+  filename := 'o210913y';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -30,7 +29,7 @@ BEGIN
 
 	BEGIN
         insert into ac_menu_web (menu_id, module_type, module_seq, parent_menu_id, menu_type, menu_item, menu_item_desc)
-        values (1127, 'SN', 116, 5, 'F', 'frmSnLogEvents', 'Log Events');
+        values (1145, 'SN', 7, 5, 'F', 'frmSnLogEvents', 'Log Events');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
@@ -38,7 +37,7 @@ BEGIN
 
 	BEGIN
         insert into AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	values (1128, 'SN', 117, 214, 'F', 'frmSnEvents', 'Events');
+       	values (1146, 'SN', 34, 214, 'F', 'frmSnEvents', 'Events');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
@@ -46,7 +45,7 @@ BEGIN
 
 	BEGIN
         insert into AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	values (1129, 'SN', 118, 0, 'M', '', 'Reports');
+       	values (1147, 'SN', 7, 0, 'M', '', 'Reports');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;
@@ -54,7 +53,7 @@ BEGIN
 
 	BEGIN
         insert into AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
-       	values (1130, 'SN', 119, 1129, 'F', 'frmMTBFReporting', 'MTBF Reporting');
+       	values (1148, 'SN', 8, 1147, 'F', 'frmMTBFReporting', 'MTBF Reporting');
     EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
           NULL;

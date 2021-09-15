@@ -1,4 +1,4 @@
-// LINT_TAG FDE82F5ECD6FACD05F56E0FDD65A606A9CBCA5FF73A848D5AF27205FAD5AAB94
+// LINT_TAG 2959D6927E1B78032B630026D723058958A0ED2B242E7BE72F1E52EF242A4519
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -26,6 +26,24 @@ public class GItemMasterExt extends DomainBase {
     private String suppressMatAllocToHost;
     private Long lifeLimitDays;
     private String treatInventoryAsSingleItem;
+    private String intervalControlledItem;
+    private String availableForMtbfReporting;
+
+    public String getAvailableForMtbfReporting() {
+        return availableForMtbfReporting;
+    }
+
+    public void setAvailableForMtbfReporting(String availableForMtbfReporting) {
+        this.availableForMtbfReporting = availableForMtbfReporting;
+    }
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
+    }
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;

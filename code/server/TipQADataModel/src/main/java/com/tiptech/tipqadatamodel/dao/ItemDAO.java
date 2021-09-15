@@ -1,4 +1,4 @@
-// LINT_TAG FDA6FF2AB5A445819AA9CE39483F1D943C8FD3169D6B327EA47122818DC74123
+// LINT_TAG DA1BDAE591C2820812E081792AB24193346E75D2AD6EE4ADFC8B0BD41C513EC5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -86,6 +87,14 @@ public class ItemDAO extends BaseDAO {
         List approvalList = cr.list();
 
         return approvalList;
+    }
+
+    @Transactional
+    public List<GItemMasterIntControl> getIntervalControl(String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GItemMasterIntControl.class, conditions);
     }
     
     @Transactional
@@ -2090,9 +2099,13 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS, ");
+        sql.append("G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.TREAT_INVENTORY_AS_SINGLE_ITEM");
+        sql.append("G_ITEM_MASTER_EXT.TREAT_INVENTORY_AS_SINGLE_ITEM, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING");
         cnt++;
         
         return cnt;
@@ -2920,7 +2933,15 @@ public class ItemDAO extends BaseDAO {
                 sql.append(" AND (UNIT_OF_MEASURE = :unitOfMeasure)\n");
             }
         }
-        
+
+        if(!isNullorEmpty(request.getIntervalControlledItem())){
+            sql.append(" AND (INTERVAL_CONTROLLED_ITEM = :intervalControlledItem) ");
+        }
+
+        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
+            sql.append(" AND (AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbfReporting) ");
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         Session session = sessionFactory.getCurrentSession();
@@ -3218,6 +3239,15 @@ public class ItemDAO extends BaseDAO {
         if (!isNullorEmpty(request.getUnitOfMeasure())) {
             query.setParameter( "unitOfMeasure",  request.getUnitOfMeasure());
         }
+
+        if(!isNullorEmpty(request.getIntervalControlledItem())){
+            query.setParameter( "intervalControlledItem", request.getIntervalControlledItem());
+        }
+
+        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
+            query.setParameter( "availableForMtbfReporting", request.getAvailableForMtbfReporting());
+        }
+
 //        query.setParameter("rStatus", request.getrStatus());
         
         List<Object[]> resultList = query.list();

@@ -1,4 +1,4 @@
-// LINT_TAG 7724CF6A521001E46466DA7B5F21F70B64704903A5DC6ABD6C4417DE5F251CF9
+// LINT_TAG A7C164CA9AD84454BD987C69445A2BE2E1CBB41D9B95D641ADD267EC05CAADD
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -60,7 +60,43 @@ public class GUiElements  extends DomainBase {
      private String machineDataDeviceId;
      private String machineDataTestName;
      private String toleranceValidation;
-     
+    private String appliesToFleetManagement;
+    private String segmentStyle;
+    private String segmentStyleFormData;
+    private String segmentStyleIncremental;
+
+    public String getSegmentStyleIncremental() {
+        return segmentStyleIncremental;
+    }
+
+    public void setSegmentStyleIncremental(String segmentStyleIncremental) {
+        this.segmentStyleIncremental = segmentStyleIncremental;
+    }
+
+    public String getSegmentStyleFormData() {
+        return segmentStyleFormData;
+    }
+
+    public void setSegmentStyleFormData(String segmentStyleFormData) {
+        this.segmentStyleFormData = segmentStyleFormData;
+    }
+
+    public String getSegmentStyle() {
+        return segmentStyle;
+    }
+
+    public void setSegmentStyle(String segmentStyle) {
+        this.segmentStyle = segmentStyle;
+    }
+
+    public String getAppliesToFleetManagement() {
+        return appliesToFleetManagement;
+    }
+
+    public void setAppliesToFleetManagement(String appliesToFleetManagement) {
+        this.appliesToFleetManagement = appliesToFleetManagement;
+    }
+
     public GUiElements() {
         super();
         this.carryForwardData = "F";
