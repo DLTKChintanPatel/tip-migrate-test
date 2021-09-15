@@ -1,4 +1,4 @@
-// LINT_TAG FBF14AAC892B9018D2C88316817A3B3FEBB8DF36D09F28EF087C061D98C9EF9
+// LINT_TAG C42DACA2224C123651ECA58D1B04C818F87119B3B93EF7A98773033E6B5021D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -287,6 +287,8 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(taskCode)) {
             sql.append("AND ( G_TASK_PLAN_TEMPLATE_LOWER.TASK_CODE = :taskCode)");
         }
+
+        sql.append(" ORDER BY G_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
