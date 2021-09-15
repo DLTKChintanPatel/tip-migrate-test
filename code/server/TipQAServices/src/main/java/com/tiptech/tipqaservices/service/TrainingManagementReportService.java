@@ -1,9 +1,7 @@
-// LINT_TAG D62AFC082A4C55C0C838D8FF384CC2AB6FAB36E6485062AAA2BAD3A6F887B465
+// LINT_TAG 16E802791858AFD72DF3C24F5CAF7B08993554B3E8AE77192C55E12AAB285058
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmSkillLevelByPersonnelReportDTO;
@@ -30,7 +28,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Service(value = "TrainingManagementReportService")
@@ -52,9 +49,6 @@ public class TrainingManagementReportService {
 
     @Autowired
     private TrainingManagementService trainingManagementService;
-
-    @Autowired
-    private AccessControlDAO accessControlDAO;
 
     public ReportResponseDTO generateSkillsExpirationReport(TmSkillsReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -114,7 +108,7 @@ public class TrainingManagementReportService {
     public ReportResponseDTO generateSkillLevelByPersonnelReport(TmSkillsReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         Long personnelAccessType = getTmPersonnelAccessType(request);
-        if(personnelAccessType == 0 || isNullorEmpty(request.getLoginId()) ) {
+        if(personnelAccessType == 0) {
             request.setLoginId(userInfo.getLoginId());
         }
         if(personnelAccessType ==  1) {
@@ -135,13 +129,10 @@ public class TrainingManagementReportService {
         }
         JRBeanCollectionDataSource skillLevelByPersonnelDataSource = new JRBeanCollectionDataSource(skillLevelByPersonnelReportData);
         Map parameters = new HashMap();
-        AcIds acIds = accessControlDAO.getLoginId(request.getLoginId());
         parameters.put("reportHeader", "Skill Level by Personnel");
-        parameters.put("loginId", acIds.getLoginid() + "\t" + acIds.getFirstname() + "\t "+ acIds.getLastname());
-        parameters.put("skillLevelByPersonnelDataSource", skillLevelByPersonnelDataSource);
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, skillLevelByPersonnelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         reportService.exportToPdf(jasperPrint, response, "Skill Level by Personnel.pdf");
         return response;
