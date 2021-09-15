@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/17/2021
+       date: 09/15/2021
    versions: 10.0.0.16
       issue: TWJ-5652
       desc: Create new table G_EXPORT_IMPORT_LOG
@@ -16,7 +16,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o210917a';
+  filename := 'o210915a';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -46,7 +46,7 @@ BEGIN
 
     BEGIN
       Execute Immediate
-      'CREATE INDEX G_EXPORT_IMPORT_LOG001 ON G_EXPORT_IMPORT_LOG (  BUSINESS_UNIT  , G_EXPORT_IMPORT_LOG_PK DESC  )';
+      'CREATE INDEX G_EXPORT_IMPORT_LOG001 ON G_EXPORT_IMPORT_LOG ( BUSINESS_UNIT , LOG_DATE DESC , G_EXPORT_IMPORT_LOG_PK DESC )';
     EXCEPTION
       WHEN object_exists THEN
       NULL;

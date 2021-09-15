@@ -5,11 +5,14 @@ import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.domain.GExportImportLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MigrationLoggerService {
+    final static Logger logger = LogManager.getLogger( MigrationLoggerService.class );
 
     public static int EXPORT_IMPORT_LOG_FLUSH_LIMIT = 100;
     public static int LOG_TRACE_LIMIT = 255;
@@ -34,8 +37,10 @@ public class MigrationLoggerService {
     }
 
     public void exception(String message, Throwable ex) {
-        log(message, EnumTypes.EXPORT_IMPORT_LOG_LEVEL.EXCEPTION);
+        String exceptionMessage = ex == null ? "" :( " - " + ex.getMessage());
+        log(message + exceptionMessage, EnumTypes.EXPORT_IMPORT_LOG_LEVEL.EXCEPTION);
         if(ex != null) {
+            logger.error(message + exceptionMessage);
             ex.printStackTrace();
         }
     }
@@ -52,7 +57,6 @@ public class MigrationLoggerService {
         exportImportLog.setLogLevel(logLevel.getValue());
 
         pushLog(exportImportLog);
-        System.out.println(message);
     }
 
     private String truncateTrace(String trace) {

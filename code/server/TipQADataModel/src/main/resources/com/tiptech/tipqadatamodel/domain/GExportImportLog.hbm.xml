@@ -42,7 +42,7 @@
 
     <database-object>
         <create>
-            CREATE INDEX G_EXPORT_IMPORT_LOG001 ON G_EXPORT_IMPORT_LOG ( BUSINESS_UNIT , G_EXPORT_IMPORT_LOG_PK DESC )
+            CREATE INDEX G_EXPORT_IMPORT_LOG001 ON G_EXPORT_IMPORT_LOG ( BUSINESS_UNIT , LOG_DATE DESC , G_EXPORT_IMPORT_LOG_PK DESC )
         </create>
         <drop></drop>
     </database-object>

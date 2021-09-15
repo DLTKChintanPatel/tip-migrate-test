@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/17/2021
+       date: 09/15/2021
    versions: 10.0.0.16
       issue: TWJ-5652
       desc: Create new table G_EXPORT_IMPORT_LOG
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210917a'
+select @filename = 'm210915a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -38,7 +38,7 @@ Begin
 			BUSINESS_UNIT NVARCHAR(3) NOT NULL,
 			CONSTRAINT G_EXPORT_IMPORT_LOG_PK PRIMARY KEY (G_EXPORT_IMPORT_LOG_PK)
 		);
-		CREATE INDEX G_EXPORT_IMPORT_LOG001 ON G_EXPORT_IMPORT_LOG (  BUSINESS_UNIT  , G_EXPORT_IMPORT_LOG_PK DESC  );
+		CREATE INDEX G_EXPORT_IMPORT_LOG001 ON G_EXPORT_IMPORT_LOG ( BUSINESS_UNIT , LOG_DATE DESC , G_EXPORT_IMPORT_LOG_PK DESC );
 	end;
 
 	-- ----------------------------------------------------------------------
