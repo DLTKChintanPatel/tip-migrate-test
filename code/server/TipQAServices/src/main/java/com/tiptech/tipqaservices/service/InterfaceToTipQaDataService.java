@@ -6625,6 +6625,29 @@ public class InterfaceToTipQaDataService {
                 srReceiver.setCombined(isCombined ? "T" : "F");
                 srReceiver.setReceiverNum(stgReceiver.getReceiverNum());
 
+
+                String receiptNumParam = stgReceiver.getReceiptNum();
+                if (prefixReceiver) {
+                    receiptNumParam = stgReceiver.getHostOrganization() + "-" + receiptNumParam;
+                }
+
+                if(isCombined) {
+                    receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_TRANSACT", receiptNumParam, riRecord.getReceiverNum(),
+                            businessUnit, riRecord.getPoNumber(), riRecord.getLineNumber());
+
+                }
+
+                boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam, businessUnits);
+                if (!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !alreadyProcessedHostOrderNumber) {
+                    srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
+                    if (isCombined) {
+                        receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("SR_RECEIVER", receiptNumParam, riRecord.getReceiverNum(),
+                                businessUnit,riRecord.getPoNumber(), riRecord.getLineNumber());
+                        receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_PO_DISTRIBUTIONS", receiptNumParam, riRecord.getReceiverNum(),
+                                businessUnit, riRecord.getPoNumber(), riRecord.getLineNumber());
+                    }
+                }
+
                 try {
                     receivingDAO.saveRiRecord(riRecord);
                     populateReceiverCustomData(stgReceiver, riRecord, newRecord, agentInfo);
@@ -6637,27 +6660,6 @@ public class InterfaceToTipQaDataService {
                     throw e;
                 }
 
-                String receiptNumParam = stgReceiver.getReceiptNum();
-                if (prefixReceiver) {
-                    receiptNumParam = stgReceiver.getHostOrganization() + "-" + receiptNumParam;
-                }
-
-                if(isCombined) {
-                    receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_TRANSACT", receiptNumParam, riRecord.getReceiverNum(),
-                            businessUnit);
-
-                }
-
-                boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam, businessUnits);
-                if (!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !alreadyProcessedHostOrderNumber) {
-                    srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
-                    if (isCombined) {
-                        receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("SR_RECEIVER", receiptNumParam, riRecord.getReceiverNum(),
-                                businessUnit);
-                        receivingDAO.updateReceiverRelatedTablesForCombinedReceiver("RI_PO_DISTRIBUTIONS", receiptNumParam, riRecord.getReceiverNum(),
-                                businessUnit);
-                    }
-                }
                 response = true;
             }
             receiversToautomate.add(riRecord);

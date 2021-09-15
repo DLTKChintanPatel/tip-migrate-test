@@ -5,10 +5,9 @@
        date: 09/13/2021
    versions: 10.0.0.16
       issue: TWJ-4719
-       desc: Update G_UI_ELEMENTS table to ADD APPLIES_TO_FLEET_MANAGEMENT column
+       desc: Update G_DEFECT_CODES table to ADD APPLIES_TO_MTBF_REPORTING column
 */
 
-set serveroutput on;
 
 DECLARE
   filename varchar(10);
@@ -16,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210913aa';
+  filename := 'o210913z';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -31,32 +30,12 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	BEGIN
-	  Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD APPLIES_TO_FLEET_MANAGEMENT VARCHAR(1 CHAR) DEFAULT ''F''';
+	  Execute Immediate 'ALTER TABLE G_DEFECT_CODES ADD APPLIES_TO_MTBF_REPORTING VARCHAR(1 CHAR) DEFAULT ''F''';
+
 	EXCEPTION
 	  WHEN column_exists THEN
 		NULL;
 	END;
-
-    BEGIN
-	  Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE varchar2(1 char) DEFAULT ''F''';
-    EXCEPTION
-      WHEN column_exists THEN
-        NULL;
-    END;
-
-    BEGIN
-	  Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE_FORM_DATA varchar2(1 char) DEFAULT ''O''';
-    EXCEPTION
-      WHEN column_exists THEN
-        NULL;
-    END;
-
-    BEGIN
-	  Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD SEGMENT_STYLE_INCREMENTAL varchar2(1 char) DEFAULT ''H''';
-    EXCEPTION
-      WHEN column_exists THEN
-        NULL;
-    END;
 
     -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
