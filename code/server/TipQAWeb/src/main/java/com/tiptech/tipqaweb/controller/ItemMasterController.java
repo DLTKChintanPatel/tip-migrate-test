@@ -1,10 +1,12 @@
-// LINT_TAG 8521A9DBB4B8FE30C4D9A247E251DD87C5460698478EACEF1A742595EEE5DB6C
+// LINT_TAG D9EA57177F4BD2B5BB1326A2C0A9C8274143B08B6B00223A9E8513CD877E3A8F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.GetIntervalControlRequestDTO;
 import com.tiptech.tipqaservices.dto.GetIntervalControlResponseDTO;
+import com.tiptech.tipqaservices.dto.GetRelatedSegmentListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetRelatedSegmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateIntervalControlRequestDTO;
@@ -68,6 +70,22 @@ public class ItemMasterController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GetIntervalControlResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "itemMaster/getRelatedSegmentList", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetRelatedSegmentListResponseDTO saveUpdateIntervalControl(@RequestBody GetRelatedSegmentListRequestDTO req) {
+        GetRelatedSegmentListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return itemMasterService.getRelatedSegmentList( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRelatedSegmentListResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

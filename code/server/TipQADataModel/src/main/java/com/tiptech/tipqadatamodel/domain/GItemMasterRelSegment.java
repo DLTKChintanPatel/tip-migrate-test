@@ -1,4 +1,4 @@
-// LINT_TAG F6DB845E68F5E95CFB7DA0B2BD99A916709355A02AE88938B6C43C538DDDAEBA
+// LINT_TAG 1ADC91B51F80F597F3DD68E1E9415AB099C6F9D585A1CC3EE9117C47B8518771
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -33,6 +33,9 @@ public class GItemMasterRelSegment extends DomainBase {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
+
+    public GItemMasterRelSegment() {
+    }
 
     public long getGItemMasterRelSegmentPk() {
         return GItemMasterRelSegmentPk;
