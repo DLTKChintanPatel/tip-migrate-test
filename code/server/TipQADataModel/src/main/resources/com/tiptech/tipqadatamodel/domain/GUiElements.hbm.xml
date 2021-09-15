@@ -133,9 +133,12 @@
                 <comment>Segment style: 'O' for Data Only, 'H' for Maintain Maximum, 'L' for Maintain Minimum</comment>
             </column>
         </property>
-        <property name="segmentStyleIncremental" type="string">
-            <column name="SEGMENT_STYLE_INCREMENTAL" length="1" default="'H'">
-                <comment>Segment style: 'H' for Hours, 'U' for Use</comment>
+        <property name="segmentStyleHours" type="string">
+            <column name="SEGMENT_STYLE_HOURS" length="1" default="'F'">
+            </column>
+        </property>
+        <property name="segmentStyleUse" type="string">
+            <column name="SEGMENT_STYLE_USE" length="1" default="'F'">
             </column>
         </property>
     </class>
