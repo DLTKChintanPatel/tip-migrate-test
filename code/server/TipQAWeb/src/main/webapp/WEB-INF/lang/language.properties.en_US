@@ -11098,4 +11098,12 @@ LIFE_LIMITED = Life Limited
 LIFE_LIMIT = Life Limit
 LIFE_LIMIT_WARN_AT = Life Limit Warn at
 INTERVAL_CONTROLLED_ITEM = Interval Controlled Item
-
+WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST = This serial number / part number already exists in the configuration identified by: Serial number: (%1%) Part number: (%2%) Revision: (%3%)
+WARN_PART_NUMBER_SERIAL_NUMBER_COMBINATION_EXCEEDS_MAX_ALLOWED = This serial number (%1%) / (%2%) combination exceeded the maximum allowed of (%3%)
+REENTER_CORRECT_DATA_ON_SELECTED_ROW = Please re-enter the correct data on the selected row
+CM_TYPE_RELATIONS = CM Type Relations
+DUPLICATE_CM_TYPE_TO_APPR_GROUP_REL = A duplicate CM Type to Approval Group Relationship already exists. Please select a different relationship.
+CM_TYPE_APPR_GROUP_REL_NOT_FOUND = CM Type to Approval Group Relationship not found.
+DUPLICATE_CM_TYPE_TO_PROCESS_REPORT_REL = A duplicate CM Type to Process Report Relationship already exists. Please select a different relationship.
+CM_TYPE_PROCESS_REPORT_REL_NOT_FOUND = CM Type to Process Report Relationship not found.
+PLEASE_ENTER_VALID_PROCESS_REPORT = Please enter valid Process Report before continuing.

@@ -1,4 +1,4 @@
-// LINT_TAG B9E167C307DACD399C32E07348BFCF1E2A8CD54DE3A82CFC6410EEC7B1EE91AC
+// LINT_TAG B0CB2C68E4227900D2F69D7ED8529743AE1C48DB8578C369D4737881E165E93B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -363,7 +363,11 @@ public class DefectCodesDAO extends BaseDAO {
         if(!isNullorEmpty(request.getAppliesToNc())){
             cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
         }
-        
+
+        if(!isNullorEmpty(request.getAppliesToMtbfReporting())){
+            cr.add(Restrictions.eq("appliesToMtbfReporting", request.getAppliesToMtbfReporting()));
+        }
+
         if(!isNullorEmpty(request.getrStatus())){
             cr.add(Restrictions.eq("RStatus", request.getrStatus()));
         }else{
