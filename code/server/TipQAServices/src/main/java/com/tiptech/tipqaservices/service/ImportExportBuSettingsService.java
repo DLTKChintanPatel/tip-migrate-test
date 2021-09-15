@@ -496,11 +496,11 @@ public class ImportExportBuSettingsService {
         File parentDir = new File(tracker.getParentDirPath());
         File zipDir = new File(tracker.getTemporaryZipDirPath());
         byte[] zipByteArr;
+        tracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
         if (zipDir.mkdirs() && parentDir.exists() && parentDir.canWrite()) {
 
             File zipFile = null;
             try {
-                tracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
                 ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
                 exportDataFromDbToMigrationDto(migrationDTO, tracker);
 
@@ -512,7 +512,7 @@ public class ImportExportBuSettingsService {
                 zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
                 zipByteArr = Files.readAllBytes(zipFile.toPath());
             } catch (Exception ex) {
-                tracker.getMigrationLoggerService().exception("Exception occurred while preparing data from db for export.", ex);
+                tracker.getMigrationLoggerService().exception("An exception occurred while preparing data from db for export.", ex);
                 throw ex;
             } finally {
                 try {
@@ -523,11 +523,13 @@ public class ImportExportBuSettingsService {
                         FileUtils.forceDelete(zipFile);
                     }
                 } catch (Exception ex) {
-                    tracker.getMigrationLoggerService().exception("Exception occurred while deleting temporary directories.", ex);
+                    tracker.getMigrationLoggerService().exception("An exception occurred while deleting temporary directories.", ex);
                 }
                 tracker.logComplete();
             }
         } else {
+            tracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
+            tracker.logComplete();
             throw new IOException("No write permission");
         }
         return zipByteArr;
@@ -544,16 +546,16 @@ public class ImportExportBuSettingsService {
 
         File parentDir = new File(parentDirPath);
         File extractDir = new File(importTracker.getTemporaryExtractDirPath());
+        importTracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
         if(parentDir.exists() && parentDir.canWrite() && extractDir.mkdirs()) {
             try {
-                importTracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
                 com.tiptech.tipqadatamodel.util.FileUtils.unzip(file, importTracker.getTemporaryExtractDirPath());
                 ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
                 populateMigrationDtoFromExtractedFolder(importTracker, migrationDTO);
                 AttachmentMigrationService.populateAttachmentGrpMapForImport(importTracker, migrationDTO);
                 importDataFromMigrationDtoToDb(migrationDTO, importTracker);
             } catch (IOException | ClassNotFoundException e) {
-                importTracker.getMigrationLoggerService().exception("Cannot Extract / Read / Parse files", e);
+                importTracker.getMigrationLoggerService().exception("Cannot Extract / Read / Parse files.", e);
             } finally {
                 // delete the temporary directory
                 importTracker.logComplete();
@@ -562,6 +564,8 @@ public class ImportExportBuSettingsService {
                 }
             }
         } else {
+            importTracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
+            importTracker.logComplete();
             throw new IOException("No write permission");
         }
     }

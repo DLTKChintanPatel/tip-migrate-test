@@ -173,8 +173,7 @@ public class GtTypeMigrationService extends BaseMigrationService {
             try {
                 importRecordInBatch(tracker, migrationDTO, recordList);
             } catch (Exception ex) {
-                tracker.getMigrationLoggerService()
-                        .exception("Error occurred while processing GT types", ex);
+                tracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

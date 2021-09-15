@@ -157,7 +157,7 @@ public class ExportTracker {
     }
 
     private void logExportFailInBatch(String recordType, List<String> failedRecords, Exception ex) {
-        migrationLoggerService.exception("Error occurred while exporting " + recordType + " in batch. The last failed record: " + wrapWithParenthesis(failedRecords.get(0)), ex);
+        migrationLoggerService.exception("An exception occurred while exporting " + recordType + " in batch. The last failed record: " + wrapWithParenthesis(failedRecords.get(0)) + ".", ex);
     }
 
     public void logExportFailureInBatch(String recordType, Set<String> failedRecords, Exception ex) {

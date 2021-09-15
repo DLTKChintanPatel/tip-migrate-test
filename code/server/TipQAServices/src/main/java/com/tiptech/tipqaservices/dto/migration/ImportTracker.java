@@ -139,27 +139,27 @@ public class ImportTracker {
         if (opType == null) {
             opType = OPERATION_TYPE.PROCESS;
         }
-        this.migrationLoggerService.exception("Error encountered while " + opType.Continuous + " " + recordType + wrapWithParenthesis(recordDetails) + ".", ex);
+        this.migrationLoggerService.exception("An exception occurred while " + opType.Continuous + " " + recordType + wrapWithParenthesis(recordDetails) + ".", ex);
     }
 
     public void logException(String recordType, String recordDetails, Exception ex) {
-        this.migrationLoggerService.exception("Error encountered while processing " + recordType + " (" + recordDetails + ") for import.", ex);
+        this.migrationLoggerService.exception("An exception occurred while processing " + recordType + " (" + recordDetails + ") for import.", ex);
     }
 
     public void logException(String recordType, String recordDetails, String subRecordType, Exception ex) {
         if (StringHelper.isNullorEmpty(subRecordType)) {
             logException(recordType, recordDetails, ex);
         } else {
-            this.migrationLoggerService.exception("Error encountered while processing " + subRecordType + " for " + recordType + " (" + recordDetails + ") for import.", ex);
+            this.migrationLoggerService.exception("An exception occurred while processing " + subRecordType + " for " + recordType + " (" + recordDetails + ") for import.", ex);
         }
     }
 
     public void logDependencyException(String recordType, Exception ex) {
-        this.migrationLoggerService.exception("Error encountered while importing dependency records for " + recordType, ex);
+        this.migrationLoggerService.exception("An exception occurred while importing dependency records for " + recordType + ".", ex);
     }
 
     public void logExceptionInBatch(String recordType, Exception ex) {
-        this.migrationLoggerService.exception("Exception occurred while importing " + recordType + " in batch.", ex);
+        this.migrationLoggerService.exception("An exception occurred while importing " + recordType + " in batch.", ex);
     }
 
     public void logSkipRecord(String mainRecordType, String recordDetails, String associatedRecordType) {

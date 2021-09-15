@@ -37,7 +37,7 @@ public class MigrationLoggerService {
     }
 
     public void exception(String message, Throwable ex) {
-        String exceptionMessage = ex == null ? "" :( " - " + ex.getMessage());
+        String exceptionMessage = ex == null ? "" :( " " + ex.getMessage());
         log(message + exceptionMessage, EnumTypes.EXPORT_IMPORT_LOG_LEVEL.EXCEPTION);
         if(ex != null) {
             logger.error(message + exceptionMessage);
