@@ -1,4 +1,4 @@
-// LINT_TAG 8B917EB220F1B9C0DF8BD3B718BE7E3695B2E8C1728C1F943F55ED95ED1874B2
+// LINT_TAG 414D4C204B19DD5FD6D111068A425068F90B188B2CE1EDEF1E6716D0380D131
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6012,35 +6012,35 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
-                                    {
-                                        "isVisible":  true,
-                                        "name":       lang.CATEGORY_CODE,
-                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
-                                        "parentName": "app.codemaintenance.mdcategorycode",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
-                                        "module":     "CM"
-                                    },
+                                    // {
+                                    //     "isVisible":  true,
+                                    //     "name":       lang.CATEGORY_CODE,
+                                    //     "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                    //     "parentName": "app.codemaintenance.mdcategorycode",
+                                    //     "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                    //     "module":     "CM"
+                                    // },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangeClassification1133'),
                                         "name":       lang.CHANGE_CLASSIFICATION,
-                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
-                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "url":        "app.codemaintenance.changeclassification.changeclassificationquery",
+                                        "parentName": "app.codemaintenance.changeclassification",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangeClassification1133 ? this.userData.menuAccessMap.CMfrmChangeClassification1133.accessType : "N",
                                         "module":     "CM"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangeDisposition1133'),
                                         "name":       lang.CHANGE_DISPOSITION,
-                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
-                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "url":        "app.codemaintenance.changedisposition.changedispositionquery",
+                                        "parentName": "app.codemaintenance.changedisposition",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangeDisposition1133 ? this.userData.menuAccessMap.CMfrmChangeDisposition1133.accessType : "N",
                                         "module":     "CM"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangePriority1133'),
                                         "name":       lang.CHANGE_PRIORITY,
-                                        "url":        "app.codemaintenance.mdtaskcode.mdtaskcodequery",
-                                        "parentName": "app.codemaintenance.mdtaskcode",
+                                        "url":        "app.codemaintenance.changepriority.changepriorityquery",
+                                        "parentName": "app.codemaintenance.changepriority",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmChangePriority1133 ? this.userData.menuAccessMap.CMfrmChangePriority1133.accessType : "N",
                                         "module":     "CM"
                                     }
@@ -6049,13 +6049,13 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li":   [
-                                    {
-                                        "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
-                                        "name":       lang.ESCALATION,
-                                        "url":        "app.apqescalation.apqescalationquery",
-                                        "parentName": "app.apqescalation",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
-                                    },
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
+                                    //     "name":       lang.ESCALATION,
+                                    //     "url":        "app.apqescalation.apqescalationquery",
+                                    //     "parentName": "app.apqescalation",
+                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
+                                    // },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmTaskPlanTemplate1134'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
@@ -6064,13 +6064,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134 ? this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134.accessType : "N",
                                         "module":     "CM"
                                     },
-                                    {
-                                        "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
-                                        "name":       lang.VOID_CM,
-                                        "url":        "app.apqvoid.apqvoidquery",
-                                        "parentName": "app.apqvoid",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
-                                    },
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
+                                    //     "name":       lang.VOID_CM,
+                                    //     "url":        "app.apqvoid.apqvoidquery",
+                                    //     "parentName": "app.apqvoid",
+                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
+                                    // },
 
                                 ]
                             },
@@ -6084,13 +6084,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.cmtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmType1135 ? this.userData.menuAccessMap.CMfrmCmType1135.accessType : "N"
                                     },
-                                    {
-                                        "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
-                                        "name":       lang.CM_PROCESS_REPORT_TYPE,
-                                        "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
-                                        "parentName": "app.apqprocessreporttype",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
-                                    },
+                                    // {
+                                    //     "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
+                                    //     "name":       lang.CM_PROCESS_REPORT_TYPE,
+                                    //     "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
+                                    //     "parentName": "app.apqprocessreporttype",
+                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
+                                    // },
                                 ]
                             }
                         ]

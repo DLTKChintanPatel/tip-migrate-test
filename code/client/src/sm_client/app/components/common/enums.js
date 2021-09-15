@@ -1,4 +1,4 @@
-// LINT_TAG 8CCC8E72E47645D6A7BB24328837F8F67E295BDD83052DDC5046435F77E93EC8
+// LINT_TAG E34A9E5F69F8BC957D8EC54DDC26C315C6CF77221097EDBD6A39D7F526AEDC99
 'use strict';
 
 class Enums {
@@ -13,6 +13,7 @@ class Enums {
         this.MODULE_NAME.SFE = 'SFE';
         this.MODULE_NAME.APQ = 'APQ';
         this.MODULE_NAME.FME = 'FME';
+        this.MODULE_NAME.RSK = 'RSK';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
@@ -1654,6 +1655,14 @@ class Enums {
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
 
+        // RSK Type Process Report Relation
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "rskTypeRelProcessReportGridGenericName";
+
+        // RSK Type Potential Areas of Impact Relation
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = "rskTypeRelPotentialAreasOfImpactGridContainer";
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = "rskTypeRelPotentialAreasOfImpactGridGenericName";
+
         // RSK Action History
         this.RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer";
         this.RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName";
@@ -1806,6 +1815,10 @@ class Enums {
         this.CM_LIST_PIVOT_CONTAINER = 'cmProcessListPivotGridContainer';
         this.CM_LIST_PIVOT_GENERIC_NAME = 'cmProcessListPivotGridGenericName';
 
+        // CM Action History
+        this.CM_ACTION_HISTORY_GRID_CONTAINER = "cmActionHistoryGridContainer";
+        this.CM_ACTION_HISTORY_GENERIC_NAME = "cmActionHistoryGenericName";
+
         // CM Type
         this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
         this.CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName';
@@ -1818,10 +1831,38 @@ class Enums {
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer';
         this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName';
 
+        // Personnel Agent Active directory and Database Mapping grid
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer';
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName';
+
+        //Change Disposition grid
+        this.CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer';
+        this.CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName';
+
+        //Change Classification grid
+        this.CM_CHANGE_CLASSIFICATION_LIST_GRID_CONTAINER = 'cmChangeClassificationListGridContainer';
+        this.CM_CHANGE_CLASSIFICATION_LIST_GENERIC_NAME = 'cmChangeClassificationListGenericName';
+
+        //Change Priority grid
+        this.CM_CHANGE_PRIORITY_LIST_GRID_CONTAINER = 'cmChangePriorityListGridContainer';
+        this.CM_CHANGE_PRIORITY_LIST_GENERIC_NAME = 'cmChangePriorityListGenericName';
+
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
             "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
         };
+
+        //RI Traceable Element Select Grid
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER = 'riTraceableElementSelectGridContainer';
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME = 'riTraceableElementSelectGridGenericName';
+
+        // CM Type List For CM Create
+        this.SELECT_CM_TYPE_LIST_GRID_CONTAINER = "selectCMTypeListGridContainer";
+        this.SELECT_CM_TYPE_LIST_GRID_GENERIC_NAME = "selectCMTypeListGridGenericName";
+
+        // Item Master Interval Control List Grid
+        this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
+        this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
     }
 }
 

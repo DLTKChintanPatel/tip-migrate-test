@@ -1,4 +1,4 @@
-// LINT_TAG CE911E726C629D84D85314CCF48F8C3F633A55623407B6B0C8ED1FC1F6922CA0
+// LINT_TAG 7F3CC1A3A6FD1DCB64C6F8FA5693A698F4D753980314AF6A0CF67DB15FD2C963
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5255,8 +5255,12 @@ class NcIdentificationController extends NonconformanceController {
         if (flowableCustomElements && flowableCustomElements.length > 0) {
             this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
         }
-        if (this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
-            this.ncRecord.ncFactoryCode = rec.factoryCode;
+        this.setFactoryCode(rec.factoryCode);
+    }
+
+    setFactoryCode(factoryCode) {
+        if (!this.isNcPopulatedFromRI() && !this.isNcPopulatedFromIP() && this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
+            this.ncRecord.ncFactoryCode = factoryCode;
         }
     }
 
@@ -5363,6 +5367,9 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.planner = selectedRow.planner;
             this.ncRecord.ncPnDesc = selectedRow.partDesc;
             this.ncRecord.customerNumber = selectedRow.customerNumber;
+            if (this.ncRecord.ncFactoryCode != selectedRow.factoryCode) {
+                this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
+            }
             this.updateSiteCode();
             this.loadPartNumberDetails(this.ncRecord.ncPn);
             this.dataModified();
@@ -5404,6 +5411,9 @@ class NcIdentificationController extends NonconformanceController {
                     this.ncRecord.planner = receiverData.planner;
                     this.ncRecord.ncPnDesc = receiverData.partDesc;
                     this.ncRecord.customerNumber = receiverData.customerNumber;
+                    if (this.ncRecord.ncFactoryCode != receiverData.factoryCode) {
+                        this.ncRecord.ncFactoryCode = receiverData.factoryCode;
+                    }
                     this.updateSiteCode();
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
                 }
@@ -7388,6 +7398,14 @@ class NcIdentificationController extends NonconformanceController {
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
         }, 0);
+    }
+
+    isNcPopulatedFromRI() {
+        return this.ncRecord.modLinkFrom == "RI" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
+    }
+
+    isNcPopulatedFromIP() {
+        return this.ncRecord.modLinkFrom == "IP" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
     }
 }
 

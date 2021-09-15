@@ -1,4 +1,4 @@
-// LINT_TAG 2BB51280CBAEF9A8EC3263912CEDF9A762A3F718D3718EEDF863E5EF0173A640
+// LINT_TAG 7AF80567859C2D1D9D97FE83C154CED8320B2595B87A504EB475AE5E33DB63DE
 'use strict';
 import $log from 'hlog';
 
@@ -111,6 +111,50 @@ class optionsService {
             },
         ];
         return columns;
+    }
+
+    getActiveDirectoryPersonnelDBMapGridColumns(lang, self, allowEdit) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'DatabaseField',
+                "caption":      lang.DATABASE_FIELD,
+                "allowEditing": false
+            },
+            {
+                "alignment":        'center',
+                "dataField":        'ActiveDirectoryField',
+                "caption":          lang.ACTIVE_DIRECTORY_FIELD,
+                "allowEditing":     allowEdit,
+                "editCellTemplate": (cellElement, cellInfo) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxSelectBox({
+                            "dataSource":        self.activeDirectoryAttributesList,
+                            "readOnly":          false,
+                            "value":             cellInfo.data.ActiveDirectoryField,
+                            "searchEnabled":     true,
+                            "acceptCustomValue": true,
+                            "onValueChanged":    (e) => {
+                                cellInfo.setValue(e.value);
+                            }
+                        });
+                }
+            },
+        ];
+        return columns;
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.dataService.getStgTableColumnsAndActiveDirMapping(params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.dataService.testActiveDirectoryConnection(params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.dataService.getActiveDirectoryAttributesList(params);
     }
 
     static factory (dataService) {

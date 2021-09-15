@@ -1,4 +1,4 @@
-// LINT_TAG AD5EB4DBE9DC2DCD6CEBA13B3B3C639ADA020BA224284CECF1D9F234AA0E98A6
+// LINT_TAG D91B471613C17329A9AB486CB8CD76870CBD18CE86BD90FA5FAE6E4AB60D62D1
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -377,13 +377,13 @@ class RskTaskPlanController extends RiskManagementController {
         let rskType = this.domain.getRskType();
         if (rskType) {
             if (riskRatio < rskType.riskPriorityMedThres) {
-                return this.getVariMessage('LOW');
+                return this.getVariMessage('RISK_IMPACT_LOW');
             } else if (riskRatio >= rskType.riskPriorityMedThres && riskRatio < rskType.riskPriorityHighThres) {
-                return this.getVariMessage('MEDIUM');
+                return this.getVariMessage('RISK_IMPACT_MEDIUM');
             } else if (riskRatio >= rskType.riskPriorityHighThres && riskRatio < rskType.riskPriorityExtrThres) {
-                return this.getVariMessage('HIGH');
+                return this.getVariMessage('RISK_IMPACT_HIGH');
             } else if (riskRatio >= rskType.riskPriorityExtrThres) {
-                return this.getVariMessage('EXTREME');
+                return this.getVariMessage('RISK_IMPACT_EXTREME');
             } else {
                 return null;
             }
@@ -392,14 +392,33 @@ class RskTaskPlanController extends RiskManagementController {
         }
     }
 
+    mapRiskRatiosToRiskImpact (rows) {
+        return this.getRiskImpactLabel(Math.max(...rows.map(row => row.riskRatio)));
+    }
+
     updateRiskRatio (row) {
+        let oldRiskRatio = row.riskRatio;
         row.riskRatio = this.calculateRiskRatio(row.severity, row.likelihood);
-        row.riskImpact = this.getRiskImpactLabel(row.riskRatio);
+        row.riskImpact = row.severity != null && row.likelihood != null ? this.getRiskImpactLabel(row.riskRatio) : null;
+        if (oldRiskRatio != row.riskRatio && row.riskRatio > 0) {
+            let rskType = this.domain.getRskType();
+            if (rskType && rskType.usingCaTrace == 'T') {
+                if (row.riskRatio >= rskType.riskPriorityExtrThres) {
+                    row.caRequired = rskType.riskPriorityExtrCaReq;
+                } else if (row.riskRatio >= rskType.riskPriorityHighThres && row.riskRatio < rskType.riskPriorityExtrThres) {
+                    row.caRequired = rskType.riskPriorityHighCaReq;
+                } else if (row.riskRatio >= rskType.riskPriorityMedThres && row.riskRatio < rskType.riskPriorityHighThres) {
+                    row.caRequired = rskType.riskPriorityMedCaReq;
+                } else {
+                    row.caRequired = rskType.riskPriorityLowCaReq;
+                }
+            }
+        }
     }
 
     updateReEvalRiskRatio (row) {
         row.reEvalRiskRatio = this.calculateRiskRatio(row.reEvalSeverity, row.reEvalLikelihood);
-        row.reEvalRiskImpact = this.getRiskImpactLabel(row.reEvalRiskRatio);
+        row.reEvalRiskImpact = row.reEvalSeverity != null && row.reEvalLikelihood != null ? this.getRiskImpactLabel(row.reEvalRiskRatio) : null;
     }
 
     // Open RSK Task Plan records for CA selection modal
@@ -407,7 +426,7 @@ class RskTaskPlanController extends RiskManagementController {
         let dataGrid = getGridInstance(this.rskTaskPlanGridContainer);
         dataGrid.saveEditData().then(() => {
             this.saveTaskPlans().then(() => {
-                this.rskTaskPlanRecordsForCaList = this.rskTaskPlanGridData.filter(record => !record.dateCompleted && record.caRequired == 'T' && !record.canumber);
+                this.rskTaskPlanRecordsForCaList = this.rskTaskPlanGridData.filter(record => !record.dateCompleted && record.caRequired == 'T' && !record.caNumber);
                 if (this.rskTaskPlanRecordsForCaList.length > 1) {
                     this.enableRskTaskPlanRecordsForCaOk = true;
                     angular.element('#rskTaskPlanRecordsForCa').modal('show');
@@ -426,7 +445,7 @@ class RskTaskPlanController extends RiskManagementController {
     }
 
     createLinkedCaCallback(caRecord, selectedLetters) {
-        this.rskTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
+        this.rskTaskPlanRecordsForCaList.forEach(item => item.caNumber = caRecord.caNumber);
         this.saveTaskPlans().then(success => {
             if (success) {
                 this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
@@ -450,6 +469,7 @@ class RskTaskPlanController extends RiskManagementController {
         };
         let list = this.rskTaskPlanRecordsForCaList.map(row => this.convertRowIntoLetter(row));
         let copiedRecord = angular.copy(this.rskRecord);
+        copiedRecord.maxRiskImpact = this.mapRiskRatiosToRiskImpact(this.rskTaskPlanRecordsForCaList);
         copiedRecord.rskTaskPlanGridData = this.rskTaskPlanGridData;
         copiedRecord.rskTaskPlanRecordsForCaList = this.rskTaskPlanRecordsForCaList;
         this.$q.all(list).then(lines => {
@@ -461,7 +481,7 @@ class RskTaskPlanController extends RiskManagementController {
                 "letterFieldName":     'taskSequence',    //Filed name of letter eg: ncLetter, chLetter
                 "allowLetterSelect":   true,     //If you want to create CA using multiple letter then true, else false
                 "defaultLine":         null,     //allowLetterSelect is false than set the current line as default line
-                "caDataField":         'rsknumber',       //casn or canumber in defaultLine/parentLines
+                "caDataField":         'rsknumber',       //casn or caNumber in defaultLine/parentLines
                 "moduleFk":            this.domain.getRskType().rskTypePk,
                 "moduleRev":           this.domain.getRskType().typeRev,
                 "moduleName":          "RSK",
@@ -506,7 +526,7 @@ class RskTaskPlanController extends RiskManagementController {
             "businessUnit": row.businessUnit,
             "memoText":     text
         };
-        return this.dataService.rskSaveMemo(params).then(result => result.data).then(data => {
+        return this.dataService.fmeSaveMemo(params).then(result => result.data).then(data => {
             return {
                 "taskSequence":         row.taskSequence,
                 "nclineMtsn":           data.mtsn,
@@ -521,39 +541,6 @@ class RskTaskPlanController extends RiskManagementController {
                 (this.domain.getRskType() && this.domain.getRskType().usingCaTrace != 'T') ||
                 (this.domain.rskPwadmin && this.domain.rskPwadmin.allowCaDocumentCreation != 'T') ||
                 (this.rskRecord.rskStatus != 'WP'));
-    }
-
-    // RSK Task Plan Grid Section
-
-    updateRpn (row) {
-        let oldRpn = row.rpn;
-        if (row.severity && row.occurrence && row.detection) {
-            row.rpn = row.severity * row.occurrence * row.detection;
-        } else {
-            row.rpn = 0;
-        }
-        if (oldRpn != row.rpn && row.rpn > 0) {
-            let rskType = this.domain.getRskType();
-            if (rskType && rskType.usingCaTrace == 'T') {
-                if (row.rpn >= rskType.riskPriorityExtrThres) {
-                    row.caRequired = rskType.riskPriorityExtrCaReq;
-                } else if (row.rpn >= rskType.riskPriorityHighThres && row.rpn < rskType.riskPriorityExtrThres) {
-                    row.caRequired = rskType.riskPriorityHighCaReq;
-                } else if (row.rpn >= rskType.riskPriorityMedThres && row.rpn < rskType.riskPriorityHighThres) {
-                    row.caRequired = rskType.riskPriorityMedCaReq;
-                } else {
-                    row.caRequired = rskType.riskPriorityLowCaReq;
-                }
-            }
-        }
-    }
-
-    updateReEvalRpn(row) {
-        if (row.reEvalSeverity && row.reEvalOccurrence && row.reEvalDetection) {
-            row.reEvalRpn = row.reEvalSeverity * row.reEvalOccurrence * row.reEvalDetection;
-        } else {
-            row.reEvalRpn = 0;
-        }
     }
 
     clickDelete() {
@@ -626,7 +613,7 @@ class RskTaskPlanController extends RiskManagementController {
             let rskType = this.domain.getRskType();
             if (rskType) {
                 if (taskPlan.caRequired == 'T' && rskType.usingCaTrace == 'T') {
-                    if (!taskPlan.canumber) {
+                    if (!taskPlan.caNumber) {
                         if (rskType.alwTaskPlanCompleteWoCa == 'P') {
                             this.showMessageBox('A_CA_IS_REQUIRED_FOR_THIS_TASK_PLAN_ROW_AND_NO_CA_HAS_BEEN_CREATED', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                 resolve(false);
@@ -654,7 +641,7 @@ class RskTaskPlanController extends RiskManagementController {
         return this.$q((resolve, reject) => {
             let rskType = this.domain.getRskType();
             if (rskType) {
-                if (taskPlan.canumber) {
+                if (taskPlan.caNumber) {
                     if (taskPlan.caStatus != 'CLS') {
                         if (rskType.reqClsCaForTaskPlanComp == 'P') {
                             this.showMessageBox('CA_LINKED_TO_THIS_TASK_PLAN_ROW_IS_NOT_CLOSED', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -810,7 +797,7 @@ class RskTaskPlanController extends RiskManagementController {
             "dateCompleted", "completedBy", "dateModified",
             "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid",
             "risk", "ptAreasOfImp", "severity", "likelihood", "riskImpact",
-            "owner", "action", "canumber", "reEvalSeverity", "reEvalLikelihood", "reEvalRiskImpact"
+            "owner", "action", "caNumber", "reEvalSeverity", "reEvalLikelihood", "reEvalRiskImpact"
         ];
 
         let taskObject = {

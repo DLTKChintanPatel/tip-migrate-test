@@ -1,4 +1,4 @@
-// LINT_TAG F3A24BF580D94727C97CE39C5C774E34CA32E8200AC0D2C97D47EB2978C5843C
+// LINT_TAG CCB968C33B33148A562875900F64460F895D20530248FC551443C13E56D10C8A
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -305,6 +305,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                     //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list
                     let tempMenuItemAccessList = [ 860, 861, 939 ];
                     let filterMenuItemAccessList = data.menuItemAccessList.filter(element => !tempMenuItemAccessList.includes(element.menuId));
+                    if (!this.userData.licenseInfo.fleetManagement) {
+                        let filteredOut = [ 'frmSnLogEvents', 'frmSnEvents', 'frmMTBFReporting' ];
+                        filterMenuItemAccessList = filterMenuItemAccessList.filter(element => !filteredOut.includes(element.menuItem));
+                    }
                     this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList);
                     // this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
                     this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);

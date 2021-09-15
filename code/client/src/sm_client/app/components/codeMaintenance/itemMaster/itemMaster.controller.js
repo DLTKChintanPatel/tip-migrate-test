@@ -1,4 +1,4 @@
-// LINT_TAG 251E2B2598F3A19BA0945FFE22A31A0878AF188B1B1B4F4F272CC4F89944980F
+// LINT_TAG B03D755B2809F1FA3E80790769B2884B85AF46020BE4991F364498F3EC874968
 
 'use strict';
 import $log from 'hlog';
@@ -321,6 +321,7 @@ class ItemMasterController extends ComponentController {
                         //     this.domain.criteriaGridData.push(data.data.critRecord);
                         // }
                         // data.data.gItemMaster.gItemMasterExt = data.data.gItemMasterExt;
+                        this.itemMasterScope.$broadcast('SAVE_INTERVAL_CONTROL', data.data.gItemMaster);
                         this.itemMasterScope.$broadcast( 'SAVE_CUSTOM_ELEMENT_DATA', data.data.gItemMaster );
                         this.setRecord( data.data.gItemMaster, this.Scope );
                     }
