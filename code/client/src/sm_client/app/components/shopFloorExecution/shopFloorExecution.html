@@ -622,7 +622,7 @@
 </div>
 
 <!-- Shop Data Modal -->
-<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y:auto;">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -776,7 +776,7 @@
                                             <input type="text" ng-model="vm.customElementData[element.id+'oven']"
                                                 class="form-control col-md-6"
                                                 ng-change="vm.customeElementDataUpdated()"
-                                                ng-disabled="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off"/>
+                                                ng-disabled="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off" ng-click="element.ngClickEvent()"/>
                                         </div>
                                         <div class="col-sm-6">
                                             <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
@@ -789,9 +789,9 @@
                                                 <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
                                                     capitalize = "true"
                                                     class="form-control"
-                                                    ng-keydown="vm.keypressOnInvItemNumber($event, element)" name="invItemNumberMaterialAllocation" autocomplete="off">
+                                                    ng-keydown="vm.keypressOnInvItemNumber($event, element)" name="invItemNumberMaterialAllocation" autocomplete="off" ng-click="element.ngClickEvent()">
                                                 <span
-                                                    ng-click="vm.openInventoryItemNumberFindForm('mtffresult')" 
+                                                    ng-click="vm.openInvFindFormShopDataCustomElement('mtffresult')" 
                                                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                                                     class="form-control-feedback">
                                                     <i class="fa fa-ellipsis-v">
@@ -2311,7 +2311,7 @@
 
                 <div class="row">
                     <div class="col-md-12">
-                        <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" ng-disabled="vm.selectedLotCodeDisabled" capitalize="true" autocomplete="off">
+                        <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" ng-model="vm.selectedLotCode" ng-disabled="vm.selectedLotCodeDisabled" capitalize="true" readonly autocomplete="off">
                     </div>
                 </div>
             </div>
