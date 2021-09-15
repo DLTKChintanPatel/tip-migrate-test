@@ -1,4 +1,4 @@
-// LINT_TAG 49EEFF8222C8FBF1BCF3D678BC3C9ED5591AC86763AFFBC2BA8E11C9148E7AC6
+// LINT_TAG 2510F26CE17ED93F47378209F2AC9D06A0D76180A10F55A284B84177F42D77A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,6 +21,7 @@ import correctiveActionFindForm from '../common/correctiveActionFindForm/correct
 import complaintFindForm from '../common/complaintFindForm/complaintFindForm';
 import changeManagementFindForm from '../common/changeManagementFindForm/changeManagementFindForm';
 import reassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm';
+import cmTaskPlan from './cmTaskPlan/cmTaskPlan';
 
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
@@ -38,6 +39,7 @@ let changeManagement = angular.module('app.changemanagement', [
     cmList.name,
     cmActionHistory.name,
     cmProcessing.name,
+    cmTaskPlan.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

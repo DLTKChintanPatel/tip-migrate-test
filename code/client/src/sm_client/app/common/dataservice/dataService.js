@@ -1,4 +1,4 @@
-// LINT_TAG 71A5F8FBC68C2FC04FA52AC2C70330E8AB8D977D81FAB5F9A969FEEA75807C20
+// LINT_TAG 8AC77DABFAEAA602D74072838AD6DE92ACD824EDD982F38C1F79388AF3DD1558
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10634,6 +10634,14 @@ class DataService {
 
     deleteCm(params) {
         return this.doPut("cm/delete", params);
+    }
+
+    getCmTaskPlanList(params) {
+        return this.doPut('cm/getCmTaskPlanList', params);
+    }
+
+    saveCmTaskPlans(params) {
+        return this.doPut('cm/saveCmTaskPlans', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG B096BE6C44C042618E1C318E9171A2D4E910E23EF0357D0E4715F07ADBDF9C8D
+// LINT_TAG 184DEE70890430E201DBFE9934AA800E2A37F702AC2D38D005A58B6705EB18DF
 'use strict';
 
 class CmTaskPlanService {
@@ -6,7 +6,7 @@ class CmTaskPlanService {
         this.dataService = dataService;
     }
 
-    getApqTaskCodeGridColumns(lang) {
+    getCmTaskCodeGridColumns(lang) {
         let columns = [
             {
                 "alignment": 'center',
@@ -85,7 +85,7 @@ class CmTaskPlanService {
         return columns;
     }
 
-    getApqTaskPlanGridColumns ( lang, self, $scope, $compile ) {
+    getCmTaskPlanGridColumns ( lang, self, $scope, $compile ) {
         let columns = [
             {
                 "alignment":    'center',
@@ -337,7 +337,7 @@ class CmTaskPlanService {
                 "alignment":    "center",
                 "dataField":    'scheduleStatus',
                 "caption":      lang.SCHEDULE_STATUS,
-                "allowEditing": self.domain.apqData.apqType.scheduleAutomation == "M",
+                "allowEditing": self.domain.cmData.cmType.scheduleAutomation == "M",
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.scheduleStatus;
                     if (self.isNullOrEmpty(options.data.dateCompleted)) {
@@ -357,11 +357,11 @@ class CmTaskPlanService {
         return this.dataService.validateAssignToData( request ).then( result => result.data );
     }
 
-    getApqTaskCodeList(request) {
+    getCmTaskCodeList(request) {
         return this.dataService.getDmTaskCodeList(request).then(result => result.data);
     }
 
-    getApqTaskPlanTemplateList(request) {
+    getCmTaskPlanTemplateList(request) {
         return this.dataService.getGTaskPlanTemplates(request).then(result => result.data);
     }
 
@@ -369,16 +369,16 @@ class CmTaskPlanService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    saveApqTaskPlans(request) {
-        return this.dataService.saveApqTaskPlans(request).then(result => result.data);
+    saveCmTaskPlans(request) {
+        return this.dataService.saveCmTaskPlans(request).then(result => result.data);
     }
 
-    getApqTaskPlanList ( request ) {
-        return this.dataService.getApqTaskPlanList( request ).then( result => result.data );
+    getCmTaskPlanList ( request ) {
+        return this.dataService.getCmTaskPlanList( request ).then( result => result.data );
     }
 
-    getApqTypeTaskPlanTempRelList(request) {
-        return this.dataService.getApqTypeTaskPlanTempRelList(request).then(result => result.data);
+    getCmTypeTaskPlanTempRelList(request) {
+        return this.dataService.getCmTypeTaskPlanTempRelList(request).then(result => result.data);
     }
 
     static factory(dataService) {

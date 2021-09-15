@@ -1,4 +1,4 @@
-// LINT_TAG E34A9E5F69F8BC957D8EC54DDC26C315C6CF77221097EDBD6A39D7F526AEDC99
+// LINT_TAG 62336E63A4816A6A4B0DD8ADF5AB52184185EBECF4FB0AD0221A455D46C20B60
 'use strict';
 
 class Enums {
@@ -1863,6 +1863,13 @@ class Enums {
         // Item Master Interval Control List Grid
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
+
+        // CM Task Plan Grid
+        this.CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer";
+        this.CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName";
+        this.CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer";
     }
 }
 

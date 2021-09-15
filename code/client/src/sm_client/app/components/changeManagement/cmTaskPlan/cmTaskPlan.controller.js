@@ -1,38 +1,38 @@
-// LINT_TAG 15BAE63D90993D6F1F3BDB16D53840EEADABA58659815541D068D18CF18AE04
+// LINT_TAG E5F11F20B3C0DB53B2930057B79679BFE2D01B3570E86F4DC254951181B3A2D7
 'use strict';
 import $log from 'hlog';
-import AdvProductQualityController from '../advProductQuality.controller';
+import ChangeManagementController from '../changeManagement.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridGetSelectedRowsData, initGridStateStoring, getToolBarConfig, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridGetSelectedRowKeys } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openDmTaskCodeFindForm } from '../../common/dmTaskCodeFindForm/dmTaskCodeFindForm.controller';
-import { openCmStatusPresentationModal } from "./cmStatusPresentationModal/cmStatusPresentationModal.controller";
+// import { openCmStatusPresentationModal } from "./cmStatusPresentationModal/cmStatusPresentationModal.controller";
 import { saveAttachmentBars, cancelAttachmentBars } from "../../attachmentBar/attachmentBar";
 import lodash from 'lodash';
 
-class CmTaskPlanController extends AdvProductQualityController {
-    constructor(dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, $compile, $filter, messageDialogBoxService, notificationService, cmTaskPlanService) {
-        super('cmTaskPlan', dataService, advProductQualityDomain, advProductQualityService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+class CmTaskPlanController extends ChangeManagementController {
+    constructor(dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, $compile, $filter, messageDialogBoxService, notificationService, cmTaskPlanService) {
+        super('cmTaskPlan', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
 
         let self = this;
         this.filter = $filter;
         this.cmTaskPlanService = cmTaskPlanService;
         this.$compile = $compile;
 
-        this.cmTaskPlanGridContainer = this.enums.APQ_TASK_PLAN_GRID_CONTAINER;
-        this.cmTaskPlanGridGenericName = this.enums.APQ_TASK_PLAN_GRID_GENERIC_NAME;
-        this.cmTaskCodeGridContainer = this.enums.APQ_TASK_CODE_GRID_CONTAINER;
-        this.taskPlanTemplateUpperGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
-        this.taskPlanTemplateLowerGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
+        this.cmTaskPlanGridContainer = this.enums.CM_TASK_PLAN_GRID_CONTAINER;
+        this.cmTaskPlanGridGenericName = this.enums.CM_TASK_PLAN_GRID_GENERIC_NAME;
+        this.cmTaskCodeGridContainer = this.enums.CM_TASK_CODE_GRID_CONTAINER;
+        this.taskPlanTemplateUpperGridContainer = this.enums.CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
+        this.taskPlanTemplateLowerGridContainer = this.enums.CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
         this.taskPlanTemplateUpper = [];
         this.cmTypeTaskPlanTempRelList = [];
-        this.currentSelectedRecordApqType = null;
+        this.currentSelectedRecordCmType = null;
         this.allAttachmentBarSettings = [];
         this.activate(false);
 
-        $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
+        $scope.$on( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED, () => {
             if (self.isModified) {
                 self.saveTaskPlans().then( () => {
                     self.isModified = false;
@@ -66,7 +66,7 @@ class CmTaskPlanController extends AdvProductQualityController {
     }
 
     activate(loadGridData) {
-        this.cmRecord = this.domain.getApqRecord();
+        this.cmRecord = this.domain.getCmRecord();
         this.cmTaskCodeList = [];
         this.taskPlanTemplateUpper = [];
         this.taskPlanTemplateLower = [];
@@ -75,8 +75,8 @@ class CmTaskPlanController extends AdvProductQualityController {
         this.isTaskPlanRestrictToClose = false;
 
         if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.cmRecord.cmsn) {
-            this.lockApq(this.cmRecord.cmsn);
-            this.subscribeApqRecord();
+            this.lockCm(this.cmRecord.cmsn);
+            this.subscribeCmRecord();
         }
 
         if (this.domain.cmData.cmType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.cmRecord.cmWhoResp)) {
@@ -99,25 +99,25 @@ class CmTaskPlanController extends AdvProductQualityController {
             "ngChangeEvent": this.updateTaskResultsText
         };
 
-        this.selectedApqTaskPlanRowIndex = -1;
+        this.selectedCmTaskPlanRowIndex = -1;
         this.indexNeedsToBeSelectedAfterUpdate = -1;
         this.isTaskPlanGridCellUpdating = false;
-        this.cmTaskPlanGridConfig = this.getApqTaskPlanGridConfig( this );
+        this.cmTaskPlanGridConfig = this.getCmTaskPlanGridConfig( this );
 
-        this.getApqTaskCodeList();
+        this.getCmTaskCodeList();
         this.initAttachmentBars();
         if (loadGridData) {
-            this.loadApqTaskPlanGrid();
+            this.loadCmTaskPlanGrid();
         } else {
             this.cmTaskPlanGridData = this.domain.cmTaskPlanGridData;
             this.cmTaskPlanGridData = this.filter('orderBy')(this.domain.cmTaskPlanGridData, 'taskSequence');
-            this.prepareApqTaskPlanGridData();
+            this.prepareCmTaskPlanGridData();
         }
     }
 
-    getApqTaskPlanGridConfig ( self ) {
+    getCmTaskPlanGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.cmTaskPlanService.getApqTaskPlanGridColumns( this.vari[0], self, this.scope, self.$compile );
+        gridConfig.columns = this.cmTaskPlanService.getCmTaskPlanGridColumns( this.vari[0], self, this.scope, self.$compile );
         gridConfig.editing = {
             "mode": 'cell'
         };
@@ -143,18 +143,18 @@ class CmTaskPlanController extends AdvProductQualityController {
             superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
-                self.selectedApqTaskPlanRowIndex = self.selectedApqTaskPlanRowIndex ? self.selectedApqTaskPlanRowIndex : 0;
-                console.log("selecting from contentReady", self.selectedApqTaskPlanRowIndex);
-                if (self.selectedApqTaskPlanRowIndex >= 0)
-                    e.component.selectRowsByIndexes(self.selectedApqTaskPlanRowIndex);
+                self.selectedCmTaskPlanRowIndex = self.selectedCmTaskPlanRowIndex ? self.selectedCmTaskPlanRowIndex : 0;
+                console.log("selecting from contentReady", self.selectedCmTaskPlanRowIndex);
+                if (self.selectedCmTaskPlanRowIndex >= 0)
+                    e.component.selectRowsByIndexes(self.selectedCmTaskPlanRowIndex);
                 else if (self.cmTaskPlanGridData && self.cmTaskPlanGridData.length > 0) {
-                    self.selectedApqTaskPlanRowIndex = 0;
+                    self.selectedCmTaskPlanRowIndex = 0;
                     e.component.selectRowsByIndexes(0);
                 }
             } else if (self.cmTaskPlanGridData) {
                 let index = self.cmTaskPlanGridData.findIndex(element => element.taskCode === keys[0].taskCode);
                 if (index >= 0) {
-                    self.selectedApqTaskPlanRowIndex = index;
+                    self.selectedCmTaskPlanRowIndex = index;
                     e.component.selectRowsByIndexes(index);
                 }
             }
@@ -164,8 +164,8 @@ class CmTaskPlanController extends AdvProductQualityController {
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             let currentRow = gridGetRowIndexByKey( self.cmTaskPlanGridContainer, e.key );
-            console.log("onEditingStart: ", currentRow, self.selectedApqTaskPlanRowIndex);
-            if ( self.selectedApqTaskPlanRowIndex !== currentRow ) {
+            console.log("onEditingStart: ", currentRow, self.selectedCmTaskPlanRowIndex);
+            if ( self.selectedCmTaskPlanRowIndex !== currentRow ) {
                 if (self.isModified && self.isTaskPlanGridCellUpdating) {
                     // if a record modified and we select an editing cell then selection event was triggering before update completed
                     // as a result, grid is not being saved properly and populating with the previous data
@@ -191,14 +191,14 @@ class CmTaskPlanController extends AdvProductQualityController {
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow = gridGetRowIndexByKey( self.cmTaskPlanGridContainer, e.selectedRowsData[0] );
-                console.log("Selection Changed: ", currentRow, self.selectedApqTaskPlanRowIndex);
-                if ( ( self.selectedApqTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
-                    self.selectedApqTaskPlanRowIndex = currentRow;
+                console.log("Selection Changed: ", currentRow, self.selectedCmTaskPlanRowIndex);
+                if ( ( self.selectedCmTaskPlanRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
+                    self.selectedCmTaskPlanRowIndex = currentRow;
                     if (self.isModified) {
                         self.isModified = false;
                         gridSaveEditData(self.cmTaskPlanGridContainer).then( () => {
                             self.saveTaskPlans().then( () => {
-                                console.log("selecting from selectionChanged", self.selectedApqTaskPlanRowIndex);
+                                console.log("selecting from selectionChanged", self.selectedCmTaskPlanRowIndex);
                                 e.component.selectRowsByIndexes(currentRow);
                                 self.updateViews();
                             });
@@ -246,7 +246,7 @@ class CmTaskPlanController extends AdvProductQualityController {
                 lodash.merge(rowNeedsToBeUpdate, e.data);
             }
             if (this.indexNeedsToBeSelectedAfterUpdate != -1) {
-                console.log("selecting from Row Updated", self.selectedApqTaskPlanRowIndex);
+                console.log("selecting from Row Updated", self.selectedCmTaskPlanRowIndex);
                 e.component.selectRowsByIndexes(this.indexNeedsToBeSelectedAfterUpdate);
             }
             this.indexNeedsToBeSelectedAfterUpdate = -1;
@@ -320,7 +320,7 @@ class CmTaskPlanController extends AdvProductQualityController {
         return gridConfig;
     }
 
-    // APQ Task Plan Grid Section
+    // CM Task Plan Grid Section
 
     checkIfTaskPlansAreSame(taskPlanA, taskPlanB) {
         return taskPlanA.taskCode == taskPlanB.taskCode && taskPlanA.taskSequence == taskPlanB.taskSequence;
@@ -414,14 +414,14 @@ class CmTaskPlanController extends AdvProductQualityController {
                     "cmTaskPlans":        this.cmTaskPlanGridData,
                 };
 
-                this.cmTaskPlanService.saveApqTaskPlans(request).then(data => {
+                this.cmTaskPlanService.saveCmTaskPlans(request).then(data => {
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         deferred.resolve(false);
                     } else {
                         this.isModified = false;
                         this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
-                        this.prepareApqTaskPlanGridData();
+                        this.prepareCmTaskPlanGridData();
                         deferred.resolve(true);
                     }
                 });
@@ -510,7 +510,7 @@ class CmTaskPlanController extends AdvProductQualityController {
     initAttachmentBars() {
         this.taskDescriptionAttachSettings = {
             "isViewOnly":          (this.isScreenViewOnly) ? true : false,
-            "moduleType":          "APQ",
+            "moduleType":          "CM",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -522,7 +522,7 @@ class CmTaskPlanController extends AdvProductQualityController {
 
         this.taskResultsAttachSettings = {
             "isViewOnly":          (this.isScreenViewOnly) ? true : false,
-            "moduleType":          "APQ",
+            "moduleType":          "CM",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -589,12 +589,12 @@ class CmTaskPlanController extends AdvProductQualityController {
     }
 
     // Task Code Grid Section
-    getApqTaskCodeList() {
+    getCmTaskCodeList() {
         let params = {
-            "appliesToAPQ": "T",
+            "appliesToCM":  "T",
             "businessUnit": this.userData.businessUnit
         };
-        this.cmTaskPlanService.getApqTaskCodeList(params).then(data => {
+        this.cmTaskPlanService.getCmTaskCodeList(params).then(data => {
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -603,15 +603,15 @@ class CmTaskPlanController extends AdvProductQualityController {
         });
     }
 
-    openApqTaskCodeGrid() {
+    openCmTaskCodeGrid() {
         this.cmTaskCodeGridData = angular.copy(this.cmTaskCodeList);
-        this.cmTaskCodeGridConfig = this.getApqTaskCodeGridConfig();
-        angular.element('#ApqTaskCodeModal').modal('show');
+        this.cmTaskCodeGridConfig = this.getCmTaskCodeGridConfig();
+        angular.element('#CmTaskCodeModal').modal('show');
     }
 
-    getApqTaskCodeGridConfig() {
+    getCmTaskCodeGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.cmTaskPlanService.getApqTaskCodeGridColumns(this.vari[0]);
+        gridConfig.columns = this.cmTaskPlanService.getCmTaskCodeGridColumns(this.vari[0]);
         gridConfig.selection = {
             "mode":     "multiple",
             "pageSize": 5
@@ -635,7 +635,7 @@ class CmTaskPlanController extends AdvProductQualityController {
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            this.loadApqTaskCodeMemoText(e);
+            this.loadCmTaskCodeMemoText(e);
         };
         return gridConfig;
     }
@@ -657,7 +657,7 @@ class CmTaskPlanController extends AdvProductQualityController {
         dataGrid.saveEditData().then(() => {
             this.saveTaskPlans().then((data) => {
                 if (data) {
-                    this.navBackToApqProcessing();
+                    this.navBackToCmProcessing();
                 }
             });
         });
@@ -666,11 +666,11 @@ class CmTaskPlanController extends AdvProductQualityController {
     cancelAndNavBack() {
         cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
             this.isModified = false;
-            this.navBackToApqProcessing();
+            this.navBackToCmProcessing();
         });
     }
 
-    loadApqTaskCodeMemoText(e) {
+    loadCmTaskCodeMemoText(e) {
         var self = this;
         e.currentSelectedRowKeys.forEach(function (rowData) {
             let cmTaskCodeTextReqDto = {
@@ -689,10 +689,10 @@ class CmTaskPlanController extends AdvProductQualityController {
         });
     }
 
-    insertTaskByApqTaskCode() {
+    insertTaskByCmTaskCode() {
         let dataGrid = getGridInstance(this.cmTaskCodeGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData(0);
-        angular.element('#ApqTaskCodeModal').modal('hide');
+        angular.element('#CmTaskCodeModal').modal('hide');
         let lastSequence = this.findLastSequenceNumber();
         let row = this.getSelectedRow();
         if (row) {
@@ -782,19 +782,21 @@ class CmTaskPlanController extends AdvProductQualityController {
             this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
             let params = {
                 "RStatus":      "A",
-                "appliesToAPQ": "T",
+                "appliesToCm":  "T",
                 "businessUnit": this.userData.businessUnit
             };
-            this.cmTaskPlanService.getApqTaskPlanTemplateList(params).then(data => {
+            this.cmTaskPlanService.getCmTaskPlanTemplateList(params).then(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.taskPlanTemplateUpper = data.taskPlanTemplates ? data.taskPlanTemplates : [];
-                    this.getApqTypeTaskPlanTempRelList();
+                    // this.getCmTypeTaskPlanTempRelList();
+                    this.showCmTaskPlanTemplateModal();
                 }
             });
         } else {
-            this.getApqTypeTaskPlanTempRelList();
+            // this.getCmTypeTaskPlanTempRelList();
+            this.showCmTaskPlanTemplateModal();
         }
     }
 
@@ -842,12 +844,12 @@ class CmTaskPlanController extends AdvProductQualityController {
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            this.loadApqTaskTemplateMemoText(e);
+            this.loadCmTaskTemplateMemoText(e);
         };
         return gridConfig;
     }
 
-    loadApqTaskTemplateMemoText(e) {
+    loadCmTaskTemplateMemoText(e) {
         var self = this;
         e.currentSelectedRowKeys.forEach(function (rowData) {
             let cmTaskTemplateTextReqDto = {
@@ -867,7 +869,7 @@ class CmTaskPlanController extends AdvProductQualityController {
     }
 
     insertTaskUsingTemplate() {
-        angular.element('#ApqTaskPlanTemplateModal').modal('hide');
+        angular.element('#CmTaskPlanTemplateModal').modal('hide');
         let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
         selectedRowsCopy.sort((a, b)=>{
@@ -889,7 +891,7 @@ class CmTaskPlanController extends AdvProductQualityController {
                 copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = rowData.businessUnit;
                 copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = rowData.attachGrpTaskPlan;
-                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'APQ';
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'CM';
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
@@ -906,9 +908,9 @@ class CmTaskPlanController extends AdvProductQualityController {
         } );
     }
 
-    navBackToApqProcessing() {
-        this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
-            this.$state.go('app.advproductquality.cmprocessing');
+    navBackToCmProcessing() {
+        this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {
+            this.$state.go('app.changemanagement.cmprocessing');
         });
     }
 
@@ -968,12 +970,12 @@ class CmTaskPlanController extends AdvProductQualityController {
         return true;
     }
 
-    loadApqTaskPlanGrid () {
+    loadCmTaskPlanGrid () {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "cmsn":         this.cmRecord.cmsn
         };
-        this.cmTaskPlanService.getApqTaskPlanList( params )
+        this.cmTaskPlanService.getCmTaskPlanList( params )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if (data.message) {
@@ -981,7 +983,7 @@ class CmTaskPlanController extends AdvProductQualityController {
                 } else {
                     this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
                     this.domain.cmTaskPlanGridData = this.cmTaskPlanGridData;
-                    this.prepareApqTaskPlanGridData();
+                    this.prepareCmTaskPlanGridData();
                 }
             } );
     }
@@ -1021,7 +1023,7 @@ class CmTaskPlanController extends AdvProductQualityController {
         this.riskDesc = selectedRow.riskDesc;
         this.riskMitigations = selectedRow.riskMitigations;
         this.riskModalModified = false;
-        this.currentSelectedApqTaskPlanRow = selectedRow;
+        this.currentSelectedCmTaskPlanRow = selectedRow;
         dataGrid.selectRowsByIndexes(rowIndex);
         angular.element('#riskAssessmentModal').modal('show');
     }
@@ -1077,27 +1079,26 @@ class CmTaskPlanController extends AdvProductQualityController {
 
     getMemoText(mtsn, isResult) {
         let resultTextReqDto = {
-            "moduleType":   "APQ",
+            "moduleType":   "CM",
             "rStatus":      "A",
             "mtsn":         mtsn,
             "businessUnit": this.userData.businessUnit
         };
         if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
-            this.cmTaskPlanService.getMemoText( resultTextReqDto )
-                .then( data => {
-                    if (isResult) {
-                        this.taskResultsText = data.text;
-                    } else {
-                        this.taskDescText = data.text;
-                    }
-                });
+            this.cmTaskPlanService.getMemoText(resultTextReqDto).then(data => {
+                if (isResult) {
+                    this.taskResultsText = data.text;
+                } else {
+                    this.taskDescText = data.text;
+                }
+            });
         }
     }
 
     openDmTaskCodeFindForm(rowIndex) {
         this.rowIndexForTaskCodeFindForm = rowIndex;
         angular.element("#dmTaskCodeQuery").modal('show');
-        openDmTaskCodeFindForm(this, false, "APQ");
+        openDmTaskCodeFindForm(this, false, "CM");
     }
 
     dmTaskCodeFindFormGridClickOK(data) {
@@ -1145,7 +1146,7 @@ class CmTaskPlanController extends AdvProductQualityController {
     }
 
     validateDateActionDue(value, rowIndex, cellElement, self) {
-        if (self.domain.getApqType() && self.domain.getApqType().reqTaskActionDueDate && self.isNullOrEmpty(value)) {
+        if (self.domain.getCmType() && self.domain.getCmType().reqTaskActionDueDate && self.isNullOrEmpty(value)) {
             self.showMessageBox("INVALID_ACTION_DUE_DATE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 let dataGrid = getGridInstance(self.cmTaskPlanGridContainer);
                 dataGrid.focus(cellElement);
@@ -1160,7 +1161,7 @@ class CmTaskPlanController extends AdvProductQualityController {
         openCmStatusPresentationModal(this.cmTaskPlanGridData, this.cmRecord);
     }
 
-    prepareApqTaskPlanGridData() {
+    prepareCmTaskPlanGridData() {
         this.cmTaskPlanGridData = this.filter('orderBy')(this.cmTaskPlanGridData, 'taskSequence');
         this.cmTaskPlanGridData.forEach(row => {
             row.isTaskPlanTextRevised = "F";
@@ -1185,15 +1186,16 @@ class CmTaskPlanController extends AdvProductQualityController {
         return isCompleted;
     }
 
-    getApqTypeTaskPlanTempRelList() {
-        if (this.currentSelectedRecordApqType != this.domain.getApqType().type) {
-            this.currentSelectedRecordApqType = this.domain.getApqType().type;
+    // TODO: not sure whether we need it for CM module or not
+    getCmTypeTaskPlanTempRelList() {
+        if (this.currentSelectedRecordCmType != this.domain.getCmType().type) {
+            this.currentSelectedRecordCmType = this.domain.getCmType().type;
             let params = {
-                "type":         this.currentSelectedRecordApqType,
+                "type":         this.currentSelectedRecordCmType,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.cmTaskPlanService.getApqTypeTaskPlanTempRelList(params).then(data => {
+            this.cmTaskPlanService.getCmTypeTaskPlanTempRelList(params).then(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1209,17 +1211,17 @@ class CmTaskPlanController extends AdvProductQualityController {
                             });
                         });
                     }
-                    this.showApqTaskPlanTemplateModal();
+                    // this.showCmTaskPlanTemplateModal();
                 }
             });
         } else {
-            this.showApqTaskPlanTemplateModal();
+            // this.showCmTaskPlanTemplateModal();
         }
     }
 
-    showApqTaskPlanTemplateModal() {
-        angular.element('#ApqTaskPlanTemplateModal').modal('show');
-        setTimeout(() => {
+    showCmTaskPlanTemplateModal() {
+        angular.element('#CmTaskPlanTemplateModal').modal('show');
+        this.timeout(() => {
             let dataGrid = getGridInstance(this.taskPlanTemplateUpperGridContainer);
             dataGrid.selectRowsByIndexes(0);
             this.cmTaskTemplateText = '';

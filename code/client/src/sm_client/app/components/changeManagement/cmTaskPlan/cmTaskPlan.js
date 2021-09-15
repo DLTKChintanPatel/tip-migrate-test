@@ -1,4 +1,4 @@
-// LINT_TAG 4CFC027A890F0CC6B2FDE4FD7978AF56E659D6530DE8AE6B76FB7E89DCDD80F2
+// LINT_TAG AD56CDD39585C35B441C79620AF3A85E6963B5AE4F750764BD8B488002F83E3E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,7 @@ import cmTaskPlanComponent from './cmTaskPlan.component.js';
 import CmTaskPlanService from './cmTaskPlan.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import dmTaskCodeFindFormModule from '../../common/dmTaskCodeFindForm/dmTaskCodeFindForm';
-import cmStatusPresentationModal from "./cmStatusPresentationModal/cmStatusPresentationModal";
+// import cmStatusPresentationModal from "./cmStatusPresentationModal/cmStatusPresentationModal";
 
 let cmTaskPlan = angular.module('cmTaskPlan', [
     'dx',
@@ -20,7 +20,7 @@ let cmTaskPlan = angular.module('cmTaskPlan', [
     ZoomMemoForm.name,
     Grid.name,
     dmTaskCodeFindFormModule.name,
-    cmStatusPresentationModal.name
+    // cmStatusPresentationModal.name
 ]).config(($stateProvider, $urlRouterProvider) => {
     $urlRouterProvider.otherwise('/');
     $stateProvider.state('app.changemanagement.cmtaskplan', {
