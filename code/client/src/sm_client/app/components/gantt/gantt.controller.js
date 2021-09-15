@@ -1,4 +1,4 @@
-// LINT_TAG EB0A59B2315D45014A48B98EFED20964864717714C1C0AEAD16BCB763C7C2BE6
+// LINT_TAG ACE773CE2D0E30A4AEB3C267DF07818BFA1E0D6156D94E6FCE7938037AD9B144
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -154,6 +154,9 @@ export class GanttController {
  * @param {*} milestoneTime time value specified for a milestone task(Diamond on the chart)
  */
 export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime, schedule, scheduleStatus, dateCompleted) {
+    if (!startTime && !endTime) {
+        return;
+    }
     if (startTime && (!endTime || new Date(startTime) < new Date(endTime))) {
         return {
             id,

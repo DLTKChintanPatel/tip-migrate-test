@@ -1,4 +1,4 @@
-// LINT_TAG FA2F49CD2B9EBCA5C93BCBB846DE13133B3D5F8F01E9C0A39183815BF7AB714A
+// LINT_TAG 1294B6DC251DEF25DDC8203DE336560EB8A641BD005F152A39C93465F3CC4CD8
 'use strict';
 import $log from 'hlog';
 
@@ -206,6 +206,9 @@ class ApqRiskStatusGanttChartController {
             }
         });
         ganttChartConfig.allowSelection = false;
+        ganttChartConfig.onContextMenuPreparing = (e) => {
+            e.cancel = true;
+        };
         let ganttTaskList = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
         let parentIdxList = [];
         let taskIdx = 0;
