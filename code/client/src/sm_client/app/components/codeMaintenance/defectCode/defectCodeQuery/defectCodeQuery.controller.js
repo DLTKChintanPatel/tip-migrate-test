@@ -1,4 +1,4 @@
-// LINT_TAG 31630462FD317D9337813023DF724687E564E0C59C9800735B271EB43B76EE3D
+// LINT_TAG A256B6FCE26B25B9497B24FDB54C0E6A8F32960546097BB2859CC1350E82691E
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -50,7 +50,7 @@ class DefectCodeQueryController extends DefectCodeController {
             "componentDefect":          this.domain.queryData.componentDefect ? this.domain.queryData.componentDefect == true ? "T" : "F" : null,
             "assembly":                 this.domain.queryData.assembly ? this.domain.queryData.assembly == true ? "T" : "F" : null,
             "operErrorDefect":          this.domain.queryData.operErrorDefect ? this.domain.queryData.operErrorDefect == true ? "T" : "F" : null,
-            "appliesToMtbfReporting":   this.domain.queryData.appliesToMtbfReporting ? this.domain.QueryData.appliesToMtbfReporting == true ? "T" : "F" : null
+            "appliesToMtbfReporting":   this.domain.queryData.appliesToMtbfReporting ? this.domain.queryData.appliesToMtbfReporting == true ? "T" : "F" : null
         };
         this.dataService.getDefectCodesList( params )
             .then( data => {
