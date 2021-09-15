@@ -1,4 +1,4 @@
-// LINT_TAG 3C583278D2ED806945F2F7556815B2861D43A6FE585E7EAE97DEE5899D235DF0
+// LINT_TAG 3E63E4CC4F83CCFBF4DC077FEF7F8E35E6E3F002EA9A655416865887D5E196B9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -7,13 +7,14 @@ import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
+import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
 import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
@@ -21,8 +22,8 @@ import com.tiptech.tipqadatamodel.domain.CmChangePriority;
 import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
-import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -38,17 +39,18 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import com.tiptech.tipqaservices.dto.ApqDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmAdditionalInfoDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
-import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -154,6 +156,9 @@ public class ChangeManagementService {
 
     @Autowired
     private ManufacturingPlanDAO manufacturingPlanDAO;
+
+    @Autowired
+    private CmTaskPlanDAO cmTaskPlanDAO;
 
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -689,5 +694,11 @@ public class ChangeManagementService {
 
     public void deleteCm(CmDeleteRequestDTO req) {
         cmRecordDAO.deleteCm(req.getBusinessUnit(), req.getCmsn());
+    }
+
+    public CmTaskPlanListResponseDTO getCmTaskPlanList(CmTaskPlanListRequestDTO request) {
+        CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
+        response.setCmTaskPlanList(cmTaskPlanDAO.getCmTaskPlanListByCmsn(request.getBusinessUnit(), request.getCmsn()));
+        return response;
     }
 }
