@@ -1,4 +1,4 @@
-// LINT_TAG 3C59FC2DA263B47262198635BEF602FD48F894952474EC1077B5EE439BE78038
+// LINT_TAG AA7F0DA4876FEA69B93D7DCD038A4DD7823B2996DBD96E1CF55F6E983CD621D9
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -49,7 +49,7 @@ public class ChangeManagementController {
     }
 
     @RequestMapping(value = "/cm/getCmActionHistoryList", method = RequestMethod.PUT)
-    public CmActionHistoryListResponseDTO getApqActionHistoryList(@RequestBody CmActionHistoryListRequestDTO request) {
+    public CmActionHistoryListResponseDTO getCmActionHistoryList(@RequestBody CmActionHistoryListRequestDTO request) {
         CmActionHistoryListResponseDTO response = new CmActionHistoryListResponseDTO();
         try {
             if (request != null && request.validate()) {
