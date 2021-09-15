@@ -1,4 +1,4 @@
-// LINT_TAG A7C164CA9AD84454BD987C69445A2BE2E1CBB41D9B95D641ADD267EC05CAADD
+// LINT_TAG 7B0C24591FEB782748B3FDCBBD5D9E1323C953EA3155FE47895318741D1713D8
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -63,14 +63,23 @@ public class GUiElements  extends DomainBase {
     private String appliesToFleetManagement;
     private String segmentStyle;
     private String segmentStyleFormData;
-    private String segmentStyleIncremental;
+    private String segmentStyleHours;
+    private String segmentStyleUse;
 
-    public String getSegmentStyleIncremental() {
-        return segmentStyleIncremental;
+    public String getSegmentStyleUse() {
+        return segmentStyleUse;
     }
 
-    public void setSegmentStyleIncremental(String segmentStyleIncremental) {
-        this.segmentStyleIncremental = segmentStyleIncremental;
+    public void setSegmentStyleUse(String segmentStyleUse) {
+        this.segmentStyleUse = segmentStyleUse;
+    }
+
+    public String getSegmentStyleHours() {
+        return segmentStyleHours;
+    }
+
+    public void setSegmentStyleHours(String segmentStyleHours) {
+        this.segmentStyleHours = segmentStyleHours;
     }
 
     public String getSegmentStyleFormData() {
