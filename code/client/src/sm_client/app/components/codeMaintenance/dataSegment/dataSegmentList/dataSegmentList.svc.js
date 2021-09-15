@@ -1,4 +1,4 @@
-// LINT_TAG 40A6D16BE96ADBA68BCCFB31596A05BB77CAA39ADD3374EB50C460E76D2094D0
+// LINT_TAG C4C6951E5CBB96953EF735DA336B1C46009D916C980069195F5994BA3EE7485E
 'use strict';
 
 class dataSegmentListService {
@@ -29,7 +29,7 @@ class dataSegmentListService {
                 "alignment":    'center',
                 "dataField":    'elementType',
                 "caption":      lang.SEGMENT_TYPE,
-                "cellTemplate": function (container, options) {
+                "cellTemplate": (container, options) => {
                     let segmentType = segmentTypeList.find( x => x.id === options.data.elementType );
                     container[0].innerText = segmentType ? segmentType.name : options.data.elementType;
                 }
@@ -43,8 +43,8 @@ class dataSegmentListService {
                 "alignment":    'center',
                 "dataField":    'dataCaptureLevel',
                 "caption":      lang.DATA_CAPTURE_LEVEL,
-                "cellTemplate": function (container, options) {
-                    let segmentType = self.getSegmentTypeList(lang).find( x => x.type === options.data.dataCaptureLevel );
+                "cellTemplate": (container, options) => {
+                    let segmentType = this.getSegmentTypeList(lang).find( x => x.type === options.data.dataCaptureLevel );
                     container[0].innerText = segmentType ? segmentType.name : options.data.dataCaptureLevel;
                 }
             },
@@ -53,7 +53,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToOperation',
                 "caption":            lang.APPLIES_TO_OPERATION,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToOperation == 'T' || data.appliesToOperation == true) ? true : false;
                     return cellvalue;
                 }
@@ -63,7 +63,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToAM',
                 "caption":            lang.APPLIES_TO_AM,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToAM == 'T' || data.appliesToAM == true) ? true : false;
                     return cellvalue;
                 }
@@ -73,7 +73,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToFleetManagement',
                 "caption":            lang.APPLIES_TO_FLEET_MANAGEMENT,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToFleetManagement == 'T' || data.appliesToFleetManagement == true) ? true : false;
                     return cellvalue;
                 }
@@ -83,7 +83,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToDM',
                 "caption":            lang.APPLIES_TO_DM,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToDM == 'T' || data.appliesToDM == true) ? true : false;
                     return cellvalue;
                 }
@@ -93,7 +93,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToGT',
                 "caption":            lang.APPLIES_TO_GT,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToGT == 'T' || data.appliesToGT == true) ? true : false;
                     return cellvalue;
                 }
@@ -103,7 +103,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToCA',
                 "caption":            lang.APPLIES_TO_CA_NAME,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToCA == 'T' || data.appliesToCA == true) ? true : false;
                     return cellvalue;
                 }
@@ -113,7 +113,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToNC',
                 "caption":            lang.APPLIES_TO_NC_NAME,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToNC == 'T' || data.appliesToNC == true) ? true : false;
                     return cellvalue;
                 }
@@ -123,7 +123,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToRI',
                 "caption":            lang.APPLIES_TO_RI,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToRI == 'T' || data.appliesToRI == true) ? true : false;
                     return cellvalue;
                 }
@@ -133,7 +133,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToIP',
                 "caption":            lang.APPLIES_TO_IP,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToIP == 'T' || data.appliesToIP == true) ? true : false;
                     return cellvalue;
                 }
@@ -143,7 +143,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToCH',
                 "caption":            lang.APPLIES_TO_CH,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToCH == 'T' || data.appliesToCH == true) ? true : false;
                     return cellvalue;
                 }
@@ -153,7 +153,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToSR',
                 "caption":            lang.APPLIES_TO_SR,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToSR == 'T' || data.appliesToSR == true) ? true : false;
                     return cellvalue;
                 }
@@ -163,7 +163,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToAPQ',
                 "caption":            lang.APPLIES_TO_APQ,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToAPQ == 'T' || data.appliesToAPQ == true) ? true : false;
                     return cellvalue;
                 }
@@ -173,7 +173,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToRSK',
                 "caption":            lang.APPLIES_TO_RSK,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToRSK == 'T' || data.appliesToRSK == true) ? true : false;
                     return cellvalue;
                 }
@@ -183,7 +183,7 @@ class dataSegmentListService {
                 "dataField":          'appliesToFME',
                 "caption":            lang.APPLIES_TO_FME,
                 "dataType":           'boolean',
-                "calculateCellValue": function (data) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToFME == 'T' || data.appliesToFME == true) ? true : false;
                     return cellvalue;
                 }
