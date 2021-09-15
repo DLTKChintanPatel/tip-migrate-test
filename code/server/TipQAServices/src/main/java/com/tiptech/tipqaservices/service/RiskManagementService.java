@@ -1,4 +1,4 @@
-// LINT_TAG 7BFCEB018B57847FFEFECBFC16EB4EC32EFD30E829EC0E6664A9C00EB86FB709
+// LINT_TAG E0D4843FA21F7C40A9105536208D1E953BEEDAC0A2445CED28049FEE7A8B6AAA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1548,14 +1548,14 @@ public class RiskManagementService extends BaseDAO {
         return response;
     }
 
-    public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskTypePotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) {
+    public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskPotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) {
         PotentialAreasOfImpactSaveUpdateResponseDTO response = new PotentialAreasOfImpactSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         RskPotAreaOfImpact rskPotAreaOfImpact = null;
         if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() == 0) {
             rskPotAreaOfImpact = riskManagementDAO.getPotentialAreasOfImpact(request.getRskPotAreaOfImpact().getPotAreaOfImpactName(), businessUnitList);
             if (rskPotAreaOfImpact != null) {
-                response.setMessage("DUPLICATE_CATEGORY_CODE");
+                response.setMessage("DUPLICATE");
                 return response;
             } else {
                 rskPotAreaOfImpact = request.getRskPotAreaOfImpact();

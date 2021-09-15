@@ -1,10 +1,10 @@
-// LINT_TAG 7E9374F69AFF7C22F7DB9E188E1FB05C34E4F5EA8D80EA0C20AA87124B92AF7C
+// LINT_TAG C34FF1C75A65EEA3D47822868EB9DDD6186CF85BB8174BC4B5E15BC3227D8207
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -14,8 +14,8 @@ public class RskTypeProcessReportRel extends DomainBase {
     private String reportSetupType;
     private String businessUnit;
     private String revisedBy;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public long getRskTypeProcessReportRelPk() {

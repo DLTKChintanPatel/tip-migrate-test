@@ -1,4 +1,4 @@
-// LINT_TAG 205213880CC671CF8E464FBE875ACF74ECB66EB8F7193840CE9D64636ADA7B6F
+// LINT_TAG D00899900B487CC2465411E3AD4EEF5D8D65DECCE6DC6BFB1C816FD057ABA8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1642,5 +1642,14 @@ public class SecurityDAO extends BaseDAO {
             sb.append(") MA ON MNU.MENU_ID = MA.MENU_ID ");
 
             return sb;
+    }
+
+    public List getUserCMypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        //TODO: G_SEC_TO_CM_TYPE table is yet to be created under TWJ-5820
+        List<String> userCMTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_CREATE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userCMTypesCreateList);
+        userCMTypesCreateList.addAll(temp);
+        return userCMTypesCreateList;
     }
 }

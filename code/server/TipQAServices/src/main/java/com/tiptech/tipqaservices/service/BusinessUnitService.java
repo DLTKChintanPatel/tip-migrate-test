@@ -566,7 +566,8 @@ public class BusinessUnitService {
         String lData = request.getStrReportHeaderImage();
         
         Session session = sessionFactory.getCurrentSession();
-        
+
+        businessUnit.setIpTypeCodeDefault(getDefaultIpTypeCode());
         businessUnit.setDateRevised(utilDAO.getCurrentUTCDate());
         businessUnit.setBusinessUnitRev(1);
         businessUnit.setRevisedBy(userInfo.getLoginId());
@@ -1020,7 +1021,7 @@ public class BusinessUnitService {
         ipType.setProcessGrpOrd(Long.valueOf(1));
         ipType.setDfltNewInspType("L");
         ipType.setCountry("USA");
-        ipType.setTypeCode("DEFAULT");
+        ipType.setTypeCode(getDefaultIpTypeCode());
         ipType.setBusinessUnit(businessUnit);
         ipType.setTypeRev(1);
         ipType.setTypeDesc("Default Inspection Type");
@@ -1029,6 +1030,10 @@ public class BusinessUnitService {
         ipType.setRevisedBy("system");
         ipType.setLockManProcRef("F");
         
+    }
+
+    private String getDefaultIpTypeCode() {
+        return "DEFAULT";
     }
     
     

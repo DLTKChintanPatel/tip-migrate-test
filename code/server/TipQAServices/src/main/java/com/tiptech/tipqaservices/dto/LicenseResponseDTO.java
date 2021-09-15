@@ -1,4 +1,4 @@
-// LINT_TAG F13219C3158D667F04C99D7CEB4FF095B6644A7F7AB000C1E6D549E0ED356BC6
+// LINT_TAG 61A8106DD082CC7FEBDBE4F04298043A2F0AF33B083AE7611203CD30509C47EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -62,6 +63,7 @@ public class LicenseResponseDTO extends BaseDTO {
     private int overageDelayInSeconds;
     private boolean fme;
     private boolean rsk;
+    private boolean fleetManagement;
     public boolean viewonlylicense;
     public boolean customerlicense;
     public boolean supplierlicense;
@@ -109,6 +111,14 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setRsk(boolean rsk) {
         this.rsk = rsk;
+    }
+
+    public boolean isFleetManagement() {
+        return fleetManagement;
+    }
+
+    public void setFleetManagement(boolean fleetManagement) {
+        this.fleetManagement = fleetManagement;
     }
 
     public LicenseResponseDTO() {

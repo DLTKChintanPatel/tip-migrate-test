@@ -1,4 +1,4 @@
-// LINT_TAG BAD78CD4C1FE782747D7C1FAFC1E26F045AAA6F20236F64B8D113C24513EE7A4
+// LINT_TAG A9185E51C9C54901B8538905B18359A14937CD32E59BA0F93E871ADFFEF2B33F
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -43,6 +43,18 @@ public class CmTypeHist extends DomainBase {
     private Long escOverdueWa;
     private Long escNotifyWcl;
     private Long escOverdueWcl;
+    private String notifiTempltWarnUser;
+    private String notifiTempltEscalation;
+    private String reqTaskActionDueDate;
+    private String sendTaskEmailAssigned;
+    private String sendTaskEmailPrior;
+    private String notifiTempltTaskCompleted;
+    private String notifiTempltReassigned;
+    private String sendEmailReassigned;
+
+    //comments
+    private Long commentsMtsn;
+    private long attachmentGrp;
 
     // UI Configuration - Identification
     private String forceCmSummary;
@@ -683,5 +695,85 @@ public class CmTypeHist extends DomainBase {
 
     public void setOwnerValidate(String ownerValidate) {
         this.ownerValidate = ownerValidate;
+    }
+
+    public String getNotifiTempltWarnUser() {
+        return notifiTempltWarnUser;
+    }
+
+    public void setNotifiTempltWarnUser(String notifiTempltWarnUser) {
+        this.notifiTempltWarnUser = notifiTempltWarnUser;
+    }
+
+    public String getNotifiTempltEscalation() {
+        return notifiTempltEscalation;
+    }
+
+    public void setNotifiTempltEscalation(String notifiTempltEscalation) {
+        this.notifiTempltEscalation = notifiTempltEscalation;
+    }
+
+    public String getReqTaskActionDueDate() {
+        return reqTaskActionDueDate;
+    }
+
+    public void setReqTaskActionDueDate(String reqTaskActionDueDate) {
+        this.reqTaskActionDueDate = reqTaskActionDueDate;
+    }
+
+    public String getSendTaskEmailAssigned() {
+        return sendTaskEmailAssigned;
+    }
+
+    public void setSendTaskEmailAssigned(String sendTaskEmailAssigned) {
+        this.sendTaskEmailAssigned = sendTaskEmailAssigned;
+    }
+
+    public String getSendTaskEmailPrior() {
+        return sendTaskEmailPrior;
+    }
+
+    public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
+        this.sendTaskEmailPrior = sendTaskEmailPrior;
+    }
+
+    public String getNotifiTempltTaskCompleted() {
+        return notifiTempltTaskCompleted;
+    }
+
+    public void setNotifiTempltTaskCompleted(String notifiTempltTaskCompleted) {
+        this.notifiTempltTaskCompleted = notifiTempltTaskCompleted;
+    }
+
+    public String getNotifiTempltReassigned() {
+        return notifiTempltReassigned;
+    }
+
+    public void setNotifiTempltReassigned(String notifiTempltReassigned) {
+        this.notifiTempltReassigned = notifiTempltReassigned;
+    }
+
+    public String getSendEmailReassigned() {
+        return sendEmailReassigned;
+    }
+
+    public void setSendEmailReassigned(String sendEmailReassigned) {
+        this.sendEmailReassigned = sendEmailReassigned;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }

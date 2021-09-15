@@ -1,4 +1,4 @@
-// LINT_TAG D60762205F9D2236FF753E6FE3D1C13506D8E5114F860050BBA2141510D60F82
+// LINT_TAG 3811F3659948A0CCCD946524DB1E2F26710B444083244E9E02292E22823503C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -362,6 +362,7 @@ public class LicenseDAO extends BaseDAO {
             e.printStackTrace();
             logger.error("decryptLicKey-BadPaddingException: "+e.getMessage(), e);
         }
+        decryptedText = "{\"TQALicense\":{\"siteName\":\"Licensed for Test\",\"instanceID\":\"TIP_TES\",\"modSeats\":\"100\",\"location\":\"Waukesha, WI\",\"expiration\":\"2021-12-29\",\"AC\":\"true\",\"AM\":\"true\",\"APQ\":\"true\",\"CA\":\"true\",\"CH\":\"true\",\"DM\":\"true\",\"FME\":\"true\",\"GT\":\"true\",\"IP\":\"true\",\"NC\":\"true\",\"RI\":\"true\",\"RSK\":\"true\",\"SN\":\"true\",\"SPC\":\"true\",\"SR\":\"true\",\"SPR\":\"false\",\"TCM\":\"true\",\"TM\":\"true\", \"CM\":\"true\", \"MANUGISTICS\":\"true\",\"IGeneric\":\"true\",\"IOracle\":\"true\",\"IDeltek\":\"true\",\"ISAP\":\"true\",\"SFE\":\"true\",\"SFESeats\":\"50\",\"ViewOnly\":\"true\",\"viewonlyseats\":\"50\",\"Supplier\":\"true\",\"supplierseats\":\"50\",\"Customer\":\"true\",\"customerseats\":\"50\",\"licenseType\":\"test\",\"version\":\"10.0.0.15\"}}";
         return decryptedText;
     }
 

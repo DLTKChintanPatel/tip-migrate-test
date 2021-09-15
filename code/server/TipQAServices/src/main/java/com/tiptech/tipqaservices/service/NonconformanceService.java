@@ -1,4 +1,4 @@
-// LINT_TAG 93F19C5C31155B02484551B6D916C5CFFE21C8F3948D74C469D532863EEDC7BD
+// LINT_TAG 3F71028B3679240B7475F237D885473EB72747C0E01BEC961823F4C18663C67E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -974,7 +974,8 @@ public class NonconformanceService {
                     nonconformance.setPlanner(part.getPartPlanner());
                 }
 
-                if (isNullorEmpty(nonconformance.getNcFactoryCode()) && nonNull(part.getFactoryCode())) {
+                if (isNullorEmpty(nonconformance.getNcFactoryCode()) && nonNull(part.getFactoryCode())
+                        && !aRequest.isPreventPopulatingFactoryCodeFromPartNumber()) { // For a Mod Link NC with IP populated, if Factory Code is blank, do not pull factory code from Item Master
                     nonconformance.setNcFactoryCode(part.getFactoryCode());
                 }
 
@@ -3489,6 +3490,12 @@ public class NonconformanceService {
             if (nonconformance != null) {
                 siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? nonconformance.getSiteCode() : bu.getDefaultSiteCode();
                 subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, bu.getBusinessUnit());
+            }
+        }
+        if(!isNullorEmpty(aRequest.getSupplierNumber())) {
+            GVendor gVendor = gVendorDAO.getGVendor(aRequest.getSupplierNumber(), businessUnits);
+            if (!isNull(gVendor)) {
+                nonconformance.setSupplierName(gVendor.getVName());
             }
         }
 

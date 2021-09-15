@@ -1,4 +1,4 @@
-// LINT_TAG C1D35A3D65FE8A2CDED5D3F58CA50DC554D848C91F42AD63EE219BD139A6428
+// LINT_TAG 3F87AA7ABBC38317B397CEFC6C45A739FB6DE66279E4C6743ADCEBD3E2ED6C01
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.ApqSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.ChSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.FmeSubscriptionRelation;
+import com.tiptech.tipqadatamodel.domain.RskSubscriptionRelation;
 import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionDeleteRequestDTO;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.FmeSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApqSubscriptionDeleteRequestDTO;
@@ -36,6 +38,11 @@ import com.tiptech.tipqaservices.dto.FmeSubscriptionSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeSubscriptionSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionListRequestDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RskSubscriptionSaveUpdateResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -270,6 +277,56 @@ public class SubscriptionService {
             response.setMessage("FME_SUBSCRIPTION_RELATION_NOT_FOUND");
         } else {
             subscriptionDAO.deleteObject(fmeSubscriptionRelationToDelete);
+        }
+        return response ;
+    }
+
+    public RskSubscriptionListResponseDTO getRskSubscriptionList(RskSubscriptionListRequestDTO request){
+        RskSubscriptionListResponseDTO response = new RskSubscriptionListResponseDTO();
+        response.setSubscriptions(subscriptionDAO.getRskSubscriptionListByRsksn(null, request.getRsksn(),
+                request.getBusinessUnit(), false));
+        return response;
+    }
+
+    public RskSubscriptionSaveUpdateResponseDTO updateSaveRskSubscriptionRelation(RskSubscriptionSaveUpdateRequestDTO request) throws Exception {
+        RskSubscriptionSaveUpdateResponseDTO response = new RskSubscriptionSaveUpdateResponseDTO();
+        RskSubscriptionInfoDTO rskSubscriptionRelation = request.getRskSubscriptionRelation();
+        RskSubscriptionRelation newRskSubscriptionRelation = subscriptionDAO.getRskSubscriptionRelationByRskSnLoginId(rskSubscriptionRelation.getLoginid(),
+                rskSubscriptionRelation.getRsksn(), rskSubscriptionRelation.getBusinessUnit());
+        if (request.isIsNew() && !Objects.isNull(newRskSubscriptionRelation)) {
+            response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
+            return response;
+        } else {
+            newRskSubscriptionRelation = new RskSubscriptionRelation();
+        }
+
+        validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(rskSubscriptionRelation.getLoginid());
+
+        if(isNullorEmpty(validationResp.getMessage())){
+            rskSubscriptionRelation.setWhoModified(userInfo.getLoginId());
+            rskSubscriptionRelation.setDateModified(utilDAO.getCurrentUTCDate());
+            BeanUtils.copyProperties(rskSubscriptionRelation, newRskSubscriptionRelation);
+            subscriptionDAO.saveOrUpdate(newRskSubscriptionRelation);
+            newRskSubscriptionRelation = subscriptionDAO.getRskSubscriptionRelationByRskSnLoginId(rskSubscriptionRelation.getLoginid(),
+                    rskSubscriptionRelation.getRsksn(), rskSubscriptionRelation.getBusinessUnit());
+            rskSubscriptionRelation.setRskSubscriptionRelationPk(newRskSubscriptionRelation.getRskSubscriptionRelationPk());
+            response.setRskSubscriptionRelation(rskSubscriptionRelation);
+        } else {
+            response.setMessage(validationResp.getMessage());
+        }
+
+        return response ;
+    }
+
+    public BaseDTO deleteRskSubscriptionRelation(RskSubscriptionDeleteRequestDTO request) {
+        BaseDTO response = new RskSubscriptionSaveUpdateResponseDTO();
+        RskSubscriptionRelation rskSubscriptionRelationToDelete = subscriptionDAO.getRskSubscriptionRelationByRskSnLoginId(request.getLoginId(),
+                request.getRsksn(), request.getBusinessUnit());
+
+        if (Objects.isNull(rskSubscriptionRelationToDelete)) {
+            response.setMessage("RSK_SUBSCRIPTION_RELATION_NOT_FOUND");
+        } else {
+            subscriptionDAO.deleteObject(rskSubscriptionRelationToDelete);
         }
         return response ;
     }

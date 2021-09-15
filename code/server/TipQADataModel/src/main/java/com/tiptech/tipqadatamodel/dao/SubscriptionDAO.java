@@ -1,4 +1,4 @@
-// LINT_TAG 80BF3B614F059923C7BCEA808CF582FBB3428A85650CF169E5EBA4554EB1BAE3
+// LINT_TAG 32D44EC7C194C62DEF688828A758E4289EBD19DB9E5F33F3DA1A1A6F8D728801
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.ChSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.FmeSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.NcSubscriptionRelation;
+import com.tiptech.tipqadatamodel.domain.RskSubscriptionRelation;
 import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionDeleteRequestDTO;
@@ -791,6 +792,14 @@ public class SubscriptionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ, "fmesn", fmesn));
         return querySingle(FmeSubscriptionRelation.class, conditions);
+    }
+
+    public RskSubscriptionRelation getRskSubscriptionRelationByRskSnLoginId (String loginId, long rsksn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rsksn", rsksn));
+        return querySingle(RskSubscriptionRelation.class, conditions);
     }
 }
 

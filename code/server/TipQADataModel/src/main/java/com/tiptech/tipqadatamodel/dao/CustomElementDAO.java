@@ -1,4 +1,4 @@
-// LINT_TAG 1C8EF1F065CF7F75BFEA7A5E38D8B73BA04B02FB2D3365150E58D0FCA63F13E0
+// LINT_TAG 94C16B3F7C171554057557C1F17D2AA4DEF9AABF8D7465DFB41FDA2036C664C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.ApqCustomData;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
+import com.tiptech.tipqadatamodel.domain.CmCustomData;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.FmeCustomData;
 import com.tiptech.tipqadatamodel.domain.RskCustomData;
@@ -1015,13 +1016,13 @@ public class CustomElementDAO extends BaseDAO {
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
-            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable) {
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, "A");
+            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable) {
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, "A");
     }
 
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String RStatus) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String RStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n" +
@@ -1070,6 +1071,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesToFme)) {
             sql.append(" AND APPLIES_TO_FME = :appliesToFme \n");
+        }
+        if (!StringHelper.isNullorEmpty(appliesToFleetManagement)) {
+            sql.append(" AND APPLIES_TO_FLEET_MANAGEMENT = :appliesToFleetManagement \n");
         }
         if( !StringHelper.isNullorEmpty(dataCaptureLevel) ) {
             sql.append( " AND DATA_CAPTURE_LEVEL = :dataCaptureLevel \n");
@@ -1158,6 +1162,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesToFme)) {
             query.setParameter("appliesToFme", appliesToFme);
+        }
+        if (!StringHelper.isNullorEmpty(appliesToFleetManagement)) {
+            query.setParameter("appliesToFleetManagement", appliesToFleetManagement);
         }
         if(!StringHelper.isNullorEmpty(dataCaptureLevel)){          
             query.setParameter("dataCaptureLevel", dataCaptureLevel);
@@ -2022,5 +2029,74 @@ public class CustomElementDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", minStepSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(SnCustDataCalcHist.class, conditions);
+    }
+
+    private <T> String getCustomDataTableName(Class<T> className) {
+        if(CmCustomData.class.equals(className)) {
+            return "CM_CUSTOM_DATA";
+        }
+        return null;
+    }
+    private <T> String getCustomDataSnColumnName(Class<T> className) {
+        if(CmCustomData.class.equals(className)) {
+            return "CMSN";
+        }
+        return null;
+    }
+    private <T> String getCustomDataSnPropertyName(Class<T> className) {
+        if(CmCustomData.class.equals(className)) {
+            return "cmsn";
+        }
+        return null;
+    }
+
+    public <T> List<T> getCustomElementsData(Class<T> className, long sn, String screenName, List<Long> elementIdList, String businessUnit) throws Exception {
+        StringBuilder sql = new StringBuilder(2048);
+        String tableName = getCustomDataTableName(className);
+        String snColumnName = getCustomDataSnColumnName(className);
+        if(StringHelper.isNullorEmpty(tableName) || StringHelper.isNullorEmpty(snColumnName)) {
+            throw new Exception("Table name or Sn column name for custom data not found for the class Name: " + className.getName());
+        }
+        sql.append("SELECT A.*\n" +
+                "FROM " + tableName + " A\n" +
+                "LEFT JOIN "+ tableName + " B\n" +
+                "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
+                "AND A."+ snColumnName + " = B."+ snColumnName + "\n" +
+                "AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
+                "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
+                "AND A.REVISION < B.REVISION\n" +
+                "WHERE B.REVISION IS NULL\n" +
+                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                "AND A."+ snColumnName + " = :sn \n" +
+                "AND A.BUSINESS_UNIT = :businessUnit \n" +
+                "AND (A.SCREEN_NAME = :screenName)\n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<T> query = session.createNativeQuery(sql.toString(), className);
+        query.addEntity(className);
+        query.setParameter("sn", sn);
+        query.setParameter("screenName", screenName);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("elementIdList", elementIdList);
+        return query.list();
+    }
+
+    public <T> T getAlreadySavedDataForElement(Class<T> className, long elementId, long sn, String screenName, String businessUnit) {
+        String snProperty = getCustomDataSnPropertyName(className);
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(className);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
+        maxRevisionQuery.add(Restrictions.eq(snProperty, sn));
+        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(className);
+        cr.add(Restrictions.eq("elementId", elementId));
+        cr.add(Restrictions.eq(snProperty, sn));
+        cr.add(Restrictions.eq("screenName", screenName));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        return (T) cr.uniqueResult();
     }
 }

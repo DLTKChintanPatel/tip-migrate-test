@@ -1,4 +1,4 @@
-// LINT_TAG CA5C1A296BB0A64516C62BE1B49C732D6493461F4CC410C38BFB437CB952C80F
+// LINT_TAG E9588FAC07EB06A7FDE8E47ACBD42E594852EDBCB86F1D36DC16D1F803451539
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1696,6 +1696,7 @@ public class ManufacturingPlanService {
                     manufacturingPlan.getPartRevision(),
                     manufacturingPlan.getMrpRouteRev(),
                     manufacturingPlan.getAlternate(),
+                    null,
                     "A",
                     businessUnitList);
             boolean duplicatePlanExists = false;
@@ -1730,7 +1731,8 @@ public class ManufacturingPlanService {
         ManufacturingPlanListResponseDTO response = new ManufacturingPlanListResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
-        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(), req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(), req.getAlternate(), req.getrStatus(), businessUnitList));
+        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlans(req.getPlanNumber(), req.getPlanRevision(),
+                req.getPartNumber(), req.getPartRevision(), req.getMrbRevision(), req.getAlternate(), req.getPlanningApprovalType(), req.getrStatus(), businessUnitList,  req.getPlanApprovalStatus()));
         return response;
     }
     

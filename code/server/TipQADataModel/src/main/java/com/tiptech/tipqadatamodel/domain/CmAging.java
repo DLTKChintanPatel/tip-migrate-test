@@ -1,17 +1,17 @@
-// LINT_TAG 261D2CFF2EF29E3D91CFB8204A7C95A4CDE0573E1F77D497CCD8E93C8F8EAF0F
+// LINT_TAG 371CFC5080195F38A31FAF21D73A4A39D3302E890CC5378E3522A24DFF56CF9B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
 public class CmAging extends DomainBase {
     private Long cmsn;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date actionDate;
     private String beforeStat;
     private String afterStat;
@@ -19,8 +19,8 @@ public class CmAging extends DomainBase {
     private String afterDept;
     private String actionBy;
     private String revision;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date prevActionDate;
     private Long delayMin;
     private Long agingMtsn;

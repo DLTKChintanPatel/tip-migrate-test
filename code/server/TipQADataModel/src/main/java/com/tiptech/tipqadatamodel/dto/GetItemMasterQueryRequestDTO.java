@@ -1,4 +1,4 @@
-// LINT_TAG 6B6FE46215CF7E737E1670ED3EBAFF0AA7A39F043006593F96E35706B18F1163
+// LINT_TAG D6EC905EFDE9A44EF95702B10FBF0A19B46D711FD4ECC835CEF6FCEC75C1CE0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,24 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     private Long coolerLifeMinutes;
     private Long requalificationLimit;
     private String cureType;
+    private String intervalControlledItem;
+    private String availableForMtbfReporting;
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
+    }
+
+    public String getAvailableForMtbfReporting() {
+        return availableForMtbfReporting;
+    }
+
+    public void setAvailableForMtbfReporting(String availableForMtbfReporting) {
+        this.availableForMtbfReporting = availableForMtbfReporting;
+    }
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;

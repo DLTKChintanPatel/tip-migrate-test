@@ -1,8 +1,10 @@
-// LINT_TAG 5A1896E8822359BAFA279601824A002E615109568CBA411BAB808CE97B28DD20
+// LINT_TAG 566B745F74143A869E307FF1082C189706E1B7611AF77CBA1088DE24A4754112
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CmAging;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -27,13 +29,36 @@ import static java.util.Objects.isNull;
 public class CmRecordDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(CmRecordDAO.class);
 
-    public Boolean saveOrUpdate(CmRecord cmRecord) {
+    public CmRecord getCmRecordByCmsn(long cmsn, String businessUnit) {
+        return getCmRecordByCmsn(sessionFactory.getCurrentSession(), cmsn, businessUnit);
+    }
+    public CmRecord getCmRecordByCmsn(Session session, long cmsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, CmRecord.class, conditions);
+    }
+
+    public Boolean saveOrUpdate(Session session, CmRecord cmRecord) {
+        ZNextId zNextIdCm;
+        if(cmRecord.getCmsn() == 0){
+            zNextIdCm = getNext("CM_RECORD", cmRecord.getBusinessUnit(), "CMSN");
+            cmRecord.setCmsn(zNextIdCm.getNextId());
+            String cmnumber = cmRecord.getCmType() + getPaddedCmsn(cmRecord.getCmsn());
+            cmRecord.setCmnumber(cmnumber);
+        }
         List<Object> objectsToBeSaved = new ArrayList<>();
         objectsToBeSaved.add(cmRecord);
         CmRecordHist cmRecordHist = new CmRecordHist();
         PropertyHelper.copyProperties(cmRecord, cmRecordHist);
         objectsToBeSaved.add(cmRecordHist);
-        return saveOrUpdateObjects(objectsToBeSaved);
+        return session == null ? saveOrUpdateObjects(objectsToBeSaved): saveOrUpdateObjects(session, objectsToBeSaved);
+    }
+
+    private String getPaddedCmsn(long aCmSn) {
+        String cmsn = String.valueOf(aCmSn);
+        String paddedCmsn = "00000000".substring(cmsn.length()) + cmsn;
+        return paddedCmsn;
     }
 
     public List<CmListResultDTO> getCmList(List<String> suppliers, String customer, String businessUnit,
@@ -162,10 +187,10 @@ public class CmRecordDAO extends BaseDAO{
             if (getRecordWithOnlyCmsnCondition) {
                 sql.append(" AND (CM_RECORD.CMSN = :cmsn) \n");
             } else {
-                if (cmsnList == null) {
-                    sql.append(" AND (CM_RECORD.CM_TYPE IN (:cmTypes)) \n");
-                } else {
+                if(cmsnList != null) {
                     sql.append(" AND (CM_RECORD.CMSN IN (:cmsnList)) \n");
+                } else if(cmTypes != null) {
+                    sql.append(" AND (CM_RECORD.CM_TYPE IN (:cmTypes)) \n");
                 }
                 if (!StringHelper.stringListHasSubstring(qOptions.getCriteria(), "CM_RECORD.CM_STATUS") &&
                         !StringHelper.stringListHasSubstring(qOptions.getCriteria(), "CM_RECORD.CMNUMBER =")) {
@@ -209,13 +234,13 @@ public class CmRecordDAO extends BaseDAO{
                     query.setParameter("customer", customer);
                 }
 
-                if (cmsnList == null) {
+                if(cmsnList != null) {
+                    query.setParameterList("cmsnList", cmsnList);
+                } else if(cmTypes != null) {
                     if (cmTypes.isEmpty()) {
                         cmTypes.add("");
                     }
                     query.setParameterList("cmTypes", cmTypes);
-                } else {
-                    query.setParameterList("cmsnList", cmsnList);
                 }
 
                 Map<String, List> vars = qOptions.getLists();
@@ -238,5 +263,54 @@ public class CmRecordDAO extends BaseDAO{
             }
         }
         return response;
+    }
+
+    public List<CmAging> getCmActionHistoryList(long cmsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
+        return queryList(CmAging.class, conditions, orders);
+    }
+
+    public void deleteCm(String businessUnit, long cmsn) {
+        Session session = sessionFactory.getCurrentSession();
+
+        //Delete from CM_RECORD
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_RECORD", cmsn, businessUnit);
+
+        //Delete from CM_RECORD_HIST
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_RECORD_HIST", cmsn, businessUnit);
+
+        //Delete from CM_APPR
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_APPR", cmsn, businessUnit);
+
+        //Delete from CM_CUSTOM_DATA
+        deleteRecordFromCmTableForCmsnAndBu(session, "CM_CUSTOM_DATA", cmsn, businessUnit);
+
+        //Delete from CM_SUBSCRIPTION_RELATION
+        //TODO: need to uncomment this when subscription relation is done with implementation
+//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_SUBSCRIPTION_RELATION", cmsn, businessUnit);
+
+        //Delete from CM_TASK_PLAN
+        //TODO: need to uncomment this when task plan is done with implementation
+//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN", cmsn, businessUnit);
+
+        //Delete from CM_TASK_PLAN_HIST
+        //TODO: need to uncomment this when task plan is done with implementation
+//        deleteRecordFromCmTableForCmsnAndBu(session, "CM_TASK_PLAN_HIST", cmsn, businessUnit);
+    }
+
+    private void deleteRecordFromCmTableForCmsnAndBu(Session session, String tableName, long cmsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("DELETE FROM " + tableName +" \n");
+        sql.append("WHERE CMSN = :cmsn \n");
+        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("cmsn", cmsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
     }
 }

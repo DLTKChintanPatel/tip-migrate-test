@@ -1,4 +1,4 @@
-// LINT_TAG C2AE6D6BA6E4BE2A815AA08E0FE0432EF3C181DDC4CA283F5D3468D3906E5BAC
+// LINT_TAG 696D21C8FA59EE73573B09058CDB671F90A59AD3784C796BBC80F00EECC13829
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.ApqCustomData;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
+import com.tiptech.tipqadatamodel.domain.CmCustomData;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.FmeCustomData;
@@ -134,6 +135,8 @@ import com.tiptech.tipqaservices.dto.FmeCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.GUiLayoutDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
@@ -986,6 +989,7 @@ public class CustomDataCaptureService {
                     null,
                     null,
                     null,
+                    null,
                     false,
                     null);
             
@@ -1041,7 +1045,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(),customElementCreateReq.getAppliesToRSK(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getDataCaptureLevel(), false, null);
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(),customElementCreateReq.getAppliesToRSK(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getAppliesToFleetManagement(), customElementCreateReq.getDataCaptureLevel(), false, null);
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -1459,6 +1463,7 @@ public class CustomDataCaptureService {
             uiElement = new GUiElements();
             this.initializeCustomElement(uiElement, request);
             uiElement.setElementId(oldUiElement.getElementId());
+            uiElement.setRStatus(oldUiElement.getRStatus());
             uiElement.setRevision(oldUiElement.getRevision()+1);
         } else {
             //Only for SPC
@@ -2356,7 +2361,7 @@ public class CustomDataCaptureService {
                 session, request.getLabel(), request.getElementType(), request.getBusinessUnit(),
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
-                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
+                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToFleetManagement(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();
@@ -3308,4 +3313,83 @@ public class CustomDataCaptureService {
         resp.setgUiRecordsToElementsList(customElementGetResp.getgUiRecordsToElements());
         return resp;
     }
+
+    private Class getCustomDataClass(String moduleName) {
+        if("CM".equals(moduleName)) {
+            return CmCustomData.class;
+        }
+        return null;
+    }
+
+    public GenericCustomDataGetResponseDTO getGenericCustomElementsData(GenericCustomDataGetRequestDTO request) throws Exception {
+        Class className = getCustomDataClass(request.getModuleName());
+        GenericCustomDataGetResponseDTO response = new GenericCustomDataGetResponseDTO();
+        if(className == null) {
+            throw new Exception("The module name " + request.getModuleName() + " is not supported by generic method for fetching custom data generically.");
+        }
+        if(request.getElementIdList() != null && !request.getElementIdList().isEmpty() && !StringHelper.isNullorEmpty(request.getScreenName())) {
+            List<Long> elementIdList = request.getElementIdList();
+            response.setCustomElementsData(customElementDao.getCustomElementsData(className, request.getModuleSn(),
+                    request.getScreenName(), elementIdList, request.getBusinessUnit()));
+        }
+        return response;
+    }
+
+    public CustomElementSaveResponseDTO saveCmCustomData(CustomDataSaveRequestDTO req) throws Exception{
+        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        boolean success = true;
+        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && !StringHelper.isNullorEmpty(req.getScreenName())) {
+            success = this.saveCmCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getModuleSn(),
+                    req.getScreenName(), req.getBusinessUnit());
+        }
+        response.setSuccess(success);
+        return response;
+    }
+
+    public boolean saveCmCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn,
+                                            String screenName, String businessUnit) throws Exception {
+        boolean success = true;
+        for(CustomElementDataDTO elementData : elementDataList) {
+            CmCustomData customData = new CmCustomData();
+            CmCustomData customDataOld = customElementDao.getAlreadySavedDataForElement(CmCustomData.class, elementData.getElementId(), moduleSn,
+                    screenName, businessUnit);
+            if(customDataOld != null) {
+                if(!isCustomDataModified(customDataOld, elementData)) {
+                    //skip the iteration without saving data if data is not being modified
+                    continue;
+                }
+                BeanUtils.copyProperties(customDataOld, customData);
+                customData.setCmCustomDataPk(0);
+                customData.setRevision(customData.getRevision() + 1);
+            } else {
+                customData.setRevision(1);
+                customData.setElementId(elementData.getElementId());
+                customData.setGUiElementsFk(elementData.getGUiElementsFk());
+                customData.setScreenName(screenName);
+                customData.setBusinessUnit(businessUnit);
+                customData.setSn(moduleSn);
+            }
+            setDataAttributesOfCustomData(customData, elementData, "CM", businessUnit);
+
+            customData.setWhoModified(whoModified);
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
+            success = customElementDao.saveOrUpdateCustomData(customData);
+        }
+        return success;
+    }
+
+    private void setDataAttributesOfCustomData(CmCustomData customData, CustomElementDataDTO elementData, String moduleType, String businessUnit) {
+        if(elementData.isIsMemoTextChanged()) {
+            long mtsn = memoService.saveMemo(moduleType, businessUnit, elementData.getMemoText(), 0L);
+            customData.setTextMtsn(mtsn);
+        }
+        customData.setTextValue(elementData.getTextValue());
+        customData.setNumberValue(elementData.getNumberValue());
+        customData.setDateValue(elementData.getDateValue());
+        customData.setAttachmentGrp(elementData.getAttachmentGrp());
+        customData.setStartTime(elementData.getStartTime());
+        customData.setEndTime(elementData.getEndTime());
+        customData.setElapsedTime(elementData.getElapsedTime());
+    }
+
 }

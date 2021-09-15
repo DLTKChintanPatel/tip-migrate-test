@@ -1,12 +1,10 @@
-// LINT_TAG 77C8DD6BE5282EB0DC844BAE185337C8C4BE1B4E04756404D421459FE4B124BA
+// LINT_TAG DEDB614C3354872EBB4CD7D513A92BDF004FE48A1365B35808E39EC620AFCB66
 package com.tiptech.tipqadatamodel.dao;
 
 
-import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import org.apache.commons.lang3.tuple.ImmutableTriple;
 import org.apache.commons.lang3.tuple.Triple;
@@ -59,18 +57,18 @@ public class RskTaskPlanDAO extends BaseDAO {
             sql.append("INNER JOIN CORRECT \n");
             sql.append("ON RSK_TASK_PLAN.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("AND RSK_TASK_PLAN.CANUMBER = CORRECT.CANUMBER \n");
-            sql.append("WHERE RSK_TASK_PLAN.RSKSN IN (:fmesnList) \n");
+            sql.append("WHERE RSK_TASK_PLAN.RSKSN IN (:rsksnList) \n");
             sql.append("AND RSK_TASK_PLAN.BUSINESS_UNIT = :businessUnit \n");
             NativeQuery<Object[]> query = session.createNativeQuery(sql.toString());
-            query.setParameterList("fmesnList", entry.getValue().toArray());
+            query.setParameterList("rsksnList", entry.getValue().toArray());
             query.setParameter("businessUnit", entry.getKey());
             List<Object[]> items = query.list();
             if (!isNull(items)) {
                 for (Object[] item : items) {
-                    Long fmesn = (Long) item[0];
-                    Long tpsn = (Long) item[1];
+                    Long rsksn = ((Number) item[0]).longValue();
+                    Long tpsn = ((Number) item[1]).longValue();
                     String caStatus = (String) item[2];
-                    Triple<String, Long, Long> key = new ImmutableTriple<String, Long, Long>(entry.getKey(), fmesn, tpsn);
+                    Triple<String, Long, Long> key = new ImmutableTriple<String, Long, Long>(entry.getKey(), rsksn, tpsn);
                     RskTaskPlanDTO dto = dtoMap.get(key);
                     if (!isNull(dto)) {
                         dto.setCaStatus(caStatus);
