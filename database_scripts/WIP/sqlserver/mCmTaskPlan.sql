@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/09/2021
+       date: 09/15/2021
    versions: WEB
       issue: TWJ-5843
        desc: New Table CM_TASK_PLAN
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210909a'
+select @filename = 'm210915a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -63,13 +63,17 @@ Begin
 			IS_RESULT_TEXT_REVISED nvarchar(1) NOT NULL,
 			ESCSN numeric(10,0),
 			IS_HEADER nvarchar(1) NOT NULL,
-			PERCENT_COMPLETE numeric (3, 0),
+			PERCENT_COMPLETE numeric (4, 1),
 			SCHEDULED_START_DATE datetime,
 			RISK_ASSESSMENT_LEVEL nvarchar(20),
 			OCCURRENCE numeric (10, 0),
 			ORGANIZATION numeric (10, 0),
 			EFFECTIVENESS numeric (10, 0),
 			DAYS_REQUIRED numeric (4, 0),
+			RISK_DESC nvarchar(60),
+			RISK_MITIGATIONS nvarchar(60),
+			SCHEDULE_STATUS nvarchar(8),
+			RISK_ASSESSMENT_REQ nvarchar(1) DEFAULT ('F') NOT NULL,
 			CM_TASK_PLAN_PK numeric(10,0) NOT NULL IDENTITY(1,1),
 			CONSTRAINT CM_TASK_PLAN_PK PRIMARY KEY (CM_TASK_PLAN_PK)
 		);

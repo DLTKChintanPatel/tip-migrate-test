@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/09/2021
+       date: 09/15/2021
    versions: WEB
       issue: TWJ-5843
        desc: New Table CM_TASK_PLAN_HIST
@@ -14,7 +14,7 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o210909b';
+  filename := 'o210915b';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -63,13 +63,17 @@ BEGIN
 			IS_RESULT_TEXT_REVISED VARCHAR2(1 char) NOT NULL,
 			ESCSN NUMBER(10,0),
 			IS_HEADER VARCHAR2(1 char) NOT NULL,
-			PERCENT_COMPLETE NUMBER (3, 0),
+			PERCENT_COMPLETE NUMBER (4, 1),
 			SCHEDULED_START_DATE DATE,
 			RISK_ASSESSMENT_LEVEL VARCHAR2(20 char),
 			OCCURRENCE NUMBER(10, 0),
 			ORGANIZATION NUMBER(10, 0),
 			EFFECTIVENESS NUMBER(10, 0),
 			DAYS_REQUIRED NUMBER(4, 0),
+			RISK_DESC VARCHAR2(60 char),
+			RISK_MITIGATIONS VARCHAR2(60 char),
+			SCHEDULE_STATUS VARCHAR2(8 char),
+			RISK_ASSESSMENT_REQ varchar2(1 char) DEFAULT ''F'' NOT NULL,
 			CM_TASK_PLAN_PK NUMBER(10,0) NOT NULL,
 			CM_TASK_PLAN_HIST_PK NUMBER(10,0) NOT NULL,
 			CONSTRAINT CM_TASK_PLAN_HIST_PK PRIMARY KEY (CM_TASK_PLAN_HIST_PK)

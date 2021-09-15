@@ -1,4 +1,4 @@
-// LINT_TAG 48332E5074DDD320AEF1E35EF1AD36A275D9110022040D07090EA1EFC452ACDB
+// LINT_TAG 6693F3EEBBD3DDC78B18B255AD1CB8B3E5EB05E28C07DF7A32B347E044114ADA
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -14,7 +14,7 @@ import java.util.Date;
 public class CmTaskPlanHist extends DomainBase {
     private long tpsn;
     private long parentTpsn;
-    private long apqsn;
+    private long cmsn;
     private String businessUnit;
     private String taskCode;
     private String taskDesc;
@@ -67,8 +67,8 @@ public class CmTaskPlanHist extends DomainBase {
     private long daysRequired;
     private String riskDesc;
     private String riskMitigations;
-    private long apqTaskPlanPk;
-    private long apqTaskPlanHistPk;
+    private long cmTaskPlanPk;
+    private long cmTaskPlanHistPk;
     private String scheduleStatus;
     private String riskAssessmentReq;
 
@@ -96,12 +96,12 @@ public class CmTaskPlanHist extends DomainBase {
         this.parentTpsn = parentTpsn;
     }
 
-    public long getApqsn() {
-        return apqsn;
+    public long getCmsn() {
+        return cmsn;
     }
 
-    public void setApqsn(long apqsn) {
-        this.apqsn = apqsn;
+    public void setCmsn(long cmsn) {
+        this.cmsn = cmsn;
     }
 
     public String getBusinessUnit() {
@@ -408,20 +408,20 @@ public class CmTaskPlanHist extends DomainBase {
         this.riskMitigations = riskMitigations;
     }
 
-    public long getApqTaskPlanPk() {
-        return apqTaskPlanPk;
+    public long getCmTaskPlanPk() {
+        return cmTaskPlanPk;
     }
 
-    public void setApqTaskPlanPk(long apqTaskPlanPk) {
-        this.apqTaskPlanPk = apqTaskPlanPk;
+    public void setCmTaskPlanPk(long cmTaskPlanPk) {
+        this.cmTaskPlanPk = cmTaskPlanPk;
     }
 
-    public long getApqTaskPlanHistPk() {
-        return apqTaskPlanHistPk;
+    public long getCmTaskPlanHistPk() {
+        return cmTaskPlanHistPk;
     }
 
-    public void setApqTaskPlanHistPk(long apqTaskPlanHistPk) {
-        this.apqTaskPlanHistPk = apqTaskPlanHistPk;
+    public void setCmTaskPlanHistPk(long cmTaskPlanHistPk) {
+        this.cmTaskPlanHistPk = cmTaskPlanHistPk;
     }
 
     public String getScheduleStatus() {
