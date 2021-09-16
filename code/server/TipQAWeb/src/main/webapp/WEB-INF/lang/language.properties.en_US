@@ -11115,3 +11115,4 @@ INTERVAL_USE_WARN = Interval Use Warn
 LIFE_LIMIT_USE = Life Limit Use
 LIFE_USE_WARN = Life Use Warn
 LIFE_USE = Life Use
+LOWER_LEVEL_DATA_SEGMENTS = Lower Level Data Segments
