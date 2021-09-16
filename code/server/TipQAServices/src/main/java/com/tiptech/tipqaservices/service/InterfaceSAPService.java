@@ -24,6 +24,7 @@ public class InterfaceSAPService extends InterfaceERPService {
 
     public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
+    private static long _SAPClientID = Long.MIN_VALUE;
 
     public InterfaceRestService getSAPRestService(AgentInfoDTO agentInfo) throws Exception{
         if(!restServiceMap.containsKey(agentInfo.getBusinessUnit())) {
@@ -33,6 +34,9 @@ public class InterfaceSAPService extends InterfaceERPService {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         InterfaceRestService restService = restServiceMap.get(agentInfo.getBusinessUnit());
         JsonNode properties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
+        if((_SAPClientID == Long.MIN_VALUE) && properties != null && properties.has("sapClientId")) {
+            _SAPClientID = properties.get("sapClientId").asLong();
+        }
         String url = interfaceProfile.getDbConnUrl();
         if(properties != null) {
             url = url + "/sap/opu/odata/"  + properties.get("sapNamespace").asText() + "/";
@@ -46,58 +50,58 @@ public class InterfaceSAPService extends InterfaceERPService {
         String agentUrl = "";
         switch (agentName) {
             case PERSONNEL:
-                agentUrl = sapAgentServiceName.personnel + "?$filter= Type eq '%personnelType%'  %personnelNumberFilter% and  Aedtm eq datetime'%lastRanDate%'&";
+                agentUrl = sapAgentServiceName.personnel + "?sap-client=%SAP_CLIENT_ID%$filter= Type eq '%personnelType%'  %personnelNumberFilter% and  Aedtm eq datetime'%lastRanDate%'&";
                 break;
             case ITEM_MASTER:
-                agentUrl = sapAgentServiceName.itemMaster + "?$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
+                agentUrl = sapAgentServiceName.itemMaster + "?sap-client=%SAP_CLIENT_ID%$filter= Laeda eq datetime'%lastRanDate%' and Werks eq '%plantCode%' and Spras eq '%language%'&$expand=NavItemPartNo&";
                 break;
             case COMMODITY:
-                agentUrl = sapAgentServiceName.commodity + "?$filter= %materialFilter% Spras eq '%language%'&";
+                agentUrl = sapAgentServiceName.commodity + "?sap-client=%SAP_CLIENT_ID%$filter= %materialFilter% Spras eq '%language%'&";
                 break;
             case CUSTOMER:
-                agentUrl = sapAgentServiceName.customer + "?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
+                agentUrl = sapAgentServiceName.customer + "?sap-client=%SAP_CLIENT_ID%$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' &";
                 break;
             case VENDOR:
-                agentUrl = sapAgentServiceName.vendor + "?$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' %purchasingOrganization% &";
+                agentUrl = sapAgentServiceName.vendor + "?sap-client=%SAP_CLIENT_ID%$filter= Updat eq datetime'%lastRanDate%' and Bukrs eq '%companyCode%' %purchasingOrganization% &";
                 break;
             case PO_LINE:
-                agentUrl = sapAgentServiceName.POLine + "?$filter= Werks eq '%plantCode%' %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
+                agentUrl = sapAgentServiceName.POLine + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %purchaseTypeParam% and Eindt eq datetime'%lastRanDate%'&";
                 break;
             case PROJECT:
-                agentUrl = sapAgentServiceName.project + "?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
+                agentUrl = sapAgentServiceName.project + "?sap-client=%SAP_CLIENT_ID%$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
                 break;
             case ROUTING:
-                agentUrl = sapAgentServiceName.routing + "?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=RouteHeaderToItem&";
+                agentUrl = sapAgentServiceName.routing + "?sap-client=%SAP_CLIENT_ID%$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&$expand=RouteHeaderToItem&";
                 break;
             case WORK_CENTER:
-                agentUrl = sapAgentServiceName.workCenter + "?$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
+                agentUrl = sapAgentServiceName.workCenter + "?sap-client=%SAP_CLIENT_ID%$filter= Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%'&";
                 break;
             case BOM:
-                agentUrl = sapAgentServiceName.bom + "?$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' %bomCategoryTypes% &$expand=BOMHearderToItem&";
+                agentUrl = sapAgentServiceName.bom + "?sap-client=%SAP_CLIENT_ID%$filter=Aedat eq datetime'%lastRanDate%' and Werks eq '%plantCode%' %bomCategoryTypes% &$expand=BOMHearderToItem&";
                 break;
             case INVENTORY:
-                agentUrl = sapAgentServiceName.inventory + "?$filter= Werks eq '%plantCode%' &$expand=NavInventory&";
+                agentUrl = sapAgentServiceName.inventory + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' &$expand=NavInventory&";
                 break;
             case RECEIVER:
-                agentUrl = sapAgentServiceName.receiver + "?$filter= Werks eq '%plantCode%' %movementType% and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";
+                agentUrl = sapAgentServiceName.receiver + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %movementType% and Bldat eq datetime'%lastRanDate%'&$expand=NavReceiverTrace&";
                 break;
             case WORK_ORDER:
-                agentUrl = sapAgentServiceName.workOrder + "?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavWOAssociation&";
+                agentUrl = sapAgentServiceName.workOrder + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavWOAssociation&";
                 break;
             case REPAIR_ORDER:
-                agentUrl = sapAgentServiceName.repairOrder + "?$filter= Werks eq '%plantCode%' %repairOrderType% and Aedat eq datetime'%lastRanDate%' &";
+                agentUrl = sapAgentServiceName.repairOrder + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %repairOrderType% and Aedat eq datetime'%lastRanDate%' &";
                 break;
             case RCEIVER_OUT:
                 agentUrl = sapAgentServiceName.receiverOut;
                 break;
             case WORK_ORDER_BOM:
-                agentUrl = sapAgentServiceName.workOrder + "?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavBOMWOAssociation&";
+                agentUrl = sapAgentServiceName.workOrder + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavBOMWOAssociation&";
                 break;
             case WORK_ORDER_PICKLIST:
-                agentUrl = sapAgentServiceName.workOrder + "?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavWOPlistAssociation&";
+                agentUrl = sapAgentServiceName.workOrder + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavWOPlistAssociation&";
                 break;
             case WORK_ORDER_ROUTING:
-                agentUrl = sapAgentServiceName.workOrder + "?$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
+                agentUrl = sapAgentServiceName.workOrder + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
                 break;
             case OPERATION:
                 agentUrl = sapAgentServiceName.operationOut;
@@ -107,6 +111,7 @@ public class InterfaceSAPService extends InterfaceERPService {
             default:
                 break;
         }
+        agentUrl = agentUrl.replace("%SAP_CLIENT_ID%",_SAPClientID+"");
         if(agentUrl.endsWith("&")) {
             agentUrl = agentUrl + "$format=json";
         }
