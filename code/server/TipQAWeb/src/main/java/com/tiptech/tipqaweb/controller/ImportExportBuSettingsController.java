@@ -1,11 +1,13 @@
-// LINT_TAG 4D2D2E182DDC84F7B420935B1EAEE47214419667B0E968CCC57BFF609BC2FC61
+// LINT_TAG F0D357230ECEFA1AB21B813E3A55A2357DBBE09A9D3F6F3FD6849A104ED831CA
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseCursorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentWithoutContentDTO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ExportImportLogsResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ExportTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.migration.ImportConfiguration;
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -88,6 +91,22 @@ public class ImportExportBuSettingsController {
             response = new DmCreateAttachmentWithoutContentDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/importexportbuSettings/getExportImportLogs", method = RequestMethod.PUT)
+    public @ResponseBody
+    ExportImportLogsResponseDTO getExportImportLogs(@RequestBody BaseCursorRequestDTO request) {
+        ExportImportLogsResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = importExportBuSettingsService.getExportImportLogs(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ExportImportLogsResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

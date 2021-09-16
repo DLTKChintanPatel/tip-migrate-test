@@ -1,4 +1,4 @@
-// LINT_TAG 5FA66EADA348BE80554A449F7ED0EC2D850752239631FB6C5DCCE2ACC703908C
+// LINT_TAG 860C626243617F74B1BF2617A16A400E7F7BB8E160E44A1DE8AEBEF48CFE3E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,8 @@ import com.tiptech.tipqaservices.dto.GetIntervalControlRequestDTO;
 import com.tiptech.tipqaservices.dto.GetIntervalControlResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetRelatedSegmentListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetRelatedSegmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
@@ -632,5 +634,10 @@ public class ItemMasterService {
         response.setIntervalControlList(itemDAO.getIntervalControl(req.getPartNumber(), req.getBusinessUnit()));
         return response;
     }
-    
+
+    public GetRelatedSegmentListResponseDTO getRelatedSegmentList(GetRelatedSegmentListRequestDTO req) {
+        GetRelatedSegmentListResponseDTO response = new GetRelatedSegmentListResponseDTO();
+        response.setRelatedSegmentList(itemDAO.getRelatedSegmentList(req.getBusinessUnit(), req.getPartNumber(), req.getrStatus()));
+        return response;
+    }
 }
