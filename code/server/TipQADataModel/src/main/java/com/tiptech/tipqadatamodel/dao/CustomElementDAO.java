@@ -1,4 +1,4 @@
-// LINT_TAG 94C16B3F7C171554057557C1F17D2AA4DEF9AABF8D7465DFB41FDA2036C664C3
+// LINT_TAG 383E3F4A92B7085AC15F4C92DDE2553DF558D1377A5B6A1E04FD9FA07E1268CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1016,13 +1016,13 @@ public class CustomElementDAO extends BaseDAO {
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
-            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable) {
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, "A");
+            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToFleetManagement, String appliesToSn, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable) {
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToFleetManagement, appliesToSn, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, "A");
     }
 
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String RStatus) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToFleetManagement, String appliesToSn, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String RStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n" +
@@ -1074,6 +1074,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesToFleetManagement)) {
             sql.append(" AND APPLIES_TO_FLEET_MANAGEMENT = :appliesToFleetManagement \n");
+        }
+        if (!StringHelper.isNullorEmpty(appliesToSn)) {
+            sql.append(" AND APPLIES_TO_SN = :appliesToSn \n");
         }
         if( !StringHelper.isNullorEmpty(dataCaptureLevel) ) {
             sql.append( " AND DATA_CAPTURE_LEVEL = :dataCaptureLevel \n");
@@ -1165,6 +1168,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesToFleetManagement)) {
             query.setParameter("appliesToFleetManagement", appliesToFleetManagement);
+        }
+        if (!StringHelper.isNullorEmpty(appliesToSn)) {
+            query.setParameter("appliesToSn", appliesToSn);
         }
         if(!StringHelper.isNullorEmpty(dataCaptureLevel)){          
             query.setParameter("dataCaptureLevel", dataCaptureLevel);
