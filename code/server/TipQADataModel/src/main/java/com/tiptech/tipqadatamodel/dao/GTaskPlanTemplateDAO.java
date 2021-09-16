@@ -1,4 +1,4 @@
-// LINT_TAG 23005F33E3B586A60D28653AA327F2FB4AAA3C034F73C1A5D54CF63A3F735712
+// LINT_TAG 71FDA1883AE8A447C5510AEF33A17A5354E114B1962D05F23C8392CAB43364BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,7 +44,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GTaskPlanTemplateUpper> getTaskPlanTemplate(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ,
+    public List<GTaskPlanTemplateUpper> getTaskPlanTemplate(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String appliesToCM,
                                                             String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         //Used depricated createCriteria because this table hbm has composit key with Business Unit
@@ -64,6 +64,10 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
 
         if(!StringHelper.isNullorEmpty(appliesToAPQ)) {
             cr.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
+        }
+
+        if (!StringHelper.isNullorEmpty(appliesToCM)) {
+            cr.add(Restrictions.eq("appliesToCM", appliesToCM));
         }
 
         if(!StringHelper.isNullorEmpty(RStatus)) {

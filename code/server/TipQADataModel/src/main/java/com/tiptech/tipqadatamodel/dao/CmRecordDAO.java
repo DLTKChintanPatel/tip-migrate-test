@@ -1,4 +1,4 @@
-// LINT_TAG 566B745F74143A869E307FF1082C189706E1B7611AF77CBA1088DE24A4754112
+// LINT_TAG A86286FEADFCCFABA534022810929029EE62AEE2CB6B946D88B1DAE393495E62
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,6 +38,23 @@ public class CmRecordDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(session, CmRecord.class, conditions);
+    }
+
+    public void saveOrUpdate(CmRecord cmRecord) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            saveOrUpdate(session, cmRecord);
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw ex;
+        } finally {
+            session.close();
+        }
     }
 
     public Boolean saveOrUpdate(Session session, CmRecord cmRecord) {
