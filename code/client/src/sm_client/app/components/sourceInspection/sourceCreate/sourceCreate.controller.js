@@ -1,4 +1,4 @@
-// LINT_TAG 88D07E83DFD23DFCAC48CA1A46D60317600B13B668E746451BCD05C5B0E2BFE7
+// LINT_TAG AD83E2E51C0FEDFF1D3B71B025A8E2F58503C20F10D7C1DD303EFF696410DA68
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -148,6 +148,17 @@ class SourceCreateController extends ComponentController {
         angular.element('#siCreate').modal('show');
     }
 
+    setDefaultSerialLotTraceability(itemMasterRecord) {
+        if (!itemMasterRecord) {
+            this.siPartTraceBySerialNumber = 'F';
+            this.isLotControlled = 'F';
+            return;
+        }
+        this.siPartTraceBySerialNumber = itemMasterRecord.traceBySerialNumber;
+        this.isLotControlled = (itemMasterRecord.traceByHeatCode == 'T' || itemMasterRecord.traceByLotCode
+                || itemMasterRecord.traceByDateCode == 'T') ? 'T' : 'F';
+    }
+
     openNcSupplierFindForm() {
         angular.element('#supplierQuery').modal('show');
         openSupplierFindForm(this, this.supplier);
@@ -220,7 +231,8 @@ class SourceCreateController extends ComponentController {
                     this.siPartTraceBySerialNumber = null;
                 } else {
                     this.siPoRecord = data.siRecord;
-                    this.siPartRecord = data.siPartRecord;
+                    this.siPartRecord = data.siPartRecord; // !:
+                    this.setDefaultSerialLotTraceability(this.siPartRecord);
                     // this.setSerialization();
                     this.siPoPartNumber = this.siPoRecord.partNumber;
                     this.poLineNumber = this.poLineNumber ? this.poLineNumber : this.siPoRecord.poLine;
@@ -365,19 +377,20 @@ class SourceCreateController extends ComponentController {
 
     siDbCreate() {
         let params = {
-            "supplier":     this.supplier,
-            "siteCode":     this.siteCode,
-            "poNumber":     angular.uppercase(this.poNumber),
-            "lineNumber":   this.poLineNumber,
-            "partNumber":   this.siPoPartNumber,
-            "dueDate":      this.siScheduleDate,
-            "partRevision": this.siPoPartRevision,
-            "lotQty":       this.inspQty,
-            "manufacturer": this.siPomfgPartNumber,
-            "isSerialized": this.siPartTraceBySerialNumber,
-            "whoResp":      this.internalContact,
-            "releaseNum":   this.releaseNum,
-            "overrideWarn": false
+            "supplier":        this.supplier,
+            "siteCode":        this.siteCode,
+            "poNumber":        angular.uppercase(this.poNumber),
+            "lineNumber":      this.poLineNumber,
+            "partNumber":      this.siPoPartNumber,
+            "dueDate":         this.siScheduleDate,
+            "partRevision":    this.siPoPartRevision,
+            "lotQty":          this.inspQty,
+            "manufacturer":    this.siPomfgPartNumber,
+            "isSerialized":    this.siPartTraceBySerialNumber,
+            "isLotControlled": this.isLotControlled,
+            "whoResp":         this.internalContact,
+            "releaseNum":      this.releaseNum,
+            "overrideWarn":    false
         };
         this.siCreated = this.setSICreateData(params).then(data => {
             $log.info('Received: ', data);
@@ -423,22 +436,23 @@ class SourceCreateController extends ComponentController {
     setSICreateData(params) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "supplier":     params.supplier,
-            "businessUnit": userData.businessUnit,
-            "siteCode":     params.siteCode,
-            "whoModified":  userData.loginId,
-            "inspOrigin":   "S",
-            "poNumber":     params.poNumber,
-            "dueDate":      params.dueDate,
-            "lineNumber":   params.lineNumber,
-            "partNumber":   params.partNumber,
-            "partRevision": params.partRevision,
-            "lotQty":       params.lotQty,
-            "manufacturer": params.manufacturer,
-            "isSerialized": params.isSerialized,
-            "whoResp":      params.whoResp,
-            "releaseNum":   params.releaseNum,
-            "overrideWarn": params.overrideWarn
+            "supplier":        params.supplier,
+            "businessUnit":    userData.businessUnit,
+            "siteCode":        params.siteCode,
+            "whoModified":     userData.loginId,
+            "inspOrigin":      "S",
+            "poNumber":        params.poNumber,
+            "dueDate":         params.dueDate,
+            "lineNumber":      params.lineNumber,
+            "partNumber":      params.partNumber,
+            "partRevision":    params.partRevision,
+            "lotQty":          params.lotQty,
+            "manufacturer":    params.manufacturer,
+            "isSerialized":    params.isSerialized,
+            "whoResp":         params.whoResp,
+            "releaseNum":      params.releaseNum,
+            "overrideWarn":    params.overrideWarn,
+            "isLotControlled": params.isLotControlled
         };
 
         return this.dataService.setSICreate(request).then(result => result.data);
@@ -520,6 +534,7 @@ class SourceCreateController extends ComponentController {
         this.manufactureReq = false;
         this.requiredInspQty = false;
         this.disableSupplierField = false;
+        this.isLotControlled = null;
     }
 
     cancelSI() {
@@ -671,6 +686,7 @@ class SourceCreateController extends ComponentController {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.siPoPartNumber = selectedRow[0].partNumber;
             this.siPoPartRevision = selectedRow[0].partRevision;
+            this.setDefaultSerialLotTraceability(selectedRow[0]);
         }
     }
 
@@ -703,6 +719,16 @@ class SourceCreateController extends ComponentController {
 
     focusInspQty () {
         $('#inspQty').focus();
+    }
+
+    populatePartRelatedFields() {
+        const params = {
+            "businessUnit": this.userData.businessUnit,
+            "partNumber":   this.siPoPartNumber
+        };
+        this.dataService.getItemMaster( params ).then( (data) => {
+            this.setDefaultSerialLotTraceability(data.data.itemMaster);
+        });
     }
 }
 

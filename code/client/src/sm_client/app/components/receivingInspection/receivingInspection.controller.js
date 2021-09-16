@@ -1,4 +1,4 @@
-// LINT_TAG BFBF415AC2961C346AB4E2715CA161B02BB021CE584FBDBDD6AE631CE0278259
+// LINT_TAG 9F356E4FFE717046BE249DE7BDA607E652A3746932DD255068F34010774F8DBE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -951,7 +951,7 @@ class ReceivingInspectionController extends ComponentController {
             this.receivingInspectionService.saveRITransactList(params).then(data => {
                 if (data.message) {
                     return this.handleTransactListValidation(data.message, serialOnly).then(res => {
-                        res.yes = true;
+                        res.yes = true && this.reinspectionConfirmed;
                         resolve(res);
                     }).catch(err => reject(err));
                 } else {
@@ -1063,10 +1063,14 @@ class ReceivingInspectionController extends ComponentController {
                 let createWarningMessage = this.vari[0][ekey];
                 createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
                 this.confirmMessage = createWarningMessage;
+                this.messageKey = ekey;
                 this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         reject(response);
                     } else {
+                        if (this.messageKey == 'DUP_SN_FOR_INSPECT_WARN') {
+                            this.reinspectionConfirmed = true;
+                        }
                         this.userAcceptedWarnings.push(this.domain.focusId);
                         this.domain.savedDataConfirmMsgs.splice(0, 1);
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
