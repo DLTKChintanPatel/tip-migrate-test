@@ -1,4 +1,4 @@
-// LINT_TAG EDE5CB960CE546DE8A5F3B268329445F9A8D2684267E0E8FD445192D3BBE8530
+// LINT_TAG 83014F19534D2E02E931C495C827C78E50897E2715576FE6FB2D77B2447159E3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10642,6 +10642,58 @@ class DataService {
 
     getExportImportLogs(params) {
         return this.doPut('importexportbuSettings/getExportImportLogs', params);
+    }
+
+    getCmTypeApprGroupRelList(params) {
+        return this.doPut('cm/getCmTypeApprGroupRelList', params);
+    }
+
+    updateSaveCmApprGroupRelRecord(params) {
+        return this.doPut('cm/updateSaveCmApprGroupRelRecord', params);
+    }
+
+    deleteCmTypeApprGroupRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeApprGroupRelRecord', params);
+    }
+
+    getCmTypeTaskPlanTempRelList(params) {
+        return this.doPut('cm/getCmTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveCmTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('cm/updateSaveCmTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteCmTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeTaskPlanTempRelRecord', params);
+    }
+
+    getCmProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);   // Need to replace this with CM Process Report
+    }
+
+    getCmTypeReportTypeRelList(params) {
+        return this.doPut('cm/getCmTypeReportTypeRelList', params);
+    }
+
+    updateSaveCmReportTypeRelRecord(params) {
+        return this.doPut('cm/updateSaveCmReportTypeRelRecord', params);
+    }
+
+    deleteCmTypeReportTypeRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeReportTypeRelRecord', params);
+    }
+
+    getCmTypeToCaTypeList(params) {
+        return this.doPut('cm/getCmTypeToCaTypeList', params);
+    }
+
+    saveUpdateCmTypeToCaType(params) {
+        return this.doPut('cm/saveUpdateCmTypeToCaType', params);
+    }
+
+    deleteCmTypeToCaType(params) {
+        return this.doPut('cm/deleteCmTypeToCaType', params);
     }
 
     static factory($q, $http, restService) {
