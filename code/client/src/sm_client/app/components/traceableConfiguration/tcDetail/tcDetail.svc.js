@@ -2650,11 +2650,13 @@ class tcDetailService {
         if ( ( thisScope.snSetupObj.allowDupLl == "F" && dups.length > 1 ) || dups.length + dupCheckCount.duplicateCount > maxDups ) {
             thisScope.warningMessage = '';
             if ( dupCheckCount.ulSerialNumber || dupCheckCount.ulPartNumber ) {
-                thisScope.warningMessage = "This serial number / part number already exists in the configuration identified by: Serial number: ".concat( dupCheckCount.ulSerialNumber ).concat( " Part number: " ).concat( dupCheckCount.ulPartNumber ).concat( " Revision: " ).concat( dupCheckCount.ulRev )
-                    .concat( ".  \n" );
+                thisScope.warningMessage = thisScope.vari[0].WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST;
+                thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckCount.ulSerialNumber).replace("(%2%)", dupCheckCount.ulPartNumber).replace("(%3%)", dupCheckCount.ulRev);
             }
-            thisScope.warningMessage = thisScope.warningMessage.concat( "This serial number " ).concat( rowdata.llSerialNumber ).concat( " / part number " ).concat( rowdata.llPartNumber )
-                .concat( " combination exceeded the maximum allowed of " ).concat( maxDups ).concat( ".  \n" );
+            if ( thisScope.snSetupObj.allowDupLl != "F" ) {
+                thisScope.warningMessage = thisScope.warningMessage.concat( "This serial number " ).concat( rowdata.llSerialNumber ).concat( " / part number " ).concat( rowdata.llPartNumber )
+                    .concat( " combination exceeded the maximum allowed of " ).concat( maxDups ).concat( ".  \n" );
+            }
             thisScope.warningMessage = thisScope.warningMessage.concat( "Please re-enter the correct data on the selected row." );
 
             let grid = getGridInstance( thisScope.tcLowerLevelGridContainer );

@@ -1,4 +1,4 @@
-// LINT_TAG 4928FE216440BF8EA3B1237CF5C31F2F7171FE499C385BE992A9F2E0539E303F
+// LINT_TAG 2DE4C911BE89DC015AB149D20B5780A10544243625F9618A61DC1E324F6885F4
 'use strict';
 
 class itemMasterPartNumberService {
@@ -47,7 +47,7 @@ class itemMasterPartNumberService {
                 "dataType":  'string',
                 "caption":   lang.CONTROL_TYPE,
                 "lookup":    {
-                    "dataSource":  controlTypeList,
+                    "dataSource":  this.controlTypeList,
                     "valueExpr":   "value",
                     "displayExpr": "label"
                 }
@@ -91,7 +91,7 @@ class itemMasterPartNumberService {
                     if (!options.data.lifeLimited) {
                         container.css('readonly');
                     }
-                    container.append(`${options.data.lifeLimitWarnAt || otions.data.lifeLimitWarnAt == 0 ? options.data.lifeLimitWarnAt : ''}`);
+                    container.append(`${options.data.lifeLimitWarnAt || options.data.lifeLimitWarnAt == 0 ? options.data.lifeLimitWarnAt : ''}`);
                 }
             },
         ];

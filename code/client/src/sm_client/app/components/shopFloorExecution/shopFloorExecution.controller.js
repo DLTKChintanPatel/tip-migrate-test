@@ -11828,14 +11828,14 @@ class ShopFloorExecutionController extends ComponentController {
                     this.currentLowerRecord = {};
                 }
                 this.currentLowerRecord.availableQuantity = 0;
-                if (this.currentLowerRecord.traceBySerialNumber && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
+                if (this.currentLowerRecord.traceBySerialNumber == "T" && result.snTransactMaterialGridDataList && result.snTransactMaterialGridDataList.length > 0) {
                     result.snTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = false;
                         element.transactionType = "P";
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
-                } else if (this.currentLowerRecord.traceByLotCode && result.gLotTransactMaterialGridDataList && result.gLotTransactMaterialGridDataList.length > 0) {
+                } else if (this.currentLowerRecord.traceByLotCode == "T"  && result.gLotTransactMaterialGridDataList && result.gLotTransactMaterialGridDataList.length > 0) {
                     result.gLotTransactMaterialGridDataList.forEach(element => {
                         element.isLotTransaction = true;
                         element.transactionType = "P";
@@ -11969,16 +11969,16 @@ class ShopFloorExecutionController extends ComponentController {
         this.clearTransactMaterialLotCodedata();
         this.currentLowerRecord = this.getSelectedRow();
         if (this.currentLowerRecord) {
-            if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
+            if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && this.currentLowerRecord.inventoryItemNumber) { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
-            } else if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
+            } else if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).filter(item => item.traceBySerialNumber == 'T' && item.llSerialNumber).length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
                 if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).length == 1) {
                     this.openTransactMaterialSerialLotCodePrompt();
                 } else {
                     this.domain.messageDialogBoxService.show(this.getVariMessage('ONLY_A_SINGLE_LOWER_LEVEL_CONFIGURATION_CAN_BE_SELECTED_FOR_TRANSACT_MATERIAL_WITH_TRACE_BY_SERIAL'), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-            } else if (this.currentLowerRecord.traceByLotCode == 'T') {
+            } else if (this.currentLowerRecord.traceByLotCode == 'T' && this.currentLowerRecord.lotCode) {
                 this.openTransactMaterialLotCodePrompt();
             } else if (this.currentLowerRecord.traceByLotCode == 'F' && this.currentLowerRecord.traceByInventoryItemNumber == 'F' && this.currentLowerRecord.traceBySerialNumber == 'F') {
                 this.openTransactMaterialLotCodePrompt();
@@ -12935,13 +12935,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $('#selectedTransactMaterialSerialNumber').focus();
                 }, 100);
             });
-        } else if (!this.selectedLotCode && this.currentLowerRecord && this.currentLowerRecord.traceByLotCode == 'T') {
-            this.domain.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_LOT_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.timeout(() => {
-                    $('#selectedTransactMaterialSerialLotCode').focus();
-                }, 100);
-            });
-        } else {
+        }  else {
             let rowdata = this.currentLowerRecord;
             let savedLlSerialNumber = rowdata.llSerialNumber;
             rowdata.llSerialNumber = this.selectedSerialNumber;

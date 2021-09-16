@@ -1,4 +1,4 @@
-// LINT_TAG 71A5F8FBC68C2FC04FA52AC2C70330E8AB8D977D81FAB5F9A969FEEA75807C20
+// LINT_TAG EDE5CB960CE546DE8A5F3B268329445F9A8D2684267E0E8FD445192D3BBE8530
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7998,6 +7998,10 @@ class DataService {
         return this.doPut('interface/testRestConnection', params);
     }
 
+    testDeltekRestConnection(params) {
+        return this.doPut('interface/testDeltekRestConnection', params);
+    }
+
     testSoapMethod(params) {
         return this.doPut('interface/testSoapMethod', params);
     }
@@ -10634,6 +10638,10 @@ class DataService {
 
     deleteCm(params) {
         return this.doPut("cm/delete", params);
+    }
+
+    getExportImportLogs(params) {
+        return this.doPut('importexportbuSettings/getExportImportLogs', params);
     }
 
     static factory($q, $http, restService) {

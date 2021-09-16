@@ -61,7 +61,17 @@
                 </div>
             </div>
         </div>
-        <div class="row" ng-hide="!vm.userData.licenseInfo.fleetManagement">
+        <div class="row" ng-if="vm.isFromUIConfig || (vm.fleetManagementView && vm.fleetManagement.length > 0) || vm.userData.licenseInfo.fleetManagement">
+            <div class="col-md-12" ng-if="vm.isFromUIConfig || (vm.fleetManagementView && vm.fleetManagement.length > 0) || vm.userData.licenseInfo.fleetManagement">
+                <div class="row" ng-if="vm.isFromUIConfig || (vm.fleetManagementView && vm.fleetManagement.length > 0) || vm.userData.licenseInfo.fleetManagement">
+                    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsFleetManagementView" ng-model="vm.fleetManagementView" ng-if="vm.isFromUIConfig || (vm.fleetManagementView && vm.fleetManagementView.length > 0)">
+                        <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.fleetManagementView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
