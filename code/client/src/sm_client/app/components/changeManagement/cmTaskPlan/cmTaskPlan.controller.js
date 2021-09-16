@@ -1,4 +1,4 @@
-// LINT_TAG E5F11F20B3C0DB53B2930057B79679BFE2D01B3570E86F4DC254951181B3A2D7
+// LINT_TAG AF0785A4812CEA549DF4893D320CFDBE70E196F112468D1AAE756D436B7CED76
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -782,7 +782,7 @@ class CmTaskPlanController extends ChangeManagementController {
             this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
             let params = {
                 "RStatus":      "A",
-                "appliesToCm":  "T",
+                "appliesToCM":  "T",
                 "businessUnit": this.userData.businessUnit
             };
             this.cmTaskPlanService.getCmTaskPlanTemplateList(params).then(data => {
