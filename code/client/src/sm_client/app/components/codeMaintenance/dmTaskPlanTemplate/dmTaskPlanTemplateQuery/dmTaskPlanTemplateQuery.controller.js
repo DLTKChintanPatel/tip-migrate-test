@@ -1,4 +1,4 @@
-// LINT_TAG 2853316213A7DFC135D3887C07FD4D136F2AA54AE2C556DA0666FBEB76D2ED34
+// LINT_TAG B7448F4638CA34AA6AB790FCE812B0CAE9AE545C551B1699F3498006D2BDC6D5
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -34,7 +34,7 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
             "templateDesc": this.domain.queryData.templateDesc,
             "appliesToDM":  this.domain.queryData.appliesToDM == false ? 'F' : (this.domain.queryData.appliesToDM == true ? 'T' : null),
             "appliesToAPQ": this.domain.queryData.appliesToAPQ == false ? 'F' : (this.domain.queryData.appliesToAPQ == true ? 'T' : null),
-            "appliesToCm":  this.domain.queryData.appliesToCm == false ? 'F' : (this.domain.queryData.appliesToCm == true ? 'T' : null),
+            "appliesToCM":  this.domain.queryData.appliesToCM == false ? 'F' : (this.domain.queryData.appliesToCM == true ? 'T' : null),
         };
         this.dataService.getGTaskPlanTemplateUpperList(params)
             .then(data => {
@@ -44,7 +44,7 @@ class dmTaskPlanTemplateQueryController extends dmTaskPlanTemplateController {
                     let modifiedData = data.data.gtaskPlanTemplateUpper.map(row => {
                         row.appliesToDM = row.appliesToDM == 'T' ? true : false;
                         row.appliesToAPQ = row.appliesToAPQ == 'T' ? true : false;
-                        row.appliesToCm = row.appliesToCm == 'T' ? true : false;
+                        row.appliesToCM = row.appliesToCM == 'T' ? true : false;
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;
