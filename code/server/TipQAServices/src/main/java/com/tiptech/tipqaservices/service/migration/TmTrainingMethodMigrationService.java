@@ -51,10 +51,10 @@ public class TmTrainingMethodMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, trainingMethod.getTrainingMethod());
                 }
                 for (String trainingMethod : newTrainingMethods) {
-                    exportTracker.logExportFailure(recordType, trainingMethod, null);
+                    exportTracker.logNotFound(recordType, trainingMethod);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTrainingMethods), ex);
+                exportTracker.logExportFailureInBatch(recordType, newTrainingMethods, ex);
                 throw ex;
             }
         }
@@ -63,35 +63,39 @@ public class TmTrainingMethodMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getTmTrainingMethodList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, TmTrainingMethod> existingTrainingMethod = getExistingTrainingMethodMap(resultantMigrationDTO.getTmTrainingMethodList(), businessUnitList);
-            for (TmTrainingMethod trainingMethod : resultantMigrationDTO.getTmTrainingMethodList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTrainingMethod.get(trainingMethod.getTrainingMethod()) != null, importTracker);
-                RecordAndStatus<TmTrainingMethod> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getTrainingMethodMap(), trainingMethod.getTrainingMethod(), trainingMethod);
-                if (!isNull(operationType)) {
-                    try {
-                        trainingMethod.setDateRevised(currentDate);
-                        trainingMethod.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            TmTrainingMethod previousRecord = existingTrainingMethod.get(trainingMethod.getTrainingMethod());
-                            trainingMethod.setTmTrainingMethodPk(previousRecord.getTmTrainingMethodPk());
-                            trainingMethod.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            trainingMethod.setTmTrainingMethodPk(0);
-                            trainingMethod.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, TmTrainingMethod> existingTrainingMethod = getExistingTrainingMethodMap(resultantMigrationDTO.getTmTrainingMethodList(), businessUnitList);
+                for (TmTrainingMethod trainingMethod : resultantMigrationDTO.getTmTrainingMethodList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTrainingMethod.get(trainingMethod.getTrainingMethod()) != null, importTracker);
+                    RecordAndStatus<TmTrainingMethod> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getTrainingMethodMap(), trainingMethod.getTrainingMethod(), trainingMethod);
+                    if (!isNull(operationType)) {
+                        try {
+                            trainingMethod.setDateRevised(currentDate);
+                            trainingMethod.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                TmTrainingMethod previousRecord = existingTrainingMethod.get(trainingMethod.getTrainingMethod());
+                                trainingMethod.setTmTrainingMethodPk(previousRecord.getTmTrainingMethodPk());
+                                trainingMethod.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                trainingMethod.setTmTrainingMethodPk(0);
+                                trainingMethod.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            tmCodeMaintDAO.saveOrUpdate(trainingMethod);
+                            importTracker.logSaveSuccessful(recordType, trainingMethod.getTrainingMethod(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, trainingMethod.getTrainingMethod(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        tmCodeMaintDAO.saveOrUpdate(trainingMethod);
-                        importTracker.logSaveSuccessful(recordType, trainingMethod.getTrainingMethod(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, trainingMethod.getTrainingMethod());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, trainingMethod.getTrainingMethod(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, trainingMethod.getTrainingMethod());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

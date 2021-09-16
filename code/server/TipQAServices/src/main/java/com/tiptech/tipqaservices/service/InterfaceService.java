@@ -1,4 +1,4 @@
-// LINT_TAG 767A27AF9459461E1674B20171DCBA6E971EA6D2E22632F835FBAE3F9FD9004B
+// LINT_TAG 349EEBBCA1C7BEFF8927D93E36B06BE9FE728D341A98AC0FF1ABC9D37DD27263
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -101,6 +102,7 @@ import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FilterOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
@@ -152,6 +154,7 @@ import org.springframework.ldap.core.support.LdapContextSource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.RestClientException;
 
 import javax.naming.NamingEnumeration;
 import javax.naming.NamingException;
@@ -348,6 +351,50 @@ public class InterfaceService {
             response.setMessage(statusCode.value()  +": " + statusCode.getReasonPhrase());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+
+    public BaseDTO testRestConnection(DeltekRestConnectionRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        DeltekInterfaceRestService restService = new DeltekInterfaceRestService();
+        HttpStatus statusCode = null;
+        boolean authenticationSuccess = false;
+        try {
+            authenticationSuccess = restService.addAuthentication(request.getSessionTokenRequestUrl(), request.getUsername(), request.getPassword(), request.getSamlTokenRequestUrl(), request.getRedirectUrl());
+        } catch (HttpStatusCodeException ex) {
+            response.setMessage(ex.getMessage());
+        } catch (IOException ex) {
+            response.setMessage(ex.getMessage());
+        } catch (RestClientException ex) {
+            response.setMessage(ex.getMessage());
+        }
+
+        //TODO-NJP - need costpoint environment
+        if(authenticationSuccess) {
+            restService.setHttpServer(request.getWebServiceUrl());
+            JsonNode responseJson = null;
+            try {
+                ResponseEntity<String> restResponse = restService.get("/");
+                statusCode = restResponse.getStatusCode();
+                ObjectMapper objectMapper = new ObjectMapper();
+                responseJson = objectMapper.readTree(restResponse.getBody());
+            } catch (HttpStatusCodeException ex) {
+                statusCode = ex.getStatusCode();
+            } catch (IOException ex) {
+                response.setMessage(ex.getMessage());
+            }
+            if(statusCode == HttpStatus.OK && responseJson.get("authenticated") != null && "true".equals(responseJson.get("authenticated").asText())) {
+                response.setMessage("Connection Success!");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            } else if(responseJson.get("authenticated") != null && "false".equals(responseJson.get("authenticated").asText())) {
+                response.setMessage(responseJson.toString());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            } else {
+                response.setMessage(statusCode.value()  +": " + statusCode.getReasonPhrase());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        }
+
         return response;
     }
 

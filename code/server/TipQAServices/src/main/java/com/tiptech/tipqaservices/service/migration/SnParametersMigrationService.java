@@ -91,7 +91,7 @@ public class SnParametersMigrationService extends BaseMigrationService {
         snSetup.setBusinessUnit(userInfo.getBusinessUnit());
         snSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
         snSetup.setCommentsMtsn(memoService.saveMemoHtml("SN", snSetup.getBusinessUnit(), snSetup.getCommentsText(), snSetup.getCommentsMtsn()));
-        snSetup.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, snSetup.getAttachmentGrp(),"SN", srcBusinessUnit, snSetup.getBusinessUnit()));
+        snSetup.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, snSetup.getAttachmentGrp(), "SN", srcBusinessUnit, snSetup.getBusinessUnit()));
         snSetup.setDeviceApprSkillLevel(validateImportedRecord(importTracker.getRecordMapForImport().getSkillLevelMap(), snSetup.getDeviceApprSkillLevel(), snSetup.getDeviceApprSkillLevel()));
         snSetupDAO.saveSnSetup(snSetup);
     }

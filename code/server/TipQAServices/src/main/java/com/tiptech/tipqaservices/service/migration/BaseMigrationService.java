@@ -12,18 +12,21 @@ import java.util.Map;
 public class BaseMigrationService {
     protected ImportTracker.OPERATION_TYPE getOperationType(boolean recordExists, ImportTracker tracker) {
         return !recordExists ? ImportTracker.OPERATION_TYPE.INSERT
-                    : (tracker.getConfiguration().isOverwriteIfRecordExists() ? ImportTracker.OPERATION_TYPE.OVERWRITE: null);
+                : (tracker.getConfiguration().isOverwriteIfRecordExists() ? ImportTracker.OPERATION_TYPE.OVERWRITE : null);
     }
+
     protected <T> RecordAndStatus<T> getRecordAndStatus(Map<String, RecordAndStatus<T>> map, String key, T defaultRecord) {
-        return  map.getOrDefault(key, new RecordAndStatus<>(defaultRecord, MigrationEnums.MigrationStatus.FAIL));
+        return map.getOrDefault(key, new RecordAndStatus<>(defaultRecord, MigrationEnums.MigrationStatus.FAIL));
     }
+
     protected <T, U> U validateImportedRecord(Map<String, RecordAndStatus<T>> map, String key, U value) {
-        if(value == null) {
+        if (value == null) {
             return null;
         }
         RecordAndStatus<T> status = map.getOrDefault(key, new RecordAndStatus<>(null, MigrationEnums.MigrationStatus.FAIL));
-        return (status != null && status.getStatus() == MigrationEnums.MigrationStatus.PASS) ? value: null;
+        return (status != null && status.getStatus() == MigrationEnums.MigrationStatus.PASS) ? value : null;
     }
+
     protected <T> boolean importedRecordPassed(Map<String, RecordAndStatus<T>> map, String key) {
         if (key == null) {
             return false;
@@ -32,6 +35,7 @@ public class BaseMigrationService {
             return status != null && status.getStatus() != MigrationEnums.MigrationStatus.FAIL;
         }
     }
+
     protected <T> boolean isRecordStatusPassed(RecordAndStatus<T> recordAndStatus) {
         if (recordAndStatus == null) {
             return false;
@@ -49,5 +53,9 @@ public class BaseMigrationService {
         } else {
             return importTracker.getLoginIdMap().get(value) != null ? value : null;
         }
+    }
+
+    protected String makeExistingRelationLabel(String singularRelationLabel) {
+        return "Existing " + singularRelationLabel + "s";
     }
 }
