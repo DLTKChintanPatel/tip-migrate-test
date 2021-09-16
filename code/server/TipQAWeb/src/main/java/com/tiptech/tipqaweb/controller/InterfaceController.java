@@ -1,4 +1,4 @@
-// LINT_TAG 831805F7674D68FE242C39BEEDE89ACBB7025C579E9684AD5BD240BCDCF3756E
+// LINT_TAG 55363DC33349053BADE3EBBAC9242A2EF1769C317BD619F511B69CB5EE66325
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentsInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
@@ -234,6 +235,19 @@ public class InterfaceController {
 
     @RequestMapping(value = "/interface/testRestConnection", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO testRestConnection(@RequestBody RestConnectionRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            response = interfaceService.testRestConnection(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.toString());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/testDeltekRestConnection", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO testDeltekRestConnection(@RequestBody DeltekRestConnectionRequestDTO request) {
         BaseDTO response = null;
         try {
             response = interfaceService.testRestConnection(request);

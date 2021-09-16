@@ -105,7 +105,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
                 // Attachments
                 attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, riSetupLatest.getAttachmentGrp(), "RI", userInfo.getBusinessUnit());
                 // Data Segments & UI Layouts
-                addDataSegmentsAndUILayout(resultantMigrationDTO,exportTracker, riParameterMigrationDTO, businessUnitList);
+                addDataSegmentsAndUILayout(resultantMigrationDTO, exportTracker, riParameterMigrationDTO, businessUnitList);
 
                 prepareRiSetupRequestDTO(riSetupLatest, riSetupRequestDTO);
                 riParameterMigrationDTO.setRiSetupDTO(riSetupRequestDTO);
@@ -209,10 +209,8 @@ public class RiParameterMigrationService extends BaseMigrationService {
             try {
                 saveOrUpdateRiParameterMigrationData(resultantMigrationDTO, riParameterMigrationDTO, importTracker);
                 importTracker.logSaveSuccessful(recordType, "No Record Details", operationType);
-            } catch (Exception ex) {
+            } catch (Throwable ex) {
                 importTracker.logException(recordType, "No Record Details", operationType, ex);
-            } catch (Throwable th) {
-                importTracker.logException(recordType, "No Record Details", operationType, th);
             }
         }
     }
@@ -226,7 +224,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
             approvalGroupMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
             customElementMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 
@@ -269,6 +267,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
 
         Date currentDate = dateUtils.getCurrentUTCDate();
         long sn = receivingDAO.getMaxRisetupSn(userInfo.getBusinessUnit());
+        importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, null);
         customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                 migrationDTO,
                 "RI",
@@ -299,6 +298,6 @@ public class RiParameterMigrationService extends BaseMigrationService {
                 "skipLotRunDate",
                 "autoSampRunDate"
         };
-        return  propertiesToIgnore;
+        return propertiesToIgnore;
     }
 }
