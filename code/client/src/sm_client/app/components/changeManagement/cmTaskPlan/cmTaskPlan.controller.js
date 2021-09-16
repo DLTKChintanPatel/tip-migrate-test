@@ -1,4 +1,4 @@
-// LINT_TAG AF0785A4812CEA549DF4893D320CFDBE70E196F112468D1AAE756D436B7CED76
+// LINT_TAG 97C0EB58CDBEF57B44E81DAE6A3AF9E1402D62D0073C98DCB0A47963D3F5F7F
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -267,7 +267,11 @@ class CmTaskPlanController extends ChangeManagementController {
                     if ( data.message ) {
                         if ( data.message.includes( "INVALID" ) ) {
                             e.component.cancelEditData();
-                            self.showMessageBox(data.message ? data.message : 'ENTER_VALID_LOGINID', this.enums.MESSAGE_DIALOG_BOX.OK);
+                            let warnMessage = data.message.includes("INVALID_MIXED") ? data.message : "ENTER_VALID_LOGINID_OR_APPROVAL_GROUP";
+                            self.showMessageBox(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            let index = gridGetRowIndexByKey(this.cmTaskPlanGridContainer, e.key);
+                            e.component.focus(e.component.getCellElement(index, 'assignTo'));
+                            e.component.editCell(index, "assignTo");
                         }
                         self.isTaskPlanGridCellUpdating = false;
                         d.reject();
