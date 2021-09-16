@@ -1,11 +1,11 @@
-// LINT_TAG 56D7C4BFD7BC0DA033ED9D449C9C163621A277F97189A1849D487C6DF16CCFCB
+// LINT_TAG B5D292385DCE3CB11752FA7D2C8D3F9C910BE534E470D90977AF627D97A54D8
 'use strict';
 import $log from 'hlog';
 
 import Enums from '../../../../common/enums';
 import lodash, { isNil } from 'lodash';
 import moment from 'moment';
-import { makeGanttTask, GanttController, createHeaderFooterField, makeGanttTaskDependency, makeStripLine } from '../../../../gantt/gantt.controller';
+import { makeGanttTask, GanttController, createHeaderFooterField, makeGanttTaskDependency, makeStripLine, getGanttTasks, exportGanttToPdf } from '../../../../gantt/gantt.controller';
 
 let childScope = {};
 
@@ -73,7 +73,12 @@ class ApqRiskStatusGanttChartController {
                 this.getEndTime(task, this.getChildTasks(task, childTaskListMap)),
                 this.getPercentage(task, this.getChildTasks(task, childTaskListMap)),
                 this.getColor(task.scheduleStatus, task && task.isHeader ? task.isHeader : null),
-                task.dateActionDue, );
+                task.dateActionDue,
+                this.getScheduleValue(task),
+                task.scheduleStatus,
+                task.dateCompleted,
+                task.dateExtended,
+                task.daysRequired);
             if (taskToBeAdded) {
                 ganttTaskList.push(taskToBeAdded);
                 if (task && task.isHeader == "T") {
@@ -83,6 +88,10 @@ class ApqRiskStatusGanttChartController {
             }
         });
         return ganttTaskList;
+    }
+
+    getScheduleValue(apqTask) {
+        return apqTask.dateActionDue ? moment(apqTask.dateActionDue).format('MM/DD/YYYY HH:mm:ss') : apqTask.daysRequired ? 'Days ' + apqTask.daysRequired : null;
     }
 
     getDependencyListForGantt(apqTaskList, childTaskListMap, ganttTaskList) {
@@ -194,11 +203,16 @@ class ApqRiskStatusGanttChartController {
             "showProgressLine":    true,
             "currentProgressDate": this.currentDbDate,
             "exportConfig":        {
-                "headerFields": this.getHeaderFields(),
-                "footerFields": this.getFooterFields()
+                "headerFields":            this.getHeaderFields(),
+                "footerFields":            this.getFooterFields(),
+                "exportGanttToPdfOnClick": () => this.openExportToPdfModal()
             }
         });
         ganttChartConfig.allowSelection = false;
+        ganttChartConfig.onContextMenuPreparing = (e) => {
+            e.cancel = true;
+        };
+
         let ganttTaskList = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
         let parentIdxList = [];
         let taskIdx = 0;
@@ -214,8 +228,20 @@ class ApqRiskStatusGanttChartController {
             {
                 "dataField": "title",
                 "caption":   this.lang.TASK,
-                "width":     300,
+                "width":     180,
                 "alignment": "center"
+            },
+            {
+                "dataField":    "schedule",
+                "caption":      this.lang.SCHEDULE,
+                "width":        120,
+                "alignment":    "center",
+                "cellTemplate": (container, options) => {
+                    container[0].innerText = options.data.schedule;
+                    if (options.data.scheduleStatus == "Late") {
+                        container.css('background-color', '#ff3333');
+                    }
+                }
             }
         ];
 
@@ -248,7 +274,7 @@ class ApqRiskStatusGanttChartController {
         angular.element("#apqStatusGanttChartModal").modal("hide");
     }
 
-    getColor(scheduleStatus, isHeader) {
+    getColor(scheduleStatus) {
         switch (scheduleStatus) {
             case 'Pending':
                 return '#ffff00';
@@ -257,8 +283,79 @@ class ApqRiskStatusGanttChartController {
             case null:
             case "":
             default:
-                return isHeader === "T" ? '#66ff66' : '#3693F8';
+                return '#3693F8';
         }
+    }
+
+    openExportToPdfModal() {
+        let taskList = getGanttTasks(this.ganttContainer);
+        this.startDateOfRange = lodash.min(taskList.map(task => task.start));
+        this.completionDateOfRange = lodash.max(taskList.map(task => task.end));
+        angular.element("#exportToPdfModal").modal("show");
+    }
+
+    exportToPdfModalClickedOk() {
+        if (this.validateDateRange(this.startDateOfRange, this.completionDateOfRange) < 0) {
+            this.messageDialogBoxService.show(this.lang.STARTDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_COMPLETIONDATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let filteredTaskPlans = this.filterTaskPlanRowsBasedOnDateRange();
+            exportGanttToPdf(this.ganttContainer, {
+                "headerFields": this.getHeaderFields(),
+                "footerFields": this.getFooterFields(),
+                "tasks":        filteredTaskPlans
+            });
+            this.hideExportToPdfModal();
+        }
+    }
+
+    hideExportToPdfModal() {
+        angular.element("#exportToPdfModal").modal("hide");
+    }
+
+    filterTaskPlanRowsBasedOnDateRange() {
+        this.startDateOfRange = this.startDateOfRange ? moment(this.startDateOfRange).startOf('day').toDate() : null;
+        this.completionDateOfRange = this.completionDateOfRange ? moment(this.completionDateOfRange).endOf('day').toDate() : null;
+        let taskList = lodash.get(this, 'ganttChartConfig.tasks.dataSource', []);
+        taskList = angular.copy(taskList);
+        let filteredTaskPlans = [];
+        for (let i = 0; i < taskList.length; i++) {
+            if (!this.isTaskInDateRange(taskList[i]) && taskList[i].dateActionDue) {
+                continue;
+            }
+            if (taskList[i].daysRequired > 0 && ((i == 0) || this.isTaskInDateRange(taskList[i - 1]) && taskList[i - 1].dateActionDue)) {
+                filteredTaskPlans.push(taskList[i]);
+            } else if (this.isNotScheduledTask(taskList[i]) && ((i == taskList.length - 1) || this.isTaskInDateRange(taskList[i + 1]))) {
+                filteredTaskPlans.push(taskList[i]);
+            }
+        }
+        return filteredTaskPlans;
+    }
+
+    isTaskInDateRange(taskPlan) {
+        let isTaskStartInDateRange = true;
+        let isTaskEndInDateRange = true;
+        if (this.startDateOfRange && taskPlan.start) {
+            isTaskStartInDateRange = !moment(this.startDateOfRange).isAfter(taskPlan.start);
+        }
+        if (this.completionDateOfRange && taskPlan.end) {
+            isTaskEndInDateRange = !moment(this.completionDateOfRange).isBefore(taskPlan.end);
+        }
+        return (isTaskStartInDateRange && isTaskEndInDateRange);
+    }
+
+    isNotScheduledTask(taskPlan) {
+        return !taskPlan.daysRequired || !taskPlan.dateActionDue || !taskPlan.dateExtended;
+    }
+
+    validateDateRange(dateFrom, dateTo) {
+        if (!dateFrom || !dateTo) {
+            return 1;
+        }
+        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+        const utc1 = Date.UTC(dateFrom.getFullYear(), dateFrom.getMonth(), dateFrom.getDate());
+        const utc2 = Date.UTC(dateTo.getFullYear(), dateTo.getMonth(), dateTo.getDate());
+
+        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 }
 
