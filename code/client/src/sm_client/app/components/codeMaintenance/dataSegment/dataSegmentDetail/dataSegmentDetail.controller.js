@@ -1,4 +1,4 @@
-// LINT_TAG B4A6B31283C9E6886FCC86D3CBF4C4CA8593FA840E4778C4AD32B2BA3302CB35
+// LINT_TAG 3DBE3CC0A3BBB8118BB83B59152F8057C43F0CD5E554B6F97C41BDDD57A1369
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -701,6 +701,10 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
             newElement.appliesToFME = ((this.segmentRecord.appliesToFME == true || this.segmentRecord.appliesToFME == 'T') ? 'T' : 'F');
             newElement.appliesToFleetManagement = ((this.segmentRecord.appliesToFleetManagement == true || this.segmentRecord.appliesToFleetManagement == 'T') ? 'T' : 'F');
+            newElement.segmentStyle = this.segmentRecord.segmentStyle;
+            newElement.segmentStyleFormData = this.segmentRecord.segmentStyleFormData;
+            newElement.segmentStyleHours = this.segmentRecord.segmentStyleHours;
+            newElement.segmentStyleUse = this.segmentRecord.segmentStyleUse;
 
             newElement.toleranceValidation = this.segmentRecord.toleranceValidation;
             //Prepare data to send to server-- start
@@ -861,6 +865,10 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.machineDataDeviceId = this.segmentRecord.machineDataDeviceId;
         newElement.machineDataTestName = this.segmentRecord.machineDataTestName;
         newElement.toleranceValidation = this.segmentRecord.toleranceValidation || "N";
+        newElement.segmentStyle = this.segmentRecord.segmentStyle;
+        newElement.segmentStyleFormData = this.segmentRecord.segmentStyleFormData;
+        newElement.segmentStyleHours = this.segmentRecord.segmentStyleHours;
+        newElement.segmentStyleUse = this.segmentRecord.segmentStyleUse;
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
         //create clob---Start

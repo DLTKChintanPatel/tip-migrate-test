@@ -1,4 +1,4 @@
-// LINT_TAG 62336E63A4816A6A4B0DD8ADF5AB52184185EBECF4FB0AD0221A455D46C20B60
+// LINT_TAG C65D56E814427AF0AEDE8D98457D62C91244FBDB0036BF594AE7ADCA2A08972B
 'use strict';
 
 class Enums {
@@ -1233,6 +1233,8 @@ class Enums {
         this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
         this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName2";
 
+        this.EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer";
+
         // Sample method for sample size relation constants
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName";
@@ -1864,6 +1866,22 @@ class Enums {
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
 
+        // CM Type relation approval group
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer";
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "cmTypeRelApprovalGroupListGridName";
+
+        // CM Type relation Task Plan Template
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "cmTypeRelTaskPlanTemplateGridContainer";
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "cmTypeRelTaskPlanTemplateGridName";
+
+        // CM Type Process Report Type grid
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "cmTypeRelProcessReportListGridContainer";
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "cmTypeRelProcessReportListGenericName";
+
+        // Cm Type CA Type Relation grid
+        this.CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer";
+        this.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName";
+        
         // CM Task Plan Grid
         this.CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer";
         this.CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName";

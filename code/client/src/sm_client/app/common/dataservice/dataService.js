@@ -1,4 +1,4 @@
-// LINT_TAG 8AC77DABFAEAA602D74072838AD6DE92ACD824EDD982F38C1F79388AF3DD1558
+// LINT_TAG 71A5F8FBC68C2FC04FA52AC2C70330E8AB8D977D81FAB5F9A969FEEA75807C20
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7998,6 +7998,10 @@ class DataService {
         return this.doPut('interface/testRestConnection', params);
     }
 
+    testDeltekRestConnection(params) {
+        return this.doPut('interface/testDeltekRestConnection', params);
+    }
+
     testSoapMethod(params) {
         return this.doPut('interface/testSoapMethod', params);
     }
@@ -10634,6 +10638,62 @@ class DataService {
 
     deleteCm(params) {
         return this.doPut("cm/delete", params);
+    }
+
+    getExportImportLogs(params) {
+        return this.doPut('importexportbuSettings/getExportImportLogs', params);
+    }
+
+    getCmTypeApprGroupRelList(params) {
+        return this.doPut('cm/getCmTypeApprGroupRelList', params);
+    }
+
+    updateSaveCmApprGroupRelRecord(params) {
+        return this.doPut('cm/updateSaveCmApprGroupRelRecord', params);
+    }
+
+    deleteCmTypeApprGroupRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeApprGroupRelRecord', params);
+    }
+
+    getCmTypeTaskPlanTempRelList(params) {
+        return this.doPut('cm/getCmTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveCmTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('cm/updateSaveCmTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteCmTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeTaskPlanTempRelRecord', params);
+    }
+
+    getCmProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);   // Need to replace this with CM Process Report
+    }
+
+    getCmTypeReportTypeRelList(params) {
+        return this.doPut('cm/getCmTypeReportTypeRelList', params);
+    }
+
+    updateSaveCmReportTypeRelRecord(params) {
+        return this.doPut('cm/updateSaveCmReportTypeRelRecord', params);
+    }
+
+    deleteCmTypeReportTypeRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeReportTypeRelRecord', params);
+    }
+
+    getCmTypeToCaTypeList(params) {
+        return this.doPut('cm/getCmTypeToCaTypeList', params);
+    }
+
+    saveUpdateCmTypeToCaType(params) {
+        return this.doPut('cm/saveUpdateCmTypeToCaType', params);
+    }
+
+    deleteCmTypeToCaType(params) {
+        return this.doPut('cm/deleteCmTypeToCaType', params);
     }
 
     getCmTaskPlanList(params) {

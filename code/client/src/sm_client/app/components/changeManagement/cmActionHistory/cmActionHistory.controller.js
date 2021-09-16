@@ -1,4 +1,4 @@
-// LINT_TAG 7EAADD7E4B3F86DC1ED10496FF82445CB680A115314569CFFC71F7B526727A8C
+// LINT_TAG 8DD7DCF4BC5BE8598626B1017E2C07F7B8EAB28DDF188537118EF82B0EF4C30E
 'use strict';
 
 import $log from 'hlog';
@@ -15,7 +15,6 @@ class CmActionHistoryController extends ChangeManagementController {
         this.cmActionHistoryData = [];
         this.$compile = $compile;
         this.departmentMap = new Map();
-        this.setActionHistoryAttachmentSetting();
         let self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -41,6 +40,7 @@ class CmActionHistoryController extends ChangeManagementController {
 
     activate() {
         this.cmRecord = this.domain.getCmRecord();
+        this.setActionHistoryAttachmentSetting();
         this.cmActionHistoryGridConfig = this.getActionHistoryGridConfig();
         if (this.cmRecord && this.cmRecord.cmsn) {
             let dataGrid = getGridInstance(this.cmActionHistoryGridContainer);
@@ -50,7 +50,7 @@ class CmActionHistoryController extends ChangeManagementController {
             }
             let params = {
                 "cmsn":         this.cmRecord.cmsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.cmRecord.businessUnit
             };
             this.cmActionHistoryService.getCmActionHistoryList(params).then(data => {
                 if (data.message) {
@@ -61,7 +61,7 @@ class CmActionHistoryController extends ChangeManagementController {
             });
             if (this.departmentMap.size < 1) {
                 params = {
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.cmRecord.businessUnit
                 };
                 this.cmActionHistoryService.getDepartmentList(params).then(data => {
                     if (data.message) {
@@ -113,7 +113,7 @@ class CmActionHistoryController extends ChangeManagementController {
                 "mtsn":         mtsn,
                 "moduleType":   "CM",
                 "rStatus":      "A",
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.cmRecord.businessUnit
             };
             this.cmActionHistoryService.getMemo(params).then(data => {
                 if (data.message) {
@@ -143,11 +143,11 @@ class CmActionHistoryController extends ChangeManagementController {
         let datagrid = getGridInstance(this.cmActionHistoryGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
+            this.findFormLoaded.infoDrillDown = true;
             datagrid.byKey(key).then(data => {
-                this.findFormLoaded.infoDrillDown = true;
-                setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
-                    this.viewInfoDrilldown(data[whichResp], this.vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-                }, 0);
+                this.viewInfoDrilldown(data[whichResp], this.vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                // setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
+                // }, 0);
             });
         }
     }
@@ -158,8 +158,7 @@ class CmActionHistoryController extends ChangeManagementController {
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
             "value":    'vm.currentActionHistoryComments',
-            "readOnly": 'true',
-            "disabled": 'false'
+            "readOnly": 'true'
         };
         return editorConfig;
     }
