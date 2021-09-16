@@ -1,4 +1,4 @@
-// LINT_TAG A8A971656F7A38BF64328916FFB08625B3324CC05977A145C7D71A178C34E8EB
+// LINT_TAG D0B73358E6C96EB7899CEB73A8029C667E608D666C2734ECE6BDD8B2B5C9BA34
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -22,6 +22,7 @@ public class ViewAllocationDTO {
     private Date dateCured;
     private String ovenAutoclave;
     private String suppressMatAllocToHost;
+    private String businessUnit;
     //TCM_INVENTORYTcm
     private String lotCode;
     private String container;
@@ -46,7 +47,15 @@ public class ViewAllocationDTO {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpirationDate;
-    
+    private String inventoryItemNumber;
+    private Long remainingCoolerMinutes;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date coolerExpirationDate;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date roomTemperatureExpirationDate;
+
     //RI_PO_LINE_ITEM
     private String supplier;
     private String siteCode;
@@ -139,5 +148,10 @@ public class ViewAllocationDTO {
         }
         this.shelfLifeWipExpirationDate = (Date)element[i++];
         this.suppressMatAllocToHost = element[i] == null ? "F" : (String)element[i];
+        i++;
+        this.coolerExpirationDate = (Date)element[i++];
+        this.remainingCoolerMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.roomTemperatureExpirationDate = (Date)element[i++];
     }
 }

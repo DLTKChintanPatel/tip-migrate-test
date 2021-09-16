@@ -1,4 +1,4 @@
-// LINT_TAG 12B8D0C23172C7FD60FF2EFF4CA3F183A73DFF4773C26EC6BE74215442A69056
+// LINT_TAG 754EA37251E466840F835C6CECEE291FEA2049C686F1F5B1BB5757A7D2C95106
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,10 @@ public class WorkOrderOperationsResponseDTO {
     private long changeEventNum;
     private Long GOperationHistPk;
     private String operator;
+    private Date coolerExpirationDate;
+    private Long remainingCoolerMinutes;
+    private Date shelfLifeExpirationDate;
+    private Date roomTemperatureExpirationDate;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -714,5 +718,37 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setOperator(String operator) {
         this.operator = operator;
+    }
+
+    public Date getCoolerExpirationDate () {
+        return coolerExpirationDate;
+    }
+
+    public void setCoolerExpirationDate ( Date coolerExpirationDate ) {
+        this.coolerExpirationDate = coolerExpirationDate;
+    }
+
+    public Long getRemainingCoolerMinutes() {
+        return remainingCoolerMinutes;
+    }
+
+    public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
+        this.remainingCoolerMinutes = remainingCoolerMinutes;
+    }
+
+    public Date getShelfLifeExpirationDate () {
+        return shelfLifeExpirationDate;
+    }
+
+    public void setShelfLifeExpirationDate ( Date shelfLifeExpirationDate ) {
+        this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    public Date getRoomTemperatureExpirationDate () {
+        return roomTemperatureExpirationDate;
+    }
+
+    public void setRoomTemperatureExpirationDate ( Date roomTemperatureExpirationDate ) {
+        this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
     }
 }

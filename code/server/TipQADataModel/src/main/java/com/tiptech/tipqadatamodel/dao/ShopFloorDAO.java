@@ -1,4 +1,4 @@
-// LINT_TAG 8A6EA7BA7AFB050BF3D5C704C85881EA35B88E6039CF1DF166FD4319E74E98F9
+// LINT_TAG B1FB3FB7FF11CCF8239D8C4F8C3C8EF4F9D7C43D3783342C5D9B7BBA2C247673
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3174,5 +3174,108 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "elementRevision", elementRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(DataSegmentSupOverride.class, conditions);
+    }
+    
+    public List<SFEWorkOrderDTO> getAllActiveSFEWorkOrder(String sqlCondition, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DISTINCT G_WORK_ORDERS.G_WORK_ORDERS_PK, \n");
+        sql.append("        G_WORK_ORDERS.WORK_ORDER, \n");
+        sql.append("        G_WORK_ORDERS.PART_NUMBER, \n");
+        sql.append("        G_WORK_ORDERS.BUSINESS_UNIT, \n");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK, \n");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER, \n");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, \n");
+        
+        sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, \n");
+        sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, \n");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, \n");
+        sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, \n");
+        
+        sql.append("        G_WORK_ORDERS.ROUTE_REV, \n");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_SN, \n");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, \n");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
+        sql.append("        G_OPERATION_HIST.G_OPERATION_PK \n");
+        
+        sql.append("FROM G_WORK_ORDERS \n");
+        sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS \n");
+        sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A' \n");
+
+        sql.append("LEFT JOIN IM_MATERIAL_ALLOCATION \n");
+        sql.append("       ON IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN TCM_INVENTORY \n");
+        sql.append("       ON TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER \n");
+        sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN TCM_TRANSACTION \n");
+        sql.append("       ON TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER \n");
+        sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' \n");
+        sql.append("       AND TCM_TRANSACTION.R_STATUS = 'A' \n");
+        sql.append("       AND TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN \n");
+        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
+        
+        sql.append("LEFT JOIN G_OPERATION_HIST \n");
+        sql.append("       ON G_OPERATION_HIST.G_OPERATION_HIST_PK = G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK \n");
+        
+        sql.append("WHERE G_WORK_ORDERS.WORK_ORDER_STATUS != 'CLS' AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+        sql.append("AND IM_MATERIAL_ALLOCATION.DATE_CURED IS NULL \n");
+        if (sqlCondition != null && !sqlCondition.trim().isEmpty()) {
+            sql.append("AND " + sqlCondition);
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<SFEWorkOrderDTO> results = new ArrayList<>();
+        for(Object item[] : queryResponse) {
+            SFEWorkOrderDTO sfeWorkOrder = new SFEWorkOrderDTO();
+            int it = 0;
+            sfeWorkOrder.setGWorkOrderPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : null);
+            it++;
+            sfeWorkOrder.setWorkOrder((item[it] != null) ? (String)item[it] : null);
+            it++;
+            sfeWorkOrder.setPartNumber((item[it] != null) ? (String) item[it] : null);
+            it++;
+            sfeWorkOrder.setBusinessUnit((item[it] != null) ? (String)item[it] : null);
+            it++;
+            sfeWorkOrder.setGWorkOrderOperStepsPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            it++;
+            sfeWorkOrder.setWorkCenter((item[it] != null) ? (String)item[it] : null);
+            it++;
+            sfeWorkOrder.setStepOrder((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            it++;
+            sfeWorkOrder.setOperationCode((item[it] != null) ? (String)item[it] : null);
+            it++;
+            sfeWorkOrder.setOperationStatus((item[it] != null) ? (String)item[it] : null);
+            it++;
+            sfeWorkOrder.setCoolerExpirationDate((item[it] != null) ? (Date) item[it] : null);
+            it++;
+            sfeWorkOrder.setRemainingCoolerMinutes((item[it] != null) ? ((BigDecimal) item[it]).longValue() : null);
+            it++;
+            sfeWorkOrder.setShelfLifeExpirationDate((item[it] != null) ? (Date) item[it] : null);
+            it++;
+            sfeWorkOrder.setRoomTemperatureExpirationDate((item[it] != null) ? (Date) item[it] : null);
+            it++;
+            sfeWorkOrder.setRouteRev((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            it++;
+            sfeWorkOrder.setStepSn((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            it++;
+            sfeWorkOrder.setStepOrderSub((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            it++;
+            sfeWorkOrder.setOpcodeRevision((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            it++;
+            sfeWorkOrder.setGOperationPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            
+            results.add(sfeWorkOrder);
+        }
+
+        return results;
     }
 }

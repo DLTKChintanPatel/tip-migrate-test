@@ -1,4 +1,4 @@
-// LINT_TAG B570E5BB4471C28C772B92C2241D7307A359F9856F41CEF6A1DC5E428727C440
+// LINT_TAG 1C9C604116BBFABE28B3B8099788ECF80523500154D30AB2E19B116DB3DA0C76
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
@@ -41,6 +41,21 @@ public class ConditionalFormatDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    public List<ConditionalFormat> getAllEnabled(String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(ConditionalFormat.class);
+        cr.add(Restrictions.eq("enabled", "T"));
+        cr.add(Restrictions.eq("sendEmail", "T"));
+        cr.add(Restrictions.eq("moduleType", moduleType));
+
+        List<ConditionalFormat> resultList = cr.list();
+        if (resultList == null) {
+            resultList = new ArrayList<>();
+        }
+        return resultList;
+    }
+    
     public List<ConditionalFormat> getList(String userId, String moduleType) {
         Session session = sessionFactory.getCurrentSession();
 

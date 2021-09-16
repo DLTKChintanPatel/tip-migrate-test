@@ -1,4 +1,4 @@
-// LINT_TAG DEF76D3EAFAE135987DCF2B071DE1E452B8B79B31E2A5AD720555EC500A395EC
+// LINT_TAG 720B357B4262C00249413E66D2116DE32AE42FB92CB2218491FA7F7FE3B06601
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -887,6 +887,22 @@ public final class EnumTypes {
         private final String value;
 
         QUERY_RELATION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum CONDITIONAL_FORMAT_MODULE_NAMES {
+        TCM_INVENTORY_MASTER ("TCM_INVENTORY_MASTER"),
+        TCM_VIEW_TRANSACTION ("TCM_VIEW_TRANSACTION"),
+        TCM_VIEW_ALLOCATION ("TCM_VIEW_ALLOCATION"),
+        SFE_SHOP_FLOOR_LIST ("SN");
+        private final String value;
+
+        private CONDITIONAL_FORMAT_MODULE_NAMES(String value) {
             this.value = value;
         }
 

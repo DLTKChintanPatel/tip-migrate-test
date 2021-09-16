@@ -1,4 +1,4 @@
-// LINT_TAG 97D3B0936FF7BFCFA3572342B8BB4ABB49A35AF7049880CABB5E26A27618B446
+// LINT_TAG 150E2CB0D294D358D60693F048D01602012BC893BAC6C4538CDE6418247E8BDD
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -46,6 +46,8 @@ public class ViewTransactionDTO {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date roomTemperatureExpirationDate;
+    private String businessUnit;
+    private String inventoryItemNumber;
     
     
     //RI_PO_LINE_ITEM

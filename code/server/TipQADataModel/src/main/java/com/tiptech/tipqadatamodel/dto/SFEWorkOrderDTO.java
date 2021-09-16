@@ -1,4 +1,4 @@
-// LINT_TAG E8AE1F84E5FECAE739EF2FE63E6E00D3D15742B9FA52FB16D2292017C5356499
+// LINT_TAG 2B66174B99284707E067A7127FF12323B68E3D128AFDB06CF5B6A130A37D18F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import java.util.Date;
  */
 public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
+    private long GWorkOrderPk;
     private String workOrder;
     private String partNumber;
     private String partRevision;
@@ -111,6 +112,14 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long holdStepOrder;
     private Long holdStepOrderSub;
     
+    
+    public Long getGWorkOrderPk() {
+        return GWorkOrderPk;
+    }
+    
+    public void setGWorkOrderPk(Long GWorkOrderPk) {
+        this.GWorkOrderPk = GWorkOrderPk;
+    }
 
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
