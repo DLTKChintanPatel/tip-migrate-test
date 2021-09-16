@@ -1,4 +1,4 @@
-// LINT_TAG 8614711508411D88B0D7A946781AEF87095B7DF5C52AECED271053737DF0651
+// LINT_TAG B0A0CDBA8368C153AF39196C6AD6929F7E5E85B228231C29AC749EE568371BCF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,9 +6,7 @@ import TraceableConfigurationController from '../traceableConfiguration.controll
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, getToolBarConfig,
     initGridStateStoring, getAllSortOptions } from '../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 
 class TcListController extends TraceableConfigurationController {
@@ -19,7 +17,6 @@ class TcListController extends TraceableConfigurationController {
         this.fromState = $stateParams.fromState;
         this.$timeout = $timeout;
         this.domain.clear();
-        this.findFormLoaded = {};
         // this.tcdomain = traceableconfigurationdomain;
         this.tcListService = tcListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -116,9 +113,6 @@ class TcListController extends TraceableConfigurationController {
             this.domain.listRefreshForDetail = false;
         }
 
-        this.domain.reportTypeList = [];
-        this.getReportTypeList();
-
         $scope.$on('SEND_QB_PREP', function (event, arg) {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
@@ -128,7 +122,6 @@ class TcListController extends TraceableConfigurationController {
         this.activate();
         this.getSnSetup();
         this.getSnPwadmin();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         if (this.domain.gridSettings == undefined || this.domain.gridSettings == null) {
             this.domain.gridSettings = {};
         }
@@ -146,17 +139,6 @@ class TcListController extends TraceableConfigurationController {
             "paginate": false
         });
         this.domain.currentGridResults = this.mapSource.store()._array.slice();
-    }
-
-    getReportTypeList() {
-        this.dataService.getSnProcReportTypeList().then(data => {
-            this.domain.test = data.data.reportTypeList;
-            if (!data.message) {
-                for (let i = 0; data.data.reportTypeList && i < data.data.reportTypeList.length; i++) {
-                    this.domain.reportTypeList.push(data.data.reportTypeList[i].snRptType);
-                }
-            }
-        });
     }
 
     // Navigation
@@ -421,75 +403,6 @@ class TcListController extends TraceableConfigurationController {
         }
     }
 
-    triggerLimitInput() {
-        if (this.processReport.limitNoOfLvls) {
-            this.disableLimitInput = !(this.processReport.limitNoOfLvls == true);
-        } else {
-            this.disableLimitInput = true;
-        }
-    }
-
-    reportTypeChanged() {
-        if (this.processReport.reportType != 'configManagement') {
-            this.disableDeviceHistoryReportOpt = false;
-            this.disableConfigManagementReportOpt = true;
-        } else {
-            this.disableDeviceHistoryReportOpt = true;
-            this.disableConfigManagementReportOpt = false;
-        }
-    }
-
-    initializeUpperLvlValuesForReport() {
-        this.processReport.serialNumber = this.domain.tcSelectedRow.ulSerialNumber ? this.domain.tcSelectedRow.ulSerialNumber : "";
-        this.processReport.partNumber = this.domain.tcSelectedRow.ulPartNumber ? this.domain.tcSelectedRow.ulPartNumber : "";
-        this.processReport.lotCode = this.domain.tcSelectedRow.ulLotCode ? this.domain.tcSelectedRow.ulLotCode : "";
-        this.processReport.heatCode = this.domain.tcSelectedRow.ulHeatCode ? this.domain.tcSelectedRow.ulHeatCode : "";
-        this.processReport.dateCode = this.domain.tcSelectedRow.ulDateCode ? this.domain.tcSelectedRow.ulDateCode : "";
-        this.processReport.traceCode = this.domain.tcSelectedRow.ulTraceCode ? this.domain.tcSelectedRow.ulTraceCode : "";
-        this.processReport.workOrder = this.domain.tcSelectedRow.workOrder ? this.domain.tcSelectedRow.workOrder : "";
-    }
-
-    allowPrintReport() {
-        return this.domain.tcSelectedRow ? true : false;
-    }
-
-    openReportModal() {
-        this.processReport = {
-            'reportType':             'configManagement',
-            'includeNcs':             false,
-            'generateLabelFiles':     false,
-            'includeComments':        false,
-            'includeCustomSerialNum': false,
-            'includePartDesc':        true,
-            'includeImageHeader':     true,
-            'reportOptionConfig':     'byChain',
-            'reportOptionDevice':     'byHistory',
-            'levelLimit':             10,
-            'limitNoOfLvls':          false
-        };
-        this.disableLimitInput = true;
-        this.reportTypeChanged();
-        if (this.domain.tcSelectedRow) {
-            this.initializeUpperLvlValuesForReport();
-        }
-        angular.element('#processReport').modal('show');
-    }
-
-    downloadReport() {
-        let params = this.prepParamsForReport();
-        this.tcListService.getValidationResultForUpplorLevel(params).then( data => {
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessageTcReport').modal('show');
-            } else {
-                if (this.validateReportRequestData()) {
-                    downloadFileFromServer('POST', 'tc/getConfigurationOrHistoryReport', this.prepParamsForReport());
-                }
-            }
-        });
-        return;
-    }
-
     // constructDownloadForm() {
     //     this.API_BASE_URL = this.dataService.API_BASE_URL;
     //     var url = this.API_BASE_URL + "tc/get" + "ConfigurationOrHistoryReport";
@@ -519,37 +432,6 @@ class TcListController extends TraceableConfigurationController {
     //         form.appendChild(hiddenField);
     //     });
     // }
-
-    prepParamsForReport() {
-        let params = {
-            ...this.processReport,
-            'businessUnit': this.userData.businessUnit
-        };
-        return params;
-    }
-
-    validateReportRequestData() {
-        let isValid = true;
-        if (!this.userData.businessUnit) {
-            $log.info("Select Nonconformance before continue.");
-            isValid = false;
-        }
-        return isValid;
-    }
-
-    openPartNumberFindForm() {
-        this.findFormLoaded.partNumber = true;
-        setTimeout(() => {
-            openPartNumberFindForm(this, true);
-        }, 0);
-    }
-
-    partNumberFindFormGridClickOK ( row ) {
-        angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if (row && row[0].partNumber) {
-            this.processReport.partNumber = row[0].partNumber;
-        }
-    }
 
     massCompletionClicked() {
         let message = this.getVariMessage("CREATE_LIST_OF_TRACEABLE_CONFIGURATIONS_ELIGIBLE_FOR_COMPLETION_APPROVAL");
