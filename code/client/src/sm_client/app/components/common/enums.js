@@ -1,4 +1,4 @@
-// LINT_TAG E34A9E5F69F8BC957D8EC54DDC26C315C6CF77221097EDBD6A39D7F526AEDC99
+// LINT_TAG C65D56E814427AF0AEDE8D98457D62C91244FBDB0036BF594AE7ADCA2A08972B
 'use strict';
 
 class Enums {
@@ -1865,6 +1865,22 @@ class Enums {
         // Item Master Interval Control List Grid
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
+
+        // CM Type relation approval group
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer";
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "cmTypeRelApprovalGroupListGridName";
+
+        // CM Type relation Task Plan Template
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "cmTypeRelTaskPlanTemplateGridContainer";
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "cmTypeRelTaskPlanTemplateGridName";
+
+        // CM Type Process Report Type grid
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "cmTypeRelProcessReportListGridContainer";
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "cmTypeRelProcessReportListGenericName";
+
+        // Cm Type CA Type Relation grid
+        this.CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer";
+        this.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName";
     }
 }
 
