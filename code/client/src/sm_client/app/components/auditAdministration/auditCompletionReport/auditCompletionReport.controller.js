@@ -1,4 +1,4 @@
-// LINT_TAG C67458437ACBC680211AB6B1301E25D9217BE9D4C7F1D406DB49A389C52788B3
+// LINT_TAG A41D7BB1AA737841192D805C15328A970996381BA621C1BB6AFBAC446D1580EB
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -77,7 +77,14 @@ class auditCompletionReportController extends auditAdministrationController {
     }
 
     triggerReport() {
-        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
+        let fromField = "dateCreatedFrom";
+        let toField = "dateCreatedTo";
+        if (!this.isNullOrEmpty(this.record[fromField]) && !this.isNullOrEmpty(this.record[toField])) {
+            if (!this.validateDates(this.record[fromField], this.record[toField], '#dateFrom')) {
+                return ;
+            }
+        }
+        this.fillUpFromToDatesIfNull(this.record, fromField, toField);
         if (this.record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
