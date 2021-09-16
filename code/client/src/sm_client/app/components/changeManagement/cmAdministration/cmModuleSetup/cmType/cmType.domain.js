@@ -1,17 +1,17 @@
-// LINT_TAG 99E4870F1F38CE4E8B122FE04CB07F5A24EDE3B0EBA19D1D7B8815A6F61F1ED2
+// LINT_TAG 3BAF63F44E200AE39AEFB5010057699A07D713DE81E61C6FD9CC0166AE8579E
 'use strict';
 
 class CmTypeDomain {
     constructor () {
         this.clear();
 
-        this.booleanFields = this.getBooleaFields();
+        this.booleanFields = this.getBooleanFields();
         this.detailedDateFields = [
             "dateModified",
         ];
     }
 
-    getBooleaFields() {
+    getBooleanFields() {
         return [
             "autoAssignAuthorWa",
             "autoAssignAuthorWcl",
