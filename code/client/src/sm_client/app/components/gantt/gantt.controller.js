@@ -1,10 +1,11 @@
-// LINT_TAG ACE773CE2D0E30A4AEB3C267DF07818BFA1E0D6156D94E6FCE7938037AD9B144
+// LINT_TAG 7A64BC37F6D6829890522A350D17E245ECA81A15CCC56964BC54A51B1159C36C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
 
 let reportService = null;
+let APPEND_SPACE = " ";
 
 export function getGanttInstance ( containerName ) {
     return $( '#' + containerName ).dxGantt( 'instance' );
@@ -204,6 +205,21 @@ export function makeExportConfig(header, footer, legend) {
 
 export function makeStripLine(tile, start, end, cssClass) {
     return { tile, start, end, cssClass };
+}
+
+export function appendSpaceToMakeUniqueTaskTitle(taskList) {
+    let taskListWithUniqueTaskTitle = taskList ? angular.copy(taskList) : [];
+    let taskMap = new Map();
+    taskListWithUniqueTaskTitle.forEach(taskPlan => {
+        if (taskMap.has(taskPlan.title)) {
+            let updatedTitle = taskMap.get(taskPlan.title) + APPEND_SPACE;
+            taskMap.set(taskPlan.title, updatedTitle);
+            taskPlan.title = updatedTitle;
+        } else {
+            taskMap.set(taskPlan.title, taskPlan.title);
+        }
+    });
+    return taskListWithUniqueTaskTitle;
 }
 
 export default GanttController;
