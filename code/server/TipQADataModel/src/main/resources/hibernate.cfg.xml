@@ -964,6 +964,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmChangePriority.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmCustomData.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterIntControl.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GExportImportLog.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmApprovals.hbm.xml"/>
 <!--        <mapping resource="com/tiptech/tipqadatamodel/domain/CmTypeRptTypeRel.hbm.xml"/>-->
 <!--        <mapping resource="com/tiptech/tipqadatamodel/domain/CMTaskPlanTmplt.hbm.xml"/>-->

@@ -1,4 +1,4 @@
-// LINT_TAG 11955705BD137846AE94A44F6475872B91518403AB0D88F8D5F916292F1C2363
+// LINT_TAG 7A44607F8122975CFA19E78C0D2B79DE4C3FD02A064B7631438142D3ADADA228
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -35,7 +35,7 @@ public class AttachmentMigrationService extends BaseMigrationService {
     }
 
     private String getRecordDetails(MigrationAttachmentDTO record) {
-        return record.getBusinessUnit() + "," + record.getModuleType() + ", " + record.getAttachmentGrp() + ", " + record.getAtSn();
+        return record.getBusinessUnit() + "," + record.getModuleType() + ", " + record.getAttachmentGrp() + ", " + record.getAtSn() + ", " + record.getFilename();
     }
 
     public boolean exportAttachmentGrp(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
@@ -109,11 +109,16 @@ public class AttachmentMigrationService extends BaseMigrationService {
             attachment.setFilename(getFilenameWithinLimit(responseFilename));
         }
 
-        FileUtils.uploadFileToDirectory(exportTracker.getTemporaryZipDirPath(), relativeDir,
-                getFilenameForAttachment(attachment), attachmentResponseDTO.getAttachment());
+        String outputFileName = getFilenameForAttachment(attachment);
 
+        if (attachmentResponseDTO.getAttachment() == null) {
+            exportTracker.getMigrationLoggerService().warning("The attachment " + getRecordDetails(attachment) + " does not have any content.");
+        } else {
+            FileUtils.uploadFileToDirectory(exportTracker.getTemporaryZipDirPath(), relativeDir,
+                    outputFileName, attachmentResponseDTO.getAttachment());
+        }
         resultantMigrationDTO.getAttachments().add(attachment);
-        // TODO: log export success
+        exportTracker.logExportSuccess(recordType, getRecordDetails(attachment));
     }
 
     private AttachmentRequestDTO convertAttachmentResponseToRequest(MigrationAttachmentDTO attachment) {
@@ -140,13 +145,14 @@ public class AttachmentMigrationService extends BaseMigrationService {
                 importedAttachmentGrp = importTracker.getImportedAttachmentGrpMap().get(key);
             } else if (!importTracker.getAttachmentListByAttachmentKey().containsKey(key)) {
                 importTracker.getMigrationLoggerService()
-                        .warning("Skipping attachment (" + srcBusinessUnit + "," + moduleType + ", " + attachmentGrp + " as no trace found in the imported file.");
+                        .warning("Skipping attachment (" + srcBusinessUnit + "," + moduleType + ", " + attachmentGrp + ") as no trace found in the imported file.");
                 importedAttachmentGrp = 0;
             } else {
                 List<MigrationAttachmentDTO> attachmentList = importTracker.getAttachmentListByAttachmentKey().get(key);
                 for (MigrationAttachmentDTO attachment : attachmentList) {
                     try {
                         importedAttachmentGrp = importSingleAttachment(importTracker, attachment, importedAttachmentGrp, destinationBusinessUnit);
+                        importTracker.logSaveSuccessful(recordType, getRecordDetails(attachment), ImportTracker.OPERATION_TYPE.INSERT);
                     } catch (Exception ex) {
                         importTracker.logException(recordType, getRecordDetails(attachment), ImportTracker.OPERATION_TYPE.INSERT, ex);
                     }
@@ -179,14 +185,18 @@ public class AttachmentMigrationService extends BaseMigrationService {
         updateReq.setAttachmentGrp(importedAttachmentGrp);
         updateReq.setBusinessUnit(destinationBusinessUnit);
 
-        updateReq.setAttachment(getBytesForImportingFile(importTracker, attachment));
+        try {
+            updateReq.setAttachment(getBytesForImportingFile(importTracker, attachment));
+        } catch (Exception ex) {
+            importTracker.getMigrationLoggerService().warning("Setting the attachment content as null as the file for attachment" + getRecordDetails(attachment) + " cannot be found.");
+        }
 
         AttachmentResponseDTO response = attachmentsService.updateAttachment(updateReq);
         return response.getAttachmentGrp();
     }
 
     private byte[] getBytesForImportingFile(ImportTracker importTracker, MigrationAttachmentDTO attachment) throws Exception {
-        String buString = "AC".equals(attachment.getModuleType())? MigrationEnums.BU_STRING.ALT_AC.getValue() : attachment.getBusinessUnit();
+        String buString = "AC".equals(attachment.getModuleType()) ? MigrationEnums.BU_STRING.ALT_AC.getValue() : attachment.getBusinessUnit();
         return FileUtils.getAllBytesOfFile(importTracker.getTemporaryExtractDirPath()
                 + File.separator
                 + getRelativeDirForAttachment(attachment.getAttachmentGrp(), attachment.getModuleType(), buString)

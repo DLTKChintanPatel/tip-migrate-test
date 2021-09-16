@@ -1,4 +1,4 @@
-// LINT_TAG A33E939A97F3FF324F9AF78F54B43C2ED54EBDE6AD718FB02D329C02BC1BD721
+// LINT_TAG B858C737258930C06B364DC7CEE6D995922310B75943359A9CDFFF3352417A16
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -52,6 +52,15 @@ import static java.util.Objects.isNull;
 public class ChTypeMigrationService extends BaseMigrationService {
     final String recordType = "CH Type";
     final String ImportExportKeyForList = "chTypeList";
+    final String approvalGroupRelationLabel = "CH Type to ApprovalGroup Relation";
+    final String caTypeRelationLabel = "CH Type to CaType Relation";
+    final String causeCodeRelationLabel = "CH Type to CauseCode Relation";
+    final String chSourceRelationLabel = "CH Type to ChSource Relation";
+    final String complaintCodeRelationLabel = "CH Type to ComplaintCode Relation";
+    final String processReportRelationLabel = "CH Type to ProcessReport Relation";
+    final String productGroupRelationLabel = "CH Type to ProductGroup Relation";
+    final String productSubGroupRelationLabel = "CH Type to ProductSubGroup Relation";
+    final String programCodeRelationLabel = "CH Type to ProgramCode Relation";
     final List<String> screensForUILayout = Arrays.asList(
             "chIdentification",
             "chProductComplaint",
@@ -177,17 +186,17 @@ public class ChTypeMigrationService extends BaseMigrationService {
                     newChTypes.remove(chType.getChType());
                 }
                 for (String type : newChTypes) {
-                    exportTracker.logExportFailure(recordType, type, null);
+                    exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newChTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newChTypes, ex);
                 throw ex;
             }
         }
     }
 
     private void mapAndExportChildData(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                          List<ChType> chTypes, List<String> businessUnitList) throws SQLException {
+                                       List<ChType> chTypes, List<String> businessUnitList) throws SQLException {
 
         Set<String> templates = new HashSet<>();
         Set<String> manufacturers = new HashSet<>();
@@ -217,7 +226,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                          List<String> chTypes, List<String> businessUnitList) throws SQLException {
+                                                               List<String> chTypes, List<String> businessUnitList) throws SQLException {
         List<ChTypeCaTypeRel> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeCaTypeRel.class);
         caTypeMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -229,7 +238,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeToCause>> getCauseRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                               List<String> chTypes, List<String> businessUnitList) {
+                                                            List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeToCause> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeToCause.class);
         gCauseCodeMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -242,7 +251,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeToSource>> getChSourceRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                            List<String> chTypes, List<String> businessUnitList) {
+                                                                List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeToSource> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeToSource.class);
         chSourceMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -267,7 +276,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeRptTypeRel>> getProcessReportRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                    List<String> chTypes, List<String> businessUnitList) {
+                                                                       List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeRptTypeRel> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeRptTypeRel.class);
         chProcessReportMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -291,7 +300,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeToProductSubgroup>> getProductSubGroupRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                             List<String> chTypes, List<String> businessUnitList) {
+                                                                                List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeToProductSubgroup> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeToProductSubgroup.class);
         chProductSubgroupMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -303,7 +312,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChTypeToProgramCode>> getProgramCodeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                                List<String> chTypes, List<String> businessUnitList) {
+                                                                        List<String> chTypes, List<String> businessUnitList) {
         List<ChTypeToProgramCode> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChTypeToProgramCode.class);
         gProgramCodeMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -315,7 +324,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<ChApprovals>> getApprovalGroupRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                List<String> chTypes, List<String> businessUnitList) {
+                                                                  List<String> chTypes, List<String> businessUnitList) {
         List<ChApprovals> list = chTypeDAO.getChTypeRelData(chTypes, businessUnitList, ChApprovals.class);
         Set<String> approvalGroups = list.stream().map(ChApprovals::getGroupId).collect(Collectors.toSet());
         approvalGroupMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(approvalGroups), businessUnitList);
@@ -326,21 +335,21 @@ public class ChTypeMigrationService extends BaseMigrationService {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChTypeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-
-            List<ChTypeMigrationDTO> chTypeMigrationDTOList = resultantMigrationDTO.getChTypeList();
-            List<String> types = chTypeMigrationDTOList.stream().map(ChTypeMigrationDTO::getChType).map(ChType::getChType).collect(Collectors.toList());
-            Map<String, ChType> existingChTypeMap = ListUtils.listToMap(chTypeDAO.getChTypeList(types, businessUnitList, "A"), ChType::getChType);
-            Map<String, RecordIdentityInfo> maxRevMap = chTypeDAO.getMaxRevChTypeIdentity(types, businessUnitList);
-            importChildEntityRecords(importTracker, resultantMigrationDTO);
-
             try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+
+                List<ChTypeMigrationDTO> chTypeMigrationDTOList = resultantMigrationDTO.getChTypeList();
+                List<String> types = chTypeMigrationDTOList.stream().map(ChTypeMigrationDTO::getChType).map(ChType::getChType).collect(Collectors.toList());
+                Map<String, ChType> existingChTypeMap = ListUtils.listToMap(chTypeDAO.getChTypeList(types, businessUnitList, "A"), ChType::getChType);
+                Map<String, RecordIdentityInfo> maxRevMap = chTypeDAO.getMaxRevChTypeIdentity(types, businessUnitList);
+                importChildEntityRecords(importTracker, resultantMigrationDTO);
+
                 for (ChTypeMigrationDTO chTypeMigrationDTO : chTypeMigrationDTOList) {
                     importSingleType(importTracker, resultantMigrationDTO, chTypeMigrationDTO, currentDate, existingChTypeMap, maxRevMap);
                 }
             } catch (Exception ex) {
-                importTracker.getMigrationLoggerService().error("Error occurred while processing CH types", ex);
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -361,13 +370,13 @@ public class ChTypeMigrationService extends BaseMigrationService {
             gProgramCodeMigrationService.importBatch(importTracker, resultantMigrationDTO);
             ncTypeMigrationService.importBatch(importTracker, resultantMigrationDTO);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 
     private void importSingleType(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, ChTypeMigrationDTO chTypeMigrationDTO,
-                                  Date currentDate, Map<String, ChType> existingChTypeMap,  Map<String, RecordIdentityInfo> maxRevMap) {
-
+                                  Date currentDate, Map<String, ChType> existingChTypeMap, Map<String, RecordIdentityInfo> maxRevMap) {
+        importTracker.logProcessing(recordType, getKey(chTypeMigrationDTO));
         RecordAndStatus<ChTypeMigrationDTO> recordAndStatus = getRecordAndStatus(
                 importTracker.getRecordMapForImport().getChTypeMap(),
                 getKey(chTypeMigrationDTO),
@@ -389,6 +398,7 @@ public class ChTypeMigrationService extends BaseMigrationService {
                 importProductGroupRels(importTracker, chTypeMigrationDTO);
                 importProductSubGroupRels(importTracker, chTypeMigrationDTO);
                 importProgramCodeRels(importTracker, chTypeMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getKey(chTypeMigrationDTO));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         chTypeMigrationDTO.getChType().getChType(),
@@ -408,7 +418,6 @@ public class ChTypeMigrationService extends BaseMigrationService {
             } catch (Exception ex) {
                 importTracker.logException(recordType, getKey(chTypeMigrationDTO), ex);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                ex.printStackTrace();
             }
         } else {
             importTracker.logDuplicate(recordType, getKey(chTypeMigrationDTO));
@@ -471,124 +480,196 @@ public class ChTypeMigrationService extends BaseMigrationService {
                 NotificationTemplateMigrationService.getKey(template, "CH"), template);
     }
 
+    private <T> void deleteChTypeRelations(List<String> businessUnitList, String chType, String typeField, Class<T> className, String label, ImportTracker tracker) {
+        try {
+            chTypeDAO.deleteChTypeRelations(businessUnitList, chType, typeField, className);
+            tracker.logSaveSuccessful(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, true);
+        } catch (Exception ex) {
+            tracker.logException(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, ex);
+        }
+    }
+
     private void importApprovalGroupRels(ImportTracker importTracker, ChTypeMigrationDTO chTypeMigrationDTO) {
         ChType chType = chTypeMigrationDTO.getChType();
-        chTypeDAO.deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChApprovals.class);
+        deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChApprovals.class, approvalGroupRelationLabel, importTracker);
         for (ChApprovals rel : chTypeMigrationDTO.getChApprovalsList()) {
-            RecordAndStatus<GApprGroups> recordAndStatus = importTracker.getRecordMapForImport().getApprovalGroupsMap().get(rel.getGroupId());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setChApprovalsPk(0);
-                rel.setBusinessUnit(chType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                chTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<GApprGroups> recordAndStatus = importTracker.getRecordMapForImport().getApprovalGroupsMap().get(rel.getGroupId());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setChApprovalsPk(0);
+                    rel.setBusinessUnit(chType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    chTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(approvalGroupRelationLabel, rel.getGroupId(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(approvalGroupRelationLabel, rel.getGroupId(), "Approval Group");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(approvalGroupRelationLabel, rel.getGroupId(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importCaTypeRels(ImportTracker importTracker, ChTypeMigrationDTO chTypeMigrationDTO) {
         ChType chType = chTypeMigrationDTO.getChType();
-        chTypeDAO.deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeCaTypeRel.class);
+        deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeCaTypeRel.class, caTypeRelationLabel, importTracker);
         for (ChTypeCaTypeRel rel : chTypeMigrationDTO.getChTypeCaTypeRelList()) {
-           if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTypeMap(), rel.getCaType())) {
-                rel.setChTypeCaTypeRelPk(0);
-                rel.setBusinessUnit(chType.getBusinessUnit());
-                chTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTypeMap(), rel.getCaType())) {
+                    rel.setChTypeCaTypeRelPk(0);
+                    rel.setBusinessUnit(chType.getBusinessUnit());
+                    chTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(caTypeRelationLabel, rel.getCaType(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(caTypeRelationLabel, rel.getCaType(), "CA Type");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(caTypeRelationLabel, rel.getCaType(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importCauseCodeRels(ImportTracker importTracker, ChTypeMigrationDTO chTypeMigrationDTO) {
         ChType chType = chTypeMigrationDTO.getChType();
-        chTypeDAO.deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToCause.class);
+        deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToCause.class, causeCodeRelationLabel, importTracker);
         for (ChTypeToCause rel : chTypeMigrationDTO.getChTypeToCauseList()) {
-            RecordAndStatus<GCauseCodes> recordAndStatus = importTracker.getRecordMapForImport().getCauseCodeMap().get(rel.getCauseCode());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setChTypeToCausePk(0);
-                rel.setBusinessUnit(chType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                chTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<GCauseCodes> recordAndStatus = importTracker.getRecordMapForImport().getCauseCodeMap().get(rel.getCauseCode());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setChTypeToCausePk(0);
+                    rel.setBusinessUnit(chType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    chTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(causeCodeRelationLabel, rel.getCauseCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(causeCodeRelationLabel, rel.getCauseCode(), "Cause Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(causeCodeRelationLabel, rel.getCauseCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importChSourceRels(ImportTracker importTracker, ChTypeMigrationDTO chTypeMigrationDTO) {
         ChType chType = chTypeMigrationDTO.getChType();
-        chTypeDAO.deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToSource.class);
+        deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToSource.class, chSourceRelationLabel, importTracker);
         for (ChTypeToSource rel : chTypeMigrationDTO.getChTypeToSourceList()) {
-            RecordAndStatus<ChSource> recordAndStatus = importTracker.getRecordMapForImport().getChSourceMap().get(rel.getSourceCode());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setChTypeToSourcePk(0);
-                rel.setBusinessUnit(chType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                chTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<ChSource> recordAndStatus = importTracker.getRecordMapForImport().getChSourceMap().get(rel.getSourceCode());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setChTypeToSourcePk(0);
+                    rel.setBusinessUnit(chType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    chTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(chSourceRelationLabel, rel.getSourceCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(chSourceRelationLabel, rel.getSourceCode(), "CH Source Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(chSourceRelationLabel, rel.getSourceCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importComplaintCodeRels(ImportTracker importTracker, ChTypeMigrationDTO chTypeMigrationDTO) {
         ChType chType = chTypeMigrationDTO.getChType();
-        chTypeDAO.deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToComplaint.class);
+        deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToComplaint.class, complaintCodeRelationLabel, importTracker);
         for (ChTypeToComplaint rel : chTypeMigrationDTO.getChTypeToComplaintList()) {
-            RecordAndStatus<GComplaintCode> recordAndStatus = importTracker.getRecordMapForImport().getComplaintCodeMap().get(rel.getComplaintCode());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setChTypeToComplaintPk(0);
-                rel.setBusinessUnit(chType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                chTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<GComplaintCode> recordAndStatus = importTracker.getRecordMapForImport().getComplaintCodeMap().get(rel.getComplaintCode());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setChTypeToComplaintPk(0);
+                    rel.setBusinessUnit(chType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    chTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(complaintCodeRelationLabel, rel.getComplaintCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(complaintCodeRelationLabel, rel.getComplaintCode(), "Complaint Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(complaintCodeRelationLabel, rel.getComplaintCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importProcessReportRels(ImportTracker importTracker, ChTypeMigrationDTO chTypeMigrationDTO) {
         ChType chType = chTypeMigrationDTO.getChType();
-        chTypeDAO.deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeRptTypeRel.class);
+        deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeRptTypeRel.class, processReportRelationLabel, importTracker);
         for (ChTypeRptTypeRel rel : chTypeMigrationDTO.getChTypeRptTypeRelList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getChProcessReportMap(), rel.getChRptType())) {
-                rel.setChTypeRptTypeRelPk(0);
-                rel.setBusinessUnit(chType.getBusinessUnit());
-                chTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getChProcessReportMap(), rel.getChRptType())) {
+                    rel.setChTypeRptTypeRelPk(0);
+                    rel.setBusinessUnit(chType.getBusinessUnit());
+                    chTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(processReportRelationLabel, rel.getChRptType(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(processReportRelationLabel, rel.getChRptType(), "CH Process Report Type");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(processReportRelationLabel, rel.getChRptType(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importProductGroupRels(ImportTracker importTracker, ChTypeMigrationDTO chTypeMigrationDTO) {
         ChType chType = chTypeMigrationDTO.getChType();
-        chTypeDAO.deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToProductGroup.class);
+        deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToProductGroup.class, productGroupRelationLabel, importTracker);
         for (ChTypeToProductGroup rel : chTypeMigrationDTO.getChTypeToProductGroupList()) {
-            RecordAndStatus<ChProductGroup> recordAndStatus = importTracker.getRecordMapForImport().getChProductGroupMap().get(rel.getProductGroup());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setChTypeToProductGroupPk(0);
-                rel.setBusinessUnit(chType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                chTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<ChProductGroup> recordAndStatus = importTracker.getRecordMapForImport().getChProductGroupMap().get(rel.getProductGroup());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setChTypeToProductGroupPk(0);
+                    rel.setBusinessUnit(chType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    chTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(productGroupRelationLabel, rel.getProductGroup(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(productGroupRelationLabel, rel.getProductGroup(), "Product Group");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(productGroupRelationLabel, rel.getProductGroup(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importProductSubGroupRels(ImportTracker importTracker, ChTypeMigrationDTO chTypeMigrationDTO) {
         ChType chType = chTypeMigrationDTO.getChType();
-        chTypeDAO.deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToProductSubgroup.class);
+        deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToProductSubgroup.class, productSubGroupRelationLabel, importTracker);
         for (ChTypeToProductSubgroup rel : chTypeMigrationDTO.getChTypeToProductSubgroupList()) {
-            RecordAndStatus<ChProductSubgroup> recordAndStatus = importTracker.getRecordMapForImport().getChProductSubgroupMap().get(rel.getProductSubgroup());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setChTypeToProdSubgroupPk(0);
-                rel.setBusinessUnit(chType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                chTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<ChProductSubgroup> recordAndStatus = importTracker.getRecordMapForImport().getChProductSubgroupMap().get(rel.getProductSubgroup());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setChTypeToProdSubgroupPk(0);
+                    rel.setBusinessUnit(chType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    chTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(productSubGroupRelationLabel, rel.getProductSubgroup(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(productSubGroupRelationLabel, rel.getProductSubgroup(), "Product Sub Group");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(productSubGroupRelationLabel, rel.getProductSubgroup(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importProgramCodeRels(ImportTracker importTracker, ChTypeMigrationDTO chTypeMigrationDTO) {
         ChType chType = chTypeMigrationDTO.getChType();
-        chTypeDAO.deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToProgramCode.class);
+        deleteChTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), chType.getChType(), "chType", ChTypeToProgramCode.class, programCodeRelationLabel, importTracker);
         for (ChTypeToProgramCode rel : chTypeMigrationDTO.getChTypeToProgramCodeList()) {
-            RecordAndStatus<GProgramCode> recordAndStatus = importTracker.getRecordMapForImport().getProgramCodeMap().get(rel.getProgramCode());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setChTypeToProgramCodePk(0);
-                rel.setBusinessUnit(chType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                chTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<GProgramCode> recordAndStatus = importTracker.getRecordMapForImport().getProgramCodeMap().get(rel.getProgramCode());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setChTypeToProgramCodePk(0);
+                    rel.setBusinessUnit(chType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    chTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(programCodeRelationLabel, rel.getProgramCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(programCodeRelationLabel, rel.getProgramCode(), "Program Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(programCodeRelationLabel, rel.getProgramCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }

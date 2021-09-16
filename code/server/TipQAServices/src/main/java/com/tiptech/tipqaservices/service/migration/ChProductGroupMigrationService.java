@@ -55,10 +55,10 @@ public class ChProductGroupMigrationService extends BaseMigrationService {
                     newProductGroups.remove(productGroup.getProductGroup());
                 }
                 for (String productGroup : newProductGroups) {
-                    exportTracker.logExportFailure(recordType, productGroup, null);
+                    exportTracker.logNotFound(recordType, productGroup);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newProductGroups), ex);
+                exportTracker.logExportFailureInBatch(recordType, newProductGroups, ex);
                 throw ex;
             }
         }
@@ -67,35 +67,39 @@ public class ChProductGroupMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChProductGroupList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, ChProductGroup> existingChProductGroup = getExistingProductGroupMap(resultantMigrationDTO.getChProductGroupList(), businessUnitList);
-            for (ChProductGroup productGroup : resultantMigrationDTO.getChProductGroupList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChProductGroup.get(productGroup.getProductGroup()) != null, importTracker);
-                RecordAndStatus<ChProductGroup> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChProductGroupMap(), productGroup.getProductGroup(), productGroup);
-                if (!isNull(operationType)) {
-                    try {
-                        productGroup.setDateRevised(currentDate);
-                        productGroup.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            ChProductGroup previousRecord = existingChProductGroup.get(productGroup.getProductGroup());
-                            productGroup.setChProductGroupPk(previousRecord.getChProductGroupPk());
-                            productGroup.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            productGroup.setChProductGroupPk(0);
-                            productGroup.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, ChProductGroup> existingChProductGroup = getExistingProductGroupMap(resultantMigrationDTO.getChProductGroupList(), businessUnitList);
+                for (ChProductGroup productGroup : resultantMigrationDTO.getChProductGroupList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChProductGroup.get(productGroup.getProductGroup()) != null, importTracker);
+                    RecordAndStatus<ChProductGroup> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChProductGroupMap(), productGroup.getProductGroup(), productGroup);
+                    if (!isNull(operationType)) {
+                        try {
+                            productGroup.setDateRevised(currentDate);
+                            productGroup.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                ChProductGroup previousRecord = existingChProductGroup.get(productGroup.getProductGroup());
+                                productGroup.setChProductGroupPk(previousRecord.getChProductGroupPk());
+                                productGroup.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                productGroup.setChProductGroupPk(0);
+                                productGroup.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            complaintHandlingDAO.saveOrUpdate(productGroup);
+                            importTracker.logSaveSuccessful(recordType, productGroup.getProductGroup(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, productGroup.getProductGroup(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        complaintHandlingDAO.saveOrUpdate(productGroup);
-                        importTracker.logSaveSuccessful(recordType, productGroup.getProductGroup(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, productGroup.getProductGroup());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, productGroup.getProductGroup(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, productGroup.getProductGroup());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
