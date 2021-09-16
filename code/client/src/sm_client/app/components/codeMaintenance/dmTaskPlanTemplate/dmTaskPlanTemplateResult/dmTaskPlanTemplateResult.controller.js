@@ -1,4 +1,4 @@
-// LINT_TAG 2D943575EF45C199CFBDE75398F6709978A4F8516F5E3611E0326B1777474FB8
+// LINT_TAG 97442335D412504FB9CD42636A6EE968C60483E8F4C68DCCBD8D7EA0396BE0EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -711,8 +711,9 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.updatedRelations = [];
         this.isResequencing = true;
         for (let i = 0; i < sortedList.length; i++) {
+            let isCurrentSelectedRelation = lodash.isEqual(sortedList[i], this.domain.currentSelectedRelation);
             sortedList[i].taskSequence = i + 1;
-            if (!this.domain.newRecord || !lodash.isEqual(sortedList[i], this.domain.currentSelectedRelation)) {
+            if (!this.domain.newRecord || !isCurrentSelectedRelation) {
                 sortedList[i].isUpdating = "T";
                 this.updatedRelations.push(sortedList[i]);
             }
