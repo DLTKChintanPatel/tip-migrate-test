@@ -1,7 +1,10 @@
-// LINT_TAG 70C69BE082FF005D659C4A9B284E808C42D79AAD623C9631938FF5D3168BEEBD
+// LINT_TAG FE38912257E26BEACB26DC578D6BD1641CDC284765F79602830B6FDB10065C1
 package com.tiptech.tipqaservices.dto.migration;
 
+import com.tiptech.tipqadatamodel.dao.GExportImportLogDAO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -14,6 +17,7 @@ public class ImportTracker {
         INSERT("inserting", "inserted"),
         FETCH("fetching", "fetched"),
         PROCESS("processing", "processed"),
+        DELETE("deleting", "deleted"),
         OVERWRITE("overwriting", "overwritten");
         public final String Continuous;
         public final String PastParticiple;
@@ -24,6 +28,9 @@ public class ImportTracker {
         }
     }
 
+    public static String RELATION_LABEL = "relations";
+    public static String UI_CONFIGURATION_AND_DATA_SEGMENT = "ui configurations and data segments";
+
     private String temporaryExtractDirPath;
     private Map<String, FindFormLoginIdDTO> loginIdMap = new HashMap<>();
     private Map<Long, Long> elementExportIdToImportId = new HashMap<>();
@@ -32,7 +39,11 @@ public class ImportTracker {
     private Map<String, List<MigrationAttachmentDTO>> attachmentListByAttachmentKey = new HashMap<>();
     private Map<String, Long> importedAttachmentGrpMap = new HashMap<>();
     private ImportConfiguration configuration = new ImportConfiguration();
-    private MigrationLoggerService migrationLoggerService = new MigrationLoggerService();
+    private MigrationLoggerService migrationLoggerService;
+
+    public ImportTracker(GExportImportLogDAO exportImportLogDAO, DateUtils dateUtils, String businessUnit) {
+        migrationLoggerService = new MigrationLoggerService(exportImportLogDAO, dateUtils, businessUnit);
+    }
 
     public String getTemporaryExtractDirPath() {
         return temporaryExtractDirPath;
@@ -90,20 +101,69 @@ public class ImportTracker {
         this.migrationLoggerService = migrationLoggerService;
     }
 
+    public void logStart(String loginId, String firstName, String lastName) {
+        String name = (StringHelper.denull(firstName) + " " + StringHelper.denull(lastName)).trim();
+        this.migrationLoggerService.info("Started Import Parameters by " + loginId + wrapWithParenthesis(name));
+    }
+
+    private String wrapWithParenthesis(String str) {
+        return StringHelper.isNullorEmpty(str) ? "" : ("(" + str + ")");
+    }
+
+    public void logComplete() {
+        this.migrationLoggerService.info("Completed Import Parameters");
+        this.migrationLoggerService.insertPendingLogsIntoDB();
+    }
+
     public void logSaveSuccessful(String recordType, String recordDetails, OPERATION_TYPE opType) {
-        this.migrationLoggerService.info(recordType + "(" + recordDetails + ") has been " + opType.PastParticiple + " successfully.");
+        logSaveSuccessful(recordType, recordDetails, opType, false);
+    }
+
+    public void logSaveSuccessful(String recordType, String recordDetails, OPERATION_TYPE opType, boolean plural) {
+        this.migrationLoggerService.info(recordType + wrapWithParenthesis(recordDetails) + (plural ? " have" : " has") + " been " + opType.PastParticiple + " successfully.");
     }
 
     public void logDuplicate(String recordType, String recordDetails) {
-        this.migrationLoggerService.warning(recordType + " (" + recordDetails + ") cannot be inserted as it already exists.");
+        this.migrationLoggerService.warning(recordType + " (" + recordDetails + ") cannot be inserted as Import has detected a conflict.");
+    }
+
+    public void logProcessing(String recordType, String recordDetails) {
+        this.migrationLoggerService.info("Processing " + recordType + wrapWithParenthesis(recordDetails));
+    }
+
+    public void logDeleting(String recordType, String recordDetails) {
+        this.migrationLoggerService.info("Deleting " + recordType + wrapWithParenthesis(recordDetails));
     }
 
     public void logException(String recordType, String recordDetails, OPERATION_TYPE opType, Throwable ex) {
-        this.migrationLoggerService.error("Error encountered while " + opType.Continuous + " " + recordType + " (" + recordDetails + ").", ex);
+        if (opType == null) {
+            opType = OPERATION_TYPE.PROCESS;
+        }
+        this.migrationLoggerService.exception("An exception occurred while " + opType.Continuous + " " + recordType + wrapWithParenthesis(recordDetails) + ".", ex);
     }
 
     public void logException(String recordType, String recordDetails, Exception ex) {
-        this.migrationLoggerService.error("Error encountered while processing " + recordType + " (" + recordDetails + ") for import.", ex);
+        this.migrationLoggerService.exception("An exception occurred while processing " + recordType + " (" + recordDetails + ") for import.", ex);
+    }
+
+    public void logException(String recordType, String recordDetails, String subRecordType, Exception ex) {
+        if (StringHelper.isNullorEmpty(subRecordType)) {
+            logException(recordType, recordDetails, ex);
+        } else {
+            this.migrationLoggerService.exception("An exception occurred while processing " + subRecordType + " for " + recordType + " (" + recordDetails + ") for import.", ex);
+        }
+    }
+
+    public void logDependencyException(String recordType, Exception ex) {
+        this.migrationLoggerService.exception("An exception occurred while importing dependency records for " + recordType + ".", ex);
+    }
+
+    public void logExceptionInBatch(String recordType, Exception ex) {
+        this.migrationLoggerService.exception("An exception occurred while importing " + recordType + " in batch.", ex);
+    }
+
+    public void logSkipRecord(String mainRecordType, String recordDetails, String associatedRecordType) {
+        this.migrationLoggerService.warning(mainRecordType + wrapWithParenthesis(recordDetails) + " cannot be processed because the associated " + associatedRecordType + " record does not exist or was not imported successfully.");
     }
 
     public Map<Long, Long> getElementExportIdToImportId() {

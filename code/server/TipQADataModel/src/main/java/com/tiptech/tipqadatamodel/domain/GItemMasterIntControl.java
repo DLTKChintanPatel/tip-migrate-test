@@ -1,4 +1,4 @@
-// LINT_TAG 1A93F4B3B368D9CA97CF006D579ABC2C97BF28B678D75C6C23535202EC7CA2CC
+// LINT_TAG 417F3E285833E67DC57DBFA5801C571A540E4322CB8DC0EB8068F0242F6064EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,13 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-
 /**
  *
  * @author Paul
  */
-public class GItemMasterIntControl extends BaseDTO {
+public class GItemMasterIntControl {
 
     private long gItemMasterIntControlPk;
     private String partNumber;

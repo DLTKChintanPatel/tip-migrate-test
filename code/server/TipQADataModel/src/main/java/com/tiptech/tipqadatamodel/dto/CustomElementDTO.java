@@ -1,4 +1,4 @@
-// LINT_TAG 54C70C5524FD0564A778964CA940FD0B4EB336FEE7CE3434598239CAA46ADA63
+// LINT_TAG 8286C70F4B96C0DE4BDBE30EE3FE40E543CC330FA3BB1E86776989EF23806382
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToAPQ;
     private String appliesToRSK;
     private String appliesToFME;
+    private String appliesToFleetManagement;
     private String dataCaptureLevel;
     private String carryForwardData;
     private String machineCapable;
@@ -56,6 +57,10 @@ public class CustomElementDTO extends BaseDTO{
     private String machineDataTestName;
     private String RStatus;
     private String toleranceValidation;
+    private String segmentStyle;
+    private String segmentStyleFormData;
+    private String segmentStyleHours;
+    private String segmentStyleUse;
 
     public long getElementId() {
         return elementId;
@@ -351,6 +356,46 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setToleranceValidation(String toleranceValidation) {
         this.toleranceValidation = toleranceValidation;
+    }
+
+    public String getAppliesToFleetManagement() {
+        return appliesToFleetManagement;
+    }
+
+    public void setAppliesToFleetManagement(String appliesToFleetManagement) {
+        this.appliesToFleetManagement = appliesToFleetManagement;
+    }
+
+    public String getSegmentStyle() {
+        return segmentStyle;
+    }
+
+    public void setSegmentStyle(String segmentStyle) {
+        this.segmentStyle = segmentStyle;
+    }
+
+    public String getSegmentStyleFormData() {
+        return segmentStyleFormData;
+    }
+
+    public void setSegmentStyleFormData(String segmentStyleFormData) {
+        this.segmentStyleFormData = segmentStyleFormData;
+    }
+
+    public String getSegmentStyleHours() {
+        return segmentStyleHours;
+    }
+
+    public void setSegmentStyleHours(String segmentStyleHours) {
+        this.segmentStyleHours = segmentStyleHours;
+    }
+
+    public String getSegmentStyleUse() {
+        return segmentStyleUse;
+    }
+
+    public void setSegmentStyleUse(String segmentStyleUse) {
+        this.segmentStyleUse = segmentStyleUse;
     }
 
     @Override
