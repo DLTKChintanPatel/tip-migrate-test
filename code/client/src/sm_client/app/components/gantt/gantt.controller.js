@@ -1,4 +1,4 @@
-// LINT_TAG 702D4A1CC5B2BA95C988665BA6BF0D9EE1EAC567AF1AA95CE33BBBF3989AD236
+// LINT_TAG 277370A38967BB5C3270C5D1EF03A3158A2782E7FAAB7A42D5346A902A16B8DA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,8 +26,8 @@ export function getRequestParamsForExport(taskList, headerFields, footerFields) 
         return {
             "id":         task.id,
             "parentId":   task.parentId,
-            "start":      task.start ? moment(task.start).format('MM/DD/YYYY hh:mm:ss') : undefined,
-            "end":        task.end ? moment(task.end).format('MM/DD/YYYY hh:mm:ss') : undefined,
+            "start":      task.start ? moment(task.start).format('MM/DD/YYYY HH:mm:ss') : undefined,
+            "end":        task.end ? moment(task.end).format('MM/DD/YYYY HH:mm:ss') : undefined,
             "task":       task.title,
             "percentage": task.progress / 100.0,
             "color":      task.color
@@ -89,8 +89,9 @@ export class GanttController {
         "showProgressLine":    false,
         "currentProgressDate": undefined,
         "exportConfig":        {
-            "headerFields": [],
-            "footerFields": []
+            "headerFields":            [],
+            "footerFields":            [],
+            "exportGanttToPdfOnClick": null
         }
     }) {
         let toolbarItems = [
@@ -107,7 +108,11 @@ export class GanttController {
                         "icon":        "export",
                         "stylingMode": "text",
                         "onClick":     function () {
-                            exportGanttToPdf(ganttContainer, exportConfig);
+                            if (exportConfig.exportGanttToPdfOnClick) {
+                                exportConfig.exportGanttToPdfOnClick();
+                            } else {
+                                exportGanttToPdf(ganttContainer, exportConfig);
+                            }
                         }
                     }
                 }
@@ -158,6 +163,11 @@ export class GanttController {
  * @param {*} progress range 0 to 100, current progress of the task
  * @param {*} color intended color of the bar
  * @param {*} milestoneTime time value specified for a milestone task(Diamond on the chart)
+ * @param {*} schedule value for schedule column
+ * @param {*} scheduleStatus schedule status of the task
+ * @param {*} dateCompleted completed date of the task
+ * @param {*} dateExtended extended date of the task
+ * @param {*} daysRequired days required of the task
  */
 export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime, schedule,
     scheduleStatus, dateCompleted, dateExtended, daysRequired) {

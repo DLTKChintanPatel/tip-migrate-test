@@ -1,4 +1,4 @@
-// LINT_TAG 84AE6D524860F6F9E856E531A3AE294523F89FCAE090484498789FC726A7C243
+// LINT_TAG B5D292385DCE3CB11752FA7D2C8D3F9C910BE534E470D90977AF627D97A54D8
 'use strict';
 import $log from 'hlog';
 
@@ -91,7 +91,7 @@ class ApqRiskStatusGanttChartController {
     }
 
     getScheduleValue(apqTask) {
-        return apqTask.dateActionDue ? moment(apqTask.dateActionDue).format('MM/DD/YYYY hh:mm:ss') : apqTask.daysRequired ? 'Days ' + apqTask.daysRequired : null;
+        return apqTask.dateActionDue ? moment(apqTask.dateActionDue).format('MM/DD/YYYY HH:mm:ss') : apqTask.daysRequired ? 'Days ' + apqTask.daysRequired : null;
     }
 
     getDependencyListForGantt(apqTaskList, childTaskListMap, ganttTaskList) {
@@ -203,16 +203,14 @@ class ApqRiskStatusGanttChartController {
             "showProgressLine":    true,
             "currentProgressDate": this.currentDbDate,
             "exportConfig":        {
-                "headerFields": this.getHeaderFields(),
-                "footerFields": this.getFooterFields()
+                "headerFields":            this.getHeaderFields(),
+                "footerFields":            this.getFooterFields(),
+                "exportGanttToPdfOnClick": () => this.openExportToPdfModal()
             }
         });
         ganttChartConfig.allowSelection = false;
         ganttChartConfig.onContextMenuPreparing = (e) => {
             e.cancel = true;
-        };
-        ganttChartConfig.toolbar.items[3].options.onClick = () => {
-            this.openExportToPdfModal();
         };
 
         let ganttTaskList = this.getTaskListForGantt(this.apqTaskList, this.childTaskListMap);
