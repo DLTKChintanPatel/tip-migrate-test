@@ -92,7 +92,7 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = sapAgentServiceName.repairOrder + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %repairOrderType% and Aedat eq datetime'%lastRanDate%' &";
                 break;
             case RCEIVER_OUT:
-                agentUrl = sapAgentServiceName.receiverOut;
+                agentUrl = sapAgentServiceName.receiverOut + "?sap-client=%SAP_CLIENT_ID%";
                 break;
             case WORK_ORDER_BOM:
                 agentUrl = sapAgentServiceName.workOrder + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NavBOMWOAssociation&";
@@ -104,10 +104,10 @@ public class InterfaceSAPService extends InterfaceERPService {
                 agentUrl = sapAgentServiceName.workOrder + "?sap-client=%SAP_CLIENT_ID%$filter= Werks eq '%plantCode%' %workOrderType% and Aedat eq datetime'%lastRanDate%' &$expand=NAVWOOperations&";
                 break;
             case OPERATION:
-                agentUrl = sapAgentServiceName.operationOut;
+                agentUrl = sapAgentServiceName.operationOut + "?sap-client=%SAP_CLIENT_ID%";
                 break;
             case MATERIAL_TRANSACTIONS:
-                agentUrl = sapAgentServiceName.materialTransaction;
+                agentUrl = sapAgentServiceName.materialTransaction + "?sap-client=%SAP_CLIENT_ID%";
             default:
                 break;
         }
