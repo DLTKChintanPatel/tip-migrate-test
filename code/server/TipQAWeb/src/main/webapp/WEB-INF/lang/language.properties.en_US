@@ -11097,3 +11097,6 @@ INTERVAL_CONTROLLED_ITEM = Interval Controlled Item
 WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST = This serial number / part number already exists in the configuration identified by: Serial number: (%1%) Part number: (%2%) Revision: (%3%)
 WARN_PART_NUMBER_SERIAL_NUMBER_COMBINATION_EXCEEDS_MAX_ALLOWED = This serial number (%1%) / (%2%) combination exceeded the maximum allowed of (%3%)
 REENTER_CORRECT_DATA_ON_SELECTED_ROW = Please re-enter the correct data on the selected row
+START_DATE = Start Date
+COMPLETION_DATE = Completion Date
+STARTDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_COMPLETIONDATE = Start Date must be less than or equal to Completion Date
