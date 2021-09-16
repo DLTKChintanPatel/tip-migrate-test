@@ -1,4 +1,4 @@
-// LINT_TAG C1ADEA8EA2C0B6B09C3873DBCB9A18B6A755A7B0DBCFFE0D1F487683E6FAC872
+// LINT_TAG 3E21D6F3F287AD94A9EB9A1137F1BAF43A5E44203B281681D6E34BBB3890CE17
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -663,7 +663,7 @@ class DataService {
 
         if (additionalFormAttributes &&  Object.keys(additionalFormAttributes).length) {
             for (let key in additionalFormAttributes) {
-                if (ignoredFields.indexOf(key) == -1) {
+                if (ignoredFields.indexOf(key) == -1 && additionalFormAttributes[key] != null) {
                     formData.append(key, additionalFormAttributes[key]);
                 }
             }
