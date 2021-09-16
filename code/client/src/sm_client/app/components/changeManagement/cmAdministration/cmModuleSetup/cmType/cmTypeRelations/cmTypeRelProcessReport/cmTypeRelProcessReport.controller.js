@@ -1,4 +1,4 @@
-// LINT_TAG C5FDE9EC6A28E176BE5B13985F78A7CF1DE4D2B936C4021D7271CD1D62CF7AC6
+// LINT_TAG FA9EF6EEC2317A2E033AE45F1023D6702AFB9A75E5360987F9949801DAC20A95
 'use strict';
 
 import $log from 'hlog';
@@ -44,7 +44,9 @@ class CmTypeRelProcessReportController extends CmTypeController {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (!isNull(data.apqProcessReportList)) {   // Need to change when CM Process Report is done
-                    this.processReportList = data.apqProcessReportList.map(function(abc){return abc.apqRptType;});
+                    this.processReportList = data.apqProcessReportList.map(function(abc) {
+                        return abc.apqRptType;
+                    });
                 } else {
                     this.processReportList = [];
                 }
@@ -57,7 +59,7 @@ class CmTypeRelProcessReportController extends CmTypeController {
         this.gridConfig = this.getGridConfig();
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                "type":   this.domain.currentSelectedRecord.type,
+                "type":         this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.cmTypeRelProcessReportService.getCmTypeReportTypeRelList(params).then(data => {
@@ -150,23 +152,6 @@ class CmTypeRelProcessReportController extends CmTypeController {
             }
         };
 
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     $.each( columns, function ( index, col ) {
-        //         if (col.dataField === 'cmRptType') {
-        //             col.lookup = {
-        //                 "dataSource": function (options) {
-        //                     var dataSourceConfiguration = {
-        //                         "store": self.processReportList
-        //                     };
-        //                     return dataSourceConfiguration;
-        //                 },
-        //                 "valueExpr":   'cmRptType',
-        //                 "displayExpr": 'cmRptType'
-        //             };
-        //         }
-        //     } );
-        // };
-
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'cmRptType') {
@@ -190,8 +175,8 @@ class CmTypeRelProcessReportController extends CmTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "cmType":      this.domain.currentSelectedRecord.type,
-            "cmRptType":   "",
+            "cmType":       this.domain.currentSelectedRecord.type,
+            "cmRptType":    "",
             "businessUnit": this.userData.businessUnit
         };
         this.gridData.push(newRelation);
@@ -221,7 +206,7 @@ class CmTypeRelProcessReportController extends CmTypeController {
     saveRelationChanges() {
         let params = {
             "cmTypeReportTypeRelRecord": this.selectedRelation,
-            "businessUnit":               this.userData.businessUnit
+            "businessUnit":              this.userData.businessUnit
         };
         if (params.cmTypeReportTypeRelRecord.cmRptType) {
             this.cmTypeRelProcessReportService.updateSaveCmReportTypeRelRecord(params).then(data => {

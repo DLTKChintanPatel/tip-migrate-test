@@ -1,4 +1,4 @@
-// LINT_TAG 316891BDB0A6EB9768757CD5DAF404B832E3DA0E31B95DD2DEA7B8DA95DED5C1
+// LINT_TAG 15D460D03B086DF93FE2F34A4553D487FD23AE590BFF1EDA7EB0AD0200F9E857
 'use strict';
 import $log from 'hlog';
 import CmTypeController from '../../cmType.controller';
@@ -24,7 +24,6 @@ class CmTypeRelCaTypeController extends CmTypeController {
         this.gridGenericName = this.enums.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME;
         this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
         this.caTypeLookUpData = [];
-        this.caTypeDataMap = [];
         this.scope.$on('CM_TYPE_RECORD_CMANGED', function(event, arg) {
             if (!self.domain.showHistory) {
                 self.loadGridData.call(self);
@@ -43,7 +42,6 @@ class CmTypeRelCaTypeController extends CmTypeController {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.caTypeDataMap = data.caTypeList.reduce((acc, item) => Object.assign(acc, { [item.type]: item }), {});
                     this.caTypeLookUpData = data.caTypeList.map(item => item.type);
                     this.gridConfig = this.getGridConfig();
                 }
@@ -53,7 +51,7 @@ class CmTypeRelCaTypeController extends CmTypeController {
         }
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                "type":       this.domain.currentSelectedRecord.type,
+                "type":         this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
@@ -197,7 +195,7 @@ class CmTypeRelCaTypeController extends CmTypeController {
     saveRelationCmanges() {
         let params = {
             "cmTypeCaTypeRelRecord": this.selectedRelation,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit":          this.userData.businessUnit
         };
 
         if (params.cmTypeCaTypeRelRecord.caType) {
@@ -211,7 +209,7 @@ class CmTypeRelCaTypeController extends CmTypeController {
                     if (index != -1) {
                         this.gridData[index] = this.selectedRelation;
                     } else {
-                        this.gridData.push(this.selectedRelation)
+                        this.gridData.push(this.selectedRelation);
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
