@@ -1,4 +1,4 @@
-// LINT_TAG 845EBB2B778B99D62F9DC10D548898C6C49063132BAEB54CFEFBDD80FFE21409
+// LINT_TAG 8A31A7C4C81C6EF774434C140C84CA94C11169F5DF9DA4FBAB32E1B0E49ECAB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -619,14 +619,13 @@ public class GtReportService {
             GtTransactionOutCvsDTO singleRequest = new GtTransactionOutCvsDTO();
             copyProperties(request, singleRequest);
             singleRequest.setCvsList(request.getCvsList().subList(i, i+1));
-            String fileName = request.getCvsList().get(i).getToolNum() + "_transactionOut.pdf";
+            String fileName = request.getCvsList().get(i).getToolNum() + ".pdf";
             ReportRequestToWriteDTO fileResponse = new ReportRequestToWriteDTO();
             fileResponse.setReportResponse(this.fillTransactionOutPdf(compiledReportFilePath, singleRequest, fileName));
             fileListToZip.add(fileResponse);
         }
         if(fileListToZip.size() == 1) {
             response = fileListToZip.get(0).getReportResponse();
-            response.setFilename("transactionOut.pdf");
         } else if (fileListToZip.size() > 1){
             response = reportService.generateZipReport(fileListToZip, "TransactionOutReport", userInfo.getBusinessUnit(), false);
         }
@@ -652,7 +651,7 @@ public class GtReportService {
         }
         ReportResponseDTO response = new ReportResponseDTO();
         if(isNullorEmpty(fileName)) {
-            fileName = "transactionOut.pdf";
+            fileName = request.getToolNum() + ".pdf";
         }
         reportService.exportToPdf(printList, response, fileName);
         
