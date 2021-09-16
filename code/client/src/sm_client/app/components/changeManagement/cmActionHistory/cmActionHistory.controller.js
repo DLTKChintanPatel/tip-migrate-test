@@ -1,4 +1,4 @@
-// LINT_TAG 7EAADD7E4B3F86DC1ED10496FF82445CB680A115314569CFFC71F7B526727A8C
+// LINT_TAG 9477C615FC3CDCC7592B3469F25748C7DF6EE50C62CC4AA835B557CA699B55D8
 'use strict';
 
 import $log from 'hlog';
@@ -50,7 +50,7 @@ class CmActionHistoryController extends ChangeManagementController {
             }
             let params = {
                 "cmsn":         this.cmRecord.cmsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.cmRecord.businessUnit
             };
             this.cmActionHistoryService.getCmActionHistoryList(params).then(data => {
                 if (data.message) {
@@ -61,7 +61,7 @@ class CmActionHistoryController extends ChangeManagementController {
             });
             if (this.departmentMap.size < 1) {
                 params = {
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.cmRecord.businessUnit
                 };
                 this.cmActionHistoryService.getDepartmentList(params).then(data => {
                     if (data.message) {
@@ -113,7 +113,7 @@ class CmActionHistoryController extends ChangeManagementController {
                 "mtsn":         mtsn,
                 "moduleType":   "CM",
                 "rStatus":      "A",
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.cmRecord.businessUnit
             };
             this.cmActionHistoryService.getMemo(params).then(data => {
                 if (data.message) {
