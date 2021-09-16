@@ -1,5 +1,10 @@
-// LINT_TAG E227F8A33DC1849EDF58B25AEEF37FFFD746D5B0D63C64F97D3845A95A76C99E
+// LINT_TAG 2F2C7091A0B24827CE06E264414DB4E24822C7C613E22DA53990053EBEA8B905
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -7,6 +12,8 @@ public class CmTypeRptTypeRel extends DomainBase {
     private long cmTypeRptTypeRelPk;
     private String cmType;
     private String cmRptType;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String businessUnit;
