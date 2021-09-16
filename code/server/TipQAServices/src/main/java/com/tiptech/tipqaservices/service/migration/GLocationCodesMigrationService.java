@@ -51,10 +51,10 @@ public class GLocationCodesMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, locationCode.getLocateCode());
                 }
                 for (String locationCode : newLocationCodes) {
-                    exportTracker.logExportFailure(recordType, locationCode, null);
+                    exportTracker.logNotFound(recordType, locationCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newLocationCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newLocationCodes, ex);
                 throw ex;
             }
         }
@@ -63,35 +63,39 @@ public class GLocationCodesMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgLocationCodesList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GLocationCodes> existingLocationCode = getExistingLocationCodeMap(resultantMigrationDTO.getgLocationCodesList(), businessUnitList);
-            for (GLocationCodes locationCode : resultantMigrationDTO.getgLocationCodesList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingLocationCode.get(locationCode.getLocateCode()) != null, importTracker);
-                RecordAndStatus<GLocationCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getLocationCodeMap(), locationCode.getLocateCode(), locationCode);
-                if (!isNull(operationType)) {
-                    try {
-                        locationCode.setDateRevised(currentDate);
-                        locationCode.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GLocationCodes previousRecord = existingLocationCode.get(locationCode.getLocateCode());
-                            locationCode.setGLocationCodesPk(previousRecord.getGLocationCodesPk());
-                            locationCode.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            locationCode.setGLocationCodesPk(0);
-                            locationCode.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GLocationCodes> existingLocationCode = getExistingLocationCodeMap(resultantMigrationDTO.getgLocationCodesList(), businessUnitList);
+                for (GLocationCodes locationCode : resultantMigrationDTO.getgLocationCodesList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingLocationCode.get(locationCode.getLocateCode()) != null, importTracker);
+                    RecordAndStatus<GLocationCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getLocationCodeMap(), locationCode.getLocateCode(), locationCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            locationCode.setDateRevised(currentDate);
+                            locationCode.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GLocationCodes previousRecord = existingLocationCode.get(locationCode.getLocateCode());
+                                locationCode.setGLocationCodesPk(previousRecord.getGLocationCodesPk());
+                                locationCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                locationCode.setGLocationCodesPk(0);
+                                locationCode.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            gLocationCodeDAO.saveOrUpdate(locationCode);
+                            importTracker.logSaveSuccessful(recordType, locationCode.getLocateCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, locationCode.getLocateCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        gLocationCodeDAO.saveOrUpdate(locationCode);
-                        importTracker.logSaveSuccessful(recordType, locationCode.getLocateCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, locationCode.getLocateCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, locationCode.getLocateCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, locationCode.getLocateCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

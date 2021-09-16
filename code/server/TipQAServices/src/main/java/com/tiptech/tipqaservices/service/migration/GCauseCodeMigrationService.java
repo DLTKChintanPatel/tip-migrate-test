@@ -51,10 +51,10 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gCauseCodes.getCauseCode() + ", " + moduleType);
                 }
                 for (String causeCode : filteredCauseCodes) {
-                    exportTracker.logExportFailure(recordType, causeCode + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, causeCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCauseCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredCauseCodes, ex);
                 throw ex;
             }
         }
@@ -73,34 +73,38 @@ public class GCauseCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, List<String> businessUnitList) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !isNull(resultantMigrationDTO.getgCauseCodesList()) && !resultantMigrationDTO.getgCauseCodesList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            Map<String, GCauseCodes> existingCauseCodeMap = getExistingCauseCodeMap(resultantMigrationDTO.getgCauseCodesList(), businessUnitList);
-            for (GCauseCodes gCauseCodes : resultantMigrationDTO.getgCauseCodesList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCauseCodeMap.get(gCauseCodes.getCauseCode()) != null, importTracker);
-                RecordAndStatus<GCauseCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCauseCodeMap(), gCauseCodes.getCauseCode(), gCauseCodes);
-                if (!isNull(operationType)) {
-                    try {
-                        gCauseCodes.setDateRevised(currentDate);
-                        gCauseCodes.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GCauseCodes previousRecord = existingCauseCodeMap.get(gCauseCodes.getCauseCode());
-                            gCauseCodes.setGCauseCodesPk(previousRecord.getGCauseCodesPk());
-                            gCauseCodes.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            gCauseCodes.setGCauseCodesPk(0);
-                            gCauseCodes.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GCauseCodes> existingCauseCodeMap = getExistingCauseCodeMap(resultantMigrationDTO.getgCauseCodesList(), businessUnitList);
+                for (GCauseCodes gCauseCodes : resultantMigrationDTO.getgCauseCodesList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCauseCodeMap.get(gCauseCodes.getCauseCode()) != null, importTracker);
+                    RecordAndStatus<GCauseCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCauseCodeMap(), gCauseCodes.getCauseCode(), gCauseCodes);
+                    if (!isNull(operationType)) {
+                        try {
+                            gCauseCodes.setDateRevised(currentDate);
+                            gCauseCodes.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GCauseCodes previousRecord = existingCauseCodeMap.get(gCauseCodes.getCauseCode());
+                                gCauseCodes.setGCauseCodesPk(previousRecord.getGCauseCodesPk());
+                                gCauseCodes.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                gCauseCodes.setGCauseCodesPk(0);
+                                gCauseCodes.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            gCauseCodesDAO.saveOrUpdate(gCauseCodes);
+                            importTracker.logSaveSuccessful(recordType, gCauseCodes.getCauseCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, gCauseCodes.getCauseCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        gCauseCodesDAO.saveOrUpdate(gCauseCodes);
-                        importTracker.logSaveSuccessful(recordType, gCauseCodes.getCauseCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, gCauseCodes.getCauseCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, gCauseCodes.getCauseCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, gCauseCodes.getCauseCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

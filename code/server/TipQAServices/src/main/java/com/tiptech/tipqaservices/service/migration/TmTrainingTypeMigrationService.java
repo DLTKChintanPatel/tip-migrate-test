@@ -51,10 +51,10 @@ public class TmTrainingTypeMigrationService extends BaseMigrationService {
                     newTrainingTypes.remove(tmTrainingType.getTrainingType());
                 }
                 for (String tmTrainingType : newTrainingTypes) {
-                    exportTracker.logExportFailure(recordType, tmTrainingType, null);
+                    exportTracker.logNotFound(recordType, tmTrainingType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTrainingTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newTrainingTypes, ex);
                 throw ex;
             }
         }
@@ -63,35 +63,39 @@ public class TmTrainingTypeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getTmTrainingTypeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, TmTrainingType> existingTrainingType = getExistingTrainingTypeMap(resultantMigrationDTO.getTmTrainingTypeList(), businessUnitList);
-            for (TmTrainingType tmTrainingType : resultantMigrationDTO.getTmTrainingTypeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTrainingType.get(tmTrainingType.getTrainingType()) != null, importTracker);
-                RecordAndStatus<TmTrainingType> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getTrainingTypeMap(), tmTrainingType.getTrainingType(), tmTrainingType);
-                if (!isNull(operationType)) {
-                    try {
-                        tmTrainingType.setDateRevised(currentDate);
-                        tmTrainingType.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            TmTrainingType previousRecord = existingTrainingType.get(tmTrainingType.getTrainingType());
-                            tmTrainingType.setTmTrainingTypePk(previousRecord.getTmTrainingTypePk());
-                            tmTrainingType.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            tmTrainingType.setTmTrainingTypePk(0);
-                            tmTrainingType.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, TmTrainingType> existingTrainingType = getExistingTrainingTypeMap(resultantMigrationDTO.getTmTrainingTypeList(), businessUnitList);
+                for (TmTrainingType tmTrainingType : resultantMigrationDTO.getTmTrainingTypeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTrainingType.get(tmTrainingType.getTrainingType()) != null, importTracker);
+                    RecordAndStatus<TmTrainingType> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getTrainingTypeMap(), tmTrainingType.getTrainingType(), tmTrainingType);
+                    if (!isNull(operationType)) {
+                        try {
+                            tmTrainingType.setDateRevised(currentDate);
+                            tmTrainingType.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                TmTrainingType previousRecord = existingTrainingType.get(tmTrainingType.getTrainingType());
+                                tmTrainingType.setTmTrainingTypePk(previousRecord.getTmTrainingTypePk());
+                                tmTrainingType.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                tmTrainingType.setTmTrainingTypePk(0);
+                                tmTrainingType.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            tmCodeMaintDAO.saveOrUpdate(tmTrainingType);
+                            importTracker.logSaveSuccessful(recordType, tmTrainingType.getTrainingType(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, tmTrainingType.getTrainingType(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        tmCodeMaintDAO.saveOrUpdate(tmTrainingType);
-                        importTracker.logSaveSuccessful(recordType, tmTrainingType.getTrainingType(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, tmTrainingType.getTrainingType());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, tmTrainingType.getTrainingType(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, tmTrainingType.getTrainingType());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

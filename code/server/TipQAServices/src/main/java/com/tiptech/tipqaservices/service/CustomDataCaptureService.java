@@ -1,4 +1,4 @@
-// LINT_TAG 696D21C8FA59EE73573B09058CDB671F90A59AD3784C796BBC80F00EECC13829
+// LINT_TAG 6ED5EB5440AFC260D0742DB816AFABCDA4D2594C97A1DB62C662511E3A0721B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1510,12 +1510,17 @@ public class CustomDataCaptureService {
         uiElement.setAppliesToAPQ(request.getAppliesToAPQ() != null ? request.getAppliesToAPQ() : "F");
         uiElement.setAppliesToRSK(request.getAppliesToRSK() != null ? request.getAppliesToRSK() : "F");
         uiElement.setAppliesToFME(request.getAppliesToFME() != null ? request.getAppliesToFME() : "F");
+        uiElement.setAppliesToFleetManagement(request.getAppliesToFleetManagement() != null ? request.getAppliesToFleetManagement() : "F");
         uiElement.setDataCaptureLevel(request.getDataCaptureLevel());
         uiElement.setMachineCapable(request.getMachineCapable());
         uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
         uiElement.setMachineDataRetrievalMethod(request.getMachineDataRetrievalMethod());
         uiElement.setMachineDataTestName(request.getMachineDataTestName());
         uiElement.setToleranceValidation(request.getToleranceValidation() != null ? request.getToleranceValidation() : "N");
+        uiElement.setSegmentStyle(request.getSegmentStyle());
+        uiElement.setSegmentStyleFormData(request.getSegmentStyleFormData());
+        uiElement.setSegmentStyleHours(request.getSegmentStyleHours());
+        uiElement.setSegmentStyleUse(request.getSegmentStyleUse());
     }
     
     private boolean processFormatCriteria(QueryCriteria crit, List<SnCustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {

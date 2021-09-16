@@ -63,12 +63,12 @@ public class GAutoLevelMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType + "(" + moduleType + ")", autoLevel.getAutoLevel());
                 }
                 for (String autoLevel : autoLevelList) {
-                    exportTracker.logExportFailure(recordType, autoLevel + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, autoLevel + ", " + moduleType);
                 }
                 gSamplePlanMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, sampleMethods, businessUnitList);
                 gSampleLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, inspectionLevels, businessUnitList);
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", autoLevelList), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", autoLevelList, ex);
                 throw ex;
             }
         }
@@ -77,32 +77,36 @@ public class GAutoLevelMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgAutoLevelList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GAutoLevel> existingAutoLevels = getExistingAutoLevels(resultantMigrationDTO.getgAutoLevelList(), businessUnitList);
-            gSamplePlanMigrationService.importBatch(importTracker, resultantMigrationDTO);
-            gSampleLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GAutoLevel> existingAutoLevels = getExistingAutoLevels(resultantMigrationDTO.getgAutoLevelList(), businessUnitList);
+                gSamplePlanMigrationService.importBatch(importTracker, resultantMigrationDTO);
+                gSampleLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);
 
-            for (GAutoLevel autoLevel : resultantMigrationDTO.getgAutoLevelList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingAutoLevels.get(autoLevel.getAutoLevel()) != null, importTracker);
-                RecordAndStatus<GAutoLevel> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgAutoLevelMap(), autoLevel.getAutoLevel(), autoLevel);
-                if (!isNull(operationType)) {
-                    try {
-                        if (importedRecordPassed(importTracker.getRecordMapForImport().getgSamplePlanMap(), autoLevel.getPlanCode())) {
-                            importGAutoLevel(autoLevel, currentDate, importTracker, operationType, existingAutoLevels);
-                            importTracker.logSaveSuccessful(recordType, autoLevel.getAutoLevel(), operationType);
-                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                        } else {
+                for (GAutoLevel autoLevel : resultantMigrationDTO.getgAutoLevelList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingAutoLevels.get(autoLevel.getAutoLevel()) != null, importTracker);
+                    RecordAndStatus<GAutoLevel> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgAutoLevelMap(), autoLevel.getAutoLevel(), autoLevel);
+                    if (!isNull(operationType)) {
+                        try {
+                            if (importedRecordPassed(importTracker.getRecordMapForImport().getgSamplePlanMap(), autoLevel.getPlanCode())) {
+                                importGAutoLevel(autoLevel, currentDate, importTracker, operationType, existingAutoLevels);
+                                importTracker.logSaveSuccessful(recordType, autoLevel.getAutoLevel(), operationType);
+                                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                            } else {
+                                recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                            }
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, autoLevel.getAutoLevel(), operationType, ex);
                             recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, autoLevel.getAutoLevel(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                    } else {
+                        importTracker.logDuplicate(recordType, autoLevel.getAutoLevel());
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, autoLevel.getAutoLevel());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
