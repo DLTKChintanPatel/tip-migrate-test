@@ -1,4 +1,4 @@
-// LINT_TAG 7A64BC37F6D6829890522A350D17E245ECA81A15CCC56964BC54A51B1159C36C
+// LINT_TAG 702D4A1CC5B2BA95C988665BA6BF0D9EE1EAC567AF1AA95CE33BBBF3989AD236
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -30,7 +30,7 @@ export function getRequestParamsForExport(taskList, headerFields, footerFields) 
             "end":        task.end ? moment(task.end).format('MM/DD/YYYY hh:mm:ss') : undefined,
             "task":       task.title,
             "percentage": task.progress / 100.0,
-            "color":      task.color === '#3693F8' ? '#66ff66' : task.color
+            "color":      task.color
         };
     });
     return  {
@@ -46,15 +46,20 @@ export function createHeaderFooterField(fieldLabel, fieldValue) {
 
 export function exportGanttToPdf (containerName, exportConfig = {
     "headerFields": [],
-    "footerFields": []
+    "footerFields": [],
+    "tasks":        null
 }, dataService) {
-    let tasks = getGanttTasks(containerName);
+    let tasks = exportConfig.tasks;
+    if (!tasks) {
+        tasks = getGanttTasks(containerName);
+    }
     if (reportService == null) {
         reportService = dataService;
     }
     if (reportService != null) {
         $log.info(tasks, exportConfig);
-        let params = getRequestParamsForExport(tasks, exportConfig.headerFields, exportConfig.footerFields);
+        let taskListWithUniqueTaskTitle = appendSpaceToMakeUniqueTaskTitle(tasks);
+        let params = getRequestParamsForExport(taskListWithUniqueTaskTitle, exportConfig.headerFields, exportConfig.footerFields);
         reportService.exportGanttChart(params).then(result => {
             let contentDispositionHeader = result.headers('Content-Disposition');
             let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
@@ -154,7 +159,8 @@ export class GanttController {
  * @param {*} color intended color of the bar
  * @param {*} milestoneTime time value specified for a milestone task(Diamond on the chart)
  */
-export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime, schedule, scheduleStatus, dateCompleted) {
+export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime, schedule,
+    scheduleStatus, dateCompleted, dateExtended, daysRequired) {
     if (!startTime && !endTime) {
         return;
     }
@@ -163,23 +169,29 @@ export function makeGanttTask(id, parentId, title, startTime, endTime, progress,
             id,
             parentId,
             title,
-            'start': new Date(startTime),
-            'end':   endTime ? new Date(endTime) : undefined,
+            'start':         new Date(startTime),
+            'end':           endTime ? new Date(endTime) : undefined,
             progress,
-            'color': color,
+            'color':         color,
             schedule,
-            scheduleStatus
+            scheduleStatus,
+            dateExtended,
+            'dateActionDue': milestoneTime,
+            daysRequired
         };
     } else if (milestoneTime) {
         return {
             id,
             parentId,
             title,
-            'start': new Date(milestoneTime),
-            'end':   new Date(milestoneTime),
-            'color': dateCompleted ? '#000000' : '#3693F8',
+            'start':         new Date(milestoneTime),
+            'end':           new Date(milestoneTime),
+            'color':         dateCompleted ? '#000000' : '#3693F8',
             schedule,
-            scheduleStatus
+            scheduleStatus,
+            dateExtended,
+            'dateActionDue': milestoneTime,
+            daysRequired
         };
     }
 }
