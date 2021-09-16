@@ -73,6 +73,11 @@
                         ng-focus="vm.helpModalListener('FME', 'Applies_to')" ></div>
                         <label ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">{{vm.vari[0].FME_MODULE}}</label>
                     </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div id="appliesToSN" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToSN"
+                        ng-focus="vm.helpModalListener('SN', 'Applies_to')"></div>
+                        <label ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_AND_INSPECTION}}">{{vm.vari[0].SN_MODULE}}</label>
+                    </div>
                 </div>
                 <hr style="background: #ddd; height: 2px; margin: 5px 0;" ng-hide="!vm.userData.licenseInfo.fleetManagement">
                 <div class="row">

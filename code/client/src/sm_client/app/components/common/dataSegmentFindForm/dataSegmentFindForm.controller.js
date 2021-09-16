@@ -1,4 +1,4 @@
-// LINT_TAG 8A5379F9959FD6096D3D036DD8307CCA78ADFC7CD1606C920AF43DCCB3D8D341
+// LINT_TAG B7FA05C402E292AE73129D1493E244FE9D364C763038C9A055718E365807C1D5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -334,6 +334,15 @@ class DataSegmentFindFormController {
                 "caption":            lang.APPLIES_TO_FME,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToFME == 'T' || data.appliesToFME == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToSN',
+                "caption":            lang.APPLIES_TO_SN,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSN == 'T' || data.appliesToSN == true) ? true : false;
                     return cellvalue;
                 }
             }

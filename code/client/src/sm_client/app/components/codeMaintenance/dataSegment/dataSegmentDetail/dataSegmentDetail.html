@@ -156,6 +156,10 @@
                             <div id="appliesToFleetManagement" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.isNotFleetManagement() || vm.domain.viewOnly' }}" ng-change="vm.dataModified(); vm.defaultSegmentStyle(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToFleetManagement"></div>
                             <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].FLEET_MANAGEMENT}}">{{vm.vari[0].FLEET_MANAGEMENT}}</label>
                         </div>
+                        <div class="col-sm-3 col-md-3">
+                            <div id="appliesToSN" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly' }}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToSN" ng-focus="vm.helpModalListener('SN', 'Applies_to')"></div>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_AND_INSPECTION}}">{{vm.vari[0].SN}}</label>
+                        </div>
                     </div>
                     <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
                     <div class="row">
