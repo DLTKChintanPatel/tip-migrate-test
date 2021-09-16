@@ -14,6 +14,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   table_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_not_exists, -942);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o210916a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -39,6 +41,7 @@ BEGIN
     		Execute Immediate 'create unique index Q_SAVED_QUERY_IDX on Q_SAVED_QUERY (OWNER_ID, NAME, Q_TYPE, BUSINESS_UNIT)';
         exception
             when table_not_exists then null;
+            when column_not_exists then null;
         end;
 
 	  -- ----------------------------------------------------------------------
