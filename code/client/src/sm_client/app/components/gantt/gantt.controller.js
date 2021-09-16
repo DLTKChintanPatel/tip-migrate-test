@@ -1,10 +1,11 @@
-// LINT_TAG 301C33BDE163492CF01339969BA604C3B8430D88D426D529C93459D8BA662493
+// LINT_TAG 277370A38967BB5C3270C5D1EF03A3158A2782E7FAAB7A42D5346A902A16B8DA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
 
 let reportService = null;
+let APPEND_SPACE = " ";
 
 export function getGanttInstance ( containerName ) {
     return $( '#' + containerName ).dxGantt( 'instance' );
@@ -25,11 +26,11 @@ export function getRequestParamsForExport(taskList, headerFields, footerFields) 
         return {
             "id":         task.id,
             "parentId":   task.parentId,
-            "start":      task.start ? moment(task.start).format('MM/DD/YYYY hh:mm:ss') : undefined,
-            "end":        task.end ? moment(task.end).format('MM/DD/YYYY hh:mm:ss') : undefined,
+            "start":      task.start ? moment(task.start).format('MM/DD/YYYY HH:mm:ss') : undefined,
+            "end":        task.end ? moment(task.end).format('MM/DD/YYYY HH:mm:ss') : undefined,
             "task":       task.title,
             "percentage": task.progress / 100.0,
-            "color":      task.color === '#3693F8' ? '#66ff66' : task.color
+            "color":      task.color
         };
     });
     return  {
@@ -45,15 +46,20 @@ export function createHeaderFooterField(fieldLabel, fieldValue) {
 
 export function exportGanttToPdf (containerName, exportConfig = {
     "headerFields": [],
-    "footerFields": []
+    "footerFields": [],
+    "tasks":        null
 }, dataService) {
-    let tasks = getGanttTasks(containerName);
+    let tasks = exportConfig.tasks;
+    if (!tasks) {
+        tasks = getGanttTasks(containerName);
+    }
     if (reportService == null) {
         reportService = dataService;
     }
     if (reportService != null) {
         $log.info(tasks, exportConfig);
-        let params = getRequestParamsForExport(tasks, exportConfig.headerFields, exportConfig.footerFields);
+        let taskListWithUniqueTaskTitle = appendSpaceToMakeUniqueTaskTitle(tasks);
+        let params = getRequestParamsForExport(taskListWithUniqueTaskTitle, exportConfig.headerFields, exportConfig.footerFields);
         reportService.exportGanttChart(params).then(result => {
             let contentDispositionHeader = result.headers('Content-Disposition');
             let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
@@ -83,8 +89,9 @@ export class GanttController {
         "showProgressLine":    false,
         "currentProgressDate": undefined,
         "exportConfig":        {
-            "headerFields": [],
-            "footerFields": []
+            "headerFields":            [],
+            "footerFields":            [],
+            "exportGanttToPdfOnClick": null
         }
     }) {
         let toolbarItems = [
@@ -101,7 +108,11 @@ export class GanttController {
                         "icon":        "export",
                         "stylingMode": "text",
                         "onClick":     function () {
-                            exportGanttToPdf(ganttContainer, exportConfig);
+                            if (exportConfig.exportGanttToPdfOnClick) {
+                                exportConfig.exportGanttToPdfOnClick();
+                            } else {
+                                exportGanttToPdf(ganttContainer, exportConfig);
+                            }
                         }
                     }
                 }
@@ -152,26 +163,45 @@ export class GanttController {
  * @param {*} progress range 0 to 100, current progress of the task
  * @param {*} color intended color of the bar
  * @param {*} milestoneTime time value specified for a milestone task(Diamond on the chart)
+ * @param {*} schedule value for schedule column
+ * @param {*} scheduleStatus schedule status of the task
+ * @param {*} dateCompleted completed date of the task
+ * @param {*} dateExtended extended date of the task
+ * @param {*} daysRequired days required of the task
  */
-export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime) {
+export function makeGanttTask(id, parentId, title, startTime, endTime, progress, color, milestoneTime, schedule,
+    scheduleStatus, dateCompleted, dateExtended, daysRequired) {
+    if (!startTime && !endTime) {
+        return;
+    }
     if (startTime && (!endTime || new Date(startTime) < new Date(endTime))) {
         return {
             id,
             parentId,
             title,
-            'start': new Date(startTime),
-            'end':   endTime ? new Date(endTime) : undefined,
+            'start':         new Date(startTime),
+            'end':           endTime ? new Date(endTime) : undefined,
             progress,
-            'color': color,
+            'color':         color,
+            schedule,
+            scheduleStatus,
+            dateExtended,
+            'dateActionDue': milestoneTime,
+            daysRequired
         };
     } else if (milestoneTime) {
         return {
             id,
             parentId,
             title,
-            'start': new Date(milestoneTime),
-            'end':   new Date(milestoneTime),
-            'color': color,
+            'start':         new Date(milestoneTime),
+            'end':           new Date(milestoneTime),
+            'color':         dateCompleted ? '#000000' : '#3693F8',
+            schedule,
+            scheduleStatus,
+            dateExtended,
+            'dateActionDue': milestoneTime,
+            daysRequired
         };
     }
 }
@@ -197,6 +227,21 @@ export function makeExportConfig(header, footer, legend) {
 
 export function makeStripLine(tile, start, end, cssClass) {
     return { tile, start, end, cssClass };
+}
+
+export function appendSpaceToMakeUniqueTaskTitle(taskList) {
+    let taskListWithUniqueTaskTitle = taskList ? angular.copy(taskList) : [];
+    let taskMap = new Map();
+    taskListWithUniqueTaskTitle.forEach(taskPlan => {
+        if (taskMap.has(taskPlan.title)) {
+            let updatedTitle = taskMap.get(taskPlan.title) + APPEND_SPACE;
+            taskMap.set(taskPlan.title, updatedTitle);
+            taskPlan.title = updatedTitle;
+        } else {
+            taskMap.set(taskPlan.title, taskPlan.title);
+        }
+    });
+    return taskListWithUniqueTaskTitle;
 }
 
 export default GanttController;
