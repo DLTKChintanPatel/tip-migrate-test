@@ -1,4 +1,4 @@
-// LINT_TAG B8EC0F04BAEE092E205E17E065EE4E6205DDC1C466A3DC25A4950DFB9FEDD282
+// LINT_TAG 715ECBE948726EBB7D871A2AA3FBCA98441C8D9F2DFFC413B2491AF1DFC29A41
 'use strict';
 import $log from 'hlog';
 
@@ -38,10 +38,10 @@ class dmTaskPlanTemplateListService {
         },
         {
             "alignment":          'center',
-            "dataField":          'appliesToCm',
+            "dataField":          'appliesToCM',
             "caption":            lang.APPLIES_TO_CM,
             "calculateCellValue": function (data) {
-                let cellValue = (data.appliesToCm == true) ? 'T' : 'F';
+                let cellValue = (data.appliesToCM == true) ? 'T' : 'F';
                 return cellValue;
             }
         },
