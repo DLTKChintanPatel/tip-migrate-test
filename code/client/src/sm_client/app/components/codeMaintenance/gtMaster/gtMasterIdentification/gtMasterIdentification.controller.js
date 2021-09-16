@@ -1,4 +1,4 @@
-// LINT_TAG DC3AB46FA41CE06D49DC1AD8FDD33CB0485A2291D6007C722533C4FE57569054
+// LINT_TAG CB4CD36626B1854E4595DEC1065496B4D3A1B85825C2C2BCE0DE78DCC5740A83
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -41,12 +41,6 @@ class GTMasterIdentificationController extends GTMasterController {
         } else {
             this.gtType = this.domain.gtType || {};
             this.isFromGtMasterUIConfig = false;
-        }
-
-        if (window.localStorage.getItem('gtLabelVersion')) {
-            this.gtLabelVersion = window.localStorage.getItem('gtLabelVersion');
-        } else {
-            this.gtLabelVersion = "v7";
         }
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -2521,6 +2515,11 @@ class GTMasterIdentificationController extends GTMasterController {
 
         if (this.userData.businessUnitObj.printCsvLblFile == "P") {
             if (selectedRows.length > 0) {
+                if (!this.gtLabelVersion && window.localStorage.getItem('gtLabelVersion')) {
+                    this.gtLabelVersion = window.localStorage.getItem('gtLabelVersion');
+                } else if (!this.gtLabelVersion) {
+                    this.gtLabelVersion = "v7";
+                }
                 angular.element('#gtLabelVersionSelectModal').modal('show');
             }
         } else {
