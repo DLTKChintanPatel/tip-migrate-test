@@ -13,36 +13,35 @@
 </div>
 
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
-    <div id="" class="white-bk">
-        <div>
+    <div id="SNParamsTcDetailParentId" class="white-bk">
+        <div ng-if="!vm.isFromUIConfig">
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(false)" id="shopView" name="shopView" >{{vm.vari[0].SHOP_VIEW}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="massDataEntry" ng-click="vm.selectMassDataEntry()" ng-disabled="(vm.domain.externalDomain == null && vm.domain.accessType != 'E' && vm.snUpperLevel.workOrder == null) || vm.isFromUIConfig" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" >{{vm.vari[0].FULL_VIEW}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="viewIdenture"  ng-click="vm.getIndenturedList()" ng-disabled="vm.isFromUIConfig">{{vm.vari[0].VIEW_INDENTURE}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="massDataEntry" ng-click="vm.selectMassDataEntry()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E' && vm.snUpperLevel.workOrder == null" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="modifyKeyData" ng-click="vm.openModifyKeyDataModal()" ng-disabled="vm.isFromUIConfig">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="viewIdenture"  ng-click="vm.getIndenturedList()">{{vm.vari[0].VIEW_INDENTURE}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="uid" ng-click="vm.openUidForm(true)" ng-disabled="!vm.snUpperLevel.ulSerialNumber || vm.configurationComplete || vm.isFromUIConfig">{{vm.vari[0].UID}}</button>
             </div>
-            <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="modifyKeyData" ng-click="vm.openModifyKeyDataModal()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
-            </div>
-            <div class="col-sm-4">
-                <div>
-                    <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'CONFIGURATION_COMPLETE', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:0')" />
-                    {{vm.vari[0].CONFIGURATION_COMPLETE}}
+            <div class="col-md-8 pull-right">
+                <div class="col-sm-4">
+                    <div>
+                        <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete"
+                        ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'CONFIGURATION_COMPLETE', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:0')" />
+                        {{vm.vari[0].CONFIGURATION_COMPLETE}}
+                    </div>
+                    <div>
+                        <input type="checkbox" ng-model="vm.domain.tcSelectedRow.deviceApproved" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:1')" />
+                        {{vm.vari[0].DEVICE_APPROVED}}
+                    </div>
                 </div>
-                <div>
-                    <input type="checkbox" ng-model="vm.domain.tcSelectedRow.deviceApproved" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:1')" />
-                    {{vm.vari[0].DEVICE_APPROVED}}
-                </div>
-            </div>
-            <div class="pull-right">
+                <button class="btn btn-primary btn-sm" type="button" ng-disabled="vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || !vm.allowComplete() || vm.isFromUIConfig" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
+                <button class="btn btn-primary btn-sm" type="button" ng-disabled=" vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly || vm.isFromUIConfig" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
                 <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>            
                 <button class="btn btn-default btn-sm" ng-click="vm.firstRecord()" ng-disabled="vm.isTcDetailFromChange">
@@ -69,184 +68,57 @@
                 <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange"  ng-mousedown="vm.cancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button> 
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
+                <button class="btn btn-default btn-sm" type="button" name="button" ng-click="vm.onDoneClick()" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.upperLevelAudit()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
+                <button class="btn btn-default btn-sm" title="Report" ng-disabled="!vm.allowPrintReport() || vm.isFromUIConfig" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
-        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry">
+        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry && !vm.isFromUIConfig">
             <li ng-repeat="item in vm.domain.partList"><a ng-click="vm.onGetPart(item)">PN : {{item.partNo}} &nbsp&nbsp&nbsp&nbsp Desc : {{item.partDesc}}</a></li>
         </ul>  
         <form id="sfeTcDetailFrom" name="sfeTcDetailFrom" ng-keyup="vm.continueWithoutSaving = false"  novalidate>  
-        <div style="display: -webkit-inline-box;" class="col-md-12" ng-if="!vm.massDataEntry">
-            <div class='row' style="width: 92%">
-                <div class='col-md-4 col-sm-6 col-xs-12'>    
-                    <div class='form-group'>
-                        <label for="user_title" >{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER, 'Upper_Level_Serial_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:2')"/>
+            <div ng-if="!vm.massDataEntry">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button class="btn btn-sm btn-primary" type="button" name="button" 
+                                ng-hide="!vm.isFromUIConfig || !vm.userData.isWebAdmin"
+                                ng-click="vm.addDataSegment()" ng-disabled="vm.isViewOnlyUIConfig()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                        </div>
                     </div>
                 </div>
-                <div class='col-md-4 col-sm-6 col-xs-12'>
-                    <div class='form-group'>
-                        <label for="user_firstname" >{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_SERIAL_NUMBER, 'Customer_Serial_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:3')"/>
+                <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" 
+                    elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+                <div>
+                    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsUpperLevelView" ng-model="vm.upperLevelView" 
+                        ng-if="vm.isFromUIConfig || (vm.upperLevelView && vm.upperLevelView.length > 0)">
+                        <div ng-if="vm.isFromUIConfig">
+                            <h4 class="panel-title">
+                                <a>{{vm.vari[0].UPPER_LEVEL}}</a>
+                            </h4>
+                            <hr style="margin-top: 0;">
+                        </div>
+                        <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-repeat="element in vm.upperLevelView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
                     </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12'>
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].PART_REVISION}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" maxlength = "20" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:4')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].LOT_CODE}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:5')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].HEAT_CODE}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:6')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].DATE_CODE}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:7')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].WORK_ORDER}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:8')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:9')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].TRACE_CODE}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:10')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].OPERATION}}</label> 
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:11')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].DRAWING_NUMBER}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DRAWING_NUMBER, 'Drawing_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:12')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].CONFIGURATION_REVISION}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="text" validate-number ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" /> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="text" validate-number ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_REVISION, 'Configuration_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:13')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].SYSTEM_VERSION}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SYSTEM_VERSION, 'System_Version', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:14')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].DRAWING_REVISION}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DRAWING_REVISION, 'Drawing_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:15')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].BOM_REVISION}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="text" validate-number ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" /> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="text" validate-number ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_REVISION, 'BOM_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:16')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
-                    <div class='form-group'>
-                        <label for="user_lastname" >{{vm.vari[0].SYSTEM_REVISION}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SYSTEM_REVISION, 'System_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:17')"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
-                    <div class='form-group'>
-                        <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.inventoryItemNumber" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsLowerLevelView" ng-model="vm.lowerLevelView" ng-if="vm.isFromUIConfig">
+                        <div>
+                            <h4 class="panel-title">
+                                <a>{{vm.vari[0].LOWER_LEVEL_DATA_SEGMENTS}}</a>
+                            </h4>
+                            <hr style="margin-top: 0;">
+                        </div>
+                        <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-repeat="element in vm.lowerLevelView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
                     </div>
                 </div>
             </div>
-            <div class="rotate-left-180">
-                <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
-                    <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled=" vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
-                    </div>
-                </div>
-                <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
-                    <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-click="vm.upperLevelAudit()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
-                    </div>
-                </div>
-                <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
-                    <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled="vm.snUpperLevel.ulOperation == vm.domain.snSetup.dfltScrapOpCode || !vm.allowComplete()" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
-                        <!-- <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled="vm.configurationComplete || !vm.domain.snPwadmin.allowConfigComplete || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button> -->
-                    </div>
-                </div>
-                <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
-                    <div class='form-group'>
-                        <!-- <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-click="vm.openUidForm(true)" ng-disabled="!vm.uidUpperEnabled || vm.configurationComplete" ng-attr-title="{{vm.vari[0].UID}}">{{vm.vari[0].UID}}</button> -->
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-click="vm.openUidForm(true)" ng-disabled="!vm.snUpperLevel.ulSerialNumber || vm.configurationComplete" ng-attr-title="{{vm.vari[0].UID}}">{{vm.vari[0].UID}}</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row" ng-if="!vm.massDataEntry">
-            <div class="slimAttachmentBar col-md-6 col-sm-12">
-                <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">
-                    <span>
-                        <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</label>
-                        <label ng-click="vm.openZoomMemoForm(vm.upperLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
-                    </span>
-                    <div id="upperLevelCommentsContainer" dx-html-editor="vm.getEditorConfigForUpperComm()"></div>
-                    <attachmentbar class="dropdown" settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttachments(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].UPPER_LEVEL_COMMENTS, 'Comments_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:18')"></attachmentbar>
-                </div>
-            </div>
-            <div class="slimAttachmentBar col-md-6 col-sm-12">
-                <div ng-attr-title="{{vm.vari[0].LOWER_LEVEL_COMMENTS}}">
-                    <span>
-                        <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
-                        <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
-                    </span>
-                    <div id="lowerLevelCommentsContainer" dx-html-editor="vm.getEditorConfigForLowerComm()"></div>
-                    <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].LOWER_LEVEL_COMMENTS, 'Comments_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:19')"></attachmentbar>
-                </div>
-            </div>
-        </div>
         </form>
-        <div class='row' ng-if="!vm.massDataEntry">
+        <div class='row' ng-if="!vm.massDataEntry && !vm.isFromUIConfig">
             <div class='col-md-4 col-sm-6 col-xs-12' ng-show="vm.domain.externalDomain">  
                 <div>
                     <label class="switch">
@@ -258,21 +130,20 @@
             </div>
             <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
-                    <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"
-                    g-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'TRACEABLE_ITEMS_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:20')" />
-                    {{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
+                    <label class="switch">
+                        <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'TRACEABLE_ITEMS_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:20')" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
                 </div>
             </div>
             <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
-                    <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"
-                    g-focus="vm.helpModalListener(vm.vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:21')" />
-                    {{vm.vari[0].MISSING_TRACEABILITY_ONLY}}
-                </div>
-            </div>
-            <div class='col-md-2 col-sm-6 col-xs-12'>    
-                <div class='form-group pull-right'>
-                    <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.lowerLevelAudit()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                    <label class="switch">
+                        <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:21')" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</label>
                 </div>
             </div>
         </div>
@@ -313,109 +184,111 @@
                 </div>
             </div>
         </div>
-        <div class="row" style="position:relative;">
-            <div class="col-sm-4 col-md-4" ng-class="{'col-sm-3 col-md-3': vm.massDataEntry}">
-                <div>
-                    <label for="user_title" >{{vm.vari[0].PART_NUMBER_FILTER}}</label>
-                </div>
-                <div>
-                    <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_FILTER, 'Part_Number_Filter', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:22')"/>
-                </div>
-            </div>
-            <div class="col-sm-5 col-md-4"  style="top: 30px;right: 0;" ng-if="vm.massDataEntry">
-                <label ><input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:23')"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                <label><input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"
-                    g-focus="vm.helpModalListener(vm.vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:24')" />{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</label>
-            </div>
-            <div class="col-sm-8 col-md-8" ng-class="{'col-sm-4 col-md-5': vm.massDataEntry}" style="position: absolute;bottom: 0;right: 0;">
-                    <div ng-if="!vm.massDataEntry">
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.openUidForm(false)" ng-disabled="!vm.uidLowerEnabled || vm.configurationComplete" ng-attr-title="{{vm.vari[0].UID}}">{{vm.vari[0].UID}}</button>
-                    </div>
-                    <div ng-if="!vm.massDataEntry">
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].DRILL_UP}}</button>
-                    </div>
-                    <div ng-if="!vm.massDataEntry">
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].DRILL_DOWN}}</button>
-                    </div>
-                    <div ng-if="!vm.massDataEntry">
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CONFIRM_ROW}}</button>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].UNCONFIRM_ROW}}</button>
-                    </div>
-                    <div ng-if="vm.massDataEntry">
-                        <button class="btn btn-primary btn-sm btn-inline" type="button"
-                            ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"
-                            ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button"
-                            ng-disabled="vm.domain.snPwadmin.allowConfigComplete != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"
-                            ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
-                    </div>                    <!-- <div>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.saveGridChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].SAVE}}</button>
+        <div ng-if="!vm.isFromUIConfig">
+            <div class="row" style="position:relative;">
+                <div class="col-sm-4 col-md-4" ng-class="{'col-sm-3 col-md-3': vm.massDataEntry}">
+                    <div>
+                        <label for="user_title" >{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                     </div>
                     <div>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
-                    </div> -->
-
-                    <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
-
-                    <div class="">
-                        <!-- <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
-                            <span class="glyphicon glyphicon-step-backward "></span>
-                        </button>
-                        <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
-                            <span class="glyphicon glyphicon-backward "></span>
-                        </button>
-                        <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
-                            <span class="glyphicon glyphicon-forward "></span>
-                        </button>
-                        <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
-                            <span class="glyphicon glyphicon-step-forward "></span>
-                        </button> -->
-                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickAddLower()">
-                            <span class="glyphicon glyphicon-plus"></span>
-                        </button>
-                        <button class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickDeleteLower()">
-                            <span class="glyphicon glyphicon-minus"></span>
-                        </button>
-                        <button class="btn btn-default btn-md" ng-click="vm.saveGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
-                            <span class="glyphicon glyphicon-ok"></span>
-                        </button>
-                        <button class="btn btn-default btn-md" ng-click="vm.cancelGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
-                            <span class="glyphicon glyphicon-remove"></span>
-                        </button>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CANCEL}}</button>
-                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].APPLY}}</button>
-                    
-                        <!-- <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
-                            <span class="glyphicon glyphicon-ok"></span>
-                        </button>
-                        <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
-                            <span class="glyphicon glyphicon-remove"></span>
-                        </button> -->
+                        <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_FILTER, 'Part_Number_Filter', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:22')"/>
                     </div>
+                </div>
+                <div class="col-sm-5 col-md-4"  style="top: 30px;right: 0;" ng-if="vm.massDataEntry">
+                    <label ><input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:23')"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                    <label><input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"
+                        g-focus="vm.helpModalListener(vm.vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:24')" />{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</label>
+                </div>
+                <div class="col-sm-8 col-md-8" ng-class="{'col-sm-4 col-md-5': vm.massDataEntry}" style="position: absolute;bottom: 0;right: 0;">
+                        <div ng-if="!vm.massDataEntry">
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.openUidForm(false)" ng-disabled="!vm.uidLowerEnabled || vm.configurationComplete" ng-attr-title="{{vm.vari[0].UID}}">{{vm.vari[0].UID}}</button>
+                        </div>
+                        <div ng-if="!vm.massDataEntry">
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].DRILL_UP}}</button>
+                        </div>
+                        <div ng-if="!vm.massDataEntry">
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].DRILL_DOWN}}</button>
+                        </div>
+                        <div ng-if="!vm.massDataEntry">
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CONFIRM_ROW}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].UNCONFIRM_ROW}}</button>
+                        </div>
+                        <div ng-if="vm.massDataEntry">
+                            <button class="btn btn-primary btn-sm btn-inline" type="button"
+                                ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"
+                                ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button"
+                                ng-disabled="vm.domain.snPwadmin.allowConfigComplete != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"
+                                ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
+                        </div>                    <!-- <div>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.saveGridChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].SAVE}}</button>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].CANCEL}}</button>
+                        </div> -->
+    
+                        <!-- 8/14/2018: ANP: As talked with Badri,  Put this navigation as disable till the BO demo finish. After Demo we need to fix the navigation bar -->
+    
+                        <div class="">
+                            <!-- <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
+                                <span class="glyphicon glyphicon-step-backward "></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
+                                <span class="glyphicon glyphicon-backward "></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
+                                <span class="glyphicon glyphicon-forward "></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
+                                <span class="glyphicon glyphicon-step-forward "></span>
+                            </button> -->
+                            <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickAddLower()">
+                                <span class="glyphicon glyphicon-plus"></span>
+                            </button>
+                            <button class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickDeleteLower()">
+                                <span class="glyphicon glyphicon-minus"></span>
+                            </button>
+                            <button class="btn btn-default btn-md" ng-click="vm.saveGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
+                                <span class="glyphicon glyphicon-ok"></span>
+                            </button>
+                            <button class="btn btn-default btn-md" ng-click="vm.cancelGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancel()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()" ng-disabled="vm.hasEditData() || !vm.haveChangesBeenMade || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].APPLY}}</button>
+                        
+                            <!-- <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                                <span class="glyphicon glyphicon-ok"></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button> -->
+                        </div>
+                </div>
             </div>
-        </div>
-        <br/>
-        <div class='row'>
-            <div class="col-md-12 col-sm-12 col-xs-12">
-                <tipgrid 
-                    gridcontainer= "vm.tcLowerLevelGridContainer" 
-                    gridconfig= "vm.tcLowerLevelGridConfig" 
-                    results= "vm.tcLowerLevelList" 
-                    gridcanedit= "vm.gridCanEdit"
-                    stategenericname= "vm.tcLowerLevelConfigGenericName"
-                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcLowerLevelGridContainer]" 
-                    lang= "vm.vari[0]"
-                    securitygroups= "vm.securityGroups"
-                    savestate= "vm.saveGridConfigOkClick"
-                    deletestate= "vm.onGridConfigDeleteClick"
-                    pagescope= "vm">
-                </tipgrid>
+            <br/>
+            <div class='row'>
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <tipgrid 
+                        gridcontainer= "vm.tcLowerLevelGridContainer" 
+                        gridconfig= "vm.tcLowerLevelGridConfig" 
+                        results= "vm.tcLowerLevelList" 
+                        gridcanedit= "vm.gridCanEdit"
+                        stategenericname= "vm.tcLowerLevelConfigGenericName"
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcLowerLevelGridContainer]" 
+                        lang= "vm.vari[0]"
+                        securitygroups= "vm.securityGroups"
+                        savestate= "vm.saveGridConfigOkClick"
+                        deletestate= "vm.onGridConfigDeleteClick"
+                        pagescope= "vm">
+                    </tipgrid>
+                </div>
             </div>
-        </div>
-        <div style="display: flex; justify-content: center;" ng-if="vm.massDataEntry">
-            <div>
-                <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+            <div style="display: flex; justify-content: center;" ng-if="vm.massDataEntry">
+                <div>
+                    <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                </div>
             </div>
         </div>
     </div>
@@ -1206,3 +1079,4 @@
 <tipinventoryitemnumberfindform ng-if="vm.findFormLoaded.invNumber" lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
 <tipassetnumberfindform ng-if="vm.findFormLoaded.assetNumber" lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 <tipritraceselect ng-if="vm.findFormLoaded.riTraceSelect" lang="vm.vari[0]" pagescope="vm"></tipritraceselect>
+<tipdatasegmentfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>

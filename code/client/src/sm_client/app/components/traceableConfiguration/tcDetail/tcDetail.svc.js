@@ -1,4 +1,4 @@
-// LINT_TAG 42818619C1787D1C118212C0EC2BDB080289C6A548A77035A2AA5D2E82DA14C5
+// LINT_TAG A876F797D65EC751013E045825C5DCFBBF27918E4F21A502B2840415ADA9096
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -89,6 +89,14 @@ class tcDetailService {
 
     getWorkOrder ( params ) {
         return this.dataService.getWorkOrder( params ).then( result => result.data );
+    }
+
+    getAllCustomElements(params) {
+        return this.dataService.getAllCustomElements(params).then(result => result.data);
+    }
+
+    updateRecordsToElementsRelation(params) {
+        return this.dataService.updateRecordsToElementsRelation(params).then(result => result.data);
     }
 
     getLowerLevelGridColumns ( lang, userCanEdit, domain, isMassDataEntry ) {

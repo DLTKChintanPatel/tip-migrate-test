@@ -1,4 +1,4 @@
-// LINT_TAG 5C58AE3B435CBF9AB1AAB356E5668138E4C25983D10E4E6178B20D6571100CFB
+// LINT_TAG CCEED595406F613F30FEA05C873CD937284916148E4D7DD7D28FED186732EF4E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -15,9 +15,11 @@ import { openUidForm } from '../../common/uidForm/uidForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openRiTraceSelect } from '../../common/riTraceSelect/riTraceSelect.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import lodash from 'lodash';
 
 class TcDetailController extends TraceableConfigurationController {
-    constructor ( tcDetailService, traceableconfigurationservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, $compile, messageDialogBoxService, notificationService ) {
+    constructor ( tcDetailService, traceableconfigurationservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, $compile, messageDialogBoxService, notificationService, snparamsdomain) {
         super( 'tcDetail', dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
@@ -143,6 +145,17 @@ class TcDetailController extends TraceableConfigurationController {
         this.uidUpperEnabled = false;
         this.targetRow = null;
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+
+        // TWJ-2345
+        this.isFromUIConfig = false;
+        this.stateName = $state.current.name;
+        if (this.stateName.includes('snparamsuiconfig')) {
+            this.snUpperLevel = {};
+            this.isFromUIConfig = true;
+            this.snParamsDomain = snparamsdomain;
+            this.domain.clear();
+        }
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -253,6 +266,9 @@ class TcDetailController extends TraceableConfigurationController {
                 this.domain.finishedDeviceApproval = false;
                 this.showDeviceApproval();
             }
+            this.initializeUILayout();
+            let displayAdminPane = false;
+            this.handleAdminUIPaneOpenClose("SNParamsTcDetailParentId", displayAdminPane);
         });
 
         $scope.$on('GET_TC_LOWER_LEVEL_LIST', () => {
@@ -268,6 +284,14 @@ class TcDetailController extends TraceableConfigurationController {
         $scope.$on('OPERATION_CHANGED', function(event, arg) {
             if (self.domain.isShopFloorTc) {
                 self.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
+            }
+        });
+
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, recordSaved) {
+            if (recordSaved) {
+                self.saveConfiguration();
+            } else {
+                self.initializeUILayout();
             }
         });
     }
@@ -1690,6 +1714,9 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     getTcLowerLevelList () {
+        if (this.isFromUIConfig) {
+            return Promise.resolve();
+        }
         let deferred = this.$q.defer();
         if ( !this.massDataEntry ) {
             this.isApplyClicked = false;
@@ -1976,8 +2003,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadUpperLevelCommentAttachments ( upperLevelData ) {
-        this.upperLevelAttachSettings.isViewOnly = this.isUpperAttachReadOnly();
-        $('#upperLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isUpperCommentReadOnly());
+        this.upperLevelAttachSettings.isViewOnly = this.isUpperAttachReadOnly() || this.isFromUIConfig;
+        // $('#upperLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isUpperCommentReadOnly());
         if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
@@ -1998,8 +2025,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadLowerLevelCommentAttachments ( lowerLevelData ) {
-        this.lowerLevelAttachSettings.isViewOnly = this.isLowerAttachReadOnly();
-        $('#lowerLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isLowerCommentReadOnly());
+        this.lowerLevelAttachSettings.isViewOnly = this.isLowerAttachReadOnly() || this.isFromUIConfig;
+        // $('#lowerLevelCommentsContainer').dxHtmlEditor('instance').option('readOnly', this.isLowerCommentReadOnly());
         if ( lowerLevelData ) {
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             if (!lowerLevelData.isLowerLevelTextRevised) {
@@ -2344,6 +2371,7 @@ class TcDetailController extends TraceableConfigurationController {
                 angular.element( "#warningMessageTcDetail" ).modal( 'show' );
             } else {
                 this.snSetupObj = data.snSetup;
+                this.domain.snSetup = data.snSetup;
                 this.domain.showTraceCodes = this.snSetupObj.activateTraceItemConfig == "T";
             }
         } );
@@ -4504,7 +4532,7 @@ class TcDetailController extends TraceableConfigurationController {
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
         };
-        editorConfig.readOnly = this.isScreenViewOnly || this.domain.snPwadmin.allowModifyKeyDataConfig != "T";
+        editorConfig.readOnly = this.isScreenViewOnly || (this.domain.snPwadmin && this.domain.snPwadmin.allowModifyKeyDataConfig != "T");
         editorConfig.bindingOptions = {
             "value":    'vm.modifyTcRecord.upperLevelComments',
             // "readOnly": 'vm.isScreenViewOnly  || vm.domain.snPwadmin.allowModifyKeyDataConfig != "T"',
@@ -4950,6 +4978,462 @@ class TcDetailController extends TraceableConfigurationController {
         } else {
             return Promise.resolve(this.snUpperLevel.ulRev == this.latestSnUpperLevel.ulRev);
         }
+    }
+
+    //////  UI LAYOUT CODE STARTS FROM HERE
+
+    initializeUILayout() {
+        this.loadUILayout().then(() => {
+            this.initUISortingOptions();
+            this.assignUILayoutDataSources(this.adminDrawerView);
+            this.assignUILayoutDataSources(this.upperLevelView);
+            this.assignUILayoutDataSources(this.lowerLevelView);
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+            // this.enableDisableField();
+            if (this.isFromUIConfig) {
+                this.uiConfigSetup();
+            } else {
+                // this.loadCustomElementsData();
+            }
+            if (this.isTcDetailViewOnly()) {
+                this.setUiConfigScreenViewOnly();
+            }
+        });
+    }
+
+    loadUILayout() {
+        this.defaultFieldsForUILayout();
+        if (this.isFromUIConfig || this.snSetupObj) {
+            return this.loadCustomElements().then(() => {
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "screenName":   this.name,
+                    "typeCode":     "SN",
+                    "typeRev":      this.isFromUIConfig ? this.snParamsDomain.selectedListRow.snsetupSn : this.snSetupObj.snsetupSn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                return super.loadUILayout(params).then(result => {
+                    if (result && angular.isString(result.layoutObject)) {
+                        let uiLayoutObj = angular.fromJson(result.layoutObject);
+                        this.domain.uiLayout = result;
+                        if (uiLayoutObj) {
+                            $log.info("Loading custom layout from server");
+                            this.processUILayoutString(uiLayoutObj);
+                        }
+                    } else {
+                        if (result && result.message) {
+                            $log.warn("Error from server on uiLoad: ", result.message);
+                        }
+                    }
+                });
+            });
+        }
+        return Promise.resolve();
+    }
+
+    /** Load custom element in screen **/
+    loadCustomElements() {
+        let params = {
+            "moduleFk":     1,
+            "moduleRev":    this.getModuleSn(),
+            "moduleSn":     this.getModuleSn(),
+            "businessUnit": this.userData.businessUnit,
+            "moduleName":   "SN",
+            "screenName":   this.name
+        };
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.tcDetailService.getAllCustomElements(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.showWarningMessage(message);
+                } else {
+                    if (data.elements && data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for (let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i], false);
+                            this.adminDrawerView.push(data.elements[i]);
+                        }
+                    }
+                }
+            });
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    /** Call this function for each custom element **/
+    prepareElementToDisplay(elementToView, isReadOnly) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = isReadOnly;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        elementToView.width = "col-xs-8 col-sm-4 col-md-4";
+        if (this.isFromUIConfig) {
+            elementToView.isRequiredIconVisible = true;
+            elementToView.forceRequired = elementToView.isRequired;
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateSnParams(this);
+            };
+        }
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8";
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (let key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if (elementToView.defaultSelectedOption) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
+        }
+        if (elementToView.maxLimitTc) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
+            elementToView.attachmentSaveEvent = () => {
+                this[elementToView.ngChangeEventName]();
+            };
+        }
+    }
+
+    processUILayoutString(uiLayoutObj) {
+        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.upperLevelView, uiLayoutObj.lowerLevelView ]);
+        let allDefaultElements = super.createAndLoadLookUpMap([ this.adminDrawerView, this.upperLevelView, this.lowerLevelView ]);
+        let viewList = [ 'adminDrawerView', 'upperLevelView', 'lowerLevelView' ];
+        viewList.forEach(item => {
+            this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
+        });
+    }
+
+    initUISortingOptions() {
+        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
+        this.sortableOptionsUpperLevelView = this.getSortableOptionsProperties('upperLevelView');
+        this.sortableOptionsLowerLevelView = this.getSortableOptionsProperties('lowerLevelView');
+        if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig()) {
+            this.disableSortableOptions();
+        }
+    }
+
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    activateTypeCodeSetup() {
+        super.activateTypeCodeSetup(this.getCombinedArrayOfAllSection());
+    }
+
+    assignTypeCodeChangeEvent() {
+        super.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateSnParams);
+    }
+
+    loadCustomElementsData() {
+        // TODO:
+    }
+
+    isWebAdminAndFromUiConfig() {
+        return (this.userData.isWebAdmin && this.isFromUIConfig);
+    }
+
+    isViewOnlyUIConfig() {
+        return lodash.get(this, 'userData.menuAccessMap.SNfrmSnSetup482.accessType', null) != 'E';
+    }
+
+    getSortableOptionsProperties(viewName) {
+        return {
+            "connectWith": '#SNParamsTcDetailParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this[viewName].map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                } else {
+                    this.movedFromView = viewName;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateSnParams(this);
+                }
+                this.updating = false;
+            }
+        };
+    }
+
+    disableSortableOptions() {
+        this.sortableOptionsAdminDrawer = {
+            "disabled": true
+        };
+        this.sortableOptionsUpperLevelView = {
+            "disabled": true
+        };
+        this.sortableOptionsLowerLevelView = {
+            "disabled": true
+        };
+    }
+
+    getCombinedArrayOfAllSection() {
+        return [ this.adminDrawerView, this.upperLevelView, this.lowerLevelView ];
+    }
+
+    mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {
+        if (uiLayoutObj[viewName]) {
+            this[viewName] = super.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
+        }
+    }
+
+    defaultFieldsForUILayout() {
+        this.adminDrawerView = [];
+        this.lowerLevelView = [];
+        this.upperLevelView = [];
+        let upperLevelFieldMap = this.getUpperLevelFieldMap();
+        for (let [ key, value ] of upperLevelFieldMap) {
+            this.upperLevelView.push({
+                "id":             value,
+                "elementType":    "input",
+                "displayLabelID": key,
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "snUpperLevel",
+                "width":          'col-xs-8 col-sm-4 col-md-4',
+                "bindValue":      value,
+                "helpdoc_key":    key
+            });
+        }
+        this.upperLevelView.push({
+            "id":                      "upperLevelComments",
+            "elementType":             "attachmentbarWithTextarea",
+            "displayLabelID":          "UPPER_LEVEL_COMMENTS",
+            "isVisible":               true,
+            "isReadOnly":              this.isUpperCommentReadOnly(),
+            "attachmentSettingsName":  "upperLevelAttachSettings",
+            "attachmentSaveEventName": "saveUpperLevelAttachments",
+            "dataSourceName":          "upperLevelTextArea",
+            "bindValue":               "upperLevelComments",
+            "ngChangeEventName":       "updateUpperLevelCommentsText",
+            "width":                   'col-xs-12 col-sm-6 col-md-6',
+            "zoomMemoEventName":       "openZoomMemoForm",
+            "helpdoc_key":             "COMMENTS_GLOBAL"
+        },
+        {
+            "id":                      "lowerLevelComments",
+            "elementType":             "attachmentbarWithTextarea",
+            "displayLabelID":          "LOWER_LEVEL_COMMENTS",
+            "isVisible":               true,
+            "isReadOnly":              this.isLowerCommentReadOnly(),
+            "attachmentSettingsName":  "lowerLevelAttachSettings",
+            "attachmentSaveEventName": "saveLowerLevelAttachments",
+            "dataSourceName":          "lowerLevelTextArea",
+            "bindValue":               "lowerLevelComments",
+            "ngChangeEventName":       "updateLowerLevelCommentsText",
+            "width":                   'col-xs-12 col-sm-6 col-md-6',
+            "zoomMemoEventName":       "openZoomMemoForm",
+            "helpdoc_key":             "COMMENTS_GLOBAL"
+        });
+    }
+
+    getUpperLevelFieldMap() {
+        let map = new Map();
+        map.set("UPPER_LEVEL_SERIAL_NUMBER", "ulSerialNumber");
+        map.set("CUSTOMER_SERIAL_NUMBER", "customerSerialNumber");
+        map.set("PART_REVISION", "ulPartRev");
+        map.set("LOT_CODE", "ulLotCode");
+        map.set("HEAT_CODE", "ulHeatCode");
+        map.set("DATE_CODE", "ulDateCode");
+        map.set("WORK_ORDER", "workOrder");
+        map.set("RECEIVER_NUMBER", "ulReceiverNumber");
+        map.set("TRACE_CODE", "ulTraceCode");
+        map.set("OPERATION", "ulOperation");
+        map.set("DRAWING_NUMBER", "drawingNumber");
+        map.set("CONFIGURATION_REVISION", "ulRev");
+        map.set("SYSTEM_VERSION", "systemVersion");
+        map.set("DRAWING_REVISION", "drawingRev");
+        map.set("BOM_REVISION", "ulBomRev");
+        map.set("SYSTEM_REVISION", "systemRevision");
+        map.set("INVENTORY_ITEM_NUMBER", "inventoryItemNumber");
+        return map;
+    }
+
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "SN"
+        };
+        openDataSegmentFindForm(this, false, findFormParams);
+    }
+
+    /** Called when user click on Ok button in data segment find form **/
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if (duplicateElement) {
+                    this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
+                } else {
+                    let newElementToAdd = angular.copy(selectedElements[i]);
+                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.adminDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                }
+            }
+        }
+    }
+
+    getAttachmentSettings(isReadOnly) {
+        let attachmentSetting = {
+            "isViewOnly":          isReadOnly,
+            "moduleType":          "SN",
+            "canInsertAttachment": isReadOnly,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    updateCustomElementsValidations() {
+        if (this.lookUpUIElementById) {
+            for (let key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key].isCustomElement) {
+                    if (this.lookUpUIElementById[key].isRequired != this.lookUpUIElementById[key].forceRequired) {
+                        this.lookUpUIElementById[key].isRequired = this.lookUpUIElementById[key].forceRequired;
+                        this.isCustomElementUpdated = true;
+                    }
+                }
+            }
+        }
+    }
+
+    updateSnParams(scope) {
+        let self = scope;
+        this.removeInvalidElementFromLowerLevelView();
+        if (self.isWebAdminAndFromUiConfig()) {
+            self.updateCustomElementsValidations();
+            self.snParamsDomain.dataChanged = true;
+            self.snParamsDomain.saveDataDisable = false;
+            self.snParamsDomain.recordNotEditing = false;
+            self.snParamsDomain.isFromUIConfig = true;
+        }
+    }
+
+    saveConfiguration() {
+        this.updateRecordsToElementsRelation();
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let upperLevelView = this.getViewWithoutDataSources(this.upperLevelView);
+        let lowerLevelView = this.getViewWithoutDataSources(this.lowerLevelView);
+        let uiLayout = { "adminDrawerView": adminDrawerView, "upperLevelView": upperLevelView, "lowerLevelView": lowerLevelView };
+        let uiLayoutString = angular.toJson(uiLayout);
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     "SN",
+            "typeRev":      this.getModuleSn(),
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    updateRecordsToElementsRelation() {
+        let elementSpecData = [];
+        for (let element in this.lookUpUIElementById) {
+            if (this.lookUpUIElementById[element].isCustomElement) {
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
+            }
+        }
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params = {
+                "enableDataCapture": true,
+                "moduleFk":          1,
+                "moduleRev":         this.getModuleSn(),
+                "moduleName":        "SN",
+                "loginId":           this.userData.loginId,
+                "elementSpecData":   elementSpecData,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.tcDetailService.updateRecordsToElementsRelation(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.showWarningMessage(message);
+                } else {
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
+    }
+
+    getModuleSn() {
+        return this.isFromUIConfig ? this.snParamsDomain.selectedListRow.snsetupSn : this.snSetupObj.snsetupSn;
+    }
+
+    isTcDetailViewOnly() {
+        return this.isFromUIConfig || this.isScreenViewOnly;
+    }
+
+    /**  Set all fields of the scrren in view only mode **/
+    setUiConfigScreenViewOnly() {
+        super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
+    }
+
+    removeInvalidElementFromLowerLevelView() {
+        if (this.movedFromView) {
+            let invalidElement = this.lowerLevelView.find(item => this.isElementInvalidForLowerLevel(item) === true);
+            let index = this.lowerLevelView.indexOf(invalidElement);
+            if (!this.isNullOrEmpty(invalidElement) && index > -1) {
+                this.lowerLevelView.splice(index, 1);
+                this[this.movedFromView].push(invalidElement);
+            }
+        }
+    }
+
+    isElementInvalidForLowerLevel(element) {
+        const validElementTypes = [ 'checkbox', 'date', 'dropdown', 'number', 'input' ];
+        return !element.isCustomElement || !validElementTypes.includes(element.elementType);
     }
 }
 

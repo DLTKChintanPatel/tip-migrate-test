@@ -1,4 +1,4 @@
-// LINT_TAG 96A28DCE0DB990C2DABFFF9577763B3DF1C4666359F8C9920EA28D9884E6F0C0
+// LINT_TAG FD2F03F4542AEAF431F509FCE88A678C45F900D47CF825246EE8184FA79D1355
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,7 +16,7 @@ import snParamsOperationRoutes from './snParamsOperationRoutes/snParamsOperation
 import snParamsComments from './snParamsComments/snParamsComments.js';
 import snParamsTestInspection from './snParamsTestInspection/snParamsTestInspection.js';
 import snParamsDeviceAppr from './snParamsDeviceAppr/snParamsDeviceAppr.js';
-
+import snParamsUiConfig from './snParamsUiConfig/uiConfig';
 
 let snParams = angular.module( 'app.snparams', [
     'ui.router',
@@ -28,8 +28,8 @@ let snParams = angular.module( 'app.snparams', [
     snParamsOperationRoutes.name,
     snParamsComments.name,
     snParamsTestInspection.name,
-    snParamsDeviceAppr.name
-    
+    snParamsDeviceAppr.name,
+    snParamsUiConfig.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
