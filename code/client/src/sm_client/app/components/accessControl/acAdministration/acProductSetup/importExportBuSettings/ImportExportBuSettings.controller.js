@@ -1,9 +1,10 @@
-// LINT_TAG 92E18FA85C13D7E232EEF277592D74A9B37E3CC989129DFF16BCC2D953FA5053
+// LINT_TAG 714BB980D612A37E8B75AE0FC45902A4B4B4166F2601DF88DF3CB9CE11A8487C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../../../components.controller';
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
+import { openExportImportLogs } from './exportImportLog/exportImportLog.controller';
 
 class ImportExportBuSettingsController extends ComponentController {
     constructor(name, dataService, importExportBuSettingsDomain, importExportBuSettingsService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService) {
@@ -33,6 +34,7 @@ class ImportExportBuSettingsController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
         this.addLogoutEventListener();
+        this.exportImportLogScope = null;
     }
 
     loadData() {
@@ -492,6 +494,14 @@ class ImportExportBuSettingsController extends ComponentController {
                         });
                 }
             });
+    }
+
+    openLogs() {
+        openExportImportLogs(this.exportImportLogScope);
+    }
+
+    setExportImportLogScope(exportImportLogScope) {
+        this.exportImportLogScope = exportImportLogScope;
     }
 }
 
