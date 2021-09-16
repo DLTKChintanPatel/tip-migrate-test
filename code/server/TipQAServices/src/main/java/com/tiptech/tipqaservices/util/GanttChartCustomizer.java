@@ -1,4 +1,4 @@
-// LINT_TAG 5C89E7DF633C436BD845E4A961C904FA08368352D2269AF446219E0FCD880C13
+// LINT_TAG 64BB8EA74AFF51AA898CCF6D62F4A5238197B1B482F7F7795E5C7FC76069E31B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,24 +7,18 @@
 
 package com.tiptech.tipqaservices.util;
 
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.GanttChartDataDTO;
 import net.sf.jasperreports.engine.JRChart;
 import net.sf.jasperreports.engine.JRChartCustomizer;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.fill.JRFillDataset;
 import org.jfree.chart.JFreeChart;
-import org.jfree.chart.block.BlockBorder;
-import org.jfree.chart.block.BlockContainer;
-import org.jfree.chart.block.LabelBlock;
 import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.chart.renderer.category.GanttRenderer;
-import org.jfree.chart.title.LegendTitle;
 import org.jfree.data.category.CategoryDataset;
 import org.jfree.data.gantt.Task;
 import org.jfree.data.gantt.TaskSeries;
 import org.jfree.data.gantt.TaskSeriesCollection;
-import org.jfree.ui.RectangleEdge;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -71,17 +65,17 @@ public class GanttChartCustomizer implements JRChartCustomizer
         renderer.setIncompletePaint(Color.decode("#E8EBF5"));
         renderer.setCompletePaint(Color.decode("#000000"));
 
-        LegendTitle legend = chart.getLegend();
-        BlockContainer legendItems = legend.getItemContainer();
-        BlockContainer legendWrapper = new BlockContainer();
-        LabelBlock label = new LabelBlock(PropertyUtil.getString("SCHEDULE_STATUS"));
-        label.setPadding(0,0,0,10);
-        legend.setPadding(5,5,5,5);
-        legendWrapper.add(label, RectangleEdge.LEFT);
-        legendWrapper.add(legendItems, RectangleEdge.RIGHT);
-        legend.setWrapper(legendWrapper);
-        legend.setBorder(5, 5, 5, 5);
-        legend.setFrame(new BlockBorder(Color.black));
+//        LegendTitle legend = chart.getLegend();
+//        BlockContainer legendItems = legend.getItemContainer();
+//        BlockContainer legendWrapper = new BlockContainer();
+//        LabelBlock label = new LabelBlock(PropertyUtil.getString("SCHEDULE_STATUS"));
+//        label.setPadding(0,0,0,10);
+//        legend.setPadding(5,5,5,5);
+//        legendWrapper.add(label, RectangleEdge.LEFT);
+//        legendWrapper.add(legendItems, RectangleEdge.RIGHT);
+//        legend.setWrapper(legendWrapper);
+//        legend.setBorder(5, 5, 5, 5);
+//        legend.setFrame(new BlockBorder(Color.black));
         renderer.setMaximumBarWidth(.08);
         renderer.setMinimumBarLength(1);
         renderer.setItemMargin(-.7);//as much margin decrease that much bar width increase//

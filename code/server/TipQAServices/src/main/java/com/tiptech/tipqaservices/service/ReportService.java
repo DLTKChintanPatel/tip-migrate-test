@@ -1,4 +1,4 @@
-// LINT_TAG 8CCD7D02BF27085D108F168A9E9D068706A1A3CD32F074A4E6FDC1B759963ADE
+// LINT_TAG C8EAAAD8D0B95A2E961C0528D3B27C6D85CEF7FF05DE21126A4C6C51CADFA983
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -980,7 +980,7 @@ public class ReportService {
         JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(createParentChildAssociation(convertMilestones(request.getGanttChartTaskDataWithoutNull())));
 
         List<String> seriesNamesWithColors = new ArrayList<>();
-        seriesNamesWithColors.add("Blank;#66ff66");
+        seriesNamesWithColors.add("Blank;#3693F8");
         seriesNamesWithColors.add("Blank-Child;#3693F8");
         seriesNamesWithColors.add("Pending;#ffff00");
         seriesNamesWithColors.add("Late;#ff3333");
