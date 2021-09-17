@@ -41,3 +41,43 @@
         </div>
     </div>
 </div>
+
+<!-- Gantt Chart Export to Pdf Modal -->
+<div class="modal" id="exportToPdfModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-md-6">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.lang.START_DATE}}">{{vm.lang.START_DATE}}</label>
+                    <tip-date-field 
+                        input-id="startDate" 
+                        class-name="form-control" 
+                        class="margin-btn-rows"
+                        type="date" 
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        show-message-in-modal="true"
+                        ng-model="vm.startDateOfRange">
+                    </tip-date-field>
+                </div>
+                <div class="col-md-6">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.lang.COMPLETION_DATE}}">{{vm.lang.COMPLETION_DATE}}</label>
+                    <tip-date-field 
+                        input-id="completionDate" 
+                        class-name="form-control" 
+                        class="margin-btn-rows"
+                        type="date" 
+                        min="1900-01-01"
+                        max="9999-12-31"
+                        show-message-in-modal="true"
+                        ng-model="vm.completionDateOfRange">
+                    </tip-date-field>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" ng-click="vm.hideExportToPdfModal()" class="btn btn-sm">{{vm.lang.CANCEL}}</button>
+                <button type="button" ng-click="vm.exportToPdfModalClickedOk()" class="btn btn-sm btn-primary" >{{vm.lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
