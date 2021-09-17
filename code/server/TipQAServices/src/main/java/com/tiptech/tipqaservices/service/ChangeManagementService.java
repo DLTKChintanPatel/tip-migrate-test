@@ -1,4 +1,4 @@
-// LINT_TAG DD59F8C98AC96BD2710C8B918F22DBBDC91FC86EA7751C512738A4151765E109
+// LINT_TAG 6E5C569AD49FCDC10D7C77D2783D496F01A6A17E4BC4E600761F5B303040D384
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -793,7 +793,7 @@ public class ChangeManagementService {
             taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
 
             // Send email when previous task is completed
-            if (priorTaskCompleted && "T".equals(cmType.getSendTaskEmailPrior()) && "F".equals(taskPlanToSave.getIsHeader()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+            if (priorTaskCompleted && "T".equals(cmType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
 //                notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);  TODO: testing
             }
 
@@ -802,26 +802,10 @@ public class ChangeManagementService {
                 canSave = true;
             }
 
-            if ("T".equals(taskPlanToSave.getIsHeader())) {
-                if (numberOfChildTaskPlans > 0) {
-                    headerSave |= modifyHeaderTaskPlan(headerTaskPlan, headerTaskPlanDTO, currentDate, childTaskPlanDateNotCompleted);
-                }
-                if (!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
-                    headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
-                    planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate, cmRecord, cmType));
-                }
-                headerTaskPlan = taskPlanToSave;
-                headerSave = canSave;
-                headerTaskPlanDTO = taskPlanFromReq;
-                numberOfChildTaskPlans = 0;
-                headerTaskPlanStatus.setLength(0);
-                childTaskPlanDateNotCompleted = false;
-            } else {
-                numberOfChildTaskPlans++;
-                childTaskPlanDateNotCompleted |= isNull(taskPlanToSave.getDateCompleted());
-                if (canSave) {
-                    planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate, cmRecord, cmType));
-                }
+            numberOfChildTaskPlans++;
+            childTaskPlanDateNotCompleted |= isNull(taskPlanToSave.getDateCompleted());
+            if (canSave) {
+                planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate, cmRecord, cmType));
             }
 
             if (isNullorEmpty(taskPlanToSave.getRiskAssessmentReq())) {
