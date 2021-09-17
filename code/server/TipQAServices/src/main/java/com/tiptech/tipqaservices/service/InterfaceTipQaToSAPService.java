@@ -63,7 +63,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("HOST_ORDER_NUMBER", convertToString(gHostTrans.getHostOrderNumber()));
         Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-        gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(dateCompletedInInterfaceTimeZone));
+        gHostTransJSONObject.put("DATE_COMPLETED", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
         gHostTransJSONObject.put("INSP_ID", convertToString(gHostTrans.getInspId()));
         gHostTransJSONObject.put("INSP_BY", convertToString(gHostTrans.getInspBy()));
@@ -231,7 +231,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb()));
         Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-        gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(dateCompletedInInterfaceTimeZone));
+        gHostTransJSONObject.put("DATE_COMPLETED", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
         gHostTransJSONObject.put("PERSONNEL_ID", convertToString(gHostTrans.getPersonnelId()));
         gHostTransJSONObject.put("WAREHOUSE", convertToString(gHostTrans.getHostOrganization()));
         gHostTransJSONObject.put("STEP_ORDER", convertToString(gHostTrans.getStepOrder()));
@@ -280,7 +280,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb() == null ? BigDecimal.ZERO : gHostTrans.getQtyMrb()));
         Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate(): gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-        gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(dateCompletedInInterfaceTimeZone));
+        gHostTransJSONObject.put("DATE_COMPLETED", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
         gHostTransJSONObject.put("INSP_ID", convertToString(gHostTrans.getInspId()));
         gHostTransJSONObject.put("INSP_BY", convertToString(gHostTrans.getInspBy()));

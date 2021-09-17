@@ -22,9 +22,10 @@ import java.util.Map;
 public class InterfaceSAPService extends InterfaceERPService {
     final static Logger logger = LogManager.getLogger(InterfaceSAPService.class);
 
-    public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
+    public SimpleDateFormat timeStampFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
+    public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
-    private static long _SAPClientID = Long.MIN_VALUE;
+    private long _SAPClientID = Long.MIN_VALUE;
 
     public InterfaceRestService getSAPRestService(AgentInfoDTO agentInfo) throws Exception{
         if(!restServiceMap.containsKey(agentInfo.getBusinessUnit())) {
