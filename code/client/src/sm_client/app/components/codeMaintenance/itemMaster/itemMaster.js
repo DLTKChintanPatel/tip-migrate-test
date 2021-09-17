@@ -1,4 +1,4 @@
-// LINT_TAG A1DC0E35ACEFD45B033539E8C23646D20154FD852E649945CB9022199BC2EB5B
+// LINT_TAG 5CD9065D3DB752576D11EBE48A76382F1E93CB1F74998DC4F0D50ADCEBB85C1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,7 +16,7 @@ import itemMasterSnControl from './itemMasterSnControl/itemMasterSnControl';
 import itemMasterIntegration from './itemMasterIntegration/itemMasterIntegration';
 import itemMasterOpportunityCount from './itemMasterOpportunityCount/itemMasterOpportunityCount';
 import itemMasterAlternateParts from './itemMasterAlternateParts/itemMasterAlternateParts';
-//import itemMasterRelatedSegments from './itemMasterRelatedSegments/itemMasterRelatedSegments';
+// import itemMasterRelatedSegments from './itemMasterRelatedSegments/itemMasterRelatedSegments';
 import itemMasterControl from './itemMasterControl/itemMasterControl';
 import itemMasterDomain from './itemMaster.domain';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
@@ -40,7 +40,7 @@ let itemMaster = angular.module('app.itemmaster', [
     itemMasterIntegration.name,
     itemMasterOpportunityCount.name,
     itemMasterAlternateParts.name,
-    //itemMasterRelatedSegments.name,
+    // itemMasterRelatedSegments.name,
     itemMasterControl.name,
     messageDialogBox.name,
     partCriticalityFindForm.name
