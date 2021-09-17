@@ -1,4 +1,4 @@
-// LINT_TAG 349EEBBCA1C7BEFF8927D93E36B06BE9FE728D341A98AC0FF1ABC9D37DD27263
+// LINT_TAG 449755F5BD6F95F8A1B794CEE484006A25A605F3C5CC7451ED717B61EDC475A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
@@ -374,16 +376,19 @@ public class InterfaceService {
             restService.setHttpServer(request.getWebServiceUrl());
             JsonNode responseJson = null;
             try {
-                ResponseEntity<String> restResponse = restService.get("/");
-                statusCode = restResponse.getStatusCode();
                 ObjectMapper objectMapper = new ObjectMapper();
+                ObjectNode emptyJsonRequest = objectMapper.createObjectNode();
+                ResponseEntity<String> restResponse = restService.post("/", emptyJsonRequest.toString());
+                statusCode = restResponse.getStatusCode();
                 responseJson = objectMapper.readTree(restResponse.getBody());
             } catch (HttpStatusCodeException ex) {
                 statusCode = ex.getStatusCode();
+            } catch (JsonParseException ex) {
+                //If we come here than it means authentication is successful but request is not valid and it is ok
             } catch (IOException ex) {
                 response.setMessage(ex.getMessage());
             }
-            if(statusCode == HttpStatus.OK && responseJson.get("authenticated") != null && "true".equals(responseJson.get("authenticated").asText())) {
+            if(statusCode == HttpStatus.OK && (responseJson == null || responseJson.get("authenticated") != null && "true".equals(responseJson.get("authenticated").asText()))) {
                 response.setMessage("Connection Success!");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             } else if(responseJson.get("authenticated") != null && "false".equals(responseJson.get("authenticated").asText())) {
