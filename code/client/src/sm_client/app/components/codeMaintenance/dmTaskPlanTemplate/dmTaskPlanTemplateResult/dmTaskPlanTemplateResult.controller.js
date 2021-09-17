@@ -1,4 +1,4 @@
-// LINT_TAG 11ECB150E062F8D0B71E5B57FF130F6230929DE0210E60BAB65C208B93785809
+// LINT_TAG 11091C4CDD33CE76CBD09EF8D58B4A6ED56E5DB52C6474B6D98E781041467379
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -35,7 +35,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             "businessUnit": this.userData.businessUnit,
             "appliesToDM":  this.domain.fromModule == 'DM' ? true : false,
             "appliesToAPQ": this.domain.fromModule == 'APQ' ? true : false,
-            "appliesToCm":  this.domain.fromModule == 'CM' ? true : false,
+            "appliesToCM":  this.domain.fromModule == 'CM' ? true : false,
         };
 
         if (this.domain.newRecord) {
@@ -122,7 +122,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 ...this.record,
                 "appliesToDM":  this.record.appliesToDM ? 'T' : 'F',
                 "appliesToAPQ": this.record.appliesToAPQ ? 'T' : 'F',
-                "appliesToCm":  this.record.appliesToCm ? 'T' : 'F',
+                "appliesToCM":  this.record.appliesToCM ? 'T' : 'F',
                 "rstatus":      this.domain.newRecord ? 'A' : this.record.rstatus
             },
             "isNew":        this.domain.newRecord,
@@ -137,7 +137,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 let taskTemplate = angular.copy(data.taskTemplate);
                 taskTemplate.appliesToDM = taskTemplate.appliesToDM == 'T' ? true : false;
                 taskTemplate.appliesToAPQ = taskTemplate.appliesToAPQ == 'T' ? true : false;
-                taskTemplate.appliesToCm = taskTemplate.appliesToCm == 'T' ? true : false;
+                taskTemplate.appliesToCM = taskTemplate.appliesToCM == 'T' ? true : false;
                 if (!params.isNew) {
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
                     if (index != -1) {

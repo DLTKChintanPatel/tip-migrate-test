@@ -98,6 +98,12 @@
                     {{vm.vari[0].UI_CONFIG}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="{'active': 'app.cmtype.cmtyperelations.**'}">
+                <a id="nav_tab_cm_type_relations" ng-attr-title="{{vm.vari[0].CM_TYPE_RELATIONS}}" class="inner_tab wrap-label" 
+                    ui-sref="app.cmtype.cmtyperelations.cmtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CM_TYPE_RELATIONS}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
