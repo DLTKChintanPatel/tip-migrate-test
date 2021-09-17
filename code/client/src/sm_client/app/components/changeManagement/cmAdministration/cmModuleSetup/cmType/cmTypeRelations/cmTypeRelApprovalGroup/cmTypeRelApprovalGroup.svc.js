@@ -1,4 +1,4 @@
-// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
+// LINT_TAG 4148392E72926C1F54DD6B2E305540320F9F5D67BAE468C4FCC8F80CF9D63BE3
 'use strict';
 
 class CmTypeRelApprovalGroupService {
@@ -26,10 +26,14 @@ class CmTypeRelApprovalGroupService {
                 "caption":   lang.APPROVAL_GROUP
             },
             {
-                "alignment": 'center',
-                "dataField": 'asmntOrder',
-                "caption":   lang.ASSIGNMENT_ORDER,
-                "dataType":  'number'
+                "alignment":     'center',
+                "dataField":     'asmntOrder',
+                "caption":       lang.ASSIGNMENT_ORDER,
+                "dataType":      'number',
+                "editorOptions": {
+                    "min": 0,
+                    "max": 999999999
+                }
             },
             {
                 "alignment":    'center',
@@ -39,17 +43,15 @@ class CmTypeRelApprovalGroupService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'locateCode',
-                "caption":      lang.LOCATION_CODE,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'locateCode',
+                "caption":   lang.LOCATION_CODE,
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
-                "dataType":    'datetime',
+                "dataType":     'datetime',
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },

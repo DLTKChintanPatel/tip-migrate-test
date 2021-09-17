@@ -1,4 +1,4 @@
-// LINT_TAG 71A5F8FBC68C2FC04FA52AC2C70330E8AB8D977D81FAB5F9A969FEEA75807C20
+// LINT_TAG 95E0FF2B1D6AC49D94FF7EED2288C5AC182FB4D809F07C5A9125A8CA768EC23A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5160,6 +5160,14 @@ class DataService {
 
     customElementAuditTrail(params) {
         return this.doPut('dataCapture/dataSegment/auditTrail', params);
+    }
+
+    getRelatedSegmentList (params) {
+        return this.doPut('itemMaster/getRelatedSegmentList', params);
+    }
+
+    saveUpdateRelatedSegment (params) {
+        return this.doPut('itemMaster/saveUpdateRelatedSegment', params);
     }
 
     getMinStepSn(params) {

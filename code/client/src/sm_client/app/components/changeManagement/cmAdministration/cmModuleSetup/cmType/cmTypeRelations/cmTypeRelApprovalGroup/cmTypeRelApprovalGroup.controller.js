@@ -1,4 +1,4 @@
-// LINT_TAG D54AF54D692C5ACBADAE3660625BB4122D73239AB093E9ECB9811E7E2A176D35
+// LINT_TAG 19F330F33AE91B5638603192E474A918220B2A1CB09B645498B7FFD2A6CE30C3
 'use strict';
 
 import $log from 'hlog';
@@ -55,12 +55,6 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         let gridColumns = self.cmTypeRelApprovalGroupService.getGridColumns(this.vari[0]);
-        // if (!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
-        //     let locationCodeColumnIndex = gridColumns.findIndex(item => item.dataField == 'locateCode');
-        //     if (locationCodeColumnIndex != -1) {
-        //         gridColumns.splice(locationCodeColumnIndex, 1);
-        //     }
-        // }
         gridConfig.columns = gridColumns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -184,8 +178,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
                             "message": self.vari[0].ENTER_VALID_LOGIN_ID
                         },
                     ];
-                } 
-                else if (col.dataField === 'locateCode') {
+                } else if (col.dataField === 'locateCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.locateCode) {
                             container.append(`${options.data.locateCode} `);
@@ -201,6 +194,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.locateCode,
+                                "maxLength": 60,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
@@ -287,7 +281,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
                         if (element.apprGrp) {
                             let params = {
                                 "cmTypeApprGroupRelRecord": {
-                                    "cmType":          self.domain.currentSelectedRecord.type,
+                                    "cmType":           self.domain.currentSelectedRecord.type,
                                     "groupId":          element.apprGrp,
                                     "origBusinessUnit": element.businessUnit,
                                     "businessUnit":     self.userData.businessUnit
@@ -309,7 +303,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
             if (selectedRows && selectedRows[0] && selectedRows[0].apprGrp) {
                 this.selectedRelation.groupId = selectedRows[0].apprGrp;
                 this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
-                this.selectedRelation.groupDesc = selectedRows[0].description;
+                this.selectedRelation.groupDesc = selectedRows[0].groupName;
                 this.domain.relationDataEdited = true;
             }
         }
@@ -319,7 +313,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "cmType":          this.domain.currentSelectedRecord.type,
+            "cmType":           this.domain.currentSelectedRecord.type,
             "groupId":          null,
             "asmntOrder":       null,
             "groupDesc":        null,
@@ -372,7 +366,7 @@ class CmTypeRelApprovalGroupController extends CmTypeController {
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.getVariMessage("ENTER_VALID_GROUP_ID"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_VALID_APPROVAL_GROUP"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

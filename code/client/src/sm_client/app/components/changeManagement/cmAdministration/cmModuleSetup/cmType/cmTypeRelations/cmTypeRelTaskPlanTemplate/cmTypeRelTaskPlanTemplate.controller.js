@@ -1,4 +1,4 @@
-// LINT_TAG 843F939E7889FF55A0DEF193E7CBFF42DA84CBABF43297D4734938F3A78B495
+// LINT_TAG 27CB5CD9CC44B49047A8EFDA8CC7C6ACEC2C1172B36C3EC67C6478F692DC18CD
 'use strict';
 
 import $log from 'hlog';
@@ -29,7 +29,7 @@ class CmTypeRelTaskPlanTemplateController extends CmTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER;
         this.cmTypeRelTaskPlanTemplateGenericName = this.enums.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
-        
+
         this.relationIsScreenReadOnly = this.domain.isScreenReadOnly;
         this.loadGridData();
 
@@ -214,7 +214,7 @@ class CmTypeRelTaskPlanTemplateController extends CmTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "cmType":      this.domain.currentSelectedRecord.type,
+            "cmType":       this.domain.currentSelectedRecord.type,
             "templateName": null,
             "templateDesc": null,
             "businessUnit": this.userData.businessUnit
