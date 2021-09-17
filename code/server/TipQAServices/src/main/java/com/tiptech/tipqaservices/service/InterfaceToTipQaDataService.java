@@ -8743,7 +8743,7 @@ stgSpecificCriteria.getSiteCode() : null,
         reqLowerLevel.setBusinessUnit(stgSnConfig.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(snUpperLevel.getBusinessUnit());
         List<LowerLevelResponseDTO> lowerLevelConfigurations = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(),
-                snUpperLevel.getUlsn(), oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, stgSnConfig.getLlStepOrder());
+                snUpperLevel.getUlsn(), oldUlRev == null ? snUpperLevel.getUlRev() : oldUlRev, businessUnits, null);
         List<LowerConfigurationDTO> lowerLevelConfigForReq = new ArrayList<>();
         boolean sameLowerFound = false;
         for (LowerLevelResponseDTO lowLevel : lowerLevelConfigurations) {
@@ -8759,12 +8759,12 @@ stgSpecificCriteria.getSiteCode() : null,
                 addLowlevel.setWorkOrder(stgSnConfig.getLlWorkOrder());
                 addLowlevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
                 addLowlevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
+                populateLowerLevelFields(stgSnConfig, addLowlevel);
             } else {
                 addLowlevel.setIsInserted(false);
                 addLowlevel.setIsModified(false);
                 addLowlevel.setIsDeleted(false);
             }
-            populateLowerLevelFields(stgSnConfig, addLowlevel);
             lowerLevelConfigForReq.add(addLowlevel);
         }
 
