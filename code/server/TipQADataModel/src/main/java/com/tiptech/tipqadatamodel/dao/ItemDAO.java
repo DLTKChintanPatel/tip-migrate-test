@@ -1,4 +1,4 @@
-// LINT_TAG F015C67526DEBEAFC598791DD7258F36FA73517B2911FC9F61169132E47CD5EB
+// LINT_TAG 5FE94FF9FB35883289011F20BAD2CC14FE01F25A5B088CF88A9846B866680723
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
+import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -4462,6 +4463,17 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
+    public List<GItemMasterRelSegment> getActualRelatedSegmentList(String businessUnit, String partNumber, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if (!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GItemMasterRelSegment.class, conditions);
+    }
+
+    @Transactional
     public List<ItemMasterRelSegmentDTO> getRelatedSegmentList(String businessUnit, String partNumber, String rStatus) {
         StringBuilder sql = new StringBuilder(1024);
 
@@ -4493,6 +4505,9 @@ public class ItemDAO extends BaseDAO {
         sql.append("INNER JOIN G_UI_ELEMENTS UE \n");
         sql.append("    ON RS.ELEMENT_ID = UE.ELEMENT_ID AND RS.ORIG_BUSINESS_UNIT = UE.BUSINESS_UNIT \n");
         sql.append("WHERE RS.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND UE.REVISION = \n");
+        sql.append("    (SELECT MAX(UF.REVISION) FROM G_UI_ELEMENTS UF \n");
+        sql.append("     WHERE UF.ELEMENT_ID = RS.ELEMENT_ID AND UF.BUSINESS_UNIT = RS.ORIG_BUSINESS_UNIT) \n");
         sql.append("AND RS.PART_NUMBER = :partNumber \n");
 
         if(!isNullorEmpty(rStatus)) {
