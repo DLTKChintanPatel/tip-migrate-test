@@ -121,7 +121,7 @@ public class InterfaceSAPService extends InterfaceERPService {
         if(sapClientIDMap.containsKey(agentInfo.getBusinessUnit())) {
             agentUrl = agentUrl.replace("%SAP_CLIENT_ID%", sapClientIDMap.get(agentInfo.getBusinessUnit()).toString());
         } else {
-            agentUrl = agentUrl.replace("sap-client=%SAP_CLIENT_ID%", "");
+            agentUrl = agentUrl.replace("sap-client=%SAP_CLIENT_ID%&", "");
         }
 
         if(agentUrl.endsWith("&")) {
