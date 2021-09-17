@@ -1,4 +1,4 @@
-// LINT_TAG 4A5411A011A1EDF99C19CA93896D7F5DD7188BDD885363D420CEF83C19B3911D
+// LINT_TAG 88EE8623ED3FFCC3ACF9A5A4334C848F97E326A9DBCAFAE084DDC5D4B170D3A2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -43,23 +44,23 @@ public class InterfacePurgeRecordService {
 
     final static Logger logger = LogManager.getLogger(InterfacePurgeRecordService.class);
 
-    private Date getPurgeRecordDate(AgentInfoDTO agentInfo) {
-        Long purgeRecordOlderThanDays = agentInfo.getAgentOptions().interfaceAgentOptions.noOfDaysToPurgeSuccRec;
-        if(purgeRecordOlderThanDays == null) {
-            return null;
+    private Date getPurgeRecordDate(AgentInfoDTO agentInfo) throws Exception {
+        Long purgeRecordOlderThanDays = null;
+        if (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType()) == EnumTypes.BACKGROUND_AGENT.ESCALATION) {
+            TEmailOptions tEmailOptions = interfaceReportsDAO.getEmailOptions(agentInfo.getBusinessUnit());
+            if (!isNull(tEmailOptions) && !isNull(tEmailOptions.smtpEmailPurgeDays)) {
+                purgeRecordOlderThanDays = tEmailOptions.smtpEmailPurgeDays;
+            }
+        } else {
+            purgeRecordOlderThanDays = agentInfo.getAgentOptions().interfaceAgentOptions.noOfDaysToPurgeSuccRec;
         }
-        return calculatePurgeRecordDate(purgeRecordOlderThanDays);
+        return isNull(purgeRecordOlderThanDays) ? null : calculatePurgeRecordDate(purgeRecordOlderThanDays);
     }
 
     private Date calculatePurgeRecordDate(Long purgeRecordOlderThanDays) {
         Date currentDate = dateUtils.getCurrentUTCDate();
         Date purgeDate = dateUtils.addDay(currentDate, -purgeRecordOlderThanDays.intValue());
         return purgeDate;
-    }
-
-    private boolean shouldDeleteByPurgeDate(AgentInfoDTO agentInfo) {
-        Long purgeRecordOlderThanDays = agentInfo.getAgentOptions().interfaceAgentOptions.noOfDaysToPurgeSuccRec;
-        return (purgeRecordOlderThanDays != null);
     }
 
     private List<String> getTableNames(String agentType) {
@@ -277,28 +278,18 @@ public class InterfacePurgeRecordService {
     }
 
     private void purgeParentRecords(Session session, String tableName, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
-        boolean shouldPurgeByDate = true;
-        TEmailOptions tEmailOptions = null;
+        Date purgeRecordDate = getPurgeRecordDate(agentInfo);
 
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append(" DELETE FROM ").append(tableName);
         sql.append(" WHERE  ( R_STATUS = 'D' " );
 
-        if (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType()) == EnumTypes.BACKGROUND_AGENT.ESCALATION) {
-            tEmailOptions = interfaceReportsDAO.getEmailOptions(agentInfo.getBusinessUnit());
-            if (!isNull(tEmailOptions) && !isNull(tEmailOptions.smtpEmailPurgeDays)) {
-                sql.append(" AND SENT_DATE < :lastImportDate) " );
-            } else {
-                return;
-            }
-        } else {
-            shouldPurgeByDate = shouldDeleteByPurgeDate(agentInfo);
-            if (shouldPurgeByDate) {
-                sql.append(" OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate)  ");
-            }
-            sql.append(" ) ");
+        String sqlConditions = prepareSqlPurgeConditions(agentInfo, !isNull(purgeRecordDate));
+        if (StringHelper.isNullorEmpty(sqlConditions)) {
+            return;
         }
+        sql.append(sqlConditions);
 
         if("STG_PERSONNEL".equals(tableName)) {
             sql.append(" AND DFLT_BUSINESS_UNIT = :businessUnit ");
@@ -313,14 +304,12 @@ public class InterfacePurgeRecordService {
             sql.append(" )");
         }
 
-        Date purgeRecordDate = isNull(tEmailOptions) ? getPurgeRecordDate(agentInfo) :
-                calculatePurgeRecordDate(tEmailOptions.smtpEmailPurgeDays);
-
-        int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, true, !relatedTables.isEmpty(),
-                shouldPurgeByDate, purgeRecordDate);
+        int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, true,
+                !relatedTables.isEmpty(), purgeRecordDate);
         if(recordsPurged > 0) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Purging Successfully Processed Records From " + tableName +(shouldPurgeByDate  ? " which are older than "+ purgeRecordDate : " ") , logs);
+                    "Purging Successfully Processed Records From " + tableName
+                            +(!isNull(purgeRecordDate)  ? " which are older than "+ purgeRecordDate : " ") , logs);
 
         }
         for(String table : relatedTables) {
@@ -340,8 +329,8 @@ public class InterfacePurgeRecordService {
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
 
         List<String> relatedTables = getChildTables(tableName);
-         int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, false, !relatedTables.isEmpty(),
-                false, null);
+         int recordsPurged = interfaceDAO.executePurgeRecordQuery(session, sql.toString(), agentInfo, false,
+                 !relatedTables.isEmpty(), null);
          if(recordsPurged > 0) {
              agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                      "Purging Records From " + tableName , logs);
@@ -381,6 +370,21 @@ public class InterfacePurgeRecordService {
             sb.append(")");
         }
 
+        return sb.toString();
+    }
+
+    private String prepareSqlPurgeConditions(AgentInfoDTO agentInfo, Boolean shouldPurgeByDate) {
+        StringBuilder sb = new StringBuilder(512);
+        if (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType()) == EnumTypes.BACKGROUND_AGENT.ESCALATION) {
+            if (shouldPurgeByDate) {
+                sb.append(" AND SENT_DATE < :lastImportDate) " );
+            }
+        } else {
+            if (shouldPurgeByDate) {
+                sb.append(" OR (R_STATUS = 'C' AND HOST_LAST_IMPORT_DATE < :lastImportDate)  ");
+            }
+            sb.append(" ) ");
+        }
         return sb.toString();
     }
 }
