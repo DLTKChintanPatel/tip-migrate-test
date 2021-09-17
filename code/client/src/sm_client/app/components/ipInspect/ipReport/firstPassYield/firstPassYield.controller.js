@@ -1,4 +1,4 @@
-// LINT_TAG F65D4C860EBCE23530D6102C4B29F4DE555CF5D02E3F3E737B4931D2946FC39D
+// LINT_TAG C05756A24DE08A41DD8EC36717B3555C8782004CBAF60BD7546B39623FB81484
 'use strict';
 import $log from 'hlog';
 
@@ -14,7 +14,7 @@ import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGro
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 import { openProgramFindForm } from '../../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
-
+import moment from 'moment';
 class FirstPassYieldController extends ComponentController {
     constructor(firstPassYieldService, dataService, $state, firstPassYieldDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('firstpassyield', dataService, $state, $q, $scope, firstPassYieldDomain);
@@ -48,8 +48,19 @@ class FirstPassYieldController extends ComponentController {
         });
     }
 
+    isValid(record) {
+        if (moment(record.fromDate).isAfter(record.toDate)) {
+            return false;
+        }
+        return true;
+    }
+
     runReport() {
         if ( this.params && this.params.fromDate && this.params.toDate ) {
+            if (!this.isValid(this.params)) {
+                this.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);
+                return ;
+            }
             if (this.params.fromDate) {
                 this.params.dateFrom = this.dateToFrmtDate(this.params.fromDate);
             }

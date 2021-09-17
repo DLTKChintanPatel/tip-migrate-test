@@ -1,4 +1,4 @@
-// LINT_TAG 3DA18946BDCCE0DB92D868A5043D7132EC1CB9A9933029B012C4E236C6C8AAA0
+// LINT_TAG D0CBAB890447B182A4EFF4F4647EF48F365B7C240F42CC202B356890292E1C88
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -12,9 +12,10 @@ import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stoc
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
+import moment from 'moment';
 
 class gtPMScheduleController extends CodeMaintenanceController {
-    constructor(gtPMScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+    constructor(gtPMScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('gtPMSchedule', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
         this.dataService = dataService;
         this.scope = $scope;
@@ -23,6 +24,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.record = {};
+        this.messageDialogBoxService = messageDialogBoxService;
         this.activate();
     }
 
@@ -50,31 +52,11 @@ class gtPMScheduleController extends CodeMaintenanceController {
         }
     }
 
-    monthDiff(d1, d2) {
-        var months;
-        months = (d2.getFullYear() - d1.getFullYear()) * 12;
-        months -= d1.getMonth() + 1;
-        months += d2.getMonth();
-        return months <= 0 ? 0 : months;
-    }
-
-    validateCreatedDate(date) {
-        if (date && date.getFullYear() >= 1900 && date.getFullYear() <= 9999) {
-            return true;
-        } else {
+    isValid(record) {
+        if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
             return false;
         }
-    }
-
-    isValid(record) {
-        let isValid = false;
-        if (this.validateCreatedDate(record.dateCreatedFrom)
-        && this.validateCreatedDate(record.dateCreatedTo)
-        && this.monthDiff(record.dateCreatedFrom, record.dateCreatedTo) >= 0) {
-            isValid = true;
-        }
-
-        return isValid;
+        return true;
     }
 
     triggerReport() {
@@ -82,8 +64,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
         if (this.isValid(this.record)) {
             this.downloadReport();
         } else {
-            this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
-            angular.element('#warningMess').modal('show');
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

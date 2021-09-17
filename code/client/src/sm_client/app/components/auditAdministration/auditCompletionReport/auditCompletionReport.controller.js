@@ -1,4 +1,4 @@
-// LINT_TAG C67458437ACBC680211AB6B1301E25D9217BE9D4C7F1D406DB49A389C52788B3
+// LINT_TAG 278B8AADA596838C89A1E21184CDAA9B4CD8B49C674BDF9E410E122463C2C7B1
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -11,12 +11,13 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
-
+import moment from 'moment';
 class auditCompletionReportController extends auditAdministrationController {
-    constructor(auditCompletionReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
+    constructor(auditCompletionReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('auditCompletionReport', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
         this.dataService = dataService;
         this.scope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = auditadministrationdomain;
         this.auditCompletionReportService = auditCompletionReportService;
         this.record = [];
@@ -76,8 +77,19 @@ class auditCompletionReportController extends auditAdministrationController {
             } );
     }
 
+    isValid(record) {
+        if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
+            return false;
+        }
+        return true;
+    }
+
     triggerReport() {
         this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
+        if (!this.isValid(this.record)) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return ;
+        }
         if (this.record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
