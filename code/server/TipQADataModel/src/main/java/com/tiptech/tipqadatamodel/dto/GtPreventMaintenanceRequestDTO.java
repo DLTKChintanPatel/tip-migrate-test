@@ -1,4 +1,4 @@
-// LINT_TAG AAFF27D5684B9488A0A40011454A198A5500FB1F201558630BF1EC43139CA425
+// LINT_TAG 1FB7342D946FD2EA55B54D8732D83A14C2D2EEC493BCCC99EFBF88893CC53620
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -33,8 +36,8 @@ public class GtPreventMaintenanceRequestDTO extends BaseDTO{
     private Date pmDueDate;
     private String certificateNum;
     private String whoModified;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
@@ -42,8 +45,8 @@ public class GtPreventMaintenanceRequestDTO extends BaseDTO{
     private String escPmLoginid;
     private String pmStatus;
     private String pmComplete;
-    @JsonSerialize(using = JsonDateSerializer.class)
-    @JsonDeserialize(using = JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date completeDate;
     private Long ncsn;
     private Long gtsn;

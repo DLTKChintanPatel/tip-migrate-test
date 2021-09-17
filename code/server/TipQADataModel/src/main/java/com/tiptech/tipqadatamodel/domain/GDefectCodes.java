@@ -1,12 +1,12 @@
-// LINT_TAG 7811A1EBECE54A685A695C03C8C8BCCD0635DE23DEDE96E2DAD947EB8C5304E2
+// LINT_TAG 3CCC7E941F899874F376E67DC2DA213F266637416228BC614BCABEE5B03510C9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 
 import java.math.BigDecimal;
@@ -41,9 +41,18 @@ public class GDefectCodes  extends DomainBase {
      private String forceCompDetails;
      private String appliesToCh;
     private String revisedBy;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
+    private String appliesToMtbfReporting;
+
+    public String getAppliesToMtbfReporting() {
+        return appliesToMtbfReporting;
+    }
+
+    public void setAppliesToMtbfReporting(String appliesToMtbfReporting) {
+        this.appliesToMtbfReporting = appliesToMtbfReporting;
+    }
 
     public GDefectCodes() {
     }

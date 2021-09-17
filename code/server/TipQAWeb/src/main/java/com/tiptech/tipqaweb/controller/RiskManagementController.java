@@ -1,46 +1,59 @@
-// LINT_TAG 21A0B4FA5F286E4BDA87CF4EDD38AA7B95B27429D402BF9ACAFEC6EC51F77FF3
+// LINT_TAG 4F54CAE4D9605AC570D26D23FA8077B3572058AAC2723D9403B3BD89999BCB86
 package com.tiptech.tipqaweb.controller;
 
-
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactSaveUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiskManagementModuleResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskApprovalCommentsAttachRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RskApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskListForEscResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTrackingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypeToCaTypeRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RskTypeToRptTypeRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskVoidDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveRiskManagementModuleDTO;
+import com.tiptech.tipqadatamodel.dto.RskVoidRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveRskEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.ChTypeToCaTypeSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.PotentialAreasOfImpactResponseDTO;
+import com.tiptech.tipqaservices.dto.ReassignRskRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.RiskManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.RskActionHistoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.RskActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RskApprovalsCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RskApprovalsListRequestDTO;
+import com.tiptech.tipqaservices.dto.RskApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.RskApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RskCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RskCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.RskDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RskListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RskProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RskProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.RskReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.RskTaskPlanListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.RskTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.RskTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.service.ReportService;
 import com.tiptech.tipqaservices.service.RiskManagementReportService;
 import com.tiptech.tipqaservices.service.RiskManagementService;
-import com.tiptech.tipqaservices.service.RskTypeService;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -74,35 +87,67 @@ public class RiskManagementController {
     @Autowired
     ReportService reportService;
 
-    @Autowired
-    RskTypeService rskTypeService;
-
-    @RequestMapping(value = "/rsk/pwAdmin", method = RequestMethod.PUT)
-    public @ResponseBody
-    RskPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
-        RskPwAdminResponseDTO response = null;
+    @LoggableList
+    @RequestMapping(value = "/rsk/queryRskList", method = RequestMethod.PUT)
+    public RskListResponseDTO queryRSKList(@RequestBody QueryRequestDTO req) {
+        RskListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = riskManagementService.getPwAdmin(req);
+                response = riskManagementService.queryRskList(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new RskListResponseDTO();
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/rsk/createOrUpdate", method = RequestMethod.PUT)
+    public RskCreateOrUpdateResponseDTO createOrUpdate(@RequestBody RskCreateOrUpdateRequestDTO req) {
+        RskCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.createOrUpdate(req);
             }
         } catch (Exception e) {
-            response = new RskPwAdminResponseDTO();
+            response = new RskCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
         return response;
     }
 
-    @RequestMapping(value = "/saveriskmanagementmoduledata", method = RequestMethod.PUT)
-    public RiskManagementModuleResponseDTO saveOrUpdateRiskManagementModule(@RequestBody SaveRiskManagementModuleDTO request) {
-        RiskManagementModuleResponseDTO response = null;
+    @RequestMapping(value = "/rsk/delete", method = RequestMethod.PUT)
+    public BaseDTO deleteRsk(@RequestBody RskDeleteRequestDTO req) {
+        BaseDTO response = new BaseDTO();
         try {
-            response = riskManagementService.saveOrUpdateRiskManagementModule(request);
+            if (req != null && req.validate()) {
+                riskManagementService.deleteRsk(req);
+            }
         } catch (Exception e) {
+            response = new BaseDTO();
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response = new RiskManagementModuleResponseDTO();
             response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/rsk/getRiskManagementData", method = RequestMethod.PUT)
+    public RiskManagementResponseDTO getRskData(@RequestBody RiskManagementRequestDTO request) {
+        RiskManagementResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riskManagementService.getRiskManagementData(request);
+            }
+        } catch (Exception e) {
+            response = new RiskManagementResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -122,34 +167,35 @@ public class RiskManagementController {
         return response;
     }
 
-    @RequestMapping(value = "rsk/getRskTypeListForEscRsk", method = RequestMethod.PUT)
-    public RskTypeListResponseDTO getRskTypeListForEscRsk(@RequestBody BaseRequestDTO req) {
-        RskTypeListResponseDTO response = null;
+    @RequestMapping(value = "rsk/getRskVoidData", method = RequestMethod.PUT)
+    public RskVoidDataResponseDTO getRskVoidData(@RequestBody RskVoidDataRequestDTO req) {
+        RskVoidDataResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.getRskTypeListForEscRsk(req);
+            if (req != null) {
+                response = riskManagementService.getRskVoidData(req);
             }
-        } catch (Exception e) {
-            response = new RskTypeListResponseDTO();
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response = new RskVoidDataResponseDTO();
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
-    @RequestMapping(value = "rsk/getRskProcessReportList", method = RequestMethod.PUT)
-    public RskProcessReportListResponseDTO getRskProcessReportList(@RequestBody BaseRequestDTO req) {
-        RskProcessReportListResponseDTO response = null;
+    @RequestMapping(value = "rsk/voidRskDocument", method = RequestMethod.PUT)
+    public ResultDTO voidRskDocument(@RequestBody RskVoidRequestDTO req) {
+        ResultDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = riskManagementReportService.getRskProcessReportList(req);
+                response = riskManagementService.voidRskDocument(req);
             }
         } catch (Exception e) {
+            response = new ResultDTO();
+            response.setSuccess(false);
             logger.error(e.getMessage(), e);
-            response = new RskProcessReportListResponseDTO();
-            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -178,6 +224,7 @@ public class RiskManagementController {
         }
         return response;
     }
+
     @RequestMapping(value = "rsk/getRskListForEscRsk", method = RequestMethod.PUT)
     public RskListForEscResponseDTO getRskListForEscRsk(@RequestBody RskListEscalationRequestDTO req) {
         RskListForEscResponseDTO response = null;
@@ -194,16 +241,48 @@ public class RiskManagementController {
         return response;
     }
 
-    @RequestMapping(value = "rsk/getRskTypesToCreate", method = RequestMethod.PUT)
-    public RskTypeResponseDTO getRskTypesToCreate(@RequestBody BaseRequestDTO request) {
-        RskTypeResponseDTO response = null;
+    @RequestMapping(value = "rsk/getRskTypeListForEscRsk", method = RequestMethod.PUT)
+    public RskTypeListResponseDTO getRskTypeListForEscRsk(@RequestBody BaseRequestDTO req) {
+        RskTypeListResponseDTO response = null;
         try {
-            if (request != null && request.validate()) {
-                response = rskTypeService.getRskTypesToCreate(request);
+            if (req != null && req.validate()) {
+                response = riskManagementService.getRskTypeListForEscRsk(req);
             }
-        } catch(Exception e) {
+        } catch (Exception e) {
+            response = new RskTypeListResponseDTO();
             logger.error(e.getMessage(), e);
-            response = new RskTypeResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/saveRskEscalationData", method = RequestMethod.PUT)
+    public RskListForEscResponseDTO saveRskEscalationData(@RequestBody SaveRskEscalationDataRequestDTO req) {
+        RskListForEscResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.saveRskEscalationData(req);
+            }
+        } catch (Exception e) {
+            response = new RskListForEscResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+   
+    @RequestMapping(value = "rsk/getRskProcessReportList", method = RequestMethod.PUT)
+    public RskProcessReportListResponseDTO getRskProcessReportList(@RequestBody BaseRequestDTO req) {
+        RskProcessReportListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementReportService.getRskProcessReportList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskProcessReportListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -211,7 +290,7 @@ public class RiskManagementController {
     }
 
     @RequestMapping(value = "rsk/updateSaveRskProcessReportRecord", method = RequestMethod.PUT)
-    public RskProcessReportUpdateSaveResponseDTO updateSaveApqProcessReportRecord(@RequestBody RskProcessReportUpdateSaveRequestDTO req) {
+    public RskProcessReportUpdateSaveResponseDTO updateSaveRskProcessReportRecord(@RequestBody RskProcessReportUpdateSaveRequestDTO req) {
         RskProcessReportUpdateSaveResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -226,43 +305,27 @@ public class RiskManagementController {
         return response;
     }
 
-    @RequestMapping(value = "/rsk/deleteRskProcessReportRecord", method = RequestMethod.PUT)
-    public BaseDTO deleteRskProcessReportRecord(@RequestBody RskProcessReportDeleteRequestDTO request) {
+    @RequestMapping(value = "rsk/deleteRskProcessReportRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteRskProcessReportRecord(@RequestBody RskProcessReportDeleteRequestDTO req) {
         BaseDTO response = null;
         try {
-            if (request != null && request.validate()) {
-                response = riskManagementReportService.deleteRskProcessReportRecord(request);
+            if (req != null && req.validate()) {
+                response = riskManagementReportService.deleteRskProcessReportRecord(req);
             }
         } catch (Exception e) {
-            response = new ChTypeToCaTypeSaveUpdateResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "rsk/getRskVoidData", method = RequestMethod.PUT)
-    public RskVoidDataResponseDTO getRskVoidData(@RequestBody RskVoidDataRequestDTO req) {
-        RskVoidDataResponseDTO response = null;
-        try {
-            if (req != null) {
-                response = riskManagementService.getRskVoidData(req);
-            }
-        } catch (Throwable e) {
-            logger.error(e.getMessage(), e);
-            response = new RskVoidDataResponseDTO();
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-
-    @RequestMapping(value = "/rsk/createOrUpdate", method = RequestMethod.PUT)
-    public RskCreateOrUpdateResponseDTO createOrUpdate(@RequestBody RskCreateOrUpdateRequestDTO req) {
+    @RequestMapping(value = "/rsk/processToNextStatus", method = RequestMethod.PUT)
+    public RskCreateOrUpdateResponseDTO processToNextStatus(@RequestBody RskProcessStatusRequestDTO req) {
         RskCreateOrUpdateResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = riskManagementService.createOrUpdate(req);
+                response = riskManagementService.processToNextStatus(req);
             }
         } catch (Exception e) {
             response = new RskCreateOrUpdateResponseDTO();
@@ -272,37 +335,101 @@ public class RiskManagementController {
         }
         return response;
     }
-
-    @RequestMapping(value = "rsk/getRskTypeToCaTypeRelList", method = RequestMethod.PUT)
-    public RskTypeToCaTypeRelListResponseDTO getRskTypeToCaTypeRelList(@RequestBody BaseRequestDTO req) {
-        RskTypeToCaTypeRelListResponseDTO response = null;
+    @RequestMapping(value = "/rsk/reassignRskRecord", method = RequestMethod.PUT)
+    public RskCreateOrUpdateResponseDTO reassignRskRecord(@RequestBody ReassignRskRequestDTO req) {
+        RskCreateOrUpdateResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = riskManagementService.getRskTypeToCaTypeRelList(req);
+                response = riskManagementService.reassignRskRecord(req);
             }
         } catch (Exception e) {
-            response = new RskTypeToCaTypeRelListResponseDTO();
+            response = new RskCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "/rsk/reverseRskRecord", method = RequestMethod.PUT)
+    public RskCreateOrUpdateResponseDTO reverseRskRecord(@RequestBody RskReverseRequestDTO req) {
+        RskCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.reverseRskRecord(req);
+            }
+        } catch (Exception e) {
+            response = new RskCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "rsk/getRskApprovalsList", method = RequestMethod.PUT)
+    public RskApprovalsListResponseDTO getRskApprovalsList(@RequestBody RskApprovalsListRequestDTO request) {
+        RskApprovalsListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riskManagementService.getRskApprovalsList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskApprovalsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/saveApprovalList", method = RequestMethod.PUT)
+    public RskApprovalsListResponseDTO saveApprovalList(@RequestBody RskApprovalsListSaveRequestDTO request) {
+        RskApprovalsListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riskManagementService.saveApprovalList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskApprovalsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
 
 
-//    @RequestMapping(value = "rsk/getRskTypeRelProcessReportList", method = RequestMethod.PUT)
-//    public RskTypeRelProcessReportListResponseDTO getRskTypeRelProcessReportList(@RequestBody RskTypeRelProcessReportListRequestDTO request){
-//        RskTypeRelProcessReportListResponseDTO response = null;
-//        try {
-//            response = rskTypeService.getRskTypeRelProcessReportList(request);
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            response = new RskTypeRelProcessReportListResponseDTO();
-//            response.setMessage(e.getMessage());
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "rsk/createOrUpdateRskApproval", method = RequestMethod.PUT)
+    public RskApprovalsCreateOrUpdateResponseDTO createOrUpdateRskApproval(@RequestBody RskApprovalsCreateOrUpdateRequestDTO request) {
+        RskApprovalsCreateOrUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riskManagementService.createOrUpdateRskApproval(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskApprovalsCreateOrUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/updateRskApprovalCommentsAndAttach", method = RequestMethod.PUT)
+    public RskApprovalCommentsAttachResponseDTO updateRskApprovalCommentsAndAttach(@RequestBody RskApprovalCommentsAttachRequestDTO request) {
+        RskApprovalCommentsAttachResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = riskManagementService.updateRskApprovalCommentsAndAttach(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RskApprovalCommentsAttachResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "rsk/getRskTaskPlanList", method = RequestMethod.PUT)
     public RskTaskPlanListResponseDTO getRskTaskPlanList(@RequestBody RskTaskPlanListRequestDTO req) {
@@ -315,6 +442,95 @@ public class RiskManagementController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/saveRskTaskPlans", method = RequestMethod.PUT)
+    public RskTaskPlanListResponseDTO saveRskTaskPlans(@RequestBody RskTaskPlanSaveRequestDTO req) {
+        RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.saveRskTaskPlans(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskActionHistoryList", method = RequestMethod.PUT)
+    public RskActionHistoryListResponseDTO getRskActionHistoryList(@RequestBody RskActionHistoryListRequestDTO request) {
+        RskActionHistoryListResponseDTO response = new RskActionHistoryListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = riskManagementService.getRskActionHistoryList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/getRskTypeToRptTypeRelList", method = RequestMethod.PUT)
+    public RskTypeToRptTypeRelListResponseDTO getRskTypeToRptTypeRelList(@RequestBody BaseRequestDTO req) {
+        RskTypeToRptTypeRelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.getRskTypeToRptTypeRelList(req);
+            }
+        } catch (Exception e) {
+            response = new RskTypeToRptTypeRelListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "rsk/rskProcessReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadRskProcessReport(@RequestBody RskReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+                ReportResponseDTO attachment = riskManagementReportService.generateRskReportFromUI(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "rsk/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody
+    RskPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
+        RskPwAdminResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = riskManagementService.getPwAdmin(req);
+            }
+        } catch (Exception e) {
+            response = new RskPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -335,60 +551,12 @@ public class RiskManagementController {
         return response;
     }
 
-    @RequestMapping(value = "rsk/queryRskList", method = RequestMethod.PUT)
-    public RskListResponseDTO queryRskList(@RequestBody QueryRequestDTO req) throws Throwable {
-        RskListResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                   response = riskManagementService.queryRskList(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new RskListResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "rsk/processToNextRSKStatus", method = RequestMethod.PUT)
-    public RskCreateOrUpdateResponseDTO processToNextRSKStatus(@RequestBody RskProcessStatusRequestDTO req) {
-        RskCreateOrUpdateResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.processToNextStatus(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new RskCreateOrUpdateResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "rsk/getRiskManagementData", method = RequestMethod.PUT)
-    public RiskManagementResponseDTO getRiskManagementData(@RequestBody RiskManagementRequestDTO req) {
-        RiskManagementResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.getRiskManagementData(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new RiskManagementResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "rsk/saveUpdateRskTypePotentialAreasOfImpactRecord", method = RequestMethod.PUT)
+    @RequestMapping(value = "rsk/saveUpdateRskPotentialAreasOfImpactRecord", method = RequestMethod.PUT)
     public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskTypePotentialAreasOfImpactRecord(@RequestBody PotentialAreasOfImpactSaveUpdateRequestDTO request) {
         PotentialAreasOfImpactSaveUpdateResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = riskManagementService.saveUpdateRskTypePotentialAreasOfImpactRecord(request);
+                response = riskManagementService.saveUpdateRskPotentialAreasOfImpactRecord(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -398,4 +566,4 @@ public class RiskManagementController {
         }
         return response;
     }
- }
+}

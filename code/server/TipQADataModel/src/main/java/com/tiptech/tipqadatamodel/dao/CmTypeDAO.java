@@ -1,17 +1,26 @@
-// LINT_TAG B7789BBB817D6AF8012CD3DA4DCC9CFD1074EEA705E0FA0ECA2D175D29B569F1
+// LINT_TAG 5D201BEE61D064305D1692A46984ADDCECE894E83476DA2BEA3EB06A76B3501D
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CmApprovals;
+import com.tiptech.tipqadatamodel.domain.CmTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.CmType;
+import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
+import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
+import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Repository(value = "CmTypeDAO")
 @Transactional
@@ -41,6 +50,17 @@ public class CmTypeDAO extends BaseDAO {
         return queryList(CmTypeHist.class, conditions, orders);
     }
 
+    public CmTypeHist getCmTypeHistByRevision(String type, long revision, List<String> businessUnitList) {
+        return getCmTypeHistByRevision(sessionFactory.getCurrentSession(), type, revision, businessUnitList);
+    }
+    public CmTypeHist getCmTypeHistByRevision(Session session, String type, long revision, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", revision));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(session, CmTypeHist.class, conditions);
+    }
+
     public CmTypeHist getCmTypeHistByMaxTypeRev(String type, List<String> businessUnitList) {
         List<CmTypeHist> cmTypeHistList = getCmTypeHistList(type, businessUnitList);
         if (!Objects.isNull(cmTypeHistList) && !cmTypeHistList.isEmpty()) {
@@ -59,5 +79,247 @@ public class CmTypeDAO extends BaseDAO {
         CmTypeHist cmTypeHist = new CmTypeHist();
         BeanUtils.copyProperties(cmType, cmTypeHist);
         session.save(cmTypeHist);
+    }
+
+    public List<CmType> getCmTypeList(List<String> cmTypes, String businessUnit) {
+        return getCmTypeList(cmTypes, Collections.singletonList(businessUnit));
+    }
+
+    public List<CmType> getCmTypeList(List<String> cmTypes, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN, "type", cmTypes));
+        return queryList(CmType.class, conditions);
+    }
+
+    public CmApprovals getCmApprovalsByPk(long cmApprovalsPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmApprovalsPk", cmApprovalsPk));
+        return querySingle(CmApprovals.class, conditions);
+    }
+
+    public List<CmTypeApprGroupRelDTO> getCmTypeApprGroupRelList(String type, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CM_APPROVALS.CM_TYPE, ");
+        sql.append(" CM_APPROVALS.GROUP_ID, ");
+        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
+        sql.append(" CM_APPROVALS.ASMNT_ORDER, ");
+        sql.append(" CM_APPROVALS.BUSINESS_UNIT, ");
+        sql.append(" CM_APPROVALS.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CM_APPROVALS.LOCATE_CODE, ");
+        sql.append(" CM_APPROVALS.DATE_MODIFIED, ");
+        sql.append(" CM_APPROVALS.WHO_MODIFIED, ");
+        sql.append(" CM_APPROVALS.CM_APPROVALS_PK ");
+        sql.append(" FROM CM_APPROVALS CM_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CM_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
+        sql.append(" WHERE CM_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND CM_APPROVALS.CM_TYPE = :type ");
+        sql.append(" ORDER BY CM_APPROVALS.ASMNT_ORDER \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("type", type);
+
+        List<Object[]> queryList = query.list();
+        List<CmTypeApprGroupRelDTO> response = new ArrayList<>();
+        if (queryList != null && !queryList.isEmpty()) {
+            response = queryList.stream().map(entry -> new CmTypeApprGroupRelDTO(entry)).collect(Collectors.toList());
+        }
+        return response;
+    }
+
+    public CmApprovals getCmTypeApprGroupRel(String type, String groupId, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmType", type));
+        conditions.add(new QueryCondition(ConditionType.EQ, "groupId", groupId));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CmApprovals.class, conditions);
+    }
+
+    public CmApprovals getCmTypeApprGroupRelWithoutCurrent(String type, String groupId, Long cmApprovalsPk, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmType", type));
+        conditions.add(new QueryCondition(ConditionType.EQ, "groupId", groupId));
+        conditions.add(new QueryCondition(ConditionType.NE, "cmApprovalsPk", cmApprovalsPk));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CmApprovals.class, conditions);
+    }
+
+    public CmTypeApprGroupRelDTO getCmTypeApprGroupRelWithDetail(String type, String groupId, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CM_APPROVALS.CM_TYPE, ");
+        sql.append(" CM_APPROVALS.GROUP_ID, ");
+        sql.append(" G_APPR_GROUPS.GROUP_NAME, ");
+        sql.append(" CM_APPROVALS.ASMNT_ORDER, ");
+        sql.append(" CM_APPROVALS.BUSINESS_UNIT, ");
+        sql.append(" CM_APPROVALS.ORIG_BUSINESS_UNIT, ");
+        sql.append(" CM_APPROVALS.LOCATE_CODE, ");
+        sql.append(" CM_APPROVALS.DATE_MODIFIED, ");
+        sql.append(" CM_APPROVALS.WHO_MODIFIED, ");
+        sql.append(" CM_APPROVALS.CM_APPROVALS_PK ");
+        sql.append(" FROM CM_APPROVALS CM_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CM_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
+        sql.append(" WHERE CM_APPROVALS.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND CM_APPROVALS.CM_TYPE = :type ");
+        sql.append(" AND CM_APPROVALS.GROUP_ID = :groupId ");
+        sql.append(" ORDER BY CM_APPROVALS.ASMNT_ORDER \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("type", type);
+        query.setParameter("groupId", groupId);
+
+        List<Object[]> queryList = query.list();
+        Object[] queryResponse = null;
+        if (queryList.size() > 1) {
+            queryResponse = queryList.stream().filter(x -> x[4].equals(businessUnitList.get(0))).findFirst().orElse(null);
+            if (queryResponse == null) {
+                queryResponse = queryList.get(0);
+            }
+        } else if(!queryList.isEmpty()) {
+            queryResponse = queryList.get(0);
+        }
+        return queryResponse == null ? null : new CmTypeApprGroupRelDTO(queryResponse);
+    }
+
+    public List<CmTypeTaskPlanTempRelDTO> getCmTypeTaskPlanTempRelList(String cmType, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE, ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
+        sql.append(" G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE_TASK_PLAN_TMPLT_PK ");
+        sql.append(" FROM CM_TYPE_TASK_PLAN_TMPLT CM_TYPE_TASK_PLAN_TMPLT LEFT JOIN G_TASK_PLAN_TEMPLATE_UPPER G_TASK_PLAN_TEMPLATE_UPPER ON CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
+        sql.append(" WHERE CM_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE = (:cmType) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("cmType", cmType);
+
+        List<Object[]> queryList = query.list();
+        List<CmTypeTaskPlanTempRelDTO> response = new ArrayList<>();
+        if (queryList != null && !queryList.isEmpty()) {
+            response = queryList.stream().map(entry -> new CmTypeTaskPlanTempRelDTO(entry)).collect(Collectors.toList());
+        }
+        return response;
+    }
+
+    public CmTypeTaskPlanTempRelDTO getCmTypeTaskPlanTempRelWithDetail(String cmType, String templateName, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE, ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME, ");
+        sql.append(" G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_DESC, ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT, ");
+        sql.append(" CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE_TASK_PLAN_TMPLT_PK ");
+        sql.append(" FROM CM_TYPE_TASK_PLAN_TMPLT CM_TYPE_TASK_PLAN_TMPLT LEFT JOIN G_TASK_PLAN_TEMPLATE_UPPER ON CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = G_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME ");
+        sql.append(" WHERE CM_TYPE_TASK_PLAN_TMPLT.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND G_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND CM_TYPE_TASK_PLAN_TMPLT.CM_TYPE = (:cmType) ");
+        sql.append(" AND CM_TYPE_TASK_PLAN_TMPLT.TEMPLATE_NAME = (:templateName) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("cmType", cmType);
+        query.setParameter("templateName", templateName);
+
+        Object[] queryResponse = (Object[])query.uniqueResult();
+        return queryResponse == null ? null : new CmTypeTaskPlanTempRelDTO(queryResponse);
+    }
+
+    public CmTaskPlanTmplt getCmTypeTaskPlanTempRel(String cmType, String templateName, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmType", cmType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CmTaskPlanTmplt.class, conditions);
+    }
+
+    public CmTaskPlanTmplt getCmTypeTaskPlanTempRelWithoutCurrent(String cmType, String templateName, long cmTypeTaskPlanTmpltPk, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmType", cmType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "templateName", templateName));
+        conditions.add(new QueryCondition(ConditionType.NE, "cmTypeTaskPlanTmpltPk", cmTypeTaskPlanTmpltPk));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CmTaskPlanTmplt.class, conditions);
+    }
+
+    public CmTaskPlanTmplt getCmTaskPlanTmpltByPk(long cmTypeTaskPlanTmpltPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmTypeTaskPlanTmpltPk", cmTypeTaskPlanTmpltPk));
+        return querySingle(CmTaskPlanTmplt.class, conditions);
+    }
+
+    public List<CmTypeRptTypeRel> getCmTypeReportTypeRelList(String cmType, List<String> businessUnitList) {
+        return getCmTypeReportTypeRelList(Collections.singletonList(cmType), businessUnitList);
+    }
+
+    public List<CmTypeRptTypeRel> getCmTypeReportTypeRelList(List<String> cmTypeList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "cmType", cmTypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CmTypeRptTypeRel.class, conditions);
+    }
+
+    public CmTypeRptTypeRel getCmReportType(String cmType, String cmRptType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmType", cmType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmRptType", cmRptType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CmTypeRptTypeRel.class, conditions);
+    }
+
+    public CmTypeRptTypeRel getCmReportTypeByPk(long cmTypeRptTypeRelPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmTypeRptTypeRelPk", cmTypeRptTypeRelPk));
+        return querySingle(CmTypeRptTypeRel.class, conditions);
+    }
+
+    public CmTypeRptTypeRel getCmReportTypeWithoutCurrent(String cmType, String cmRptType, long cmTypeRptTypeRelPk, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmType", cmType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmRptType", cmRptType));
+        conditions.add(new QueryCondition(ConditionType.NE, "cmTypeRptTypeRelPk", cmTypeRptTypeRelPk));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CmTypeRptTypeRel.class, conditions);
+    }
+
+    public List<CmTypeCaTypeRel> getCmTypeCaTypeRelList(String cmType, List<String> businessUnitList) {
+        return getCmTypeCaTypeRelList(Collections.singletonList(cmType), businessUnitList);
+    }
+
+    public List<CmTypeCaTypeRel> getCmTypeCaTypeRelList(List<String> cmTypeList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "cmType", cmTypeList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(CmTypeCaTypeRel.class, conditions);
+    }
+
+    public CmTypeCaTypeRel getCmTypeCaType(String cmType, String caType, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmType", cmType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CmTypeCaTypeRel.class, conditions);
+    }
+
+    public CmTypeCaTypeRel getCmTypeCaTypeByPk(long cmTypeCaTypeRelPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmTypeCaTypeRelPk", cmTypeCaTypeRelPk));
+        return querySingle(CmTypeCaTypeRel.class, conditions);
+    }
+
+    public CmTypeCaTypeRel getCmTypeCaTypeWithoutCurrent(String cmType, String caType, long cmTypeCaTypeRelPk, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmType", cmType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "caType", caType));
+        conditions.add(new QueryCondition(ConditionType.NE, "cmTypeCaTypeRelPk", cmTypeCaTypeRelPk));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(CmTypeCaTypeRel.class, conditions);
     }
 }

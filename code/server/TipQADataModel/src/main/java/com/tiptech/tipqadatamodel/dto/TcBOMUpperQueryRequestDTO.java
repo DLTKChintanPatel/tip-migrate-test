@@ -1,4 +1,4 @@
-// LINT_TAG AC23430315BFA50A9ED209DB31AC2CCFB43E662ACC330901FB651052042BEE65
+// LINT_TAG 22844F063FD47D71AE875CC26B109D1F4CF182B299A0BF644084D3878DEA1F8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,7 @@ public class TcBOMUpperQueryRequestDTO extends BaseRequestDTO{
     private Long stepOrder;
     private Long cureStepOrder;
     private Boolean active;
+    private boolean allowMaxRecordsLimit;
 
     public Boolean getActive() {
         return active;
@@ -300,5 +301,13 @@ public class TcBOMUpperQueryRequestDTO extends BaseRequestDTO{
 
     public void setCureStepOrder(Long cureStepOrder) {
         this.cureStepOrder = cureStepOrder;
+    }
+
+    public boolean isAllowMaxRecordsLimit() {
+        return allowMaxRecordsLimit;
+    }
+
+    public void setAllowMaxRecordsLimit(boolean allowMaxRecordsLimit) {
+        this.allowMaxRecordsLimit = allowMaxRecordsLimit;
     }
 }

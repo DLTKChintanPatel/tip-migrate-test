@@ -1,4 +1,4 @@
-// LINT_TAG DD4A3D3302C0356B3B582366F08049D78E5DE87CFA1C87BC1E8AE0265919B6F3
+// LINT_TAG B2EF47458FD874E038EF5D8AC4BE967FFD7B00A9F30E415C5DD7519CDA3DAC30
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,9 +6,10 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -37,8 +38,8 @@ public class GOperation  extends DomainBase {
      private String useAsDevhistRec;
      private String preventIfPriorIncomplete;
      private String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String snPopupType;
      private long attachmentGrpTemplate;

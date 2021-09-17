@@ -1,4 +1,4 @@
-// LINT_TAG C761C559273DFF34ED9F9B5204B1393760EA23EAF5FA122AA6D18FBC612755C7
+// LINT_TAG AC30C230E631B6128D294891380CA204052AF69DC4FEFEE2C0B76C1D36664C96
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,8 +23,8 @@ public class GPnToOperation  extends DomainBase {
      private String operationCode;
      private Long opportunityCount;
      private String loginid;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private Long groupSize;
      @JsonSerialize(using=JsonDateSerializer.class)

@@ -1,10 +1,11 @@
-// LINT_TAG 71007ECBF1EA60DED88CF8F5362FA0EA05218F91C116B18AA103E787AD8856AE
+// LINT_TAG DB5E5AB1B51EAFAF6A5907E19B51B6D1DDB6158803FC477CA5974EC369019707
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -44,8 +45,8 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> operationStatusList, List<String> businessUnitList) {
         boolean success = true;
-        operationStatusList = operationStatusList.stream().filter(operationStatus -> !exportTracker.getgOperationStatusSet().contains(operationStatus)).collect(Collectors.toSet());
-        if(!operationStatusList.isEmpty()) {
+        operationStatusList = operationStatusList.stream().filter(operationStatus -> !exportTracker.getgOperationStatusSet().contains(operationStatus) && !StringHelper.isNullorEmpty(operationStatus)).collect(Collectors.toSet());
+        if (!operationStatusList.isEmpty()) {
             try {
                 List<GOperationStatus> gOperationStatusObjList = gOperationStatusDAO.getOperationStatusList(new ArrayList<>(operationStatusList), businessUnitList);
 
@@ -57,11 +58,11 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
                 }
 
                 for (String gOperationStatus : operationStatusList) {
-                    exportTracker.logExportFailure(recordType, gOperationStatus, null);
+                    exportTracker.logNotFound(recordType, gOperationStatus);
                 }
             } catch (Exception ex) {
                 success = false;
-                exportTracker.logExportFailure(recordType, String.join(", ", operationStatusList), ex);
+                exportTracker.logExportFailureInBatch(recordType, operationStatusList, ex);
             }
         }
         return success;
@@ -83,36 +84,40 @@ public class GOperationStatusMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgOperationStatusList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GOperationStatus> existingOperationStatusMap = getExistingOperationStatusMap(resultantMigrationDTO.getgOperationStatusList(), businessUnitList);
-            for (GOperationStatus gOperationStatus : resultantMigrationDTO.getgOperationStatusList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingOperationStatusMap.get(gOperationStatus.getStatusCode()) != null, importTracker);
-                RecordAndStatus<GOperationStatus> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgOperationStatusMap(), getKey(gOperationStatus), gOperationStatus);
-                if (!isNull(operationType)) {
-                    try {
-                        gOperationStatus.setDateModified(currentDate);
-                        gOperationStatus.setWhoModified(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GOperationStatus previousRecord = existingOperationStatusMap.get(gOperationStatus.getStatusCode());
-                            gOperationStatus.setgOperationStatusPk(previousRecord.getgOperationStatusPk());
-                            gOperationStatus.setRevision(previousRecord.getRevision() + 1);
-                            gOperationStatus.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            gOperationStatus.setgOperationStatusPk(0);
-                            gOperationStatus.setRevision(1);
-                            gOperationStatus.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GOperationStatus> existingOperationStatusMap = getExistingOperationStatusMap(resultantMigrationDTO.getgOperationStatusList(), businessUnitList);
+                for (GOperationStatus gOperationStatus : resultantMigrationDTO.getgOperationStatusList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingOperationStatusMap.get(gOperationStatus.getStatusCode()) != null, importTracker);
+                    RecordAndStatus<GOperationStatus> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgOperationStatusMap(), getKey(gOperationStatus), gOperationStatus);
+                    if (!isNull(operationType)) {
+                        try {
+                            gOperationStatus.setDateModified(currentDate);
+                            gOperationStatus.setWhoModified(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GOperationStatus previousRecord = existingOperationStatusMap.get(gOperationStatus.getStatusCode());
+                                gOperationStatus.setgOperationStatusPk(previousRecord.getgOperationStatusPk());
+                                gOperationStatus.setRevision(previousRecord.getRevision() + 1);
+                                gOperationStatus.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                gOperationStatus.setgOperationStatusPk(0);
+                                gOperationStatus.setRevision(1);
+                                gOperationStatus.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            gOperationStatusDAO.saveOrUpdate(gOperationStatus);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                            importTracker.logSaveSuccessful(recordType, gOperationStatus.getStatusCode(), operationType);
+                        } catch (Exception ex) {
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                            importTracker.logException(recordType, gOperationStatus.getStatusCode(), operationType, ex);
                         }
-                        gOperationStatusDAO.saveOrUpdate(gOperationStatus);
+                    } else {
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                        importTracker.logSaveSuccessful(recordType, gOperationStatus.getStatusCode(), operationType);
-                    } catch (Exception ex) {
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                        importTracker.logException(recordType, gOperationStatus.getStatusCode(), operationType, ex);
+                        importTracker.logDuplicate(recordType, gOperationStatus.getStatusCode());
                     }
-                } else {
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    importTracker.logDuplicate(recordType, gOperationStatus.getStatusCode());
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

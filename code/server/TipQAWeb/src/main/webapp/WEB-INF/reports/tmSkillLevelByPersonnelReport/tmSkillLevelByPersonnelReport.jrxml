@@ -7,140 +7,247 @@
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
-	<parameter name="loginId" class="java.lang.String"/>
-	<parameter name="skillLevelByPersonnelDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<group name="ReportContents" isReprintHeaderOnEachPage="true">
+	<field name="skillLevel" class="java.lang.String"/>
+	<field name="description" class="java.lang.String"/>
+	<field name="dateSkillObtained" class="java.util.Date"/>
+	<field name="dateSkillExpires" class="java.util.Date"/>
+	<field name="dateExtended" class="java.util.Date"/>
+	<field name="reasonModified" class="java.lang.String"/>
+	<field name="testScore" class="java.lang.String"/>
+	<field name="dateTested" class="java.util.Date"/>
+	<field name="testResult" class="java.lang.String"/>
+	<field name="firstName" class="java.lang.String"/>
+	<field name="lastName" class="java.lang.String"/>
+	<field name="loginId" class="java.lang.String"/>
+	<field name="fullName" class="java.lang.String"/>
+	<group name="lastName">
+		<groupExpression><![CDATA[$F{lastName}]]></groupExpression>
 		<groupHeader>
-			<band height="96">
-				<subreport>
-					<reportElement positionType="Float" x="0" y="50" width="555" height="25" isRemoveLineWhenBlank="true" uuid="cd365570-0569-4217-92d6-458076b39ae5"/>
-					<dataSourceExpression><![CDATA[$P{skillLevelByPersonnelDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["skillLevelByPersonnelSubReport.jasper"]]></subreportExpression>
-				</subreport>
-				<textField>
-					<reportElement x="0" y="20" width="50" height="20" uuid="affc3457-f31c-4e30-942c-b8038e3cb6f5"/>
+			<band height="14"/>
+		</groupHeader>
+	</group>
+	<group name="firstName" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{firstName}]]></groupExpression>
+		<groupHeader>
+			<band height="65">
+				<staticText>
+					<reportElement x="0" y="41" width="50" height="20" uuid="4a6b47c3-a11d-4b22-9e81-96eeb41e97d4">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Skill Level"]]></textFieldExpression>
-				</textField>
-				<textField>
-					<reportElement x="50" y="20" width="79" height="20" uuid="7b4d4419-b0a9-4054-90d0-9b26ad5f4802"/>
+					<text><![CDATA[Skill Level]]></text>
+				</staticText>
+				<line>
+					<reportElement x="2" y="61" width="568" height="1" uuid="8c51a6e6-990d-4e30-b2d9-a88747948bb9"/>
+				</line>
+				<staticText>
+					<reportElement x="50" y="41" width="79" height="20" uuid="7083f1f9-f65c-4ef0-9273-ff74416c8b95">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Description"]]></textFieldExpression>
-				</textField>
-				<textField>
-					<reportElement x="130" y="10" width="58" height="30" uuid="bb7097b0-2c8f-426d-bbcf-86951bf992aa"/>
+					<text><![CDATA[Description]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="130" y="31" width="58" height="30" uuid="813af7ba-ad0b-4322-84c6-bc5bd81770d5">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Date Skill Obtained"]]></textFieldExpression>
-				</textField>
-				<textField>
-					<reportElement x="190" y="10" width="58" height="30" uuid="7b82a4e3-8db9-4504-8947-c9a8763308be"/>
+					<text><![CDATA[Date Skill Obtained]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="190" y="31" width="58" height="30" uuid="90510327-e8e4-4455-8d78-0a51f025119c">
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Date Skill Expires"]]></textFieldExpression>
-				</textField>
-				<textField>
-					<reportElement x="250" y="10" width="50" height="30" uuid="5aeb61b0-2a62-4a28-accb-0d0d544a2228"/>
+					<text><![CDATA[Date Skill Expires]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="250" y="31" width="50" height="30" uuid="2b6f09a3-95c4-4f3c-befc-1e6dd378efff">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Date Extended"]]></textFieldExpression>
-				</textField>
-				<textField>
-					<reportElement x="301" y="20" width="98" height="20" uuid="0b90f1a7-6cf4-4b3b-a947-195317b2193d"/>
+					<text><![CDATA[Date Extended]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="301" y="41" width="98" height="20" uuid="b7eb6ca9-7c7d-4359-b861-d1e9fdfc169f">
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Reason Modified"]]></textFieldExpression>
-				</textField>
-				<textField>
-					<reportElement x="397" y="20" width="50" height="20" uuid="bcf3be62-44db-49f1-9fa7-daefc82d6d63"/>
+					<text><![CDATA[Reason Modified]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="397" y="41" width="50" height="20" uuid="e3107c79-9599-490e-9f69-680bd457916c">
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Test Score"]]></textFieldExpression>
-				</textField>
-				<textField>
-					<reportElement x="450" y="10" width="58" height="30" uuid="514a6c1a-bc93-45ab-ac22-24b7efa55375"/>
+					<text><![CDATA[Test Score]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="450" y="41" width="58" height="20" uuid="ce8c77fe-2bb9-4652-8bb0-9515de3db862">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Date Tested"]]></textFieldExpression>
-				</textField>
-				<textField>
-					<reportElement x="507" y="20" width="63" height="20" uuid="6a3308fa-3974-404a-93f1-41f21fb8a2cb"/>
+					<text><![CDATA[Date Tested]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="507" y="41" width="63" height="20" uuid="42b5a778-9c8b-4aee-b9e8-5256860e98ca">
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Test Score"]]></textFieldExpression>
+					<text><![CDATA[Test Result]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="0" y="10" width="50" height="21" backcolor="#CCCACA" uuid="433f0023-d4fe-4e55-8519-d0b374ce7392">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Login ID]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="50" y="10" width="50" height="21" backcolor="#CCCACA" uuid="62124e24-a63f-4779-ba7f-3ab719e54ba8">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="9"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{loginId}]]></textFieldExpression>
 				</textField>
-				<line>
-					<reportElement x="0" y="40" width="49" height="1" uuid="40589abd-4428-494d-80ee-d626b6590954"/>
-				</line>
-				<line>
-					<reportElement x="50" y="40" width="79" height="1" uuid="8e8113d6-b0ad-4501-acfb-3f1c025e42a3"/>
-				</line>
-				<line>
-					<reportElement x="130" y="40" width="57" height="1" uuid="63b21d1b-6033-45c4-93e8-64ff9d743622"/>
-				</line>
-				<line>
-					<reportElement x="190" y="40" width="57" height="1" uuid="23c62050-8c47-45cc-9972-4ffcf070c320"/>
-				</line>
-				<line>
-					<reportElement x="250" y="40" width="49" height="1" uuid="aa80cf1b-5838-4f32-8d30-9b501631ffd7"/>
-				</line>
-				<line>
-					<reportElement x="301" y="40" width="95" height="1" uuid="77ce3a53-052b-4bb8-aa68-27750de4a2f2"/>
-				</line>
-				<line>
-					<reportElement x="398" y="40" width="51" height="1" uuid="22a132d1-39b4-4ac9-8274-aa18ff785f26"/>
-				</line>
-				<line>
-					<reportElement x="450" y="40" width="57" height="1" uuid="7017c5ab-f3dc-4e98-9984-348f7a5a68f3"/>
-				</line>
-				<line>
-					<reportElement x="508" y="40" width="62" height="1" uuid="6624c25e-cfb1-4102-b288-0170361e7eff"/>
-				</line>
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="100" y="10" width="430" height="21" backcolor="#CCCACA" uuid="6bd714ef-348e-419a-9593-7fcf8c760d55">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="9"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{fullName}]]></textFieldExpression>
+				</textField>
 			</band>
 		</groupHeader>
 	</group>
-	<title>
-		<band height="48" splitType="Stretch">
+	<pageHeader>
+		<band height="28" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
-				<reportElement key="" positionType="Float" mode="Opaque" x="40" y="0" width="480" height="19" printWhenGroupChanges="ReportContents" backcolor="#CCCACA" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement key="" positionType="Float" mode="Opaque" x="40" y="0" width="480" height="19" backcolor="#CCCACA" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
-			<rectangle>
-				<reportElement mode="Opaque" x="0" y="22" width="555" height="21" backcolor="#CFCFCF" uuid="04cde70e-2e08-4cff-b441-30645cd5adef"/>
-			</rectangle>
-			<staticText>
-				<reportElement x="0" y="22" width="50" height="21" uuid="1e933a37-1c7a-48f9-a98e-2e8d90df819f"/>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[Login ID]]></text>
-			</staticText>
-			<textField>
-				<reportElement x="50" y="22" width="480" height="21" uuid="0b54db56-d63f-4508-a0af-53527bc3acf3"/>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="21">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="50" height="18" uuid="6ef01dd5-f3f1-4761-903b-2e88d73bc6bf"/>
+				<textElement textAlignment="Left">
 					<font size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{loginId}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{skillLevel}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="51" y="0" width="77" height="18" uuid="35769287-6370-4601-bfd5-4df2f798380c"/>
+				<textElement textAlignment="Left">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="58" height="18" uuid="e06e3426-30df-41b7-a733-67cac1e87c93"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateSkillObtained}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
+				<reportElement x="188" y="0" width="59" height="18" uuid="8d3db812-62c1-4158-b5db-8c50b34da6e7"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateSkillExpires}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
+				<reportElement x="247" y="0" width="51" height="18" uuid="022e5f93-39d8-4da8-a20c-da1c6dad8dd5"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateExtended}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="300" y="0" width="95" height="18" uuid="448263aa-88b2-45c2-9b93-53549c373705"/>
+				<textElement textAlignment="Left">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{reasonModified}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="396" y="0" width="50" height="18" uuid="ed44ebd2-8f1f-423d-9cfa-4402c31f89bd"/>
+				<textElement textAlignment="Left">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{testScore}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
+				<reportElement x="447" y="0" width="60" height="18" uuid="cd0c7595-8faf-409a-b788-80006d1596f4"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateTested}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="508" y="0" width="46" height="18" uuid="a5fce4ac-58b1-47d0-8731-fe6634875ff3"/>
+				<textElement textAlignment="Left">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{testResult}]]></textFieldExpression>
 			</textField>
 		</band>
-	</title>
+	</detail>
 	<pageFooter>
 		<band height="63">
 			<textField>

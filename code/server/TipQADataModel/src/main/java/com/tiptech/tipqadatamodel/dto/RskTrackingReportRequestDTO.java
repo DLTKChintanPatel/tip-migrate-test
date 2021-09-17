@@ -1,4 +1,4 @@
-// LINT_TAG B48537DFC8CD4812A6B83C838EE71D324E4DC913DFAC6C732528070E808F065E
+// LINT_TAG A920D09EDB6498DEA183EDED0DF5B9F545A26A55073EA9CEB0187CCE6A19D42A
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -41,7 +41,6 @@ public class RskTrackingReportRequestDTO {
     private String project;
     private String contract;
     private String poLine;
-    private String riskAssessmentLevel;
     private String rskDrawNum;
     private String groupBy;
     private String includeInactiveTypes;
@@ -230,14 +229,6 @@ public class RskTrackingReportRequestDTO {
 
     public void setPoLine(String poLine) {
         this.poLine = poLine;
-    }
-
-    public String getRiskAssessmentLevel() {
-        return riskAssessmentLevel;
-    }
-
-    public void setRiskAssessmentLevel(String riskAssessmentLevel) {
-        this.riskAssessmentLevel = riskAssessmentLevel;
     }
 
     public String getGroupBy() {

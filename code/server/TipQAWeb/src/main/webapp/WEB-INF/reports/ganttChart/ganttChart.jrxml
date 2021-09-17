@@ -39,7 +39,7 @@
 	<detail>
 		<band height="330" splitType="Stretch">
 			<ganttChart>
-				<chart isShowLegend="true" evaluationTime="Master" customizerClass="com.tiptech.tipqaservices.util.GanttChartCustomizer" theme="default">
+				<chart isShowLegend="false" evaluationTime="Master" customizerClass="com.tiptech.tipqaservices.util.GanttChartCustomizer" theme="default">
 					<reportElement stretchType="ElementGroupHeight" x="0" y="8" width="800" height="312" isPrintWhenDetailOverflows="true" uuid="20aac4f5-6394-4afb-9e73-52a67d84454d"/>
 					<chartTitle/>
 					<chartSubtitle/>

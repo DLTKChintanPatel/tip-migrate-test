@@ -1,4 +1,4 @@
-// LINT_TAG 5449DF894B4F17667B65A6AFF263F0AEEEBBABCB9428159A5796C647B2F08363
+// LINT_TAG D8A3C224C9B1919FF818F4D3984AB66FCC881C1DC56882142880AE56E6E94A45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,10 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
@@ -57,6 +61,14 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
@@ -1170,6 +1182,102 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ComplaintCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getChangeDispositionList", method = RequestMethod.PUT)
+    public ChangeDispositionListResponseDTO getChangeDispositionList(@RequestBody ChangeDispositionListRequestDTO request) {
+        ChangeDispositionListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getChangeDispositionList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangeDispositionListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveChangeDisposition", method = RequestMethod.PUT)
+    public ChangeDispositionUpdateResponseDTO updateSaveChangeDisposition(@RequestBody ChangeDispositionUpdateRequestDTO request) {
+        ChangeDispositionUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveChangeDisposition(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangeDispositionUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getChangeClassificationList", method = RequestMethod.PUT)
+    public ChangeClassificationListResponseDTO getChangeClassificationList(@RequestBody ChangeClassificationListRequestDTO request) {
+        ChangeClassificationListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getChangeClassificationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangeClassificationListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveChangeClassification", method = RequestMethod.PUT)
+    public ChangeClassificationUpdateResponseDTO updateSaveChangeClassification(@RequestBody ChangeClassificationUpdateRequestDTO request) {
+        ChangeClassificationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveChangeClassification(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangeClassificationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getChangePriorityList", method = RequestMethod.PUT)
+    public ChangePriorityListResponseDTO getChangePriorityList(@RequestBody ChangePriorityListRequestDTO request) {
+        ChangePriorityListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getChangePriorityList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangePriorityListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveChangePriority", method = RequestMethod.PUT)
+    public ChangePriorityUpdateResponseDTO updateSaveChangePriority(@RequestBody ChangePriorityUpdateRequestDTO request) {
+        ChangePriorityUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveChangePriority(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChangePriorityUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
@@ -2596,7 +2704,8 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtMasterResponseListDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2634,7 +2743,8 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtProcessResponseListDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2666,7 +2776,8 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtRepairResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -2836,7 +2947,8 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtAssetinventoryResponseDTO();
-            response.setMessage(e.getMessage());
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG 8C970C8F63CD87AC0A17A536973BCFBA21CD536E705890CF369797B124A5B2F1
+// LINT_TAG 449755F5BD6F95F8A1B794CEE484006A25A605F3C5CC7451ED717B61EDC475A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
@@ -15,6 +18,8 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.ActiveDirectoryAndDatabaseFieldMap;
+import com.tiptech.tipqadatamodel.domain.ActiveDirectoryConfigurationObj;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
@@ -99,6 +104,7 @@ import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FilterOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
@@ -113,6 +119,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapReqDTO;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CpwwsgenericmoduleServiceClientBaseResponseDTO;
@@ -142,11 +150,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.ldap.core.AttributesMapper;
+import org.springframework.ldap.core.LdapTemplate;
+import org.springframework.ldap.core.support.LdapContextSource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.RestClientException;
 
+import javax.naming.NamingEnumeration;
 import javax.naming.NamingException;
+import javax.naming.directory.Attribute;
+import javax.naming.directory.Attributes;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.net.UnknownHostException;
@@ -155,12 +170,15 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static org.springframework.ldap.query.LdapQueryBuilder.query;
 
 /**
  *
@@ -215,11 +233,11 @@ public class InterfaceService {
     private BusinessUnitDAO businessUnitDAO;
 
 
-    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
+    public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) throws SQLException {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
     }
     
-    public InterfaceProfileListResponseDTO getInterfaceProfiles(String businessUnit) {
+    public InterfaceProfileListResponseDTO getInterfaceProfiles(String businessUnit) throws SQLException {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
         
         List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfiles(businessUnit);
@@ -338,6 +356,53 @@ public class InterfaceService {
         return response;
     }
 
+    public BaseDTO testRestConnection(DeltekRestConnectionRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        DeltekInterfaceRestService restService = new DeltekInterfaceRestService();
+        HttpStatus statusCode = null;
+        boolean authenticationSuccess = false;
+        try {
+            authenticationSuccess = restService.addAuthentication(request.getSessionTokenRequestUrl(), request.getUsername(), request.getPassword(), request.getSamlTokenRequestUrl(), request.getRedirectUrl());
+        } catch (HttpStatusCodeException ex) {
+            response.setMessage(ex.getMessage());
+        } catch (IOException ex) {
+            response.setMessage(ex.getMessage());
+        } catch (RestClientException ex) {
+            response.setMessage(ex.getMessage());
+        }
+
+        //TODO-NJP - need costpoint environment
+        if(authenticationSuccess) {
+            restService.setHttpServer(request.getWebServiceUrl());
+            JsonNode responseJson = null;
+            try {
+                ObjectMapper objectMapper = new ObjectMapper();
+                ObjectNode emptyJsonRequest = objectMapper.createObjectNode();
+                ResponseEntity<String> restResponse = restService.post("/", emptyJsonRequest.toString());
+                statusCode = restResponse.getStatusCode();
+                responseJson = objectMapper.readTree(restResponse.getBody());
+            } catch (HttpStatusCodeException ex) {
+                statusCode = ex.getStatusCode();
+            } catch (JsonParseException ex) {
+                //If we come here than it means authentication is successful but request is not valid and it is ok
+            } catch (IOException ex) {
+                response.setMessage(ex.getMessage());
+            }
+            if(statusCode == HttpStatus.OK && (responseJson == null || responseJson.get("authenticated") != null && "true".equals(responseJson.get("authenticated").asText()))) {
+                response.setMessage("Connection Success!");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            } else if(responseJson.get("authenticated") != null && "false".equals(responseJson.get("authenticated").asText())) {
+                response.setMessage(responseJson.toString());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            } else {
+                response.setMessage(statusCode.value()  +": " + statusCode.getReasonPhrase());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        }
+
+        return response;
+    }
+
     public AgentInfoListResponseDTO getAgentInfo(long pk) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
         AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(pk);
@@ -403,7 +468,7 @@ public class InterfaceService {
 
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
-                nextStartTime = dateUtils.getCurrentDBDate();
+                nextStartTime = dateUtils.getCurrentUTCDate();
             }
             
             if(isChangeStatus){
@@ -420,7 +485,7 @@ public class InterfaceService {
             interfaceDAO.updateAgentOptions(
                     agent.getInterfaceOptionsPk(),
                     agent.getInterfaceOptionsString(),
-                    dateUtils.getCurrentDBDate(),
+                    dateUtils.getCurrentUTCDate(),
                     userInfo.getLoginId()
             );
         }
@@ -483,7 +548,7 @@ public class InterfaceService {
             interfaceDAO.updateAgentOptions(
                     agentStatus.getAgentOptionsPk(),
                     request.getAgentOptions(),
-                    dateUtils.getCurrentDBDate(),
+                    dateUtils.getCurrentUTCDate(),
                     userInfo.getLoginId()
             );
             AgentInfoDTO agentInfoDTO = fillUpAgentInfoDTOForScheduleInfo(agentStatus.getAgentType(),
@@ -499,7 +564,7 @@ public class InterfaceService {
             interfaceDAO.updateAgentOptions(
                     agentStatus.getInterfaceOptionsPk(),
                     request.getInterfaceOptions(),
-                    dateUtils.getCurrentDBDate(),
+                    dateUtils.getCurrentUTCDate(),
                     userInfo.getLoginId()
             );
             //If Transaction Type (2) "Send Receiving DELIVER Transactions for Subinventory Locations" is selected, the force Business Unit parameter "Only Send Receiving..." to be checked
@@ -588,7 +653,7 @@ public class InterfaceService {
         if(agentsInfo != null && !agentsInfo.isEmpty()) {
             agentInfo = agentsInfo.get(0);
         }
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         if(emailMsg != null && agentInfo != null) {
             String commonMessage = "";
             if(emailMsg.getMessageText() != null) {
@@ -3076,8 +3141,190 @@ public class InterfaceService {
         return agentMaintenanceGridDataQueryDTO;
     }
 
-    public boolean interfaceExistsforBu(String mrpType, String businessUnit){
+    public boolean interfaceExistsforBu(String mrpType, String businessUnit) throws SQLException {
         List<InterfaceProfileToBuDTO> interfaceProfilesforBu = interfaceDAO.getInterfaceProfiles(businessUnit);
         return interfaceProfilesforBu.stream().filter(x -> mrpType.equals(x.getMrpType())).collect(Collectors.toList()).size() > 0;
     }
+
+
+    private List<String> getDfltColumnsToBeIgnored() {
+        List<String> ignoredColumns = new ArrayList<>();
+        ignoredColumns.add("BUSINESS_UNIT");
+        ignoredColumns.add("R_STATUS");
+        ignoredColumns.add("TRANS_TYPE");
+        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+        ignoredColumns.add("HOST_MRP_TYPE");
+        ignoredColumns.add("HOST_ORGANIZATION");
+        ignoredColumns.add("FROM_HOST");
+        ignoredColumns.add("WHO_MODIFIED");
+        ignoredColumns.add("MODIFIED_BY");
+        ignoredColumns.add("DATE_MODIFIED");
+        ignoredColumns.add("MODIFIED_DATE");
+        ignoredColumns.add("DATE_REVISED");
+        ignoredColumns.add("REVISED_BY");
+        ignoredColumns.add("ERROR_MSG");
+        ignoredColumns.add("ERROR_CODE");
+        ignoredColumns.add("SECURITY_GROUPS");
+
+        return ignoredColumns;
+}
+
+    private List<String> getDataBaseColumnList(Class className) {
+        List<String> columns = utilDAO.getColumnsForEntity(className);
+        List<String> ignoredColumns = getDfltColumnsToBeIgnored();
+
+        columns = columns.stream().map(columnName -> {
+            columnName = columnName.replace("[", "");
+            columnName = columnName.replace("]", "");
+            return columnName;
+        }).collect(Collectors.toList());
+
+        columns = columns.stream().filter(columnName -> {
+            if (ignoredColumns.contains(columnName)) {
+                return false;
+            } else {
+                return true;
+            }
+        }).collect(Collectors.toList());
+
+        return columns;
+    }
+
+    private ActiveDirectoryAndDatabaseFieldMap getActiveDirDbColMapObject(String columnName, String activeDirFieldName) {
+        ActiveDirectoryAndDatabaseFieldMap activeDirectoryAndDatabaseFieldMap = new ActiveDirectoryAndDatabaseFieldMap();
+        activeDirectoryAndDatabaseFieldMap.databaseField = columnName;
+        activeDirectoryAndDatabaseFieldMap.activeDirectoryField = activeDirFieldName;
+        return activeDirectoryAndDatabaseFieldMap;
+    }
+
+    private boolean alreadyImportedColumn(String columnName, List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMapList) {
+        if (activeDirectoryAndDatabaseFieldMapList == null || activeDirectoryAndDatabaseFieldMapList.size() == 0) {
+            return false;
+        }
+        return activeDirectoryAndDatabaseFieldMapList.stream()
+                .filter(activeDirectoryAndDatabaseFieldMap -> columnName.equals(activeDirectoryAndDatabaseFieldMap.databaseField))
+                .findAny()
+                .orElse(null) != null;
+    }
+
+    public ActiveDirectoryStgTableMapRespDTO getActiveDirMappingObjectForAgent(ActiveDirectoryStgTableMapReqDTO requestDto) {
+        ActiveDirectoryStgTableMapRespDTO response = new ActiveDirectoryStgTableMapRespDTO();
+        Class className = null;
+        if ("Personnel".equals(requestDto.getAgentName())) {
+            className = StgPersonnel.class;
+        }
+        List<String> columns = getDataBaseColumnList(className);
+        List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMaps = requestDto.getActiveDirectoryAndDatabaseFieldMapList() == null ?
+                new ArrayList<>() : requestDto.getActiveDirectoryAndDatabaseFieldMapList();
+        for (String column : columns) {
+            if (!alreadyImportedColumn(column, activeDirectoryAndDatabaseFieldMaps)) {
+                activeDirectoryAndDatabaseFieldMaps.add(this.getActiveDirDbColMapObject(column, null));
+            }
+        }
+        response.setActiveDirectoryAndDatabaseFieldMapList(activeDirectoryAndDatabaseFieldMaps);
+        return response;
+    }
+
+    public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration) throws Throwable {
+        return createActiveDirectoryContext(configuration, -1);
+    }
+
+    public LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration, int limitOfRecord) throws Throwable {
+        LdapTemplate ldapConnectionTemplate = null;
+
+        LdapContextSource ctxSrc = new LdapContextSource();
+        ctxSrc.setUrl(configuration.activeDirectoryHostUrl);
+        ctxSrc.setBase(configuration.activeDirectoryUserContext);
+        ctxSrc.setUserDn(configuration.activeDirectoryUserDn);
+        ctxSrc.setPassword(configuration.activeDirectoryUserPassword);
+        ctxSrc.setReferral("follow");
+        ctxSrc.afterPropertiesSet();
+
+        ldapConnectionTemplate = new LdapTemplate(ctxSrc);
+        if (limitOfRecord != -1) {
+            ldapConnectionTemplate.setDefaultCountLimit(limitOfRecord);
+        }
+        ldapConnectionTemplate.setIgnorePartialResultException(true);
+
+        return ldapConnectionTemplate;
+    }
+
+    public ActiveDirectoryStgTableMapRespDTO getActiveDirectoryAttributesList(ActiveDirectoryConfigurationObj configuration) throws Throwable {
+        ActiveDirectoryStgTableMapRespDTO response = new ActiveDirectoryStgTableMapRespDTO();
+        LdapTemplate activeDirContext = createActiveDirectoryContext(configuration);
+        response.setActiveDirectoryAttributesList(populateActiveDirectoryAttributeList(activeDirContext, configuration.activeDirectoryUserSchemaDn));
+        return response;
+    }
+
+    private List<String> getActiveDirDefaultAttributes() {
+        List<String> defaultActiveDirFields = new ArrayList<>();
+        defaultActiveDirFields.add("sAMAccountName");
+        defaultActiveDirFields.add("whenCreated");
+        defaultActiveDirFields.add("memberOf");
+        defaultActiveDirFields.add("name");
+        defaultActiveDirFields.add("sn");
+        defaultActiveDirFields.add("telephoneNumber");
+        defaultActiveDirFields.add("accountExpires");
+        defaultActiveDirFields.add("uSNChanged");
+        defaultActiveDirFields.add("cn");
+        defaultActiveDirFields.add("sAMAccountType");
+        defaultActiveDirFields.add("userPrincipalName");
+        defaultActiveDirFields.add("whenChanged");
+        defaultActiveDirFields.add("lastLogonTimestamp");
+        defaultActiveDirFields.add("department");
+        defaultActiveDirFields.add("countryCode");
+        // Already found in the User schema. But Hard coded it, so it will not be missed
+        defaultActiveDirFields.add("displayName");
+
+        return defaultActiveDirFields;
+    }
+
+    public List<String> populateActiveDirectoryAttributeList(LdapTemplate activeDirContext, String userSchemaBase) throws Exception {
+        List<String> activeDirectoryAttributes = getActiveDirDefaultAttributes();
+        List<Attributes> activeDirAttrListObject = activeDirContext.search(
+                query()
+                        .attributes("mustContain", "mayContain", "systemMayContain", "systemMustContain")
+                        .base(userSchemaBase)
+                        .where("objectclass").isPresent()
+                ,
+                (AttributesMapper<Attributes>) attrs -> attrs);
+
+        for (Attributes a : activeDirAttrListObject) {
+            NamingEnumeration<? extends Attribute> all = a.getAll();
+            while (all.hasMoreElements()) {
+                Attribute attr = all.next();
+                for (int iterator = 0; iterator < attr.size(); iterator++) {
+                    String attribute = attr.get(iterator).toString();
+                    if (!activeDirectoryAttributes.contains(attribute)) {
+                        activeDirectoryAttributes.add(attribute);
+                    }
+                }
+            }
+        }
+
+        Collections.sort(activeDirectoryAttributes);
+        return activeDirectoryAttributes;
+    }
+
+    public BaseDTO connectToActiveDirectory(ActiveDirectoryConfigurationObj configuration, LdapTemplate activeDirContext) throws Exception {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (activeDirContext == null) {
+                activeDirContext = createActiveDirectoryContext(configuration, 1);
+            }
+            activeDirContext.search(
+                    query()
+                            .base("cn=users")
+                            .attributes("cn")
+                            .where("objectclass").isPresent(),
+                    (AttributesMapper<Attributes>) attrs -> attrs);
+            response.setMessage("Connection Success!");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } catch (Throwable ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
 }

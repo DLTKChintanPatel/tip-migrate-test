@@ -1,4 +1,4 @@
-// LINT_TAG 255FE8744BB49AF7A848051B9F0DCF460A7AEA96B3EA1014CD00DCDD465E3222
+// LINT_TAG EA24FE18B76EE75ED80BB108825FF6674391F34C7EE4236D8932FF9F6479C43C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.domain.GClassCodeExt;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GClassCodeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, List<String> classCodes, List<String> businessUnitList) {
-        Set<String> newClassCodes = classCodes.stream().filter(item -> !exportTracker.getClassCodeSet().contains(item)).collect(Collectors.toSet());
+        Set<String> newClassCodes = classCodes.stream().filter(item -> !exportTracker.getClassCodeSet().contains(item) && !StringHelper.isNullorEmpty(item)).collect(Collectors.toSet());
         if (!newClassCodes.isEmpty()) {
             try {
                 List<GClassCode> gClassCodeList = gClassCodeDAO.getClassCodeList(new ArrayList<>(newClassCodes), businessUnitList);
@@ -51,10 +52,10 @@ public class GClassCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gClassCode.getClassification());
                 }
                 for (String classCode : newClassCodes) {
-                    exportTracker.logExportFailure(recordType, classCode, null);
+                    exportTracker.logNotFound(recordType, classCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newClassCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newClassCodes, ex);
                 throw ex;
             }
         }
@@ -63,25 +64,29 @@ public class GClassCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getClassCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GClassCode> existingClassCode = getExistingClassCodeMap(resultantMigrationDTO.getClassCodeList(), businessUnitList);
-            for (GClassCode classCode : resultantMigrationDTO.getClassCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingClassCode.get(classCode.getClassification()) != null, importTracker);
-                RecordAndStatus<GClassCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getClassCodeMap(), classCode.getClassification(), classCode);
-                if (!isNull(operationType)) {
-                    try {
-                        importClassCode(classCode, currentDate, operationType, existingClassCode);
-                        importTracker.logSaveSuccessful(recordType, classCode.getClassification(), operationType);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GClassCode> existingClassCode = getExistingClassCodeMap(resultantMigrationDTO.getClassCodeList(), businessUnitList);
+                for (GClassCode classCode : resultantMigrationDTO.getClassCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingClassCode.get(classCode.getClassification()) != null, importTracker);
+                    RecordAndStatus<GClassCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getClassCodeMap(), classCode.getClassification(), classCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            importClassCode(classCode, currentDate, operationType, existingClassCode);
+                            importTracker.logSaveSuccessful(recordType, classCode.getClassification(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, classCode.getClassification(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, classCode.getClassification());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, classCode.getClassification(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, classCode.getClassification());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

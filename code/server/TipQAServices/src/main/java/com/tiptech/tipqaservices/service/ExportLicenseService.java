@@ -562,7 +562,7 @@ public class ExportLicenseService {
     
     public ExportLicenseUpdateResponseDTO updateExportLicense(ExportLicenseUpdateRequestDTO request ) throws SQLException {
         ExportLicenseUpdateResponseDTO response = new ExportLicenseUpdateResponseDTO();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getExportLicenseRecord().getBusinessUnit());
 
         AcExportLicense exportLicense = null;

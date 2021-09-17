@@ -1,7 +1,8 @@
-// LINT_TAG F65EA9720649021AF4A112F20FAE7233BE3892AE5FF0D520F66E63806B0C3C6F
+// LINT_TAG 5E49E3484106D5D2C6BD2DC374BFE81DD82A04ADAFCFF80CFEC0DD12D4B9C469
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
@@ -9,6 +10,8 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.ArrayList;
+
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -37,6 +40,14 @@ public class StgPersonnelDAO extends BaseDAO{
 
     @Autowired
     private DateUtils dateUtils;
+
+    public String generateLoginId(String businessUnit, int maxLengthOfField) {
+        ZNextId zNextIdForPersonnelLogIn = null;
+        zNextIdForPersonnelLogIn = getNext("STG_PERSONNEL", businessUnit, "LOGIN_ID");
+        String loginId = String.valueOf(zNextIdForPersonnelLogIn.getNextId());
+        loginId = "p" + StringUtils.repeat("0", maxLengthOfField-loginId.length()) + loginId;
+        return loginId;
+    }
 
     public Boolean saveOrUpdatePersonnel(StgPersonnel personnel, Boolean isNewRecord, long logId,
                                          AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
@@ -74,7 +85,7 @@ public class StgPersonnelDAO extends BaseDAO{
     }
 
     private void validateStgPersonnel(StgPersonnel stgPersonnel, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgPersonnel, logId, agentInfo, currentTime, logs, getPropertiesToSkip(), null);
         stgPersonnel.validateAllStringColumns(validationDto);
     }

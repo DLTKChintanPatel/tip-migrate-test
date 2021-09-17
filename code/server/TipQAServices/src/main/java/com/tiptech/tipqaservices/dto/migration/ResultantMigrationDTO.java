@@ -1,4 +1,4 @@
-// LINT_TAG B383847CB9A7412804FE2A256D0789021386135B63A7CCFB4ABF68A2CB99EB7E
+// LINT_TAG 50C0FE8B6ECDFA979E28AD46797463FA0621995001323852534CF87A9977A96A
 package com.tiptech.tipqaservices.dto.migration;
 
 import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
@@ -50,7 +50,10 @@ import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
+import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
+import com.tiptech.tipqaservices.dto.IpSetupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 
 import java.util.ArrayList;
@@ -122,6 +125,12 @@ public class ResultantMigrationDTO {
     private GSetupDTO acParameters;
     private TmSetup tmParameters;
     private SaveImSetupRequestDTO tcmParameters;
+    private List<FmeTypeMigrationDTO> fmeTypeList = new ArrayList<>();
+    private RiParameterMigrationDTO riParameters;
+    private List<SrCategoryMigrationDTO> srCategoryList = new ArrayList<>();
+    private IpSetupUpdateRequestDTO ipParameters;
+    private SnSetupDTO snSetup;
+    private SpcSetupDTO spcParameters;
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -641,5 +650,53 @@ public class ResultantMigrationDTO {
 
     public void setTcmParameters(SaveImSetupRequestDTO tcmParameters) {
         this.tcmParameters = tcmParameters;
+    }
+    
+    public List<FmeTypeMigrationDTO> getFmeTypeList() {
+        return fmeTypeList;
+    }
+
+    public void setFmeTypeList(List<FmeTypeMigrationDTO> fmeTypeList) {
+        this.fmeTypeList = fmeTypeList;
+    }
+
+    public RiParameterMigrationDTO getRiParameters() {
+        return riParameters;
+    }
+
+    public void setRiParameters(RiParameterMigrationDTO riParameters) {
+        this.riParameters = riParameters;
+    }
+    
+    public List<SrCategoryMigrationDTO> getSrCategoryList() {
+        return srCategoryList;
+    }
+
+    public void setSrCategoryList(List<SrCategoryMigrationDTO> srCategoryList) {
+        this.srCategoryList = srCategoryList;
+    }
+
+    public IpSetupUpdateRequestDTO getIpParameters() {
+        return ipParameters;
+    }
+
+    public void setIpParameters(IpSetupUpdateRequestDTO ipParameters) {
+        this.ipParameters = ipParameters;
+    }
+
+    public SnSetupDTO getSnSetup() {
+        return snSetup;
+    }
+
+    public void setSnSetup(SnSetupDTO snSetup) {
+        this.snSetup = snSetup;
+    }
+
+    public SpcSetupDTO getSpcParameters() {
+        return spcParameters;
+    }
+
+    public void setSpcParameters(SpcSetupDTO spcParameters) {
+        this.spcParameters = spcParameters;
     }
 }

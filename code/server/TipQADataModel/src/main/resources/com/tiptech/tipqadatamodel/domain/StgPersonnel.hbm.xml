@@ -201,6 +201,21 @@
                 <comment>Receive FME E-mail: When set (T)rue, allows the user to receive email from FME.</comment>
             </column>
         </property>
+        <property name="receiveRskEmail" type="string">
+            <column length="1" name="RECEIVE_RSK_EMAIL" default="'F'">
+                <comment>Receive FME E-mail: When set (T)rue, allows the user to receive email from RSK.</comment>
+            </column>
+        </property>
+	<property name="securityGroupsClob" type="clob">
+            <column name="SECURITY_GROUPS">
+                <comment>Security Groups Properties: The name of Security gruops coming from active directory will be added seperated by comma. </comment>
+            </column>
+        </property>
+        <property name="approvalGroup" type="string">
+            <column length="64" name="APPROVAL_GROUP">
+                <comment>Approval Group: Approval Group name for a particular login id.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

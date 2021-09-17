@@ -1,7 +1,12 @@
-// LINT_TAG 61BA4C2C5EF2211EB146DAAE2C65679A53D122714B70CCF5E6F0943E895B4369
+// LINT_TAG 8F2468F44B9DC08722431FEE6F12C1746C9D4C2E0C58BF401ABFD2B042230718
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -23,6 +28,8 @@ public class GInspSkillLevel  extends DomainBase {
      private String frequencyType;
      private Long frequency;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private Long skillLevelMtsn;
      private long attachmentGrp;

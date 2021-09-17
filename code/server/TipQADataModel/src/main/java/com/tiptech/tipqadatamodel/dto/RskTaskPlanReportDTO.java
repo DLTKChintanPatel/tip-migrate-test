@@ -1,4 +1,4 @@
-// LINT_TAG 33D2B7E5B7BCFA146A8A63BD2B5E345F68842578B69CA58D572521AC9A7FDEC1
+// LINT_TAG 51320D65D390C618653105AF5D08889B286226E988F77DC425E889B253D79C47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,136 +7,35 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
-import java.math.BigDecimal;
-import java.util.Date;
-import java.util.List;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 
 
-public class RskTaskPlanReportDTO {
-    private String taskCode;
-    private String taskDesc;
-    private String taskStatus;
-    private Date scheduledStartDate;
-    private Date dateActionDue;
-    private Date dateExtended;
-    private Date dateCompleted;
-    private String assignTo;
-    private BigDecimal percentComplete;
-    private String resultsText;
-    private String taskPlanText;    //instruction text
-    private String isHeader;
-    private List<String> resultsAttachmentsNames;
-    private List<String> instructionAttachmentsNames;
+public class RskTaskPlanReportDTO extends RskTaskPlan {
+    private String caStatus;
+    private String riskRatioColor;
+    private String reEvalRiskRatioColor;
 
-    public String getTaskCode() {
-        return taskCode;
+    public String getCaStatus() {
+        return caStatus;
     }
 
-    public void setTaskCode(String taskCode) {
-        this.taskCode = taskCode;
+    public void setCaStatus(String caStatus) {
+        this.caStatus = caStatus;
     }
 
-    public String getTaskDesc() {
-        return taskDesc;
+    public String getRiskRatioColor() {
+        return riskRatioColor;
     }
 
-    public void setTaskDesc(String taskDesc) {
-        this.taskDesc = taskDesc;
+    public void setRiskRatioColor(String riskRatioColor) {
+        this.riskRatioColor = riskRatioColor;
     }
 
-    public String getTaskStatus() {
-        return taskStatus;
+    public String getReEvalRiskRatioColor() {
+        return reEvalRiskRatioColor;
     }
 
-    public void setTaskStatus(String taskStatus) {
-        this.taskStatus = taskStatus;
-    }
-
-    public Date getScheduledStartDate() {
-        return scheduledStartDate;
-    }
-
-    public void setScheduledStartDate(Date scheduledStartDate) {
-        this.scheduledStartDate = scheduledStartDate;
-    }
-
-    public Date getDateActionDue() {
-        return dateActionDue;
-    }
-
-    public void setDateActionDue(Date dateActionDue) {
-        this.dateActionDue = dateActionDue;
-    }
-
-    public Date getDateExtended() {
-        return dateExtended;
-    }
-
-    public void setDateExtended(Date dateExtended) {
-        this.dateExtended = dateExtended;
-    }
-
-    public Date getDateCompleted() {
-        return dateCompleted;
-    }
-
-    public void setDateCompleted(Date dateCompleted) {
-        this.dateCompleted = dateCompleted;
-    }
-
-    public String getAssignTo() {
-        return assignTo;
-    }
-
-    public void setAssignTo(String assignTo) {
-        this.assignTo = assignTo;
-    }
-
-    public BigDecimal getPercentComplete() {
-        return percentComplete;
-    }
-
-    public void setPercentComplete(BigDecimal percentComplete) {
-        this.percentComplete = percentComplete;
-    }
-
-    public String getResultsText() {
-        return resultsText;
-    }
-
-    public void setResultsText(String resultsText) {
-        this.resultsText = resultsText;
-    }
-
-    public String getTaskPlanText() {
-        return taskPlanText;
-    }
-
-    public void setTaskPlanText(String taskPlanText) {
-        this.taskPlanText = taskPlanText;
-    }
-
-    public String getIsHeader() {
-        return isHeader;
-    }
-
-    public void setIsHeader(String isHeader) {
-        this.isHeader = isHeader;
-    }
-
-    public List<String> getResultsAttachmentsNames() {
-        return resultsAttachmentsNames;
-    }
-
-    public void setResultsAttachmentsNames(List<String> resultsAttachmentsNames) {
-        this.resultsAttachmentsNames = resultsAttachmentsNames;
-    }
-
-    public List<String> getInstructionAttachmentsNames() {
-        return instructionAttachmentsNames;
-    }
-
-    public void setInstructionAttachmentsNames(List<String> instructionAttachmentsNames) {
-        this.instructionAttachmentsNames = instructionAttachmentsNames;
+    public void setReEvalRiskRatioColor(String reEvalRiskRatioColor) {
+        this.reEvalRiskRatioColor = reEvalRiskRatioColor;
     }
 }

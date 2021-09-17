@@ -1,9 +1,10 @@
-// LINT_TAG 9F7A2D16A124728ACF9CE19D5D1C0FD158EA9D7CB9202A1154970FFECDD4CF9C
+// LINT_TAG 7D7F6E780DA4996A0EEF0021D7949F9265169D48EBA0DE1EA52406127B1FFBDB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FmeProcessReportDAO;
 import com.tiptech.tipqadatamodel.domain.FmeProcessReport;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class FmeProcessReportMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> types, List<String> businessUnitList) {
-        Set<String> newTypes = types.stream().filter(x -> !exportTracker.getFmeProcessReportSet().contains(x)).collect(Collectors.toSet());
+        Set<String> newTypes = types.stream().filter(x -> !exportTracker.getFmeProcessReportSet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newTypes.isEmpty()) {
             try {
                 List<FmeProcessReport> fmeProcessReportList = fmeProcessReportDAO.getFmeProcessReportList(new ArrayList<>(newTypes), businessUnitList);
@@ -51,10 +52,10 @@ public class FmeProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, fmeProcessReport.getFmeRptType());
                 }
                 for (String reportType : newTypes) {
-                    exportTracker.logExportFailure(recordType, reportType, null);
+                    exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newTypes, ex);
                 throw ex;
             }
         }
@@ -70,25 +71,29 @@ public class FmeProcessReportMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getFmeProcessReportList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, FmeProcessReport> existingReportMap = getExistingFMEProcessReportMap(resultantMigrationDTO.getFmeProcessReportList(), businessUnitList);
+            try {
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, FmeProcessReport> existingReportMap = getExistingFMEProcessReportMap(resultantMigrationDTO.getFmeProcessReportList(), businessUnitList);
 
-            for (FmeProcessReport fmeProcessReport : resultantMigrationDTO.getFmeProcessReportList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(fmeProcessReport.getFmeRptType()) != null, importTracker);
-                RecordAndStatus<FmeProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getFmeProcessReportMap(), fmeProcessReport.getFmeRptType(), fmeProcessReport);
-                if (!isNull(operationType)) {
-                    try {
-                        importFmeProcesReport(fmeProcessReport, operationType, existingReportMap);
-                        importTracker.logSaveSuccessful(recordType, fmeProcessReport.getFmeRptType(), operationType);
+                for (FmeProcessReport fmeProcessReport : resultantMigrationDTO.getFmeProcessReportList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(fmeProcessReport.getFmeRptType()) != null, importTracker);
+                    RecordAndStatus<FmeProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getFmeProcessReportMap(), fmeProcessReport.getFmeRptType(), fmeProcessReport);
+                    if (!isNull(operationType)) {
+                        try {
+                            importFmeProcesReport(fmeProcessReport, operationType, existingReportMap);
+                            importTracker.logSaveSuccessful(recordType, fmeProcessReport.getFmeRptType(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, fmeProcessReport.getFmeRptType(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, fmeProcessReport.getFmeRptType());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, fmeProcessReport.getFmeRptType(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, fmeProcessReport.getFmeRptType());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -104,7 +109,7 @@ public class FmeProcessReportMigrationService extends BaseMigrationService {
     }
 
     private void importFmeProcesReport(FmeProcessReport fmeProcessReport, ImportTracker.OPERATION_TYPE operationType,
-                                      Map<String, FmeProcessReport> existingReportMap) throws IOException {
+                                       Map<String, FmeProcessReport> existingReportMap) throws IOException {
 
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             FmeProcessReport previousRecord = existingReportMap.get(fmeProcessReport.getFmeRptType());

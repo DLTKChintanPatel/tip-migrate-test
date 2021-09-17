@@ -1,10 +1,11 @@
-// LINT_TAG 746963666D23E2B7D0A34680F19D26C2FA5EE1DF28E0C691FF2B98F74F75092E
+// LINT_TAG C840CF8C86F0FC4C8DDF76BEA7DE2C681E290E2D82ABE1EFFD901F32D138DD37
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -52,7 +53,7 @@ public class NcTaskCodeMigrationService extends BaseMigrationService {
     GInspSkillLevelMigrationService gInspSkillLevelMigrationService;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> taskCodes, List<String> businessUnitList) throws SQLException {
-        Set<String> newTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getNcTaskCodeSet().contains(taskCode)).collect(Collectors.toSet());
+        Set<String> newTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getNcTaskCodeSet().contains(taskCode) && !StringHelper.isNullorEmpty(taskCode)).collect(Collectors.toSet());
         if (!newTaskCodes.isEmpty()) {
             try {
                 Set<String> skillLevels = new HashSet<>();
@@ -68,10 +69,10 @@ public class NcTaskCodeMigrationService extends BaseMigrationService {
                 }
                 gInspSkillLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, skillLevels, businessUnitList);
                 for (String taskCode : newTaskCodes) {
-                    exportTracker.logExportFailure(recordType, taskCode, null);
+                    exportTracker.logNotFound(recordType, taskCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTaskCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newTaskCodes, ex);
                 throw ex;
             }
         }
@@ -80,27 +81,31 @@ public class NcTaskCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getNcTaskCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, NcTaskCode> existingTaskCodeMap = getExistingNcTaskCodeMap(resultantMigrationDTO.getNcTaskCodeList(), businessUnitList);
-            gInspSkillLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, NcTaskCode> existingTaskCodeMap = getExistingNcTaskCodeMap(resultantMigrationDTO.getNcTaskCodeList(), businessUnitList);
+                gInspSkillLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);
 
-            for (NcTaskCode ncTaskCode : resultantMigrationDTO.getNcTaskCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskCodeMap.get(ncTaskCode.getTaskCode()) != null, importTracker);
-                RecordAndStatus<NcTaskCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getNcTaskCodeMap(), ncTaskCode.getTaskCode(), ncTaskCode);
-                if (!isNull(operationType)) {
-                    try {
-                        importNcTaskCode(ncTaskCode, currentDate, importTracker, operationType, existingTaskCodeMap);
-                        importTracker.logSaveSuccessful(recordType, ncTaskCode.getTaskCode(), operationType);
+                for (NcTaskCode ncTaskCode : resultantMigrationDTO.getNcTaskCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskCodeMap.get(ncTaskCode.getTaskCode()) != null, importTracker);
+                    RecordAndStatus<NcTaskCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getNcTaskCodeMap(), ncTaskCode.getTaskCode(), ncTaskCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            importNcTaskCode(ncTaskCode, currentDate, importTracker, operationType, existingTaskCodeMap);
+                            importTracker.logSaveSuccessful(recordType, ncTaskCode.getTaskCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, ncTaskCode.getTaskCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, ncTaskCode.getTaskCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, ncTaskCode.getTaskCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, ncTaskCode.getTaskCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

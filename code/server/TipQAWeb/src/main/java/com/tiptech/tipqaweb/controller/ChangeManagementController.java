@@ -1,0 +1,152 @@
+// LINT_TAG C59D5B1F0D1A4FFA1D304D3694C9FAEC64E33939D0E115FEFC292FF7CA519BF
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
+import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
+import com.tiptech.tipqaservices.service.ChangeManagementService;
+import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.ServletContext;
+
+@RestController(value = "ChangeManagementController")
+public class ChangeManagementController {
+
+    final static Logger logger = LogManager.getLogger(ChangeManagementController.class);
+
+    @Autowired
+    private ChangeManagementService changeManagementService;
+
+    @Autowired
+    ServletContext context;
+
+
+    @LoggableList
+    @RequestMapping(value = "/cm/queryCmList", method = RequestMethod.PUT)
+    public CmListResponseDTO queryCmList(@RequestBody QueryRequestDTO req) {
+        CmListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.queryCmList(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new CmListResponseDTO();
+            String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmActionHistoryList", method = RequestMethod.PUT)
+    public CmActionHistoryListResponseDTO getCmActionHistoryList(@RequestBody CmActionHistoryListRequestDTO request) {
+        CmActionHistoryListResponseDTO response = new CmActionHistoryListResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getCmActionHistoryList(request);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/createOrUpdate", method = RequestMethod.PUT)
+    public CmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody CmCreateOrUpdateRequestDTO req) {
+        CmCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.createOrUpdate(req);
+            }
+        } catch (Exception e) {
+            response = new CmCreateOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmData", method = RequestMethod.PUT)
+    public ChangeManagementResponseDTO getCmData(@RequestBody ChangeManagementRequestDTO request) {
+        ChangeManagementResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getChangeManagementData(request);
+            }
+        } catch (Exception e) {
+            response = new ChangeManagementResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmAuxiliaryData", method = RequestMethod.PUT)
+    public CmAuxiliaryDataResponseDTO getCmAuxiliaryData(@RequestBody BaseRequestDTO request) {
+        CmAuxiliaryDataResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getCmAuxiliaryData(request);
+            }
+        } catch (Exception e) {
+            response = new CmAuxiliaryDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/delete", method = RequestMethod.PUT)
+    public BaseDTO deleteApq(@RequestBody CmDeleteRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (req != null && req.validate()) {
+                changeManagementService.deleteCm(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmTaskPlanList", method = RequestMethod.PUT)
+    public CmTaskPlanListResponseDTO getCmTaskPlanList(@RequestBody CmTaskPlanListRequestDTO req) {
+        CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmTaskPlanList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+ }

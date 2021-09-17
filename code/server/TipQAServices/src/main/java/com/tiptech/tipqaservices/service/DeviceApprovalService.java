@@ -170,7 +170,7 @@ public class DeviceApprovalService {
             newSnUpperLevel.setDeviceApproved(approvalStatus);
             newSnUpperLevel.setUlRev(newULRev);
             newSnUpperLevel.setWhoModified(aRequest.getLoginId());
-            newSnUpperLevel.setDateModified(dateUtils.getCurrentDBDate());
+            newSnUpperLevel.setDateModified(dateUtils.getCurrentUTCDate());
             newSnUpperLevel.setSnUpperLevelPk(0);
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
 

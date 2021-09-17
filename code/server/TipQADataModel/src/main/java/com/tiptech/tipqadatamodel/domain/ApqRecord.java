@@ -1,11 +1,13 @@
-// LINT_TAG BB024207B01E486A6CB618ED60AE59645DAEE563F3941A59841F5593E2C8E65D
+// LINT_TAG 8C607026EC6F6E4232BC74286B2A56E3A41A85AC0F485AE02D04EB84013383CC
 
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -26,8 +28,8 @@ public class ApqRecord extends DomainBase {
     private String apqSupPn;
     private String apqSupplier;
     private String siteCode;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date apqDateCreat;
     private String mfgPartNumber;
     private String apqPn;
@@ -49,17 +51,17 @@ public class ApqRecord extends DomainBase {
     private String apqBuyer;
     private String apqInspector;
     private String whoModified;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String customerNumber;
     private String salesOrderNumber;
     private String salesOrderLineNumber;
-  @JsonSerialize(using= JsonDateDetailedSerializer.class)
-  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+  @JsonSerialize(using= JsonDateSerializer.class)
+  @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date dueDate;
-  @JsonSerialize(using= JsonDateDetailedSerializer.class)
-  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+  @JsonSerialize(using= JsonDateSerializer.class)
+  @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date apqExtension;
     private String scheduleStatus;
     private String category;
@@ -75,8 +77,8 @@ public class ApqRecord extends DomainBase {
     private String riskCompletedBy;
     private String isRiskTextRevised;
     private String isRiskAttachmentRevised;
-  @JsonSerialize(using= JsonDateDetailedSerializer.class)
-  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRiskCompleted;
     private String taskPlanComplete;
     private Long approvalMtsn;
@@ -88,20 +90,20 @@ public class ApqRecord extends DomainBase {
     private long closureAttachmentGrp;
     private String isClosureTextRevised;
     private String isClosureAttachmentRevised;
-  @JsonSerialize(using= JsonDateDetailedSerializer.class)
-  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date processDateWp;
-  @JsonSerialize(using= JsonDateDetailedSerializer.class)
-  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date processDateAppr;
-  @JsonSerialize(using= JsonDateDetailedSerializer.class)
-  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date processDateWcl;
-  @JsonSerialize(using= JsonDateDetailedSerializer.class)
-  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date processDateCls;
-  @JsonSerialize(using= JsonDateDetailedSerializer.class)
-  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private String businessUnit;

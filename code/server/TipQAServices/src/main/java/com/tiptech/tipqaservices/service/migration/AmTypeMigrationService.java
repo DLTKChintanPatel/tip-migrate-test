@@ -1,4 +1,4 @@
-// LINT_TAG 8D63F00132D43FAA24DC8202662CE2CE1C4108E0A76631AE1DED8041CE000489
+// LINT_TAG 255B42A994529B079EB9205E1C0DCB90425E3749D63796F706581E2D63F2359A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
@@ -111,10 +111,10 @@ public class AmTypeMigrationService extends BaseMigrationService {
                     newAmTypes.remove(amType.getAuditTypeCode());
                 }
                 for (String type : newAmTypes) {
-                    exportTracker.logExportFailure(recordType, type, null);
+                    exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newAmTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newAmTypes, ex);
                 throw ex;
             }
         }
@@ -131,7 +131,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
     }
 
     private void mapNotifcationTempltAndExport(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                            List<AmType> amTypes, List<String> businessUnitList) {
+                                               List<AmType> amTypes, List<String> businessUnitList) {
         Set<String> notificationTemplts = new HashSet<>();
         for (AmType amType : amTypes) {
             notificationTemplts.add(amType.getAmTypeExt().getNotiTempltAssigned());
@@ -154,20 +154,19 @@ public class AmTypeMigrationService extends BaseMigrationService {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getAmTypeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<AmTypeMigrationDTO> typeList = resultantMigrationDTO.getAmTypeList();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            List<String> types = typeList.stream().map(AmTypeMigrationDTO::getAmType).map(AmType::getAuditTypeCode).collect(Collectors.toList());
-            Map<String, AmType> existingAmTypeMap = ListUtils.listToMap(auditDAO.getAmTypeList(types, businessUnitList, "A"), AmType::getAuditTypeCode);
-            Map<String, RecordIdentityInfo> histInfoMap = auditDAO.getAmTypeHistIdentityInfo(types, businessUnitList);
-            importChildEntityRecords(importTracker, resultantMigrationDTO);
-
             try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<AmTypeMigrationDTO> typeList = resultantMigrationDTO.getAmTypeList();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                List<String> types = typeList.stream().map(AmTypeMigrationDTO::getAmType).map(AmType::getAuditTypeCode).collect(Collectors.toList());
+                Map<String, AmType> existingAmTypeMap = ListUtils.listToMap(auditDAO.getAmTypeList(types, businessUnitList, "A"), AmType::getAuditTypeCode);
+                Map<String, RecordIdentityInfo> histInfoMap = auditDAO.getAmTypeHistIdentityInfo(types, businessUnitList);
+                importChildEntityRecords(importTracker, resultantMigrationDTO);
                 for (AmTypeMigrationDTO amTypeMigrationDTO : typeList) {
                     importSingleType(importTracker, resultantMigrationDTO, amTypeMigrationDTO, currentDate, existingAmTypeMap, histInfoMap);
                 }
             } catch (Exception ex) {
-                importTracker.getMigrationLoggerService().error("Error occurred while processing AM types", ex);
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -178,7 +177,7 @@ public class AmTypeMigrationService extends BaseMigrationService {
             supplierStatusMigrationService.importBatch(importTracker, migrationDTO);
             notificationTemplateMigrationService.importAllNotificationTemplates(migrationDTO, importTracker, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 
@@ -196,8 +195,10 @@ public class AmTypeMigrationService extends BaseMigrationService {
 
         if (!isNull(operationType)) {
             try {
+                importTracker.logProcessing(recordType, getKey(amTypeMigrationDTO));
                 importAmTypeRecord(importTracker, amTypeMigrationDTO, currentDate, existingAmType, histInfo, operationType);
                 importAmTypeToCaTypeRelations(importTracker, amTypeMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getKey(amTypeMigrationDTO));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         amTypeMigrationDTO.getAmType().getAuditTypeCode(),
@@ -215,7 +216,6 @@ public class AmTypeMigrationService extends BaseMigrationService {
             } catch (Exception ex) {
                 importTracker.logException(recordType, amTypeMigrationDTO.getAmType().getAuditTypeCode(), ex);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                ex.printStackTrace();
             }
         } else {
             importTracker.logDuplicate(recordType, amTypeMigrationDTO.getAmType().getAuditTypeCode());
@@ -270,14 +270,31 @@ public class AmTypeMigrationService extends BaseMigrationService {
                 NotificationTemplateMigrationService.getKey(template, "AM"), template);
     }
 
+    private String getRecordDetails(AmTypeCaTypeRel rel) {
+        return "CA Type: " + rel.getCaType();
+    }
+
     private void importAmTypeToCaTypeRelations(ImportTracker importTracker, AmTypeMigrationDTO amTypeMigrationDTO) {
         AmType amType = amTypeMigrationDTO.getAmType();
-        auditDAO.deleteAmTypeCaTypeRels(amType.getAuditTypeCode(), importTracker.getConfiguration().getBusinessUnitList());
+        String relationLabel = "AM type to CA type Relation";
+        try {
+            auditDAO.deleteAmTypeCaTypeRels(amType.getAuditTypeCode(), importTracker.getConfiguration().getBusinessUnitList());
+            importTracker.logSaveSuccessful(makeExistingRelationLabel(relationLabel), null, ImportTracker.OPERATION_TYPE.DELETE, true);
+        } catch (Exception ex) {
+            importTracker.logException(makeExistingRelationLabel(relationLabel), null, ImportTracker.OPERATION_TYPE.DELETE, ex);
+        }
         for (AmTypeCaTypeRel rel : amTypeMigrationDTO.getAmTypeCaTypeRelList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTypeMap(), rel.getCaType())) {
-                rel.setAmTypeCaTypeRelPk(0);
-                rel.setBusinessUnit(amType.getBusinessUnit());
-                auditDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTypeMap(), rel.getCaType())) {
+                    rel.setAmTypeCaTypeRelPk(0);
+                    rel.setBusinessUnit(amType.getBusinessUnit());
+                    auditDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(relationLabel, getRecordDetails(rel), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(relationLabel, getRecordDetails(rel), "CA type");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(relationLabel, getRecordDetails(rel), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }

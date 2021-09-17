@@ -1,4 +1,4 @@
-// LINT_TAG E8AE1F84E5FECAE739EF2FE63E6E00D3D15742B9FA52FB16D2292017C5356499
+// LINT_TAG 51E0E6C457599D350B10D2AD4B1291A0293D4874579739F2BCF152A38E4971D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -26,8 +28,8 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String workOrderStatus;
     private String priority;
     private String snPattern;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date adddate;
     @JsonSerialize( using = JsonDateSerializer.class )
     @JsonDeserialize( using = JsonDateDeserializer.class )
@@ -62,8 +64,8 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long woRoutingTemplateRev;
     private long routeRev;
     private String whoModifiedRouting;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateModifiedRouting;
     private String routingFromHost;
     private String mrpRouteRev;

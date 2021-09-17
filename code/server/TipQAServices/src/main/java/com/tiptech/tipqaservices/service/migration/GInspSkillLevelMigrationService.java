@@ -1,4 +1,4 @@
-// LINT_TAG B8A3618A96F0A83BD678DD1CD79C4E5E96BA11C83A5E9388082689A5D65E11A7
+// LINT_TAG 5633FA836D52949E1C907F742ABF0D455DE403645E09FAD482BB2371A46C1282
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -37,6 +38,9 @@ import static java.util.Objects.isNull;
 @Service(value = "GInspSkillLevelMigrationService")
 public class GInspSkillLevelMigrationService extends BaseMigrationService {
     final String recordType = "Skill Level";
+    final String courseTemplateRelation = "Skill Level to CourseTemplate Relation";
+    final String preReqSkillRelation = "Skill Level to PreReqSkill Relation";
+    final String skillToProcRelation = "Skill Level to Procedures Relation";
     final String ImportExportKeyForList = "skillLevelList";
 
     @Autowired
@@ -68,7 +72,7 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
     }
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> skillLevels, List<String> businessUnitList) throws SQLException {
-        Set<String> newSkillLevels = skillLevels.stream().filter(x -> !exportTracker.getSkillLevelSet().contains(x) && !isNull(x)).collect(Collectors.toSet());
+        Set<String> newSkillLevels = skillLevels.stream().filter(x -> !exportTracker.getSkillLevelSet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newSkillLevels.isEmpty()) {
             try {
                 exportTracker.getSkillLevelSet().addAll(newSkillLevels);
@@ -101,10 +105,10 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
                 tmTrainingTypeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, trainingTypes, businessUnitList);
 
                 for (String skillLevel : newSkillLevels) {
-                    exportTracker.logExportFailure(recordType, skillLevel, null);
+                    exportTracker.logNotFound(recordType, skillLevel);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newSkillLevels), ex);
+                exportTracker.logExportFailureInBatch(recordType, newSkillLevels, ex);
                 throw ex;
             }
         }
@@ -154,34 +158,40 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getSkillLevelList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GInspSkillLevel> existingSkillLevelMap = getExistingSkillLevelMap(resultantMigrationDTO.getSkillLevelList(), businessUnitList);
-            gInspSkillClassMigrationService.importBatch(importTracker, resultantMigrationDTO);
-            tmTrainingTypeMigrationService.importBatch(importTracker, resultantMigrationDTO);
-
-            for (SkillLevelMigrationDTO skillLevel : resultantMigrationDTO.getSkillLevelList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSkillLevelMap.get(skillLevel.getgInspSkillLevel().getSkillLevel()) != null, importTracker);
-                RecordAndStatus<SkillLevelMigrationDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getSkillLevelMap(), getKey(skillLevel), skillLevel);
-                if (!isNull(operationType)) {
-                    try {
-                        importSkillLevel(skillLevel, currentDate, operationType, importTracker, existingSkillLevelMap);
-                        importTracker.logSaveSuccessful(recordType, getKey(skillLevel), operationType);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GInspSkillLevel> existingSkillLevelMap = getExistingSkillLevelMap(resultantMigrationDTO.getSkillLevelList(), businessUnitList);
+                gInspSkillClassMigrationService.importBatch(importTracker, resultantMigrationDTO);
+                tmTrainingTypeMigrationService.importBatch(importTracker, resultantMigrationDTO);
+                List<SkillLevelMigrationDTO> savedSkillLevels = new ArrayList<>();
+                for (SkillLevelMigrationDTO skillLevel : resultantMigrationDTO.getSkillLevelList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSkillLevelMap.get(skillLevel.getgInspSkillLevel().getSkillLevel()) != null, importTracker);
+                    RecordAndStatus<SkillLevelMigrationDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getSkillLevelMap(), getKey(skillLevel), skillLevel);
+                    if (!isNull(operationType)) {
+                        try {
+                            importSkillLevel(skillLevel, currentDate, operationType, importTracker, existingSkillLevelMap);
+                            importTracker.logSaveSuccessful(recordType, getKey(skillLevel), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                            savedSkillLevels.add(skillLevel);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, getKey(skillLevel), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, getKey(skillLevel));
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, getKey(skillLevel), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, getKey(skillLevel));
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
-            }
-            // Insert Relation data
-            for (SkillLevelMigrationDTO skillLevel : resultantMigrationDTO.getSkillLevelList()) {
-                importCourseTemplateRel(skillLevel, importTracker, resultantMigrationDTO);
-                importPreReqSkillRel(skillLevel, importTracker);
-                importSkillToProcRel(skillLevel, importTracker);
+                // Insert Relation data
+                for (SkillLevelMigrationDTO skillLevel : savedSkillLevels) {
+                    importTracker.logProcessing("Relations for skill level: " + skillLevel.getgInspSkillLevel().getSkillLevel(), null);
+                    importCourseTemplateRel(skillLevel, importTracker, resultantMigrationDTO);
+                    importPreReqSkillRel(skillLevel, importTracker);
+                    importSkillToProcRel(skillLevel, importTracker);
+                }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -200,6 +210,15 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
         return existingMap;
     }
 
+    public <T> void deleteSkillLevelRelData(String businessUnit, String skillLevel, String typeField, Class<T> className, String label, ImportTracker tracker) {
+        try {
+            gInspSkillLevelDAO.deleteSkillLevelRelData(businessUnit, skillLevel, typeField, className);
+            tracker.logSaveSuccessful(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, true);
+        } catch (Exception ex) {
+            tracker.logException(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, ex);
+        }
+    }
+
     private void importSkillLevel(SkillLevelMigrationDTO dto, Date currentDate, ImportTracker.OPERATION_TYPE operationType,
                                   ImportTracker importTracker, Map<String, GInspSkillLevel> existingSkillLevelMap) throws IOException {
 
@@ -212,9 +231,9 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
             skillLevel.setBusinessUnit(previousRecord.getBusinessUnit());
             skillLevel.setRevision(previousRecord.getRevision() + 1);
             // Delete relational data
-            gInspSkillLevelDAO.deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToCourseTemplate.class);
-            gInspSkillLevelDAO.deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToPrereqSkill.class);
-            gInspSkillLevelDAO.deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToProc.class);
+            deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToCourseTemplate.class, courseTemplateRelation, importTracker);
+            deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToPrereqSkill.class, preReqSkillRelation, importTracker);
+            deleteSkillLevelRelData(previousRecord.getBusinessUnit(), previousRecord.getSkillLevel(), "skillLevel", TmSkillToProc.class, skillToProcRelation, importTracker);
         } else {
             skillLevel.setGInspSkillLevelPk(0);
             skillLevel.setBusinessUnit(userInfo.getBusinessUnit());
@@ -237,36 +256,54 @@ public class GInspSkillLevelMigrationService extends BaseMigrationService {
     private void importCourseTemplateRel(SkillLevelMigrationDTO dto, ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         tmCourseTemplatesMigrationService.importBatch(importTracker, resultantMigrationDTO);
         for (TmSkillToCourseTemplate rel : dto.getTmSkillToCourseTemplateList()) {
-           if (importedRecordPassed(importTracker.getRecordMapForImport().getSkillLevelMap(), rel.getSkillLevel())
-                    && importedRecordPassed(importTracker.getRecordMapForImport().getCourseTemplatesMap(), rel.getCourseId())) {
-
-               rel.setTmSkillToCourseTemplPk(0);
-               rel.setBusinessUnit(dto.getgInspSkillLevel().getBusinessUnit());
-               gInspSkillLevelDAO.saveOrUpdate(rel);
-           }
-       }
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getSkillLevelMap(), rel.getSkillLevel())
+                        && importedRecordPassed(importTracker.getRecordMapForImport().getCourseTemplatesMap(), rel.getCourseId())) {
+                    rel.setTmSkillToCourseTemplPk(0);
+                    rel.setBusinessUnit(dto.getgInspSkillLevel().getBusinessUnit());
+                    gInspSkillLevelDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(courseTemplateRelation, rel.getCourseId(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(courseTemplateRelation, rel.getCourseId(), "Course Template");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(courseTemplateRelation, rel.getCourseId(), ImportTracker.OPERATION_TYPE.INSERT, ex);
+            }
+        }
     }
 
     private void importPreReqSkillRel(SkillLevelMigrationDTO dto, ImportTracker importTracker) {
         for (TmSkillToPrereqSkill rel : dto.getTmSkillToPrereqSkillList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getSkillLevelMap(), rel.getSkillLevel())
-                    && importedRecordPassed(importTracker.getRecordMapForImport().getSkillLevelMap(), rel.getPrereqSkill())) {
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getSkillLevelMap(), rel.getSkillLevel())
+                        && importedRecordPassed(importTracker.getRecordMapForImport().getSkillLevelMap(), rel.getPrereqSkill())) {
 
-                rel.setTmSkillToPrereqSkillPk(0);
-                SkillLevelMigrationDTO skillLevel = importTracker.getRecordMapForImport().getSkillLevelMap().get(rel.getPrereqSkill()).getRecord();
-                rel.setOrigBusinessUnit(skillLevel.getgInspSkillLevel().getBusinessUnit());
-                rel.setBusinessUnit(dto.getgInspSkillLevel().getBusinessUnit());
-                gInspSkillLevelDAO.saveOrUpdate(rel);
+                    rel.setTmSkillToPrereqSkillPk(0);
+                    SkillLevelMigrationDTO skillLevel = importTracker.getRecordMapForImport().getSkillLevelMap().get(rel.getPrereqSkill()).getRecord();
+                    rel.setOrigBusinessUnit(skillLevel.getgInspSkillLevel().getBusinessUnit());
+                    rel.setBusinessUnit(dto.getgInspSkillLevel().getBusinessUnit());
+                    gInspSkillLevelDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(preReqSkillRelation, rel.getPrereqSkill(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(preReqSkillRelation, rel.getPrereqSkill(), "Skill Level");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(preReqSkillRelation, rel.getPrereqSkill(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importSkillToProcRel(SkillLevelMigrationDTO dto, ImportTracker importTracker) {
         for (TmSkillToProc rel : dto.getTmSkillToProcList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getSkillLevelMap(), rel.getSkillLevel())) {
-                rel.setTmSkillToProcPk(0);
-                rel.setBusinessUnit(dto.getgInspSkillLevel().getBusinessUnit());
-                gInspSkillLevelDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getSkillLevelMap(), rel.getSkillLevel())) {
+                    rel.setTmSkillToProcPk(0);
+                    rel.setBusinessUnit(dto.getgInspSkillLevel().getBusinessUnit());
+                    gInspSkillLevelDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(skillToProcRelation, rel.getAppProcedure(), ImportTracker.OPERATION_TYPE.INSERT);
+                }
+            } catch (Exception ex) {
+                importTracker.logException(skillToProcRelation, rel.getAppProcedure(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }

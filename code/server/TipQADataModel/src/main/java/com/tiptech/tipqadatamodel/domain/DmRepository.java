@@ -1,7 +1,12 @@
-// LINT_TAG 5DB969ECC6C8E51E54441971EDF89D21CD97C356132A5FE3864DDC10AFCB3093
+// LINT_TAG E2C7EB3EDF68BC551C6FF2B00785EB9E579380F38DC07B03185B756F8DAFB8C4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.sql.Blob;
 import java.util.Date;
@@ -15,6 +20,8 @@ public class DmRepository  extends DomainBase {
      private long dmRepositoryPk;
      private long dmrsn;
      private String filename;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String checksum;
      private Blob document;

@@ -1,4 +1,4 @@
-// LINT_TAG A2735949A308839314445A5D5F560AA3AFDF17AAF0725D1E208E6991968656CB
+// LINT_TAG 6EDE2E54F4659F94F7F4C03EA7101F062391D6BFD590512FE0DDF9E484BC50FF
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -7,9 +7,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -47,8 +48,8 @@ public class ItemMasterDTO {
     private String traceByDateCode;
     private String traceByReceiverNumber;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String unitOfMeasure;
     private String modelNumber;
@@ -137,6 +138,8 @@ public class ItemMasterDTO {
     private Long minimumWarmupMinutes;
     private String treatInventoryAsSingleItem;
     private String dfltLocationAccept;
+    private String intervalControlledItem;
+    private String availableForMtbfReporting;
 
 
     // non-db fields
@@ -145,7 +148,23 @@ public class ItemMasterDTO {
     private boolean inspRequiredBoolean;
     private boolean riPlanningRequiredBoolean;
     private String itemTypeFullName;
-    
+
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
+    }
+
+    public String getAvailableForMtbfReporting() {
+        return availableForMtbfReporting;
+    }
+
+    public void setAvailableForMtbfReporting(String availableForMtbfReporting) {
+        this.availableForMtbfReporting = availableForMtbfReporting;
+    }
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;

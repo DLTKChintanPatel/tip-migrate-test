@@ -1,4 +1,4 @@
-// LINT_TAG AB567DBB36A101505E1FB77DAADC2AE70BC1FC1CF652CD168F97321B63DC8914
+// LINT_TAG 7BDDB4B3E889E66A6B630EDA4B104EA964E6FE2507252BDEA5B82C26BE852692
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
@@ -8,16 +8,12 @@ import com.tiptech.tipqadatamodel.domain.SrPoScale;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
+import com.tiptech.tipqadatamodel.dto.RecordIdentityInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
-import org.hibernate.query.NativeQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -26,9 +22,19 @@ import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Repository(value = "SrSetupDAO")
 @Transactional
@@ -359,7 +365,7 @@ public class SrSetupDAO extends BaseDAO{
                 "          AND LATEST_HIST.BUSINESS_UNIT = latest_audit.BUSINESS_UNIT\n" +
                 " WHERE ext.SUPPLIER_REVISION IS NULL";
 
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
 
         //First find all RI Master Relationship records related to the supplier in the Supplier Category where there is no matching supplier part number certification record.
         // We just need the record keys, part number, supplier, site code and BU to create new Supplier Part Number Certification records. 
@@ -501,7 +507,7 @@ public class SrSetupDAO extends BaseDAO{
 
         String insertGvendorSurveyHistSQL = insertVendorSurveyHistSqlString();
 
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
         
         //First, each supplier in the SR Category shall have their Use in Skip Lot parameter set to True.  
         NativeQuery setVendor = session.createNativeQuery(setVendorSQL);
@@ -629,7 +635,7 @@ public class SrSetupDAO extends BaseDAO{
         String getAllNotSkipLotVendorsSQL = getAllUpdatedVendorsSqlBasedOnSkipLot(false);
         String insertGvendorSurveyHistSQL = insertVendorSurveyHistSqlString();
 
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
 
         //First, each supplier in the Supplier Category shall have their Use in Skip Lot parameter set to False. 
         NativeQuery setVendor = session.createNativeQuery(setVendorSQL);
@@ -710,5 +716,84 @@ public class SrSetupDAO extends BaseDAO{
         NativeQuery insertGvendorSurveyHistQuery = session.createNativeQuery(insertGvendorSurveyHistSQL);
         insertGvendorSurveyHistQuery.setParameterList("PKs", vendorSurveyPks);
         insertGvendorSurveyHistQuery.executeUpdate();
+    }
+
+    public <T> List<T> getSrSetupRelData(List<String> srCategoryList, List<String> businessUnitList, Class<T> className) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria criteria = session.createCriteria(className);
+        criteria.add(Restrictions.in("srCategory", srCategoryList));
+        criteria.add(Restrictions.in("businessUnit", businessUnitList));
+        return criteria.list();
+    }
+
+    public Map<String, RecordIdentityInfo> getSrSetupIdentityInfo(List<String> srCategories, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SR_CATEGORY_REV, SR_CATEGORY, BUSINESS_UNIT, SR_SETUP_PK FROM SR_SETUP WHERE SR_CATEGORY IN :srCategories AND BUSINESS_UNIT IN :businessUnitList");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("srCategories", srCategories);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.addScalar("SR_CATEGORY_REV", StandardBasicTypes.LONG);
+        query.addScalar("SR_CATEGORY", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.addScalar("SR_SETUP_PK", StandardBasicTypes.LONG);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for (Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L : (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            identityInfo.setPk(element[3] == null ? 0L : (Long)element[3]);
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+
+    public Map<String, RecordIdentityInfo> getSrSetupHistIdentityInfo(List<String> srCategories, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT MAX(SR_CATEGORY_REV) AS MAXREV, SR_CATEGORY, BUSINESS_UNIT FROM SR_SETUP_HIST WHERE SR_CATEGORY IN :srCategories AND BUSINESS_UNIT IN :businessUnitList GROUP BY SR_CATEGORY, BUSINESS_UNIT");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.addScalar("SR_CATEGORY", StandardBasicTypes.STRING);
+        query.addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING);
+        query.setParameterList("srCategories", srCategories);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> list = query.list();
+        Map<String, RecordIdentityInfo> recordMap = new HashMap<>();
+        for (Object[] element: list) {
+            RecordIdentityInfo identityInfo = new RecordIdentityInfo();
+            identityInfo.setRevision(element[0] == null ? 0L : (Long)element[0]);
+            identityInfo.setCode(StringHelper.getStringValueFromQueryResult(element[1]));
+            identityInfo.setBusinessUnit(StringHelper.getStringValueFromQueryResult(element[2]));
+            recordMap.put(identityInfo.getCode(), identityInfo);
+        }
+        return recordMap;
+    }
+
+    public <T> void deleteSrSetupRelations(List<String> businessUnitList, String srCategory, String typeField, Class<T> className) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            Criteria criteria = session.createCriteria(className);
+            criteria.add(Restrictions.eq("srCategory", srCategory));
+            criteria.add(Restrictions.in("businessUnit", businessUnitList));
+            List<T> relations = criteria.list();
+            if (relations != null && !relations.isEmpty()) {
+                for (T record: relations) {
+                    session.delete(record);
+                }
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            ex.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 }

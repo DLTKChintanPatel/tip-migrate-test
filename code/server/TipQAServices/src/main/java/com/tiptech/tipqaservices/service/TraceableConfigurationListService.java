@@ -1,4 +1,4 @@
-// LINT_TAG 95D988511AEA2D14F6834D52E57F7005041C57F61D7C419ADA3BEE5DE9D11F26
+// LINT_TAG 5D400A0CBDEEEB485B93D7F8737BB4010F54BB4B50FDFABABCC177A7ADBD628C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -94,6 +96,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
@@ -372,6 +375,9 @@ public class TraceableConfigurationListService {
     @Autowired
     private ItemMasterService itemMasterService;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
         List<GSerialAssign> gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(req.getPartNumber(), req.getSerialNumber(), req.getBusinessUnit());
@@ -438,7 +444,7 @@ public class TraceableConfigurationListService {
             for(LowerLevelResponseDTO lowerLevel : lowerLevels) {
                 currentList.add(ImmutableTriple.of(lowerLevel.getLlPartNumber(), lowerLevel.getLlSerialNumber(), lowerLevel.getBusinessUnit()));
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             while (!currentList.isEmpty()) {
                 Triple<String, String, String> item = currentList.get(0);
                 currentList.remove(item);
@@ -501,7 +507,7 @@ public class TraceableConfigurationListService {
             long mtsn = memoService.saveMemo("SN", requestDTO.getBusinessUnit(), requestDTO.getUpperLevelComments(), requestDTO.getUlConfigMtsn());
             requestDTO.setUlConfigMtsn(mtsn);
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         SnUpperLevel upperLevel = new SnUpperLevel();
         BeanUtils.copyProperties(upperLevel, requestDTO);
         upperLevel.setDateModified(now);
@@ -1068,7 +1074,7 @@ public class TraceableConfigurationListService {
 
             newSnUpperLevel.setUlRev(UlRev);
             newSnUpperLevel.setWhoModified(requestDTO.getLoginId());
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             newSnUpperLevel.setDateConfirmed(now);
             newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
             newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
@@ -1138,7 +1144,7 @@ public class TraceableConfigurationListService {
                             newSnLowerLevel.setComponentRev(lowerConfigurationDTO.getComponentRev());
                         }
                         newSnLowerLevel.setLlsn(llsn);
-                        newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                        newSnLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
                         newSnLowerLevel.setLlUlsn(requestDTO.getUlsn());
                         newSnLowerLevel.setSnLowerLevelPk(0);   //Force insert of new row. 
                         traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
@@ -1159,7 +1165,7 @@ public class TraceableConfigurationListService {
                             newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));
                         }
                         newSnLowerLevel.setWhoModified(requestDTO.getLoginId());  //mob 7/15/16 #33126: Added missing assignment.
-                        newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                        newSnLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
                         traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
                         BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                         responseConfigList.add(responseConfig);
@@ -1218,7 +1224,7 @@ public class TraceableConfigurationListService {
 
         newSnUpperLevel.setUlRev(UlRev);
         newSnUpperLevel.setWhoModified(requestDTO.getLoginId());
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         newSnUpperLevel.setDateConfirmed(now);
         newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
         newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
@@ -1305,7 +1311,7 @@ public class TraceableConfigurationListService {
                     long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
                     newSnLowerLevel.setLlsn(llsn);
                     newSnLowerLevel.setWhoModified(requestDTO.getLoginId());
-                    newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                    newSnLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
 //                    if(newSnLowerLevel.getComponentId() == 0 || !requestDTO.isFromTransactMaterial()) {
                     if(newSnLowerLevel.getComponentId() == 0) {
                         long componentId = traceableConfigurationListDAO.getComponentId(requestDTO.getBusinessUnit());
@@ -1345,7 +1351,7 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));
                     }
                     newSnLowerLevel.setWhoModified(requestDTO.getLoginId());  //mob 7/15/16 #33126: Added missing assignment.
-                    newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                    newSnLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
                     SnLowerLevelExt lowerLevelExt = new SnLowerLevelExt();
                     if(newSnLowerLevel.getSnLowerLevelExt() != null) {
                         BeanUtils.copyProperties(lowerLevelExt, newSnLowerLevel.getSnLowerLevelExt());
@@ -2113,9 +2119,15 @@ public class TraceableConfigurationListService {
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
 
         // no special handling yet.
-        List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.queryTraceableConfigurationList(buList.get(0), buList, qOptions);
+        List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.queryTraceableConfigurationList(buList.get(0), buList, qOptions, maxplus);
         if(tcTempList != null) {
             List<SnUpperLevelDTO> tcList = new ArrayList();
             for(SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
@@ -2127,6 +2139,11 @@ public class TraceableConfigurationListService {
                     handleSnUpperLevelDTOConfigEffDate(traceableConfigurationItem);
                     tcList.add(traceableConfigurationItem);
                 }
+            }
+            if (!tcList.isEmpty() && max > 0 && tcList.size() > max) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+                tcList.subList(max, tcList.size()).clear();
             }
             response.setTcList(tcList);
         }
@@ -2423,7 +2440,7 @@ public class TraceableConfigurationListService {
 
     public TcGetResponseDTO traceableConfigurationComplete(traceableConfigurationCompleteRequestDTO req) throws Exception {
 
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
 
         SnUpperLevel upperLevel = req.getSnUpperLevel();
         String busUnit = req.getBusinessUnit();
@@ -2510,7 +2527,22 @@ public class TraceableConfigurationListService {
     public TcBOMUpperResponseDTO getTraceableBOMUpperList(TcBOMUpperQueryRequestDTO req) {
         TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        response.setSnBOMUpperList(itemDAO.getBOMUpperLevelQueryList(req, businessUnits));
+        int max = 0;
+        int maxplus = 0;
+        if (req.isAllowMaxRecordsLimit()) {
+            GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            max = (int) setup.getMaxRecordCount();
+            if (max > 0) {
+                maxplus = max + 1;
+            }
+        }
+        List<SnBomUpper> snBomUpperList = itemDAO.getBOMUpperLevelQueryList(req, businessUnits, maxplus);
+        if (req.isAllowMaxRecordsLimit() && snBomUpperList != null && max > 0 && snBomUpperList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            snBomUpperList.subList(max, snBomUpperList.size()).clear();
+        }
+        response.setSnBOMUpperList(snBomUpperList);
         return response;
     }
 
@@ -2708,7 +2740,7 @@ public class TraceableConfigurationListService {
 
     private void updateTcBomRecord(SnBomUpper bomUpperLevel, List<SnBomLower> bomLowerList, Boolean modifyKeyData) throws SQLException, InvalidParameterException, IOException {
         bomUpperLevel.setBomRevision(bomUpperLevel.getBomRevision() + 1);
-        bomUpperLevel.setDateModified(dateUtils.getCurrentDBDate());
+        bomUpperLevel.setDateModified(dateUtils.getCurrentUTCDate());
         bomUpperLevel.setWhoModified(userInfo.getLoginId());
         //insert memo text updateRelation statement
         if(modifyKeyData) {
@@ -2840,7 +2872,7 @@ public class TraceableConfigurationListService {
             req.getUpper().setUlPartRev(snSetup.getSubstPartRev());
         }
 
-        req.getUpper().setDateModified(dateUtils.getCurrentDBDate());
+        req.getUpper().setDateModified(dateUtils.getCurrentUTCDate());
         req.getUpper().setWhoModified(userInfo.getLoginId());
         req.getUpper().setBusinessUnit(userInfo.getBusinessUnit());
         req.getUpper().setRStatus("A");
@@ -2873,7 +2905,7 @@ public class TraceableConfigurationListService {
         List<SnBomLower> bomLowerList = new ArrayList<>();
         List<SnBomUpper> bomUpperLevel = null;
         responseDTO.setAskToContinue(false);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
         String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : snSetup.getSubstWorkOrder();
         String substPartRev = !isNullorEmpty(snSetup.getSubstPartRev()) ? snSetup.getSubstPartRev() : "N/A";
@@ -3035,7 +3067,7 @@ public class TraceableConfigurationListService {
                     snLowerLevel.setUidConfirmed("F");
                     snLowerLevel.setAllowRevDifference("F");
                     snLowerLevel.setWhoModified(requestDTO.getLoginId());
-                    snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                    snLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
                     snLowerLevel.setQaConfirmed("F");
                     snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
                     snLowerLevel.setWorkOrder(null);
@@ -4138,7 +4170,7 @@ public class TraceableConfigurationListService {
         List<Long> lowerLevelPkList = req.getLowerLevelPkList();
         GetItemMasterQueryResponseObject itemMaster = req.getItemMaster();
 
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<SnBomUpper> snUpperLevelList = itemDAO.getSnBomUpperByPk(req.getUpperLevelPkList());
         for (SnBomUpper oldUpperLevel : snUpperLevelList) {
             BigDecimal newUlRev = oldUpperLevel.getUlRev().add(new BigDecimal("0.001"));
@@ -4400,7 +4432,7 @@ public class TraceableConfigurationListService {
                 inventory.setRemainingRoomMinutes(request.getRemainingRoomMinutes());
                 inventory.setManufactureDate(request.getManufactureDate());
                 inventory.setToolNum(request.getToolNum());
-                inventory.setDateRevised(dateUtils.getCurrentDBDate());
+                inventory.setDateRevised(dateUtils.getCurrentUTCDate());
                 inventory.setRevisedBy(userInfo.getLoginId());
                 inventory.setRevision(inventory.getRevision() + 1);
                 tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
@@ -4589,7 +4621,7 @@ public class TraceableConfigurationListService {
 
     public BaseDTO transactOrReturnMaterial(TransactOrReturnMaterialRequestDTO requestDTO) throws Throwable {
         BaseDTO response = new BaseDTO();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         UpdateLotTransactionRecordRequestDTO updateLotReq = new UpdateLotTransactionRecordRequestDTO();
 

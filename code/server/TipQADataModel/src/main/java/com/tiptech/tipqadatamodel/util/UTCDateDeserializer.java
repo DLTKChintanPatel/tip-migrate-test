@@ -1,0 +1,38 @@
+// LINT_TAG 4A97BA6DDFF030EF32C7D68E945EABE3EF86DA3F662F2C8D6DC48B37A81A89B6
+package com.tiptech.tipqadatamodel.util;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+@Component(value = "UTCDateDeserializer")
+public class UTCDateDeserializer extends JsonDeserializer<Date> {
+    @Autowired
+    private UserTimeZoneInfo timeZoneInfo;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Override
+    public Date deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
+        try {
+            Date date = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").parse(jsonParser.getText());
+            return timeZoneInfo == null ? date: dateUtils.convertTimeZone(date, timeZoneInfo.getTimeZone(), "UTC");
+        } catch (Exception ex) {
+            try {
+                Date date = new SimpleDateFormat("MM/dd/yyyy").parse(jsonParser.getText());
+                return timeZoneInfo == null ? date: dateUtils.convertTimeZone(date, timeZoneInfo.getTimeZone(), "UTC");
+            } catch (Exception nextedException) {
+                throw new JsonParseException("Could not parse date", jsonParser.getCurrentLocation(), nextedException);
+            }
+        }
+    }
+}

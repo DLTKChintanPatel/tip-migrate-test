@@ -1,10 +1,11 @@
-// LINT_TAG F3A5A56B694E47854EABACCE64F7660A1CE8BCA6A0B09AD76FC8FB5558CC33C9
+// LINT_TAG 61ADEC649DF746BB5952C820E8F1A14DE7129FD8DEB6EABC2A28E71AE097DD3B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -49,7 +50,7 @@ public class GStandardDispMigrationService extends BaseMigrationService {
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> shortDescList, List<String> businessUnitList) throws SQLException {
 
-        Set<String> newShortDescs = shortDescList.stream().filter(x -> !exportTracker.getStandardDispSet().contains(x)).collect(Collectors.toSet());
+        Set<String> newShortDescs = shortDescList.stream().filter(x -> !exportTracker.getStandardDispSet().contains(x) && !StringHelper.isNullorEmpty(x)).collect(Collectors.toSet());
         if (!newShortDescs.isEmpty()) {
             try {
                 List<GStandardDisp> standardDispList = standardDispDAO.getGStandardDispList(new ArrayList<>(newShortDescs), businessUnitList);
@@ -80,10 +81,10 @@ public class GStandardDispMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, standardDisp.getShortDesc());
                 }
                 for (String standardDisp : newShortDescs) {
-                    exportTracker.logExportFailure(recordType, standardDisp, null);
+                    exportTracker.logNotFound(recordType, standardDisp);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newShortDescs), ex);
+                exportTracker.logExportFailureInBatch(recordType, newShortDescs, ex);
                 throw ex;
             }
         }
@@ -92,26 +93,30 @@ public class GStandardDispMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgStandardDispList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GStandardDisp> existingStandardDisp = getExistingStandardDispMap(resultantMigrationDTO.getgStandardDispList(), businessUnitList);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GStandardDisp> existingStandardDisp = getExistingStandardDispMap(resultantMigrationDTO.getgStandardDispList(), businessUnitList);
 
-            for (GStandardDisp standardDisp : resultantMigrationDTO.getgStandardDispList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStandardDisp.get(standardDisp.getShortDesc()) != null, importTracker);
-                RecordAndStatus<GStandardDisp> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getStandardDispMap(), standardDisp.getShortDesc(), standardDisp);
-                if (!isNull(operationType)) {
-                    try {
-                        importGStandardDisp(standardDisp, currentDate, importTracker, operationType, existingStandardDisp);
-                        importTracker.logSaveSuccessful(recordType, standardDisp.getShortDesc(), operationType);
+                for (GStandardDisp standardDisp : resultantMigrationDTO.getgStandardDispList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStandardDisp.get(standardDisp.getShortDesc()) != null, importTracker);
+                    RecordAndStatus<GStandardDisp> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getStandardDispMap(), standardDisp.getShortDesc(), standardDisp);
+                    if (!isNull(operationType)) {
+                        try {
+                            importGStandardDisp(standardDisp, currentDate, importTracker, operationType, existingStandardDisp);
+                            importTracker.logSaveSuccessful(recordType, standardDisp.getShortDesc(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, standardDisp.getShortDesc(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, standardDisp.getShortDesc());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, standardDisp.getShortDesc(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, standardDisp.getShortDesc());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

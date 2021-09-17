@@ -1,3 +1,4 @@
+// LINT_TAG BA62AAD138FB2B57FD1208720D8604B72F4A781BF9146894B15D1213BF9AB3FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -23,6 +29,8 @@ public class GtToolFamilyResponseDTO extends BaseDTO {
      private Long prcntBadFreq;
      private Long minFreq;
      private Long maxFreq;
+     @JsonSerialize(using = UTCDateSerializer.class)
+     @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String status;

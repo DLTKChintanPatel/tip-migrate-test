@@ -1,57 +1,44 @@
-// LINT_TAG 5CF8B44B098A3BC1BB388B10873D79093A1EECB0FE355093F04DC16CEBA7FEF1
+// LINT_TAG 56AF057CDCA32C464442E6B271022D309FD5DCEDD0A25075F7B0335AA00EB13E
 package com.tiptech.tipqadatamodel.dto;
 
-import java.util.Date;
+import static java.util.Objects.isNull;
 
 public class RskTrackingReportResultDTO {
-    private String rskPn;
-    private String partDesc;
-    private String rskNumber;
+    private String rsknumber;
     private String rskStatus;
     private String owner;
-    private String rskPnDesc;
-    private String scheduleStatus;
-    private Date dueDate;
-    private Date rskExtension;
+    private Long taskSequence;
+    private String risk;
+    private String ptAreasOfImp;
+    private String riskImpact;
+    private Long riskRatio;
+    private String canumber;
+    private String caStatus;
 
     public RskTrackingReportResultDTO() {}
 
     public RskTrackingReportResultDTO(Object[] item) {
         int i = 0;
-        this.rskNumber = (String) item[i++];
+        this.rsknumber = (String) item[i++];
         this.rskStatus = (String) item[i++];
         this.owner = (String) item[i++];
-        this.dueDate = (item[i] == null) ? null: (Date) item[i];
-        ++i;
-        this.rskExtension = (item[i] == null) ? null: (Date) item[i];
-        ++i;
-        this.rskPn = (String) item[i++];
-        this.partDesc = (String) item[i++];
-        this.scheduleStatus = (String) item[i++];
+        this.taskSequence = !isNull(item[i]) ? ((Number)item[i]).longValue() : null;
+        i++;
+        this.risk = (String) item[i++];
+        this.ptAreasOfImp = (String) item[i++];
+        this.riskImpact = (String) item[i++];
+        this.riskRatio = !isNull(item[i]) ? ((Number)item[i]).longValue() : null;
+        i++;
+        this.canumber = (String) item[i++];
+        this.caStatus = (String) item[i++];
     }
 
-    public String getRskPn() {
-        return rskPn;
+    public String getRsknumber() {
+        return rsknumber;
     }
 
-    public void setRskPn(String rskPn) {
-        this.rskPn = rskPn;
-    }
-
-    public String getPartDesc() {
-        return partDesc;
-    }
-
-    public void setPartDesc(String partDesc) {
-        this.partDesc = partDesc;
-    }
-
-    public String getRskNumber() {
-        return rskNumber;
-    }
-
-    public void setRskNumber(String rskNumber) {
-        this.rskNumber = rskNumber;
+    public void setRsknumber(String rsknumber) {
+        this.rsknumber = rsknumber;
     }
 
     public String getRskStatus() {
@@ -70,35 +57,59 @@ public class RskTrackingReportResultDTO {
         this.owner = owner;
     }
 
-    public String getRskPnDesc() {
-        return rskPnDesc;
+    public Long getTaskSequence() {
+        return taskSequence;
     }
 
-    public void setRskPnDesc(String rskPnDesc) {
-        this.rskPnDesc = rskPnDesc;
+    public void setTaskSequence(Long taskSequence) {
+        this.taskSequence = taskSequence;
     }
 
-    public String getScheduleStatus() {
-        return scheduleStatus;
+    public String getRisk() {
+        return risk;
     }
 
-    public void setScheduleStatus(String scheduleStatus) {
-        this.scheduleStatus = scheduleStatus;
+    public void setRisk(String risk) {
+        this.risk = risk;
     }
 
-    public Date getDueDate() {
-        return dueDate;
+    public String getPtAreasOfImp() {
+        return ptAreasOfImp;
     }
 
-    public void setDueDate(Date dueDate) {
-        this.dueDate = dueDate;
+    public void setPtAreasOfImp(String ptAreasOfImp) {
+        this.ptAreasOfImp = ptAreasOfImp;
     }
 
-    public Date getRskExtension() {
-        return rskExtension;
+    public String getRiskImpact() {
+        return riskImpact;
     }
 
-    public void setRskExtension(Date rskExtension) {
-        this.rskExtension = rskExtension;
+    public void setRiskImpact(String riskImpact) {
+        this.riskImpact = riskImpact;
+    }
+
+    public Long getRiskRatio() {
+        return riskRatio;
+    }
+
+    public void setRiskRatio(Long riskRatio) {
+        this.riskRatio = riskRatio;
+    }
+
+    public String getCanumber() {
+        return canumber;
+    }
+
+    public void setCanumber(String canumber) {
+        this.canumber = canumber;
+    }
+
+    public String getCaStatus() {
+        return caStatus;
+    }
+
+    public void setCaStatus(String caStatus) {
+        this.caStatus = caStatus;
     }
 }

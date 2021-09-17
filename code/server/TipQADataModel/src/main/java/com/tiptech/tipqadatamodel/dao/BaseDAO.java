@@ -1,4 +1,4 @@
-// LINT_TAG D7C26E9F4BED6A291F8BC931A696A4B1813074540D75877A4798095BF5881C52
+// LINT_TAG 5AE0208697E9EDCCB5963B22B74AE9E24F931766D70FC38DAA45B9E2511F9989
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -154,6 +154,13 @@ public class BaseDAO {
         return success;
     }
 
+    public Boolean saveOrUpdateObjects(Session session, List<?> objects){
+        for (Object object: objects) {
+            session.saveOrUpdate(object);
+        }
+        return true;
+    }
+
     public Boolean saveOrUpdateObjects(List<? extends Object> objects){
         Transaction tx = null;
         Boolean isSuccess = false;
@@ -269,6 +276,15 @@ public class BaseDAO {
 
     public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session) {
         return createQuery(domain, conditions, orders, session).getResultList();
+    }
+
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, int maxLimit) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, session).setMaxResults(maxLimit).getResultList();
+    }
+
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, Session session, int maxLimit) {
+        return createQuery(domain, conditions, session).setMaxResults(maxLimit).getResultList();
     }
 
     public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions) {

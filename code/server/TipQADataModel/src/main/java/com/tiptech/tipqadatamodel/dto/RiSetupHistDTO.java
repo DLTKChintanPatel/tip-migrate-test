@@ -1,10 +1,15 @@
-// LINT_TAG FA2EC65A30EA447FCFFB57E469AD6FC6FC61452D4400A95FBD9E783426106E2A
+// LINT_TAG 39CB62075BD052E37D5EF037F68621AE0F28D3C7998208A9092A322066D09C18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -15,6 +20,8 @@ import java.util.Date;
 public class RiSetupHistDTO {
 
     private long risetupSn;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date revisionDate;
     private String revisedBy;
 

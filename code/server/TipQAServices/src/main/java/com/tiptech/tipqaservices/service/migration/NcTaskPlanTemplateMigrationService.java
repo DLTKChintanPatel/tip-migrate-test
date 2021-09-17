@@ -1,4 +1,4 @@
-// LINT_TAG 367F002156E5A4808B0CD553C979E2E48BA81A537E61C13BF927C616049F0756
+// LINT_TAG C35248442DCB94F718EE8837DD15FC0173214D28483243FE8B6D0FC54333F1E9
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -53,7 +54,7 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
     AttachmentMigrationService attachmentMigrationService;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> templateNames, List<String> businessUnitList) throws SQLException {
-        Set<String> newTemplates = templateNames.stream().filter(template -> !exportTracker.getNcTaskPlanTemplateSet().contains(template) && !isNull(template)).collect(Collectors.toSet());
+        Set<String> newTemplates = templateNames.stream().filter(template -> !exportTracker.getNcTaskPlanTemplateSet().contains(template) && !StringHelper.isNullorEmpty(template)).collect(Collectors.toSet());
         if (!newTemplates.isEmpty()) {
             try {
                 List<NcTaskPlanTemplateUpper> upperList = nonconformanceGeneralDAO.getNcTaskPlanTemplateUpperList(new ArrayList<>(newTemplates), businessUnitList);
@@ -76,10 +77,10 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
                     }
                 }
                 for (String templateName : newTemplates) {
-                    exportTracker.logExportFailure(recordType, templateName, null);
+                    exportTracker.logNotFound(recordType, templateName);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTemplates), ex);
+                exportTracker.logExportFailureInBatch(recordType, newTemplates, ex);
                 throw ex;
             }
         }
@@ -100,27 +101,31 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && resultantMigrationDTO.getNcTaskPlanTemplateUpperList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, NcTaskPlanTemplateUpper> existingTaskPlanTemp = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getNcTaskPlanTemplateUpperList(), businessUnitList);
-            ncTaskCodeMigrationService.importBatch(importTracker, resultantMigrationDTO);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, NcTaskPlanTemplateUpper> existingTaskPlanTemp = getExistingTaskPlanTemplateUpperMap(resultantMigrationDTO.getNcTaskPlanTemplateUpperList(), businessUnitList);
+                ncTaskCodeMigrationService.importBatch(importTracker, resultantMigrationDTO);
 
-            for (NcTaskPlanTemplateUpper upper : resultantMigrationDTO.getNcTaskPlanTemplateUpperList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskPlanTemp.get(upper.getTemplateName()) != null, importTracker);
-                RecordAndStatus<NcTaskPlanTemplateUpper> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getNcTaskPlanMap(), upper.getTemplateName(), upper);
-                if (!isNull(operationType)) {
-                    try {
-                        importNcTaskPlanTemplateUpper(upper, currentDate, importTracker, operationType, existingTaskPlanTemp);
-                        importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
+                for (NcTaskPlanTemplateUpper upper : resultantMigrationDTO.getNcTaskPlanTemplateUpperList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskPlanTemp.get(upper.getTemplateName()) != null, importTracker);
+                    RecordAndStatus<NcTaskPlanTemplateUpper> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getNcTaskPlanMap(), upper.getTemplateName(), upper);
+                    if (!isNull(operationType)) {
+                        try {
+                            importNcTaskPlanTemplateUpper(upper, currentDate, importTracker, operationType, existingTaskPlanTemp);
+                            importTracker.logSaveSuccessful(recordType, upper.getTemplateName(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, upper.getTemplateName(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, upper.getTemplateName());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, upper.getTemplateName(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, upper.getTemplateName());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -137,7 +142,7 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
 
     private void importNcTaskPlanTemplateUpper(NcTaskPlanTemplateUpper upper, Date currentDate, ImportTracker importTracker,
                                                ImportTracker.OPERATION_TYPE operationType, Map<String, NcTaskPlanTemplateUpper> existingTaskPlanTemp) throws IOException {
-
+        importTracker.logProcessing(recordType, upper.getTemplateName());
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             NcTaskPlanTemplateUpper previousRecord = existingTaskPlanTemp.get(upper.getTemplateName());
             nonconformanceGeneralDAO.deleteLowerTemplateDataByULSN(previousRecord.getTemplateUlsn(), previousRecord.getBusinessUnit());
@@ -157,30 +162,39 @@ public class NcTaskPlanTemplateMigrationService extends BaseMigrationService {
     }
 
     private void importNcTaskPlanTemplateLower(NcTaskPlanTemplateUpper upper, Date currentDate, ImportTracker importTracker) throws IOException {
+        String relationName = "NC task Plan Template Lower";
         for (NcTaskPlanTemplateLower lower : upper.getLowerList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getgTaskCodeMap(), lower.getTaskCode())) {
-                String srcBusinessUnit = lower.getBusinessUnit();
-                ZNextId nextId = nonconformanceGeneralDAO.getNext("NC_TASK_PLAN_TEMPLATE_LOWER", upper.getBusinessUnit(), "TEMPLATE_LLSN");
-                lower.setNcTaskPlanTemplateLowPk(0);
-                lower.setTemplateLlsn(nextId.getNextId());
-                lower.setTemplateUlsn(upper.getTemplateUlsn());
-                lower.setWhoModified(userInfo.getLoginId());
-                lower.setBusinessUnit(upper.getBusinessUnit());
-                lower.setDateModified(currentDate);
-                lower.setTaskPlanMtsn(memoService.saveMemoHtml(
-                        "NC",
-                        lower.getBusinessUnit(),
-                        lower.getTaskPlanMtsnText(),
-                        lower.getTaskPlanMtsn())
-                );
-                lower.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(
-                        importTracker,
-                        lower.getAttachGrpTaskPlan(),
-                        "NC",
-                        srcBusinessUnit,
-                        lower.getBusinessUnit())
-                );
-                nonconformanceGeneralDAO.saveOrUpdate(lower);
+            String details = lower.getTaskCode();
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getgTaskCodeMap(), lower.getTaskCode())) {
+                    String srcBusinessUnit = lower.getBusinessUnit();
+                    ZNextId nextId = nonconformanceGeneralDAO.getNext("NC_TASK_PLAN_TEMPLATE_LOWER", upper.getBusinessUnit(), "TEMPLATE_LLSN");
+                    lower.setNcTaskPlanTemplateLowPk(0);
+                    lower.setTemplateLlsn(nextId.getNextId());
+                    lower.setTemplateUlsn(upper.getTemplateUlsn());
+                    lower.setWhoModified(userInfo.getLoginId());
+                    lower.setBusinessUnit(upper.getBusinessUnit());
+                    lower.setDateModified(currentDate);
+                    lower.setTaskPlanMtsn(memoService.saveMemoHtml(
+                            "NC",
+                            lower.getBusinessUnit(),
+                            lower.getTaskPlanMtsnText(),
+                            lower.getTaskPlanMtsn())
+                    );
+                    lower.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(
+                            importTracker,
+                            lower.getAttachGrpTaskPlan(),
+                            "NC",
+                            srcBusinessUnit,
+                            lower.getBusinessUnit())
+                    );
+                    nonconformanceGeneralDAO.saveOrUpdate(lower);
+                    importTracker.logSaveSuccessful(relationName, details, ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(relationName, details, "Task Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(relationName, details, ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }

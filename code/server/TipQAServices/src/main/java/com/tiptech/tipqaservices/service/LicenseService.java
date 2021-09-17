@@ -1,4 +1,4 @@
-// LINT_TAG CB725DC294EE8368735E7E7BFE353AEA77CA87A565D5E6677217A612D15F316
+// LINT_TAG 1FB624171313A495D1647B5820610C7E13FE505D3B3E4104936B997ABA0A6915
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,7 @@ import java.util.Objects;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "10.0.0.15";
+    public static final String TARGET_TIPQA_VERSION = "10.0.0.15"; //NOPMD
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -74,7 +74,7 @@ public class LicenseService {
         
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, dateUtils.getCurrentDBDate());
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, dateUtils.getCurrentUTCDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -89,7 +89,7 @@ public class LicenseService {
         }
                   
         //1. The application shall warn user when license has reached the expiration date.
-        if (licenseInfo.isExpired(dateUtils.getCurrentDBDate())) {  //Warning and continue
+        if (licenseInfo.isExpired(dateUtils.getCurrentUTCDate())) {  //Warning and continue
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
             resp = String.format("Warning: License is expired, Expiration date: %1s", licenseInfo.qaLicense.expiration);
             licenseResponseDTO.setMessage(resp);
@@ -171,7 +171,7 @@ public class LicenseService {
         
         //Before removing GAudit, verify License Validity by checking for matching Version and CompanyId. 
         // Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, dateUtils.getCurrentDBDate());
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, dateUtils.getCurrentUTCDate());
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -482,6 +482,7 @@ public class LicenseService {
         licenseResponseDTO.setMes(licenseInfo.hasMESLicense());
         licenseResponseDTO.setFme(licenseInfo.hasFMELicense());
         licenseResponseDTO.setRsk(licenseInfo.hasRSKLicense());
+        licenseResponseDTO.setFleetManagement(licenseInfo.hasFleetManagement());
         licenseResponseDTO.setiDeltek(licenseInfo.hasIDeltekLicense());
         licenseResponseDTO.setiMSDAX(licenseInfo.hasIMSDAXLicense());
         licenseResponseDTO.setiManu(licenseInfo.hasIManuLicense());

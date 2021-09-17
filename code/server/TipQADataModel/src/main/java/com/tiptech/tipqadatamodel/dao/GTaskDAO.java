@@ -128,7 +128,7 @@ public class GTaskDAO extends BaseDAO{
         query.setParameter("COMPLETED_BY", completedBy);
         query.setParameter("INSPECT_COMPLETE", inspectComplete);
         query.setParameter("INSPECTED_BY", inspectedBy);
-        Date date = dateUtils.getCurrentDBDate();
+        Date date = dateUtils.getCurrentUTCDate();
         query.setParameter("WHO_MODIFIED", whoModified); 
         query.setParameter("DATE_MODIFIED", date);
         if("T".equals(isResultTextRevised)){

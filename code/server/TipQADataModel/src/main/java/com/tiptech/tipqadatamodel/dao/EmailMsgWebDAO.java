@@ -1,9 +1,8 @@
-// LINT_TAG 9F7E26AD88D5AD18FF6740AE7D880FF760712E4BCA1FB30959A61C401F7D37D0
+// LINT_TAG F4A161C9843183DD948F63E27D67DE6B1E781D455CEE40485994182DBDCD3CDE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -11,6 +10,8 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Repository(value = "EmailMsgWebDAO")
 @Transactional
@@ -54,6 +55,7 @@ public class EmailMsgWebDAO extends BaseDAO {
         if ( msgId != null ) {
             sb.append(" AND MSG_ID = :msgId ");
         }
+        sb.append(" ORDER BY MSG_ID DESC ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());

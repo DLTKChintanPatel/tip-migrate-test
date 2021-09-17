@@ -83,7 +83,7 @@ public class GDmCustomerRelService {
             } 
             
             gDmCustomerRelObj.setDmDocumentPk(req.getDmDocumentPk());
-            gDmCustomerRelObj.setDateModified(dateUtils.getCurrentDBDate());
+            gDmCustomerRelObj.setDateModified(dateUtils.getCurrentUTCDate());
             gDmCustomerRelObj.setWhoModified(userInfo.getLoginId());
             gDmCustomerRelDAO.saveGDmCustomerRel(gDmCustomerRelObj, isNew);
             //success = gDmCustomerRelObj.getGDmCustomerRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";

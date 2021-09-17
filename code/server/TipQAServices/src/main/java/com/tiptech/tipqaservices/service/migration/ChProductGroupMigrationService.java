@@ -1,10 +1,11 @@
-// LINT_TAG 177500EC716BF97C3D6B2DD49AFAF69A9081B05E7C949D88E320DD51C5A2FB98
+// LINT_TAG 7AF6DE564AB23503D4AF65A36095B7BA6FCC10265999D050F4EDB072E9DE8B46
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class ChProductGroupMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> productGroups, List<String> businessUnitList) {
-        Set<String> newProductGroups = productGroups.stream().filter(group -> !exportTracker.getChProductGroupSet().contains(group)).collect(Collectors.toSet());
+        Set<String> newProductGroups = productGroups.stream().filter(group -> !exportTracker.getChProductGroupSet().contains(group) && !StringHelper.isNullorEmpty(group)).collect(Collectors.toSet());
         if (!newProductGroups.isEmpty()) {
             try {
                 List<ChProductGroup> productGroupList = complaintHandlingDAO.getChTypeRelData(
@@ -54,10 +55,10 @@ public class ChProductGroupMigrationService extends BaseMigrationService {
                     newProductGroups.remove(productGroup.getProductGroup());
                 }
                 for (String productGroup : newProductGroups) {
-                    exportTracker.logExportFailure(recordType, productGroup, null);
+                    exportTracker.logNotFound(recordType, productGroup);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newProductGroups), ex);
+                exportTracker.logExportFailureInBatch(recordType, newProductGroups, ex);
                 throw ex;
             }
         }
@@ -66,35 +67,39 @@ public class ChProductGroupMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChProductGroupList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, ChProductGroup> existingChProductGroup = getExistingProductGroupMap(resultantMigrationDTO.getChProductGroupList(), businessUnitList);
-            for (ChProductGroup productGroup : resultantMigrationDTO.getChProductGroupList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChProductGroup.get(productGroup.getProductGroup()) != null, importTracker);
-                RecordAndStatus<ChProductGroup> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChProductGroupMap(), productGroup.getProductGroup(), productGroup);
-                if (!isNull(operationType)) {
-                    try {
-                        productGroup.setDateRevised(currentDate);
-                        productGroup.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            ChProductGroup previousRecord = existingChProductGroup.get(productGroup.getProductGroup());
-                            productGroup.setChProductGroupPk(previousRecord.getChProductGroupPk());
-                            productGroup.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            productGroup.setChProductGroupPk(0);
-                            productGroup.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, ChProductGroup> existingChProductGroup = getExistingProductGroupMap(resultantMigrationDTO.getChProductGroupList(), businessUnitList);
+                for (ChProductGroup productGroup : resultantMigrationDTO.getChProductGroupList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChProductGroup.get(productGroup.getProductGroup()) != null, importTracker);
+                    RecordAndStatus<ChProductGroup> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChProductGroupMap(), productGroup.getProductGroup(), productGroup);
+                    if (!isNull(operationType)) {
+                        try {
+                            productGroup.setDateRevised(currentDate);
+                            productGroup.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                ChProductGroup previousRecord = existingChProductGroup.get(productGroup.getProductGroup());
+                                productGroup.setChProductGroupPk(previousRecord.getChProductGroupPk());
+                                productGroup.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                productGroup.setChProductGroupPk(0);
+                                productGroup.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            complaintHandlingDAO.saveOrUpdate(productGroup);
+                            importTracker.logSaveSuccessful(recordType, productGroup.getProductGroup(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, productGroup.getProductGroup(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        complaintHandlingDAO.saveOrUpdate(productGroup);
-                        importTracker.logSaveSuccessful(recordType, productGroup.getProductGroup(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, productGroup.getProductGroup());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, productGroup.getProductGroup(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, productGroup.getProductGroup());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

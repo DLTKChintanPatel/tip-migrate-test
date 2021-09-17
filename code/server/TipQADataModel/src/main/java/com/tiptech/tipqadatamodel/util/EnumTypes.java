@@ -1,10 +1,12 @@
-// LINT_TAG DEF76D3EAFAE135987DCF2B071DE1E452B8B79B31E2A5AD720555EC500A395EC
+// LINT_TAG E551BA59D5D8DD00DE06197A08AB195131BF930DCDB1B1611CD6581813D58B8
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class EnumTypes {
@@ -200,6 +202,7 @@ public final class EnumTypes {
                 case "APQ":
                 case "FME":
                 case "RSK":
+                case "CM":
                     isSupported = true;
                 default:
                     break;
@@ -521,6 +524,26 @@ public final class EnumTypes {
             return ENUM_MAP.get(value);
         }
     };
+
+    public enum EXPORT_IMPORT_LOG_LEVEL {
+        FATAL (0),
+        EXCEPTION (1),
+        ERROR (2),
+        WARNING (3),
+        DETAIL (4),
+        DEBUG (5);
+
+        private final int value;
+
+        EXPORT_IMPORT_LOG_LEVEL(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+
+    }
     
     public static enum BACKGROUND_AGENT_LOG_OPTION {
         ERROR ("Errors"),
@@ -887,6 +910,58 @@ public final class EnumTypes {
         private final String value;
 
         QUERY_RELATION(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum TIMEZONE_ID {
+        UTC("UTC"),
+        DEFAULT(TimeZone.getDefault().getID());
+
+        private final String value;
+        TIMEZONE_ID(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public enum CM_RECORD_STATUS {
+        NEW("NEW"),
+        WP("WP"),
+        WA("WA"),
+        WCL("WCL"),
+        CLS("CLS"),
+        VD("VD");
+        private final String value;
+
+        CM_RECORD_STATUS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static CM_RECORD_STATUS from(String value) {
+            return Arrays.stream(CM_RECORD_STATUS.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
+    }
+
+    public static enum CM_SCREEN_NAME {
+        CM_IDENTIFICATION("cmIdentification");
+
+        private final String value;
+
+        private CM_SCREEN_NAME(String value) {
             this.value = value;
         }
 

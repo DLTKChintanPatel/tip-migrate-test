@@ -1,6 +1,11 @@
-// LINT_TAG F61608B5A94708C58F56A7CEE19E67130924CDDCBB855F5676C01A1C587C618
+// LINT_TAG 76AD06A3CA3932E66ACABEB5FC2913A7B060954E083C3CDA3ABD50DE2119E491
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -10,6 +15,8 @@ public class SnSpecInstReviewHist extends DomainBase {
     private String workOrder;
     private String businessUnit;
     private String acknowledgedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateAcknowledged;
     private long stepOrder;
     private long stepOrderSub;

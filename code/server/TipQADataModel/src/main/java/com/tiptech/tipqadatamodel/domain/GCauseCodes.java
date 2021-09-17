@@ -1,12 +1,13 @@
-// LINT_TAG F3F7E741360DAAF1F6EE36C8850074F2FED7A3D27C8586B152AAAB557A4A020E
+// LINT_TAG B99DDA25C8F04C39186F0DB938CC5DED46A6B07DADC4729DDD3CAA26E1FD2603
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -40,8 +41,8 @@ public class GCauseCodes  extends DomainBase {
      private String updateSkipLotCls;
      private String costpointDisposition;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateRevised;
 
     public GCauseCodes() {

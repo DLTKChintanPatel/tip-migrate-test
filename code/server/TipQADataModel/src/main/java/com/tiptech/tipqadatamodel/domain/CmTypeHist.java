@@ -1,4 +1,4 @@
-// LINT_TAG 81C165BFECC5482719401136E22C904A5350D0CE6DD3372F4CA73F3B78CB23DC
+// LINT_TAG A9185E51C9C54901B8538905B18359A14937CD32E59BA0F93E871ADFFEF2B33F
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -34,6 +34,78 @@ public class CmTypeHist extends DomainBase {
     @JsonSerialize(using= JsonDateDetailedSerializer.class)
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateModified;
+
+    private Long escNotifyNew;
+    private Long escOverdueNew;
+    private Long escNotifyWp;
+    private Long escOverdueWp;
+    private Long escNotifyWa;
+    private Long escOverdueWa;
+    private Long escNotifyWcl;
+    private Long escOverdueWcl;
+    private String notifiTempltWarnUser;
+    private String notifiTempltEscalation;
+    private String reqTaskActionDueDate;
+    private String sendTaskEmailAssigned;
+    private String sendTaskEmailPrior;
+    private String notifiTempltTaskCompleted;
+    private String notifiTempltReassigned;
+    private String sendEmailReassigned;
+
+    //comments
+    private Long commentsMtsn;
+    private long attachmentGrp;
+
+    // UI Configuration - Identification
+    private String forceCmSummary;
+    private String snValidate;
+    private String pnValidate;
+    private String contractValidate;
+    private String projectValidate;
+    private String poNumberValidate;
+    private String programValidate;
+    private String customerNumberValidate;
+
+    // Integration
+    private String reqlinkedCaClsBefCompCm;
+    private String transferTextGenCA;
+    private String useCmTypeToCaTypeRel;
+    // Validation
+    private String reqCategoryCode;
+    private String reqChangeClassification;
+    private String reqChangeDesc;
+    private String reqChangeEffectivity;
+    private String reqChangePriority;
+    private String reqDmNumber;
+    private String reqReasonForChange;
+    // Void / Revision / Reassingment
+    private String alwVdFromNew;
+    private String alwVdFromWp;
+    private String alwVdFromWa;
+    private String alwVdFromWcl;
+    private String alwVdFromCls;
+    private String restrictCls;
+    private String alwRvrsFromCls;
+    private String rvrsCmntPrmpt;
+    private String forceReverseComment;
+    private String reasCmntPrmpt;
+    private String forceReassignComment;
+    private String resetEscIfReassign;
+    private String limitReassignToAuthor;
+
+    // missing not nullable fields in DB
+    private String lockSupplierFld;
+    private String lockPnFld;
+    private String lockContractFld;
+    private String lockProjectFld;
+    private String lockPoFld;
+    private String lockPlannerFld;
+    private String lockProgramFld;
+    private String lockCustomerNumber;
+    private String lockPoLineFld;
+    private String lockSiteCode;
+    private String lockBuyerFld;
+    private String ownerValidate;
 
     // TODO: more fields are yet to be added
 
@@ -215,5 +287,493 @@ public class CmTypeHist extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public Long getEscNotifyNew() {
+        return escNotifyNew;
+    }
+
+    public void setEscNotifyNew(Long escNotifyNew) {
+        this.escNotifyNew = escNotifyNew;
+    }
+
+    public Long getEscOverdueNew() {
+        return escOverdueNew;
+    }
+
+    public void setEscOverdueNew(Long escOverdueNew) {
+        this.escOverdueNew = escOverdueNew;
+    }
+
+    public Long getEscNotifyWp() {
+        return escNotifyWp;
+    }
+
+    public void setEscNotifyWp(Long escNotifyWp) {
+        this.escNotifyWp = escNotifyWp;
+    }
+
+    public Long getEscOverdueWp() {
+        return escOverdueWp;
+    }
+
+    public void setEscOverdueWp(Long escOverdueWp) {
+        this.escOverdueWp = escOverdueWp;
+    }
+
+    public Long getEscNotifyWa() {
+        return escNotifyWa;
+    }
+
+    public void setEscNotifyWa(Long escNotifyWa) {
+        this.escNotifyWa = escNotifyWa;
+    }
+
+    public Long getEscOverdueWa() {
+        return escOverdueWa;
+    }
+
+    public void setEscOverdueWa(Long escOverdueWa) {
+        this.escOverdueWa = escOverdueWa;
+    }
+
+    public Long getEscNotifyWcl() {
+        return escNotifyWcl;
+    }
+
+    public void setEscNotifyWcl(Long escNotifyWcl) {
+        this.escNotifyWcl = escNotifyWcl;
+    }
+
+    public Long getEscOverdueWcl() {
+        return escOverdueWcl;
+    }
+
+    public void setEscOverdueWcl(Long escOverdueWcl) {
+        this.escOverdueWcl = escOverdueWcl;
+    }
+
+    public String getForceCmSummary() {
+        return forceCmSummary;
+    }
+
+    public void setForceCmSummary(String forceCmSummary) {
+        this.forceCmSummary = forceCmSummary;
+    }
+
+    public String getSnValidate() {
+        return snValidate;
+    }
+
+    public void setSnValidate(String snValidate) {
+        this.snValidate = snValidate;
+    }
+
+    public String getPnValidate() {
+        return pnValidate;
+    }
+
+    public void setPnValidate(String pnValidate) {
+        this.pnValidate = pnValidate;
+    }
+
+    public String getContractValidate() {
+        return contractValidate;
+    }
+
+    public void setContractValidate(String contractValidate) {
+        this.contractValidate = contractValidate;
+    }
+
+    public String getProjectValidate() {
+        return projectValidate;
+    }
+
+    public void setProjectValidate(String projectValidate) {
+        this.projectValidate = projectValidate;
+    }
+
+    public String getPoNumberValidate() {
+        return poNumberValidate;
+    }
+
+    public void setPoNumberValidate(String poNumberValidate) {
+        this.poNumberValidate = poNumberValidate;
+    }
+
+    public String getProgramValidate() {
+        return programValidate;
+    }
+
+    public void setProgramValidate(String programValidate) {
+        this.programValidate = programValidate;
+    }
+
+    public String getCustomerNumberValidate() {
+        return customerNumberValidate;
+    }
+
+    public void setCustomerNumberValidate(String customerNumberValidate) {
+        this.customerNumberValidate = customerNumberValidate;
+    }
+
+    public String getReqlinkedCaClsBefCompCm() {
+        return reqlinkedCaClsBefCompCm;
+    }
+
+    public void setReqlinkedCaClsBefCompCm(String reqlinkedCaClsBefCompCm) {
+        this.reqlinkedCaClsBefCompCm = reqlinkedCaClsBefCompCm;
+    }
+
+    public String getTransferTextGenCA() {
+        return transferTextGenCA;
+    }
+
+    public void setTransferTextGenCA(String transferTextGenCA) {
+        this.transferTextGenCA = transferTextGenCA;
+    }
+
+    public String getUseCmTypeToCaTypeRel() {
+        return useCmTypeToCaTypeRel;
+    }
+
+    public void setUseCmTypeToCaTypeRel(String useCmTypeToCaTypeRel) {
+        this.useCmTypeToCaTypeRel = useCmTypeToCaTypeRel;
+    }
+
+    public String getReqCategoryCode() {
+        return reqCategoryCode;
+    }
+
+    public void setReqCategoryCode(String reqCategoryCode) {
+        this.reqCategoryCode = reqCategoryCode;
+    }
+
+    public String getReqChangeClassification() {
+        return reqChangeClassification;
+    }
+
+    public void setReqChangeClassification(String reqChangeClassification) {
+        this.reqChangeClassification = reqChangeClassification;
+    }
+
+    public String getReqChangeDesc() {
+        return reqChangeDesc;
+    }
+
+    public void setReqChangeDesc(String reqChangeDesc) {
+        this.reqChangeDesc = reqChangeDesc;
+    }
+
+    public String getReqChangeEffectivity() {
+        return reqChangeEffectivity;
+    }
+
+    public void setReqChangeEffectivity(String reqChangeEffectivity) {
+        this.reqChangeEffectivity = reqChangeEffectivity;
+    }
+
+    public String getReqChangePriority() {
+        return reqChangePriority;
+    }
+
+    public void setReqChangePriority(String reqChangePriority) {
+        this.reqChangePriority = reqChangePriority;
+    }
+
+    public String getReqDmNumber() {
+        return reqDmNumber;
+    }
+
+    public void setReqDmNumber(String reqDmNumber) {
+        this.reqDmNumber = reqDmNumber;
+    }
+
+    public String getReqReasonForChange() {
+        return reqReasonForChange;
+    }
+
+    public void setReqReasonForChange(String reqReasonForChange) {
+        this.reqReasonForChange = reqReasonForChange;
+    }
+
+    public String getAlwVdFromNew() {
+        return alwVdFromNew;
+    }
+
+    public void setAlwVdFromNew(String alwVdFromNew) {
+        this.alwVdFromNew = alwVdFromNew;
+    }
+
+    public String getAlwVdFromWp() {
+        return alwVdFromWp;
+    }
+
+    public void setAlwVdFromWp(String alwVdFromWp) {
+        this.alwVdFromWp = alwVdFromWp;
+    }
+
+    public String getAlwVdFromWa() {
+        return alwVdFromWa;
+    }
+
+    public void setAlwVdFromWa(String alwVdFromWa) {
+        this.alwVdFromWa = alwVdFromWa;
+    }
+
+    public String getAlwVdFromWcl() {
+        return alwVdFromWcl;
+    }
+
+    public void setAlwVdFromWcl(String alwVdFromWcl) {
+        this.alwVdFromWcl = alwVdFromWcl;
+    }
+
+    public String getAlwVdFromCls() {
+        return alwVdFromCls;
+    }
+
+    public void setAlwVdFromCls(String alwVdFromCls) {
+        this.alwVdFromCls = alwVdFromCls;
+    }
+
+    public String getRestrictCls() {
+        return restrictCls;
+    }
+
+    public void setRestrictCls(String restrictCls) {
+        this.restrictCls = restrictCls;
+    }
+
+    public String getAlwRvrsFromCls() {
+        return alwRvrsFromCls;
+    }
+
+    public void setAlwRvrsFromCls(String alwRvrsFromCls) {
+        this.alwRvrsFromCls = alwRvrsFromCls;
+    }
+
+    public String getRvrsCmntPrmpt() {
+        return rvrsCmntPrmpt;
+    }
+
+    public void setRvrsCmntPrmpt(String rvrsCmntPrmpt) {
+        this.rvrsCmntPrmpt = rvrsCmntPrmpt;
+    }
+
+    public String getForceReverseComment() {
+        return forceReverseComment;
+    }
+
+    public void setForceReverseComment(String forceReverseComment) {
+        this.forceReverseComment = forceReverseComment;
+    }
+
+    public String getReasCmntPrmpt() {
+        return reasCmntPrmpt;
+    }
+
+    public void setReasCmntPrmpt(String reasCmntPrmpt) {
+        this.reasCmntPrmpt = reasCmntPrmpt;
+    }
+
+    public String getForceReassignComment() {
+        return forceReassignComment;
+    }
+
+    public void setForceReassignComment(String forceReassignComment) {
+        this.forceReassignComment = forceReassignComment;
+    }
+
+    public String getResetEscIfReassign() {
+        return resetEscIfReassign;
+    }
+
+    public void setResetEscIfReassign(String resetEscIfReassign) {
+        this.resetEscIfReassign = resetEscIfReassign;
+    }
+
+    public String getLimitReassignToAuthor() {
+        return limitReassignToAuthor;
+    }
+
+    public void setLimitReassignToAuthor(String limitReassignToAuthor) {
+        this.limitReassignToAuthor = limitReassignToAuthor;
+    }
+
+    public String getLockSupplierFld() {
+        return lockSupplierFld;
+    }
+
+    public void setLockSupplierFld(String lockSupplierFld) {
+        this.lockSupplierFld = lockSupplierFld;
+    }
+
+    public String getLockPnFld() {
+        return lockPnFld;
+    }
+
+    public void setLockPnFld(String lockPnFld) {
+        this.lockPnFld = lockPnFld;
+    }
+
+    public String getLockContractFld() {
+        return lockContractFld;
+    }
+
+    public void setLockContractFld(String lockContractFld) {
+        this.lockContractFld = lockContractFld;
+    }
+
+    public String getLockProjectFld() {
+        return lockProjectFld;
+    }
+
+    public void setLockProjectFld(String lockProjectFld) {
+        this.lockProjectFld = lockProjectFld;
+    }
+
+    public String getLockPoFld() {
+        return lockPoFld;
+    }
+
+    public void setLockPoFld(String lockPoFld) {
+        this.lockPoFld = lockPoFld;
+    }
+
+    public String getLockPlannerFld() {
+        return lockPlannerFld;
+    }
+
+    public void setLockPlannerFld(String lockPlannerFld) {
+        this.lockPlannerFld = lockPlannerFld;
+    }
+
+    public String getLockProgramFld() {
+        return lockProgramFld;
+    }
+
+    public void setLockProgramFld(String lockProgramFld) {
+        this.lockProgramFld = lockProgramFld;
+    }
+
+    public String getLockCustomerNumber() {
+        return lockCustomerNumber;
+    }
+
+    public void setLockCustomerNumber(String lockCustomerNumber) {
+        this.lockCustomerNumber = lockCustomerNumber;
+    }
+
+    public String getLockPoLineFld() {
+        return lockPoLineFld;
+    }
+
+    public void setLockPoLineFld(String lockPoLineFld) {
+        this.lockPoLineFld = lockPoLineFld;
+    }
+
+    public String getLockSiteCode() {
+        return lockSiteCode;
+    }
+
+    public void setLockSiteCode(String lockSiteCode) {
+        this.lockSiteCode = lockSiteCode;
+    }
+
+    public String getLockBuyerFld() {
+        return lockBuyerFld;
+    }
+
+    public void setLockBuyerFld(String lockBuyerFld) {
+        this.lockBuyerFld = lockBuyerFld;
+    }
+
+    public String getOwnerValidate() {
+        return ownerValidate;
+    }
+
+    public void setOwnerValidate(String ownerValidate) {
+        this.ownerValidate = ownerValidate;
+    }
+
+    public String getNotifiTempltWarnUser() {
+        return notifiTempltWarnUser;
+    }
+
+    public void setNotifiTempltWarnUser(String notifiTempltWarnUser) {
+        this.notifiTempltWarnUser = notifiTempltWarnUser;
+    }
+
+    public String getNotifiTempltEscalation() {
+        return notifiTempltEscalation;
+    }
+
+    public void setNotifiTempltEscalation(String notifiTempltEscalation) {
+        this.notifiTempltEscalation = notifiTempltEscalation;
+    }
+
+    public String getReqTaskActionDueDate() {
+        return reqTaskActionDueDate;
+    }
+
+    public void setReqTaskActionDueDate(String reqTaskActionDueDate) {
+        this.reqTaskActionDueDate = reqTaskActionDueDate;
+    }
+
+    public String getSendTaskEmailAssigned() {
+        return sendTaskEmailAssigned;
+    }
+
+    public void setSendTaskEmailAssigned(String sendTaskEmailAssigned) {
+        this.sendTaskEmailAssigned = sendTaskEmailAssigned;
+    }
+
+    public String getSendTaskEmailPrior() {
+        return sendTaskEmailPrior;
+    }
+
+    public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
+        this.sendTaskEmailPrior = sendTaskEmailPrior;
+    }
+
+    public String getNotifiTempltTaskCompleted() {
+        return notifiTempltTaskCompleted;
+    }
+
+    public void setNotifiTempltTaskCompleted(String notifiTempltTaskCompleted) {
+        this.notifiTempltTaskCompleted = notifiTempltTaskCompleted;
+    }
+
+    public String getNotifiTempltReassigned() {
+        return notifiTempltReassigned;
+    }
+
+    public void setNotifiTempltReassigned(String notifiTempltReassigned) {
+        this.notifiTempltReassigned = notifiTempltReassigned;
+    }
+
+    public String getSendEmailReassigned() {
+        return sendEmailReassigned;
+    }
+
+    public void setSendEmailReassigned(String sendEmailReassigned) {
+        this.sendEmailReassigned = sendEmailReassigned;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 7CA59F52D2C27D009239F493A76A7ED6D5839FF0C588D8A04D69847321DF8610
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -22,6 +28,8 @@ public class GtCalCriteriahstResponseDTO extends BaseDTO {
     private String critDesc;
     private String measurementReq;
     private String alwNumValues;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date critDate;
     private String whoModified;
     private BigDecimal specMin;

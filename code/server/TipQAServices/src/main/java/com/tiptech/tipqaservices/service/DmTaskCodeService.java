@@ -1,4 +1,4 @@
-// LINT_TAG 2950ACBF0501F880AD04B62FF2606F4B9B8DA2D8CCE84DE2EF98CEE7A571AE00
+// LINT_TAG AA02A37F03234CB68B66EE620039E68220B1AB6435994660206B99CF04B65293
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,26 +9,28 @@ package com.tiptech.tipqaservices.service;
 //import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 //import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
-//import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
-//import com.tiptech.tipqadatamodel.dao.GSetupDAO;
-//import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-//import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.GTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.GTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateDmTaskCodeResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+//import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
+//import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+//import com.tiptech.tipqadatamodel.dao.UserDAO;
+//import com.tiptech.tipqadatamodel.util.DateUtils;
 
 /**
  *
@@ -72,7 +74,7 @@ public class DmTaskCodeService {
                 gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getTaskPlanText(), request.getGTaskCode().getTaskPlanMtsn()));
             }
             
-            gTaskCode.setDateModified(dateUtils.getCurrentDBDate());
+            gTaskCode.setDateModified(dateUtils.getCurrentUTCDate());
             gTaskCode.setWhoModified(userInfo.getLoginId());
             dmTaskCodeDAO.saveOrUpdate(gTaskCode);
             response.setGTaskCode(dmTaskCodeDAO.getDMTaskCode(businessUnitList, gTaskCode.getTaskCode(), gTaskCode.getRStatus()));
@@ -93,7 +95,7 @@ public class DmTaskCodeService {
         }
         List<GTaskCode> result = dmTaskCodeDAO.getDMTaskCode(buList, req.getTaskCode(), req.getTaskDesc(),
                 req.getTaskPlanCompletion(), req.getAppliesToDM(), rstat, req.getAppliesToAPQ(), req.getHeader(),
-                req.getRiskAssesmentRequired(), req.getAlwScheduleStatImpactApq());
+                req.getRiskAssesmentRequired(), req.getAlwScheduleStatImpactApq(), req.getAppliesToCM());
         if(result.size()>0){
             for(GTaskCode gTaskCodeObj:result){
                 gTaskCodeObj.setStringTaskPlanMtsn(getConvertedTextOfMemo("G", gTaskCodeObj.getBusinessUnit(), gTaskCodeObj.getTaskPlanMtsn(), gTaskCodeObj.getRStatus()));
@@ -110,7 +112,7 @@ public class DmTaskCodeService {
     public DmTaskCodeResponseDTO getDmTaskCodeList(GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(buList, null, null, null, req.getAppliesToDM(), "A", req.getAppliesToAPQ(), null, null, null);
+        List<GTaskCode> dmTaskCodeList = dmTaskCodeDAO.getDMTaskCode(buList, null, null, null, req.getAppliesToDM(), "A", req.getAppliesToAPQ(), null, null, null, req.getAppliesToCM());
         response.setDmTaskCodeList(dmTaskCodeList);
         return response;
     }

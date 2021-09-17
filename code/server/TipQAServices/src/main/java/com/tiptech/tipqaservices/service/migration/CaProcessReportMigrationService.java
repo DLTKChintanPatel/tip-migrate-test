@@ -1,9 +1,10 @@
-// LINT_TAG 46C00F472BEAC01D68AC5D783599BE4B8692D7E2AF3B93254901D7D2FD07FABA
+// LINT_TAG C9196169501E62CDFC3D8FF1094A98193915E879BA0BA2C28A3CF172F3ABD0EA
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
     private UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> reportTypes, List<String> businessUnitList) {
-        Set<String> filteredReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getCaProcessReportSet().contains(reportType)).collect(Collectors.toSet());
+        Set<String> filteredReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getCaProcessReportSet().contains(reportType) && !StringHelper.isNullorEmpty(reportType)).collect(Collectors.toSet());
         if (!filteredReportTypes.isEmpty()) {
             try {
                 List<CaProcessReport> caProcessReportList = correctiveActionDAO.getCaProcessReportListByReportTypes(new ArrayList<>(filteredReportTypes), businessUnitList);
@@ -51,10 +52,10 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, caProcessReport.getCaRptType());
                 }
                 for (String reportType : filteredReportTypes) {
-                    exportTracker.logExportFailure(recordType, reportType, null);
+                    exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", filteredReportTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, filteredReportTypes, ex);
                 throw ex;
             }
         }
@@ -123,23 +124,27 @@ public class CaProcessReportMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getCaProcessReportList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Map<String, CaProcessReport> existingReportMap = getExistingCaProcessReportMap(resultantMigrationDTO.getCaProcessReportList(), businessUnitList);
-            for (CaProcessReport caProcessReport : resultantMigrationDTO.getCaProcessReportList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(caProcessReport.getCaRptType()) != null, importTracker);
-                RecordAndStatus<CaProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCaProcessReportMap(), caProcessReport.getCaRptType(), caProcessReport);
-                if (!isNull(operationType)) {
-                    try {
-                        saveOrUpdateCaProcessReport(caProcessReport, operationType, existingReportMap);
-                        importTracker.logSaveSuccessful(recordType, caProcessReport.getCaRptType(), operationType);
+            try {
+                Map<String, CaProcessReport> existingReportMap = getExistingCaProcessReportMap(resultantMigrationDTO.getCaProcessReportList(), businessUnitList);
+                for (CaProcessReport caProcessReport : resultantMigrationDTO.getCaProcessReportList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(caProcessReport.getCaRptType()) != null, importTracker);
+                    RecordAndStatus<CaProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCaProcessReportMap(), caProcessReport.getCaRptType(), caProcessReport);
+                    if (!isNull(operationType)) {
+                        try {
+                            saveOrUpdateCaProcessReport(caProcessReport, operationType, existingReportMap);
+                            importTracker.logSaveSuccessful(recordType, caProcessReport.getCaRptType(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, caProcessReport.getCaRptType(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, caProcessReport.getCaRptType());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, caProcessReport.getCaRptType(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, caProcessReport.getCaRptType());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

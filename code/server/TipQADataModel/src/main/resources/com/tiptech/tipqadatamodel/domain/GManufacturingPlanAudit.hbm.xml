@@ -76,6 +76,26 @@
         <property name="mrpRouteRev" type="string">
             <column length="6" name="MRP_ROUTE_REV"/>
         </property>
+        <property name="cmNumber" type="string">
+            <column length="10" name="CMNUMBER">
+                <comment>Holds the change management record number if there is any CM record associated with the plan</comment>
+            </column>
+        </property>
+        <property name="cmDateCreated" type="timestamp">
+            <column length="7" name="CM_DATE_CREATED">
+                <comment>Holds the date when the associated change management document has been created</comment>
+            </column>
+        </property>
+        <property name="cmStatus" type="string">
+            <column length="3" name="CM_STATUS">
+                <comment>Holds the change management record's status if there is any CM record associated with the plan</comment>
+            </column>
+        </property>
+        <property name="cmDateClosed" type="timestamp">
+            <column length="7" name="CM_DATE_CLOSED">
+                <comment>Holds the date when the associated change management document has been closed</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

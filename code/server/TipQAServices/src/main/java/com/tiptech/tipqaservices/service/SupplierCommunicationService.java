@@ -169,7 +169,7 @@ public class SupplierCommunicationService {
         letterSetup.setMonthsBlendedHist((request.getLetterSetup().getMonthsBlendedHist() == null) ? "F": request.getLetterSetup().getMonthsBlendedHist());
         
         letterSetup.setRevisedBy(request.getLoginId());
-        letterSetup.setRevisionDate(dateUtils.getCurrentDBDate());
+        letterSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
         response = supplierCommunicationDao.saveLetterSetup(letterSetup, request.getLetterSetupQm(), request.getDatabaseType());
         return response;
     } 

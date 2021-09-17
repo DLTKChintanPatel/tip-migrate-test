@@ -1,9 +1,10 @@
-// LINT_TAG BE54233E294660AE3A1AF7680F390AF838E1E6CB4CD2382B9A45C6FF1522411A
+// LINT_TAG 5F9763B37E442ACE99031E44037A62FE955D0C0DE0C6AC6F5F3A35FEB3698DBD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -39,7 +40,7 @@ public class ChProcessReportMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> reportTypes, List<String> businessUnitList) {
-        Set<String> newReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getChProcessReportSet().contains(reportType)).collect(Collectors.toSet());
+        Set<String> newReportTypes = reportTypes.stream().filter(reportType -> !exportTracker.getChProcessReportSet().contains(reportType) && !StringHelper.isNullorEmpty(reportType)).collect(Collectors.toSet());
         if (!newReportTypes.isEmpty()) {
             try {
                 List<ChProcessReport> chProcessReportList = complaintHandlingDAO.getChTypeRelData(
@@ -55,10 +56,10 @@ public class ChProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, chProcessReport.getChRptType());
                 }
                 for (String reportType : newReportTypes) {
-                    exportTracker.logExportFailure(recordType, reportType, null);
+                    exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newReportTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newReportTypes, ex);
                 throw ex;
             }
         }
@@ -74,24 +75,28 @@ public class ChProcessReportMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChProcessReportList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, ChProcessReport> existingReportMap = getExistingChProcessReportMap(resultantMigrationDTO.getChProcessReportList(), businessUnitList);
-            for (ChProcessReport chProcessReport : resultantMigrationDTO.getChProcessReportList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(chProcessReport.getChRptType()) != null, importTracker);
-                RecordAndStatus<ChProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChProcessReportMap(), chProcessReport.getChRptType(), chProcessReport);
-                if (!isNull(operationType)) {
-                    try {
-                        importChProcessReport(chProcessReport, operationType, existingReportMap);
-                        importTracker.logSaveSuccessful(recordType, chProcessReport.getChRptType(), operationType);
+            try {
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, ChProcessReport> existingReportMap = getExistingChProcessReportMap(resultantMigrationDTO.getChProcessReportList(), businessUnitList);
+                for (ChProcessReport chProcessReport : resultantMigrationDTO.getChProcessReportList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(chProcessReport.getChRptType()) != null, importTracker);
+                    RecordAndStatus<ChProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChProcessReportMap(), chProcessReport.getChRptType(), chProcessReport);
+                    if (!isNull(operationType)) {
+                        try {
+                            importChProcessReport(chProcessReport, operationType, existingReportMap);
+                            importTracker.logSaveSuccessful(recordType, chProcessReport.getChRptType(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, chProcessReport.getChRptType(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, chProcessReport.getChRptType());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, chProcessReport.getChRptType(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, chProcessReport.getChRptType());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
