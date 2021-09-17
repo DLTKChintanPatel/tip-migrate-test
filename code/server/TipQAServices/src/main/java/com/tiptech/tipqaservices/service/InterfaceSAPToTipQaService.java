@@ -209,7 +209,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
 
     private String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, SAPAgentServiceName sapAgentServiceName, Date lastRanDate) {
         String url = getUrlForSAPAgent(agentName, sapAgentServiceName);
-        return url.replace("%lastRanDate%", dateFormatter.format(lastRanDate));
+        return url.replace("%lastRanDate%", timeStampFormatter.format(lastRanDate));
     }
 
 
