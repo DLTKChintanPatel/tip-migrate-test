@@ -1,4 +1,4 @@
-// LINT_TAG D94CB824907D081C977CEDF225F2FCF0F3B18C0CAACF4CEBF60E64F3A7A44DE2
+// LINT_TAG FDC09446254A8C7F2110F138C69404C9854D136E099D6D2582B41C5C3F70C93A
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -89,8 +89,7 @@ class CmTypeController extends ComponentController {
 
     createNewCmType() {
         this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
+        this.dataModified();
         this.domain.currentSelectedRecord = this.getNewCmType();
         this.navigateToActivationTab();
     }
@@ -102,7 +101,57 @@ class CmTypeController extends ComponentController {
     openDeleteConfirmModal() {
         this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteSelectedRecord();
+                this.checkIfTypeIsAssociatedWithActiveCmRecord();
+            }
+        });
+    }
+
+    checkIfTypeIsAssociatedWithActiveCmRecord() {
+        let params = {
+            "queryType": "CM"
+        };
+
+        let conditions = {
+            "relation":   "AND",
+            "conditions": [
+                {
+                    "columnValue":    1256, // TODO: need to change according to the order
+                    "operationValue": "430", // TODO: need to change according to the order
+                    "criteriaValue":  [ this.domain.currentSelectedRecord.type ]
+                },
+                {
+                    "columnValue":    1255, // TODO: need to change according to the order
+                    "operationValue": "20",
+                    "criteriaValue":  [ "VD" ]
+                },
+                {
+                    "columnValue":    1255, // TODO: need to change according to the order
+                    "operationValue": "20",
+                    "criteriaValue":  [ "CLS" ]
+                }
+            ]
+        };
+        params.conditions = JSON.stringify(conditions);
+        params.showDetail = false;
+
+        this.loadCmListForDelete(params);
+    }
+
+    loadCmListForDelete(params) {
+        this.dataService.queryCmList(params).then(data => {
+            if (data.data.message && data.data.message != 'RESULT_EXCEEDED_MAX_RECORD_COUNT') {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.data.cmResultDTOList && data.data.cmResultDTOList.length > 0) {
+                    let warningMessage = this.getVariMessage('CM_TYPE_YOU_ARE_DELETING_IS_USED_BY_ACTIVE_DOCUMENT_DO_YOU_WISH_TO_CONTINUE');
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.deleteSelectedRecord();
+                        }
+                    });
+                } else {
+                    this.deleteSelectedRecord();
+                }
             }
         });
     }
@@ -204,7 +253,7 @@ class CmTypeController extends ComponentController {
                     } else {
                         this.domain.showHistory = true;
 
-                        this.domain.savedCurrentRecordIndex = angular.copy(this.domain.currentRecordIndex);
+                        this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;
                         this.domain.savedCurrentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
                         this.domain.savedCmTypeGridData = angular.copy(this.domain.cmTypeGridData);
                         this.domain.savedCmTypeGridResults = angular.copy(this.domain.cmTypeGridResults);
@@ -256,30 +305,30 @@ class CmTypeController extends ComponentController {
             "loginApprWclAssignee":     null,
             "loginApprWclCcEmail":      null,
             "loginApprWclPriInterCont": false,
-            "reqlinkedCaClsBefCompCm":  "F",
-            "transferTextGenCA":        "T",
-            "useCmTypeToCaTypeRel":     "F",
-            "reqCategoryCode":          "T",
-            "reqChangeClassification":  "T",
-            "reqChangeDesc":            "T",
-            "reqChangeEffectivity":     "T",
-            "reqChangePriority":        "T",
-            "reqDmNumber":              "T",
-            "reqReasonForChange":       "T",
-            "alwVdFromNew":             "T",
-            "alwVdFromWp":              "T",
-            "alwVdFromWa":              "T",
-            "alwVdFromWcl":             "T",
-            "alwVdFromCls":             "T",
-            "restrictCls":              "F",
-            "alwRvrsFromCls":           "F",
-            "rvrsCmntPrmpt":            "F",
-            "forceReverseComment":      "F",
-            "reasCmntPrmpt":            "F",
-            "forceReassignComment":     "F",
-            "resetEscIfReassign":       "T",
-            "limitReassignToAuthor":    "F",
-            "forceCmSummary":           "F",
+            "reqlinkedCaClsBefCompCm":  false,
+            "transferTextGenCA":        true,
+            "useCmTypeToCaTypeRel":     false,
+            "reqCategoryCode":          true,
+            "reqChangeClassification":  true,
+            "reqChangeDesc":            true,
+            "reqChangeEffectivity":     true,
+            "reqChangePriority":        true,
+            "reqDmNumber":              true,
+            "reqReasonForChange":       true,
+            "alwVdFromNew":             true,
+            "alwVdFromWp":              true,
+            "alwVdFromWa":              true,
+            "alwVdFromWcl":             true,
+            "alwVdFromCls":             true,
+            "restrictCls":              false,
+            "alwRvrsFromCls":           false,
+            "rvrsCmntPrmpt":            false,
+            "forceReverseComment":      false,
+            "reasCmntPrmpt":            false,
+            "forceReassignComment":     false,
+            "resetEscIfReassign":       true,
+            "limitReassignToAuthor":    false,
+            "forceCmSummary":           false,
             "snValidate":               "O",
             "pnValidate":               "O",
             "contractValidate":         "O",
@@ -287,22 +336,22 @@ class CmTypeController extends ComponentController {
             "poNumberValidate":         "O",
             "programValidate":          "O",
             "customerNumberValidate":   "O",
-            "lockSupplierFld":          "F",
-            "lockPnFld":                "F",
-            "lockContractFld":          "F",
-            "lockProjectFld":           "F",
-            "lockPoFld":                "F",
-            "lockPlannerFld":           "F",
-            "lockProgramFld":           "F",
-            "lockCustomerNumber":       "F",
-            "lockPoLineFld":            "F",
-            "lockSiteCode":             "F",
-            "lockBuyerFld":             "F",
+            "lockSupplierFld":          false,
+            "lockPnFld":                false,
+            "lockContractFld":          false,
+            "lockProjectFld":           false,
+            "lockPoFld":                false,
+            "lockPlannerFld":           false,
+            "lockProgramFld":           false,
+            "lockCustomerNumber":       false,
+            "lockPoLineFld":            false,
+            "lockSiteCode":             false,
+            "lockBuyerFld":             false,
             "ownerValidate":            "O",
-            "reqTaskActionDueDate":     "T",
-            "sendTaskEmailAssigned":    "T",
-            "sendTaskEmailPrior":       "F",
-            "sendEmailReassigned":      "T",
+            "reqTaskActionDueDate":     true,
+            "sendTaskEmailAssigned":    true,
+            "sendTaskEmailPrior":       false,
+            "sendEmailReassigned":      true,
             "attachmentGrp":            0,
             "businessUnit":             this.userData.businessUnit
         };
@@ -344,15 +393,14 @@ class CmTypeController extends ComponentController {
     }
 
     checkShouldPreventStateChange() {
-        // TODO: Change the function accrodingly after integration of other tabs. APQ Type can be followed.
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
-        let relationTabList = [];
-        let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation' ];
+        let relationTabList = [ 'cmTypeRelApprovalGroup', 'cmTypeRelCaType', 'cmTypeRelProcessReport', 'cmTypeRelTaskPlanTemplate' ];
+        let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation', 'cmIntegration', 'cmValidation', 'cmVoidRevisionReassignment' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (cmTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.cmtype.cmtypeactivation' ];
+            let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmintegration.cmintegrationintegration', 'app.cmtype.cmintegration.cmmoduleintegration', 'app.cmtype.cmvalidation', 'app.cmtype.cmvoidrevisionreassignment' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
