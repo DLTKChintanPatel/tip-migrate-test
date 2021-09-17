@@ -1,4 +1,4 @@
-// LINT_TAG 95E0FF2B1D6AC49D94FF7EED2288C5AC182FB4D809F07C5A9125A8CA768EC23A
+// LINT_TAG 15BBBEA701A65BF25CF9F1F13A686CD213D0C5031BEFDEB254552B40F416E189
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10650,6 +10650,14 @@ class DataService {
 
     getExportImportLogs(params) {
         return this.doPut('importexportbuSettings/getExportImportLogs', params);
+    }
+
+    saveCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/getSavedData', params);
     }
 
     static factory($q, $http, restService) {

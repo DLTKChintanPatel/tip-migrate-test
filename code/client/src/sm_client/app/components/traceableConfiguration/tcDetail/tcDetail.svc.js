@@ -1,4 +1,4 @@
-// LINT_TAG A876F797D65EC751013E045825C5DCFBBF27918E4F21A502B2840415ADA9096
+// LINT_TAG 49FED8527258C5D2BA4A86E1FC680158A5865A83E9D7BCC0C01CB17A0139B800
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -97,6 +97,14 @@ class tcDetailService {
 
     updateRecordsToElementsRelation(params) {
         return this.dataService.updateRecordsToElementsRelation(params).then(result => result.data);
+    }
+
+    saveCustomElementDataForTraceableConfig(params) {
+        return this.dataService.saveCustomElementDataForTraceableConfig(params).then(result => result.data);
+    }
+
+    getSavedCustomElementDataForTraceableConfig(params) {
+        return this.dataService.getSavedCustomElementDataForTraceableConfig(params).then(result => result.data);
     }
 
     getLowerLevelGridColumns ( lang, userCanEdit, domain, isMassDataEntry ) {
