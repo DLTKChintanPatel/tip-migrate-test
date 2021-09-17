@@ -1,4 +1,4 @@
-// LINT_TAG D9EA57177F4BD2B5BB1326A2C0A9C8274143B08B6B00223A9E8513CD877E3A8F
+// LINT_TAG 5CFCA6628422CB42E4B284676BE7A248B9D5A550D94EAFC1CFB782DE0C3B597D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
@@ -10,6 +10,7 @@ import com.tiptech.tipqaservices.dto.GetRelatedSegmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateIntervalControlRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateRelatedSegmentRequestDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -77,11 +78,27 @@ public class ItemMasterController {
 
     @RequestMapping(value = "itemMaster/getRelatedSegmentList", method = RequestMethod.PUT)
     public @ResponseBody
-    GetRelatedSegmentListResponseDTO saveUpdateIntervalControl(@RequestBody GetRelatedSegmentListRequestDTO req) {
+    GetRelatedSegmentListResponseDTO getRelatedSegmentList(@RequestBody GetRelatedSegmentListRequestDTO req) {
         GetRelatedSegmentListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 return itemMasterService.getRelatedSegmentList( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRelatedSegmentListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "itemMaster/saveUpdateRelatedSegment", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetRelatedSegmentListResponseDTO saveUpdateRelatedSegment(@RequestBody SaveUpdateRelatedSegmentRequestDTO req) {
+        GetRelatedSegmentListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return itemMasterService.saveUpdateRelatedSegment( req );
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
