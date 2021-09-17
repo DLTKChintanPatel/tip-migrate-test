@@ -1,13 +1,16 @@
-// LINT_TAG 4D61CC249521076E4E31B4150BC140DA9736149FF9E643E9A8C26A11A3D9E02B
+// LINT_TAG 6D04879630B8EDB23A3B1C585BFE45F0B1C1E9DA05A4A2AF3F9E7FFCB7708616
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
+import com.tiptech.tipqadatamodel.dao.ConditionalFormatEmailHistoryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailHistory;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -34,6 +37,12 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
 
     @Autowired
     private ConditionalFormatDAO conditionalFormatDAO;
+
+    @Autowired
+    private ConditionalFormatEmailHistoryDAO emailHistoryDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
     
     
     @Override
@@ -140,6 +149,44 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
         return result;
     }
 
+    private boolean doesHaveOperationRelatedConditions(Set<String> columns) {
+        Set<String> relatedColumns = new HashSet<>();
+        relatedColumns.add("workCenter");
+        relatedColumns.add("operationCode");
+        relatedColumns.add("stepOrder");
+        relatedColumns.add("operationStatus");
+        relatedColumns.add("segmentType");
+        relatedColumns.add("segmentName");
+        relatedColumns.add("timeElapsed");
+        relatedColumns.add("timeRemain");
+        relatedColumns.add("timeLapseWarning");
+        relatedColumns.add("timeLapseExpirationDate");
+        relatedColumns.retainAll(columns);
+        return !relatedColumns.isEmpty();
+    }
+
+    private boolean doesHaveMaterialRelatedConditions(Set<String> columns) {
+        Set<String> relatedColumns = new HashSet<>();
+        relatedColumns.add("shelfLifeExpirationDate");
+        relatedColumns.add("roomTemperatureExpirationDate");
+        relatedColumns.add("coolerExpirationDate");
+        relatedColumns.add("remainingCoolerMinutes");
+        relatedColumns.retainAll(columns);
+        return !relatedColumns.isEmpty();
+    }
+
+    private boolean doesHaveDataSegmentRelatedConditions(Set<String> columns) {
+        Set<String> relatedColumns = new HashSet<>();
+        relatedColumns.add("segmentType");
+        relatedColumns.add("segmentName");
+        relatedColumns.add("timeElapsed");
+        relatedColumns.add("timeRemain");
+        relatedColumns.add("timeLapseWarning");
+        relatedColumns.add("timeLapseExpirationDate");
+        relatedColumns.retainAll(columns);
+        return !relatedColumns.isEmpty();
+    }
+
     public void process() throws Exception {
         List<ConditionalFormat> conditionalFormatList = conditionalFormatDAO.getAllEnabled(EnumTypes.CONDITIONAL_FORMAT_MODULE_NAMES.SFE_SHOP_FLOOR_LIST.getValue());
         List<SFEWorkOrderDTO> workOrderList = new ArrayList<>();
@@ -147,29 +194,77 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
             String sqlCondition = processQuery(conditionalFormat.getConditions());
-            
-            workOrderList = shopFloorDAO.getAllActiveSFEWorkOrder(sqlCondition, businessUnitList);
-            shopFloorService.getCustomDataSegments(workOrderList);
 
-            workOrderList = workOrderList.stream().filter(item -> {
-                try {
-                    return processRecord(item, conditionalFormat.getConditions());
-                } catch (Exception ex) {
-                    return false;
-                }
-            }).collect(Collectors.toList());
+            List<Long> visitedWorkOrdersPk = null;
+            List<Long> visitedWorkOrderStepsPk = null;
+            List<Long> visitedMaterialAllocationsPk = null;//new ArrayList<>();
             
-            processEmailNotification(workOrderList, conditionalFormat);
+            Set<String> columns = getAllConditionColumns(conditionalFormat.getConditions());
+            boolean hasDataSegment = doesHaveDataSegmentRelatedConditions(columns);
+            boolean hasAllocation = doesHaveMaterialRelatedConditions(columns);
+            boolean hasOperation = hasDataSegment || doesHaveOperationRelatedConditions(columns);
+
+            if (!hasOperation && !hasAllocation) {
+                visitedWorkOrdersPk = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), "G_WORK_ORDERS")
+                        .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
+            }
+            if (hasOperation) {
+                visitedWorkOrderStepsPk = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), "G_WORK_ORDER_OPERATION_STEPS")
+                        .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
+            }
+            if (hasAllocation) {
+                visitedMaterialAllocationsPk = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), "IM_MATERIAL_ALLOCATION")
+                        .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
+            }
+
+            workOrderList = shopFloorDAO.getAllActiveSFEWorkOrder(sqlCondition, businessUnitList, 
+                    visitedWorkOrdersPk, visitedWorkOrderStepsPk, visitedMaterialAllocationsPk, 
+                    hasOperation, hasAllocation);
+
+            if (hasDataSegment) {
+                shopFloorService.getCustomDataSegments(workOrderList);
+                workOrderList = workOrderList.stream().filter(item -> {
+                    try {
+                        return processRecord(item, conditionalFormat.getConditions());
+                    } catch (Exception ex) {
+                        return false;
+                    }
+                }).collect(Collectors.toList());
+            }
+            
+            processEmailNotification(workOrderList, conditionalFormat, hasOperation, hasAllocation);
         }
     }
 
-    private void processEmailNotification(List<SFEWorkOrderDTO> workOrderList, ConditionalFormat conditionalFormat) throws Exception{
-        //TODO: 1.fetching recipients 2.avoid spamming
+    private void processEmailNotification(List<SFEWorkOrderDTO> workOrderList, ConditionalFormat conditionalFormat, boolean hasOperation, boolean hasAllocation) throws Exception{
+        Date currentDbDate = dateUtils.getCurrentDBDate();
         for (SFEWorkOrderDTO record : workOrderList) {
             List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
-
+            
+            boolean isSuccess = false;
             for (ConditionalFormatEmailRecipient recipient : recipients) {
-                notificationTemplateService.writeEmailRecordForShopFloorConditionalFormat(record, conditionalFormat, recipient.getLoginId());
+                isSuccess = isSuccess || notificationTemplateService.writeEmailRecordForShopFloorConditionalFormat(record, conditionalFormat, recipient.getLoginId());
+            }
+
+            if (isSuccess) {
+                ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
+                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                emailHistory.setProcessedDate(currentDbDate);
+
+                if (hasOperation && !hasAllocation) {
+                    emailHistory.setRefTableName("G_WORK_ORDER_OPERATION_STEPS");
+                    emailHistory.setRefTableNamePk(record.getGWorkOrdersOperStepPk());
+                } else if (!hasOperation && hasAllocation) {
+                    emailHistory.setRefTableName("IM_MATERIAL_ALLOCATION");
+                    emailHistory.setRefTableNamePk(record.getImMaterialAllocationPk());
+                } else if (!hasOperation && !hasAllocation) {
+                    emailHistory.setRefTableName("G_WORK_ORDERS");
+                    emailHistory.setRefTableNamePk(record.getGWorkOrderPk());
+                } else {
+                    //TODO: Determine which table should be inserted
+                }
+
+                emailHistoryDAO.saveEmailHistory(emailHistory);
             }
         }
     }

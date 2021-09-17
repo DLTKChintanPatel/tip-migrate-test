@@ -1,4 +1,4 @@
-// LINT_TAG 81AEE91E24BE2EA533F99607D44C255688BE3A5E84F4C3ED5BF935021DFDDFB9
+// LINT_TAG BB3D9175CB6577D5318E61027D641D824EF65AF1C8336D1556079EE312BE5013
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -48,10 +48,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1751,7 +1748,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<TCMInventoryRecordDTO> getAllActiveTcmInventory(String sqlCondition, List<String> businessUnitList) {
+    public List<TCMInventoryRecordDTO> getAllActiveTcmInventory(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
         /*
         TODO:
          verify if R_STATUS should consider?
@@ -1768,11 +1765,17 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE \n");
         sql.append("FROM TCM_INVENTORY \n");
         sql.append("WHERE TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        if (historyList.size() > 0) {
+            sql.append("AND TCM_INVENTORY.TCM_INVENTORY_PK NOT IN ( :historyList ) ");
+        }
         sql.append("AND " + sqlCondition);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
+        if (historyList.size() > 0) {
+            query.setParameterList("historyList", historyList);
+        }
 
         List<Object[]> queryResponse = query.list();
 
@@ -1798,7 +1801,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<ViewTransactionDTO> getAllActiveViewTransaction(String sqlCondition, List<String> businessUnitList) {
+    public List<ViewTransactionDTO> getAllActiveViewTransaction(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
         StringBuilder sql = new StringBuilder(2048);//TODO: verify if R_STATUS should consider
         sql.append("SELECT DISTINCT TCM_TRANSACTION.TCM_TRANSACTION_PK, \n");
         sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
@@ -1812,11 +1815,17 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A' \n");
         sql.append("WHERE TCM_TRANSACTION.R_STATUS = 'A' AND TCM_TRANSACTION.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        if (historyList.size() > 0) {
+            sql.append("AND TCM_TRANSACTION.TCM_TRANSACTION_PK NOT IN ( :historyList ) ");
+        }
         sql.append("AND " + sqlCondition);
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
+        if (historyList.size() > 0) {
+            query.setParameterList("historyList", historyList);
+        }
 
         List<Object[]> queryResponse = query.list();
         List<ViewTransactionDTO> results = new ArrayList();
@@ -1842,7 +1851,7 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public List<ViewAllocationDTO> getAllActiveViewAllocation(String sqlCondition, List<String> businessUnitList) {
+    public List<ViewAllocationDTO> getAllActiveViewAllocation(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
         StringBuilder sql = new StringBuilder(2048);//TODO: verify if R_STATUS should consider
         sql.append("SELECT DISTINCT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, \n");
         sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
@@ -1864,11 +1873,17 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
         sql.append("        AND TCM_TRANSACTION.R_STATUS = 'A' \n");
         sql.append("WHERE IM_MATERIAL_ALLOCATION.DATE_CURED IS NULL AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        if (historyList.size() > 0) {
+            sql.append("AND IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK NOT IN ( :historyList ) ");
+        }
         sql.append("AND " + sqlCondition);
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
+        if (historyList.size() > 0) {
+            query.setParameterList("historyList", historyList);
+        }
         
         List<Object[]> queryResponse = query.list();
         List<ViewAllocationDTO> results = new ArrayList();

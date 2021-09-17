@@ -1,19 +1,24 @@
-// LINT_TAG 88AC38828BAC116C1A7D4B6913CC6978E91A85F20994E6D4518EDB6807912B27
+// LINT_TAG 18A2CBFB57BDE544B6ADC3FE6B56D5E959B7824ADEFB088F3166A2926E8CFE4B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
+import com.tiptech.tipqadatamodel.dao.ConditionalFormatEmailHistoryDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailHistory;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service(value = "ViewTransactionConditionalProcessingService")
 @Scope("singleton")
@@ -27,6 +32,12 @@ public class ViewTransactionConditionalProcessingService extends ConditionalForm
 
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    private ConditionalFormatEmailHistoryDAO emailHistoryDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     @Override
     public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode) {
@@ -59,20 +70,30 @@ public class ViewTransactionConditionalProcessingService extends ConditionalForm
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
             String sqlCondition = processQuery(conditionalFormat.getConditions());
+            List<Long> historyList = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), null)
+                    .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
             if (sqlCondition != null && !sqlCondition.trim().isEmpty()) {
-                transactionList = tcmInventoryDAO.getAllActiveViewTransaction(sqlCondition, businessUnitList);//subList(0, 2);
+                transactionList = tcmInventoryDAO.getAllActiveViewTransaction(sqlCondition, businessUnitList, historyList);
                 processEmailNotification(transactionList, conditionalFormat);
             }
         }
     }
 
     private void processEmailNotification(List<ViewTransactionDTO> transactionList, ConditionalFormat conditionalFormat) throws Exception{
-        //TODO: 1.fetching recipients 2.avoid spamming
+        Date currentDbDate = dateUtils.getCurrentDBDate();
         for (ViewTransactionDTO record : transactionList) {
             List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
 
             for (ConditionalFormatEmailRecipient recipient : recipients) {
-                notificationTemplateService.writeEmailRecordForViewTransactionConditionalFormat(record, conditionalFormat, recipient.getLoginId());
+                boolean isSuccess = notificationTemplateService.writeEmailRecordForViewTransactionConditionalFormat(record, conditionalFormat, recipient.getLoginId());
+                if (isSuccess) {
+                    ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
+                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                    emailHistory.setRefTableName("TCM_TRANSACTION");
+                    emailHistory.setRefTableNamePk(record.getTcmTransactionPk());
+                    emailHistory.setProcessedDate(currentDbDate);
+                    emailHistoryDAO.saveEmailHistory(emailHistory);
+                }
             }
         }
     }

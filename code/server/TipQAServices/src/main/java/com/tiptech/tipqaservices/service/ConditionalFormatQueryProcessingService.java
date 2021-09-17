@@ -1,4 +1,4 @@
-// LINT_TAG 52F5B21FD88B955AAF58B3919D2C27365B2BFE8D098458E9111539E08DAD8CEE
+// LINT_TAG 4A7BB63AF90B93EB4C743AC2931A928E7B5EA13AE8422CEFF0F94925450119B9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -10,11 +10,14 @@ import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
 import org.apache.commons.lang3.time.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.io.IOException;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public abstract class ConditionalFormatQueryProcessingService<T> {
@@ -251,7 +254,6 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     }
     
     public String processQuery(String conditions) throws Exception {
-        //String conditions = "{\"relation\":\"OR\",\"conditions\":[{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":\"roomTemperatureExpirationDate\",\"operationValue\":\"DAYREMAIN\",\"criteriaValue\":[10]},{\"columnValue\":\"shelfLifeExpirationDate\",\"operationValue\":\"DAYREMAIN\",\"criteriaValue\":[10]}]},{\"columnValue\":\"partNumber\",\"operationValue\":\"CONTAIN\",\"criteriaValue\":[\"TEST\"]},{\"relation\":\"AND\",\"conditions\":[{\"columnValue\":\"stepOrder\",\"operationValue\":\"EQUALS\",\"criteriaValue\":[5]},{\"columnValue\":\"operationStatus\",\"operationValue\":\"INLIST5\",\"criteriaValue\":[\"COMP\",\"HOLD\",\"INCOMP\"]}]}]}";
         StringBuilder sql = new StringBuilder(1024);
         
         ObjectMapper objectMapper = new ObjectMapper();
@@ -377,7 +379,34 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
 
         return result;
     }
-    
+
+
+    public Set<String> getAllConditionColumns(String conditions) throws IOException {
+        ObjectMapper objectMapper = new ObjectMapper();
+        JsonNode conditionGroup = objectMapper.readTree(conditions);
+        return getAllConditionColumnsFromGroup(conditionGroup);
+    }
+
+    private Set<String> getAllConditionColumnsFromGroup(JsonNode conditionGroup){
+        Set<String> columns = new HashSet<>();
+        JsonNode relationNode = conditionGroup.get("relation");
+        JsonNode conditionsNode = conditionGroup.get("conditions");
+
+        if(relationNode != null && conditionsNode != null && conditionsNode.isArray() && conditionsNode.size() > 0) {
+
+            for (JsonNode nextNode : conditionsNode) {
+                if (nextNode.has("conditions")) {
+                    columns.addAll(getAllConditionColumnsFromGroup(nextNode));
+                } else {
+                    columns.add(nextNode.get("columnValue").asText());
+                }
+            }
+        }
+
+        return columns;
+    }
+
+
     private boolean processRecordFormatGroup(JsonNode conditionGroup, T record) throws Exception {
         JsonNode relationNode = conditionGroup.get("relation");
         JsonNode conditionsNode = conditionGroup.get("conditions");
@@ -413,8 +442,6 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     public boolean processRecord(T record, String conditions) throws Exception {
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode conditionGroup = objectMapper.readTree(conditions);
-        boolean isConditionMet = processRecordFormatGroup(conditionGroup, record);
-
-        return isConditionMet;
+        return processRecordFormatGroup(conditionGroup, record);
     }
 }

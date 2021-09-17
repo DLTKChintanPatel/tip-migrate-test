@@ -1,4 +1,4 @@
-// LINT_TAG 1C9C604116BBFABE28B3B8099788ECF80523500154D30AB2E19B116DB3DA0C76
+// LINT_TAG B38194B7841244876C1D0A65254BB02B786635A295B70A0D98B1C951DDC4AA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
@@ -53,6 +53,18 @@ public class ConditionalFormatDAO extends BaseDAO {
         if (resultList == null) {
             resultList = new ArrayList<>();
         }
+        return resultList;
+    }
+    
+    public ConditionalFormat getSingle(String ownerId, String formatName, String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(ConditionalFormat.class);
+        cr.add(Restrictions.eq("ownerId", ownerId));
+        cr.add(Restrictions.eq("formatName", formatName));
+        cr.add(Restrictions.eq("moduleType", moduleType));
+        
+        ConditionalFormat resultList = (ConditionalFormat) cr.uniqueResult();
         return resultList;
     }
     

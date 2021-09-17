@@ -1,4 +1,4 @@
-// LINT_TAG 2B66174B99284707E067A7127FF12323B68E3D128AFDB06CF5B6A130A37D18F0
+// LINT_TAG 11865DFE4AD58C30EA6F53027BF5C7969B69453F03F638780660FD99981D0CAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,8 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private long changeEventNum;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
+    private Long imMaterialAllocationPk;
+    private long gWorkOrdersOperStepPk;
     
     
     public Long getGWorkOrderPk() {
@@ -757,5 +759,21 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public Long getImMaterialAllocationPk() {
+        return imMaterialAllocationPk;
+    }
+
+    public void setImMaterialAllocationPk(Long imMaterialAllocationPk) {
+        this.imMaterialAllocationPk = imMaterialAllocationPk;
+    }
+
+    public void setGWorkOrdersOperStepPk(long gWorkOrdersOperStepPk) {
+        this.gWorkOrdersOperStepPk = gWorkOrdersOperStepPk;
+    }
+
+    public long getGWorkOrdersOperStepPk() {
+        return gWorkOrdersOperStepPk;
     }
 }

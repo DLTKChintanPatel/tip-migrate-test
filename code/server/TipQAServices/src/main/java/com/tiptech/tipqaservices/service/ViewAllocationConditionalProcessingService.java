@@ -1,19 +1,24 @@
-// LINT_TAG 5284E516DF40700DED002124717A1E3E485CA19CD7DB9419E9DC81FDBCC9B901
+// LINT_TAG 7ECC5052E0C696D6F02494B2A735D0C8024FDA6E552CD7CCE5B94D306228BCF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
+import com.tiptech.tipqadatamodel.dao.ConditionalFormatEmailHistoryDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailHistory;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
 import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service(value = "ViewAllocationConditionalProcessingService")
 @Scope("singleton")
@@ -27,6 +32,12 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
 
     @Autowired
     private ConditionalFormatDAO conditionalFormatDAO;
+
+    @Autowired
+    private ConditionalFormatEmailHistoryDAO emailHistoryDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     @Override
     public String processQueryFieldCriteria(JsonNode columnValueNode, JsonNode operationValueNode, JsonNode criteriaValueNode) {
@@ -66,19 +77,29 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
             String sqlCondition = processQuery(conditionalFormat.getConditions());
             if (sqlCondition != null && !sqlCondition.trim().isEmpty()) {
-                allocationList = tcmInventoryDAO.getAllActiveViewAllocation(sqlCondition, businessUnitList);//subList(0, 2);
+                List<Long> historyList = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), null)
+                        .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
+                allocationList = tcmInventoryDAO.getAllActiveViewAllocation(sqlCondition, businessUnitList, historyList);
                 processEmailNotification(allocationList, conditionalFormat);
             }
         }
     }
 
     private void processEmailNotification(List<ViewAllocationDTO> allocationList, ConditionalFormat conditionalFormat) throws Exception{
-        //TODO: 1.fetching recipients 2.avoid spamming
+        Date currentDbDate = dateUtils.getCurrentDBDate();
         for (ViewAllocationDTO record : allocationList) {
             List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
 
             for (ConditionalFormatEmailRecipient recipient : recipients) {
-                notificationTemplateService.writeEmailRecordForViewAllocationConditionalFormat(record, conditionalFormat, recipient.getLoginId());
+                boolean isSuccess = notificationTemplateService.writeEmailRecordForViewAllocationConditionalFormat(record, conditionalFormat, recipient.getLoginId());
+                if (isSuccess) {
+                    ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
+                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                    emailHistory.setRefTableName("IM_MATERIAL_ALLOCATION");
+                    emailHistory.setRefTableNamePk(record.getImMaterialAllocationPk());
+                    emailHistory.setProcessedDate(currentDbDate);
+                    emailHistoryDAO.saveEmailHistory(emailHistory);
+                }
             }
         }
     }
