@@ -1,4 +1,4 @@
-// LINT_TAG 8ACED980D658540C79E064DB9832F8A69C4F1F32D153F4FA72F1A4EC27397EFB
+// LINT_TAG D0CBAB890447B182A4EFF4F4647EF48F365B7C240F42CC202B356890292E1C88
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -15,7 +15,7 @@ import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.c
 import moment from 'moment';
 
 class gtPMScheduleController extends CodeMaintenanceController {
-    constructor(gtPMScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+    constructor(gtPMScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('gtPMSchedule', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
         this.dataService = dataService;
         this.scope = $scope;
@@ -24,6 +24,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.record = {};
+        this.messageDialogBoxService = messageDialogBoxService;
         this.activate();
     }
 
@@ -63,8 +64,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
         if (this.isValid(this.record)) {
             this.downloadReport();
         } else {
-            this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
-            angular.element('#warningMess').modal('show');
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

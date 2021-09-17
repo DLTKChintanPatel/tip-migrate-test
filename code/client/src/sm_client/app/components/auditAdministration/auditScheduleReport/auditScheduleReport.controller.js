@@ -1,4 +1,4 @@
-// LINT_TAG D4728DFCFE6BFE7E1499502B19D324B90A0C52D52FFC512768D22B083C22D6E9
+// LINT_TAG E242F314FB08243B13837ADE59F3BE55F32A5EC61E0326C86C93F1C6AA72DB
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -13,7 +13,7 @@ import { openProgramFindForm } from '../../common/programFindForm/programFindFor
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
 import moment from 'moment';
 class auditScheduleReportController extends auditAdministrationController {
-    constructor(auditScheduleReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
+    constructor(auditScheduleReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('auditScheduleReport', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
         this.dataService = dataService;
         this.scope = $scope;
@@ -34,7 +34,7 @@ class auditScheduleReportController extends auditAdministrationController {
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.activate();
-
+        this.messageDialogBoxService = messageDialogBoxService;
         $scope.$on( 'tip:logout', () => {
             $log.info( "auditScheduleReport tip:logout" );
             this.removeOrAddListeners( false );
@@ -75,12 +75,11 @@ class auditScheduleReportController extends auditAdministrationController {
     }
 
     triggerReport() {
-        if (!this.isNullOrEmpty(this.record.dateCreatedFrom) && !this.isNullOrEmpty(this.record.dateCreatedTo) && !this.isValid(this.record)) {
-            this.scope.$emit("SET_WARNING_MESS", this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE);
-            angular.element('#warningMess').modal('show');
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
+        if (!this.isValid(this.record)) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
-        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         let ok = false;
         if (this.record.waitingAudit) {
             ok = true;

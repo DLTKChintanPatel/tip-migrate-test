@@ -1,4 +1,4 @@
-// LINT_TAG 79FAD435C57170EE5E1DA19D5019792867CEF583A09B82AC3F77132773211B1B
+// LINT_TAG CB7693500A685BAC5ED1B3315024109E24F6E1F8ED2D3583C5A50F809A4CEBBC
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -27,13 +27,14 @@ import { openComplaintCodeFindForm } from '../../../../common/complaintCodeFindF
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
 import moment from 'moment';
 class ncReportsParetoController extends ncReportsController {
-    constructor(ncReportsParetoService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
+    constructor(ncReportsParetoService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('ncReportsPareto', dataService, ncprocessreporttypedomain, ncReportsParetoService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = ncprocessreporttypedomain;
         this.ncReportsParetoService = ncReportsParetoService;
         this.record = {};
+        this.messageDialogBoxService = messageDialogBoxService;
         this.setupReport();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
@@ -65,8 +66,7 @@ class ncReportsParetoController extends ncReportsController {
 
     triggerReport() {
         if (this.record.dateCreatedFrom && this.record.dateCreatedTo && !this.isValid(this.record)) {
-            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
-            angular.element('#warningMess').modal('show');
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
         this.downloadReport();
