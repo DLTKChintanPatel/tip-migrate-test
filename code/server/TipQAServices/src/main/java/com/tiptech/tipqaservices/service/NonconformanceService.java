@@ -1,4 +1,4 @@
-// LINT_TAG 93F19C5C31155B02484551B6D916C5CFFE21C8F3948D74C469D532863EEDC7BD
+// LINT_TAG 4DC1BC5034E513027597A5BAE8D53F09D9BDFAC0FFFE149DF69C146649A7C7C1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7617,6 +7617,7 @@ public class NonconformanceService {
 
     private String doIpModLinkClose(Nonconform nonconformRec) throws Exception{
         String response = new String();
+        List<String> buList = businessUnitService.getBusinessUnitList(nonconformRec.getBusinessUnit());
         IPInspectDetailRequestDTO ipRequest = new IPInspectDetailRequestDTO(false, nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn());
         IPInspectionResponseDTO ipResponse = inspectionService.getIPInspectDetail(ipRequest);
         //using two differnt serialDTO's for request and response makes no sense so have to convert here.
@@ -7629,7 +7630,7 @@ public class NonconformanceService {
 
         List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         for(NcSerialDataDTO serial: ncSerialClsList){
-            NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit());
+            NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit(), buList);
             for(SerialDTO ipSerial: ipResponse.getSerialList()){
                 if(checkIfNcSerialMatchWithIpTransact(serial, ipSerial)) {
                     SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
@@ -7656,7 +7657,7 @@ public class NonconformanceService {
         //List<NcLineDataDTO> nclineDList = nonconformanceLineDAO.getOrderedNCLineDispositions(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         for(NclineCls tempLine : ncClsList) {
             if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
-                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit());
+                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit(), buList);
                 if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
                     switch( lineD.getMrpDisCode() ) {
                         case "A": //Accept
@@ -7723,7 +7724,7 @@ public class NonconformanceService {
             //List<NcLineDataDTO> nclineDList = nonconformanceLineDAO.getOrderedNCLineDispositions(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
             for(NclineCls tempLine : ncClsList) {
                 if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
-                    NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit());
+                    NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit(), businessUnitList);
                     if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
                        switch( lineD.getMrpDisCode() ) {
                             case "A": //Accept
@@ -7799,7 +7800,7 @@ public class NonconformanceService {
                 serialNum = true;
                 RiTransact transact = receivingDAO.getRiTransactBySerial(riRecord.getReceiverNum(), serialCls.getSn(), riRecord.getBusinessUnit());
                 if(!isNull(transact) && !isNullorEmpty(transact.getAction())){
-                    NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serialCls.getNcLetter(), serialCls.getLineNumber(), serialCls.getBusinessUnit());
+                    NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serialCls.getNcLetter(), serialCls.getLineNumber(), serialCls.getBusinessUnit(), businessUnitList);
                     if(!isNull(lineD)){
                         transact.setAction(lineD.getMrpDisCode());
                         riTransactList.add(transact);
@@ -8113,7 +8114,7 @@ public class NonconformanceService {
 
         for(NclineCls tempLine : ncClsList) {
             if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
-                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(ncRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit());
+                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(ncRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit(), businessUnitList);
                 if(lineD != null){
                     List<NcSerialMaster> serialList = nonconformanceDAO.getNcSerialMasterFromCls(lineD.getNcsn(),lineD.getNcLetter(), lineD.getLineNumber(), ncRec.getBusinessUnit());
                     switch( lineD.getMrpDisCode() ) {
@@ -8284,10 +8285,10 @@ public class NonconformanceService {
         BigDecimal scrapQty = BigDecimal.ZERO;
         //need to update per disposition code
         List<NclineCls> ncClsList = nonconformanceLineDAO.getOrderedNCLineClosures(ncRec.getNcsn(), ncRec.getBusinessUnit());
-
+        List<String> buList = businessUnitService.getBusinessUnitList(ncRec.getBusinessUnit());
         for(NclineCls tempLine : ncClsList) {
             if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
-                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(ncRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit());
+                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(ncRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit(), buList);
                 if(lineD != null){
                     List<NcSerialMaster> serialList = nonconformanceDAO.getNcSerialMasterFromCls(lineD.getNcsn(),lineD.getNcLetter(), lineD.getLineNumber(), ncRec.getBusinessUnit());
                     switch( lineD.getMrpDisCode() ) {
