@@ -1,4 +1,4 @@
-// LINT_TAG 6E5C569AD49FCDC10D7C77D2783D496F01A6A17E4BC4E600761F5B303040D384
+// LINT_TAG 7780D73DFD0AD9910E9348F34FADBA80B13C966E7B933149A47236AEF591AEA5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -855,7 +855,7 @@ public class ChangeManagementService {
         // set new escalation date on assignedTo value change
         if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
                 (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && cmType.getEscNotifyWp() != null) {
-            Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+            Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
             taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, cmType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
         }
 
@@ -877,7 +877,7 @@ public class ChangeManagementService {
             taskPlanFromReq.setTaskComplete("F");
             taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
             if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && cmType.getEscNotifyWp() != null) {
-                Date indexDate = taskPlanFromReq.getDateActionDue() != null ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
+                Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, cmType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
         }
