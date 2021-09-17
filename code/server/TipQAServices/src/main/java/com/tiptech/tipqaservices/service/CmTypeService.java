@@ -1,18 +1,30 @@
-// LINT_TAG 18B7A13C6EE30080EA78E3757CCF35E894D3A96F126BCA4BD1771F960640BC2C
+// LINT_TAG 2B655B7BC99DFED42D8D7A373B1E7BDD9F2DE3D998F092BB876EBDB53B1DB2FA
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.ApqProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
+import com.tiptech.tipqadatamodel.domain.CmTaskPlanTmplt;
 import com.tiptech.tipqadatamodel.domain.CmType;
+import com.tiptech.tipqadatamodel.domain.CmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeReportTypeRelListResponseDTO;
@@ -25,6 +37,9 @@ import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveResponseDTO;
 
+import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -65,6 +80,15 @@ public class CmTypeService {
     
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+    
+    @Autowired
+    private GTaskPlanTemplateDAO gTaskPlanTemplateDAO;
+    
+    @Autowired
+    private CaTypeDAO caTypeDAO;
+    
+    @Autowired
+    private ApqProcessReportDAO apqProcessReportDAO;  // Need to change this to CmProcessReportDAO
 
     public CmTypeListResponseDTO getCmTypeList(BaseRequestDTO request) {
         CmTypeListResponseDTO response = new CmTypeListResponseDTO();
@@ -214,6 +238,56 @@ public class CmTypeService {
         return response;
     }
 
+    public CmTypeTaskPlanTempRelListResponseDTO getCmTypeTaskPlanTempRelList(CmTypeRequestDTO request) {
+        CmTypeTaskPlanTempRelListResponseDTO response = new CmTypeTaskPlanTempRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CmTypeTaskPlanTempRelDTO> cmTypeTaskPlanTempRelList = cmTypeDAO.getCmTypeTaskPlanTempRelList(request.getType(), businessUnitList);
+        response.setCmTypeTaskPlanTempRelList(cmTypeTaskPlanTempRelList);
+        return response;
+    }
+
+    public CmTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveCmTaskPlanTempRelRecord(CmTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+        CmTypeTaskPlanTempRelUpdateSaveResponseDTO response = new CmTypeTaskPlanTempRelUpdateSaveResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getCmTypeTaskPlanTempRelRecord().getBusinessUnit());
+        CmTaskPlanTmplt cmTaskPlanTmplt = new CmTaskPlanTmplt();
+        BeanUtils.copyProperties(request.getCmTypeTaskPlanTempRelRecord(), cmTaskPlanTmplt);
+        if (cmTaskPlanTmplt.getCmTypeTaskPlanTmpltPk() == 0) {
+            CmTaskPlanTmplt existingRecord = cmTypeDAO.getCmTypeTaskPlanTempRel(cmTaskPlanTmplt.getCmType(), cmTaskPlanTmplt.getTemplateName(), businessUnitList);
+            if (!isNull(existingRecord)) {
+                response.setMessage("DUPLICATE_CM_TYPE_TO_TASK_PLAN_TEMP_REL");
+                return response;
+            }
+        } else if (isNull(cmTypeDAO.getCmTaskPlanTmpltByPk(cmTaskPlanTmplt.getCmTypeTaskPlanTmpltPk()))) {
+            response.setMessage("CM_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
+            return response;
+        }
+        GTaskPlanTemplateUpper gTaskPlanTemplateUpper = gTaskPlanTemplateDAO.getGTaskPlanTemplate(businessUnitList, cmTaskPlanTmplt.getTemplateName(), 0, null);
+        if (isNull(gTaskPlanTemplateUpper)) {
+            response.setMessage("PLEASE_ENTER_VALID_TASK_PLAN_TEMP");
+            return response;
+        }
+        CmTaskPlanTmplt existingRec = cmTypeDAO.getCmTypeTaskPlanTempRelWithoutCurrent(cmTaskPlanTmplt.getCmType(), cmTaskPlanTmplt.getTemplateName(), cmTaskPlanTmplt.getCmTypeTaskPlanTmpltPk(), businessUnitList);
+        if (!isNull(existingRec)) {
+            response.setMessage("DUPLICATE_CM_TYPE_TO_TASK_PLAN_TEMP_REL");
+            return response;
+        }
+        cmTypeDAO.saveOrUpdate(cmTaskPlanTmplt);
+        CmTypeTaskPlanTempRelDTO dto = cmTypeDAO.getCmTypeTaskPlanTempRelWithDetail(request.getCmTypeTaskPlanTempRelRecord().getCmType(), request.getCmTypeTaskPlanTempRelRecord().getTemplateName(), businessUnitList);
+        response.setCmTypeTaskPlanTempRelRecord(dto);
+        return response;
+    }
+
+    public BaseDTO deleteCmTypeTaskPlanTempRelRecord(CmTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        CmTaskPlanTmplt cmTaskPlanTmplt = cmTypeDAO.getCmTaskPlanTmpltByPk(request.getCmTypeTaskPlanTempRelRecord().getCmTypeTaskPlanTmpltPk());
+        if (isNull(cmTaskPlanTmplt)) {
+            response.setMessage("CM_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
+        } else {
+            cmTypeDAO.deleteObject(cmTaskPlanTmplt);
+        }
+        return response;
+    }
+
     public CmTypeReportTypeRelListResponseDTO getCmTypeReportTypeRelList(CmTypeRequestDTO request) {
         CmTypeReportTypeRelListResponseDTO response = new CmTypeReportTypeRelListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -227,8 +301,8 @@ public class CmTypeService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getCmTypeReportTypeRelRecord().getBusinessUnit());
         CmTypeRptTypeRel cmTypeRptTypeRel = new CmTypeRptTypeRel();
         BeanUtils.copyProperties(request.getCmTypeReportTypeRelRecord(), cmTypeRptTypeRel);
-        CmTypeRptTypeRel existingRecord = cmTypeDAO.getCmReportType(cmTypeRptTypeRel.getCmType(), cmTypeRptTypeRel.getCmRptType(), businessUnitList);
         if (cmTypeRptTypeRel.getCmTypeRptTypeRelPk() == 0) {
+            CmTypeRptTypeRel existingRecord = cmTypeDAO.getCmReportType(cmTypeRptTypeRel.getCmType(), cmTypeRptTypeRel.getCmRptType(), businessUnitList);
             if (!isNull(existingRecord)) {
                 response.setMessage("DUPLICATE_CM_TYPE_TO_PROCESS_REPORT_REL");
                 return response;
@@ -236,7 +310,10 @@ public class CmTypeService {
         } else if (isNull(cmTypeDAO.getCmReportTypeByPk(cmTypeRptTypeRel.getCmTypeRptTypeRelPk()))) {
             response.setMessage("CM_TYPE_PROCESS_REPORT_REL_NOT_FOUND");
             return response;
-        } else if (isNull(existingRecord)) {
+        }
+        // Need to change this to cmType
+        ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(cmTypeRptTypeRel.getCmRptType(), cmTypeRptTypeRel.getBusinessUnit());
+        if (isNull(apqProcessReport)) {
             response.setMessage("PLEASE_ENTER_VALID_PROCESS_REPORT");
             return response;
         }
@@ -245,8 +322,7 @@ public class CmTypeService {
             response.setMessage("DUPLICATE_CM_TYPE_TO_PROCESS_REPORT_REL");
             return response;
         }
-        Date now = dateUtils.getCurrentUTCDate();
-        cmTypeRptTypeRel.setDateModified(now);
+        cmTypeRptTypeRel.setDateModified(dateUtils.getCurrentUTCDate());
         cmTypeRptTypeRel.setWhoModified(utilService.getCurrentLoginId());
         cmTypeDAO.saveOrUpdate(cmTypeRptTypeRel);
         response.setCmTypeReportTypeRelRecord(cmTypeDAO.getCmReportType(cmTypeRptTypeRel.getCmType(), cmTypeRptTypeRel.getCmRptType(), businessUnitList));
@@ -260,6 +336,58 @@ public class CmTypeService {
             response.setMessage("CM_TYPE_PROCESS_REPORT_REL_NOT_FOUND");
         } else {
             cmTypeDAO.deleteObject(cmTypeRptTypeRel);
+        }
+        return response;
+    }
+
+    public CmTypeCaTypeRelListResponseDTO getCmTypeCaTypeRelList(CmTypeRequestDTO request) {
+        CmTypeCaTypeRelListResponseDTO response = new CmTypeCaTypeRelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CmTypeCaTypeRel> cmTypeCaTypeRelList = cmTypeDAO.getCmTypeCaTypeRelList(request.getType(), businessUnitList);
+        response.setCmTypeCaTypeRelList(cmTypeCaTypeRelList);
+        return response;
+    }
+
+    public CmTypeCaTypeRelUpdateSaveResponseDTO updateSaveCmTypeCaTypeRelRecord(CmTypeCaTypeRelUpdateSaveRequestDTO request) {
+        CmTypeCaTypeRelUpdateSaveResponseDTO response = new CmTypeCaTypeRelUpdateSaveResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getCmTypeCaTypeRelRecord().getBusinessUnit());
+        CmTypeCaTypeRel cmTypeCaTypeRel = new CmTypeCaTypeRel();
+        BeanUtils.copyProperties(request.getCmTypeCaTypeRelRecord(), cmTypeCaTypeRel);
+        
+        if (cmTypeCaTypeRel.getCmTypeCaTypeRelPk() == 0) {
+            CmTypeCaTypeRel existingRecord = cmTypeDAO.getCmTypeCaType(cmTypeCaTypeRel.getCmType(), cmTypeCaTypeRel.getCaType(), businessUnitList);
+            if (!isNull(existingRecord)) {
+                response.setMessage("DUPLICATE_CM_TYPE_TO_CA_TYPE_REL");
+                return response;
+            }
+        } else if (isNull(cmTypeDAO.getCmTypeCaTypeByPk(cmTypeCaTypeRel.getCmTypeCaTypeRelPk()))) {
+            response.setMessage("CM_TYPE_CA_TYPE_REL_NOT_FOUND");
+            return response;
+        }
+        CaType caType = caTypeDAO.getCaType(businessUnitList, cmTypeCaTypeRel.getCaType());
+        if (isNull(caType)) {
+            response.setMessage("PLEASE_ENTER_VALID_CA_TYPE");
+            return response;
+        }
+        CmTypeCaTypeRel existingRec = cmTypeDAO.getCmTypeCaTypeWithoutCurrent(cmTypeCaTypeRel.getCmType(), cmTypeCaTypeRel.getCaType(), cmTypeCaTypeRel.getCmTypeCaTypeRelPk(), businessUnitList);
+        if (!isNull(existingRec)) {
+            response.setMessage("DUPLICATE_CM_TYPE_TO_CA_TYPE_REL");
+            return response;
+        }
+        cmTypeCaTypeRel.setDateModified(dateUtils.getCurrentUTCDate());
+        cmTypeCaTypeRel.setWhoModified(utilService.getCurrentLoginId());
+        cmTypeDAO.saveOrUpdate(cmTypeCaTypeRel);
+        response.setCmTypeCaTypeRelRecord(cmTypeDAO.getCmTypeCaType(cmTypeCaTypeRel.getCmType(), cmTypeCaTypeRel.getCaType(), businessUnitList));
+        return response;
+    }
+
+    public BaseDTO deleteCmTypeCaTypeRelRecord(CmTypeCaTypeRelUpdateSaveRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        CmTypeCaTypeRel cmTypeCaTypeRel = cmTypeDAO.getCmTypeCaTypeByPk(request.getCmTypeCaTypeRelRecord().getCmTypeCaTypeRelPk());
+        if (isNull(cmTypeCaTypeRel)) {
+            response.setMessage("CM_TYPE_CA_TYPE_REL_NOT_FOUND");
+        } else {
+            cmTypeDAO.deleteObject(cmTypeCaTypeRel);
         }
         return response;
     }
