@@ -1,4 +1,4 @@
-// LINT_TAG C65D56E814427AF0AEDE8D98457D62C91244FBDB0036BF594AE7ADCA2A08972B
+// LINT_TAG 2F3CE406A1A545C2854FC0C3ACF0B01FDA696198C405945A75116E24599B5865
 'use strict';
 
 class Enums {
@@ -612,6 +612,8 @@ class Enums {
         this.OPPORTUNITY_COUNT_LIST_GENERIC_NAME = "opportunityCountListGenericName";
         this.ALTERNATE_PARTS_LIST_GRID_CONTAINER = "alternatePartsListGridContainer";
         this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
+        this.RELATED_SEGMENTS_LIST_GRID_CONTAINER = "relatedSegmentListGridContainer";
+        this.RELATED_SEGMENTS_LIST_GENERIC_NAME = "relatedSegmentListGenericName";
         this.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER = "itemMasterControlListGridContainer";
         this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
         this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer";
