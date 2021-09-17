@@ -11118,4 +11118,7 @@ LIFE_USE = Life Use
 START_DATE = Start Date
 COMPLETION_DATE = Completion Date
 STARTDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_COMPLETIONDATE = Start Date must be less than or equal to Completion Date
+CONFIRM_DELETE_RELATION_RECORD = Confirm Delete relation Record?
+CONFIRM_REACTIVATE_RELATION_RECORD = Confirm Reactivate relation Record?
+PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS=Purge Sent Records Older Than Specified Days
 ACTION_DUE_DATE_REQUIRED=Action Due Date required and found empty for letter
