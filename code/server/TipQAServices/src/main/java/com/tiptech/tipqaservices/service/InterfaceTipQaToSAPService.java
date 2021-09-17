@@ -120,7 +120,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT, sapOptions.sapAgentServiceNames);
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT, sapOptions.sapAgentServiceNames, agentInfo);
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("RI"), "R", agentInfo.getBusinessUnit());
@@ -249,7 +249,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.OPERATION, sapOptions.sapAgentServiceNames);
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.OPERATION, sapOptions.sapAgentServiceNames, agentInfo);
             String interfaceTimeZoneInfo = getInterfaceTimeZoneId(agentInfo);
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("SFE", "IP", "SN"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
@@ -325,7 +325,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.MATERIAL_TRANSACTIONS, sapOptions.sapAgentServiceNames);
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.MATERIAL_TRANSACTIONS, sapOptions.sapAgentServiceNames, agentInfo);
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("TCM"), "R", agentInfo.getBusinessUnit());
