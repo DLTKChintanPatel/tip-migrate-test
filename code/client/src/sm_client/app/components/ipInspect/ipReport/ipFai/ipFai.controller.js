@@ -1,4 +1,4 @@
-// LINT_TAG AFA7850B40DD84D93FA93EA4E85CC022821D3FD1D82CE5211EB70D2C0CD7FC8F
+// LINT_TAG 371410D695EC87EBB029FD36E2EF2661C03B09EA83EACE69B1929A69F9757B90
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ import ComponentController from '../../../components.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
+import moment from 'moment';
 
 class IpFaiController extends ComponentController {
     constructor(ipFaiService, dataService, $state, ipFaiDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -41,13 +42,23 @@ class IpFaiController extends ComponentController {
         });
     }
 
+    isValid(record) {
+        if (moment(record.firstDateFrom).isAfter(record.firstDateTo)) {
+            return true;
+        }
+        return false;
+    }
+
     runReport() {
         this.params.firstDateFrom = this.firstDateFrom;
         this.params.firstDateTo = this.firstDateTo;
         this.fillUpFromToDatesIfNull(this.params, "firstDateFrom", "firstDateTo");
         this.firstDateFrom = this.params.firstDateFrom;
         this.firstDateTo = this.params.firstDateTo;
-        // validate?
+        if (!this.isValid(this.params)) {
+            this.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return ;
+        }
         if ( this.params.ipsn || this.params.partNumber || this.params.partRevision || this.firstDateFrom || this.firstDateTo ||
                 this.params.serialNum || this.params.reviewedBy || this.params.mfgProcessRef || this.params.workOrder ) {
             this.params.firstDateFrom = this.dateToFrmtDate(this.params.firstDateFrom);

@@ -1,4 +1,4 @@
-// LINT_TAG 3DA18946BDCCE0DB92D868A5043D7132EC1CB9A9933029B012C4E236C6C8AAA0
+// LINT_TAG F66F8B9F2ACFCF2F3AEC48F6C357FC40DE1AF1BDD4CCC3AF13060DC42EF2A8FD
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -12,6 +12,7 @@ import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stoc
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
+import moment from 'moment';
 
 class gtPMScheduleController extends CodeMaintenanceController {
     constructor(gtPMScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -50,31 +51,11 @@ class gtPMScheduleController extends CodeMaintenanceController {
         }
     }
 
-    monthDiff(d1, d2) {
-        var months;
-        months = (d2.getFullYear() - d1.getFullYear()) * 12;
-        months -= d1.getMonth() + 1;
-        months += d2.getMonth();
-        return months <= 0 ? 0 : months;
-    }
-
-    validateCreatedDate(date) {
-        if (date && date.getFullYear() >= 1900 && date.getFullYear() <= 9999) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
     isValid(record) {
-        let isValid = false;
-        if (this.validateCreatedDate(record.dateCreatedFrom)
-        && this.validateCreatedDate(record.dateCreatedTo)
-        && this.monthDiff(record.dateCreatedFrom, record.dateCreatedTo) >= 0) {
-            isValid = true;
+        if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
+            return true;
         }
-
-        return isValid;
+        return false;
     }
 
     triggerReport() {
