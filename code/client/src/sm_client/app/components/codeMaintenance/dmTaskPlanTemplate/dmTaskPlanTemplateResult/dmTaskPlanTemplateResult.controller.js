@@ -1,4 +1,4 @@
-// LINT_TAG A8B8823460F0BC283F803879C0B4910D864B47FE9EB6C471ACC13B90A3DC0492
+// LINT_TAG 97442335D412504FB9CD42636A6EE968C60483E8F4C68DCCBD8D7EA0396BE0EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -500,6 +500,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     getFilteredColumns(columns) {
         if (this.domain.fromModule == 'CM') {
             let removableColumns = [
+                "header",
                 "taskCompletion",
             ];
 
@@ -510,20 +511,11 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 }
             });
 
-            let index = columns.findIndex(item => item.dataField == 'header');
-            // Making header column the last column in the list.
-            columns = this.swapColumns(index, columns.length - 1, columns);
-
-            index = columns.findIndex(item => item.dataField == 'assignTo');
-            // Making assignTo column the 4th column in the list.
-            columns = this.swapColumns(index, 3, columns);
-        }
-        return columns;
-    }
-
-    swapColumns(from, to, columns) {
-        if (from > -1) {
-            columns.splice(to, 0, columns.splice(from, 1)[0]);
+            let index = columns.findIndex(item => item.dataField == 'assignTo');
+            if (index > -1) {
+                // Making assignTo column the 4th column in the list.
+                columns.splice(3, 0, columns.splice(index, 1)[0]);
+            }
         }
         return columns;
     }
