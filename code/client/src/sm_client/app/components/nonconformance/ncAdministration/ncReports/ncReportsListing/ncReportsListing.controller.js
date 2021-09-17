@@ -1,4 +1,4 @@
-// LINT_TAG F1FC3251DE2D5DDE98AEC0DBB6B238F8F2D2F161617F34587E6E1B9DB76E8365
+// LINT_TAG E2372848E7D1A980A11091FC1CF6B7EAAECF333B9192969B4BF80B8296344F51
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -19,7 +19,7 @@ import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/work
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
-
+import moment from 'moment';
 class ncReportsListingController extends ncReportsController {
     constructor(ncReportsListingService, dataService, $state, ncreportsdomain, $stateParams, $q, $scope, $timeout) {
         super('ncReportsListing', dataService, ncreportsdomain, ncReportsListingService, $state, $stateParams, $q, $scope, $timeout);
@@ -51,6 +51,13 @@ class ncReportsListingController extends ncReportsController {
             this.ncTypes = this.domain.activeNcTypes;
             this.record.ncType = angular.copy(this.ncTypes);
         }
+    }
+
+    isValid(record) {
+        if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
+            return false;
+        }
+        return true;
     }
 
     downloadReport () {
@@ -132,6 +139,11 @@ class ncReportsListingController extends ncReportsController {
     }
 
     chooseDownloadReportType() {
+        if (this.record.dateCreatedFrom && this.record.dateCreatedTo && !this.isValid(this.record)) {
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE);
+            angular.element('#warningMess').modal('show');
+            return;
+        }
         if (!(this.record.ncStatus && this.record.ncStatus.length > 0 && this.record.ncType && this.record.ncType.length > 0)) {
             this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING);
             angular.element('#warningMess').modal('show');

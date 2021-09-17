@@ -1,4 +1,4 @@
-// LINT_TAG F66F8B9F2ACFCF2F3AEC48F6C357FC40DE1AF1BDD4CCC3AF13060DC42EF2A8FD
+// LINT_TAG 8ACED980D658540C79E064DB9832F8A69C4F1F32D153F4FA72F1A4EC27397EFB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -53,9 +53,9 @@ class gtPMScheduleController extends CodeMaintenanceController {
 
     isValid(record) {
         if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
-            return true;
+            return false;
         }
-        return false;
+        return true;
     }
 
     triggerReport() {

@@ -27,7 +27,6 @@
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
                                         <tip-date-field 
-                                        input-id="dateFrom"
                                         type="date"
                                         max='2999-12-31'
                                         min='1753-01-01'
@@ -202,6 +201,20 @@
                     <label>{{vm.vari[0].SHOW_INACTIVE_TYPES}}</label>
                 </div>
             </div> -->
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
         </div>
     </div>
 </div>

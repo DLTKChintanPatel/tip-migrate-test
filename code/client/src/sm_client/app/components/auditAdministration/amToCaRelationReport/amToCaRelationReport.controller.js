@@ -1,4 +1,4 @@
-// LINT_TAG 6FF6805186BD60B7848E7D5A55A6916CA561FEF199182799EF96BB8B7C170E85
+// LINT_TAG 8DF6EED428EC0740E7DCBC3C24798C697BE9D6914C6458D988CC203BE3BE639B
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -11,7 +11,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
-
+import moment from 'moment';
 class amToCaRelationReportController extends auditAdministrationController {
     constructor(amToCaRelationReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
         super('amToCaRelationReport', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
@@ -66,15 +66,20 @@ class amToCaRelationReportController extends auditAdministrationController {
             } );
     }
 
-    triggerReport() {
-        let fromField = "dateCreatedFrom";
-        let toField = "dateCreatedTo";
-        if (!this.isNullOrEmpty(this.record[fromField]) && !this.isNullOrEmpty(this.record[toField])) {
-            if (!this.validateDates(this.record[fromField], this.record[toField], '#dateFrom')) {
-                return ;
-            }
+    isValid(record) {
+        if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
+            return false;
         }
-        this.fillUpFromToDatesIfNull(this.record, fromField, toField);
+        return true;
+    }
+
+    triggerReport() {
+        if (!this.isNullOrEmpty(this.record.dateCreatedFrom) && !this.isNullOrEmpty(this.record.dateCreatedTo) && !this.isValid(this.record)) {
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE);
+            angular.element('#warningMess').modal('show');
+            return ;
+        }
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }

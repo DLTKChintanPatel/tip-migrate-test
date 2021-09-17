@@ -1,4 +1,4 @@
-// LINT_TAG 3D064DECCB09A41FD74BCCBEEB9A3277D498398F3035EB026A8F5FB29E4117D3
+// LINT_TAG 81C06FED3819343CCD0451AF076A4A578AE3EC1FDC44B6D6CB6950D92EBE36BC
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -10,7 +10,7 @@ import { openProjectFindForm } from '../../../../common/projectFindForm/projectF
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
-
+import moment from 'moment';
 class ncDailyActivityLogController extends ncReportsController {
     constructor(ncDailyActivityLogService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
         super('ncDailyActivityLog', dataService, ncprocessreporttypedomain, ncDailyActivityLogService, $state, $stateParams, $q, $scope, $timeout);
@@ -21,7 +21,7 @@ class ncDailyActivityLogController extends ncReportsController {
         this.record = {};
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-
+        this.vari = this.dataService.returnLanguage();
         this.activate();
         this.resetFields();
         let self = this;
@@ -56,7 +56,19 @@ class ncDailyActivityLogController extends ncReportsController {
             } );
     }
 
+    isValid(record) {
+        if (moment(record.dateFrom).isAfter(record.dateTo)) {
+            return false;
+        }
+        return true;
+    }
+
     downloadReport() {
+        if (this.record.dateFrom && this.record.dateTo && !this.isValid(this.record)) {
+            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            angular.element('#warningMess').modal('show');
+            return ;
+        }
         downloadFileFromServer('POST', 'nc/dailyActivityLog', this.prepParamsForReport());
     }
 

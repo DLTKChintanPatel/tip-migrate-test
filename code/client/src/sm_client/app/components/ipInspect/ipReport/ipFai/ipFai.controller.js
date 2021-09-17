@@ -1,4 +1,4 @@
-// LINT_TAG 371410D695EC87EBB029FD36E2EF2661C03B09EA83EACE69B1929A69F9757B90
+// LINT_TAG 291158F35E576E6718F2CA116E7683A5A21FE1851E2E0BD567C8D1CE7C6D7FA1
 'use strict';
 import $log from 'hlog';
 
@@ -44,9 +44,9 @@ class IpFaiController extends ComponentController {
 
     isValid(record) {
         if (moment(record.firstDateFrom).isAfter(record.firstDateTo)) {
-            return true;
+            return false;
         }
-        return false;
+        return true;
     }
 
     runReport() {

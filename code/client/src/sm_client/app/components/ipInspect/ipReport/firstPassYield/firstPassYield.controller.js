@@ -1,4 +1,4 @@
-// LINT_TAG 5B588675B724E9C05343062BFDE7142D6241EA33CF4C2F6E00432D8F96E00C01
+// LINT_TAG C05756A24DE08A41DD8EC36717B3555C8782004CBAF60BD7546B39623FB81484
 'use strict';
 import $log from 'hlog';
 
@@ -50,9 +50,9 @@ class FirstPassYieldController extends ComponentController {
 
     isValid(record) {
         if (moment(record.fromDate).isAfter(record.toDate)) {
-            return true;
+            return false;
         }
-        return false;
+        return true;
     }
 
     runReport() {

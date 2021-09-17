@@ -1,4 +1,4 @@
-// LINT_TAG 85688E960216475D01D59BD5A8247B82F8FBE8C3E598718AEF8E7CE8585E01A7
+// LINT_TAG 79FAD435C57170EE5E1DA19D5019792867CEF583A09B82AC3F77132773211B1B
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -25,7 +25,7 @@ import { openCauseCodeFindForm } from '../../../../common/causeCodeFindForm/caus
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openComplaintCodeFindForm } from '../../../../common/complaintCodeFindForm/complaintCodeFindForm.controller';
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
-
+import moment from 'moment';
 class ncReportsParetoController extends ncReportsController {
     constructor(ncReportsParetoService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
         super('ncReportsPareto', dataService, ncprocessreporttypedomain, ncReportsParetoService, $state, $stateParams, $q, $scope, $timeout);
@@ -56,7 +56,19 @@ class ncReportsParetoController extends ncReportsController {
             } );
     }
 
+    isValid(record) {
+        if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
+            return false;
+        }
+        return true;
+    }
+
     triggerReport() {
+        if (this.record.dateCreatedFrom && this.record.dateCreatedTo && !this.isValid(this.record)) {
+            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            angular.element('#warningMess').modal('show');
+            return ;
+        }
         this.downloadReport();
     }
 

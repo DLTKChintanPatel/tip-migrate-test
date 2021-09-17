@@ -1,4 +1,4 @@
-// LINT_TAG 23359922217CB87951341E3C97822A535671D48B5B73DE70DDD92E940BC29A9C
+// LINT_TAG D4728DFCFE6BFE7E1499502B19D324B90A0C52D52FFC512768D22B083C22D6E9
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -11,7 +11,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
-
+import moment from 'moment';
 class auditScheduleReportController extends auditAdministrationController {
     constructor(auditScheduleReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
         super('auditScheduleReport', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
@@ -67,15 +67,20 @@ class auditScheduleReportController extends auditAdministrationController {
             } );
     }
 
-    triggerReport() {
-        let fromField = "dateCreatedFrom";
-        let toField = "dateCreatedTo";
-        if (!this.isNullOrEmpty(this.record[fromField]) && !this.isNullOrEmpty(this.record[toField])) {
-            if (!this.validateDates(this.record[fromField], this.record[toField], '#dateFrom')) {
-                return ;
-            }
+    isValid(record) {
+        if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
+            return false;
         }
-        this.fillUpFromToDatesIfNull(this.record, fromField, toField);
+        return true;
+    }
+
+    triggerReport() {
+        if (!this.isNullOrEmpty(this.record.dateCreatedFrom) && !this.isNullOrEmpty(this.record.dateCreatedTo) && !this.isValid(this.record)) {
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE);
+            angular.element('#warningMess').modal('show');
+            return ;
+        }
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         let ok = false;
         if (this.record.waitingAudit) {
             ok = true;

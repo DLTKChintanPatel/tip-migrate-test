@@ -1,4 +1,4 @@
-// LINT_TAG 7903831E8BB6D93977AD86B1F5272BA32F0C5C7C21A500C95598D682C125E30B
+// LINT_TAG C98A7363F5DBECCD67D261FE17E6424C31CB4153994B853C11B3CBC10D7FC5C6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -179,16 +179,6 @@ class AuditAdministrationController extends ComponentController {
             this.auditadministrationdomain.currentPartGroupData = rowData;
             this.scope.$broadcast('PART_GROUP_CHANGED');
         }
-    }
-
-    validateDates(dateFrom, dateTo, focusId) {
-        if (this.validateDateRange(dateFrom, dateTo) < 0) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $(focusId).trigger('focus');
-            });
-            return false;
-        }
-        return true;
     }
 }
 
