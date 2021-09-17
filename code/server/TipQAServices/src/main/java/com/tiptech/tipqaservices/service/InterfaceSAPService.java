@@ -1,4 +1,4 @@
-// LINT_TAG C50B75B0D892EBAD652E9B66C384A146DEB89B0918BA359B8CBAAED3717B2778
+// LINT_TAG 4385D3DFAFF5532EB1249C1F41E399771529B1F64A75A5FB37DF14F2D69E405B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -37,12 +37,10 @@ public class InterfaceSAPService extends InterfaceERPService {
         JsonNode properties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
 
         long _SAPClientID = Long.MIN_VALUE;
-        if(!sapClientIDMap.containsKey(agentInfo.getBusinessUnit())) {
-            sapClientIDMap.put(agentInfo.getBusinessUnit(), _SAPClientID);
-        } else {
+        if(sapClientIDMap.containsKey(agentInfo.getBusinessUnit())) {
             _SAPClientID = sapClientIDMap.get(agentInfo.getBusinessUnit());
         }
-        if((_SAPClientID == Long.MIN_VALUE) && properties != null && properties.has("sapClientId")) {
+        if(properties != null && properties.has("sapClientId") && _SAPClientID != properties.get("sapClientId").asLong()) {
             _SAPClientID = properties.get("sapClientId").asLong();
             sapClientIDMap.put(agentInfo.getBusinessUnit(), _SAPClientID);
         }
