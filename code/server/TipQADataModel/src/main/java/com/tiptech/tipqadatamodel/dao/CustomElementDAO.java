@@ -1,4 +1,4 @@
-// LINT_TAG 383E3F4A92B7085AC15F4C92DDE2553DF558D1377A5B6A1E04FD9FA07E1268CF
+// LINT_TAG 7C4351EFCA4F040A6E5E7F6ECBB96FF98734B62321805BA1A4BE76C12D8B78C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SrCustomData;
+import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
@@ -2104,5 +2105,17 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         return (T) cr.uniqueResult();
+    }
+
+    public List<TraceableCustomData> getUpperLevelCustomData(Long ulsn, BigDecimal ulRev, String businessUnit, List<Long> elementIds) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        if (elementIds != null && !elementIds.isEmpty()) {
+            conditions.add(new QueryCondition(ConditionType.IN, "elementId", elementIds));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", ulsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llsn", 0));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(TraceableCustomData.class, conditions);
     }
 }

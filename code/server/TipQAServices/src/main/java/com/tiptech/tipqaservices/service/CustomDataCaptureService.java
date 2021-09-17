@@ -1,4 +1,4 @@
-// LINT_TAG D98AF942CE4892E7B04E212DD1B314B6C7E7FA5113D6EAB58241E1334B09C395
+// LINT_TAG 670D4256CFD6912B5C384FF34D513F8788F2E33F9F9F0DA28FAB4EE052E5E133
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SrCustomData;
+import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -121,6 +122,7 @@ import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
 import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementTraceableConfigReqDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsRelDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
@@ -174,6 +176,8 @@ import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.StepCustomElementSaveDataDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigCustomDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigCustomDataResponseDTO;
 import org.antlr.stringtemplate.StringTemplate;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -189,6 +193,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -3399,4 +3404,67 @@ public class CustomDataCaptureService {
         customData.setElapsedTime(elementData.getElapsedTime());
     }
 
+    public CustomElementSaveResponseDTO saveCustomElementDataForTraceableConfig(CustomElementTraceableConfigReqDTO request) throws Exception {
+        boolean success = true;
+        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        if (request.getCustomElementsData() != null && !request.getCustomElementsData().isEmpty() && !StringHelper.isNullorEmpty(request.getScreenName())) {
+            success =  this.saveUpperLevelCustomElementData(
+                    request.getCustomElementsData(),
+                    request.getLoginId(),
+                    request.getUlsn(),
+                    request.getUlRev(),
+                    request.getScreenName(),
+                    request.getBusinessUnit()
+            );
+        }
+        response.setSuccess(success);
+        return response;
+    }
+
+    public boolean saveUpperLevelCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, Long ulsn,
+                                                   BigDecimal ulRev, String screenName, String businessUnit) throws Exception {
+        boolean success = true;
+        for (CustomElementDataDTO elementData : elementDataList) {
+            TraceableCustomData customData = new TraceableCustomData();
+            customData.setUlsn(ulsn);
+            customData.setUlRev(ulRev);
+            customData.setScreenName(screenName);
+            customData.setBusinessUnit(businessUnit);
+            customData.setWhoModified(whoModified);
+            customData.setElementId(elementData.getElementId());
+            customData.setGUiElementsFk(elementData.getGUiElementsFk());
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
+
+            // Actual data attributes
+            if (elementData.isIsMemoTextChanged()) {
+                long mtsn = memoService.saveMemo("SN", businessUnit, elementData.getMemoText(), 0L);
+                customData.setTextMtsn(mtsn);
+            } else {
+                customData.setTextMtsn(elementData.getTextMtsn());
+            }
+            customData.setTextValue(elementData.getTextValue());
+            customData.setNumberValue(elementData.getNumberValue());
+            customData.setDateValue(elementData.getDateValue());
+            customData.setAttachmentGrp(elementData.getAttachmentGrp());
+            customData.setStartTime(elementData.getStartTime());
+            customData.setEndTime(elementData.getEndTime());
+            customData.setElapsedTime(elementData.getElapsedTime());
+            success &= customElementDao.saveOrUpdateCustomData(customData);
+        }
+        return success;
+    }
+
+    public TraceableConfigCustomDataResponseDTO getSavedCustomElementDataForTraceableConfig(TraceableConfigCustomDataRequestDTO request) {
+        TraceableConfigCustomDataResponseDTO response = new TraceableConfigCustomDataResponseDTO();
+        if (!isNull(request.getUlRev()) && !isNull(request.getUlsn()) && !request.getUpperLevelElementIdList().isEmpty()) {
+            List<TraceableCustomData> upperLevelCustomData = customElementDao.getUpperLevelCustomData(
+                    request.getUlsn(),
+                    request.getUlRev(),
+                    request.getBusinessUnit(),
+                    request.getUpperLevelElementIdList()
+            );
+            response.setCustomElementsData(upperLevelCustomData);
+        }
+        return response;
+    }
 }

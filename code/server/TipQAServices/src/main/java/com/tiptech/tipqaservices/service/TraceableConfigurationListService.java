@@ -1,4 +1,4 @@
-// LINT_TAG 5D400A0CBDEEEB485B93D7F8737BB4010F54BB4B50FDFABABCC177A7ADBD628C
+// LINT_TAG 1E03D56268804B2471382D3D9E8635E26CE6D29CB3006A6ADC0D0431C48D15B9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -53,6 +54,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -377,6 +379,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private CustomElementDAO customElementDAO;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -1385,6 +1390,19 @@ public class TraceableConfigurationListService {
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(oldSnLowerLevel);
                 }
             }
+
+            // Updating ulRev of existing Custom Element Data
+            List<TraceableCustomData> upperLevelCustomData = customElementDAO.getUpperLevelCustomData(
+                    newSnUpperLevel.getUlsn(),
+                    newSnUpperLevel.getUlRev(),
+                    newSnUpperLevel.getBusinessUnit(),
+                    null
+            );
+            for (TraceableCustomData customData : upperLevelCustomData) {
+                customData.setUlRev(newSnUpperLevel.getUlRev());
+                customElementDAO.saveOrUpdate(customData);
+            }
+
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
             response.setSuccess("T");
             response.setUlRev(UlRev);
