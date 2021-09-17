@@ -1,4 +1,4 @@
-// LINT_TAG B7FA05C402E292AE73129D1493E244FE9D364C763038C9A055718E365807C1D5
+// LINT_TAG 365C9BA07EC2D5FBBC8AA7FF07F3E2ACB7B26D74588B1615E1AF4DB9B16D3B16
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -97,26 +97,27 @@ class DataSegmentFindFormController {
         }
         self.dataSegmentListGridData = [];
         let params = {
-            "label":                  self.segmentName,
-            "elementType":            elementType,
-            "businessUnit":           self.userData.businessUnit,
-            "appliesToOperation":     self.appliesToOperation == true ? "T" : (self.appliesToOperation == false ? 'F' : self.appliesToOperation),
-            "appliesToAM":            self.appliesToAM == true ? "T" : (self.appliesToAM == false ? 'F' : self.appliesToAM),
-            "appliesToDM":            self.appliesToDM == true ? "T" : (self.appliesToDM == false ? 'F' : self.appliesToDM),
-            "appliesToGT":            self.appliesToGT == true ? "T" : (self.appliesToGT == false ? 'F' : self.appliesToGT),
-            "appliesToSN":            self.appliesToSN == true ? "T" : (self.appliesToSN == false ? 'F' : self.appliesToSN),
-            "appliesToCA":            self.appliesToCA == true ? "T" : (self.appliesToCA == false ? 'F' : self.appliesToCA),
-            "appliesToNC":            self.appliesToNC == true ? "T" : (self.appliesToNC == false ? 'F' : self.appliesToNC),
-            "appliesToRI":            self.appliesToRI == true ? "T" : (self.appliesToRI == false ? 'F' : self.appliesToRI),
-            "appliesToIP":            self.appliesToIP == true ? "T" : (self.appliesToIP == false ? 'F' : self.appliesToIP),
-            "appliesToCH":            self.appliesToCH == true ? "T" : (self.appliesToCH == false ? 'F' : self.appliesToCH),
-            "appliesToSR":            self.appliesToSR == true ? "T" : (self.appliesToSR == false ? 'F' : self.appliesToSR),
-            "appliesToAPQ":           self.appliesToAPQ == true ? "T" : (self.appliesToAPQ == false ? 'F' : self.appliesToAPQ),
-            "appliesToRSK":           self.appliesToRSK == true ? "T" : (self.appliesToRSK == false ? 'F' : self.appliesToRSK),
-            "appliesToFME":           self.appliesToFME == true ? "T" : (self.appliesToFME == false ? 'F' : self.appliesToFME),
-            "dataCaptureLevel":       self.dataCaptureLevel,
-            "isFromDataSegmentQuery": true,
-            "machineCapable":         null // self.isFromSpecificInstruction ? "F" : null
+            "label":                    self.segmentName,
+            "elementType":              elementType,
+            "businessUnit":             self.userData.businessUnit,
+            "appliesToOperation":       self.appliesToOperation == true ? "T" : (self.appliesToOperation == false ? 'F' : self.appliesToOperation),
+            "appliesToAM":              self.appliesToAM == true ? "T" : (self.appliesToAM == false ? 'F' : self.appliesToAM),
+            "appliesToDM":              self.appliesToDM == true ? "T" : (self.appliesToDM == false ? 'F' : self.appliesToDM),
+            "appliesToGT":              self.appliesToGT == true ? "T" : (self.appliesToGT == false ? 'F' : self.appliesToGT),
+            "appliesToSN":              self.appliesToSN == true ? "T" : (self.appliesToSN == false ? 'F' : self.appliesToSN),
+            "appliesToCA":              self.appliesToCA == true ? "T" : (self.appliesToCA == false ? 'F' : self.appliesToCA),
+            "appliesToNC":              self.appliesToNC == true ? "T" : (self.appliesToNC == false ? 'F' : self.appliesToNC),
+            "appliesToRI":              self.appliesToRI == true ? "T" : (self.appliesToRI == false ? 'F' : self.appliesToRI),
+            "appliesToIP":              self.appliesToIP == true ? "T" : (self.appliesToIP == false ? 'F' : self.appliesToIP),
+            "appliesToCH":              self.appliesToCH == true ? "T" : (self.appliesToCH == false ? 'F' : self.appliesToCH),
+            "appliesToSR":              self.appliesToSR == true ? "T" : (self.appliesToSR == false ? 'F' : self.appliesToSR),
+            "appliesToAPQ":             self.appliesToAPQ == true ? "T" : (self.appliesToAPQ == false ? 'F' : self.appliesToAPQ),
+            "appliesToRSK":             self.appliesToRSK == true ? "T" : (self.appliesToRSK == false ? 'F' : self.appliesToRSK),
+            "appliesToFME":             self.appliesToFME == true ? "T" : (self.appliesToFME == false ? 'F' : self.appliesToFME),
+            "appliesToFleetManagement": self.appliesToFleetManagement == true ? "T" : (self.appliesToFleetManagement == false ? 'F' : self.appliesToFleetManagement),
+            "dataCaptureLevel":         self.dataCaptureLevel,
+            "isFromDataSegmentQuery":   true,
+            "machineCapable":           null // self.isFromSpecificInstruction ? "F" : null
         };
         self.dataService.findCustomElement(params).then(data =>{
             if (data.data.message) {
@@ -339,6 +340,15 @@ class DataSegmentFindFormController {
             },
             {
                 "alignment":          'center',
+                "dataField":          'appliesToFleetManagement',
+                "caption":            lang.APPLIES_TO_FLEET_MANAGEMENT,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToFleetManagement == 'T' || data.appliesToFleetManagement == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
                 "dataField":          'appliesToSN',
                 "caption":            lang.APPLIES_TO_SN,
                 "calculateCellValue": function (data) {
@@ -379,11 +389,17 @@ class DataSegmentFindFormController {
         this.appliesToAPQ = self.isFromAPQ ? true : undefined;
         this.appliesToRSK = self.isFromRSK ? true : undefined;
         this.appliesToFME = self.isFromFME ? true : undefined;
+        this.appliesToFleetManagement = self.isFromFleetManagement ? true : undefined;
         this.disableAppliesToOperation = self.disableAppliesToOperation;
-        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME) {
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToFleetManagement) {
             this.appliesToOperation = undefined;
         } else if (self.isFromIM) {
             this.appliesToOperation = false;
+        }
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToOperation) {
+            this.appliesToFleetManagement = undefined;
+        } else if (self.isFromIM) {
+            this.appliesToFleetManagement = false;
         }
     }
 
@@ -425,6 +441,7 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         self.isFromRSK = params && params.appliesTo == 'RSK';
         self.isFromFME = params && params.appliesTo == 'FME';
         self.isFromIM = params && params.appliesTo == 'IM';
+        self.isFromFleetManagement = params && params.appliesTo == 'fleetManagement';
         self.disableAppliesToOperation = params && params.disableAppliesToOperation;
         self.setup();
     }
