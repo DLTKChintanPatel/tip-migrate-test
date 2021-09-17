@@ -1,4 +1,4 @@
-// LINT_TAG 32B8A2D245BCE22A35046A424BDFB828C2887484B7821ABCFA1DD2C8B85F99C3
+// LINT_TAG 65488EB09861A249981510D7268782B91DD87E5A22923D93142C3EDBB7A118B4
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -136,6 +136,7 @@ class CaClosureController extends CorrectiveActionController {
             targetDate.setDate(targetDate.getDate() + (this.caType.caTypeExt.dfltEffectivenessDays ? this.caType.caTypeExt.dfltEffectivenessDays  : 0));
             this.caRecord.dateEffectivenessDue = targetDate;
             this.populateEscalationDate();
+            this.dataModified();
         }
     }
 
