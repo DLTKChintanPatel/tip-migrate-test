@@ -1,4 +1,4 @@
-// LINT_TAG E42766F35159D873858978F88A8066A118A5764C720AD50984319C77E90044D0
+// LINT_TAG 2814F39E3E6106200D55DAAAF0BAAE92EA196E3F3FA9E344AD844949E514CD1C
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -370,9 +370,7 @@ class CmTaskPlanController extends ChangeManagementController {
     clickComplete() {
         let row = this.getSelectedRow();
         if (row) {
-            if (row && row.isHeader == "T" && !this.isAssociatedTaskPlansOfHeaderCompleted(row)) {
-                this.showMessageBox('ONE_OR_MORE_TASKS_ASSOCIATED_TO_THIS_HEADER_TASK_ARE_NOT_COMPLETE', this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (row.riskAssessmentReq == "T" && (!row.riskAssessmentLevel || row.riskAssessmentLevel == "" || row.riskAssessmentLevel == undefined)) {
+            if (row.riskAssessmentReq == "T" && this.isNullOrEmptyZeroAsNotNull(row.riskAssessmentLevel)) {
                 this.showMessageBox('RSK_ASSESSMENT_EVALUATION_REQUIRED_FOR_TASK', this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 row.taskReopening = row.taskComplete;
@@ -1172,23 +1170,6 @@ class CmTaskPlanController extends ChangeManagementController {
             row.isTaskPlanTextRevised = "F";
             row.isResultTextRevised = "F";
         });
-    }
-
-    isAssociatedTaskPlansOfHeaderCompleted(headerRow) {
-        let isCompleted = true;
-        let cmTaskList = angular.copy(this.cmTaskPlanGridData);
-        cmTaskList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1);
-        let index = cmTaskList.findIndex(item => (item.taskCode == headerRow.taskCode) && (item.taskSequence == headerRow.taskSequence));
-        for (let i = index + 1; i < cmTaskList.length; i++) {
-            if (cmTaskList[i].isHeader == 'T') {
-                break;
-            }
-            if (cmTaskList[i].taskComplete != 'T') {
-                isCompleted = false;
-                break;
-            }
-        }
-        return isCompleted;
     }
 
     // TODO: not sure whether we need it for CM module or not
