@@ -1,4 +1,4 @@
-// LINT_TAG B07DBBAAEC1094A0E583C66DFAFFA2D1E6CD238A0FAD08426C5619FD6E6C6554
+// LINT_TAG 795ACB6ED8412B36F5BD25D6F2F678F3D348F5A178D5F9E2E414C69D6897D0B3
 /**
  * Base controller class
  */
@@ -632,7 +632,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isFlowOverIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, helpName, ...elementWithoutDataSources } = element;
+        const { dataSource, isGridDisabled, isGridCanEdit, gridContainer, gridConfig, genericName, results, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, addClickEvent, addClickEventName, deleteClickEvent, deleteClickEventName, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, bindValue2, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isFlowOverIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, isAddEnabled, isDeleteEnabled, isGridEnabled, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, helpName, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -742,6 +742,16 @@ class ComponentController {
                 if (element.ngClickEvent2Name) {
                     element.ngClickEvent2 = (id) => {
                         this[element.ngClickEvent2Name](id);
+                    };
+                }
+                if (element.addClickEventName) {
+                    element.addClickEvent = (id) => {
+                        this[element.addClickEventName](id);
+                    };
+                }
+                if (element.deleteClickEventName) {
+                    element.deleteClickEvent = (id) => {
+                        this[element.deleteClickEventName](id);
                     };
                 }
                 if (element.startStampClickEventName) {
@@ -1353,6 +1363,9 @@ class ComponentController {
             str = "" + date.getSeconds();
             let seconds = pad.substring(0, pad.length - str.length) + str;
             let amOrPm = hours >= 12 ? ' pm' : ' am';
+            if (hours > 12) {
+                hours = hours - 12;
+            }
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             if (frmtDate.includes("NaN")) {
@@ -2678,7 +2691,7 @@ class ComponentController {
         }
 
         if (!addon) {
-            return [];
+            return gridColumns;
         }
 
         let state = dataGrid.state();
@@ -2881,6 +2894,14 @@ class ComponentController {
             record[fromField] = new Date();
             record[fromField] = !this.isNullOrEmpty(record[toField]) && record[toField] < record[fromField] ? record[toField] : record[fromField];
         }
+    }
+
+    isMessageTypeInfo(message, messageType, messageDialogBoxService) {
+        if (messageType == "INFO") {
+            messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 }
 

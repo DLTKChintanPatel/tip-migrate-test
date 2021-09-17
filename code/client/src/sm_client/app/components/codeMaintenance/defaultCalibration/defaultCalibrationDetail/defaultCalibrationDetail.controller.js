@@ -1,4 +1,4 @@
-// LINT_TAG 7E72351B25566162C0B59F96940EAE7F49D6FB2767B1D4DE52CCEE2580B0CC3A
+// LINT_TAG 6E181ACCBD8B41A62F84946BD5418AA17194224B95E7047BB102E647F5C8B48A
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -169,6 +169,11 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
@@ -185,7 +190,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 this.critRecord = data.gtCalCriteriaList[0];
 
                 this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
-                this.measurementReqDisable = false;this.measurementShowDisable = false;
+                this.measurementReqDisable = true;this.measurementShowDisable = false;
                 this.specMinDisable = true;this.negativeToleranceDisable = true;this.targetDisable = true;
                 this.bilateralToleranceDisable = true;this.specMaxDisable = true;this.positiveToleranceDisable = true;
                 if ( this.critRecord ) {
@@ -200,6 +205,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                     this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
                     this.classCodeChanged();
                     this.skillLevelChanged();
+                    this.enableDisableMeasurmentReq();
                     //this.enableDisableFrequencyFields();
 
                     if (this.critRecord.measurementReq == "T") {
@@ -253,7 +259,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
     }
 
     changeMeasurementReq () {
-        if ( this.critRecord.measurementReq == "T" ) {
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
@@ -261,7 +267,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 this.critRecord.units2 = null;
             }
         } else {
-            this.toleranceControlDisable = false;
+            this.toleranceControlDisable = true;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
@@ -791,6 +797,11 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         } else {
             this.htmlEditor.option('height', '250px');
         }
+    }
+
+    enableDisableMeasurmentReq() {
+        this.measurementReqDisable = this.critRecord.measurementType != 'V';
+        this.dataChanged();
     }
 }
 

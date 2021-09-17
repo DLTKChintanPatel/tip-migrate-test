@@ -1,4 +1,4 @@
-// LINT_TAG 362E550ECCECD6937F1BD58547D1CA0E607B63A29B5CFE38FB78FE3915DB5B10
+// LINT_TAG 4A5AA036C3F1501B95F29D753E70FC8EFFCA79CBE2AF80C0C8E5D36FC05D37A6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1016,7 +1016,7 @@ class IpInspectResultController extends IpInspectController {
             isValid = false;
             let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } 
+        }
 
         return isValid;
     }
@@ -1199,28 +1199,11 @@ class IpInspectResultController extends IpInspectController {
         }
 
         //Check for Req Pass Fail Validation
-        if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
+        if ("P" == this.inspectionData.ipTypeObj.reqPassFail) { //No need to do anything for parameter "M" since we already do this in performPassFailValidation()
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
-                if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
-                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
-                    ok = false;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            if (!this.warningMessage) {
-                                ok = true;
-                            } else {
-                                ok = false; //Previous messages exist. Hence need to account for them
-                            }
-                        } else {
-                            this.warningMessage = message + "\n\n" + this.warningMessage;
-                            ok = false;
-                        }
-                    });
-                } else if ("P" == this.inspectionData.ipTypeObj.reqPassFail) {
-                    this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
-                    ok = false;
-                }
+                this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
+                ok = false;
             }
         }
 

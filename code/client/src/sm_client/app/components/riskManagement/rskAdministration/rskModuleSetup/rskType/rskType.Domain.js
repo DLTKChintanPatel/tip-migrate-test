@@ -1,4 +1,4 @@
-// LINT_TAG F1A90A13468B40F8B3BE376D8B434AFCF95833FF9223C31EB61A0B912880AF18
+// LINT_TAG F1AEC83BF136AECCBDE8C0D71B8A2F3EDEC8F665E7429EFC136E44C871908666
 'use strict';
 
 const AP = new WeakMap();
@@ -194,6 +194,7 @@ class RskTypeDomain {
             "transferTextForCa",
             "useRskTypeToCaTypeRel",
             "reqAllLinkedCaCls",
+            "usingCaTrace"
         ];
     }
 

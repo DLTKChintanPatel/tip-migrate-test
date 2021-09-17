@@ -1,4 +1,4 @@
-// LINT_TAG B0BD4ADDECC96D556E4E5537CCBDDF8AD4BB46723DE32697572BDE5F5B6DA285
+// LINT_TAG D94CB824907D081C977CEDF225F2FCF0F3B18C0CAACF4CEBF60E64F3A7A44DE2
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -45,12 +45,12 @@ class CmTypeController extends ComponentController {
         }
     }
 
-    setRecord(record) {
+    setRecord(record, afterRecordSaved) {
         if (record) {
             this.domain.currentSelectedRecord = angular.copy(record);
             this.domain.currentSelectedRecordOriginalData = angular.copy(record);
             this.setScreenReadOnly();
-            this.scope.$broadcast('CM_TYPE_RECORD_CHANGED');
+            this.scope.$broadcast('CM_TYPE_RECORD_CHANGED', afterRecordSaved);
         }
     }
 
@@ -163,13 +163,13 @@ class CmTypeController extends ComponentController {
                 } else {
                     this.useHistory = null;
                     this.prepareDataForUI(data.cmType);
-                    this.updateCmTypeGridData(data.cmType);
+                    this.updateCmTypeGridData(data.cmType, true);
                 }
             });
         }
     }
 
-    updateCmTypeGridData(cmTypeRecord) {
+    updateCmTypeGridData(cmTypeRecord, afterRecordSaved) {
         if (this.domain.newRecord == true) {
             this.domain.cmTypeGridData.push(cmTypeRecord);
             this.domain.cmTypeGridResults.push(cmTypeRecord);
@@ -182,7 +182,7 @@ class CmTypeController extends ComponentController {
             this.domain.cmTypeGridResults[this.domain.currentRecordIndex] = cmTypeRecord;
         }
         this.domain.clearFlags();
-        this.setRecord(cmTypeRecord);
+        this.setRecord(cmTypeRecord, afterRecordSaved);
     }
 
     cancelChanges() {
@@ -256,6 +256,54 @@ class CmTypeController extends ComponentController {
             "loginApprWclAssignee":     null,
             "loginApprWclCcEmail":      null,
             "loginApprWclPriInterCont": false,
+            "reqlinkedCaClsBefCompCm":  "F",
+            "transferTextGenCA":        "T",
+            "useCmTypeToCaTypeRel":     "F",
+            "reqCategoryCode":          "T",
+            "reqChangeClassification":  "T",
+            "reqChangeDesc":            "T",
+            "reqChangeEffectivity":     "T",
+            "reqChangePriority":        "T",
+            "reqDmNumber":              "T",
+            "reqReasonForChange":       "T",
+            "alwVdFromNew":             "T",
+            "alwVdFromWp":              "T",
+            "alwVdFromWa":              "T",
+            "alwVdFromWcl":             "T",
+            "alwVdFromCls":             "T",
+            "restrictCls":              "F",
+            "alwRvrsFromCls":           "F",
+            "rvrsCmntPrmpt":            "F",
+            "forceReverseComment":      "F",
+            "reasCmntPrmpt":            "F",
+            "forceReassignComment":     "F",
+            "resetEscIfReassign":       "T",
+            "limitReassignToAuthor":    "F",
+            "forceCmSummary":           "F",
+            "snValidate":               "O",
+            "pnValidate":               "O",
+            "contractValidate":         "O",
+            "projectValidate":          "O",
+            "poNumberValidate":         "O",
+            "programValidate":          "O",
+            "customerNumberValidate":   "O",
+            "lockSupplierFld":          "F",
+            "lockPnFld":                "F",
+            "lockContractFld":          "F",
+            "lockProjectFld":           "F",
+            "lockPoFld":                "F",
+            "lockPlannerFld":           "F",
+            "lockProgramFld":           "F",
+            "lockCustomerNumber":       "F",
+            "lockPoLineFld":            "F",
+            "lockSiteCode":             "F",
+            "lockBuyerFld":             "F",
+            "ownerValidate":            "O",
+            "reqTaskActionDueDate":     "T",
+            "sendTaskEmailAssigned":    "T",
+            "sendTaskEmailPrior":       "F",
+            "sendEmailReassigned":      "T",
+            "attachmentGrp":            0,
             "businessUnit":             this.userData.businessUnit
         };
     }
@@ -266,6 +314,20 @@ class CmTypeController extends ComponentController {
             return false;
         }
         return true;
+    }
+
+    validateLoginId(field) {
+        if (this.domain.currentSelectedRecord[field]) {
+            let params = {
+                "loginId": this.domain.currentSelectedRecord[field],
+            };
+            this.cmTypeService.validateAssignToData(params, true).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.currentSelectedRecord[field] = angular.copy(this.domain.currentSelectedRecordOriginalData[field]);
+                }
+            });
+        }
     }
 
     prepareDataForUI(record) {

@@ -1,4 +1,4 @@
-// LINT_TAG 37ADEC474C04675F6F0872D304BF020F0E27308BA013508E3206366F71D20B88
+// LINT_TAG 221FB5F16D4F501DC585FAD5A0F36FD2E103377154178231B0DA219BCFA8A37E
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -410,12 +410,17 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.auditTextAttachSettings );
+        this.domain.allAttachmentBarSettings = [
+            this.dmTemplateAttachmentSettings,
+            this.visibleAttachmentSettings,
+            this.instructionAttachSettings
+        ];
     }
 
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
-        this.measurementReqDisable = false;
+        this.measurementReqDisable = true;
         this.measurementShowDisable = false;
         this.critRecord = this.specificcalibrationdomain.modifiedCritRecord ? angular.copy( this.specificcalibrationdomain.modifiedCritRecord ) : angular.copy( this.specificcalibrationdomain.selectedListRow );
         if ( this.critRecord ) {
@@ -442,6 +447,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.getRequiredToolsGridList(this.critRecord);
             this.toolNumberBtnDisable.add = !this.critRecord || this.critRecord.toolNumbersRequired === 'F';
             this.specificcalibrationdomain.allowCopyHeader = true;
+            this.enableDisableMeasurmentReq();
         } else {
             this.specificcalibrationdomain.deleteDisable = true;
             this.specificcalibrationdomain.allowCopyHeader = false;
@@ -484,7 +490,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     changeMeasurementReq () {
-        if ( this.critRecord.measurementReq == "T" ) {
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
@@ -492,7 +498,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 this.critRecord.units2 = null;
             }
         } else {
-            this.toleranceControlDisable = false;
+            this.toleranceControlDisable = true;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
@@ -768,6 +774,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         //this.enableDisableFrequencyFields();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
+        this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.updateHeaderInfo( this.critRecord );
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
@@ -1080,6 +1088,11 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         } else {
             this.htmlEditor.option('height', '250px');
         }
+    }
+
+    enableDisableMeasurmentReq() {
+        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.dataChanged();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 12219431799F791C7F2CCC3A6C0917216E65D8848D31C7CF98C280CDD123E1E8
+// LINT_TAG AA6F511DF0F0E59DE3AA652F5E792A225913FC7AACF002B0AAA2041665764EE3
 'use strict';
 import {
     cloneDeep,
@@ -84,6 +84,8 @@ class NotificationTemplateFindFormController {
             this.readOnly = !this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"] || this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"].accessType !== 'E';
         } else if (this.moduleType == 'AM') {
             this.readOnly = !this.userData.menuAccessMap["AMfrmNotificationTemplate472"] || this.userData.menuAccessMap["AMfrmNotificationTemplate472"].accessType !== 'E';
+        } else {
+            this.readOnly = false;
         }
         this.currentSelectedTemplate = {};
         this.recordEdited = false;
@@ -361,7 +363,9 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
                 { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
                 { 'displayKey': 'CA/PA Description', 'displayValue': 'Corrective Action / Preventive Action Description' },
-                { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' }
+                { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' },
+                { 'displayKey': 'Task Assigned To', 'displayValue': 'Task Assigned To' },
+                { 'displayKey': 'Task Assigned to Details', 'displayValue': 'Task Assigned to Details' }
 
             ];
         }
@@ -592,6 +596,15 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Task Completed By', 'displayValue': 'Task Completed By' },
                 { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
                 { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' },
+            ];
+        }
+        if (moduleType == 'INTERFACE') {
+            return [
+                { 'displayKey': 'INTERFACE_PROFILE', 'displayValue': 'Interface Profile' },
+                { 'displayKey': 'AGENT_NAME', 'displayValue': 'Agent Name' },
+                { 'displayKey': 'AGENT_STATUS', 'displayValue': 'Agent Status' },
+                { 'displayKey': 'ERROR_CODE', 'displayValue': 'Error Code' },
+                { 'displayKey': 'RECORD_STATUS', 'displayValue': 'Record Status' }
             ];
         }
 

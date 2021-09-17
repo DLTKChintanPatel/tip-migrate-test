@@ -1,4 +1,4 @@
-// LINT_TAG ED42C4F28FF2707BC489AE2556C49253CD975216B34DAC08535CE5DA09BC84C3
+// LINT_TAG 27B619595E6AF833BEF1868CD723C09E255EB4507FF2B2CDFF9E0D9EFDC4F579
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -844,7 +844,7 @@ class TraceableResultController extends RIResultController {
     openRITraceabilityModal() {
         this.findFormLoaded.ritraceabilitymodal = true;
         this.timeout(() => {
-            openRITraceabilityModal();
+            openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
         }, 0);
     }
 

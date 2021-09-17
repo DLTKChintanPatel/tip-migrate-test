@@ -1,4 +1,4 @@
-// LINT_TAG A94C70D73C58DB6681BEF94048CE52E584A031EBB406E08B78C994B383278BC0
+// LINT_TAG A60D587C0A196805D4ADDB3EAC24F186A33777ADB58E576A83AD9498DD48ED01
 'use strict';
 import $log from 'hlog';
 import PotentialAreasOfImpactController from '../potentialAreasOfImpact.controller';
@@ -30,7 +30,7 @@ class PotentialAreasOfImpactQueryController extends PotentialAreasOfImpactContro
 
     initializeVariables() {
         this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
     }
 
@@ -53,8 +53,7 @@ class PotentialAreasOfImpactQueryController extends PotentialAreasOfImpactContro
             .then( data => {
                 $log.info( 'getPotentialAreasOfImpactList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.data.potentialAreasOfImpactList;
                     this.domain.potentialAreasOfImpactGridData = this.domain.originalGridData;

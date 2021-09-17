@@ -6,7 +6,7 @@
                     <label ng-attr-title="{{vm.vari[0].NOTIFICATION_TEMPLATE}}">{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input id="notifiTempltReassigned" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.notifiTempltReassigned"
+                    <input id="notifiTempltReassigned" type="text" class="form-control" maxlength="100" ng-model="vm.domain.currentSelectedRecord.notifiTempltReassigned"
                         ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.domain.validateNotificationTemplate('notifiTempltReassigned')" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
                     <span ng-click="vm.openNotificationTemplateFindForm()"
                         ng-hide="vm.domain.isScreenReadOnly"

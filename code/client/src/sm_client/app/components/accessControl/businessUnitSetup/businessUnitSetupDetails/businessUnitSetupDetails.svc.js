@@ -1,4 +1,4 @@
-// LINT_TAG 9D4C54E9DB6E060221CC8D62EB4B25465DD23AA0ABF53993CE13905AA30231F7
+// LINT_TAG 756D49BB05CDEB080F3C27D2FADCC2BA8C3D1AC82003023FAE19CCAEB1D95D09
 'use strict';
 
 class BusinessUnitSetupDetailsService {
@@ -10,10 +10,14 @@ class BusinessUnitSetupDetailsService {
     //     return this.dataService.getAllBusinessUnitSetupDetails().then(result => result.data);
     // }
 
+    getAllTimeZoneList() {
+        return this.dataService.getAllTimeZoneList().then(result => result.data);
+    }
+
     static factory(dataService) {
         return new BusinessUnitSetupDetailsService(dataService);
     }
 }
 
-BusinessUnitSetupDetailsService.factory.$inject = ['dataService'];
+BusinessUnitSetupDetailsService.factory.$inject = [ 'dataService' ];
 export default BusinessUnitSetupDetailsService;

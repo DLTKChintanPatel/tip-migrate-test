@@ -1,4 +1,4 @@
-// LINT_TAG EBB303DDF5E27062A70E03FB98EFAC84D769B487A0C87CC5B48032A0E826CBD
+// LINT_TAG 7F3CC1A3A6FD1DCB64C6F8FA5693A698F4D753980314AF6A0CF67DB15FD2C963
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -981,7 +981,7 @@ class NcIdentificationController extends NonconformanceController {
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
         };
-
+        this.isNcUpdating = data.isNcUpdating;
         return this.ncIdentificationService.getNcRecord(reqParams)
             .then(ncData => {
                 $log.info("getNcRecord: ", ncData);
@@ -1187,6 +1187,17 @@ class NcIdentificationController extends NonconformanceController {
             self.lookUpUIElementById.ncLotQty.drawRedBorder = true;
             self.warningMessage = self.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
             self.focusId = 'ncQtyNc';
+            angular.element('#warningMessNcIdent').modal('show');
+            defer.resolve(false);
+        } else {
+            self.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
+        }
+
+        if (self.ncRecord.ncQtyInsp > self.ncRecord.ncLotQty) {
+            self.lookUpUIElementById.ncQtyInsp.drawRedBorder = true;
+            self.lookUpUIElementById.ncLotQty.drawRedBorder = true;
+            self.warningMessage = self.vari[0].INSP_QTY_GREATER_THAN_LOT_QTY;
+            self.focusId = 'ncQtyInsp';
             angular.element('#warningMessNcIdent').modal('show');
             defer.resolve(false);
         } else {
@@ -1895,7 +1906,7 @@ class NcIdentificationController extends NonconformanceController {
             this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
             angular.element( '#warningMessYesNoTwoPaneModal' ).modal( 'show' );
             return;
-        } 
+        }
 
         if (!this.disSerial) {
             this.domain.isNcUpdating = true;
@@ -5244,8 +5255,12 @@ class NcIdentificationController extends NonconformanceController {
         if (flowableCustomElements && flowableCustomElements.length > 0) {
             this.flowItemMasterCustomDataToNcRec(flowableCustomElements);
         }
-        if (this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
-            this.ncRecord.ncFactoryCode = rec.factoryCode;
+        this.setFactoryCode(rec.factoryCode);
+    }
+
+    setFactoryCode(factoryCode) {
+        if (!this.isNcPopulatedFromRI() && !this.isNcPopulatedFromIP() && this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
+            this.ncRecord.ncFactoryCode = factoryCode;
         }
     }
 
@@ -5352,6 +5367,9 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.planner = selectedRow.planner;
             this.ncRecord.ncPnDesc = selectedRow.partDesc;
             this.ncRecord.customerNumber = selectedRow.customerNumber;
+            if (this.ncRecord.ncFactoryCode != selectedRow.factoryCode) {
+                this.ncRecord.ncFactoryCode = selectedRow.factoryCode;
+            }
             this.updateSiteCode();
             this.loadPartNumberDetails(this.ncRecord.ncPn);
             this.dataModified();
@@ -5393,6 +5411,9 @@ class NcIdentificationController extends NonconformanceController {
                     this.ncRecord.planner = receiverData.planner;
                     this.ncRecord.ncPnDesc = receiverData.partDesc;
                     this.ncRecord.customerNumber = receiverData.customerNumber;
+                    if (this.ncRecord.ncFactoryCode != receiverData.factoryCode) {
+                        this.ncRecord.ncFactoryCode = receiverData.factoryCode;
+                    }
                     this.updateSiteCode();
                     this.loadPartNumberDetails(this.ncRecord.ncPn);
                 }
@@ -7377,6 +7398,14 @@ class NcIdentificationController extends NonconformanceController {
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
         }, 0);
+    }
+
+    isNcPopulatedFromRI() {
+        return this.ncRecord.modLinkFrom == "RI" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
+    }
+
+    isNcPopulatedFromIP() {
+        return this.ncRecord.modLinkFrom == "IP" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
     }
 }
 

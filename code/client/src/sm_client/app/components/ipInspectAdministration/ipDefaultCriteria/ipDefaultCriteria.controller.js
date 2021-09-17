@@ -1,4 +1,4 @@
-// LINT_TAG 102DB3BBC2B9CFAC14B4228600E74954801E23E14C5A8B14677F7EF1806B7784
+// LINT_TAG 2E39B1F18641624C917362EA5EC89B0F0B87725D97937DBB6F93BA311DF41701
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -189,6 +189,7 @@ class IpDefaultCriteriaController extends ComponentController {
             this.skillLevelChanged();
             // this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
             this.methodChanged();
             this.loadInstructionMemoText();
@@ -528,6 +529,8 @@ class IpDefaultCriteriaController extends ComponentController {
     }
 
     enableDisableMeasurmentReq() {
+        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
@@ -782,6 +785,11 @@ class IpDefaultCriteriaController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    changeMeasurementReq () {
+        this.toleranceControlDisable = this.critRecord.measurementReq != "T" && this.critRecord.allowAttributeSpecs != "T";
+        this.dataChanged();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2BCB4CC7EAED843BD9194CA3C8BD20AA9F1A6A11E89C4604009987F38D81A3B2
+// LINT_TAG 7BBBA2792AA5A1570B05FFBBA5D2867B2513A4A70D32E0622AFC64B3A62EFA52
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -219,8 +219,10 @@ class RiSpecificCriteriaController extends ComponentController {
             target = this.findFormTarget;
         }
         //Some how siteCode was getting cleared on this server request
+        let tempSiteCode;
         if (target == 'main') {
             this.domain.siteCodeList = [];
+            tempSiteCode = this.domain.headerData.siteCode;
         } else if (target == 'copyCriteria') {
             this.copyWizSiteCodeList = [];
         } else {
@@ -248,6 +250,7 @@ class RiSpecificCriteriaController extends ComponentController {
             if (target == 'main') {
                 this.domain.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 this.domain.siteCodeList.sort();
+                this.domain.headerData.siteCode = tempSiteCode;
             } else if (target == 'copyCriteria') {
                 this.copyWizSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 this.copyWizSiteCodeList.sort();

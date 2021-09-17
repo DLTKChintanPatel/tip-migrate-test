@@ -1,4 +1,4 @@
-// LINT_TAG 1E32865BFB7E4FE13C494B772C478C0706BCAD77C0CE8813B0AD4F6655169FCC
+// LINT_TAG AD881ACD0993BED033426F190949BDAAE4F6C0E8B57BE20C4B31CAED431562FF
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -324,6 +324,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.skillLevelChanged();
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
             this.pepareCharDimProperties();
             this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
@@ -353,6 +354,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.recordCreationInProcess ? false : true;
         if ( this.specificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
+            this.isToolNumberDisable = true;
             this.specificcriteriadomain.deleteDisable = true;
             if (this.specificcriteriadomain.accessType != "E") {
                 this.specificcriteriadomain.createNewDisable = true;
@@ -433,12 +435,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     enableDisableMeasurmentReq () {
+        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
 
     changeMeasurementReq () {
-        if ( this.critRecord.measurementReq == "T" ) {
+        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
@@ -646,7 +650,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     handleRequiredToolChanged () {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
             this.critRecord.minimumNumberToolsRequired = 1;
-            this.isToolNumberDisable = false;
+            this.isToolNumberDisable = this.isScreenReadOnly;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
             this.toolNumberBtnDisable.save = true;
@@ -923,6 +927,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.emptyDescriptionFields();
         this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );
@@ -1364,7 +1369,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                         let templtet = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
                         templtet += `class="form-control input-sm" `;
                         templtet += `ng-model="vm.customEditField.assetName" ng-disabled = "true"/>`;
-                        templtet += `</div><div class="col-sm-1 text-center">`;
+                        templtet += `</div><div ng-hide="vm.isScreenReadOnly" class="col-sm-1 text-center">`;
                         templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click = "vm.openSearchOnTypeFindForm('show')">`;
                         templtet += `</i></div>`;
                         container.append(self.$compile(templtet)(self.scope));
@@ -1405,7 +1410,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     this.toolNumberBtnDisable.delete = true;
                     this.toolNumberBtnDisable.save = false;
                     this.toolNumberBtnDisable.cancel = false;
-                    this.domain.requiredToolChanged = true;
                 }
             }
         };

@@ -1,9 +1,10 @@
-// LINT_TAG 6F51311EA626F185D50E49521EF887845BE1DB2D688CF37E415D2602225982DA
+// LINT_TAG 714BB980D612A37E8B75AE0FC45902A4B4B4166F2601DF88DF3CB9CE11A8487C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../../../components.controller';
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
+import { openExportImportLogs } from './exportImportLog/exportImportLog.controller';
 
 class ImportExportBuSettingsController extends ComponentController {
     constructor(name, dataService, importExportBuSettingsDomain, importExportBuSettingsService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService) {
@@ -33,6 +34,7 @@ class ImportExportBuSettingsController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
         this.addLogoutEventListener();
+        this.exportImportLogScope = null;
     }
 
     loadData() {
@@ -187,6 +189,19 @@ class ImportExportBuSettingsController extends ComponentController {
                 "typeCheckBox":      "ncTypeCheckBox"
             },
             {
+                "id":                "fmeType",
+                "typeName":          "FME_TYPES",
+                "elementType":       "dropdownMultiButtons",
+                "isVisible":         true,
+                "isReadOnly":        this.isScreenReadOnly,
+                "dataSource":        this.uiDataSource,
+                "dropdownSelection": "fmeTypeList",
+                "bindValue":         "selectedFmeTypes",
+                "allSelectEvent":    this.selectAllFromType,
+                "clearEvent":        this.deselectAllFromType,
+                "typeCheckBox":      "fmeTypeCheckBox"
+            },
+            {
                 "id":                "rskType",
                 "typeName":          "RSK_TYPES",
                 "elementType":       "dropdownMultiButtons",
@@ -224,6 +239,7 @@ class ImportExportBuSettingsController extends ComponentController {
         this.prepareGtTypeSelector(data);
         this.prepareIpTypeSelector(data);
         this.prepareNcTypeSelector(data);
+        this.prepareFmeTypeSelector(data);
         this.prepareRskTypeSelector(data);
         this.prepareSrCategorySelector(data);
     }
@@ -276,6 +292,12 @@ class ImportExportBuSettingsController extends ComponentController {
         this.uiDataSource.ncTypeList = lodash.get(data, "ncTypeList", []);
     }
 
+    prepareFmeTypeSelector(data) {
+        this.uiDataSource.fmeTypeCheckBox = "F";
+        this.uiDataSource.selectedFmeTypes = [];
+        this.uiDataSource.fmeTypeList = lodash.get(data, "fmeTypeList", []);
+    }
+
     prepareRskTypeSelector(data) {
         this.uiDataSource.rskTypeCheckBox = "F";
         this.uiDataSource.selectedRskTypes = [];
@@ -326,6 +348,9 @@ class ImportExportBuSettingsController extends ComponentController {
             case "ncType":
                 self.uiDataSource.selectedNcTypes = self.uiDataSource.ncTypeList.slice();
                 break;
+            case "fmeType":
+                self.uiDataSource.selectedFmeTypes = self.uiDataSource.fmeTypeList.slice();
+                break;
             case "rskType":
                 self.uiDataSource.selectedRskTypes = self.uiDataSource.rskTypeList.slice();
                 break;
@@ -363,6 +388,9 @@ class ImportExportBuSettingsController extends ComponentController {
             case "ncType":
                 self.uiDataSource.selectedNcTypes = [];
                 break;
+            case "fmeType":
+                self.uiDataSource.selectedFmeTypes = [];
+                break;
             case "rskType":
                 self.uiDataSource.selectedRskTypes = [];
                 break;
@@ -397,6 +425,7 @@ class ImportExportBuSettingsController extends ComponentController {
             "gtTypeList":       this.uiDataSource.selectedGtTypes,
             "ipTypeList":       this.uiDataSource.selectedIpTypes,
             "ncTypeList":       this.uiDataSource.selectedNcTypes,
+            "fmeTypeList":      this.uiDataSource.selectedFmeTypes,
             "rskTypeList":      this.uiDataSource.selectedRskTypes,
             "srCategoryList":   this.uiDataSource.selectedSrCategories,
             "businessUnit":     this.userData.businessUnit
@@ -465,6 +494,14 @@ class ImportExportBuSettingsController extends ComponentController {
                         });
                 }
             });
+    }
+
+    openLogs() {
+        openExportImportLogs(this.exportImportLogScope);
+    }
+
+    setExportImportLogScope(exportImportLogScope) {
+        this.exportImportLogScope = exportImportLogScope;
     }
 }
 

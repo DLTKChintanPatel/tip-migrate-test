@@ -1,4 +1,4 @@
-// LINT_TAG 764C5CDCE3FFA588D74EF39203C7079EB50FBC3FE3403DBE8D2BE1C175D21A04
+// LINT_TAG 5796848440E466E8C5BADA1932AC1074380FA37B50BCF9EB7AEF03C6B8D54552
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -12,7 +12,7 @@ class dmTypeListController extends dmTypeController {
         this.dataService = dataService;
         this.dmTypeListService = dmTypeListService;
         this.$state = $state;
-
+        this.userData = this.dataService.getUser().getUserData();
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
@@ -46,6 +46,7 @@ class dmTypeListController extends dmTypeController {
                         } else {
                             this.dmTypeListGridData = [];
                             this.domain.dmTypeListGridData = [];
+                            this.domain.dmType = {};
                         }
                         this.domain.firstLoad = true;
                     }
@@ -75,14 +76,19 @@ class dmTypeListController extends dmTypeController {
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
+                let rowData = e.component.getSelectedRowsData(0)[0];
                 // $log.info('filter', filter);
                 //let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.domain.dmType;
+                if (this.domain.dmType.businessUnit != this.userData.businessUnit) {
+                    lastSelectedRow = null;
+                }
+                if (lastSelectedRow && rowData && lastSelectedRow.dmTypeCode != rowData.dmTypeCode) {
+                    lastSelectedRow = null;
+                }
                 //let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
-                    e.component.selectRowsByIndexes(0);
-                    let rowData = e.component.getSelectedRowsData(0)[0];
+                if ((lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.setDMType(rowData);

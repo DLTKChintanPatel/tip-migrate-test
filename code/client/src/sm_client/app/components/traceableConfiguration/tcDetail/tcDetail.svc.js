@@ -1,4 +1,4 @@
-// LINT_TAG B24CE6D7F399C4DFBFE0F6A29A44DCEB88ECED5EB284F5972898A15F4102AF5A
+// LINT_TAG 42818619C1787D1C118212C0EC2BDB080289C6A548A77035A2AA5D2E82DA14C5
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2650,8 +2650,8 @@ class tcDetailService {
         if ( ( thisScope.snSetupObj.allowDupLl == "F" && dups.length > 1 ) || dups.length + dupCheckCount.duplicateCount > maxDups ) {
             thisScope.warningMessage = '';
             if ( dupCheckCount.ulSerialNumber || dupCheckCount.ulPartNumber ) {
-                thisScope.warningMessage = "This serial number / part number already exists in the configuration identified by: Serial number: ".concat( dupCheckCount.ulSerialNumber ).concat( " Part number: " ).concat( dupCheckCount.ulPartNumber ).concat( " Revision: " ).concat( dupCheckCount.ulRev )
-                    .concat( ".  \n" );
+                thisScope.warningMessage = thisScope.vari[0].WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST;
+                thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckCount.ulSerialNumber).replace("(%2%)", dupCheckCount.ulPartNumber).replace("(%3%)", dupCheckCount.ulRev);
             }
             if ( thisScope.snSetupObj.allowDupLl != "F" ) {
                 thisScope.warningMessage = thisScope.warningMessage.concat( "This serial number " ).concat( rowdata.llSerialNumber ).concat( " / part number " ).concat( rowdata.llPartNumber )

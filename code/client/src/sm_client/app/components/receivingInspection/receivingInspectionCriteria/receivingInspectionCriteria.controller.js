@@ -1,4 +1,4 @@
-// LINT_TAG 72C98D162A938C7D57E0F8067D8B671F4B94C00D1FB90B634C40E6C3A88C7D73
+// LINT_TAG 24F0C34497B027183E2E570D24B0DFB74B8DB4461DBE3484D01537E447BAA9BA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -454,7 +454,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.originatingBusinessUnit : "",
+            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.businessUnit : "",
             "attachmentGrp":       this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.resultAttachmentGrp : 0,
             "viewingDoc":          false
         };
@@ -1445,7 +1445,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
                             } else {
                                 milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
-                            }    
+                            }
                         }
                         if (result.passedCritList && result.passedCritList.length > 0) {
                             if (milStd1916Message.length > 0) {

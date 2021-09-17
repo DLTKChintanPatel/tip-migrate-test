@@ -1,4 +1,4 @@
-// LINT_TAG F05EDD8AEEDAAACA9ACE5CB61878FABAA827EDDA925026E2BA7E8EC295E4CBA
+// LINT_TAG 8FB93BC533270098CB256A97A8939C89A59098DB38CAD50B00D27769EA82823E
 'use strict';
 
 import $log from 'hlog';
@@ -66,7 +66,7 @@ class PotentialAreasOfImpactController extends ComponentController {
             "rskPotAreaOfImpact": angular.copy(record),
             "businessUnit":       this.userData.businessUnit
         };
-        this.potentialAreasOfImpactService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(data => {
+        this.potentialAreasOfImpactService.updateSaveRskPotentialAreasOfImpactRecord(params).then(data => {
             $log.info("updateApprovalGroup:", data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -83,31 +83,32 @@ class PotentialAreasOfImpactController extends ComponentController {
     updateList(record) {
         if (!this.domain.isNew) {
             if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
-                let rowIndex = this.domain.originalGridData.findIndex(item => {
-                    return item.potAreaOfImpactName == record.potAreaOfImpactName && item.businessUnit == record.businessUnit;
-                });
+                let rowIndex = this.domain.originalGridData.findIndex(item => item.rskPotAreaOfImpactPk == record.rskPotAreaOfImpactPk);
                 if (rowIndex != -1) {
                     this.domain.originalGridData[rowIndex] = record;
                 }
+                rowIndex = this.domain.potentialAreasOfImpactGridData.findIndex(item => item.rskPotAreaOfImpactPk == record.rskPotAreaOfImpactPk);
+                if (rowIndex != -1) {
+                    this.domain.potentialAreasOfImpactGridData[rowIndex] = record;
+                }
             }
         } else {
+            this.domain.originalGridData.push(record);
             this.domain.potentialAreasOfImpactGridData.push(record);
             this.domain.createMapSource();
             this.domain.isNew = false;
+            this.domain.currentRecordIndex = this.domain.originalGridData.findIndex(item => item.rskPotAreaOfImpactPk == record.rskPotAreaOfImpactPk);
         }
+        this.domain.createMapSource();
         this.setRecord(record);
     }
 
     removeFromList() {
-        let index = this.domain.originalGridData.findIndex(item => {
-            return item.potAreaOfImpactName == this.domain.currentSelectedRecord.potAreaOfImpactName && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
-        });
+        let index = this.domain.originalGridData.findIndex(item => item.rskPotAreaOfImpactPk == this.domain.currentSelectedRecord.rskPotAreaOfImpactPk);
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
-        index = this.domain.potentialAreasOfImpactGridData.findIndex(item => {
-            return item.potAreaOfImpactName == this.domain.currentSelectedRecord.potAreaOfImpactName && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
-        });
+        index = this.domain.potentialAreasOfImpactGridData.findIndex(item => item.rskPotAreaOfImpactPk == this.domain.currentSelectedRecord.rskPotAreaOfImpactPk);
         if (index != -1) {
             this.domain.potentialAreasOfImpactGridData.splice(index, 1);
         }

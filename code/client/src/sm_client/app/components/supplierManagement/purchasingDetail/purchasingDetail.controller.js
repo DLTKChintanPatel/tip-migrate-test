@@ -1,4 +1,4 @@
-// LINT_TAG 23CCD038CF104E176DA241480A0EC7B125CA2F8EFBC9B729BE51D2B9C51C36BB
+// LINT_TAG CB7565DF8D63C0096BB80C2865868D5DCF9892FBA4A56203EBD7D750BB119CBE
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -77,7 +77,7 @@ class PurchasingDetailController extends SupplierManagementController {
                 this.pdService.userCanEdit = false;
             }
 
-            if (this.pdService.currentPOLine.shipments) {
+            if (this.pdService.currentPOLine && this.pdService.currentPOLine.shipments) {
                 $log.info("shipments: " + this.pdService.currentPOLine.shipments.length);
                 if (this.pdService.currentPOLine.shipments.length > 0) {
                     this.moveToFirstShipment();

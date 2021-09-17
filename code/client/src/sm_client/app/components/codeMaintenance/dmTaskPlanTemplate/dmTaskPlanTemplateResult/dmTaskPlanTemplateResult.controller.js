@@ -1,4 +1,4 @@
-// LINT_TAG C89BB81C24BCFC6EE9B19E084812C17B274C54ECFEF273378910D69848220BA2
+// LINT_TAG 11091C4CDD33CE76CBD09EF8D58B4A6ED56E5DB52C6474B6D98E781041467379
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -35,6 +35,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             "businessUnit": this.userData.businessUnit,
             "appliesToDM":  this.domain.fromModule == 'DM' ? true : false,
             "appliesToAPQ": this.domain.fromModule == 'APQ' ? true : false,
+            "appliesToCM":  this.domain.fromModule == 'CM' ? true : false,
         };
 
         if (this.domain.newRecord) {
@@ -121,6 +122,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 ...this.record,
                 "appliesToDM":  this.record.appliesToDM ? 'T' : 'F',
                 "appliesToAPQ": this.record.appliesToAPQ ? 'T' : 'F',
+                "appliesToCM":  this.record.appliesToCM ? 'T' : 'F',
                 "rstatus":      this.domain.newRecord ? 'A' : this.record.rstatus
             },
             "isNew":        this.domain.newRecord,
@@ -135,6 +137,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 let taskTemplate = angular.copy(data.taskTemplate);
                 taskTemplate.appliesToDM = taskTemplate.appliesToDM == 'T' ? true : false;
                 taskTemplate.appliesToAPQ = taskTemplate.appliesToAPQ == 'T' ? true : false;
+                taskTemplate.appliesToCM = taskTemplate.appliesToCM == 'T' ? true : false;
                 if (!params.isNew) {
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
                     if (index != -1) {
@@ -235,7 +238,10 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     getTaskTemplateLowerGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.dmTaskPlanTemplateResultService.getListGridColumns(this.vari[0], this);
+        let columns = this.dmTaskPlanTemplateResultService.getListGridColumns(this.vari[0], this);
+        columns = self.getFilteredColumns(columns);
+        gridConfig.columns = columns;
+
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -311,7 +317,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         };
         gridConfig.onEditingStart = (row) => {
             $log.info('onEditingStart');
-            if (row.column.dataField == 'taskCode') {
+            if (row.column && row.column.dataField == 'taskCode') {
                 this.taskCodeEditInProgress = true;
             } else {
                 this.taskCodeEditInProgress = false;
@@ -481,6 +487,29 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         return gridConfig;
     }
 
+    getFilteredColumns(columns) {
+        if (this.domain.fromModule == 'CM') {
+            let removableColumns = [
+                "header",
+                "taskCompletion",
+            ];
+
+            removableColumns.forEach(column => {
+                let index = columns.findIndex(item => item.dataField == column);
+                if (index > -1) {
+                    columns.splice(index, 1);
+                }
+            });
+
+            let index = columns.findIndex(item => item.dataField == 'assignTo');
+            if (index > -1) {
+                // Making assignTo column the 4th column in the list.
+                columns.splice(3, 0, columns.splice(index, 1)[0]);
+            }
+        }
+        return columns;
+    }
+
     refreshDataGrid() {
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.refresh();
@@ -540,6 +569,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.domain.currentSelectedRelation.header = data[0].header;
             this.domain.currentSelectedRelation.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
             this.domain.relationRecordEdited = true;
+            this.taskCodeEditInProgress = false;
             this.loadMemoAndAttachments();
             if (this.templateText == "" || this.templateText == null || this.templateText == undefined) {
                 this.findFormMtsn = data[0].taskPlanMtsn;

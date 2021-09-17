@@ -1,4 +1,4 @@
-// LINT_TAG EA1681FE61866C8E62BDB12A0D61909B85F68AB5D3616F3C0D35DA12D2B38AC6
+// LINT_TAG F4A27B659F8ED80904949F9226B2C9994BCEC68AAAF54F1E005C3BED03FF0E35
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -2528,7 +2528,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     openRITraceabilityModal() {
-        openRITraceabilityModal();
+        openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
     }
 
     updateTransactList(data) {

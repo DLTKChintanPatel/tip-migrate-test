@@ -1,4 +1,4 @@
-// LINT_TAG F078325B83C77D76641376A80E0C5B12FE54D3CDD5611690F3DEECD7F0B2DD3
+// LINT_TAG 376958A865A02709CBD0E43B3A41C5A30FE9CA9358E6F1281B5E7EB1B1E9BB95
 'use strict';
 
 class CmTypeService {
@@ -16,6 +16,10 @@ class CmTypeService {
 
     deleteCmType(params) {
         return this.dataService.deleteCmType(params).then(result => result.data);
+    }
+
+    validateAssignToData(params) {
+        return this.dataService.validateAssignToData(params).then(result => result.data);
     }
 
     static factory(dataService) {

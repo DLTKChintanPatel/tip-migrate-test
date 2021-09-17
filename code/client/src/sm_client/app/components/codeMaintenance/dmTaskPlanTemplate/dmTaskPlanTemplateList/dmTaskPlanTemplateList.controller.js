@@ -1,4 +1,4 @@
-// LINT_TAG E541CE12F2E7D9408E5C272CC1A873977E4F47A862E1CC36A7265F0793AE17B0
+// LINT_TAG 2BC9916BD4B39543B9D5F91EC5FF5947CD120657F8543DD369BC408661C654EC
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -135,16 +135,30 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
     }
 
     filterGridColumns(columns) {
-        let index = -1;
+        let activeModuleColumn = '';
+        let moduleColumns = [
+            'appliesToDM',
+            'appliesToAPQ',
+            'appliesToCM',
+        ];
+
         if (this.domain.fromModule == "DM") {
-            index = columns.findIndex(item => item.dataField == 'appliesToAPQ');
-        } else {
-            index = columns.findIndex(item => item.dataField == 'appliesToDM');
+            activeModuleColumn = 'appliesToDM';
+        } else if (this.domain.fromModule == "APQ") {
+            activeModuleColumn = 'appliesToAPQ';
+        } else if (this.domain.fromModule == "CM") {
+            activeModuleColumn = 'appliesToCM';
         }
 
-        if (index > -1) {
-            columns.splice(index, 1);
-        }
+        moduleColumns.forEach(column => {
+            if (column == activeModuleColumn) {
+                return;
+            }
+            let index = columns.findIndex(item => item.dataField == column);
+            if (index > -1) {
+                columns.splice(index, 1);
+            }
+        });
 
         return columns;
     }
