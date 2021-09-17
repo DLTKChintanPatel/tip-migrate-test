@@ -1,4 +1,4 @@
-// LINT_TAG A0BD5CDD82292529C3303F9BE47AA2CE52DC03F7FB94AB84AAB18C6FD672FD93
+// LINT_TAG AD1B45A4665B7DF03DF6A204486D24708AE339E73FFE823334D04EC36750A13F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -18,6 +18,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
         this.agentServerList = [];
         this.agentInfoListEmail = {};
         this.TEmailOptions = {};
+        this.scope = $scope;
 
         self = this;
 
@@ -36,6 +37,14 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
             this.getAgentDetailForEmail();
             this.getEmailMsg();
         });
+
+        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+            if (self.recordEdited) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+        } );
 
         this.getAgentDetailForEmail();
         this.getAgentServerList();
