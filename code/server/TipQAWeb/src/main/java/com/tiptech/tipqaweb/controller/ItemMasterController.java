@@ -1,13 +1,16 @@
-// LINT_TAG 8521A9DBB4B8FE30C4D9A247E251DD87C5460698478EACEF1A742595EEE5DB6C
+// LINT_TAG 5CFCA6628422CB42E4B284676BE7A248B9D5A550D94EAFC1CFB782DE0C3B597D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.GetIntervalControlRequestDTO;
 import com.tiptech.tipqaservices.dto.GetIntervalControlResponseDTO;
+import com.tiptech.tipqaservices.dto.GetRelatedSegmentListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetRelatedSegmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateIntervalControlRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateRelatedSegmentRequestDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -68,6 +71,38 @@ public class ItemMasterController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GetIntervalControlResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "itemMaster/getRelatedSegmentList", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetRelatedSegmentListResponseDTO getRelatedSegmentList(@RequestBody GetRelatedSegmentListRequestDTO req) {
+        GetRelatedSegmentListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return itemMasterService.getRelatedSegmentList( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRelatedSegmentListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "itemMaster/saveUpdateRelatedSegment", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetRelatedSegmentListResponseDTO saveUpdateRelatedSegment(@RequestBody SaveUpdateRelatedSegmentRequestDTO req) {
+        GetRelatedSegmentListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return itemMasterService.saveUpdateRelatedSegment( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GetRelatedSegmentListResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

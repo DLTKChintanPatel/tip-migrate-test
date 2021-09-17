@@ -523,6 +523,26 @@ public final class EnumTypes {
             return ENUM_MAP.get(value);
         }
     };
+
+    public enum EXPORT_IMPORT_LOG_LEVEL {
+        FATAL (0),
+        EXCEPTION (1),
+        ERROR (2),
+        WARNING (3),
+        DETAIL (4),
+        DEBUG (5);
+
+        private final int value;
+
+        EXPORT_IMPORT_LOG_LEVEL(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
+
+    }
     
     public static enum BACKGROUND_AGENT_LOG_OPTION {
         ERROR ("Errors"),
