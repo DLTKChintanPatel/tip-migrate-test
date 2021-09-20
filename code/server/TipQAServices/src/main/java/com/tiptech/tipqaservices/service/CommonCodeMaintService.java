@@ -1,4 +1,4 @@
-// LINT_TAG 300DB53D7888B97160DC2E24DBE2293DBD7976E428B6C7A429710A3AC7021C1C
+// LINT_TAG 2ED185DA9659ACE2A5AAE7BCDEF7A9415B26FDB819E6EAA38911F036FA1D9F7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,9 @@ import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
 import com.tiptech.tipqadatamodel.dao.ChEventLocationDao;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
+import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerTypeDAO;
@@ -39,8 +41,6 @@ import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
-import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
-import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDllFormsDAO;
 import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
@@ -106,6 +106,7 @@ import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.SnEventDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -129,8 +130,8 @@ import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
-import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
+import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
 import com.tiptech.tipqadatamodel.domain.CmChangePriority;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
@@ -258,6 +259,7 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRes
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
+import com.tiptech.tipqadatamodel.domain.SnEvent;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
@@ -272,14 +274,14 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ChangeDispositionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ChangeDispositionListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChangePriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangePriorityListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateRequestDTO;
@@ -562,10 +564,14 @@ import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventListRequestDTO;
+import com.tiptech.tipqaservices.dto.EventListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EventUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FailureModeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FailureModeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FailureModeUpdateRequestDTO;
@@ -1095,6 +1101,9 @@ public class CommonCodeMaintService {
     @Autowired
     private UtilService utilService;
 
+    @Autowired
+    private SnEventDAO snEventDAO;
+
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
         GtPwadminResponseDTO response = new GtPwadminResponseDTO();
@@ -1197,6 +1206,43 @@ public class CommonCodeMaintService {
             response.setFailureMode(fmeFailureModeDAO.getFailureMode(request.getFailureMode().getFailureMode(), businessUnits));
         }
 
+        return response;
+    }
+
+    public EventListResponseDTO getEventList(EventListRequestDTO request) throws Exception {
+        EventListResponseDTO response = new EventListResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setEventList(snEventDAO.getEventList(request.getEventType(), request.getDescription(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public EventListResponseDTO getEventAudit(EventListRequestDTO request) throws Exception {
+        EventListResponseDTO response = new EventListResponseDTO();
+        response.setEventList(snEventDAO.getEventAudit(request.getEventType(), request.getBusinessUnit()));
+        return response;
+    }
+
+    public EventUpdateResponseDTO updateSaveEvent(EventUpdateRequestDTO request) throws Exception {
+        EventUpdateResponseDTO response = new EventUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> oneBusinessUnit = new ArrayList<>();
+        oneBusinessUnit.add(request.getEvent().getBusinessUnit());
+        SnEvent event = snEventDAO.getEvent(request.getEvent().getEventType(), null, businessUnits);
+        SnEvent updateEvent = request.getEvent();
+        if(!isNull(event) && (request.getIsNew() || request.getEvent().getSnEventPk() != event.getSnEventPk())) {
+            response.setMessage("DUPLICATE");
+            return response;
+        } else if (!request.getIsNew()) {
+            updateEvent = snEventDAO.getEvent(request.getEvent().getEventType(), request.getrStatus(), oneBusinessUnit);
+            if (isNull(updateEvent)) {
+                response.setMessage("EVENT_NOT_FOUND");
+                return response;
+            }
+        }
+        updateEvent.setDateModified(dateUtils.getCurrentUTCDate());
+        updateEvent.setWhoModified(userInfo.getLoginId());
+        snEventDAO.updateSaveEvent(updateEvent, request.getIsNew());
+        response.setEvent(snEventDAO.getEvent(request.getEvent().getEventType(), request.getrStatus(), oneBusinessUnit));
         return response;
     }
 

@@ -14,7 +14,7 @@
       <column length="50" name="EVENT_TYPE" not-null="true"/>
     </property>
     <property name="description" type="string">
-      <column length="255" name="DESCRIPTION" not-null="true"/>
+      <column length="255" name="DESCRIPTION"/>
     </property>
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
@@ -64,7 +64,7 @@
       </column>
     </property>
     <property name="dateModified" type="timestamp">
-      <column length="7" name="DATE_REVISED" not-null="true">
+      <column length="7" name="DATE_MODIFIED" not-null="true">
         <comment>Date Revised</comment>
       </column>
     </property>
