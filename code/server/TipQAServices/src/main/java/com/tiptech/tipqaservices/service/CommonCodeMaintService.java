@@ -1,4 +1,4 @@
-// LINT_TAG 300DB53D7888B97160DC2E24DBE2293DBD7976E428B6C7A429710A3AC7021C1C
+// LINT_TAG 53CBA40277B420C7E43C7AAFB0EDCF80A0783E99CB2B0E8419B3A852264E7595
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1793,8 +1793,7 @@ public class CommonCodeMaintService {
     public ActionCodeUpdateResponseDTO updateSaveActionCode(ActionCodeUpdateRequestDTO request) throws Exception {
         ActionCodeUpdateResponseDTO response = new ActionCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getActionCode().getActionCode()) && !request.getActionCode().getActionCode().trim().isEmpty()) {
-            List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             ActionCodeListRequestDTO listRequest = new ActionCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
             listRequest.setActionCode(request.getActionCode().getActionCode());
@@ -1839,8 +1838,7 @@ public class CommonCodeMaintService {
     public FindingCodeUpdateResponseDTO updateSaveFindingCode(FindingCodeUpdateRequestDTO request) throws Exception {
         FindingCodeUpdateResponseDTO response = new FindingCodeUpdateResponseDTO();
         if(!isNullorEmpty(request.getFindingCode().getFindingCode()) && !request.getFindingCode().getFindingCode().trim().isEmpty()) {
-            List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             FindingCodeListRequestDTO listRequest = new FindingCodeListRequestDTO();
             listRequest.setBusinessUnit(request.getFindingCode().getBusinessUnit());
             listRequest.setFindingCode(request.getFindingCode().getFindingCode());
