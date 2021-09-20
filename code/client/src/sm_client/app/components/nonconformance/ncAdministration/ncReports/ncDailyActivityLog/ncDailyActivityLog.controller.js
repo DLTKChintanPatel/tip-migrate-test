@@ -1,4 +1,4 @@
-// LINT_TAG 3D064DECCB09A41FD74BCCBEEB9A3277D498398F3035EB026A8F5FB29E4117D3
+// LINT_TAG AAE6555C2F7B5A24C90D71DD4D5631DBECC7B88DE619C6850D94021A4F6E9348
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -10,9 +10,9 @@ import { openProjectFindForm } from '../../../../common/projectFindForm/projectF
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { downloadFileFromServer } from '../../../../common/downloadFile/downloadFile.controller';
-
+import moment from 'moment';
 class ncDailyActivityLogController extends ncReportsController {
-    constructor(ncDailyActivityLogService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
+    constructor(ncDailyActivityLogService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('ncDailyActivityLog', dataService, ncprocessreporttypedomain, ncDailyActivityLogService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.scope = $scope;
@@ -21,7 +21,8 @@ class ncDailyActivityLogController extends ncReportsController {
         this.record = {};
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-
+        this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
         this.activate();
         this.resetFields();
         let self = this;
@@ -56,7 +57,18 @@ class ncDailyActivityLogController extends ncReportsController {
             } );
     }
 
+    isValid(record) {
+        if (moment(record.dateFrom).isAfter(record.dateTo)) {
+            return false;
+        }
+        return true;
+    }
+
     downloadReport() {
+        if (this.record.dateFrom && this.record.dateTo && !this.isValid(this.record)) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return ;
+        }
         downloadFileFromServer('POST', 'nc/dailyActivityLog', this.prepParamsForReport());
     }
 

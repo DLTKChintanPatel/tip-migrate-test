@@ -711,7 +711,7 @@ class DataService {
 
         if (additionalFormAttributes &&  Object.keys(additionalFormAttributes).length) {
             for (let key in additionalFormAttributes) {
-                if (ignoredFields.indexOf(key) == -1) {
+                if (ignoredFields.indexOf(key) == -1 && additionalFormAttributes[key] != null) {
                     formData.append(key, additionalFormAttributes[key]);
                 }
             }
