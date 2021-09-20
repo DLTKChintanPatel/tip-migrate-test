@@ -22,9 +22,10 @@ import java.util.Map;
 public class InterfaceSAPService extends InterfaceERPService {
     final static Logger logger = LogManager.getLogger(InterfaceSAPService.class);
 
-    public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
+    public SimpleDateFormat timeStampFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
+    public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
-    private static long _SAPClientID = Long.MIN_VALUE;
+    private Map<String, Long> sapClientIDMap = new HashMap<>();
 
     public InterfaceRestService getSAPRestService(AgentInfoDTO agentInfo) throws Exception{
         if(!restServiceMap.containsKey(agentInfo.getBusinessUnit())) {
@@ -34,8 +35,16 @@ public class InterfaceSAPService extends InterfaceERPService {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         InterfaceRestService restService = restServiceMap.get(agentInfo.getBusinessUnit());
         JsonNode properties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
+
+        long _SAPClientID = Long.MIN_VALUE;
+        if(!sapClientIDMap.containsKey(agentInfo.getBusinessUnit())) {
+            sapClientIDMap.put(agentInfo.getBusinessUnit(), _SAPClientID);
+        } else {
+            _SAPClientID = sapClientIDMap.get(agentInfo.getBusinessUnit());
+        }
         if((_SAPClientID == Long.MIN_VALUE) && properties != null && properties.has("sapClientId")) {
             _SAPClientID = properties.get("sapClientId").asLong();
+            sapClientIDMap.put(agentInfo.getBusinessUnit(), _SAPClientID);
         }
         String url = interfaceProfile.getDbConnUrl();
         if(properties != null) {
@@ -46,7 +55,7 @@ public class InterfaceSAPService extends InterfaceERPService {
         return restService;
     }
 
-    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, SAPAgentServiceName sapAgentServiceName) {
+    public String getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT agentName, SAPAgentServiceName sapAgentServiceName, AgentInfoDTO agentInfo) {
         String agentUrl = "";
         switch (agentName) {
             case PERSONNEL:
@@ -111,7 +120,12 @@ public class InterfaceSAPService extends InterfaceERPService {
             default:
                 break;
         }
-        agentUrl = agentUrl.replace("%SAP_CLIENT_ID%",_SAPClientID+"");
+        if(sapClientIDMap.containsKey(agentInfo.getBusinessUnit())) {
+            agentUrl = agentUrl.replace("%SAP_CLIENT_ID%", sapClientIDMap.get(agentInfo.getBusinessUnit()).toString());
+        } else {
+            agentUrl = agentUrl.replace("sap-client=%SAP_CLIENT_ID%", "");
+        }
+
         if(agentUrl.endsWith("&")) {
             agentUrl = agentUrl + "$format=json";
         }
