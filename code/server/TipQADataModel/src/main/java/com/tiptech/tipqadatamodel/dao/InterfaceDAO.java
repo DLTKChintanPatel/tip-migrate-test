@@ -1,4 +1,4 @@
-// LINT_TAG F47AAC280E01DFDC237EBBD2FF8274EC7F581A8A3FEFB30CB159EFD640F53E81
+// LINT_TAG 930839DBF50B5FEB24F773971BCE616D78FE072E2AF6DA625E996C066EDBD5DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1007,11 +1007,11 @@ public class InterfaceDAO {
     }
 
     public int executePurgeRecordQuery (Session session, String sql, AgentInfoDTO agentInfo, boolean isParentTableQuery,
-                                   boolean childTableExist, boolean purgeByDate, Date purgeDate) {
+                                   boolean childTableExist, Date purgeDate) {
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", agentInfo.getBusinessUnit());
         if(isParentTableQuery) {
-            if(purgeByDate) {
+            if(!Objects.isNull(purgeDate)) {
                 query.setParameter("lastImportDate", purgeDate);
             }
 
