@@ -1,4 +1,4 @@
-// LINT_TAG 9DE549609BA0D19F672B69D65B10967CF6564963D1142BB2E65ED648F6E1950C
+// LINT_TAG 4F705CF43263013A2B5F287AA3CACB412C7B8DDBAEF81C540BE87E6DBDCD3D62
 'use strict';
 import $log from 'hlog';
 
@@ -76,13 +76,13 @@ class gtProcessListService {
                 "alignment": "center",
                 "dataField": 'crCalDueDate',
                 "dataType":  'date',
-                "caption":   lang.DATE_DUE
+                "caption":   lang.DATE_CURRENT_CALIBRATION_DUE
             },
             {
                 "alignment": "center",
                 "dataField": 'nextCalDate',
                 "dataType":  'date',
-                "caption":   lang.DATE_NEXT_DUE
+                "caption":   lang.DATE_NEXT_CALIBRATION_DUE
             },
             {
                 "alignment": "center",
