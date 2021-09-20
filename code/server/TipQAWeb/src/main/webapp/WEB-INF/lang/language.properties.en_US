@@ -11131,3 +11131,4 @@ INCREMENT_USE_SEGMENTS = Increment Use Segments
 INCREMENT_HOURS_SEGMENTS = Increment Hours Segments
 ADVANCE_INTERVAL = Advance Interval
 SEGMENT_RELATION = Segment Relation
+EVENT_NOT_FOUND = Event not found
