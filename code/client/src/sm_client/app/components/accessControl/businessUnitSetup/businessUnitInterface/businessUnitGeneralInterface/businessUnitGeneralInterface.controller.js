@@ -1,4 +1,4 @@
-// LINT_TAG C8C68582914B90AABB4615CEFB548057AA82F5FA1B4A4E0D033B3B7BD692FE53
+// LINT_TAG F0148E4673D0007FAD60C9BA0E4372025E856F2617B4C1074E0625843E425EF9
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -318,7 +318,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     testConnection() {
         if (this.queryData.mrpType == 'SAP') {
             this.testSAPConnection();
-        } if (this.queryData.mrpType == 'DELTEK' && this.queryData.mrpVersion && !this.queryData.mrpVersion.startsWith('V7')) {
+        } else if (this.queryData.mrpType == 'DELTEK' && this.queryData.mrpVersion && !this.queryData.mrpVersion.startsWith('V7')) {
             this.testDELTEKConnection();
         } else {
             this.testDbConnection();

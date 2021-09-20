@@ -1,4 +1,4 @@
-// LINT_TAG 50AFFE16B5269472125A1C368A1484C947F447948F75BDBC0A2122A94AB97830
+// LINT_TAG BDC60A49A4E38F1B9838BF2AE719F80F95EA2D4E211B3BE2749F2522723A5034
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -39,7 +39,7 @@ let ncreportspareto = angular.module( 'ncreportspareto', [
     CommodityFindForm.name, DepartmentFindForm.name, SupplierFindForm.name,
     CustomerFindForm.name, OperationFindForm.name, WorkOrderFindForm.name,
     WorkCenterFindForm.name, ProcessCodeFindForm.name, DefectCodeFindForm.name,
-    DefectLocationFindForm.name, DispositionCodeFindForm.name, CauseCodeFindForm.name,
+    DefectLocationFindForm.name, DispositionCodeFindForm.name, CauseCodeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
