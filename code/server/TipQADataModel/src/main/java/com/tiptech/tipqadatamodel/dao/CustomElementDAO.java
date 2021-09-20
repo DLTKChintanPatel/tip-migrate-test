@@ -1,4 +1,4 @@
-// LINT_TAG 65C89C084B361049AE492205CE9BD8EEAF3027E3329B06DF59A879FCC3E84F6E
+// LINT_TAG 4875EA4580753C2C59273A630CB03AE0F8A9ACAEA3336869E76CA3D977E6D593
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -716,7 +716,8 @@ public class CustomElementDAO extends BaseDAO {
                 "FROM CA_CUSTOM_DATA A\n" +
                 "LEFT JOIN CA_CUSTOM_DATA B\n" +
                 "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                "AND A.CASN        = B.CASN\n" );
+                "AND A.CASN        = B.CASN\n" +
+                "AND A.SCREEN_NAME = B.SCREEN_NAME\n");
         sql.append( "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                 "AND A.REVISION    < B.REVISION\n" +
                 "WHERE B.REVISION  IS NULL\n" +
