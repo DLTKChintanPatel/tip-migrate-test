@@ -1,4 +1,4 @@
-// LINT_TAG E34A9E5F69F8BC957D8EC54DDC26C315C6CF77221097EDBD6A39D7F526AEDC99
+// LINT_TAG 2F3CE406A1A545C2854FC0C3ACF0B01FDA696198C405945A75116E24599B5865
 'use strict';
 
 class Enums {
@@ -612,6 +612,8 @@ class Enums {
         this.OPPORTUNITY_COUNT_LIST_GENERIC_NAME = "opportunityCountListGenericName";
         this.ALTERNATE_PARTS_LIST_GRID_CONTAINER = "alternatePartsListGridContainer";
         this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
+        this.RELATED_SEGMENTS_LIST_GRID_CONTAINER = "relatedSegmentListGridContainer";
+        this.RELATED_SEGMENTS_LIST_GENERIC_NAME = "relatedSegmentListGenericName";
         this.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER = "itemMasterControlListGridContainer";
         this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
         this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer";
@@ -1865,6 +1867,22 @@ class Enums {
         // Item Master Interval Control List Grid
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
+
+        // CM Type relation approval group
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer";
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "cmTypeRelApprovalGroupListGridName";
+
+        // CM Type relation Task Plan Template
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "cmTypeRelTaskPlanTemplateGridContainer";
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "cmTypeRelTaskPlanTemplateGridName";
+
+        // CM Type Process Report Type grid
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "cmTypeRelProcessReportListGridContainer";
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "cmTypeRelProcessReportListGenericName";
+
+        // Cm Type CA Type Relation grid
+        this.CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer";
+        this.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName";
     }
 }
 

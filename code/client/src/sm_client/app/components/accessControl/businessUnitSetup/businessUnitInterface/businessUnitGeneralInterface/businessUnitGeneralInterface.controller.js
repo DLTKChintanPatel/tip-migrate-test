@@ -1,4 +1,4 @@
-// LINT_TAG 7C7FD689B6AD4F00F473479AA9F35B69532EBD7C85833DD34E8C91BE8CA3C607
+// LINT_TAG F0148E4673D0007FAD60C9BA0E4372025E856F2617B4C1074E0625843E425EF9
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
@@ -150,7 +150,6 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 this.warningMessage = data.data.message;
             } else {
                 this.mrpVersions = data.data.mrpVersions;
-                this.mrpVersions.push("V8.0");  //TODO-NJP - this should come from db
                 // angular.element("#interfaceProfileModal").modal("hide");
                 // angular.element("#interfaceProfileModal").modal("show");
             }
@@ -319,7 +318,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     testConnection() {
         if (this.queryData.mrpType == 'SAP') {
             this.testSAPConnection();
-        } if (this.queryData.mrpType == 'DELTEK' && this.queryData.mrpVersion && !this.queryData.mrpVersion.startsWith('V7')) {
+        } else if (this.queryData.mrpType == 'DELTEK' && this.queryData.mrpVersion && !this.queryData.mrpVersion.startsWith('V7')) {
             this.testDELTEKConnection();
         } else {
             this.testDbConnection();
