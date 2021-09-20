@@ -1,4 +1,4 @@
-// LINT_TAG 13C9454947A335DDDB3C3599828DC8FEBBC13F9D5F2FAE3F9E701A1F27C82B61
+// LINT_TAG FFFBEB50806A8A407008EE874D306FA342A01CC4016E53CC6884A632440EA4EF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -785,7 +785,7 @@ public class ChangeManagementService {
 
             // Send email when previous task is completed
             if (priorTaskCompleted && "T".equals(cmType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
-//                notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);  TODO: testing
+                notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);
             }
 
             if (!isNull(taskPlanToSave.getDateCompleted()) && !taskPlanToSave.getPercentComplete().equals(new BigDecimal(100))) {
@@ -896,11 +896,11 @@ public class ChangeManagementService {
         // Send email on assignedTo
         if (!isNull(cmRecord) && "T".equals(cmType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlan.getAssignTo())) {
             if (isNull(session)) {
-//                notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(),
-//                        "", taskPlan.getAssignTo(), "", false, true, taskPlan, false); TODO: testing
+                notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(),
+                        "", taskPlan.getAssignTo(), "", false, true, taskPlan, false);
             } else {
-//                notificationTemplateService.writeEmailRecordForCm(session, cmRecord, cmType.getNotifiTempltTaskCompleted(),
-//                        "", taskPlan.getAssignTo(), "", false, true, taskPlan, false); TODO: testing
+                notificationTemplateService.writeEmailRecordForCm(session, cmRecord, cmType.getNotifiTempltTaskCompleted(),
+                        "", taskPlan.getAssignTo(), "", false, true, taskPlan, false);
             }
         }
         return taskPlan;
