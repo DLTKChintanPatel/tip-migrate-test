@@ -1,4 +1,4 @@
-// LINT_TAG 7780D73DFD0AD9910E9348F34FADBA80B13C966E7B933149A47236AEF591AEA5
+// LINT_TAG 13C9454947A335DDDB3C3599828DC8FEBBC13F9D5F2FAE3F9E701A1F27C82B61
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -29,7 +29,6 @@ import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
@@ -42,7 +41,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
@@ -76,7 +74,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -752,14 +749,8 @@ public class ChangeManagementService {
         List<CmTaskPlan> responseTaskPlanList = new ArrayList<>();
         boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
         CmTaskPlan priorTaskPlan = new CmTaskPlan();
-        CmTaskPlan headerTaskPlan = null;
-        CmTaskPlanDTO headerTaskPlanDTO = null;
-        StringBuilder headerTaskPlanStatus = new StringBuilder();
-        boolean headerSave = false;
         List<CmTaskPlan> planListToSave = new ArrayList<>();
         Date currentDate = dateUtils.getCurrentUTCDate();
-        boolean childTaskPlanDateNotCompleted = false;
-        int numberOfChildTaskPlans = 0;
 
         for (CmTaskPlanDTO taskPlanFromReq : cmTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
@@ -770,7 +761,7 @@ public class ChangeManagementService {
             if (isNew) {
                 canSave = true;
 
-                updateTaskPlan(taskPlanFromReq, taskPlanToSave, cmType, req.getLoginId(), priorTaskPlan, headerTaskPlanStatus);
+                updateTaskPlan(taskPlanFromReq, taskPlanToSave, cmType, req.getLoginId(), priorTaskPlan);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
@@ -778,7 +769,7 @@ public class ChangeManagementService {
                 CmTaskPlan taskPlanOrig = cmTaskPlansFromDB.get(taskPlanFromReq.getIndex());
                 BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
 
-                updateTaskPlan(taskPlanFromReq, taskPlanOrig, cmType, req.getLoginId(), priorTaskPlan, headerTaskPlanStatus);
+                updateTaskPlan(taskPlanFromReq, taskPlanOrig, cmType, req.getLoginId(), priorTaskPlan);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
@@ -802,8 +793,6 @@ public class ChangeManagementService {
                 canSave = true;
             }
 
-            numberOfChildTaskPlans++;
-            childTaskPlanDateNotCompleted |= isNull(taskPlanToSave.getDateCompleted());
             if (canSave) {
                 planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate, cmRecord, cmType));
             }
@@ -817,28 +806,13 @@ public class ChangeManagementService {
             responseTaskPlanList.add(taskPlanToSave);
         }
 
-        if (numberOfChildTaskPlans > 0) {
-            headerSave |= modifyHeaderTaskPlan(headerTaskPlan, headerTaskPlanDTO, currentDate, childTaskPlanDateNotCompleted);
-        }
-        if (!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
-            headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
-            planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate, cmRecord, cmType));
-        }
-
         cmTaskPlanDAO.saveOrUpdateCmTaskPlanList(planListToSave);
-
-        String processingStatus = getCmProcessingScheduleStatusFromTaskPlans(cmTaskPlans);
-
-//        if (!processingStatus.equals(cmRecord.getScheduleStatus())) { // TODO: need to confirm actual behavior
-//            cmRecord.setScheduleStatus(processingStatus);
-//            cmRecordDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, req.getLoginId(), currentDate));
-//        }
 
         response.setCmTaskPlanList(responseTaskPlanList);
         return response;
     }
 
-    private void updateTaskPlan(CmTaskPlanDTO taskPlanFromReq, CmTaskPlan taskPlanOrig, CmTypeHist cmType, String loginId, CmTaskPlan priorTaskPlan, StringBuilder headerTaskPlanStatus) {
+    private void updateTaskPlan(CmTaskPlanDTO taskPlanFromReq, CmTaskPlan taskPlanOrig, CmTypeHist cmType, String loginId, CmTaskPlan priorTaskPlan) {
         Date dateToday = dateUtils.getCurrentUTCDate();
 
         // Clear escalation fields on clear of assignedTo field
@@ -889,7 +863,6 @@ public class ChangeManagementService {
             }
             taskPlanFromReq.setScheduledStartDate(dateToday);
         }
-        evaluateScheduleStatus(taskPlanFromReq, headerTaskPlanStatus, !StringHelper.areEqual(taskPlanFromReq.getScheduleStatus(), taskPlanOrig.getScheduleStatus()));
     }
 
     private void updateTaskPlanMemoText(CmTaskPlanDTO taskPlan, boolean isNew) {
@@ -908,26 +881,6 @@ public class ChangeManagementService {
         if ("T".equals(taskPlan.getIsResultTextRevised())) {
             taskPlan.setResultMtsn(memoService.saveMemo("CM", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
         }
-    }
-
-    private boolean modifyHeaderTaskPlan(CmTaskPlan headerTaskPlan, CmTaskPlanDTO headerTaskPlanDTO, Date currentDate, boolean childTaskPlanDateNotCompleted) {
-        if (!isNull(headerTaskPlan)) {
-            if (childTaskPlanDateNotCompleted) {
-                if (!isNull(headerTaskPlan.getDateCompleted())) {
-                    headerTaskPlan.setDateCompleted(null);
-                    headerTaskPlan.setCompletedBy(null);
-                    headerTaskPlan.setTaskComplete("F");
-                    return true;
-                }
-            } else if (isNull(headerTaskPlan.getDateCompleted()) && !"T".equals(headerTaskPlanDTO.getTaskReopening())) {
-                headerTaskPlan.setDateCompleted(currentDate);
-                headerTaskPlan.setTaskComplete("T");
-                headerTaskPlan.setCompletedBy(userInfo.getLoginId());
-                headerTaskPlan.setPercentComplete(BigDecimal.valueOf(100));
-                return true;
-            }
-        }
-        return false;
     }
 
     public CmTaskPlan prepareTaskPlanBeforeSaving(CmTaskPlan taskPlan, String loginId, Date currentDate, CmRecord cmRecord, CmTypeHist cmType) throws Exception {
@@ -951,51 +904,5 @@ public class ChangeManagementService {
             }
         }
         return taskPlan;
-    }
-
-    public String getCmProcessingScheduleStatusFromTaskPlans(List<CmTaskPlanDTO> taskPlanList) {
-        String processingStatus = "Green";
-        for (CmTaskPlanDTO taskPlan : taskPlanList) {
-            GTaskCode taskCode = dmTaskCodeDAO.getDMTaskCode(Arrays.asList(taskPlan.getBusinessUnit()), taskPlan.getTaskCode(), "A");
-            if (!isNull(taskCode) && "T".equals(taskCode.getAlwScheduleStatImpactApq())) { // TODO: change Apq to CM after field is available for CM
-                if ("Late".equals(taskPlan.getScheduleStatus())) {
-                    processingStatus = "Red";
-                } else if ("Pending".equals(taskPlan.getScheduleStatus()) && !"Red".equals(processingStatus)) {
-                    processingStatus = "Yellow";
-                }
-            }
-        }
-        return processingStatus;
-    }
-
-    public void evaluateScheduleStatus(CmTaskPlanDTO taskPlanFromReq, StringBuilder headerTaskPlanStatus, boolean updateHeaderOnly) {
-        if (!updateHeaderOnly) {
-            Date endDate = isNull(taskPlanFromReq.getDateExtended()) ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            if (isNull(endDate)) {
-                return;
-            } else if (!isNull(taskPlanFromReq.getDateCompleted())) {
-                taskPlanFromReq.setScheduleStatus(endDate.before(taskPlanFromReq.getDateCompleted()) ? "Late" : "");
-            } else if (!isNull(taskPlanFromReq.getScheduledStartDate())) {
-                long timeRange = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), endDate);
-                long timeElapsed = DateUtils.differenceInDays(taskPlanFromReq.getScheduledStartDate(), currentDate);
-                if (timeElapsed > timeRange) {
-                    taskPlanFromReq.setScheduleStatus("Late");
-                } else {
-                    long percentTimeRangeElapsed = (timeElapsed * 100) / timeRange;
-                    taskPlanFromReq.setScheduleStatus(taskPlanFromReq.getPercentComplete().longValue() >= percentTimeRangeElapsed ? "" : "Pending");
-                }
-            } else {
-                taskPlanFromReq.setScheduleStatus(endDate.before(currentDate) ? "Late" : "");
-            }
-        }
-
-        if ("Late".equals(taskPlanFromReq.getScheduleStatus()) && !"Late".equals(headerTaskPlanStatus.toString())) {
-            headerTaskPlanStatus.setLength(0);
-            headerTaskPlanStatus.append("Late");
-        } else if ("Pending".equals(taskPlanFromReq.getScheduleStatus()) && isNullorEmpty(headerTaskPlanStatus.toString())) {
-            headerTaskPlanStatus.setLength(0);
-            headerTaskPlanStatus.append("Pending");
-        }
     }
 }
