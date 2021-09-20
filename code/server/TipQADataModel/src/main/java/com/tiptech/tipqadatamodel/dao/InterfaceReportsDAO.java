@@ -445,7 +445,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         return poDetailList;
     }
 
-    private TEmailOptions getEmailOptions(String businessUnit) throws Exception {
+    public TEmailOptions getEmailOptions(String businessUnit) throws Exception {
         AgentInfoDTO agentInfo = interfaceDao.getAgentInfo(businessUnit, "CRONS", "EMAIL", "CRONS");
         TEmailOptions emailOptions = new TEmailOptions();
         if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {

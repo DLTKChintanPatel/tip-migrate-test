@@ -1,4 +1,4 @@
-// LINT_TAG 79374843136153525302896BB681E0CFFF51470CAF314D446AC5180E77805FC8
+// LINT_TAG B0B9AA8034C19DB3D2B7A4FD9E82CC322CE30CF5171CB124DB1DFCAF4F923789
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -351,12 +351,11 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
 
             // purge record only for Inbound Agents
-            if(agentInfo.getInterfaceType().contains("TOQA")) {
+            if(shouldPurgeRecords(agentInfo)) {
                 logger.log(Level.DEBUG, "ABOUT TO PURGE INTERFACE RECORDS");
                 purgeInterfaceRecords(agentInfo);
                 logger.log(Level.DEBUG, "DONE PURGING INTERFACE RECORDS");
             }
-
 
 
 
@@ -723,6 +722,12 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
+    }
+
+    private Boolean shouldPurgeRecords(AgentInfoDTO agentInfo) {
+        return agentInfo.getInterfaceType().contains("TOQA")
+                || (agentInfo.getInterfaceType().equals("CRONS")
+                && EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType()) == EnumTypes.BACKGROUND_AGENT.ESCALATION);
     }
 
 }

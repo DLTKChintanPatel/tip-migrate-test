@@ -1,4 +1,4 @@
-// LINT_TAG 6693F3EEBBD3DDC78B18B255AD1CB8B3E5EB05E28C07DF7A32B347E044114ADA
+// LINT_TAG F4626115B0DF0107A5F0BEA6E5ACCECBF58977F2CC34AF396A585869A1BE526
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -55,7 +55,6 @@ public class CmTaskPlanHist extends DomainBase {
     private long attachGrpResult;
     private String isResultTextRevised;
     private Long escsn;
-    private String isHeader;
     private BigDecimal percentComplete;
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
@@ -326,14 +325,6 @@ public class CmTaskPlanHist extends DomainBase {
 
     public void setEscsn(Long escsn) {
         this.escsn = escsn;
-    }
-
-    public String getIsHeader() {
-        return isHeader;
-    }
-
-    public void setIsHeader(String isHeader) {
-        this.isHeader = isHeader;
     }
 
     public BigDecimal getPercentComplete() {

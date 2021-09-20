@@ -23,16 +23,30 @@
 	<field name="lastName" class="java.lang.String"/>
 	<field name="loginId" class="java.lang.String"/>
 	<field name="fullName" class="java.lang.String"/>
+	<field name="personnelId" class="java.lang.String"/>
 	<group name="lastName">
 		<groupExpression><![CDATA[$F{lastName}]]></groupExpression>
 		<groupHeader>
-			<band height="14"/>
+			<band height="5"/>
 		</groupHeader>
 	</group>
 	<group name="firstName" isReprintHeaderOnEachPage="true">
 		<groupExpression><![CDATA[$F{firstName}]]></groupExpression>
 		<groupHeader>
+			<band height="5"/>
+		</groupHeader>
+	</group>
+	<group name="loginId">
+		<groupExpression><![CDATA[$F{loginId}]]></groupExpression>
+		<groupHeader>
+			<band height="5"/>
+		</groupHeader>
+	</group>
+	<group name="personnelId" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{personnelId}]]></groupExpression>
+		<groupHeader>
 			<band height="65">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<staticText>
 					<reportElement x="0" y="41" width="50" height="20" uuid="4a6b47c3-a11d-4b22-9e81-96eeb41e97d4">
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -137,27 +151,8 @@
 					</textElement>
 					<text><![CDATA[Test Result]]></text>
 				</staticText>
-				<staticText>
-					<reportElement mode="Opaque" x="0" y="10" width="50" height="21" backcolor="#CCCACA" uuid="433f0023-d4fe-4e55-8519-d0b374ce7392">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<textElement verticalAlignment="Middle">
-						<font size="9" isBold="true"/>
-					</textElement>
-					<text><![CDATA[Login ID]]></text>
-				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement mode="Opaque" x="50" y="10" width="50" height="21" backcolor="#CCCACA" uuid="62124e24-a63f-4779-ba7f-3ab719e54ba8">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-						<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					</reportElement>
-					<textElement verticalAlignment="Middle">
-						<font size="9"/>
-					</textElement>
-					<textFieldExpression><![CDATA[$F{loginId}]]></textFieldExpression>
-				</textField>
-				<textField isBlankWhenNull="true">
-					<reportElement mode="Opaque" x="100" y="10" width="430" height="21" backcolor="#CCCACA" uuid="6bd714ef-348e-419a-9593-7fcf8c760d55">
+					<reportElement mode="Opaque" x="2" y="10" width="552" height="21" backcolor="#CCCACA" uuid="6bd714ef-348e-419a-9593-7fcf8c760d55">
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
