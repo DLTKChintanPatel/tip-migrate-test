@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 08/16/2021
+       date: 09/20/2021
    versions: 10.0.0.16
       issue: TWJ-4547
        desc: Add New Coditional Format Fields for Inventory Master, View Allocaiton and View Transaction
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm210818a'
+select @filename = 'm210920a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -77,13 +77,13 @@ Begin
     select @cnt = count(1) from CONDITIONAL_FIELD where id = 'coolerExpirationDate' and MODULE_TYPE = 'TCM_VIEW_ALLOCATION';
 		if @cnt < 1
 		BEGIN
-			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('coolerExpirationDate', 'TCM_VIEW_ALLOCATION', 'COOLER_EXPIRATION_DATE', 4, 'datetime' );
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('coolerExpirationDate', 'TCM_VIEW_ALLOCATION', 'COOLER_EXPIRATION_DATE', 4, 'tcmDate' );
 		End;
 
     select @cnt = count(1) from CONDITIONAL_FIELD where id = 'remainingCoolerMinutes' and MODULE_TYPE = 'TCM_VIEW_ALLOCATION';
 		if @cnt < 1
 		BEGIN
-			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('remainingCoolerMinutes', 'TCM_VIEW_ALLOCATION', 'REMAINING_COOLER_MINUTES', 5, 'number' );
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('remainingCoolerMinutes', 'TCM_VIEW_ALLOCATION', 'REMAINING_COOLER_MINUTES', 5, 'numeric' );
 		End;
 
 	-- ----------------------------------------------------------------------
