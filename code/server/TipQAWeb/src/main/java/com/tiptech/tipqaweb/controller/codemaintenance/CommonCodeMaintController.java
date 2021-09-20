@@ -1,4 +1,4 @@
-// LINT_TAG A9D40C9F6C706EBB178A5E24247769DC15500110A6B50172691DE32CC917F122
+// LINT_TAG 596FA167EC7C27088B3F4B3C3CE2A15C6DE6B5704165A286ABF0E68C757FFE46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -314,6 +314,8 @@ import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListRequestDTO;
 import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
+import com.tiptech.tipqaservices.dto.GetEventPartNumberRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetEventPartNumberRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriahstResponseDTO;
@@ -396,6 +398,7 @@ import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveLabelDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLabelDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateEventPartNumberRelRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeUpdateRequestDTO;
@@ -916,6 +919,38 @@ public class CommonCodeMaintController {
             response = new EventUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getEventPartNumberRelList", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetEventPartNumberRelListResponseDTO getEventPartNumberRelList(@RequestBody GetEventPartNumberRelListRequestDTO req) {
+        GetEventPartNumberRelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return commonCodeMaintService.getEventPartNumberRelList( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GetEventPartNumberRelListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "itemMaster/saveUpdateEventPartNumberRel", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetEventPartNumberRelListResponseDTO saveUpdateEventPartNumberRel(@RequestBody SaveUpdateEventPartNumberRelRequestDTO req) {
+        GetEventPartNumberRelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return commonCodeMaintService.saveUpdateEventPartNumberRel( req );
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GetEventPartNumberRelListResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 5FE94FF9FB35883289011F20BAD2CC14FE01F25A5B088CF88A9846B866680723
+// LINT_TAG C4F82DC75685EACBC00C997629929846049F338D76D8D1357A4DBA6B3C9D9C6C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1327,6 +1327,9 @@ public class ItemDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( request.getSerialNumberUniqueness() ) ) {
             cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
+        }
+        if (!isNullorEmpty(request.getTraceBySerialNumber() )) {
+            cr.add( Restrictions.eq( "traceBySerialNumber", request.getTraceBySerialNumber()));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
         if(maxRecordCount > 0) {
@@ -4511,7 +4514,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("AND RS.PART_NUMBER = :partNumber \n");
 
         if(!isNullorEmpty(rStatus)) {
-            sql.append("AND R_STATUS = :rStatus \n");
+            sql.append("AND RS.R_STATUS = :rStatus \n");
         }
 
         Session session = sessionFactory.getCurrentSession();

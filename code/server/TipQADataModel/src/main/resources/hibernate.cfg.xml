@@ -967,5 +967,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GExportImportLog.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GItemMasterRelSegment.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEvent.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventPartNumberRel.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
