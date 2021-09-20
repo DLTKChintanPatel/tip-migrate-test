@@ -57,6 +57,12 @@
                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}">{{vm.vari[0].APPLIES_TO_APQ}}</label>
             </div>
         </div>
+        <div class="col-md-2 col-sm-3">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <div id="appliesToCmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCM" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')"></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}">{{vm.vari[0].APPLIES_TO_CM}}</label>
+            </div>
+        </div>
     </div>
     <div class="row">
         <div class="col-md-4 col-sm-6">

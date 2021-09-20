@@ -1,4 +1,4 @@
-// LINT_TAG EC4DBA1BB2586EC3752EECE6BAD09427322C5D2A9FF232BAAF2462149B2E011F
+// LINT_TAG 6B1C925B90BB5DE9DA97587E7BFEA986409185BE2D75B5FAE95BE4C21316DE1B
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from './../mdTaskCode.controller';
@@ -40,6 +40,7 @@ class MDTaskCodeQueryController extends MDTaskCodeController {
             "businessUnit":             this.userData.businessUnit,
             "taskPlanCompletion":       this.domain.queryData.exportType,
             "appliesToAPQ":             this.domain.queryData.appliesToAPQ ? this.domain.queryData.appliesToAPQ === true ? "T" : "F" : this.domain.queryData.appliesToAPQ === false ? "F" : null,
+            "appliesToCM":              this.domain.queryData.appliesToCM ? this.domain.queryData.appliesToCM === true ? "T" : "F" : this.domain.queryData.appliesToCM === false ? "F" : null,
             "header":                   this.domain.queryData.header ? this.domain.queryData.header === true ? "T" : "F" : this.domain.queryData.header === false ? "F" : null,
             "riskAssesmentRequired":    this.domain.queryData.riskAssesmentRequired ? this.domain.queryData.riskAssesmentRequired === true ? "T" : "F" : this.domain.queryData.riskAssesmentRequired === false ? "F" : null,
             "alwScheduleStatImpactApq": this.domain.queryData.alwScheduleStatImpactApq ? this.domain.queryData.alwScheduleStatImpactApq === true ? "T" : "F" : this.domain.queryData.alwScheduleStatImpactApq === false ? "F" : null

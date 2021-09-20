@@ -29,8 +29,15 @@
                             ng-change="vm.domain.setEditedDMType('usingNcTrace', vm.domain.dmType.usingNcTrace);"
                             ng-focus="vm.helpModalListener(vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE, 'Is_NC_Trace_Used_within_GT_mod', 'd96c37c72613217995aeef00ec1cfdb5f6cc3f3e424c961f782cebce61d15b4d:5')" />
                     </div>
-                    <label class "ng-binding" ng-attr-title="{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}">{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}</label>
+                    <label class "ng-binding" ng-attr-title="{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}">{{vm.vari[0].IS_NC_BEING_USE_WITHIN_THIS_DM_TYPE}}</label><br>
+                    
+                    <div class="active-box" style="display: inline-block;">
+                        <input type="checkbox" id="requireCompleteCM" class="ng-pristine ng-untouched ng-valid ng-empty"
+                            ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.requireCompleteCmRecord" />
+                    </div>
+                    <label class "ng-binding" ng-attr-title="{{vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE}}">{{vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE}}</label>
                 </div>
+                <!-- <div dx-check-box='{value: false, text: vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE}' ng-model="vm.domain.dmType.requireCompleteCmRecord" class="dx-check-box-font-fix"></div> -->
             </fieldset>
         </div>
     </div>
