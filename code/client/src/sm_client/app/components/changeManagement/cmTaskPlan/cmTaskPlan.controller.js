@@ -1,4 +1,4 @@
-// LINT_TAG 9A3A273884412B3BE1B3AA5FBE05B884F556F4BD8B3AFDC649A35418ADD05A56
+// LINT_TAG 5CB017E2CA68516E39BA4CDE6F8035B3D0AF2453432E98DC7A08E081938E09FB
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -409,6 +409,7 @@ class CmTaskPlanController extends ChangeManagementController {
             });
         } else {
             saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+                this.formatTaskPlanDatesToString(this.cmTaskPlanGridData);
                 let request = {
                     "cmsn":               this.cmRecord.cmsn,
                     "loginId":            this.userData.loginId,
@@ -431,6 +432,21 @@ class CmTaskPlanController extends ChangeManagementController {
             });
         }
         return deferred.promise;
+    }
+
+    formatTaskPlanDatesToString(taskPlanList) {
+        if (taskPlanList) {
+            let allDateFields = this.getTaskPlanDateFields();
+            taskPlanList.forEach(taskPlan => {
+                allDateFields.forEach(dateField => {
+                    taskPlan[dateField] = taskPlan[dateField] ? this.dateToFrmtDateDetailedWithoutAmPm(taskPlan[dateField]) : null;
+                });
+            });
+        }
+    }
+
+    getTaskPlanDateFields() {
+        return [ 'dateCompleted', 'dateModified', 'dateActionDue', 'dateExtended' ];
     }
 
     // Task Description Memo Section
