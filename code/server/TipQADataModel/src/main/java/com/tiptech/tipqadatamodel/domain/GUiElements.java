@@ -1,4 +1,4 @@
-// LINT_TAG 7B0C24591FEB782748B3FDCBBD5D9E1323C953EA3155FE47895318741D1713D8
+// LINT_TAG 50A4E2E8A3C629BB53B6C41B053C236E6082D88C23565B3967A137AB71463CF6
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -53,6 +53,7 @@ public class GUiElements  extends DomainBase {
      private String appliesToAPQ;
     private String appliesToRSK;
      private String appliesToFME;
+     private String appliesToCM;
      private String dataCaptureLevel;
      private String carryForwardData;
      private String machineCapable;
@@ -391,7 +392,15 @@ public class GUiElements  extends DomainBase {
         this.appliesToFME = appliesToFME;
     }
 
-	public String getToleranceValidation() {
+    public String getAppliesToCM() {
+        return appliesToCM;
+    }
+
+    public void setAppliesToCM(String appliesToCM) {
+        this.appliesToCM = appliesToCM;
+    }
+
+    public String getToleranceValidation() {
         return toleranceValidation;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CFCDFC270CD1EC4398A81850240D21CCD1A8A890EDFC287D86569B1610129405
+// LINT_TAG B0F6916E7CE302BF07574649999EED00CE4A1B35289294D5DCEFD3CDADDF2ED9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -436,6 +436,7 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RI.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.FME.toString(), new HashSet<>() );;
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RSK.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.CM.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
@@ -591,6 +592,10 @@ public class ApprovalGroupService {
                 break;
             case "FME":
                 result = loginIdObj.getReceiveFmeEmail();
+                break;
+            case "CM":
+                result = "T";   // todo: Need to remove this line and un-comment the line below.
+                //result = loginIdObj.getReceiveCmEmail();
                 break;
             default:
                 break;
