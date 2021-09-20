@@ -1,4 +1,4 @@
-// LINT_TAG 75AA8EBCB4CFC224C98CFC215AF7F45E492209ED3C3B65882DD5B9BE5B44DB36
+// LINT_TAG 7719A3686675C1BA52D03A0C7D9C7DB8FE16A1255FDF5F0C66216975A2C2904C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2323,6 +2323,14 @@ public class CorrectiveActionService extends BaseDAO {
                         }
                     }
                     response.setCalineCls(calineCls);
+                }
+                if ("T".equals(caTypeObj.getEffectiveness()) && "T".equals(caTypeObj.getUseDateEffectivenessDue())) {
+                    Date currentDate = dateUtils.getCurrentUTCDate();
+                    int dfltEffectivenessDays = caTypeObj.getDfltEffectivenessDays() != null ? caTypeObj.getDfltEffectivenessDays().intValue(): 0;
+                    currentDate.setDate(currentDate.getDate() + dfltEffectivenessDays);
+                    correctObj.setDateEffectivenessDue(currentDate);
+                    correctObj.setNextEscDate(currentDate);
+                    correctObj.setLastEscLoginid(null);
                 }
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
