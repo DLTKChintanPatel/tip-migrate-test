@@ -1,3 +1,4 @@
+// LINT_TAG 92E7063219C0866716A68F2AAE0EE00B5D6EFF3E9563F9B2387BDA3672B8D062
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,11 +13,12 @@ import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
-
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let auditCompletionReport = angular.module( 'auditcompletionreport', [
     'ui.router',
     'ui.bootstrap',
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
