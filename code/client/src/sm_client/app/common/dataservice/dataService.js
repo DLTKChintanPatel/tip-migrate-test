@@ -1,4 +1,4 @@
-// LINT_TAG 95E0FF2B1D6AC49D94FF7EED2288C5AC182FB4D809F07C5A9125A8CA768EC23A
+// LINT_TAG C60B8CDA415D75EDB72ABA64A5DF323DC6C662445D3627BBC42855ECC62AA004
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10646,6 +10646,10 @@ class DataService {
 
     deleteCm(params) {
         return this.doPut("cm/delete", params);
+    }
+
+    processToNextCMStatus(params) {
+        return this.doPut("cm/processToNextStatus", params);
     }
 
     getExportImportLogs(params) {

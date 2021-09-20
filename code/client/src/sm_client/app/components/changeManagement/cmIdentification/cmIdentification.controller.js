@@ -1,4 +1,4 @@
-// LINT_TAG 2E079B0D8BE4F16E4F84C6D141C90961C95794BD94085C3A98C50DB5BBE9E213
+// LINT_TAG 3677B2DFB2348C1502EEB54468ED1E710A94C0BF503FE4D4C0A71EC9C1E6BE02
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -414,8 +414,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 this.saveCustomElementsData(this.domain.getCmRecord())
                     .then(() => {
                         if (cmRecordParams.isCreating) {
-                            //TODO: Need to uncomment this when processing tab is ready
-                            // this.navigateToProcessing();
+                            this.navigateToProcessing();
                         } else {
                             this.initializeUILayout();
                         }
