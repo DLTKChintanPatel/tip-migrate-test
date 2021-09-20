@@ -1,4 +1,4 @@
-// LINT_TAG 5CB017E2CA68516E39BA4CDE6F8035B3D0AF2453432E98DC7A08E081938E09FB
+// LINT_TAG 187C677E6C1145EC73B16D2FB0575A38127046E9A0CB94C458DA0A443CD17FD9
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -370,13 +370,9 @@ class CmTaskPlanController extends ChangeManagementController {
     clickComplete() {
         let row = this.getSelectedRow();
         if (row) {
-            if (row.riskAssessmentReq == "T" && this.isNullOrEmptyZeroAsNotNull(row.riskAssessmentLevel)) {
-                this.showMessageBox('RSK_ASSESSMENT_EVALUATION_REQUIRED_FOR_TASK', this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                row.taskReopening = row.taskComplete;
-                row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-                this.saveTaskPlans();
-            }
+            row.taskReopening = row.taskComplete;
+            row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
+            this.saveTaskPlans();
         }
     }
 
