@@ -1,4 +1,4 @@
-// LINT_TAG 184DEE70890430E201DBFE9934AA800E2A37F702AC2D38D005A58B6705EB18DF
+// LINT_TAG 6A22A3368BFA16D9A17DFF3FAA11F5DD9FEFE101BDC1974A99DCABACF1B14BFE
 'use strict';
 
 class CmTaskPlanService {
@@ -168,49 +168,6 @@ class CmTaskPlanService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'riskAssessmentLevel',
-                "caption":      lang.RISK_ASSESSMENT_LEVEL,
-                "allowEditing": false,
-                "cellTemplate": (container, options) => {
-                    if (options.data.riskAssessmentLevel) {
-                        container.append(`${options.data.riskAssessmentLevel} `);
-                    }
-                    if (!self.isScreenReadOnly()) {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.riskAssessmentLevel,
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value);
-                            }
-                        });
-                    if (!self.isScreenReadOnly()) {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'riskAssessmentReq',
-                "caption":            lang.RISK_ASSESMENT_REQUIRED,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.riskAssessmentReq == 'T') ? true : false;
-                    return cellvalue;
-                },
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang.ASSIGNED_TO,
                 "cellTemplate": (container, options) => {
@@ -240,12 +197,6 @@ class CmTaskPlanService {
                         cellElement.append($compile(template)($scope));
                     }
                 }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'scheduledStartDate',
-                "caption":   lang.SCHEDULED_START_DATE,
-                "dataType":  "date"
             },
             {
                 "alignment": 'center',
@@ -332,22 +283,6 @@ class CmTaskPlanService {
                 },
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-            {
-                "alignment":    "center",
-                "dataField":    'scheduleStatus',
-                "caption":      lang.SCHEDULE_STATUS,
-                "allowEditing": self.domain.cmData.cmType.scheduleAutomation == "M",
-                "cellTemplate": function ( container, options ) {
-                    container[0].innerText = options.data.scheduleStatus;
-                    if (self.isNullOrEmpty(options.data.dateCompleted)) {
-                        if (options.data.scheduleStatus == 'Pending') {
-                            container.addClass('tip-yellow-background');
-                        } else if (options.data.scheduleStatus == 'Late') {
-                            container.addClass('tip-red-background');
-                        }
-                    }
-                }
             }
         ];
         return columns;

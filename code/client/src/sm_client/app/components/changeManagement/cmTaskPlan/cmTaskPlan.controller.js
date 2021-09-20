@@ -1,4 +1,4 @@
-// LINT_TAG 2814F39E3E6106200D55DAAAF0BAAE92EA196E3F3FA9E344AD844949E514CD1C
+// LINT_TAG 9A3A273884412B3BE1B3AA5FBE05B884F556F4BD8B3AFDC649A35418ADD05A56
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -155,7 +155,7 @@ class CmTaskPlanController extends ChangeManagementController {
                 let index = self.cmTaskPlanGridData.findIndex(element => element.taskCode === keys[0].taskCode);
                 if (index >= 0) {
                     self.selectedCmTaskPlanRowIndex = index;
-                    e.component.selectRowsByIndexes(index);
+                    e.component.selectRows(keys[0], true);
                 }
             }
             self.updateViews();
@@ -607,6 +607,7 @@ class CmTaskPlanController extends ChangeManagementController {
     }
 
     openCmTaskCodeGrid() {
+        this.clearGridSelection(this.cmTaskCodeGridContainer);
         this.cmTaskCodeGridData = angular.copy(this.cmTaskCodeList);
         this.cmTaskCodeGridConfig = this.getCmTaskCodeGridConfig();
         angular.element('#CmTaskCodeModal').modal('show');
@@ -694,7 +695,7 @@ class CmTaskPlanController extends ChangeManagementController {
 
     insertTaskByCmTaskCode() {
         let dataGrid = getGridInstance(this.cmTaskCodeGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData(0);
+        let selectedRows = dataGrid.getSelectedRowsData();
         angular.element('#CmTaskCodeModal').modal('hide');
         let lastSequence = this.findLastSequenceNumber();
         let row = this.getSelectedRow();
@@ -718,8 +719,7 @@ class CmTaskPlanController extends ChangeManagementController {
 
         let nullFields = [
             "parentTpsn", "dateCompleted", "completedBy", "dateInspected", "inspectedBy", "dateModified",
-            "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid", "scheduledStartDate", "riskAssessmentLevel",
-            "organization"
+            "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid", "scheduledStartDate", "organization"
         ];
 
         for (let i = 0; i < selectedRows.length; i++) {
@@ -729,7 +729,6 @@ class CmTaskPlanController extends ChangeManagementController {
                 "taskCode":              selectedRows[i].taskCode,
                 "taskDesc":              selectedRows[i].taskDesc,
                 "whoModified":           this.userData.loginId,
-                "isHeader":              selectedRows[i].header,
                 "taskSequence":          ++lastSequence,
                 "taskPlanMtsn":          selectedRows[i].taskPlanMtsn,
                 "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
@@ -750,16 +749,12 @@ class CmTaskPlanController extends ChangeManagementController {
                 "revision":              0,
                 "taskId":                1,
                 "escsn":                 1,
-                "scheduleStatus":        "",
-                "riskAssessmentReq":     this.isNullOrEmpty(selectedRows[i].riskAssessmentReq ) || selectedRows[i].riskAssessmentReq != "T" ? "F" : "T",
             };
-            //coming from single task select using fully spelled out name
-            if (selectedRows[i].riskAssesmentRequired && selectedRows[i].riskAssesmentRequired == "T" ) {
-                taskObject.riskAssessmentReq = "T";
-            }
+
             nullFields.forEach(field => {
                 taskObject[field] = null;
             });
+
             this.cmTaskPlanGridData.push(taskObject);
         }
         this.saveTaskPlans();
@@ -781,6 +776,8 @@ class CmTaskPlanController extends ChangeManagementController {
     // Task Plan Template Grid Section
     openTaskPlanTemplateGrid() {
         if (this.taskPlanTemplateUpper.length == 0) {
+            this.clearGridSelection(this.taskPlanTemplateUpperGridContainer);
+            this.clearGridSelection(this.taskPlanTemplateLowerGridContainer);
             this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
             this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
             let params = {
@@ -793,13 +790,11 @@ class CmTaskPlanController extends ChangeManagementController {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.taskPlanTemplateUpper = data.taskPlanTemplates ? data.taskPlanTemplates : [];
-                    // this.getCmTypeTaskPlanTempRelList();
-                    this.showCmTaskPlanTemplateModal();
+                    this.getCmTypeTaskPlanTempRelList();
                 }
             });
         } else {
-            // this.getCmTypeTaskPlanTempRelList();
-            this.showCmTaskPlanTemplateModal();
+            this.getCmTypeTaskPlanTempRelList();
         }
     }
 
@@ -942,35 +937,25 @@ class CmTaskPlanController extends ChangeManagementController {
                 let targetIndex = null;
                 draggingIndex = self.cmTaskPlanGridData.indexOf( draggingRowKey );
                 targetIndex = self.cmTaskPlanGridData.indexOf( targetRowKey );
-                if (self.draggingAllowed(self, draggingIndex, targetIndex)) {
-                    let draggingSequence = null;
-                    let targetSequence = null;
-                    draggingSequence = draggingRowKey.taskSequence;
-                    targetSequence = targetRowKey.taskSequence;
-                    var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
-                    var moveTo = angular.copy( self.cmTaskPlanGridData[targetIndex] );
-                    self.cmTaskPlanGridData.forEach(row => {
-                        if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
-                            row.taskSequence += draggingDirection;
-                        }
-                    });
-                    self.cmTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
-                    self.cmTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-                    $gridElement.dxDataGrid( "instance" ).refresh();
-                    $gridElement.dxDataGrid( "instance" ).repaint();
-                }
+
+                let draggingSequence = null;
+                let targetSequence = null;
+                draggingSequence = draggingRowKey.taskSequence;
+                targetSequence = targetRowKey.taskSequence;
+                var draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
+                var moveTo = angular.copy(self.cmTaskPlanGridData[targetIndex]);
+                self.cmTaskPlanGridData.forEach(row => {
+                    if (row.taskSequence > Math.min(targetSequence, draggingSequence) && row.taskSequence < Math.max(targetSequence, draggingSequence)) {
+                        row.taskSequence += draggingDirection;
+                    }
+                });
+                self.cmTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
+                self.cmTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
+                self.cmTaskPlanGridData.sort((a, b) => {
+                    return a.taskSequence - b.taskSequence;
+                });
             }
         } );
-    }
-
-    draggingAllowed(self, draggingIndex, targetIndex) {
-        let index;
-        for (index = Math.min(draggingIndex, targetIndex); index <= Math.max(draggingIndex, targetIndex); index += 1) {
-            if (self.cmTaskPlanGridData[index] && self.cmTaskPlanGridData[index].isHeader === "T") {
-                return false;
-            }
-        }
-        return true;
     }
 
     loadCmTaskPlanGrid () {
@@ -1016,50 +1001,14 @@ class CmTaskPlanController extends ChangeManagementController {
         }
     }
 
-    openRiskAssessmentModal(rowIndex) {
-        let dataGrid = getGridInstance(this.cmTaskPlanGridContainer);
-        let selectedRow = dataGrid.getKeyByRowIndex(rowIndex);
-        this.occurrence = selectedRow.occurrence;
-        this.effectiveness = selectedRow.effectiveness;
-        this.organization = selectedRow.organization;
-        this.riskAssessmentLevel = selectedRow.riskAssessmentLevel;
-        this.riskDesc = selectedRow.riskDesc;
-        this.riskMitigations = selectedRow.riskMitigations;
-        this.riskModalModified = false;
-        this.currentSelectedCmTaskPlanRow = selectedRow;
-        dataGrid.selectRowsByIndexes(rowIndex);
-        angular.element('#riskAssessmentModal').modal('show');
-    }
-
-    calculateRiskNumber() {
-        return (!this.occurrence || !this.organization || !this.effectiveness) ? 0 : this.occurrence * this.organization * this.effectiveness;
-    }
-
-    riskAssessmentModalClickOk() {
-        let row = this.getSelectedRow();
-        if (this.riskModalModified && row) {
-            row.occurrence = this.occurrence;
-            row.effectiveness = this.effectiveness;
-            row.organization = this.organization;
-            row.riskAssessmentLevel = this.riskAssessmentLevel;
-            row.effectiveness = this.effectiveness;
-            row.riskDesc = this.riskDesc;
-            row.riskMitigations = this.riskMitigations;
-            this.isModified = true;
-        }
-        angular.element('#riskAssessmentModal').modal('hide');
-    }
-
-    setRiskModalModified() {
-        this.riskModalModified = true;
-    }
-
     updateViews() {
         let row = this.getSelectedRow();
         if (row) {
             let index = this.cmTaskPlanGridData.findIndex(element => element.taskCode === row.taskCode);
             if (index >= 0) {
-                this.updateMemoText(row);
+                if (row.isTaskPlanTextRevised != 'T' && row.isResultTextRevised != 'T' ) {
+                    this.updateMemoText(row);
+                }
                 this.taskDescriptionAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
                 this.taskResultsAttachSettings.attachmentGrp = row.attachGrpResult;
                 return;
@@ -1131,7 +1080,6 @@ class CmTaskPlanController extends ChangeManagementController {
         if (index > -1) {
             this.cmTaskPlanGridData[index].taskCode = taskCodeData.taskCode;
             this.cmTaskPlanGridData[index].taskDesc = taskCodeData.taskDesc;
-            this.cmTaskPlanGridData[index].isHeader = taskCodeData.header;
             this.isModified = true;
         }
     }
@@ -1172,7 +1120,6 @@ class CmTaskPlanController extends ChangeManagementController {
         });
     }
 
-    // TODO: not sure whether we need it for CM module or not
     getCmTypeTaskPlanTempRelList() {
         if (this.currentSelectedRecordCmType != this.domain.getCmType().type) {
             this.currentSelectedRecordCmType = this.domain.getCmType().type;
@@ -1197,11 +1144,11 @@ class CmTaskPlanController extends ChangeManagementController {
                             });
                         });
                     }
-                    // this.showCmTaskPlanTemplateModal();
+                    this.showCmTaskPlanTemplateModal();
                 }
             });
         } else {
-            // this.showCmTaskPlanTemplateModal();
+            this.showCmTaskPlanTemplateModal();
         }
     }
 
@@ -1230,6 +1177,14 @@ class CmTaskPlanController extends ChangeManagementController {
             }
         } else {
             return true;
+        }
+    }
+
+    clearGridSelection(gridContainer) {
+        let dataGrid = getGridInstance(gridContainer);
+        if (dataGrid) {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            dataGrid.deselectRows(selectedKeys);
         }
     }
 }
