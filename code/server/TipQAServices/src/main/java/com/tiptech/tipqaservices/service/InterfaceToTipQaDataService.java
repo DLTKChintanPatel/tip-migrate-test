@@ -1,4 +1,4 @@
-// LINT_TAG ED6127D9AD1B1375B48881ADA9E1A9CFAE2500CF664F3A2DDE6F4A8622D5A459
+// LINT_TAG 2D714D1733E9B95718DE59DF7FF1DA347340CDA02CE1F4E1A7C4AC9D829C170A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9354,6 +9354,7 @@ stgSpecificCriteria.getSiteCode() : null,
         ncLineDReqDTO.setNcsn(ncsn);
         ncLineDReqDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         ncLineDReqDTO.setNcLineDList(nclineDList);
+        ncLineDReqDTO.setFromInterface(true);
         nonconformanceService.saveNclineDForNc(ncLineDReqDTO);
     }
 
