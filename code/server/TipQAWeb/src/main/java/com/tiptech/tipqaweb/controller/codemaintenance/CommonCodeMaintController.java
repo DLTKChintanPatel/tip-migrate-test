@@ -1,4 +1,4 @@
-// LINT_TAG D8A3C224C9B1919FF818F4D3984AB66FCC881C1DC56882142880AE56E6E94A45
+// LINT_TAG A9D40C9F6C706EBB178A5E24247769DC15500110A6B50172691DE32CC917F122
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,10 +33,18 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeDispositionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeDispositionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeDispositionUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ClassCodeUpdateRequestDTO;
@@ -61,14 +69,6 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChangeClassificationUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ChangePriorityListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ChangePriorityListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ChangePriorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
@@ -296,10 +296,14 @@ import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventListRequestDTO;
+import com.tiptech.tipqaservices.dto.EventListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EventUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FailureModeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FailureModeListResponseDTO;
@@ -862,6 +866,54 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FailureModeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getEventList", method = RequestMethod.PUT)
+    public EventListResponseDTO getEventList(@RequestBody EventListRequestDTO request) {
+        EventListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEventList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getEventAudit", method = RequestMethod.PUT)
+    public EventListResponseDTO getEventAudit(@RequestBody EventListRequestDTO request) {
+        EventListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEventAudit(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveEvent", method = RequestMethod.PUT)
+    public EventUpdateResponseDTO updateSaveEvent(@RequestBody EventUpdateRequestDTO request) {
+        EventUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveEvent(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
