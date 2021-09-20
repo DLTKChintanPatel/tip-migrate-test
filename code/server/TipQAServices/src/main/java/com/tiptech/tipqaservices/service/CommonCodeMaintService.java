@@ -1,4 +1,4 @@
-// LINT_TAG 2ED185DA9659ACE2A5AAE7BCDEF7A9415B26FDB819E6EAA38911F036FA1D9F7E
+// LINT_TAG 3AA2E36E2BA753CFEB769AC12852CCD647347E0B84EC622B878A0AA8C870BA66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1239,6 +1239,7 @@ public class CommonCodeMaintService {
                 return response;
             }
         }
+        updateEvent.setRevision(updateEvent.getRevision() + 1);
         updateEvent.setDateModified(dateUtils.getCurrentUTCDate());
         updateEvent.setWhoModified(userInfo.getLoginId());
         snEventDAO.updateSaveEvent(updateEvent, request.getIsNew());
