@@ -1,4 +1,4 @@
-// LINT_TAG 754EA37251E466840F835C6CECEE291FEA2049C686F1F5B1BB5757A7D2C95106
+// LINT_TAG 842D46DF7C7E0EA93587E1234D0D641B3D453159B378626D7B2ED51587240E3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,7 @@ import java.util.Map;
  * @author Dhaivat
  */
 public class WorkOrderOperationsResponseDTO {
-
+    private long GWorkOrderPk;
     private String workOrder;
     private long stepSn;
     private long groupId;
@@ -95,8 +95,11 @@ public class WorkOrderOperationsResponseDTO {
     private String operator;
     private Date coolerExpirationDate;
     private Long remainingCoolerMinutes;
+    private String inventoryItemNumber;
     private Date shelfLifeExpirationDate;
+    private Date shelfLifeWipExpirationDate;
     private Date roomTemperatureExpirationDate;
+    private Long imMaterialAllocationPk;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -736,6 +739,14 @@ public class WorkOrderOperationsResponseDTO {
         this.remainingCoolerMinutes = remainingCoolerMinutes;
     }
 
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
     public Date getShelfLifeExpirationDate () {
         return shelfLifeExpirationDate;
     }
@@ -744,11 +755,35 @@ public class WorkOrderOperationsResponseDTO {
         this.shelfLifeExpirationDate = shelfLifeExpirationDate;
     }
 
+    public Date getShelfLifeWipExpirationDate () {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate ( Date shelfLifeWipExpirationDate ) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
+
     public Date getRoomTemperatureExpirationDate () {
         return roomTemperatureExpirationDate;
     }
 
     public void setRoomTemperatureExpirationDate ( Date roomTemperatureExpirationDate ) {
         this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
+    }
+    
+    public Long getImMaterialAllocationPk() {
+        return imMaterialAllocationPk;
+    }
+
+    public void setImMaterialAllocationPk(Long imMaterialAllocationPk) {
+        this.imMaterialAllocationPk = imMaterialAllocationPk;
+    }
+    
+    public Long getGWorkOrderPk() {
+        return GWorkOrderPk;
+    }
+
+    public void setGWorkOrderPk(Long GWorkOrderPk) {
+        this.GWorkOrderPk = GWorkOrderPk;
     }
 }

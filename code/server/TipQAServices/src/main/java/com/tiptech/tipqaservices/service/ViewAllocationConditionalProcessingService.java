@@ -1,4 +1,4 @@
-// LINT_TAG 7ECC5052E0C696D6F02494B2A735D0C8024FDA6E552CD7CCE5B94D306228BCF
+// LINT_TAG 52CD73BD1D6A7070C08E87FA233A0635AD936BE0688C4F46D040DE1D1F1EF664
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -89,17 +89,19 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
         Date currentDbDate = dateUtils.getCurrentDBDate();
         for (ViewAllocationDTO record : allocationList) {
             List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
-
+            
+            boolean isSuccess = false;
             for (ConditionalFormatEmailRecipient recipient : recipients) {
-                boolean isSuccess = notificationTemplateService.writeEmailRecordForViewAllocationConditionalFormat(record, conditionalFormat, recipient.getLoginId());
-                if (isSuccess) {
-                    ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
-                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
-                    emailHistory.setRefTableName("IM_MATERIAL_ALLOCATION");
-                    emailHistory.setRefTableNamePk(record.getImMaterialAllocationPk());
-                    emailHistory.setProcessedDate(currentDbDate);
-                    emailHistoryDAO.saveEmailHistory(emailHistory);
-                }
+                isSuccess = isSuccess || notificationTemplateService.writeEmailRecordForViewAllocationConditionalFormat(record, conditionalFormat, recipient.getLoginId());
+            }
+
+            if (isSuccess) {
+                ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
+                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.IM_MATERIAL_ALLOCATION.getValue());
+                emailHistory.setRefTableNamePk(record.getImMaterialAllocationPk());
+                emailHistory.setProcessedDate(currentDbDate);
+                emailHistoryDAO.saveEmailHistory(emailHistory);
             }
         }
     }

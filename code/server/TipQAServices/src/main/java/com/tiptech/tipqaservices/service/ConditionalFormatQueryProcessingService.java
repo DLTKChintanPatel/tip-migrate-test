@@ -1,4 +1,4 @@
-// LINT_TAG 4A7BB63AF90B93EB4C743AC2931A928E7B5EA13AE8422CEFF0F94925450119B9
+// LINT_TAG CE5A1DBE232A061634D1386963C2A486459ACF55ACB8F7DA8026C6400D493C57
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -6,13 +6,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.apache.commons.lang3.time.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Calendar;
@@ -41,9 +42,7 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     private String getList(JsonNode conditionValueList) {
         String itemList = "";
         boolean firstItem = true;
-        Iterator iterator = conditionValueList.iterator();
-        while(iterator.hasNext()) {
-            JsonNode currentNode = (JsonNode)iterator.next();
+        for (JsonNode currentNode : conditionValueList) {
             if (!firstItem) {
                 itemList = itemList + ", ";
             }
@@ -55,22 +54,22 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         return itemList;
     }
     
-    public List<String> getBusinessUnitList(String ownerId) {
-        //AcIds acIds = businessUnitDao.getAcIds(conditionalFormat.getOwnerId());
-        //TODO: getUserAllowedBU does it means user can change business unit to these?
-        List<String> businessUnitList = businessUnitDao.getUserAllowedBU(ownerId)
-                .stream().filter(item -> {
-                    List<String> securityGroups = securityDAO.getSecurityGroups(item)
-                            .stream().map(record -> record.getSecurityGroup()).collect(Collectors.toList());
-                    try {
-                        //SfePwadmin sfePwadmin = securityDAO.getShopFloorExecutionModuleData(securityGroups, item);
-                        TcmPwadmin pwAdmin = securityDAO.getPwadmin(securityGroups, item, TcmPwadmin.class);
-                        return pwAdmin.getConditionalFormattingAllowance() > 0;
-                    } catch (Exception ex) {
-                        return false;
-                    }
-                }).collect(Collectors.toList());
-        return businessUnitList;
+    public List<String> getBusinessUnitList(String ownerId) throws Exception {
+        Set<String> businessUnitList = new HashSet<>();
+        
+        List<MasterBUDTO> masterBUDTOList = businessUnitDao.getBU(ownerId, true);
+        for (MasterBUDTO item : masterBUDTOList) {
+            if (!businessUnitList.contains(item.getBusinessUnit())) {
+                List<String> securityGroups = securityDAO.getSecurityGroups(item.getBusinessUnit())
+                        .stream().map(record -> record.getSecurityGroup()).collect(Collectors.toList());
+                TcmPwadmin pwAdmin = securityDAO.getPwadmin(securityGroups, item.getBusinessUnit(), TcmPwadmin.class);
+                if (pwAdmin != null && pwAdmin.getConditionalFormattingAllowance() > 0) {
+                    businessUnitList.add(item.getBusinessUnit());
+                }
+            }
+        }
+        
+        return businessUnitList.stream().toList();
     }
     
     
@@ -144,16 +143,16 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         String result = "";
         switch (operation) {
             case "EQUALS":
-                result = recordColumnName + "=" + conditionValue;
+                result = recordColumnName + " = " + conditionValue;
                 break;
             case "NOTEQ":
-                result = recordColumnName + "!=" + conditionValue;
+                result = recordColumnName + " != " + conditionValue;
                 break;
             case "GTEQ":
-                result = recordColumnName + ">=" + conditionValue;
+                result = recordColumnName + " >= " + conditionValue;
                 break;
             case "LTEQ":
-                result = recordColumnName + "<=" + conditionValue;
+                result = recordColumnName + " <= " + conditionValue;
                 break;
             default:
                 break;
@@ -185,9 +184,13 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     }
     
     public String processMatchTcmDate(String recordColumnName, String operation, int conditionValue) {
-        String result = ""; //TODO: Add for Oracle
+        String result = "";
         if ("DAYREMAIN".equals(operation)) {
-            result = "DATEDIFF(day, CAST(GETDATE() AS DATE), CAST(" + recordColumnName + " AS DATE)) = " + conditionValue;
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                result = "DATEDIFF(day, CAST(GETDATE() AS DATE), CAST(" + recordColumnName + " AS DATE)) = " + conditionValue;
+            } else {
+                result = "(TRUNC(" + recordColumnName + ") - TRUNC(CURRENT_DATE)) = " + conditionValue;
+            }
         }
 
         return result;
@@ -218,17 +221,14 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
             String relationText = relationNode.asText();
             boolean firstItem = true;
             StringBuilder sqlConditions = new StringBuilder(1024);
-            
-            Iterator iterator = conditionsNode.iterator();
-            while(iterator.hasNext()) {
-                JsonNode nextNode = (JsonNode)iterator.next();
+
+            for (JsonNode currentNode : conditionsNode) {
                 String condition = "";
-                
-                if(nextNode.has("conditions")) {
-                    condition = processQueryFormatGroup(nextNode);
-                }
-                else {
-                    condition = processQueryFormatCriteria(nextNode);
+
+                if (currentNode.has("conditions")) {
+                    condition = processQueryFormatGroup(currentNode);
+                } else {
+                    condition = processQueryFormatCriteria(currentNode);
                 }
 
                 if (!condition.trim().isEmpty()) {
@@ -255,11 +255,9 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     
     public String processQuery(String conditions) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
-        
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode conditionGroup = objectMapper.readTree(conditions);
         sql.append(processQueryFormatGroup(conditionGroup));
-
         return sql.toString();
     }
     
@@ -268,10 +266,8 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         boolean result = false;
         if (customDataSegments != null) {
             boolean isFound = false;
-            
-            Iterator iterator = conditionValueList.iterator();
-            while(iterator.hasNext()) {
-                JsonNode currentNode = (JsonNode)iterator.next();
+
+            for (JsonNode currentNode : conditionValueList) {
                 for (Map.Entry<String, OperationCustomElement> item : customDataSegments.entrySet()) {
                     if (currentNode.asText().equals(item.getValue().getElementType())) {
                         isFound = true;
@@ -298,10 +294,8 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         boolean result = false;
         if (customDataSegments != null) {
             boolean isFound = false;
-            
-            Iterator iterator = conditionValueList.iterator();
-            while(iterator.hasNext()) {
-                JsonNode currentNode = (JsonNode)iterator.next();
+
+            for (JsonNode currentNode : conditionValueList) {
                 for (Map.Entry<String, OperationCustomElement> item : customDataSegments.entrySet()) {
                     if (currentNode.asText().equals(item.getValue().getDisplayName())) {
                         isFound = true;
@@ -394,16 +388,47 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
 
         if(relationNode != null && conditionsNode != null && conditionsNode.isArray() && conditionsNode.size() > 0) {
 
-            for (JsonNode nextNode : conditionsNode) {
-                if (nextNode.has("conditions")) {
-                    columns.addAll(getAllConditionColumnsFromGroup(nextNode));
+            for (JsonNode currentNode : conditionsNode) {
+                if (currentNode.has("conditions")) {
+                    columns.addAll(getAllConditionColumnsFromGroup(currentNode));
                 } else {
-                    columns.add(nextNode.get("columnValue").asText());
+                    columns.add(currentNode.get("columnValue").asText());
                 }
             }
         }
 
         return columns;
+    }
+    
+    private boolean checkMandatoryForGroup(JsonNode conditionGroup, Set<String> columns) { 
+        JsonNode relationNode = conditionGroup.get("relation");
+        JsonNode conditionsNode = conditionGroup.get("conditions");
+        boolean isCriteriaMet = false;
+        
+        if(relationNode != null && conditionsNode != null && conditionsNode.isArray() && conditionsNode.size() > 0) { 
+            String relationText = relationNode.asText();
+            for (JsonNode nextNode : conditionsNode) { 
+                if (nextNode.has("conditions")) { 
+                    isCriteriaMet = checkMandatoryForGroup(nextNode, columns); 
+                } else { 
+                    isCriteriaMet = columns.contains(nextNode.get("columnValue").asText()); 
+                }
+                
+                if ("AND".equals(relationText) && isCriteriaMet) { 
+                    return true; 
+                } else if ("OR".equals(relationText) && !isCriteriaMet) { 
+                    return false; 
+                } 
+            }
+            isCriteriaMet = "OR".equals(relationText); 
+        }
+        return isCriteriaMet; 
+    }
+
+    public boolean isMandatoryInJoin(String conditions, Set<String> columns) throws IOException {
+        ObjectMapper objectMapper = new ObjectMapper();
+        JsonNode conditionGroup = objectMapper.readTree(conditions);
+        return checkMandatoryForGroup(conditionGroup, columns);
     }
 
 
@@ -415,25 +440,21 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         if(relationNode != null && conditionsNode != null && conditionsNode.isArray() && conditionsNode.size() > 0) {
             String relationText = relationNode.asText();
 
-            Iterator iterator = conditionsNode.iterator();
-            while(iterator.hasNext()) {
-                JsonNode nextNode = (JsonNode)iterator.next();
-                if(nextNode.has("conditions")) {
-                    isCriteriaMet = processRecordFormatGroup(nextNode, record);
-                }
-                else {
-                    isCriteriaMet = processRecordFormatCriteria(nextNode, record);
+            for (JsonNode currentNode : conditionsNode) {
+                if (currentNode.has("conditions")) {
+                    isCriteriaMet = processRecordFormatGroup(currentNode, record);
+                } else {
+                    isCriteriaMet = processRecordFormatCriteria(currentNode, record);
                 }
 
                 if ("AND".equals(relationText) && !isCriteriaMet) {
                     return false;
-                }
-                else if ("OR".equals(relationText) && isCriteriaMet) {
+                } else if ("OR".equals(relationText) && isCriteriaMet) {
                     return true;
                 }
             }
 
-            isCriteriaMet = "AND".equals(relationText) ? true : false;
+            isCriteriaMet = "AND".equals(relationText);
         }
 
         return isCriteriaMet;

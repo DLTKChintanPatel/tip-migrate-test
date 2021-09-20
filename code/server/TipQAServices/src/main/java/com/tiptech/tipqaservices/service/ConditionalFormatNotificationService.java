@@ -1,4 +1,4 @@
-// LINT_TAG 3A566FC0ED7940E34771DBE9B56D562E8B29002B3F7031BEDE7A111DFDD47A46
+// LINT_TAG 7C79BA4C4A32E33827A8CDDF104411BA2678C226C3C3FB63DF1C309E3BDA3497
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -29,9 +29,10 @@ public class ConditionalFormatNotificationService implements Runnable {
     @Autowired
     private ShopFloorConditionalProcessingService shopFloorConditionalProcessingService;
     
+    private final int delay = 60000 * 30; //30m
     
     @Override
-    @Scheduled(fixedDelay = 60000 * 15) //15m
+    @Scheduled(fixedDelay = delay) 
     public void run() {
         logger.log(Level.DEBUG, "ConditionalFormatNotificationService started : " + dateUtils.getCurrentDBDate().toString());
         

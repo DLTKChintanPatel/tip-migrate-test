@@ -1,4 +1,4 @@
-// LINT_TAG BB3D9175CB6577D5318E61027D641D824EF65AF1C8336D1556079EE312BE5013
+// LINT_TAG 75A08002EAB482B3559F9655E9562C6B4D765011F10B18E5561B830B6E24A9F9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -48,7 +48,10 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1689,28 +1692,6 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public List<SfeMaterialAllocationDTO> getSfeMaterialAllocationList(List<String> workOrderList, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2056);
-        /*sql.append("SELECT DISTINCT IM_MATERIAL_ALLOCATION.WORK_ORDER, \n");
-        sql.append("       IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, \n");
-        sql.append("       IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, \n");
-        sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, \n");
-        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION ");
-        sql.append("FROM G_WORK_ORDERS \n");
-        sql.append("LEFT JOIN_MATERIAL_ALLOCATION \n");
-        sql.append("       ON IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
-        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN TCM_INVENTORY TCM_INVENTORY \n");
-        sql.append("       ON IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER \n");
-        sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN TCM_TRANSACTION \n");
-        sql.append("       ON TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER \n");
-        sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' \n");
-        sql.append("       AND TCM_TRANSACTION.R_STATUS = 'A' \n");
-        sql.append("       AND TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN \n");
-        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
-        sql.append("WHERE G_WORK_ORDERS.WORK_ORDER IN ( :workOrderList ) AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnit ) \n");
-        sql.append("       AND IM_MATERIAL_ALLOCATION.DATE_CURED IS NULL ");*/
-        
-        //@@TcmInventoryDAO@getMaterialAllocationList
         sql.append("SELECT IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
         sql.append("       IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, ");
         sql.append("       IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
@@ -1725,7 +1706,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
         sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
-        sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' "); //TODO: Need it?
+        sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' ");
         sql.append("       AND TCM_TRANSACTION.R_STATUS = 'A' ");
         sql.append("       AND TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
         sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT) ");
@@ -1749,13 +1730,6 @@ public class TcmInventoryDAO extends BaseDAO{
 
     @Transactional
     public List<TCMInventoryRecordDTO> getAllActiveTcmInventory(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
-        /*
-        TODO:
-         verify if R_STATUS should consider?
-         how to handle business unit (should take all records)?
-         duplicate records observed from the query result!
-         all NULL value records have been observed!!
-        */
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT DISTINCT TCM_INVENTORY.TCM_INVENTORY_PK, \n");
         sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
@@ -1783,7 +1757,7 @@ public class TcmInventoryDAO extends BaseDAO{
         for(Object item[] : queryResponse) {
             TCMInventoryRecordDTO inventory = new TCMInventoryRecordDTO();
             int it = 0;
-            inventory.setTcmInventoryPk(((BigDecimal) item[it]).longValue());
+            inventory.setTcmInventoryPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
             it++;
             inventory.setPartNumber((item[it] != null) ? (String)item[it] : null);
             it++;
@@ -1802,7 +1776,7 @@ public class TcmInventoryDAO extends BaseDAO{
 
     @Transactional
     public List<ViewTransactionDTO> getAllActiveViewTransaction(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
-        StringBuilder sql = new StringBuilder(2048);//TODO: verify if R_STATUS should consider
+        StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT TCM_TRANSACTION.TCM_TRANSACTION_PK, \n");
         sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
         sql.append("        TCM_TRANSACTION.SHELF_LIFE_EXPIRATION_DATE, \n");
@@ -1833,7 +1807,7 @@ public class TcmInventoryDAO extends BaseDAO{
         for(Object item[] : queryResponse) {
             ViewTransactionDTO viewTransactionDTO = new ViewTransactionDTO();
             int it = 0;
-            viewTransactionDTO.setTcmTransactionPk(((BigDecimal) item[it]).longValue());
+            viewTransactionDTO.setTcmTransactionPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
             it++;
             viewTransactionDTO.setPartNumber((item[it] != null) ? (String)item[it] : null);
             it++;
@@ -1852,7 +1826,7 @@ public class TcmInventoryDAO extends BaseDAO{
 
     @Transactional
     public List<ViewAllocationDTO> getAllActiveViewAllocation(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
-        StringBuilder sql = new StringBuilder(2048);//TODO: verify if R_STATUS should consider
+        StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, \n");
         sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
         sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, \n");
@@ -1891,7 +1865,7 @@ public class TcmInventoryDAO extends BaseDAO{
         for(Object item[] : queryResponse) {
             ViewAllocationDTO viewAllocationDTO = new ViewAllocationDTO();
             int it = 0;
-            viewAllocationDTO.setImMaterialAllocationPk(((BigDecimal) item[it]).longValue());
+            viewAllocationDTO.setImMaterialAllocationPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
             it++;
             viewAllocationDTO.setPartNumber((item[it] != null) ? (String)item[it] : null);
             it++;
@@ -1899,7 +1873,7 @@ public class TcmInventoryDAO extends BaseDAO{
             it++;
             viewAllocationDTO.setCoolerExpirationDate((item[it] != null) ? (Date)item[it] : null);
             it++;
-            viewAllocationDTO.setRemainingCoolerMinutes((item[it] != null) ? (Long) item[it] : null);
+            viewAllocationDTO.setRemainingCoolerMinutes((item[it] != null) ? ((BigDecimal) item[it]).longValue() : null);
             it++;
             viewAllocationDTO.setRoomTemperatureExpirationDate((item[it] != null) ? (Date)item[it] : null);
             it++;

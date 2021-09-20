@@ -1,4 +1,4 @@
-// LINT_TAG 720B357B4262C00249413E66D2116DE32AE42FB92CB2218491FA7F7FE3B06601
+// LINT_TAG 998633ECA631A43CB6723A1AE0B24759ADE2CABBA9A494F1211F53F7F354C521
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -903,6 +903,23 @@ public final class EnumTypes {
         private final String value;
 
         private CONDITIONAL_FORMAT_MODULE_NAMES(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES {
+        TCM_INVENTORY ("TCM_INVENTORY"),
+        TCM_TRANSACTION ("TCM_TRANSACTION"),
+        IM_MATERIAL_ALLOCATION ("IM_MATERIAL_ALLOCATION"),
+        G_WORK_ORDERS ("G_WORK_ORDERS"),
+        G_WORK_ORDER_OPERATION_STEPS ("G_WORK_ORDER_OPERATION_STEPS");
+        private final String value;
+
+        private CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES(String value) {
             this.value = value;
         }
 

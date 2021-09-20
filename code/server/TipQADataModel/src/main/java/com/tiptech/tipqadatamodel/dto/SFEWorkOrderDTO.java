@@ -1,4 +1,4 @@
-// LINT_TAG 11865DFE4AD58C30EA6F53027BF5C7969B69453F03F638780660FD99981D0CAC
+// LINT_TAG 3FC4CEF1E7464063E33255BA678B9931C393223D6767E935134AB256AEE249C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,8 +19,6 @@ import java.util.Date;
  * @author Paul
  */
 public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
-
-    private long GWorkOrderPk;
     private String workOrder;
     private String partNumber;
     private String partRevision;
@@ -111,18 +109,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private long changeEventNum;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
-    private Long imMaterialAllocationPk;
-    private long gWorkOrdersOperStepPk;
-    
-    
-    public Long getGWorkOrderPk() {
-        return GWorkOrderPk;
-    }
-    
-    public void setGWorkOrderPk(Long GWorkOrderPk) {
-        this.GWorkOrderPk = GWorkOrderPk;
-    }
-
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }
@@ -759,21 +745,5 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setHoldStepOrderSub(Long holdStepOrderSub) {
         this.holdStepOrderSub = holdStepOrderSub;
-    }
-
-    public Long getImMaterialAllocationPk() {
-        return imMaterialAllocationPk;
-    }
-
-    public void setImMaterialAllocationPk(Long imMaterialAllocationPk) {
-        this.imMaterialAllocationPk = imMaterialAllocationPk;
-    }
-
-    public void setGWorkOrdersOperStepPk(long gWorkOrdersOperStepPk) {
-        this.gWorkOrdersOperStepPk = gWorkOrdersOperStepPk;
-    }
-
-    public long getGWorkOrdersOperStepPk() {
-        return gWorkOrdersOperStepPk;
     }
 }

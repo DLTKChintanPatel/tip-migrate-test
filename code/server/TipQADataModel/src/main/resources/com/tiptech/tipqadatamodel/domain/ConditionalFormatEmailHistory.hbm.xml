@@ -6,22 +6,32 @@
   <class name="com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailHistory" optimistic-lock="version" table="CONDTNL_FRMT_EMAIL_HIST">
     <comment></comment>
     <id name="cndtnlFrmtEmailHistPk" type="long">
-        <column name="CONDTNL_FRMT_EMAIL_HIST_PK" precision="10" scale="0" not-null="true"/>
+        <column name="CONDTNL_FRMT_EMAIL_HIST_PK" precision="10" scale="0" not-null="true">
+          <comment>This is the primary key for CONDTNL_FRMT_EMAIL_HIST</comment>
+        </column>
         <generator class="native">
             <param name="sequence">CONDTNL_FRMT_EMAIL_HIST_SEQ</param>
         </generator>
     </id>
     <property name="conditionalFormatId" type="long">
-      <column name="CONDITIONAL_FORMAT_ID" precision="10" scale="0" not-null="true"/>
+      <column name="CONDITIONAL_FORMAT_ID" precision="10" scale="0" not-null="true">
+        <comment>This is the foreign key for the CONDITIONAL_FORMAT</comment>
+      </column>
     </property>
     <property name="refTableName" type="string">
-      <column name="REF_TABLE_NAME" length="30" not-null="true"/>
+      <column name="REF_TABLE_NAME" length="30" not-null="true">
+        <comment>Table name of the reference table</comment>
+      </column>
     </property>
     <property name="refTableNamePk" type="long">
-      <column name="REF_TABLE_NAME_PK" precision="10" scale="0" not-null="true"/>
+      <column name="REF_TABLE_NAME_PK" precision="10" scale="0" not-null="true">
+        <comment>Primary key of the reference table</comment>
+      </column>
     </property>
     <property name="processedDate" type="timestamp">
-      <column name="PROCESSED_DATE" length="8" not-null="true"/>
+      <column name="PROCESSED_DATE" length="8" not-null="true">
+        <comment>Date when the record is created</comment>
+      </column>
     </property>
   </class>
 

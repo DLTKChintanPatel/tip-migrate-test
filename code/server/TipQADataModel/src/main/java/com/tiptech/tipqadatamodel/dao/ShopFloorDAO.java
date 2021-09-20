@@ -1,4 +1,4 @@
-// LINT_TAG 8B36947B346C7716E24C96B4C1FD5D11AF1830879388C8DB0BC96483268C0165
+// LINT_TAG 15A3A88D9F5308EA9EF016A0CAAF2F08931D8F474B127B42108702AA0113F1CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3181,14 +3181,18 @@ public class ShopFloorDAO extends BaseDAO {
                                                           List<Long> visitedSteps,
                                                           List<Long> visitedMaterials,
                                                           boolean hasOperationStepRelatedConditions,
-                                                          boolean hasAllocationConditions) {
+                                                          boolean hasAllocationConditions,
+                                                          boolean customElementRequired,
+                                                          boolean timeControlledRequired,
+                                                          boolean timeLapseRequired) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT DISTINCT G_WORK_ORDERS.G_WORK_ORDERS_PK, \n");
         sql.append("        G_WORK_ORDERS.WORK_ORDER, \n");
         sql.append("        G_WORK_ORDERS.PART_NUMBER, \n");
         sql.append("        G_WORK_ORDERS.BUSINESS_UNIT, \n");
-        sql.append("        G_WORK_ORDERS.ROUTE_REV, \n");
+        sql.append("        G_WORK_ORDERS.ROUTE_REV \n");
         if(hasOperationStepRelatedConditions) {
+            sql.append("        , \n");
             sql.append("        G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK, \n");
             sql.append("        G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER, \n");
             sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n");
@@ -3200,11 +3204,14 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("        G_OPERATION_HIST.G_OPERATION_PK \n");
         }
         if(hasAllocationConditions) {
+            sql.append("        , \n");
             sql.append("        IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, \n");
             sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, \n");
             sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, \n");
+            sql.append("        TCM_INVENTORY.INVENTORY_ITEM_NUMBER, \n");
             sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, \n");
-            sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, \n");
+            sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, \n");
+            sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION \n");
         }
 
         sql.append("FROM G_WORK_ORDERS \n");
@@ -3249,6 +3256,25 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("AND " + sqlCondition);
         }
 
+        if(customElementRequired) { 
+            sql.append("AND G_OPERATION_HIST.G_OPERATION_PK IS NOT NULL \n");
+            sql.append("AND ( \n");
+            sql.append("        SELECT count(1) from G_UI_CUSTOM_RECORDS custom \n");
+            sql.append("        LEFT JOIN G_UI_RECORDS_TO_ELEMENTS relation ON relation.G_UI_CUSTOM_RECORDS_PK = custom.G_UI_CUSTOM_RECORDS_PK AND relation.SCREEN_NAME = 'shopData' \n");
+            sql.append("        LEFT JOIN G_UI_ELEMENTS elements ON relation.G_UI_ELEMENTS_PK = elements.G_UI_ELEMENTS_PK \n");
+            sql.append("        WHERE custom.MODULE_NAME = 'SN' \n");
+            sql.append("        AND custom.MODULE_FK = G_OPERATION_HIST.G_OPERATION_PK \n");
+            sql.append("        AND custom.MODULE_REV = G_OPERATION_HIST.REVISION \n");
+            sql.append("        AND elements.ELEMENT_TYPE IS NOT NULL \n");
+            if(timeControlledRequired) {
+                sql.append("        AND elements.ELEMENT_TYPE = 'timeControlled' \n");
+            }
+            if(timeLapseRequired) {
+                sql.append("        AND elements.ELEMENT_TYPE = 'timeLapseEvent' \n");
+            }
+            sql.append(") > 0 \n");
+        }
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
@@ -3277,8 +3303,8 @@ public class ShopFloorDAO extends BaseDAO {
             it++;
             sfeWorkOrder.setBusinessUnit((item[it] != null) ? (String)item[it] : null);
             it++;
+            sfeWorkOrder.setRouteRev((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
             if(hasOperationStepRelatedConditions) {
-                sfeWorkOrder.setRouteRev((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
                 it++;
                 sfeWorkOrder.setGWorkOrderOperStepsPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
                 it++;
@@ -3297,16 +3323,20 @@ public class ShopFloorDAO extends BaseDAO {
                 sfeWorkOrder.setOpcodeRevision((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
                 it++;
                 sfeWorkOrder.setGOperationPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
-                it++;
             }
             if(hasAllocationConditions) {
+                it++;
                 sfeWorkOrder.setImMaterialAllocationPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
                 it++;
                 sfeWorkOrder.setCoolerExpirationDate((item[it] != null) ? (Date) item[it] : null);
                 it++;
                 sfeWorkOrder.setRemainingCoolerMinutes((item[it] != null) ? ((BigDecimal) item[it]).longValue() : null);
                 it++;
+                sfeWorkOrder.setInventoryItemNumber((item[it] != null) ? (String) item[it] : null);
+                it++;
                 sfeWorkOrder.setShelfLifeExpirationDate((item[it] != null) ? (Date) item[it] : null);
+                it++;
+                sfeWorkOrder.setShelfLifeWipExpirationDate((item[it] != null) ? (Date) item[it] : null);
                 it++;
                 sfeWorkOrder.setRoomTemperatureExpirationDate((item[it] != null) ? (Date) item[it] : null);
             }

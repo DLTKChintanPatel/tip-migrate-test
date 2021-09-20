@@ -1,4 +1,4 @@
-// LINT_TAG 47CAC359A6A5380A21E670A57923EC3E8F9B83B4B74A171A766BDFF1C3C6F7E1
+// LINT_TAG 60D54DBDFF363180FDAFA7444D5A8238AE8F3B7972726502D29A8915C4AA1594
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -81,16 +81,18 @@ public class InventoryMasterConditionalProcessingService extends ConditionalForm
         for (TCMInventoryRecordDTO record : inventoryList) {
             List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
             
+            boolean isSuccess = false;
             for (ConditionalFormatEmailRecipient recipient : recipients) {
-                boolean isSuccess = notificationTemplateService.writeEmailRecordForInventoryMasterConditionalFormat(record, conditionalFormat, recipient.getLoginId());
-                if (isSuccess) {
-                    ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
-                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
-                    emailHistory.setRefTableName("TCM_INVENTORY");
-                    emailHistory.setRefTableNamePk(record.getTcmInventoryPk());
-                    emailHistory.setProcessedDate(currentDbDate);
-                    emailHistoryDAO.saveEmailHistory(emailHistory);
-                }
+                isSuccess = isSuccess || notificationTemplateService.writeEmailRecordForInventoryMasterConditionalFormat(record, conditionalFormat, recipient.getLoginId());
+            }
+
+            if (isSuccess) {
+                ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
+                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.TCM_INVENTORY.getValue());
+                emailHistory.setRefTableNamePk(record.getTcmInventoryPk());
+                emailHistory.setProcessedDate(currentDbDate);
+                emailHistoryDAO.saveEmailHistory(emailHistory);
             }
         }
     }

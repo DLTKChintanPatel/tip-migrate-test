@@ -1,4 +1,4 @@
-// LINT_TAG 18A2CBFB57BDE544B6ADC3FE6B56D5E959B7824ADEFB088F3166A2926E8CFE4B
+// LINT_TAG 44865D71C25A5B8DE48D6DED187ED14CEF4AF4FB1E0CA879B53AA8F3CA6A5627
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -70,9 +70,9 @@ public class ViewTransactionConditionalProcessingService extends ConditionalForm
         for (ConditionalFormat conditionalFormat : conditionalFormatList) {
             List<String> businessUnitList = getBusinessUnitList(conditionalFormat.getOwnerId());
             String sqlCondition = processQuery(conditionalFormat.getConditions());
-            List<Long> historyList = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), null)
-                    .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
             if (sqlCondition != null && !sqlCondition.trim().isEmpty()) {
+                List<Long> historyList = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), null)
+                    .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
                 transactionList = tcmInventoryDAO.getAllActiveViewTransaction(sqlCondition, businessUnitList, historyList);
                 processEmailNotification(transactionList, conditionalFormat);
             }
@@ -84,16 +84,18 @@ public class ViewTransactionConditionalProcessingService extends ConditionalForm
         for (ViewTransactionDTO record : transactionList) {
             List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
 
+            boolean isSuccess = false;
             for (ConditionalFormatEmailRecipient recipient : recipients) {
-                boolean isSuccess = notificationTemplateService.writeEmailRecordForViewTransactionConditionalFormat(record, conditionalFormat, recipient.getLoginId());
-                if (isSuccess) {
-                    ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
-                    emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
-                    emailHistory.setRefTableName("TCM_TRANSACTION");
-                    emailHistory.setRefTableNamePk(record.getTcmTransactionPk());
-                    emailHistory.setProcessedDate(currentDbDate);
-                    emailHistoryDAO.saveEmailHistory(emailHistory);
-                }
+                isSuccess = isSuccess || notificationTemplateService.writeEmailRecordForViewTransactionConditionalFormat(record, conditionalFormat, recipient.getLoginId());
+            }
+
+            if (isSuccess) {
+                ConditionalFormatEmailHistory emailHistory = new ConditionalFormatEmailHistory();
+                emailHistory.setConditionalFormatId(conditionalFormat.getConditionalFormatId());
+                emailHistory.setRefTableName(EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.TCM_TRANSACTION.getValue());
+                emailHistory.setRefTableNamePk(record.getTcmTransactionPk());
+                emailHistory.setProcessedDate(currentDbDate);
+                emailHistoryDAO.saveEmailHistory(emailHistory);
             }
         }
     }

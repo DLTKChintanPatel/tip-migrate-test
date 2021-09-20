@@ -1,4 +1,4 @@
-// LINT_TAG 1CA3F8CFE31852CECB470B876166899FF822FC60F06A145A06142397D250E4B8
+// LINT_TAG 766A6608AB7343357D8ABE044F5731F0DEB7C892A00B8B076C452D60F7CC0C60
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
@@ -154,6 +154,7 @@ public class ConditionalFormatService {
         String userId = userInfo.getLoginId();
         ConditionalFormat format = new ConditionalFormat();
         format.setOwnerId(userId);
+        format.setConditionalFormatId(request.getConditionalFormatId());
         format.setFormatName(request.getFormatName());
         format.setModuleType(request.getModuleType());
         if (StringUtils.isNotEmpty(request.getEnabled())) {

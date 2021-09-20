@@ -1,18 +1,14 @@
-// LINT_TAG 535C043BEA3D78959A7D743D0ABD45BC90376FD8B496A97FCBECB505AD3E588E
+// LINT_TAG 3E627967927744962E79B5318DEBEB620030A3C8F3E7991998F4977514AD8F9
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
 
-@Getter
-@Setter
 public class SfeMaterialAllocationDTO {
     //IM_MATERIAL_ALLOCATION
     private String workOrder;
@@ -40,5 +36,45 @@ public class SfeMaterialAllocationDTO {
         i++;
         this.shelfLifeExpirationDate = (Date)element[i++];
         this.roomTemperatureExpirationDate = (Date)element[i++];
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public Date getCoolerExpirationDate() {
+        return coolerExpirationDate;
+    }
+
+    public void setCoolerExpirationDate(Date coolerExpirationDate) {
+        this.coolerExpirationDate = coolerExpirationDate;
+    }
+
+    public Long getRemainingCoolerMinutes() {
+        return remainingCoolerMinutes;
+    }
+
+    public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
+        this.remainingCoolerMinutes = remainingCoolerMinutes;
+    }
+
+    public Date getShelfLifeExpirationDate() {
+        return shelfLifeExpirationDate;
+    }
+
+    public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
+        this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    public Date getRoomTemperatureExpirationDate() {
+        return roomTemperatureExpirationDate;
+    }
+
+    public void setRoomTemperatureExpirationDate(Date roomTemperatureExpirationDate) {
+        this.roomTemperatureExpirationDate = roomTemperatureExpirationDate;
     }
 }
