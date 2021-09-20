@@ -1,4 +1,4 @@
-// LINT_TAG 3AA2E36E2BA753CFEB769AC12852CCD647347E0B84EC622B878A0AA8C870BA66
+// LINT_TAG 91C92CBC4B20D0F4529360126879F1D1AE9AD8F79A615EB4789FF3065E3CA9FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1927,8 +1927,7 @@ public class CommonCodeMaintService {
     public PartCriticalityUpdateResponseDTO updateSavePartCriticality(PartCriticalityUpdateRequestDTO request) throws Exception {
         PartCriticalityUpdateResponseDTO response = new PartCriticalityUpdateResponseDTO();
         if(!isNullorEmpty(request.getPartCriticality().getPartCriticalityCode()) && !request.getPartCriticality().getPartCriticalityCode().trim().isEmpty()) {
-            List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             PartCriticalityListRequestDTO listRequest = new PartCriticalityListRequestDTO();
             listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
             listRequest.setPartCriticalityCode(request.getPartCriticality().getPartCriticalityCode());
