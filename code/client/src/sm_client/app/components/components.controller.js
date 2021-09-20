@@ -1,4 +1,4 @@
-// LINT_TAG 6F06513213C7A14A8235C83C88257B7346B3E449FA5CDC4DCEFAD125331800B8
+// LINT_TAG 9EB181B36FD706F10185026C9EB31F790860E2A6261E7724A9016402B99D84A7
 /**
  * Base controller class
  */
@@ -2820,6 +2820,26 @@ class ComponentController {
                 listener();
             } else {
                 this.commonLogoutEventListener();
+            }
+        });
+    }
+
+    getTcmImSetup(e) {
+        let params = {
+            "securityGroup": this.userData.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    'TCM'
+        };
+        let self = this;
+        this.dataService.getModuleSetupData(params).then(result => {
+            let data = result.data;
+            if (data) {
+                const moduleSetup = data.tcmPwadmin.conditionalFormattingAllowance;
+                self.timeout(()=>{
+                    e.component.option({
+                        "disabled": !data.tcmPwadmin || !moduleSetup
+                    });
+                }, 0);
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 12228C216752ACE02611DC62CA4E6E8DC22E6A5FC4B4C76B5F21FD85F80D9B9
+// LINT_TAG B2BEF49EA17052E42A91CDD0FBC2EF37B6EB0FADCE4DB418BC6D278BF53BBAD0
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -25,7 +25,7 @@ class SfeListController extends ShopFloorExecutionController {
         angular.element(document).ready(function () {
             hideFirstPane('ShopFloorSplitter');
         });
-
+        this.conditionalFormatEmailTemplate = "The Condition '%1%' has been met for the following Work Order:\n<Work Order>\n<Operation Code>\n<Step Order>\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
         this.parentScope = $scope.$parent.$parent.vm;
         super.disableSubMenu(this.parentScope);
 
@@ -568,6 +568,7 @@ class SfeListController extends ShopFloorExecutionController {
                 angular.element('#warningMess').modal('show');
             } else {
                 self.domain.current.woBatches = data.data.workOrderBatchs;
+                self.domain.current.sfeMaterialAllocationList = data.data.sfeMaterialAllocationList || [];
                 self.populateWoToBatchData();
                 self.domain.current.gridData = data.data.list;
                 self.domain.current.mapSource = new DevExpress.data.DataSource({
@@ -659,6 +660,12 @@ class SfeListController extends ShopFloorExecutionController {
                 });
             }
         });
+    }
+
+    getSfeMaterialAllocationListByWorkOrder(dataWorkOrder) {
+        let matchedItems = [];
+        matchedItems = this.domain.current.sfeMaterialAllocationList.filter(item => item.workOrder == dataWorkOrder);
+        return matchedItems;
     }
 
     numberProcess(lval, compare, rarr) {
@@ -891,6 +898,84 @@ class SfeListController extends ShopFloorExecutionController {
                     }
                 }
                 return false;
+            case "shelfLifeExpirationDate":
+                if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            if (data.matchedSfeMaterialAllocationList == null) {
+                                data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
+                            }
+                            let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
+                                let updatedDate = moment(this.currentDate);
+                                let expirationDate = this.frmtDateToDate(item.shelfLifeExpirationDate);
+                                if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                                    return true;
+                                }
+                                return false;
+                            });
+                            data.matchedSfeMaterialAllocationList = matchedItems;
+                            return data.matchedSfeMaterialAllocationList.length > 0;
+                        }
+                    }
+                }
+                return false;
+            case "roomTemperatureExpirationDate":
+                if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            if (data.matchedSfeMaterialAllocationList == null) {
+                                data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
+                            }
+                            let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
+                                let updatedDate = moment(this.currentDate);
+                                let expirationDate = this.frmtDateToDate(item.roomTemperatureExpirationDate);
+                                if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                                    return true;
+                                }
+                                return false;
+                            });
+                            data.matchedSfeMaterialAllocationList = matchedItems;
+                            return data.matchedSfeMaterialAllocationList.length > 0;
+                        }
+                    }
+                }
+                return false;
+            case "coolerExpirationDate":
+                if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            if (data.matchedSfeMaterialAllocationList == null) {
+                                data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
+                            }
+                            let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
+                                let updatedDate = moment(this.currentDate);
+                                let expirationDate = this.frmtDateToDate(item.coolerExpirationDate);
+                                if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                                    return true;
+                                }
+                                return false;
+                            });
+                            data.matchedSfeMaterialAllocationList = matchedItems;
+                            return data.matchedSfeMaterialAllocationList.length > 0;
+                        }
+                    }
+                }
+                return false;
+            case "remainingCoolerMinutes":
+                if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
+                    if (data.matchedSfeMaterialAllocationList == null) {
+                        data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
+                    }
+                    let matchedItems = data.matchedSfeMaterialAllocationList.filter(item => {
+                        return this.numberProcess(item.remainingCoolerMinutes, crit.operationValue, arr);
+                    });
+                    data.matchedSfeMaterialAllocationList = matchedItems;
+                    return data.matchedSfeMaterialAllocationList.length > 0;
+                }
+                return false;
             default:
                 return false;
         }
@@ -937,6 +1022,7 @@ class SfeListController extends ShopFloorExecutionController {
             for (let i = 0; i < this.formattingConditions.length; i++) {
                 let cf = this.formattingConditions[i];
                 if ( cf.enabled == 'T') {
+                    e.data.matchedSfeMaterialAllocationList = null;
                     let appliesToRow = this.processFormatGroup(cf.details, e.data);
                     //If condition conflicts with each other than later condition will override previous condition
                     if (appliesToRow && cf.fillColor) {
@@ -1161,6 +1247,7 @@ class SfeListController extends ShopFloorExecutionController {
         let dataGrid;
         dataGrid = getGridInstance(this.domain.current.gridController);
         dataGrid.refresh();
+        dataGrid.repaint();
     }
 
     navigateToInstructionTab(rowData) {

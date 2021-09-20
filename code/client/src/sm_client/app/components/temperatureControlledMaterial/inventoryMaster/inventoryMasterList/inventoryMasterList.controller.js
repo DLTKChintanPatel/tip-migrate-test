@@ -1,4 +1,4 @@
-// LINT_TAG 168A85BDB559F9094E0CB7B9AE4EF9F41CC1105FEF4DD88AD85C3B60508D7B48
+// LINT_TAG D425BA00D702806E536C5232676805B07906A02A534C6721780AC12E4F1BAA5D
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -33,6 +33,7 @@ class InventoryMasterListController extends InventoryMasterController {
         this.massAttachmentGrp = 0;
         this.firstLoad = true;
         this.doDeselection = false;
+        this.conditionalFormatEmailTemplate = "The Condition '%1%' has been met for the following Inventory Item Number:\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
@@ -286,26 +287,6 @@ class InventoryMasterListController extends InventoryMasterController {
         gridConfig.onRowPrepared = (e) => this.formatRows(e);
 
         return gridConfig;
-    }
-
-    getTcmImSetup(e)  {
-        let params = {
-            "securityGroup": this.userData.securityGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "moduleType":    'TCM'
-        };
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                const moduleSetup = data.tcmPwadmin.conditionalFormattingAllowance;
-                self.timeout(()=>{
-                    e.component.option({
-                        "disabled": !data.tcmPwadmin || !moduleSetup
-                    });
-                }, 0);
-            }
-        });
     }
 
     allowRequalification() {
@@ -567,10 +548,10 @@ class InventoryMasterListController extends InventoryMasterController {
     formatRows(e) {
         let conditionalFormatMap = this.enums.CONDITIONAL_FORMAT.TCM_INVENTORY_MASTER;
         let getterMap = {};
-        getterMap[conditionalFormatMap.partNumber] = (data) => data.partNumber;
-        getterMap[conditionalFormatMap.shelfLifeExpirationDate] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
+        getterMap[conditionalFormatMap.partNumber.columnValue] = (data) => data.partNumber;
+        getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
 
-        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap);
+        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap, this);
     }
 }
 
