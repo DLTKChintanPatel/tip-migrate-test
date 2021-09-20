@@ -1,4 +1,4 @@
-// LINT_TAG C484A16305CCEAE29D9B9030999F337991E5FEC1626DC0ED6ACD1E2E759B7AA
+// LINT_TAG AD1B45A4665B7DF03DF6A204486D24708AE339E73FFE823334D04EC36750A13F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -18,6 +18,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
         this.agentServerList = [];
         this.agentInfoListEmail = {};
         this.TEmailOptions = {};
+        this.scope = $scope;
 
         self = this;
 
@@ -36,6 +37,14 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
             this.getAgentDetailForEmail();
             this.getEmailMsg();
         });
+
+        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+            if (self.recordEdited) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+        } );
 
         this.getAgentDetailForEmail();
         this.getAgentServerList();
@@ -173,13 +182,17 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
                 "dataField":          'content',
                 "caption":            lang.MESSAGE_TEXT,
                 "calculateCellValue": (rowData) => {
-                    if (rowData && (rowData.messageText != null && rowData.messageText != undefined && rowData.messageText != "")) {
-                        return $('<i>').html(rowData.messageText ? rowData.messageText : '').text();
-                    } else if (rowData) {
-                        return rowData.content;
+                    if (rowData && (rowData.content != null && rowData.content != undefined && rowData.content != "")) {
+                        return $('<i>').html(rowData.content ? rowData.content : '').text();
                     }
                     return "";
                 },
+                "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'recipntEmailAddr',
+                "caption":      lang.EMAIL_RECEIPIENT,
                 "allowEditing": false,
             },
             {
@@ -218,7 +231,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
     }
 
     emailModalShow() {
-        this.modalMessageText = (this.currentSelectedMsg.messageText ? this.currentSelectedMsg.messageText : '') + (this.currentSelectedMsg.messageText2 ? this.currentSelectedMsg.messageText2 : '');
+        this.modalMessageText = (this.currentSelectedMsg.content ? this.currentSelectedMsg.content : '');
         angular.element('#emailViewerModal').modal('show');
     }
 

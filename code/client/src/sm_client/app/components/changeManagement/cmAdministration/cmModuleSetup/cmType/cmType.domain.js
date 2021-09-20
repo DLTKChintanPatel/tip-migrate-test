@@ -1,4 +1,4 @@
-// LINT_TAG 3BAF63F44E200AE39AEFB5010057699A07D713DE81E61C6FD9CC0166AE8579E
+// LINT_TAG 5B6F6F72F8FBEC93275AD6795FC629E95DEBFBE4F6701E0E972074AFDCEDD671
 'use strict';
 
 class CmTypeDomain {
@@ -21,8 +21,28 @@ class CmTypeDomain {
             "loginApprWpPriInterCont",
             "loginApprWclPriInterCont",
             "reqlinkedCaClsBefCompCm",
-            "transferTextGenCA",
             "useCmTypeToCaTypeRel",
+            "restrictCls",
+            "alwRvrsFromCls",
+            "rvrsCmntPrmpt",
+            "forceReverseComment",
+            "reasCmntPrmpt",
+            "forceReassignComment",
+            "limitReassignToAuthor",
+            "forceCmSummary",
+            "lockSupplierFld",
+            "lockPnFld",
+            "lockContractFld",
+            "lockProjectFld",
+            "lockPoFld",
+            "lockPlannerFld",
+            "lockProgramFld",
+            "lockCustomerNumber",
+            "lockPoLineFld",
+            "lockSiteCode",
+            "lockBuyerFld",
+            "sendTaskEmailPrior",
+            "transferTextGenCA",
             "reqCategoryCode",
             "reqChangeClassification",
             "reqChangeDesc",
@@ -35,15 +55,10 @@ class CmTypeDomain {
             "alwVdFromWa",
             "alwVdFromWcl",
             "alwVdFromCls",
-            "restrictCls",
-            "alwRvrsFromCls",
-            "rvrsCmntPrmpt",
-            "forceReverseComment",
-            "reasCmntPrmpt",
-            "forceReassignComment",
             "resetEscIfReassign",
-            "limitReassignToAuthor",
-            "forceCmSummary"
+            "reqTaskActionDueDate",
+            "sendTaskEmailAssigned",
+            "sendEmailReassigned"
         ];
     }
 
