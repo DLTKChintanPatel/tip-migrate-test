@@ -1,4 +1,4 @@
-// LINT_TAG EF310D62C22BCDBC2EC03D94371C10916966FFA4D3B143EE95BE4E45BB7CFC9D
+// LINT_TAG A1674EC72D3FB4402E333C97E4E75E4D38EBCE2889C15A1EAABDA7EEF41769C6
 package com.tiptech.tipqaservices.service;
 
 
@@ -892,22 +892,6 @@ public class ComplaintHandlingReportService {
         return dto;
     }
 
-    public List<UiElemRecDTO> getCustomElementsWithoutDrawerElements( String screenName, String drawerView, String typeCode, long typeRev, String businessUnit, List<UiElemRecDTO> custRec) {
-
-        List<Long> excludeCustom = null;
-        LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, typeCode, typeRev, businessUnit);
-
-        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName(drawerView);
-            excludeCustom = reportService.getCustomId(excludeView);
-        }
-
-        List<Long> finalExcludeCustom = excludeCustom;
-        List<UiElemRecDTO> temp = custRec.stream().filter(item -> ((item.getScreenName().equals(screenName)) && (finalExcludeCustom.contains(item.getElementId()) == false))).collect(
-                Collectors.toList());
-        return temp;
-    }
-
     private JasperPrint fillChProcessReport (String compiledReportFilePath, ChProcessReportRequestDTO req,
                              Long chsn, ChProcessReportFullDTO rptTemplate, AttachmentManager attachMgr) throws Exception {
 
@@ -937,8 +921,7 @@ public class ComplaintHandlingReportService {
         //CH Identification Data
         List<UiElemRecDTO> identCustRec = new ArrayList<>();
         if ( custRec != null && !custRec.isEmpty()) {
-            //List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chIdentification".equals(item.getScreenName())).collect(Collectors.toList());
-            List<UiElemRecDTO> identTemp = getCustomElementsWithoutDrawerElements("chIdentification","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
+            List<UiElemRecDTO> identTemp = reportService.getCustomElementsWithoutDrawerElements("chIdentification","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
             if (identTemp != null && !identTemp.isEmpty()) {
                 List<Long> elemList = identTemp.stream().map(item -> (item.getElementId())).collect(Collectors.toList());
                 for (UiElemRecDTO item : identTemp) {
@@ -985,8 +968,7 @@ public class ComplaintHandlingReportService {
         List<Long> productInclude = null;
         List<Long> complaintInclude = null;
         if ( custRec != null && !custRec.isEmpty()) {
-            //pcTemp = custRec.stream().filter(item -> "chProductComplaint".equals(item.getScreenName())).collect(Collectors.toList());
-            pcTemp = getCustomElementsWithoutDrawerElements("chProductComplaint","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
+            pcTemp = reportService.getCustomElementsWithoutDrawerElements("chProductComplaint","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
             if (pcTemp != null && !pcTemp.isEmpty()) {
 
 
@@ -1127,8 +1109,7 @@ public class ComplaintHandlingReportService {
                 eval.setDateModified(dateUtils.convertToBuTimeZone(eval.getDateModified(), buTimeZoneId));
                 List<UiElemRecDTO> evalCustRec = new ArrayList<>();
                 if ( custRec != null && !custRec.isEmpty()) {
-                    //List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chEvaluation".equals(item.getScreenName())).collect(Collectors.toList());
-                    List<UiElemRecDTO> identTemp = getCustomElementsWithoutDrawerElements("chEvaluation","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
+                    List<UiElemRecDTO> identTemp = reportService.getCustomElementsWithoutDrawerElements("chEvaluation","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
                     if (identTemp != null && !identTemp.isEmpty()) {
                         List<Long> elemList = identTemp.stream().map(item -> (item.getElementId())).collect(Collectors.toList());
                         for (UiElemRecDTO item : identTemp) {
@@ -1190,9 +1171,7 @@ public class ComplaintHandlingReportService {
                 cca.setDateModified(dateUtils.convertToBuTimeZone(cca.getDateModified(), buTimeZoneId));
                 List<UiElemRecDTO> ccaCustRec = new ArrayList<>();
                 if (custRec != null && !custRec.isEmpty()) {
-                    //List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chCauseCorrectiveAction".equals(item.getScreenName())).collect(
-                       //     Collectors.toList());
-                    List<UiElemRecDTO> identTemp = getCustomElementsWithoutDrawerElements("chCauseCorrectiveAction","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
+                    List<UiElemRecDTO> identTemp = reportService.getCustomElementsWithoutDrawerElements("chCauseCorrectiveAction","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
                     if (identTemp != null && !identTemp.isEmpty()) {
                         List<Long> elemList = identTemp.stream().map(item -> (item.getElementId())).collect(Collectors.toList());
                         for (UiElemRecDTO item : identTemp) {
@@ -1299,8 +1278,7 @@ public class ComplaintHandlingReportService {
                 close.setDateModified(dateUtils.convertToBuTimeZone(close.getDateModified(), buTimeZoneId));
                 List<UiElemRecDTO> closeCustRec = new ArrayList<>();
                 if ( custRec != null && !custRec.isEmpty()) {
-                    //List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chClosure".equals(item.getScreenName())).collect(Collectors.toList());
-                    List<UiElemRecDTO> identTemp = getCustomElementsWithoutDrawerElements("chClosure","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
+                    List<UiElemRecDTO> identTemp = reportService.getCustomElementsWithoutDrawerElements("chClosure","adminDrawerView",chRecord.getChType(), chRecord.getChTypeRev(), chRecord.getBusinessUnit(),custRec);
                     if (identTemp != null && !identTemp.isEmpty()) {
                         List<Long> elemList = identTemp.stream().map(item -> (item.getElementId())).collect(Collectors.toList());
                         for (UiElemRecDTO item : identTemp) {

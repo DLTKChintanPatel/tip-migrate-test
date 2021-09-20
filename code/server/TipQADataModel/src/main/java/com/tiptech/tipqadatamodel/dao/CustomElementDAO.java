@@ -1,4 +1,4 @@
-// LINT_TAG 4875EA4580753C2C59273A630CB03AE0F8A9ACAEA3336869E76CA3D977E6D593
+// LINT_TAG E8BDC1443B8D036A23C8E062588C4746D6E1371D7D9F5800A1950A640BE356A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1651,7 +1651,6 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("FROM G_UI_CUSTOM_RECORDS UCR \n");
         sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS URTO ON UCR.G_UI_CUSTOM_RECORDS_PK = URTO.G_UI_CUSTOM_RECORDS_PK \n");
         sql.append("INNER JOIN G_UI_ELEMENTS UE ON URTO.G_UI_ELEMENTS_PK = UE.G_UI_ELEMENTS_PK\n");
-        sql.append("    AND UCR.R_STATUS = 'A' \n");
         sql.append("WHERE UE.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND UCR.MODULE_NAME = 'CA' \n");
         sql.append("AND UCR.MODULE_REV <= :typeRev\n");
@@ -1670,17 +1669,25 @@ public class CustomElementDAO extends BaseDAO {
         List<Object[]> queryResponse = query.list();
 
         List<UiElemRecDTO> response = new ArrayList<>();
-        for (Object[] item : queryResponse) {
-            UiElemRecDTO dto = new UiElemRecDTO();
+        if (!isNull(queryResponse)) {
+            for (Object[] item : queryResponse) {
+                UiElemRecDTO dto = new UiElemRecDTO();
 
-            dto.setgUiElementsPk(((BigDecimal)item[0]).longValue());
-            dto.setLabel((String)item[1]);
-            dto.setElementType((String)item[2]);
-            dto.setElementId(((BigDecimal)item[3]).longValue());
-            dto.setRevision(((BigDecimal)item[4]).longValue());
-            dto.setScreenName((String)item[5]);
+                if (!isNull(item[0])) {
+                    dto.setgUiElementsPk(((BigDecimal)item[0]).longValue());
+                }
+                dto.setLabel((String)item[1]);
+                dto.setElementType((String)item[2]);
+                if (!isNull(item[3])) {
+                    dto.setElementId(((BigDecimal)item[3]).longValue());
+                }
+                if (!isNull(item[4])) {
+                    dto.setRevision(((BigDecimal)item[4]).longValue());
+                }
+                dto.setScreenName((String)item[5]);
 
-            response.add(dto);
+                response.add(dto);
+            }
         }
 
         return response;
@@ -1718,7 +1725,6 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("FROM G_UI_CUSTOM_RECORDS UCR \n");
         sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS URTO ON UCR.G_UI_CUSTOM_RECORDS_PK = URTO.G_UI_CUSTOM_RECORDS_PK \n");
         sql.append("INNER JOIN G_UI_ELEMENTS UE ON URTO.G_UI_ELEMENTS_PK = UE.G_UI_ELEMENTS_PK\n");
-        sql.append("    AND UCR.R_STATUS = 'A' \n");
         sql.append("WHERE UE.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND UCR.MODULE_NAME = 'CH' \n");
         sql.append("AND UCR.MODULE_REV <= :typeRev\n");
@@ -1736,17 +1742,25 @@ public class CustomElementDAO extends BaseDAO {
         List<Object[]> queryResponse = query.list();
 
         List<UiElemRecDTO> response = new ArrayList<>();
-        for (Object[] item : queryResponse) {
-            UiElemRecDTO dto = new UiElemRecDTO();
+        if (!isNull(queryResponse)) {
+            for (Object[] item : queryResponse) {
+                UiElemRecDTO dto = new UiElemRecDTO();
 
-            dto.setgUiElementsPk(((BigDecimal)item[0]).longValue());
-            dto.setLabel((String)item[1]);
-            dto.setElementType((String)item[2]);
-            dto.setElementId(((BigDecimal)item[3]).longValue());
-            dto.setRevision(((BigDecimal)item[4]).longValue());
-            dto.setScreenName((String)item[5]);
+                if (!isNull(item[0])) {
+                    dto.setgUiElementsPk(((BigDecimal)item[0]).longValue());
+                }
+                dto.setLabel((String)item[1]);
+                dto.setElementType((String)item[2]);
+                if (!isNull(item[3])) {
+                    dto.setElementId(((BigDecimal)item[3]).longValue());
+                }
+                if (!isNull(item[4])) {
+                    dto.setRevision(((BigDecimal)item[4]).longValue());
+                }
+                dto.setScreenName((String)item[5]);
 
-            response.add(dto);
+                response.add(dto);
+            }
         }
 
         return response;
