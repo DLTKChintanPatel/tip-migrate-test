@@ -1,4 +1,4 @@
-// LINT_TAG D59F2A69EF15F4A7BD7D8C38D8EA0D5FFF5B2FB09977E941D76226F86018B5F5
+// LINT_TAG 68422FCE1AE993A8E2FDBF4685F7D58D926AA61113BCD162A86A0970579C24C4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
