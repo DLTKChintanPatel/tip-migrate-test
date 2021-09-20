@@ -164,11 +164,6 @@
         <property name="escsn" type="java.lang.Long">
             <column name="ESCSN" precision="10" scale="0"/>
         </property>
-        <property name="isHeader" type="string">
-            <column name="IS_HEADER" length="1" not-null="true">
-                <comment>A (T)rue or (F)alse field which indicates if the task plan is header task.</comment>
-            </column>
-        </property>
         <property name="percentComplete" type="big_decimal">
             <column name="PERCENT_COMPLETE" precision="4" scale="1">
                 <comment>A numeric field indicating the percentage amount of the completion.</comment>

@@ -1,4 +1,4 @@
-// LINT_TAG A69122BFF81688368E705DFF047A419CFC8659FF46275EE3C45A3B52310D2B22
+// LINT_TAG 13345F4391142E32DB48C4E6A03F59FF6B6E067356DAB465C0DFBD5FB1132C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,7 @@ public class GTaskCode extends DomainBase {
     private String header;
     private String riskAssesmentRequired;
     private String alwScheduleStatImpactApq;
-    private String appliesToCm;
+    private String appliesToCM;
     
     public GTaskCode() {
     }
@@ -199,11 +199,11 @@ public class GTaskCode extends DomainBase {
         this.alwScheduleStatImpactApq = alwScheduleStatImpactApq;
     }
 
-    public String getAppliesToCm() {
-        return appliesToCm;
+    public String getAppliesToCM() {
+        return appliesToCM;
     }
 
-    public void setAppliesToCm(String appliesToCm) {
-        this.appliesToCm = appliesToCm;
+    public void setAppliesToCM(String appliesToCM) {
+        this.appliesToCM = appliesToCM;
     }
 }

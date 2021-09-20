@@ -1,4 +1,4 @@
-// LINT_TAG 17F1B9B0A6DA43A98983361734D131B2110EBB718D3274F31938C989789F7D9D
+// LINT_TAG D59F2A69EF15F4A7BD7D8C38D8EA0D5FFF5B2FB09977E941D76226F86018B5F5
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -34,7 +34,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import static java.util.Objects.isNull;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -158,7 +157,7 @@ public class GTaskPlanTemplateService {
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
-        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(req.getTemplateName(), req.getTemplateDesc(), req.getAppliesToDM(), req.getAppliesToAPQ(), rstat, buList, req.getAppliesToCm());
+        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(req.getTemplateName(), req.getTemplateDesc(), req.getAppliesToDM(), req.getAppliesToAPQ(), rstat, buList, req.getAppliesToCM());
         response.setGtaskPlanTemplateUpper(result);
         return response;
     }
