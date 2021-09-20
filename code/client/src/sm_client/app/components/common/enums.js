@@ -1,4 +1,4 @@
-// LINT_TAG C68E19F5099ABB0B36C61D7E7861A37FA9622305979E642604705C9762A3D314
+// LINT_TAG BC9DB8262852B4E97B40DD4CA806867F96ED76B462A877B9F38C1FA213E148D
 'use strict';
 
 class Enums {
@@ -1875,6 +1875,10 @@ class Enums {
         // Events Audit List grid
         this.EVENTS_AUDIT_LIST_GRID_CONTAINER = "eventsAuditListGridContainer";
         this.EVENTS_AUDIT_LIST_GENERIC_NAME = "eventsAuditListGenericName";
+
+        // Event Part Number Relation List grid
+        this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
+        this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
     }
 }
 
