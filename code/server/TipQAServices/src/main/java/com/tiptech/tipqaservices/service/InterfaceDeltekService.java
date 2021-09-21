@@ -1,4 +1,4 @@
-// LINT_TAG AA6072A2FCAAB99524182637B073B1D236905210B51E1BDECFFAEC049022E608
+// LINT_TAG A40724DB5739C5E3FB890DCA52B0DA38790C66E5A6AC6839EE4FB348AE8F7ECF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,5 +20,4 @@ import org.springframework.stereotype.Service;
 public class InterfaceDeltekService extends InterfaceERPService {
 
     final static Logger logger = LogManager.getLogger(InterfaceDeltekService.class);
-    
 }

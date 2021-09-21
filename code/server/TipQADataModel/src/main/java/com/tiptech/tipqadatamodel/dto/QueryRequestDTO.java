@@ -1,4 +1,4 @@
-// LINT_TAG 66E1A1374694AD9A6392CF4F1AF79B4F0F7972E44F10575804EC061213D0ED80
+// LINT_TAG DCDA9BC6E1C38D296B2D2F067A980CE67EDDA16C7A29237507758A2C1CA31BFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import java.util.List;
 import org.apache.commons.lang.StringUtils;
+
+import java.util.List;
 
 /**
  *
@@ -42,6 +43,7 @@ public class QueryRequestDTO extends RequestDTO {
     private String showGroupOp;
     private Boolean scheduledAssetsOnly;
     private Boolean showTaskPlanningDetail;
+    private Boolean showDetail;
 
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -266,6 +268,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setShowTaskPlanningDetail(Boolean showTaskPlanningDetail) {
         this.showTaskPlanningDetail = showTaskPlanningDetail;
+    }
+
+    public Boolean getShowDetail() {
+        return showDetail;
+    }
+
+    public void setShowDetail(Boolean showDetail) {
+        this.showDetail = showDetail;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG 4436A83852893A5BED77EAF44D0704814DA6447EEB612D212D7F2BF8041B571C
+// LINT_TAG 4B7F8D4B11C0B23FDF21906F8D20CFAC598352CDF7D6A87767505B6526428DEC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -129,7 +129,7 @@ public class CharManagementService {
         newDrawing.setgCharManagementPk(request.getCharManagementPk());
         newDrawing.setBusinessUnit(request.getBusinessUnit());
         newDrawing.setWhoModified(userInfo.getLoginId());
-        newDrawing.setDateModified(dateUtils.getCurrentDBDate());
+        newDrawing.setDateModified(dateUtils.getCurrentUTCDate());
         byte[] bytes = file.getBytes();
         Blob blob = null;
         if (bytes != null) {
@@ -168,7 +168,7 @@ public class CharManagementService {
     }
 
     private void prepareAndSaveRecord (GCharManagement record, boolean newRecord, List<GCharMngmntBubbleResultDTO> bubblesList) throws Exception {
-        Date curDate = dateUtils.getCurrentDBDate();
+        Date curDate = dateUtils.getCurrentUTCDate();
         record.setRevision(newRecord ? 1L : record.getRevision() + 1L);
         record.setWhoModified(userInfo.getLoginId());
         record.setDateModified(curDate);
@@ -192,7 +192,7 @@ public class CharManagementService {
     public CharManagementCompleteResponseDTO completeCharManagement(CharManagementSaveRequestDTO request) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         CharManagementCompleteResponseDTO response;
-        Date curDate = dateUtils.getCurrentDBDate();
+        Date curDate = dateUtils.getCurrentUTCDate();
         GCharManagement record = request.getCharManagement();
         List<GCharMngmntBubbleResultDTO> bubblesList = request.getBubbles();
 
@@ -204,7 +204,7 @@ public class CharManagementService {
         if (isNullorEmpty(response.getMessage())) {
             record.setRevision(record.getRevision() + 1L);
             record.setWhoModified(userInfo.getLoginId());
-            record.setDateModified(dateUtils.getCurrentDBDate());
+            record.setDateModified(dateUtils.getCurrentUTCDate());
             record.setIsComplete("T");
             charManagementDAO.saveOrUpdateCharManagement(session, record, false, null);
         }
@@ -349,7 +349,7 @@ public class CharManagementService {
         if(isNull(criteria.getToleranceType())) {
             criteria.setToleranceType("D");
         }
-        criteria.setCritDate(dateUtils.getCurrentDBDate());
+        criteria.setCritDate(dateUtils.getCurrentUTCDate());
         criteria.setWhoModified(userInfo.getLoginId());
         if (!isNull(ipCriteria)) {
             BeanUtils.copyProperties(criteria, ipCriteria);

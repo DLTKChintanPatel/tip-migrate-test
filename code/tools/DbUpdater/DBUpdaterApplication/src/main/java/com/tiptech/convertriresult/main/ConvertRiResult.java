@@ -191,6 +191,8 @@ public class ConvertRiResult {
         prop.setProperty("hibernate.connection.username", connectionSettings.getUserName());
         prop.setProperty("hibernate.connection.password", connectionSettings.getPassword());
 
+        System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
+
         SessionFactory sessionFactoryHost = new Configuration()
                 .addResource("hibernate.cfg.xml")
                 .addProperties(prop)

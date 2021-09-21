@@ -700,7 +700,7 @@ public class ShopFloorService {
             woBatchRecords.add(woBatchDto);
         }
         response.setWorkOrderBatchs(woBatchRecords);
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         //Get custom elements
         for(SFEWorkOrderDTO row : newResponse) {
             //If WO routing is at revision 1 then stepSn will be minimum
@@ -1273,7 +1273,7 @@ public class ShopFloorService {
                 specificInstructionToSave.setSpecInstMtsn(memoService.saveMemoHtml("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), 0L, false));
             }
 
-            specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
+            specificInstructionToSave.setDateModified(dateUtils.getCurrentUTCDate());
             specificInstructionToSave.setWhoModified(userInfo.getLoginId());
             if(!isNull(existingManufacturingPlanDto)){
                 specificInstructionToSave.setPlanRevision(existingManufacturingPlanDto.getPlanRevision());  
@@ -1300,7 +1300,7 @@ public class ShopFloorService {
                 GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(specificInstructionToSave.getWorkOrder(), specificInstructionToSave.getOperationCode(), 
                         specificInstructionToSave.getStepOrder().toString(), specificInstructionToSave.getStepOrderSub().toString(), specificInstructionToSave.getBusinessUnit(), "");
                 if (!isNull(operationStep)) {
-                    operationStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    operationStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                     operationStep.setWhoModifiedStep(userInfo.getLoginId());
                     workOrderDAO.saveGWorkOrderOperationSteps(operationStep, false);
                 }
@@ -1310,7 +1310,7 @@ public class ShopFloorService {
                 GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits, null);
                 gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
                 gManufacturingPlan.setWhoModified(userInfo.getLoginId());
-                gManufacturingPlan.setDateModified(dateUtils.getCurrentDBDate());
+                gManufacturingPlan.setDateModified(dateUtils.getCurrentUTCDate());
                 manufacturingPlanDAO.saveOrUpdateManufacturingPlan(gManufacturingPlan, null);
             }
             SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(), 
@@ -1568,7 +1568,7 @@ public class ShopFloorService {
         SnSpecInstReviewHist snSpecInstReviewHist = new SnSpecInstReviewHist();
         snSpecInstReviewHist.setAcknowledgedBy(req.getOperator());
         snSpecInstReviewHist.setBusinessUnit(req.getBusinessUnit());
-        snSpecInstReviewHist.setDateAcknowledged(dateUtils.getCurrentDBDate());
+        snSpecInstReviewHist.setDateAcknowledged(dateUtils.getCurrentUTCDate());
         snSpecInstReviewHist.setOperationCode(req.getOperationCode());
         snSpecInstReviewHist.setStepOrder(req.getStepOrder());
         snSpecInstReviewHist.setStepOrderSub(req.getSubStepOrder());
@@ -1744,7 +1744,7 @@ public class ShopFloorService {
         }
 
         if(req.getEndDate() == null) {
-            req.setEndDate(dateUtils.getCurrentDBDate());
+            req.setEndDate(dateUtils.getCurrentUTCDate());
         }
 
         List<SfeClockApiDTO> sfeClockList = sfeClockDAO.getSfeClockApiData(req);
@@ -1850,7 +1850,7 @@ public class ShopFloorService {
                 newSfeClock.setSfeClockPk(0);
                 newSfeClock.setClockSn(0);
                 newSfeClock.setTransactType("O");
-                newSfeClock.setClockInOutTime(dateUtils.getCurrentDBDate());
+                newSfeClock.setClockInOutTime(dateUtils.getCurrentUTCDate());
                 sfeClockDAO.saveSfeClockRecord(newSfeClock);
             }
             tx.commit();
@@ -2169,7 +2169,7 @@ public class ShopFloorService {
                 if(!"C".equals(assignStep.getOperationStatus())) {
                     assignStep.setOperationStatus("C");
                     assignStep.setWhoModifiedStep(userInfo.getLoginId());
-                    assignStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    assignStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                     if(assignStep.getQtyMfg() == null) {
                         assignStep.setQtyMfg(BigDecimal.ZERO);
                     }
@@ -2180,7 +2180,7 @@ public class ShopFloorService {
                 if(!"S".equals(assignStep.getOperationStatus())) {
                     assignStep.setOperationStatus("S");
                     assignStep.setWhoModifiedStep(userInfo.getLoginId());
-                    assignStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    assignStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                     if(assignStep.getQtyMfg() == null) {
                         assignStep.setQtyMfg(BigDecimal.ZERO);
                     }
@@ -2188,7 +2188,7 @@ public class ShopFloorService {
                     workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
                 } else if(assignStep.getQtyMfg() == null || assignStep.getQtyMfg().compareTo(BigDecimal.valueOf(tmpList.size())) != 0) {
                     assignStep.setWhoModifiedStep(userInfo.getLoginId());
-                    assignStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    assignStep.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                     if(assignStep.getQtyMfg() == null) {
                         assignStep.setQtyMfg(BigDecimal.ZERO);
                     }
@@ -2485,7 +2485,7 @@ public class ShopFloorService {
                         GSerialAssign snasn = gSerialAssignDAO.getGSerialAssignRecord(session, dto.getSerialNum(), dto.getPartNumber(), dto.getBusinessUnit());
                         snasn.setCustSerialNumber(newsn.get(i));
                         snasn.setRevision((snasn.getRevision() + 1));
-                        Date now = utilDAO.getDBCurrentDate(session);
+                        Date now = utilDAO.getCurrentUTCDate();
                         snasn.setDateModified(now);
                         snasn.setWhoModified(userInfo.getLoginId());
                         gSerialAssignDAO.updateGSerialAssign(session, snasn);
@@ -3269,12 +3269,12 @@ public class ShopFloorService {
                     SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurrWithBatch(snTransCurrRecord, null, sfeParams);
                     //Update SnCustomData
                     if (transactionRecord.getSnTransHistSn() != null) {
-                        customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), serialNumber, batchNumber);
+                        customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), serialNumber, batchNumber);
                         updateToolUsageForAssetNumber(request);
                     }
                 }
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             if (request.getBatchNumber() != null) {
                 //Partial completion, update batch status
                 batchRecord.setStatus("C");
@@ -3336,7 +3336,7 @@ public class ShopFloorService {
         } else {
             SnTransHist snTransHistRecord = new SnTransHist();
             Long snTransHistSn = null;
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             long minStepSn = 0;
             GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps(request.getCurrentWoOperationStep().getStepSn(), request.getCurrentWoOperationStep().getBusinessUnit());
             if (operationSteps != null) {
@@ -3357,7 +3357,7 @@ public class ShopFloorService {
                 snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams);
                 //Update SnCustomData
                 if (snTransHistSn != null) {
-                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), null, request.getBatchNumber());
+                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), null, request.getBatchNumber());
                     updateToolUsageForAssetNumber(request);
                     SfeBatchRecords batchRecord = shopFloorDAO.getBatchRecordByBatchNumberAndSnsn(request.getBatchNumber(),
                             minStepSn,
@@ -3381,7 +3381,7 @@ public class ShopFloorService {
                             snTransHistSn = saveSnTransHistRecordForWo(snTransHistRecord, request, "", sfeParams);
                             //Update SnCustomData
                             if (snTransHistSn != null) {
-                                customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), null, batchRecord.getBatchNumber());
+                                customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), null, batchRecord.getBatchNumber());
                                 updateToolUsageForAssetNumber(request);
                                 //Update Batch record
                                 batchRecord.setStatus("C");
@@ -3637,7 +3637,7 @@ public class ShopFloorService {
         else{
             snTransHistRecord.setDateCodeQuantity(1L);
         }
-        snTransHistRecord.setDateModified(dateUtils.getCurrentDBDate());
+        snTransHistRecord.setDateModified(dateUtils.getCurrentUTCDate());
         snTransHistRecord.setDateUidConfirmed(null);
         snTransHistRecord.setDefectnum("0");
         snTransHistRecord.setDefectPopupSn(0);
@@ -3671,7 +3671,7 @@ public class ShopFloorService {
         snTransHistRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
         snTransHistRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
         snTransHistRecord.setOpcodeRevision(request.getCurrentWoOperationStep().getOpcodeRevision());
-        snTransHistRecord.setOpdatetime(dateUtils.getCurrentDBDate());
+        snTransHistRecord.setOpdatetime(dateUtils.getCurrentUTCDate());
         snTransHistRecord.setOperation(request.getCurrentWoOperationStep().getOperationCode());
         snTransHistRecord.setOperator(userInfo.getLoginId());
         snTransHistRecord.setOperresp(null);
@@ -3789,8 +3789,8 @@ public class ShopFloorService {
         ghostTransRecord.setModuleCode("WO");
         ghostTransRecord.setQaOrderNumber(request.getWorkOrderOperationStep().getWorkOrder());
         ghostTransRecord.setQtyAccepted(BigDecimal.ZERO);
-        ghostTransRecord.setDateCompleted(dateUtils.getCurrentDBDate());
-        ghostTransRecord.setDateModified(dateUtils.getCurrentDBDate());
+        ghostTransRecord.setDateCompleted(dateUtils.getCurrentUTCDate());
+        ghostTransRecord.setDateModified(dateUtils.getCurrentUTCDate());
         ghostTransRecord.setInspBy(userInfo.getLoginId());
         ghostTransRecord.setBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
         ghostTransRecord.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
@@ -3862,7 +3862,7 @@ public class ShopFloorService {
         }
 
         req.setModule("SN");
-        req.setDateUsed(dateUtils.getCurrentDBDate());
+        req.setDateUsed(dateUtils.getCurrentUTCDate());
         GtMaster toolRecord = toolUsageService.update(ToolUpdateType.Tool, req);
         return toolRecord;
     }
@@ -3919,7 +3919,7 @@ public class ShopFloorService {
             routeCodeDAO.saveOrUpdateRouteCode(gRouteCodeOld, false);
             gRouteCodeNew.setRStatus("A");
             gRouteCodeNew.setWhoModified(userInfo.getLoginId());
-            gRouteCodeNew.setDateModified(dateUtils.getCurrentDBDate());
+            gRouteCodeNew.setDateModified(dateUtils.getCurrentUTCDate());
             gRouteCodeNew.setRouteRev(gRouteCodeOld.getRouteRev() + 1);
             gRouteCodeNew.setGRouteCodePk(0);
             routeCodeDAO.saveOrUpdateRouteCode(gRouteCodeNew, true);
@@ -3983,7 +3983,7 @@ public class ShopFloorService {
             gWorkOrderOperationStepsNew.setRouteRev(gWorkOrderOperationStepsOld.getRouteRev() +1);
             gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
             gWorkOrderOperationStepsNew.setWhoModifiedStep(userInfo.getLoginId());
-            gWorkOrderOperationStepsNew.setDateModifiedStep(dateUtils.getCurrentDBDate());
+            gWorkOrderOperationStepsNew.setDateModifiedStep(dateUtils.getCurrentUTCDate());
             workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWorkOrderOperationStepsNew, true);
         }
         List<String> businessUnits = new ArrayList<>();
@@ -4600,7 +4600,7 @@ public class ShopFloorService {
             cloneSpecificInstruction.setSpecInstSn(zNextIdSpecInstSn.getNextId());
             cloneSpecificInstruction.setSpecInstRev(1L);
             cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
-            cloneSpecificInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            cloneSpecificInstruction.setDateModified(dateUtils.getCurrentUTCDate());
             cloneSpecificInstruction.setAlternate(routeCode.getAlternate());
             cloneSpecificInstruction.setMrpRouteRev(routeCode.getMrpRouteRev());
             saveObjectList.add(cloneSpecificInstruction);
@@ -4633,7 +4633,7 @@ public class ShopFloorService {
             cloneSpecificInstruction.setSpecInstSn(zNextIdSpecInstSn.getNextId());
             cloneSpecificInstruction.setSpecInstRev(1L);
             cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
-            cloneSpecificInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            cloneSpecificInstruction.setDateModified(dateUtils.getCurrentUTCDate());
             cloneSpecificInstruction.setPartNumber(workOrder.getPartNumber());
             cloneSpecificInstruction.setPartRevision(workOrder.getPartRevision());
             // TODO: Update SnTransHist WR-REDLINE-JMW-0018.11 WR-REDLINE-JMW-0018.12
@@ -4702,7 +4702,7 @@ public class ShopFloorService {
             workOrder.setTemplateRouteRevUsed(request.getNewRouteCodeRev());
             workOrder.setRouteRev(workOrder.getRouteRev() +1);
             workOrder.setWhoModifiedRouting(userInfo.getLoginId());
-            workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+            workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
             saveObjectList.add(workOrder);
             
             List<WoOpStepResultDTO> woStepList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrder(), request.getBusinessUnit(), buList, workOrder.getRouteRev());
@@ -4712,7 +4712,7 @@ public class ShopFloorService {
                     GWorkOrderOperationSteps operationStepDb = new GWorkOrderOperationSteps();
                     BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "routeRev");
                     operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
-                    operationStepDb.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    operationStepDb.setDateModifiedStep(dateUtils.getCurrentUTCDate());
 
                     // Not Nullable fields
                     ZNextId zNextIdStepSN = workOrderOperationStepsDAO.getNext("G_WORK_ORDER_OPERATION_STEPS", operationStepDb.getBusinessUnit(), "STEP_SN");
@@ -4744,7 +4744,7 @@ public class ShopFloorService {
                         operationStepDb.setOperationStatus("W"); // Not nullable field
                     }
                     operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
-                    operationStepDb.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    operationStepDb.setDateModifiedStep(dateUtils.getCurrentUTCDate());
                     operationStepDb.setRouteRev(workOrder.getRouteRev());
                     saveObjectList.add(operationStepDb);
                     
@@ -4955,7 +4955,7 @@ public class ShopFloorService {
         }
 
         response.setTimeLapseEventsData(eventList);
-        response.setCurrentDate(utilDAO.getDBCurrentDate());
+        response.setCurrentDate(utilDAO.getCurrentUTCDate());
         response.setNonCompletableTimeLapseOpStepKeys(nonCompletableTimeLapseOpStepKeys);
         return response;
     }
@@ -5044,7 +5044,7 @@ public class ShopFloorService {
     
     public BaseDTO outboundRecordCreationNonTcm(OutboundRecordCreationNonTcmReqDTO request) throws SQLException, Exception {
         BaseDTO response = new BaseDTO();
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         List<OutboundRecordCreationNonTcmDTO> transactionMaterialList = request.getTransactionMaterialList();
         if(transactionMaterialList != null && !transactionMaterialList.isEmpty()) {
             for(OutboundRecordCreationNonTcmDTO material : transactionMaterialList) {
@@ -5407,7 +5407,7 @@ public class ShopFloorService {
                         newBatchRecord.setQuantity(new Long(1));
                         newBatchRecord.setSnsn(req.getSnsn());
                         newBatchRecord.setWhoModified(userInfo.getLoginId());
-                        newBatchRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        newBatchRecord.setDateModified(dateUtils.getCurrentUTCDate());
                         newBatchRecord.setRevision(1);
                         SfeBatchRecordsDTO dto = new SfeBatchRecordsDTO();
                         List<SfeBatchToSerialNums> serialNums = new ArrayList();
@@ -5418,7 +5418,7 @@ public class ShopFloorService {
                                 batchSerialNumRel.setSfeBatchRecordsPk(newBatchRecord.getSfeBatchRecordsPk());
                                 batchSerialNumRel.setgSerialAssignPk(gSerialAssignList.get(0).getGSerialAssignPk());
                                 batchSerialNumRel.setWhoModified(userInfo.getLoginId());
-                                batchSerialNumRel.setDateModified(dateUtils.getCurrentDBDate());
+                                batchSerialNumRel.setDateModified(dateUtils.getCurrentUTCDate());
                                 batchSerialNumRel.setrStatus("A");
                                 serialNums.add(batchSerialNumRel);
                                 dto.setSerialNumbersAssociatedToBatch(serialNums);
@@ -5429,7 +5429,7 @@ public class ShopFloorService {
                             if (groupRecord != null) {
                                 groupRecord.setBatchNumber(newBatchRecord.getBatchNumber());
                                 groupRecord.setRevision(groupRecord.getRevision() + 1);
-                                groupRecord.setDateModified(dateUtils.getCurrentDBDate());
+                                groupRecord.setDateModified(dateUtils.getCurrentUTCDate());
                                 groupRecord.setWhoModified(userInfo.getLoginId());
                                 groupRecord.setGroupQuantity(newBatchRecord.getQuantity());
                                 SfeBatchRecordsDTO batchRecordDto = new SfeBatchRecordsDTO();
@@ -5586,7 +5586,7 @@ public class ShopFloorService {
                 return  response;
             }
         }
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         boolean hasOverDueCal = gtMaster.getCalDueDate() != null && !currentDate.before(gtMaster.getCalDueDate());
         if (hasOverDueCal) {
             response.setMessage("ASSET_NUMBER_IS_DUE_FOR_CAL_AND_OR_PM_CANNOT_BE_USED");
@@ -5671,7 +5671,7 @@ public class ShopFloorService {
         if(associatedAllocations != null && associatedAllocations.size() > 0) {
             for(ImMaterialAllocation material : associatedAllocations) {
                 material.setIsCured("T");
-                material.setDateCured(dateUtils.getCurrentDBDate());
+                material.setDateCured(dateUtils.getCurrentUTCDate());
                 material.setCureLoginId(userInfo.getLoginId());
                 allocationsToUpdate.add(material);
             }
@@ -5811,7 +5811,7 @@ public class ShopFloorService {
         List<SfeWorkOrderGroups> newWorkOrderGroupList = new ArrayList<>();
         if (!isNull(request.getGroupCreateInfoList()) && !request.getGroupCreateInfoList().isEmpty()) {
             String groupNumber = "";
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             if(request.getGroupNumber() != null) {
                 groupNumber = request.getGroupNumber();
             } else {
@@ -5952,7 +5952,7 @@ public class ShopFloorService {
             for (SfeSetWorkingQuantityBatchCreateInfoDTO batchCreateInfo : request.getBatchCreateInfoList()) {
                 long snsn = batchCreateInfo.getMinStepSn();
                 long quantity = batchCreateInfo.getRemainingQuantity();
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
 
                 SfeWorkOrderGroups workOrderGroup = workOrderGroupList.stream().filter(record ->
                         record.getSnsn() == snsn).findFirst().orElse(null);
@@ -5984,7 +5984,7 @@ public class ShopFloorService {
                     newTimeLapseBatchRel.setSnsn(batchCreateInfo.getMinStepSn());
                     newTimeLapseBatchRel.setrStatus("A");
                     newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
-                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentDBDate());
+                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentUTCDate());
                     timeLapseRelationsToSave.add(newTimeLapseBatchRel);
                 }
 
@@ -6108,7 +6108,7 @@ public class ShopFloorService {
                 group.setGroupNoteMtsn(groupNoteMtsn);
                 group.setRevision(group.getRevision() + 1);
                 group.setWhoModified(userInfo.getLoginId());
-                group.setDateModified(dateUtils.getCurrentDBDate());
+                group.setDateModified(dateUtils.getCurrentUTCDate());
             }
             shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(request.getGroupList(), false);
         }
@@ -6249,7 +6249,7 @@ public class ShopFloorService {
             //Clear batch info from group records for the step
             List<SfeWorkOrderGroups> workOrderGroupsForTheStep = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(minStepSn, businessUnit);
             if(workOrderGroupsForTheStep != null && workOrderGroupsForTheStep.size() > 0) {
-                Date now = dateUtils.getCurrentDBDate();
+                Date now = dateUtils.getCurrentUTCDate();
                 for(SfeWorkOrderGroups groupRec : workOrderGroupsForTheStep) {
                     groupRec.setBatchNumber(null);
                     groupRec.setWhoModified(userInfo.getLoginId());
@@ -6292,7 +6292,7 @@ public class ShopFloorService {
                 newTimeLapseBatchRel.setSnsn(timeLapseElemInfo.getSnsn());
                 newTimeLapseBatchRel.setrStatus("A");
                 newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
-                newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentDBDate());
+                newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentUTCDate());
                 if(dateTimeRowBatchInfo != null && dateTimeRowBatchInfo.getBatchRecods() != null && dateTimeRowBatchInfo.getBatchRecods().size() > 0) {
                     newTimeLapseBatchRel.setOpCollectionBatchNumber(dateTimeRowBatchInfo.getBatchRecods().get(0).getBatchReocord().getBatchNumber());
                 } else {
@@ -6446,7 +6446,7 @@ public class ShopFloorService {
      * or remove @parentWorkOrder as parent and cancel change event.
      */
     private void setOrUnsetChangeEventParentWorkOrder(String parentWorkOrder, List<GWorkOrders> childWorkOrderList, String businessUnit) {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         List<GWorkOrdersAudit> workOrdersAuditList = new ArrayList<>();
         GWorkOrders parentWorkOrderObj = workOrderDAO.getGWorkOrder(parentWorkOrder, businessUnit);
         for (GWorkOrders workOrder : childWorkOrderList) {
@@ -6585,7 +6585,7 @@ public class ShopFloorService {
         BaseDTO resp = new BaseDTO();
         DataSegmentSupOverride dataSegmentSupOverride = new DataSegmentSupOverride();
         BeanUtils.copyProperties(request, dataSegmentSupOverride);
-        dataSegmentSupOverride.setDateApproved(dateUtils.getCurrentDBDate());
+        dataSegmentSupOverride.setDateApproved(dateUtils.getCurrentUTCDate());
         if(!isNullorEmpty(request.getComments())) {
             long mtsn = memoService.saveMemo("G", request.getBusinessUnit(), request.getComments(), new Long(0));
             dataSegmentSupOverride.setOverrideMtsn(mtsn);

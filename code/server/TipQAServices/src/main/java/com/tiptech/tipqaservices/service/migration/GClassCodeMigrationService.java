@@ -1,4 +1,4 @@
-// LINT_TAG 3E05F11EFBF157A58043075C27229D19E0FA0BBE59159D4B15B8B7BADD0337EE
+// LINT_TAG EA24FE18B76EE75ED80BB108825FF6674391F34C7EE4236D8932FF9F6479C43C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
@@ -52,10 +52,10 @@ public class GClassCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gClassCode.getClassification());
                 }
                 for (String classCode : newClassCodes) {
-                    exportTracker.logExportFailure(recordType, classCode, null);
+                    exportTracker.logNotFound(recordType, classCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newClassCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newClassCodes, ex);
                 throw ex;
             }
         }
@@ -64,25 +64,29 @@ public class GClassCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getClassCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GClassCode> existingClassCode = getExistingClassCodeMap(resultantMigrationDTO.getClassCodeList(), businessUnitList);
-            for (GClassCode classCode : resultantMigrationDTO.getClassCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingClassCode.get(classCode.getClassification()) != null, importTracker);
-                RecordAndStatus<GClassCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getClassCodeMap(), classCode.getClassification(), classCode);
-                if (!isNull(operationType)) {
-                    try {
-                        importClassCode(classCode, currentDate, operationType, existingClassCode);
-                        importTracker.logSaveSuccessful(recordType, classCode.getClassification(), operationType);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GClassCode> existingClassCode = getExistingClassCodeMap(resultantMigrationDTO.getClassCodeList(), businessUnitList);
+                for (GClassCode classCode : resultantMigrationDTO.getClassCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingClassCode.get(classCode.getClassification()) != null, importTracker);
+                    RecordAndStatus<GClassCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getClassCodeMap(), classCode.getClassification(), classCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            importClassCode(classCode, currentDate, operationType, existingClassCode);
+                            importTracker.logSaveSuccessful(recordType, classCode.getClassification(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, classCode.getClassification(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, classCode.getClassification());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, classCode.getClassification(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, classCode.getClassification());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

@@ -1,10 +1,10 @@
-// LINT_TAG 14C49C7EDFBB81C228D0FF0A6EBCAE3E7D581F674F88218B8C9CC8DE7D805331
+// LINT_TAG 90360048D1B45B83DBC2D671D0A0C6F6A2A7E1FDD3DD4573B0F1F888ECE16FC8
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.sql.Blob;
 import java.util.Date;
@@ -13,8 +13,8 @@ public class GCharManagementDrawing extends DomainBase {
     private long gCharManagementDrawingPk;
     private long gCharManagementPk;
     private String businessUnit;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String fileName;

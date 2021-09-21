@@ -1,4 +1,4 @@
-// LINT_TAG B9FE89EBF3F45617F92725DC429B398815F949DC7BA5DCDBBCF299AEB7FF4F5C
+// LINT_TAG 639B5B241B69FAC8B74E87F803BEBB515C4A23B54E6072412AE737CB4515AC27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class SpcSetupDTO {
@@ -22,8 +23,8 @@ public class SpcSetupDTO {
     private String machValidate;
     private Long maxMinFactor;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date revisionDate;
     private Long defaultSubgroups;
     private String recordIpMeasure;

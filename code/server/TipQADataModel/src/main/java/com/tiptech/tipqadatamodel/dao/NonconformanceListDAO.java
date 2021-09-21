@@ -1,4 +1,4 @@
-// LINT_TAG 9C3DB421122DD5B1A8B45CA712AD64265F6D932BBE1E466D6B288DA4964E2ED8
+// LINT_TAG BCDCDE91A8109895E17A19861D9E3E2F8B030D777DAED3AD3C031FAF9D6BAD12
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -429,7 +429,7 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
             if(isShowLimitedRecord) {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 Date filteredDate = DateUtils.addOrSubtractMonths(currentDate, -12);
                 query.setParameter("ncDateCreat", filteredDate);
             }
@@ -626,7 +626,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
-            sql.append("        AND (G_VENDOR.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
+            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (:buList)) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );

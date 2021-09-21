@@ -1,4 +1,4 @@
-// LINT_TAG EE39FB1A6A8EF87B4DC27E644A61504A56A977B42FEAD3E28269F09F0BED72CA
+// LINT_TAG 88F4F92931F031A0D2A9D49D393D3273947120D3BCBE0ABE3090DFA68FC5CB6F
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -88,10 +88,10 @@ public class TmCourseTemplatesMigrationService extends BaseMigrationService {
                 exportChildEntityRecords(resultantMigrationDTO, exportTracker, courseTemplateObjList, businessUnitList);
 
                 for (String courseTemplate : newCourseTemplates) {
-                    exportTracker.logExportFailure(recordType, courseTemplate, null);
+                    exportTracker.logNotFound(recordType, courseTemplate);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newCourseTemplates), ex);
+                exportTracker.logExportFailureInBatch(recordType, newCourseTemplates, ex);
                 throw ex;
             }
         }
@@ -114,28 +114,32 @@ public class TmCourseTemplatesMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getTmCourseTemplatesList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, TmCourseTemplates> existingCourseTemplate = getExistingCourseTemplateMap(resultantMigrationDTO.getTmCourseTemplatesList(), businessUnitList);
-            Map<String, TmPersonnel> personnelMap = getPersonnelMap(resultantMigrationDTO.getTmCourseTemplatesList(), businessUnitList);
-            importChildEntityRecords(importTracker, resultantMigrationDTO);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, TmCourseTemplates> existingCourseTemplate = getExistingCourseTemplateMap(resultantMigrationDTO.getTmCourseTemplatesList(), businessUnitList);
+                Map<String, TmPersonnel> personnelMap = getPersonnelMap(resultantMigrationDTO.getTmCourseTemplatesList(), businessUnitList);
+                importChildEntityRecords(importTracker, resultantMigrationDTO);
 
-            for (TmCourseTemplates courseTemplate : resultantMigrationDTO.getTmCourseTemplatesList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCourseTemplate.get(courseTemplate.getCourseId()) != null, importTracker);
-                RecordAndStatus<TmCourseTemplates> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCourseTemplatesMap(), courseTemplate.getCourseId(), courseTemplate);
-                if (!isNull(operationType)) {
-                    try {
-                        importTmCourseTemplate(courseTemplate, currentDate, operationType, importTracker, existingCourseTemplate, personnelMap);
-                        importTracker.logSaveSuccessful(recordType, courseTemplate.getCourseId(), operationType);
+                for (TmCourseTemplates courseTemplate : resultantMigrationDTO.getTmCourseTemplatesList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCourseTemplate.get(courseTemplate.getCourseId()) != null, importTracker);
+                    RecordAndStatus<TmCourseTemplates> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCourseTemplatesMap(), courseTemplate.getCourseId(), courseTemplate);
+                    if (!isNull(operationType)) {
+                        try {
+                            importTmCourseTemplate(courseTemplate, currentDate, operationType, importTracker, existingCourseTemplate, personnelMap);
+                            importTracker.logSaveSuccessful(recordType, courseTemplate.getCourseId(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, courseTemplate.getCourseId(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, courseTemplate.getCourseId());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, courseTemplate.getCourseId(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, courseTemplate.getCourseId());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -147,7 +151,7 @@ public class TmCourseTemplatesMigrationService extends BaseMigrationService {
             tmTrainingMethodMigrationService.importBatch(importTracker, resultantMigrationDTO);
             gInspSkillLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 

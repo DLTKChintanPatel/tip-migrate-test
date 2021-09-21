@@ -1,4 +1,4 @@
-// LINT_TAG D039A3C8392B74BD06C23A0B1091B4B1F10ABC2CE56B9EF7193A33F9CB065928
+// LINT_TAG 6896376475CECC5843CF9526EB0EF64647B555390E5200C6C28814F940D492E7
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -8,6 +8,7 @@ import java.util.Date;
 public class ComplaintFindFormRequestDTO extends BaseRequestDTO{
     private String chnumber;
     private String chSummary;
+    private String chType;
     private String customerNumber;
     private Date chDateCreatFrom;
     private Date chDateCreatTo;
@@ -24,6 +25,14 @@ public class ComplaintFindFormRequestDTO extends BaseRequestDTO{
 
     public void setChSummary(String chSummary) {
         this.chSummary = chSummary;
+    }
+
+    public String getChType() {
+        return chType;
+    }
+
+    public void setChType(String chType) {
+        this.chType = chType;
     }
 
     public void setCustomerNumber(String customerNumber) {

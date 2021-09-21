@@ -267,7 +267,7 @@ public class BusinessUnitDAO extends BaseDAO {
         AcIds acIds = (AcIds) cr.uniqueResult();
         if (success) {
             acIds.setFailedLogins(0L);
-            acIds.setLastLoggedInDate(dateUtils.getCurrentDBDate());
+            acIds.setLastLoggedInDate(dateUtils.getCurrentUTCDate());
         } else {
             acIds.setFailedLogins(acIds.getFailedLogins() + 1);
         }
@@ -535,10 +535,11 @@ public class BusinessUnitDAO extends BaseDAO {
                 acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
                 acIdsBum.setRskAccess(acIdsBumExt.getRskAccess());
                 acIdsBum.setFmeAccess(acIdsBumExt.getFmeAccess());
+                acIdsBum.setCmAccess(acIdsBumExt.getCmAccess());
             }
         }
         this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
-        acIdsBum.setDateRevised(utilDAO.getDBCurrentDate(session));
+        acIdsBum.setDateRevised(utilDAO.getCurrentUTCDate());
         
         return acIdsBum;
     }
@@ -571,6 +572,7 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setApqAccess("T");
         acIdsBum.setRskAccess("T");
         acIdsBum.setFmeAccess("T");
+        acIdsBum.setCmAccess("T");
     }
      
     @Transactional

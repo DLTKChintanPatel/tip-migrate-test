@@ -1009,7 +1009,7 @@ public class RiCriteriaDAO extends BaseDAO{
         query.setParameter("risn", risn);
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list(); 
-        Date today =  dateUtils.getCurrentDBDate();
+        Date today =  dateUtils.getCurrentUTCDate();
         List<UserSkillLevelAccessInfo> response = new ArrayList<>();
         for(Object[] element : queryResult){
             UserSkillLevelAccessInfo record = new UserSkillLevelAccessInfo(element, today);

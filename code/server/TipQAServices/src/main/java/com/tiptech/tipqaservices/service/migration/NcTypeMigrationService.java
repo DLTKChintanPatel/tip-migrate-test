@@ -1,4 +1,4 @@
-// LINT_TAG 91FAEE5BEB665501399A4B83567F904AA2CE89DD812D24EB39BF4E409390C4EE
+// LINT_TAG 6FAC7A0F93EF02599ED0381C415E1FD43EAF4963B61915540462556E202A5019
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -47,6 +47,13 @@ import static java.util.Objects.isNull;
 public class NcTypeMigrationService extends BaseMigrationService {
     final String recordType = "NC Type";
     final String ImportExportKeyForList = "ncTypeList";
+    final String approvalGroupRelationLabel = "NC Type to ApprovalGroup Relation";
+    final String taskPlanTemplateRelationLabel = "NC Type to TaskPlanTemplate Relation";
+    final String reportTypeRelationLabel = "NC Type to ReportType Relation";
+    final String causeCodeRelationLabel = "NC Type to CauseCode Relation";
+    final String defectCodeRelationLabel = "NC Type to DefectCode Relation";
+    final String dispCodeRelationLabel = "NC Type to DispCode Relation";
+    final String caTypeRelationLabel = "NC Type to CaType Relation";
     final List<String> screensForUILayout = Arrays.asList(
             "ncIdentification",
             "ncDiscrepancy",
@@ -156,10 +163,10 @@ public class NcTypeMigrationService extends BaseMigrationService {
                     newNcTypes.remove(ncType.getTypeCode());
                 }
                 for (String type : newNcTypes) {
-                    exportTracker.logExportFailure(recordType, type, null);
+                    exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newNcTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newNcTypes, ex);
                 throw ex;
             }
         }
@@ -204,7 +211,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcApprovals>> getApprovalsRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                            List<String> ncTypes, List<String> businessUnitList) {
+                                                              List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcApprovals> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcApprovals.class);
         Set<String> approvalGroups = new HashSet<>();
@@ -234,7 +241,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                            List<String> ncTypes, List<String> businessUnitList) throws SQLException {
+                                                               List<String> ncTypes, List<String> businessUnitList) throws SQLException {
 
         List<NcTypeCaTypeRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeCaTypeRel.class);
         Set<String> caTypes = list.stream().map(NcTypeCaTypeRel::getCaType).collect(Collectors.toSet());
@@ -243,7 +250,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                               List<String> ncTypes, List<String> businessUnitList) {
+                                                                    List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcTypeRptTypeRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeRptTypeRel.class);
         Set<String> reportTypes = list.stream().map(NcTypeRptTypeRel::getNcRptType).collect(Collectors.toSet());
@@ -252,7 +259,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypeCcCdRel>> getCauseCodeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                    List<String> ncTypes, List<String> businessUnitList) {
+                                                                List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcTypeCcCdRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeCcCdRel.class);
         Set<String> causeCodes = list.stream().map(NcTypeCcCdRel::getCauseCode).collect(Collectors.toSet());
@@ -261,7 +268,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypDefCdRel>> getDefectCodeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                List<String> ncTypes, List<String> businessUnitList) {
+                                                                 List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcTypDefCdRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypDefCdRel.class);
         Set<String> defectCodes = list.stream().map(NcTypDefCdRel::getDefectCode).collect(Collectors.toSet());
@@ -270,7 +277,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcTypDisCdRel>> getDispCodeRelmap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                 List<String> ncTypes, List<String> businessUnitList) {
+                                                               List<String> ncTypes, List<String> businessUnitList) {
 
         List<NcTypDisCdRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypDisCdRel.class);
         Set<String> dispCodes = list.stream().map(NcTypDisCdRel::getDisCode).collect(Collectors.toSet());
@@ -281,21 +288,21 @@ public class NcTypeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getNcTypeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-
-            List<NcTypeMigrationDTO> ncTypeMigrationDTOList = resultantMigrationDTO.getNcTypeList();
-            List<String> types = ncTypeMigrationDTOList.stream().map(NcTypeMigrationDTO::getNcType).map(NcType::getTypeCode).collect(Collectors.toList());
-            Map<String, NcType> existingNcTypeMap = ListUtils.listToMap(ncTypeDAO.getNcTypeRelData(businessUnitList, types, "typeCode", NcType.class), NcType::getTypeCode);
-            Map<String, RecordIdentityInfo> maxRevMap = ncTypeDAO.getNcTypeHistIdentityInfo(types, businessUnitList);
-            importChildEntityRecords(importTracker, resultantMigrationDTO);
-
             try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+
+                List<NcTypeMigrationDTO> ncTypeMigrationDTOList = resultantMigrationDTO.getNcTypeList();
+                List<String> types = ncTypeMigrationDTOList.stream().map(NcTypeMigrationDTO::getNcType).map(NcType::getTypeCode).collect(Collectors.toList());
+                Map<String, NcType> existingNcTypeMap = ListUtils.listToMap(ncTypeDAO.getNcTypeRelData(businessUnitList, types, "typeCode", NcType.class), NcType::getTypeCode);
+                Map<String, RecordIdentityInfo> maxRevMap = ncTypeDAO.getNcTypeHistIdentityInfo(types, businessUnitList);
+                importChildEntityRecords(importTracker, resultantMigrationDTO);
+
                 for (NcTypeMigrationDTO ncTypeMigrationDTO : ncTypeMigrationDTOList) {
                     importSingleType(importTracker, resultantMigrationDTO, ncTypeMigrationDTO, currentDate, existingNcTypeMap, maxRevMap);
                 }
             } catch (Exception ex) {
-                importTracker.getMigrationLoggerService().error("Error occurred while processing NC types", ex);
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -312,13 +319,13 @@ public class NcTypeMigrationService extends BaseMigrationService {
             caTypeMigrationService.importBatch(importTracker, resultantMigrationDTO);
             ncProcessReportMigrationService.importBatch(importTracker, resultantMigrationDTO);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 
     private void importSingleType(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, NcTypeMigrationDTO ncTypeMigrationDTO,
-                                  Date currentDate,  Map<String, NcType> existingNcTypeMap, Map<String, RecordIdentityInfo> maxRevMap) {
-
+                                  Date currentDate, Map<String, NcType> existingNcTypeMap, Map<String, RecordIdentityInfo> maxRevMap) {
+        importTracker.logProcessing(recordType, getKey(ncTypeMigrationDTO));
         RecordAndStatus<NcTypeMigrationDTO> recordAndStatus = getRecordAndStatus(
                 importTracker.getRecordMapForImport().getNcTypeMap(),
                 getKey(ncTypeMigrationDTO),
@@ -339,6 +346,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
                 importDefectCodeRels(importTracker, ncTypeMigrationDTO, currentDate);
                 importDispCodeRels(importTracker, ncTypeMigrationDTO, currentDate);
                 importCaTypeRels(importTracker, ncTypeMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getKey(ncTypeMigrationDTO));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         ncTypeMigrationDTO.getNcType().getTypeCode(),
@@ -358,7 +366,6 @@ public class NcTypeMigrationService extends BaseMigrationService {
             } catch (Exception ex) {
                 importTracker.logException(recordType, getKey(ncTypeMigrationDTO), ex);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                ex.printStackTrace();
             }
         } else {
             importTracker.logDuplicate(recordType, getKey(ncTypeMigrationDTO));
@@ -433,106 +440,164 @@ public class NcTypeMigrationService extends BaseMigrationService {
                 NotificationTemplateMigrationService.getKey(template, "NC"), template);
     }
 
+    private <T> void deleteNcTypeRelations(List<String> businessUnitList, String ncType, String typeField, Class<T> className, String label, ImportTracker tracker) {
+        try {
+            ncTypeDAO.deleteNcTypeRelations(businessUnitList, ncType, typeField, className);
+            tracker.logSaveSuccessful(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, true);
+        } catch (Exception ex) {
+            tracker.logException(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, ex);
+        }
+    }
+
     private void importApprovalGroupRels(ImportTracker importTracker, NcTypeMigrationDTO ncTypeMigrationDTO, Date currentDate) {
         NcType ncType = ncTypeMigrationDTO.getNcType();
-        ncTypeDAO.deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcApprovals.class);
+        deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcApprovals.class, approvalGroupRelationLabel, importTracker);
         for (NcApprovals rel : ncTypeMigrationDTO.getNcApprovalsList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getApprovalGroupsMap(), rel.getApprovalGroup())
-                    && importedRecordPassed(importTracker.getRecordMapForImport().getDispCodesMap(), rel.getDisposition())) {
-                rel.setNcApprovalsPk(0);
-                rel.setDateModified(currentDate);
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(ncType.getBusinessUnit());
-                ncTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getApprovalGroupsMap(), rel.getApprovalGroup())
+                        && importedRecordPassed(importTracker.getRecordMapForImport().getDispCodesMap(), rel.getDisposition())) {
+                    rel.setNcApprovalsPk(0);
+                    rel.setDateModified(currentDate);
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(ncType.getBusinessUnit());
+                    ncTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(approvalGroupRelationLabel, rel.getApprovalGroup(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(approvalGroupRelationLabel, rel.getApprovalGroup(), "Approval Group");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(approvalGroupRelationLabel, rel.getApprovalGroup(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importTaskPlanTemplateRels(ImportTracker importTracker, NcTypeMigrationDTO ncTypeMigrationDTO, Date currentDate) {
         NcType ncType = ncTypeMigrationDTO.getNcType();
-        ncTypeDAO.deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypeTaskPlanTemplate.class);
+        deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypeTaskPlanTemplate.class, taskPlanTemplateRelationLabel, importTracker);
         for (NcTypeTaskPlanTemplate rel : ncTypeMigrationDTO.getNcTaskPlanTemplateList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getNcTaskPlanMap(), rel.getTemplateName())
-                    && importedRecordPassed(importTracker.getRecordMapForImport().getDispCodesMap(), rel.getDisposition())) {
-                rel.setNcTypeTaskPlanTemplatePk(0);
-                rel.setDateModified(currentDate);
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(ncType.getBusinessUnit());
-                ncTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getNcTaskPlanMap(), rel.getTemplateName())
+                        && importedRecordPassed(importTracker.getRecordMapForImport().getDispCodesMap(), rel.getDisposition())) {
+                    rel.setNcTypeTaskPlanTemplatePk(0);
+                    rel.setDateModified(currentDate);
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(ncType.getBusinessUnit());
+                    ncTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(taskPlanTemplateRelationLabel, rel.getTemplateName(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(taskPlanTemplateRelationLabel, rel.getTemplateName(), "Task Plan Template");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(taskPlanTemplateRelationLabel, rel.getTemplateName(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importCaTypeRels(ImportTracker importTracker, NcTypeMigrationDTO ncTypeMigrationDTO) {
         NcType ncType = ncTypeMigrationDTO.getNcType();
-        ncTypeDAO.deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypeCaTypeRel.class);
+        deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypeCaTypeRel.class, caTypeRelationLabel, importTracker);
         for (NcTypeCaTypeRel rel : ncTypeMigrationDTO.getNcTypeCaTypeRelList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTypeMap(), rel.getCaType())) {
-                rel.setNcTypeCaTypeRelPk(0);
-                rel.setBusinessUnit(ncType.getBusinessUnit());
-                ncTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTypeMap(), rel.getCaType())) {
+                    rel.setNcTypeCaTypeRelPk(0);
+                    rel.setBusinessUnit(ncType.getBusinessUnit());
+                    ncTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(caTypeRelationLabel, rel.getCaType(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(caTypeRelationLabel, rel.getCaType(), "CA Type");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(caTypeRelationLabel, rel.getCaType(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importReportTypeRels(ImportTracker importTracker, NcTypeMigrationDTO ncTypeMigrationDTO, Date currentDate) {
         NcType ncType = ncTypeMigrationDTO.getNcType();
-        ncTypeDAO.deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypeRptTypeRel.class);
+        deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypeRptTypeRel.class, reportTypeRelationLabel, importTracker);
         for (NcTypeRptTypeRel rel : ncTypeMigrationDTO.getNcTypeRptTypeRelList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getNcProcessReportMap(), rel.getNcRptType())) {
-                rel.setNcTypeRptTypeRelPk(0);
-                rel.setDateModified(currentDate);
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(ncType.getBusinessUnit());
-                ncTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getNcProcessReportMap(), rel.getNcRptType())) {
+                    rel.setNcTypeRptTypeRelPk(0);
+                    rel.setDateModified(currentDate);
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(ncType.getBusinessUnit());
+                    ncTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(reportTypeRelationLabel, rel.getNcRptType(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(reportTypeRelationLabel, rel.getNcRptType(), "NC Process Report Type");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(reportTypeRelationLabel, rel.getNcRptType(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importCauseCodeRels(ImportTracker importTracker, NcTypeMigrationDTO ncTypeMigrationDTO, Date currentDate) {
         NcType ncType = ncTypeMigrationDTO.getNcType();
-        ncTypeDAO.deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypeCcCdRel.class);
+        deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypeCcCdRel.class, causeCodeRelationLabel, importTracker);
         for (NcTypeCcCdRel rel : ncTypeMigrationDTO.getNcTypeCcCdRelList()) {
-            RecordAndStatus<GCauseCodes> recordAndStatus = importTracker.getRecordMapForImport().getCauseCodeMap().get(rel.getCauseCode());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setNcTypeCcCdRelPk(0);
-                rel.setDateModified(currentDate);
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(ncType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                ncTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<GCauseCodes> recordAndStatus = importTracker.getRecordMapForImport().getCauseCodeMap().get(rel.getCauseCode());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setNcTypeCcCdRelPk(0);
+                    rel.setDateModified(currentDate);
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(ncType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    ncTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(causeCodeRelationLabel, rel.getCauseCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(causeCodeRelationLabel, rel.getCauseCode(), "Cause Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(causeCodeRelationLabel, rel.getCauseCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importDefectCodeRels(ImportTracker importTracker, NcTypeMigrationDTO ncTypeMigrationDTO, Date currentDate) {
         NcType ncType = ncTypeMigrationDTO.getNcType();
-        ncTypeDAO.deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypDefCdRel.class);
+        deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypDefCdRel.class, defectCodeRelationLabel, importTracker);
         for (NcTypDefCdRel rel : ncTypeMigrationDTO.getNcTypDefCdRelList()) {
             RecordAndStatus<GDefectCodes> recordAndStatus = importTracker.getRecordMapForImport().getDefectCodesMap().get(rel.getDefectCode());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setNcTypDefCdRelPk(0);
-                rel.setDateModified(currentDate);
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(ncType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                ncTypeDAO.saveOrUpdate(rel);
+            try {
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setNcTypDefCdRelPk(0);
+                    rel.setDateModified(currentDate);
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(ncType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    ncTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(defectCodeRelationLabel, rel.getDefectCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(defectCodeRelationLabel, rel.getDefectCode(), "Defect Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(defectCodeRelationLabel, rel.getDefectCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importDispCodeRels(ImportTracker importTracker, NcTypeMigrationDTO ncTypeMigrationDTO, Date currentDate) {
         NcType ncType = ncTypeMigrationDTO.getNcType();
-        ncTypeDAO.deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypDisCdRel.class);
+        deleteNcTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), ncType.getTypeCode(), "ncType", NcTypDisCdRel.class, dispCodeRelationLabel, importTracker);
         for (NcTypDisCdRel rel : ncTypeMigrationDTO.getNcTypDisCdRelList()) {
-            RecordAndStatus<GDispCodes> recordAndStatus = importTracker.getRecordMapForImport().getDispCodesMap().get(rel.getDisCode());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setNcTypDisCdRelPk(0);
-                rel.setDateModified(currentDate);
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(ncType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                ncTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<GDispCodes> recordAndStatus = importTracker.getRecordMapForImport().getDispCodesMap().get(rel.getDisCode());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setNcTypDisCdRelPk(0);
+                    rel.setDateModified(currentDate);
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(ncType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    ncTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(dispCodeRelationLabel, rel.getDisCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(dispCodeRelationLabel, rel.getDisCode(), "Disposition Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(dispCodeRelationLabel, rel.getDisCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG F15C8F31C4BA60807A8202DB82B61515F431BDC5BA3EA903DCFF2B7CFA3BF044
+// LINT_TAG 69D41614C52CF12461400AABD0FE43E60A7EC6ED511F2837CE9D4649EBEE60D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -12,6 +12,8 @@ public class ManufacturingPlanListRequestDTO extends BaseRequestDTO{
     private String partRevision;
     private String mrbRevision;
     private String alternate;
+    private String planningApprovalType;
+    private String planApprovalStatus;
 
     public Long getPlanNumber() {
         return planNumber;
@@ -61,5 +63,19 @@ public class ManufacturingPlanListRequestDTO extends BaseRequestDTO{
         this.alternate = alternate;
     }
 
-    
+    public String getPlanningApprovalType() {
+        return planningApprovalType;
+    }
+
+    public void setPlanningApprovalType(String planningApprovalType) {
+        this.planningApprovalType = planningApprovalType;
+    }
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
 }

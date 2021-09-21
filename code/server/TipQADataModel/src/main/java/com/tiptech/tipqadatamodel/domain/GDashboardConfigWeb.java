@@ -1,4 +1,4 @@
-// LINT_TAG C34336F57E36857B76F2EC6F134188D80D2BE022808D1844052BE64DCF1157F2
+// LINT_TAG 5F2DE68096896FFEB388D5EC5B77DDD983EDB6696ECB2B323FC6F7370B53961D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.sql.Clob;
@@ -28,6 +33,8 @@ public class GDashboardConfigWeb extends DomainBase {
     private Clob query;
     private String rStatus;
     private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String scheduleType;
     private String scheduleInterval;

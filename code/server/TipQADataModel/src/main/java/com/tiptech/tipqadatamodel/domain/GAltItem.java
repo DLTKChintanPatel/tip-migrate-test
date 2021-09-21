@@ -1,4 +1,4 @@
-// LINT_TAG 514C7E197557F192D3DD2A89DC1CC889D468F85F4FDDA850B5ADBE5F62E5114F
+// LINT_TAG ADE307B57511A7856BBF4C480D073320EE8CC15CEF5E1FFDFF6235C94CBE7FB9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -32,8 +35,8 @@ public class GAltItem  extends DomainBase {
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String hostMrpType;
 

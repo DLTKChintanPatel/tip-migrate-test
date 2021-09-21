@@ -84,7 +84,7 @@ public class SnSetupDAO extends BaseDAO {
     }
     
     public void saveSnSetup(Session session, SnSetupDTO snSetupDto) {
-        Date currentDate = utilDAO.getDBCurrentDate(session);
+        Date currentDate = utilDAO.getCurrentUTCDate();
         SnSetup snSetup = new SnSetup();
         String[] ignoreProperties = {"snSetupPk"};
         PropertyHelper.copyProperties(snSetupDto, snSetup, ignoreProperties);

@@ -1,11 +1,11 @@
-// LINT_TAG 4AC04107D74754B55B48AB094F3FF79A47520750F43F91A05ECFD4E314066D8B
+// LINT_TAG DC2B3E04AECAF56EE3E7D858F7ECF121FFF8E3820B9432A2C27EF4A4EAD51504
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 
 import java.util.Date;
@@ -19,8 +19,8 @@ public class GBinLocationCodes extends DomainBase {
     private String businessUnit;
     private String fieldName;
     private String revisedBy;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public GBinLocationCodes() {

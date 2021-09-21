@@ -1,4 +1,4 @@
-// LINT_TAG 4A8203344C21B1FB6073E00C762D3E996E5E606B21EE4FF04593760555D6C1C9
+// LINT_TAG 700EAF34A9EA3689D86F7B8FDD7A1ADA12784E5AE8A2A40E270493013502DDBD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -575,7 +575,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         
         SnBomUpper bomUpperLevel = null;
         responseDTO.setAskToContinue(false);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
 
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
         String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
@@ -670,7 +670,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setUidConfirmed("F");
                             snLowerLevel.setAllowRevDifference("F");
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());
-                            snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                            snLowerLevel.setDateModified(dateUtils.getCurrentUTCDate());
                             snLowerLevel.setQaConfirmed("F");
                             if (snLowerLevel.getLlQuantity() != null && snUpperLevel.getUlQuantity() != null) {
                                 snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));

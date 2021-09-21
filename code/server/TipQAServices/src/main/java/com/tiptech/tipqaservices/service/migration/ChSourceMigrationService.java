@@ -1,4 +1,4 @@
-// LINT_TAG DA7721B8039F710973B0F7FC72F270F4DA6FF716874BB9EF2B31817CD802E84C
+// LINT_TAG F2F7141824AB9D5CA14CBB03B45321382C4C03EA81406E84FADB2BC3285F5659
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
@@ -51,10 +51,10 @@ public class ChSourceMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, chSource.getSourceCode());
                 }
                 for (String chSource : chSourceCodeList) {
-                    exportTracker.logExportFailure(recordType, chSource, null);
+                    exportTracker.logNotFound(recordType, chSource);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", chSourceCodeList), ex);
+                exportTracker.logExportFailureInBatch(recordType, chSourceCodeList, ex);
                 throw ex;
             }
         }
@@ -63,35 +63,39 @@ public class ChSourceMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChSourceCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, ChSource> existingChSource = getExistingChSourceMap(resultantMigrationDTO.getChSourceCodeList(), businessUnitList);
-            for (ChSource chSource : resultantMigrationDTO.getChSourceCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChSource.get(chSource.getSourceCode()) != null, importTracker);
-                RecordAndStatus<ChSource> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChSourceMap(), chSource.getSourceCode(), chSource);
-                if (!isNull(operationType)) {
-                    try {
-                        chSource.setDateRevised(currentDate);
-                        chSource.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            ChSource previousRecord = existingChSource.get(chSource.getSourceCode());
-                            chSource.setChSourcePk(previousRecord.getChSourcePk());
-                            chSource.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            chSource.setChSourcePk(0);
-                            chSource.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, ChSource> existingChSource = getExistingChSourceMap(resultantMigrationDTO.getChSourceCodeList(), businessUnitList);
+                for (ChSource chSource : resultantMigrationDTO.getChSourceCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChSource.get(chSource.getSourceCode()) != null, importTracker);
+                    RecordAndStatus<ChSource> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChSourceMap(), chSource.getSourceCode(), chSource);
+                    if (!isNull(operationType)) {
+                        try {
+                            chSource.setDateRevised(currentDate);
+                            chSource.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                ChSource previousRecord = existingChSource.get(chSource.getSourceCode());
+                                chSource.setChSourcePk(previousRecord.getChSourcePk());
+                                chSource.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                chSource.setChSourcePk(0);
+                                chSource.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            chSourceDAO.saveOrUpdate(chSource);
+                            importTracker.logSaveSuccessful(recordType, chSource.getSourceCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, chSource.getSourceCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        chSourceDAO.saveOrUpdate(chSource);
-                        importTracker.logSaveSuccessful(recordType, chSource.getSourceCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, chSource.getSourceCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, chSource.getSourceCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, chSource.getSourceCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

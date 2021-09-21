@@ -1,4 +1,4 @@
-// LINT_TAG EA087DDC891A992F7159638911E6B5AE9C77A975C81DDD6585808CA56200AE03
+// LINT_TAG 9E1FB22D90EED3E4E34F18D2225EEFF5ADDC11DE82801A7BDDCF5F977FF76499
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
@@ -67,7 +67,7 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                                Set<String> descriptions, String moduleType, List<String> businessUnitList) {
         Set<String> filteredDescriptions = filterOutExportedTemplates(exportTracker, descriptions, moduleType);
         boolean success = true;
-        if(!filteredDescriptions.isEmpty()) {
+        if (!filteredDescriptions.isEmpty()) {
             try {
                 List<GNotificationTemplate> templateList = notificationTemplateDAO.getNotificationTemplateList(new ArrayList<>(filteredDescriptions), moduleType, businessUnitList);
                 for (GNotificationTemplate template : templateList) {
@@ -81,10 +81,10 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, clonedTemplate.getDescription() + ", " + moduleType);
                 }
                 for (String description : filteredDescriptions) {
-                    exportTracker.logExportFailure(recordType, description + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, description + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDescriptions), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredDescriptions, ex);
                 throw ex;
             }
         }
@@ -111,28 +111,27 @@ public class NotificationTemplateMigrationService extends BaseMigrationService {
                 && !templateList.isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
             Map<String, List<GNotificationTemplate>> templateListByGroup = groupNotificationTemplatesByModuleType(templateList);
-            for(Map.Entry<String,List<GNotificationTemplate>> entry: templateListByGroup.entrySet()) {
+            for (Map.Entry<String, List<GNotificationTemplate>> entry : templateListByGroup.entrySet()) {
                 String moduleType = entry.getKey();
                 try {
                     importRecordInBatch(importTracker, entry.getValue(), moduleType, businessUnitList);
                 } catch (Exception ex) {
-                    importTracker.getMigrationLoggerService()
-                            .error("Error occurred while processing notification templates of module type " + moduleType, ex);
+                    importTracker.logExceptionInBatch(recordType + "(" + moduleType + ")", ex);
                 }
             }
         }
     }
 
     private void importRecordInBatch(ImportTracker importTracker,
-                                    List<GNotificationTemplate> templateList,
-                                    String moduleType,
-                                    List<String> businessUnitList) {
-        Date currentDate = dateUtils.getCurrentDBDate();
+                                     List<GNotificationTemplate> templateList,
+                                     String moduleType,
+                                     List<String> businessUnitList) {
+        Date currentDate = dateUtils.getCurrentUTCDate();
         List<String> descriptionList = templateList.stream().map(GNotificationTemplate::getDescription).collect(Collectors.toList());
 
         Map<String, Pair<Long, String>> existingTemplateMapForModule = notificationTemplateDAO
                 .getNotificationTemplatePkByDescriptionForModule(descriptionList, moduleType, businessUnitList);
-        for(GNotificationTemplate template: templateList) {
+        for (GNotificationTemplate template : templateList) {
             try {
                 importSingleRecord(importTracker, template, currentDate, existingTemplateMapForModule);
             } catch (Exception ex) {

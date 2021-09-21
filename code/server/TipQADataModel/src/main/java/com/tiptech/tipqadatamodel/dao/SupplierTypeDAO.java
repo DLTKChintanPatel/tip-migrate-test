@@ -94,7 +94,7 @@ public class SupplierTypeDAO extends BaseDAO{
     public Boolean createOrUpdateSupplierType(SrVendorType srVendorType) throws SQLException{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        srVendorType.setDateRevised(dateUtils.getCurrentDBDate());
+        srVendorType.setDateRevised(dateUtils.getCurrentUTCDate());
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 

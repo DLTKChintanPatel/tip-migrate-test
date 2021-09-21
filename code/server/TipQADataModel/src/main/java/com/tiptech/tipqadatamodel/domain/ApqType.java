@@ -1,12 +1,12 @@
-// LINT_TAG E83C3EF9A2B584FE7FEADA12F63C6CF1B2B5228514CC363FD96BBB82A4CFD596
+// LINT_TAG 84F41FA219B3ADB4E3F7F7C36D15ADAB18D3C6C0F4E8641E8FC59C2467FAE4D7
 
 package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -72,8 +72,8 @@ public class ApqType extends DomainBase {
     private String programValidate;
     private String ownerValidate;
     private String businessUnit;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private Long typeOrder;
@@ -81,8 +81,8 @@ public class ApqType extends DomainBase {
     private String autoAssignAuthorWcl;
     private String useEmailForApq;
     private String scheduleAutomation;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date nextRunDate;
 
     public long getApqTypePk() {

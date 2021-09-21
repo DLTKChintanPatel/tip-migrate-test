@@ -1,4 +1,4 @@
-// LINT_TAG D4067FAF638136CB31336272BB5E3CEB47337B4232CFB07A46E925CAB83DB04B
+// LINT_TAG F4D638295E975495DA8249280A9F98EDF441B8E5EBBF2EE042087807886B1D4
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
@@ -52,10 +52,10 @@ public class GCategoryMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gCategory.getCategory() + ", " + moduleType);
                 }
                 for (String categoryCode : filteredCategoryCodes) {
-                    exportTracker.logExportFailure(recordType, categoryCode + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, categoryCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCategoryCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredCategoryCodes, ex);
                 success = false;
             }
         }
@@ -78,34 +78,38 @@ public class GCategoryMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgCategoryList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GCategory> existingCategoryCodeMap = getExistingCategoryCodeMap(resultantMigrationDTO.getgCategoryList(), businessUnitList);
-            for (GCategory gCategory : resultantMigrationDTO.getgCategoryList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCategoryCodeMap.get(gCategory.getCategory()) != null, importTracker);
-                RecordAndStatus<GCategory> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCategoryCodeMap(), gCategory.getCategory(), gCategory);
-                if (!isNull(operationType)) {
-                    try {
-                        gCategory.setDateRevised(currentDate);
-                        gCategory.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GCategory previousRecord = existingCategoryCodeMap.get(gCategory.getCategory());
-                            gCategory.setGCategoryPk(previousRecord.getGCategoryPk());
-                            gCategory.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            gCategory.setGCategoryPk(0);
-                            gCategory.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GCategory> existingCategoryCodeMap = getExistingCategoryCodeMap(resultantMigrationDTO.getgCategoryList(), businessUnitList);
+                for (GCategory gCategory : resultantMigrationDTO.getgCategoryList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCategoryCodeMap.get(gCategory.getCategory()) != null, importTracker);
+                    RecordAndStatus<GCategory> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCategoryCodeMap(), gCategory.getCategory(), gCategory);
+                    if (!isNull(operationType)) {
+                        try {
+                            gCategory.setDateRevised(currentDate);
+                            gCategory.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GCategory previousRecord = existingCategoryCodeMap.get(gCategory.getCategory());
+                                gCategory.setGCategoryPk(previousRecord.getGCategoryPk());
+                                gCategory.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                gCategory.setGCategoryPk(0);
+                                gCategory.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            gCategoryDAO.saveOrUpdate(gCategory);
+                            importTracker.logSaveSuccessful(recordType, gCategory.getCategory(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, gCategory.getCategory(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        gCategoryDAO.saveOrUpdate(gCategory);
-                        importTracker.logSaveSuccessful(recordType, gCategory.getCategory(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, gCategory.getCategory());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, gCategory.getCategory(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, gCategory.getCategory());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

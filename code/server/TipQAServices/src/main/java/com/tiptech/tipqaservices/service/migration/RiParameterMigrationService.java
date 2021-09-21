@@ -1,4 +1,4 @@
-// LINT_TAG 1B578FFFCB17B2938440358C540B729A9051387CC68A5C902544C9A7999B43FB
+// LINT_TAG 7A90B1FC8EFDCCBF95586659A2514037AA40D45AD77886A1E3F192BCE048E4F4
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
@@ -105,7 +105,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
                 // Attachments
                 attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, riSetupLatest.getAttachmentGrp(), "RI", userInfo.getBusinessUnit());
                 // Data Segments & UI Layouts
-                addDataSegmentsAndUILayout(resultantMigrationDTO,exportTracker, riParameterMigrationDTO, businessUnitList);
+                addDataSegmentsAndUILayout(resultantMigrationDTO, exportTracker, riParameterMigrationDTO, businessUnitList);
 
                 prepareRiSetupRequestDTO(riSetupLatest, riSetupRequestDTO);
                 riParameterMigrationDTO.setRiSetupDTO(riSetupRequestDTO);
@@ -209,10 +209,8 @@ public class RiParameterMigrationService extends BaseMigrationService {
             try {
                 saveOrUpdateRiParameterMigrationData(resultantMigrationDTO, riParameterMigrationDTO, importTracker);
                 importTracker.logSaveSuccessful(recordType, "No Record Details", operationType);
-            } catch (Exception ex) {
+            } catch (Throwable ex) {
                 importTracker.logException(recordType, "No Record Details", operationType, ex);
-            } catch (Throwable th) {
-                importTracker.logException(recordType, "No Record Details", operationType, th);
             }
         }
     }
@@ -226,7 +224,7 @@ public class RiParameterMigrationService extends BaseMigrationService {
             approvalGroupMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
             customElementMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 
@@ -267,8 +265,9 @@ public class RiParameterMigrationService extends BaseMigrationService {
         riSetupDTO.setRiSetup(riSetupCurr);
         receivingInspectionService.saveRiSetup(riSetupDTO);
 
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         long sn = receivingDAO.getMaxRisetupSn(userInfo.getBusinessUnit());
+        importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, null);
         customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                 migrationDTO,
                 "RI",
@@ -299,6 +298,6 @@ public class RiParameterMigrationService extends BaseMigrationService {
                 "skipLotRunDate",
                 "autoSampRunDate"
         };
-        return  propertiesToIgnore;
+        return propertiesToIgnore;
     }
 }

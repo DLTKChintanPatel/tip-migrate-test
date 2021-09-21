@@ -1,4 +1,4 @@
-// LINT_TAG 96082C625E261264996DCD64200E54E5D0988FF93712589B3D872EABC772ACE9
+// LINT_TAG 5898DF11AADE45E23DF3F8A3E69C9D843413A1F45F2CADD6E7B0EE70BE310C43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -683,7 +683,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         try {
             riPoLineItem = getRiPoLineItemRecord(session, request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
             riPoLineItem.setWhoModified(loginId);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             riPoLineItem.setDateModified(currentDate);
             long poRevision = request.getRevision() + 1;
             riPoLineItem.setRevision(poRevision);
@@ -1387,7 +1387,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         try {
             riPoLineItem = getRiPoLineItemRecord(session, request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
             riPoLineItem.setWhoModified(loginId);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             riPoLineItem.setDateModified(currentDate);
             long poRevision = request.getRevision() + 1;
             riPoLineItem.setRevision(poRevision);

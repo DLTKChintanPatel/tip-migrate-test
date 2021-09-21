@@ -1,4 +1,4 @@
-// LINT_TAG 41FAE138638F5045D05A1270C61D81D4A359E786BD6C94E7919E70AFCD5B7FD9
+// LINT_TAG 9EEB6D212D3DC0D632B87929BC3846075BDAD53C849E0D5E775DDD7D9820D783
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -651,7 +651,7 @@ public class OperationDAO extends BaseDAO {
         if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
             //Find pk of all elements which are matched with query criteria
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F","F", "F", "F", "F", "", false, null);
+                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F","F", "F", "F", "F", "F", "", false, null);
             List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
             List<Long> operationElements = new ArrayList<>();
             Set<Long> operationToKeep = new  HashSet<>();
@@ -1259,7 +1259,7 @@ public class OperationDAO extends BaseDAO {
                 gOperationByPlanCheck.setRStatus("A");
                 gOperationByPlanCheck.setRevision(gOperationByPlanCheck.getRevision() + 1);
                 gOperationByPlanCheck.setWhoModified(whoModified);
-                gOperationByPlanCheck.setDateModified(dateUtils.getCurrentDBDate());
+                gOperationByPlanCheck.setDateModified(dateUtils.getCurrentUTCDate());
                 gOperationByPlanCheck.setGOperationHistPk(null); // we do not know the histPk, as we are updating
             }
             return gOperationByPlanCheck;
@@ -1285,7 +1285,7 @@ public class OperationDAO extends BaseDAO {
             newOperation.setPlanRevision(planRevision);
             newOperation.setPlanApprovalStatus("NEW");
             newOperation.setWhoModified(whoModified);
-            newOperation.setDateModified(dateUtils.getCurrentDBDate());
+            newOperation.setDateModified(dateUtils.getCurrentUTCDate());
             newOperation.setGOperationPk(0);
             newOperation.setGOperationHistPk(null); // we do not know the histPk, as we are creating
             newOperation.setRStatus("A");

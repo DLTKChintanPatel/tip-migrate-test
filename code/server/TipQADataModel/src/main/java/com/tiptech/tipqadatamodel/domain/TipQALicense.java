@@ -1,4 +1,4 @@
-// LINT_TAG BFBB05044E72AF2879E753E0DBFB25232667810673BAC08909057EBB4BB4810E
+// LINT_TAG 5DB0D024948AF68F6FBCFE239A4056298ED527CAD5B75AA831ECBADB3B4D68E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,7 +38,7 @@ public class TipQALicense {
     public String licenseType;
 
     @JsonIgnoreProperties("registrationID")
-    private int RegistrationID;
+    private int RegistrationID; //NOPMD
 
     @JsonProperty("psSeats")
     public long psSeats;
@@ -153,6 +153,9 @@ public class TipQALicense {
 
     @JsonProperty("Supplier")
     public boolean supplierlicense;
+
+    @JsonProperty("FleetManagement")
+    public boolean fleetManagement;
     
     //Additional 7.7 properties and constructor:
     @JsonIgnore
@@ -178,6 +181,9 @@ public class TipQALicense {
 
     @JsonProperty("viewonlyseats")
     public long viewonlyseats;
+
+    @JsonProperty("CM")
+    public boolean cm;
 
     public TipQALicense() {
     }

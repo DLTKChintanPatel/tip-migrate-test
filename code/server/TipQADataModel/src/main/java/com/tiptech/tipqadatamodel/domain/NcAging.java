@@ -1,12 +1,13 @@
-// LINT_TAG AF93CA9C379052BB2E513EAD84098CEFC5E85F076CCA0249ABC432F525590B90
+// LINT_TAG 8D2508A6D4A314856C49E07D8742D0FE4ED960E4F9B74BE9527E7475D5045955
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -17,8 +18,8 @@ public class NcAging  extends DomainBase {
 
      private long ncAgingPk;
      private Long ncsn;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date actionDate;
      private String beforeStat;
      private String afterStat;
@@ -26,8 +27,8 @@ public class NcAging  extends DomainBase {
      private String afterDept;
      private String actionBy;
      private String revision;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date prevActionDate;
      private Long delayMin;
      private Long agingMtsn;

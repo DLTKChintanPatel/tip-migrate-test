@@ -402,7 +402,7 @@ public class SourceInspectionService {
         if(response.isIsSuccess()) {
             RiRecord siRecord = new RiRecord();
             BeanUtils.copyProperties(request, siRecord);
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             GItemMaster itemMaster = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
             if(itemMaster != null) {
                 siRecord.setPartGroup(itemMaster.getPartGroup());
@@ -949,7 +949,7 @@ public class SourceInspectionService {
 
         BigDecimal quantityCount = new BigDecimal(0L);
         LocalDateTime periodDate = null;
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         LocalDateTime currentDate = LocalDateTime.ofInstant(currentDBDate.toInstant(), ZoneId.systemDefault());
 
         createInspectionAndUpdateResponse(siInitiateResponseDTO, siInitiateRequestDTO);
@@ -960,7 +960,7 @@ public class SourceInspectionService {
             RiRecord siRecord = new RiRecord();
             BeanUtils.copyProperties(siInitiateResponseDTO.getRiRecord(), siRecord);
             siRecord.setInspStatus("S");
-            siRecord.setDateModified(dateUtils.getCurrentDBDate());
+            siRecord.setDateModified(dateUtils.getCurrentUTCDate());
             siRecord.setRevision(siRecord.getRevision() + 1);
             siRecord.setRStatus("A");
             siRecord.setQtyRejected(BigDecimal.ZERO);
@@ -971,7 +971,7 @@ public class SourceInspectionService {
             siRecord.setCommRefNum(siInitiateResponseDTO.getCommRefNum());
             siRecord.setPartGroup(siInitiateResponseDTO.getPartGroup());
             siRecord.setInspBy(siInitiateResponseDTO.getInspBy());
-            siRecord.setDateInsp(dateUtils.getCurrentDBDate());
+            siRecord.setDateInsp(dateUtils.getCurrentUTCDate());
             siRecord.setStartedBy(siInitiateResponseDTO.getStartedBy());
             siRecord.setWhoModified(siInitiateResponseDTO.getWhoModified());
             siRecord.setIsAttachmentRevised("F");
@@ -1014,7 +1014,7 @@ public class SourceInspectionService {
                 riTransact.setPartNumber(siInitiateResponseDTO.getRiRecord().getPartNumber());
                 riTransact.setBeginningSn(serialDTO.getSerialNum());
                 riTransact.setEndingSn(serialDTO.getSerialNum());
-                riTransact.setDateTransact(dateUtils.getCurrentDBDate());
+                riTransact.setDateTransact(dateUtils.getCurrentUTCDate());
                 riTransact.setWhoResp(siInitiateRequestDTO.getWhoModified());
                 riTransact.setUidConfirmed("F");
                 riTransact.setTraceCode(serialDTO.getaTraceCode());
@@ -1388,7 +1388,7 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setCheckedOut("F");
             siInitiateResponseDTO.setCopiedOffline("F");
             siInitiateResponseDTO.setMrpStatus("O");
-            siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentDBDate());
+            siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentUTCDate());
 
             List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(), siInitiateRequestDTO.getSiteCode(),
                     siInitiateRequestDTO.getPartNumber(), !isNull(siInitiateRequestDTO.getPoLine()) ? siInitiateRequestDTO.getPoLine() : 0,
@@ -1568,7 +1568,7 @@ public class SourceInspectionService {
                 qtyPlusOneCompare = qtyCountPlusOne.compareTo(siCriteria.getQuantity());
             }
 
-            Date currentDBDate = dateUtils.getCurrentDBDate();
+            Date currentDBDate = dateUtils.getCurrentUTCDate();
             if (("S".equals(siCriteria.getPeriodType()) && (!isNull(siCriteria.getDateNextLoad()) && siCriteria.getDateNextLoad().after(currentDBDate)))) {
                 loadThisCrit = false;
             }
@@ -1770,7 +1770,7 @@ public class SourceInspectionService {
         }
 
         logger.log(Level.DEBUG, "saveInspectionRow Start. Business Unit=" + saveInspectionRowRequestDTO.getBusinessUnit() + " RISN=" + saveInspectionRowRequestDTO.getRisn());
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         RiRecord siRecord = riRecordDAO.getSiRecordByRisn(saveInspectionRowRequestDTO.getRisn(), saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getSupplier());
 
         if (siRecord == null) {

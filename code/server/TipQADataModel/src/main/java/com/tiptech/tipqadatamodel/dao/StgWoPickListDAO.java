@@ -1,4 +1,4 @@
-// LINT_TAG 369E00BED8D44AF17DB522AF85B85B793A68799947784C01F62C84BCEBE1DE8F
+// LINT_TAG 525F737933B141C4037ECC0D6BBE602691213AEFF8C4E95121CDC3569C4591AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -508,7 +508,7 @@ public class StgWoPickListDAO {
 
 
     private void validateWoPickList(StgWoPickList stgWoPickList, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWoPickList, logId, agentInfo, currentTime, logs);
         stgWoPickList.validateAllStringColumns(validationDto);
     }

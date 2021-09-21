@@ -1,4 +1,4 @@
-// LINT_TAG 59EF0C724126DA2F2BE4BCFBBBF7F3BDE7622270D95AF5134ED308AF939CFDD2
+// LINT_TAG A66F6DF3503D02095FEE06CEF6105A8426FF47254AC2324B059471B801503556
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
@@ -75,10 +75,10 @@ public class GSampleLevelMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType + "(" + moduleType + ")", sampleLevels.getInspectionLevel());
                 }
                 for (String sampleLevel : sampleLevelList) {
-                    exportTracker.logExportFailure(recordType, sampleLevel + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, sampleLevel + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", sampleLevelList), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", sampleLevelList, ex);
                 throw ex;
             }
         }
@@ -98,26 +98,30 @@ public class GSampleLevelMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgSampleLevelList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GSampleLevels> existingSampleLevels = getExistingSampleLevelsMap(resultantMigrationDTO.getgSampleLevelList(), businessUnitList);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GSampleLevels> existingSampleLevels = getExistingSampleLevelsMap(resultantMigrationDTO.getgSampleLevelList(), businessUnitList);
 
-            for (GSampleLevelMigrationDTO dto : resultantMigrationDTO.getgSampleLevelList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSampleLevels.get(dto.getgSampleLevel().getInspectionLevel()) != null, importTracker);
-                RecordAndStatus<GSampleLevelMigrationDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgSampleLevelMap(), getKey(dto), dto);
-                if (!isNull(operationType)) {
-                    try {
-                        importGSampleLevel(dto, currentDate, operationType, existingSampleLevels);
-                        importTracker.logSaveSuccessful(recordType, getKey(dto), operationType);
+                for (GSampleLevelMigrationDTO dto : resultantMigrationDTO.getgSampleLevelList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSampleLevels.get(dto.getgSampleLevel().getInspectionLevel()) != null, importTracker);
+                    RecordAndStatus<GSampleLevelMigrationDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgSampleLevelMap(), getKey(dto), dto);
+                    if (!isNull(operationType)) {
+                        try {
+                            importGSampleLevel(dto, currentDate, operationType, existingSampleLevels, importTracker);
+                            importTracker.logSaveSuccessful(recordType, getKey(dto), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, getKey(dto), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, getKey(dto));
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, getKey(dto), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, getKey(dto));
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -135,14 +139,20 @@ public class GSampleLevelMigrationService extends BaseMigrationService {
     }
 
     private void importGSampleLevel(GSampleLevelMigrationDTO dto, Date currentDate,
-                                    ImportTracker.OPERATION_TYPE operationType, Map<String, GSampleLevels> existingSampleLevels) {
+                                    ImportTracker.OPERATION_TYPE operationType, Map<String, GSampleLevels> existingSampleLevels, ImportTracker importTracker) {
 
         GSampleLevels sampleLevels = dto.getgSampleLevel();
+        String relationLabel = "Sample Level to Sample Letter";
         if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
             GSampleLevels previousRecord = existingSampleLevels.get(sampleLevels.getInspectionLevel());
             sampleLevels.setGSampleLevelsPk(previousRecord.getGSampleLevelsPk());
             sampleLevels.setBusinessUnit(previousRecord.getBusinessUnit());
-            gSampleLevelsDAO.deleteSampleLettersByInspectionLevel(previousRecord.getInspectionLevel(), previousRecord.getBusinessUnit());
+            try {
+                gSampleLevelsDAO.deleteSampleLettersByInspectionLevel(previousRecord.getInspectionLevel(), previousRecord.getBusinessUnit());
+                importTracker.logSaveSuccessful(makeExistingRelationLabel(relationLabel), null, ImportTracker.OPERATION_TYPE.DELETE, true);
+            } catch (Exception ex) {
+                importTracker.logException(makeExistingRelationLabel(relationLabel), null, ImportTracker.OPERATION_TYPE.DELETE, ex);
+            }
         } else {
             sampleLevels.setGSampleLevelsPk(0);
             sampleLevels.setBusinessUnit(userInfo.getBusinessUnit());
@@ -157,17 +167,23 @@ public class GSampleLevelMigrationService extends BaseMigrationService {
 
         if (!isNull(dto.getgSampleLetterDTOList())) {
             for (GSampleLetterMigrationDTO letterDto : dto.getgSampleLetterDTOList()) {
-                GSampleLetters sampleLetters = letterDto.getgSampleLetters();
-                sampleLetters.setgSampleLettersPk(0);
-                sampleLetters.setrStatus("A");
-                sampleLetters.setBusinessUnit(sampleLevels.getBusinessUnit());
-                gSampleLevelsDAO.saveOrUpdate(sampleLetters);
-                GSampleLettersExt lettersExt = isNull(letterDto.getgSampleLettersExt()) ? new GSampleLettersExt() : letterDto.getgSampleLettersExt();
-                lettersExt.setGSampleLettersPk(sampleLevels.getGSampleLevelsPk());
-                lettersExt.setBusinessUnit(sampleLevels.getBusinessUnit());
-                lettersExt.setRevisedBy(userInfo.getLoginId());
-                lettersExt.setDateRevised(currentDate);
-                gSampleLevelsDAO.saveOrUpdate(lettersExt);
+                String details = letterDto.getgSampleLetters().getCodeLetter();
+                try {
+                    GSampleLetters sampleLetters = letterDto.getgSampleLetters();
+                    sampleLetters.setgSampleLettersPk(0);
+                    sampleLetters.setrStatus("A");
+                    sampleLetters.setBusinessUnit(sampleLevels.getBusinessUnit());
+                    gSampleLevelsDAO.saveOrUpdate(sampleLetters);
+                    GSampleLettersExt lettersExt = isNull(letterDto.getgSampleLettersExt()) ? new GSampleLettersExt() : letterDto.getgSampleLettersExt();
+                    lettersExt.setGSampleLettersPk(sampleLevels.getGSampleLevelsPk());
+                    lettersExt.setBusinessUnit(sampleLevels.getBusinessUnit());
+                    lettersExt.setRevisedBy(userInfo.getLoginId());
+                    lettersExt.setDateRevised(currentDate);
+                    gSampleLevelsDAO.saveOrUpdate(lettersExt);
+                    importTracker.logSaveSuccessful(relationLabel, details, ImportTracker.OPERATION_TYPE.INSERT);
+                } catch (Exception ex) {
+                    importTracker.logException(relationLabel, details, ImportTracker.OPERATION_TYPE.INSERT, ex);
+                }
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 37083C84C2F19B53D533930D0BE388A085DE569D01C169C86E17A39B52AD3D1
+// LINT_TAG CF78EE06D8612211C53E188DBA28131104A4504159B5103CDC5596E1AB0B7FF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,7 +178,7 @@ public class RoutingCodeService {
    public RoutingUpdateResponseDTO createSaveRoutingData(RoutingUpdateRequestDTO req) throws SQLException, InvalidParameterException, IOException{
        RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
        
-       Date now = dateUtils.getCurrentDBDate();
+       Date now = dateUtils.getCurrentUTCDate();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        
        if(req.isIsNew()){
@@ -389,7 +389,7 @@ public class RoutingCodeService {
    
    public RoutingUpdateResponseDTO reactivateRouting(RoutingUpdateRequestDTO req) throws SQLException{
        RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
-       Date now = dateUtils.getCurrentDBDate();
+       Date now = dateUtils.getCurrentUTCDate();
        List<String> businessUnitList = new ArrayList<>();
        businessUnitList.add( req.getBusinessUnit() );
        
@@ -458,7 +458,7 @@ public class RoutingCodeService {
    }
    
     public GRouteCode getSaveObjectListForApplyRouteUpdates(RoutingUpdateRequestDTO req, List<Object> saveObjectList, List<GRouteOperationSteps> operationSteps, boolean cloneRouteCode) throws SQLException {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         
          GRouteCode routeRelatedToUpdatingPlan = routeCodeDAO.getLatestRouteCode(

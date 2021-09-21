@@ -1,12 +1,13 @@
-// LINT_TAG CD126C31AE3B36E80ABF6EBFD5ADD1F93B0093A159203D11DE88870FED536365
+// LINT_TAG 59665855791AAF1C47AAB8B093C9D728F0C42AD96B74EE9842D37FD5CCE72439
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -22,8 +23,8 @@ public class RiSkipLotHist  extends DomainBase {
      private String manufacturer;
      private String businessUnit;
      private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private long revision;
      private String useAsSkipLot;
@@ -34,8 +35,8 @@ public class RiSkipLotHist  extends DomainBase {
      private Long qualLotsCompl;
      private Date lastSkipDate;
      private Long lastSkipSn;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date lastInspection;
      private String allowSkipLotTmpl;
      private String skipChngReason;

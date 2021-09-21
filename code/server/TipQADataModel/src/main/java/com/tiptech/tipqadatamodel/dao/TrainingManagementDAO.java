@@ -1,4 +1,4 @@
-// LINT_TAG 5DAF9EBFEC537E39FD7D8C745B9A01F4C3C682996CCD542BEDEB3C5DC20F7611
+// LINT_TAG B93D5A4950AC5460BE56C9A9BC5756447E70F1D5B719282D7DB4CEFB790AE146
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -79,6 +79,9 @@ public class TrainingManagementDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
     public List<TmClassScheduleDTO> queryClassSchedule(String active, List<String> buList, QueryOptionsDTO qOptions, List<String> addCrit, int limit) {
         StringBuilder sql = new StringBuilder(1024);
         
@@ -1508,6 +1511,7 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmSkillsExpirationReportSubGroupDTO> getSkillsExpirationRecords(TmSkillsReportRequestDTO request) {
         String sql = getSkillsExpirationReportSql(request);
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", request.getBusinessUnit());
@@ -1545,8 +1549,8 @@ public class TrainingManagementDAO extends BaseDAO {
             int index = 0;
             reportResponseDto.setSkillLevel((String) queryRecord[index++]);
             reportResponseDto.setLoginId((String) queryRecord[index++]);
-            reportResponseDto.setDateExpires((Date) queryRecord[index++]);
-            reportResponseDto.setDateExtended((Date) queryRecord[index++]);
+            reportResponseDto.setDateExpires(dateUtils.convertToBuTimeZone((Date) queryRecord[index++], buTimeZoneId));
+            reportResponseDto.setDateExtended(dateUtils.convertToBuTimeZone((Date) queryRecord[index++], buTimeZoneId));
             reportResponseDto.setName((String) queryRecord[index] + " "+ (String) queryRecord[index+1]);
             index++;
             index++;
@@ -1636,9 +1640,12 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public List<TmSkillLevelByPersonnelReportDTO> getSkillLevelByPersonnelReportData(TmSkillsReportRequestDTO request) {
         String sql = getSkillLevelByPersonnelReportSql(request);
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("loginId", request.getLoginId());
+        if(!isNullorEmpty(request.getLoginId())) {
+            query.setParameter("loginId", request.getLoginId());
+        }
         query.setParameter("businessUnit", request.getBusinessUnit());
         if(!isNullorEmpty(request.getPersonnelId())) {
             query.setParameter("personnelId", request.getPersonnelId());
@@ -1663,18 +1670,37 @@ public class TrainingManagementDAO extends BaseDAO {
         List<TmSkillLevelByPersonnelReportDTO> response = new ArrayList<>();
         for(Object[] queryRecord: queryResult) {
             TmSkillLevelByPersonnelReportDTO personnelReportDTO =  new TmSkillLevelByPersonnelReportDTO();
+            String fullName = "";
             int index = 0;
             personnelReportDTO.setSkillLevel((String) queryRecord[index++]);
             personnelReportDTO.setDateSkillObtained((Date) queryRecord[index++]);
             personnelReportDTO.setDateSkillExpires((Date) queryRecord[index++]);
-            personnelReportDTO.setDateExtended((Date)queryRecord[index++]);
+            personnelReportDTO.setDateExtended(dateUtils.convertToBuTimeZone((Date)queryRecord[index++], buTimeZoneId));
             personnelReportDTO.setReasonModified((String) queryRecord[index++]);
             personnelReportDTO.setTestScore((String) queryRecord[index++]);
             personnelReportDTO.setDateTested((Date) queryRecord[index++]);
             personnelReportDTO.setTestResult((String) queryRecord[index++]);
-            index++;
-            index++;
-            personnelReportDTO.setDescription((String) queryRecord[index]);
+            personnelReportDTO.setFirstName((String) queryRecord[index++]);
+            personnelReportDTO.setLastName((String) queryRecord[index++]);
+            personnelReportDTO.setDescription((String) queryRecord[index++]);
+            personnelReportDTO.setLoginId((String) queryRecord[index++]);
+            personnelReportDTO.setPersonnelId((String) queryRecord[index]);
+            if (!isNullorEmpty(personnelReportDTO.getLastName())) {
+                fullName = fullName.concat(personnelReportDTO.getLastName());
+            }
+            if (!isNullorEmpty(personnelReportDTO.getLastName()) && !isNullorEmpty(personnelReportDTO.getFirstName())) {
+                fullName = fullName.concat(", ");
+            }
+            if (!isNullorEmpty(personnelReportDTO.getFirstName())) {
+                fullName = fullName.concat(personnelReportDTO.getFirstName());
+            }
+            if ((!isNullorEmpty(personnelReportDTO.getLoginId()))) {
+                fullName = fullName.concat(" Login ID: ").concat(personnelReportDTO.getLoginId());
+            }
+            if ((!isNullorEmpty(personnelReportDTO.getPersonnelId()))) {
+                fullName = fullName.concat(" Personnel ID: ").concat(personnelReportDTO.getPersonnelId());
+            }
+            personnelReportDTO.setFullName(fullName);
             response.add(personnelReportDTO);
         }
         return response;
@@ -1686,7 +1712,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES, G_SKILLS_TO_EMP.DATE_EXTENDED, ");
         sql.append(" G_SKILLS_TO_EMP.REASON_MODIFIED, G_SKILLS_TO_EMP.TEST_SCORE, ");
         sql.append(" G_SKILLS_TO_EMP.DATE_TESTED, G_SKILLS_TO_EMP.TEST_RESULT, ");
-        sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, G_INSP_SKILL_LEVEL.SKILL_DESC ");
+        sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, G_INSP_SKILL_LEVEL.SKILL_DESC, AC_IDS.LOGINID, AC_IDS.PERSONNEL_ID ");
         sql.append(" FROM AC_IDS_BUM LEFT JOIN G_SKILLS_TO_EMP ");
         sql.append(" ON (AC_IDS_BUM.LOGINID=G_SKILLS_TO_EMP.LOGINID) ");
         sql.append(" AND (AC_IDS_BUM.BUSINESS_UNIT=G_SKILLS_TO_EMP.BUSINESS_UNIT) ");
@@ -1695,8 +1721,10 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" AND (G_SKILLS_TO_EMP.BUSINESS_UNIT=G_INSP_SKILL_LEVEL.BUSINESS_UNIT) , AC_IDS  ");
         sql.append(" WHERE (AC_IDS.LOGINID = AC_IDS_BUM.LOGINID) ");
         sql.append(" AND (G_SKILLS_TO_EMP.R_STATUS = 'A')  ");
-        sql.append(" AND (G_SKILLS_TO_EMP.LOGINID = :loginId)  ");
         sql.append(" AND (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit) ");
+        if(!isNullorEmpty(request.getLoginId())) {
+            sql.append(" AND (G_SKILLS_TO_EMP.LOGINID = :loginId)  ");
+        }
         if(!isNullorEmpty(request.getPersonnelId())) {
             sql.append(" AND AC_IDS.PERSONNEL_ID = :personnelId ");
         }
@@ -1721,7 +1749,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" G_SKILLS_TO_EMP.REASON_MODIFIED, G_SKILLS_TO_EMP.TEST_SCORE, ");
         sql.append(" G_SKILLS_TO_EMP.DATE_TESTED, G_SKILLS_TO_EMP.TEST_RESULT, ");
         sql.append(" TM_PERSONNEL.FIRSTNAME, TM_PERSONNEL.LASTNAME, ");
-        sql.append(" G_INSP_SKILL_LEVEL.SKILL_DESC  ");
+        sql.append(" G_INSP_SKILL_LEVEL.SKILL_DESC, TM_PERSONNEL.LOGINID,  TM_PERSONNEL.PERSONNEL_ID ");
         sql.append(" FROM TM_PERSONNEL_BUM LEFT JOIN G_SKILLS_TO_EMP  ");
         sql.append(" ON (TM_PERSONNEL_BUM.PISN=G_SKILLS_TO_EMP.PISN) ");
         sql.append(" AND (TM_PERSONNEL_BUM.BUSINESS_UNIT=G_SKILLS_TO_EMP.BUSINESS_UNIT)  ");
@@ -1730,10 +1758,12 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" AND (G_SKILLS_TO_EMP.BUSINESS_UNIT=G_INSP_SKILL_LEVEL.BUSINESS_UNIT) , TM_PERSONNEL ");
         sql.append(" WHERE (TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN)  ");
         sql.append(" AND (G_SKILLS_TO_EMP.R_STATUS = 'A')  ");
-        sql.append(" AND (G_SKILLS_TO_EMP.PISN IN ( ");
-        sql.append("        SELECT PISN FROM TM_PERSONNEL ");
-        sql.append("        WHERE LOGINID = :loginId ");
-        sql.append(" )) ");
+        if(!isNullorEmpty(request.getLoginId())) {
+            sql.append(" AND (G_SKILLS_TO_EMP.PISN IN ( ");
+            sql.append("        SELECT PISN FROM TM_PERSONNEL ");
+            sql.append("        WHERE LOGINID = :loginId ");
+            sql.append(" )) ");
+        }
         sql.append(" AND (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit)  ");
         sql.append(" AND ((G_SKILLS_TO_EMP.LOGINID IS NULL) OR (G_SKILLS_TO_EMP.LOGINID = '')) ");
         if(!isNullorEmpty(request.getPersonnelId())) {
@@ -1754,6 +1784,7 @@ public class TrainingManagementDAO extends BaseDAO {
         if(!isNullorEmpty(request.getSkillLevel())) {
             sql.append(" AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel) ");
         }
+        sql.append(" ORDER BY LASTNAME, FIRSTNAME, LOGINID, PERSONNEL_ID ASC \n");
         return sql.toString();
     }
 }

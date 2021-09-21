@@ -1,4 +1,4 @@
-// LINT_TAG D7F0648A7EB5C90CF334BACB8CE06D63F0E7D2AEEF2397459A09091E44FDF90B
+// LINT_TAG A69122BFF81688368E705DFF047A419CFC8659FF46275EE3C45A3B52310D2B22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,9 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -30,13 +30,14 @@ public class GTaskCode extends DomainBase {
     private String taskPlanCompletion;
     private String stringTaskPlanMtsn;
     private String whoModified;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String appliesToAPQ;
     private String header;
     private String riskAssesmentRequired;
     private String alwScheduleStatImpactApq;
+    private String appliesToCm;
     
     public GTaskCode() {
     }
@@ -196,5 +197,13 @@ public class GTaskCode extends DomainBase {
 
     public void setAlwScheduleStatImpactApq(String alwScheduleStatImpactApq) {
         this.alwScheduleStatImpactApq = alwScheduleStatImpactApq;
+    }
+
+    public String getAppliesToCm() {
+        return appliesToCm;
+    }
+
+    public void setAppliesToCm(String appliesToCm) {
+        this.appliesToCm = appliesToCm;
     }
 }

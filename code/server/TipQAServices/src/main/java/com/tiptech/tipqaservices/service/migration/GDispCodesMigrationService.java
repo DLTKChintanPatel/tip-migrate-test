@@ -1,4 +1,4 @@
-// LINT_TAG E45365CB909BA86B4058950231BC4E86741F13E19C06C4381424E200C31B3C31
+// LINT_TAG 8D6587AA26ACDB0B62205597908A66553AC596D2ED180965DF09F4CBEB99CEE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
@@ -51,10 +51,10 @@ public class GDispCodesMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, dispCode.getDisCode());
                 }
                 for (String dispCode : newDispCodes) {
-                    exportTracker.logExportFailure(recordType, dispCode, null);
+                    exportTracker.logNotFound(recordType, dispCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newDispCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newDispCodes, ex);
                 throw ex;
             }
         }
@@ -63,35 +63,39 @@ public class GDispCodesMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgDispCodesList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GDispCodes> existingDispCode = getExistingDispCodeMap(resultantMigrationDTO.getgDispCodesList(), businessUnitList);
-            for (GDispCodes dispCode : resultantMigrationDTO.getgDispCodesList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingDispCode.get(dispCode.getDisCode()) != null, importTracker);
-                RecordAndStatus<GDispCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDispCodesMap(), dispCode.getDisCode(), dispCode);
-                if (!isNull(operationType)) {
-                    try {
-                        dispCode.setDateRevised(currentDate);
-                        dispCode.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GDispCodes previousRecord = existingDispCode.get(dispCode.getDisCode());
-                            dispCode.setGDispCodesPk(previousRecord.getGDispCodesPk());
-                            dispCode.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            dispCode.setGDispCodesPk(0);
-                            dispCode.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GDispCodes> existingDispCode = getExistingDispCodeMap(resultantMigrationDTO.getgDispCodesList(), businessUnitList);
+                for (GDispCodes dispCode : resultantMigrationDTO.getgDispCodesList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingDispCode.get(dispCode.getDisCode()) != null, importTracker);
+                    RecordAndStatus<GDispCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDispCodesMap(), dispCode.getDisCode(), dispCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            dispCode.setDateRevised(currentDate);
+                            dispCode.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GDispCodes previousRecord = existingDispCode.get(dispCode.getDisCode());
+                                dispCode.setGDispCodesPk(previousRecord.getGDispCodesPk());
+                                dispCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                dispCode.setGDispCodesPk(0);
+                                dispCode.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            dispositionCodesDAO.saveOrUpdate(dispCode);
+                            importTracker.logSaveSuccessful(recordType, dispCode.getDisCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, dispCode.getDisCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        dispositionCodesDAO.saveOrUpdate(dispCode);
-                        importTracker.logSaveSuccessful(recordType, dispCode.getDisCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, dispCode.getDisCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, dispCode.getDisCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, dispCode.getDisCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

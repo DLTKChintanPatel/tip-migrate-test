@@ -1,4 +1,4 @@
-// LINT_TAG 327CE3B044EB6B37E1E6EFEBF40537247DE089E9A9445CB48B2123FAAFFFD3B2
+// LINT_TAG C154FFED4AB0336C5249D495A89238740D5D267EF480B710ABFA4EFC1B3CDC73
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -6,6 +6,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -50,8 +53,8 @@ public class GCharManagementHist extends DomainBase {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateExpires;
     private String businessUnit;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String rStatus;

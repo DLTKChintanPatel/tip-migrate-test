@@ -1,10 +1,11 @@
-// LINT_TAG B9D2EF185B5A83384D1527EEC4BB21A690829655786C5AE274BC03987120BF60
+// LINT_TAG 4CAD5057CAFC0A50EAA0B310F81FDB5668F19930CD9EF6B8972018E25C4A2C9F
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class TCMAllocationStatus extends DomainBase {
@@ -14,8 +15,8 @@ public class TCMAllocationStatus extends DomainBase {
     private String description;
     private String businessUnit;
     private String author;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date authoredAt;
     private String preventMaterialUsage;
     private String defaultForNewAllocation;

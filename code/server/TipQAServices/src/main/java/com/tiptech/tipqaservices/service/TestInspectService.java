@@ -1,4 +1,4 @@
-// LINT_TAG 99B60124E60A96F2ED95F8E6C68A1EE2F57D69F6C4E2D66369471868F41097E4
+// LINT_TAG B1363E127A542459F01F74CFE828647237F16DDCF348C36793486A45ED63FCCF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -725,7 +725,7 @@ public class TestInspectService {
         operationCodeWithExtension.setRevision(operationCodeWithExtension.getRevision() + 1L);
         operationCodeWithExtension.setAppliesToTc("T");
         operationCodeWithExtension.setWhoModified(userInfo.getLoginId());
-        operationCodeWithExtension.setDateModified(dateUtils.getCurrentDBDate());
+        operationCodeWithExtension.setDateModified(dateUtils.getCurrentUTCDate());
         operationDAO.saveOrUpdateOperationCode(operationCodeWithExtension, false);
     }
 
@@ -1002,7 +1002,7 @@ public class TestInspectService {
                     gSerialAssignRec.setCustSnMtsn(memoService.saveMemoHtml("G", gSerialAssignRec.getBusinessUnit(), requestData.getCommentsText(), gSerialAssignRec.getCustSnMtsn()));
                 }
                 gSerialAssignRec.setGSerialAssignPk(gSerialAssignPk);
-                gSerialAssignRec.setDateModified(dateUtils.getCurrentDBDate());
+                gSerialAssignRec.setDateModified(dateUtils.getCurrentUTCDate());
                 gSerialAssignRec.setWhoModified(userInfo.getLoginId());
                 gSerialAssignRec.setRevision(1);
                 gSerialAssignRec.setFromHost("F");
@@ -1019,7 +1019,7 @@ public class TestInspectService {
                         gSerialAssignRec.setCustSnMtsn(memoService.saveMemoHtml("G", gSerialAssignRec.getBusinessUnit(), requestData.getCommentsText(), gSerialAssignRec.getCustSnMtsn()));
                     }
                     gSerialAssignRec.setGSerialAssignPk(gSerialAssignPk);
-                    gSerialAssignRec.setDateModified(dateUtils.getCurrentDBDate());
+                    gSerialAssignRec.setDateModified(dateUtils.getCurrentUTCDate());
                     gSerialAssignRec.setWhoModified(userInfo.getLoginId());
                     gSerialAssignRec.setRevision(gSerialAssignRec.getRevision() + 1);
                     gSerialAssignDAO.updateGSerialAssign(gSerialAssignRec);
@@ -1244,7 +1244,7 @@ public class TestInspectService {
         gSnFromDb.setPartNumber(request.getNewPn());
         gSnFromDb.setWorkOrder(request.getNewWo());
         gSnFromDb.setWhoModified(userInfo.getLoginId());
-        gSnFromDb.setDateModified(dateUtils.getCurrentDBDate());
+        gSnFromDb.setDateModified(dateUtils.getCurrentUTCDate());
         gSnFromDb.setRevision(gSnFromDb.getRevision() + 1);
         if(itemMaster != null) {
             gSnFromDb.setModelNumber(itemMaster.getModelNumber());

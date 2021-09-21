@@ -1,4 +1,4 @@
-// LINT_TAG 643C749FAFD603A310C6D44DB93A1FFBF3507291DB7DC1DCD628856AE682C28F
+// LINT_TAG FCB3E1A711448B887C1B426539AEA6AC1D53F88BCA97EF89EA5006155F9DE1D1
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -51,10 +51,10 @@ public class GCountryCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, countryCode.getCountryCode() + ", " + moduleType);
                 }
                 for (String countryCode : newCountryCodes) {
-                    exportTracker.logExportFailure(recordType, countryCode + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, countryCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", newCountryCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", newCountryCodes, ex);
                 throw ex;
             }
         }
@@ -63,32 +63,36 @@ public class GCountryCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getCountryCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GCountryCode> existingCountryCode = getExistingCountryCodeMap(resultantMigrationDTO.getCountryCodeList());
-            for (GCountryCode countryCode : resultantMigrationDTO.getCountryCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCountryCode.get(countryCode.getCountryCode()) != null, importTracker);
-                RecordAndStatus<GCountryCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCountryCodeMap(), countryCode.getCountryCode(), countryCode);
-                if (!isNull(operationType)) {
-                    try {
-                        countryCode.setDateModified(currentDate);
-                        countryCode.setWhoModified(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GCountryCode previousRecord = existingCountryCode.get(countryCode.getCountryCode());
-                            countryCode.setGCountryCodePk(previousRecord.getGCountryCodePk());
-                        } else {
-                            countryCode.setGCountryCodePk(0);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GCountryCode> existingCountryCode = getExistingCountryCodeMap(resultantMigrationDTO.getCountryCodeList());
+                for (GCountryCode countryCode : resultantMigrationDTO.getCountryCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCountryCode.get(countryCode.getCountryCode()) != null, importTracker);
+                    RecordAndStatus<GCountryCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCountryCodeMap(), countryCode.getCountryCode(), countryCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            countryCode.setDateModified(currentDate);
+                            countryCode.setWhoModified(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GCountryCode previousRecord = existingCountryCode.get(countryCode.getCountryCode());
+                                countryCode.setGCountryCodePk(previousRecord.getGCountryCodePk());
+                            } else {
+                                countryCode.setGCountryCodePk(0);
+                            }
+                            countryCodeDAO.saveOrUpdate(countryCode);
+                            importTracker.logSaveSuccessful(recordType, countryCode.getCountryCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, countryCode.getCountryCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        countryCodeDAO.saveOrUpdate(countryCode);
-                        importTracker.logSaveSuccessful(recordType, countryCode.getCountryCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, countryCode.getCountryCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, countryCode.getCountryCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, countryCode.getCountryCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

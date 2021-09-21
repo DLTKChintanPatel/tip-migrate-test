@@ -1,4 +1,4 @@
-// LINT_TAG E5EA841440F8B702A0EFFD7A912A8889FA7115A6A7CB7090B79A0BA06F95A6C7
+// LINT_TAG 83D4BECAB602E5AC37EA15A113FCAE4AB3CF6233936A5D59AAE455DA84F6BEF8
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
@@ -52,10 +52,10 @@ public class GCaCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gCaCode.getCorrectCode() + ", " + moduleType);
                 }
                 for (String correctCode : filteredCorrectCodes) {
-                    exportTracker.logExportFailure(recordType, correctCode + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, correctCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCorrectCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredCorrectCodes, ex);
                 success = false;
             }
         }
@@ -78,34 +78,38 @@ public class GCaCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgCaCodeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GCaCode> existingCaCodeMap = getExistingCaCodeMap(resultantMigrationDTO.getgCaCodeList(), businessUnitList);
-            for (GCaCode gCaCode : resultantMigrationDTO.getgCaCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCaCodeMap.get(gCaCode.getCorrectCode()) != null, importTracker);
-                RecordAndStatus<GCaCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCorrectCodeMap(), gCaCode.getCorrectCode(), gCaCode);
-                if (!isNull(operationType)) {
-                    try {
-                        gCaCode.setDateRevised(currentDate);
-                        gCaCode.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GCaCode previousRecord = existingCaCodeMap.get(gCaCode.getCorrectCode());
-                            gCaCode.setGCaCodePk(previousRecord.getGCaCodePk());
-                            gCaCode.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            gCaCode.setGCaCodePk(0);
-                            gCaCode.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GCaCode> existingCaCodeMap = getExistingCaCodeMap(resultantMigrationDTO.getgCaCodeList(), businessUnitList);
+                for (GCaCode gCaCode : resultantMigrationDTO.getgCaCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCaCodeMap.get(gCaCode.getCorrectCode()) != null, importTracker);
+                    RecordAndStatus<GCaCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCorrectCodeMap(), gCaCode.getCorrectCode(), gCaCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            gCaCode.setDateRevised(currentDate);
+                            gCaCode.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GCaCode previousRecord = existingCaCodeMap.get(gCaCode.getCorrectCode());
+                                gCaCode.setGCaCodePk(previousRecord.getGCaCodePk());
+                                gCaCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                gCaCode.setGCaCodePk(0);
+                                gCaCode.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            gCaCodeDAO.saveOrUpdate(gCaCode);
+                            importTracker.logSaveSuccessful(recordType, gCaCode.getCorrectCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, gCaCode.getCorrectCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        gCaCodeDAO.saveOrUpdate(gCaCode);
-                        importTracker.logSaveSuccessful(recordType, gCaCode.getCorrectCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, gCaCode.getCorrectCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, gCaCode.getCorrectCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, gCaCode.getCorrectCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

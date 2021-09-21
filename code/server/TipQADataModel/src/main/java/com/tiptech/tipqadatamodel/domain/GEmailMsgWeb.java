@@ -1,5 +1,10 @@
-// LINT_TAG 6AC3632824E44F23F0C32349B0D6C6AFEE24CE333C6C4473ACD6CBEC4CB4E698
+// LINT_TAG 2F137FB3EF16E157184AAC599C4F2CA941CCCC68F58779559BBC8FA30DD5ED0D
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -12,7 +17,11 @@ public class GEmailMsgWeb extends DomainBase {
     private String messageType;
     private String messageText;
     private String comments;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date enteredDate;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date sentDate;
     private String rStatus;
     private String businessUnit;

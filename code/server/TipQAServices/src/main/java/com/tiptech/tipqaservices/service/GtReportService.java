@@ -1,4 +1,4 @@
-// LINT_TAG AAD9CEB692ADDC1670CEF276E315D49267FB45FDF111639CC232800E5EA7C98D
+// LINT_TAG 8A31A7C4C81C6EF774434C140C84CA94C11169F5DF9DA4FBAB32E1B0E49ECAB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,7 +97,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.enums.ReportEnums.GT_RR_APPRAISER_CHART_SERIES_TYPE;
-import java.util.Collections;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -120,6 +120,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -208,6 +209,9 @@ public class GtReportService {
     
     @Autowired
     private GtCalStdUsedDAO gtCalStdUsedDAO;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -379,10 +383,11 @@ public class GtReportService {
         return response;
     }
     
-    public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException { 
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+    public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException {
         List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);
+        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, simpleBuList);
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+        gtsnRecord.setCompleteDate(dateUtils.convertToBuTimeZone(gtsnRecord.getCompleteDate(), buTimeZoneId));
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Certificate Of Calibration");
         parameters.put("gtsn", gtsnRecord.getGtsn());
@@ -410,13 +415,15 @@ public class GtReportService {
         parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
         parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
 
-        MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
-        certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
-        certReportMemoReq.setModuleType("GT");
-        certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
-        String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
-        certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
-        parameters.put("certReportMemoText", certReportMemoText);
+        if(gtsnRecord.getCertReportMtsn() != null) {
+            MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
+            certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
+            certReportMemoReq.setModuleType("GT");
+            certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
+            String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
+            certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
+            parameters.put("certReportMemoText", certReportMemoText);
+        }
 
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
@@ -425,7 +432,7 @@ public class GtReportService {
             parameters.put("companyLogo", image);
         }
         if(!isNull(gtsnRecord)){
-            List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnitList, req.getGtsn());
+            List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(simpleBuList, req.getGtsn());
             for(gtToolCriteriaDTO crit : resultList){
                 //get Common or Specific Criteria
                 if(("C").equals(crit.getCritType()) || ("I").equals(crit.getCritType())){
@@ -605,20 +612,20 @@ public class GtReportService {
     public ReportResponseDTO downloadTransactionOutPdf(GtTransactionOutCvsDTO request) throws Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtTransactionOut" + File.separator + "gtTransactionOut.jasper";
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator
+                + "gtTransactionOut" + File.separator + ("v7".equals(request.getLabelType()) ?  "gtTransactionOut.jasper" : "gtTransactionOut_V9.jasper");
         List<ReportRequestToWriteDTO> fileListToZip = new ArrayList<>();
         for(int i=0;i<request.getCvsList().size();i++) {
             GtTransactionOutCvsDTO singleRequest = new GtTransactionOutCvsDTO();
             copyProperties(request, singleRequest);
             singleRequest.setCvsList(request.getCvsList().subList(i, i+1));
-            String fileName = request.getCvsList().get(i).getToolNum() + "_transactionOut.pdf";
+            String fileName = request.getCvsList().get(i).getToolNum() + ".pdf";
             ReportRequestToWriteDTO fileResponse = new ReportRequestToWriteDTO();
             fileResponse.setReportResponse(this.fillTransactionOutPdf(compiledReportFilePath, singleRequest, fileName));
             fileListToZip.add(fileResponse);
         }
         if(fileListToZip.size() == 1) {
             response = fileListToZip.get(0).getReportResponse();
-            response.setFilename("transactionOut.pdf");
         } else if (fileListToZip.size() > 1){
             response = reportService.generateZipReport(fileListToZip, "TransactionOutReport", userInfo.getBusinessUnit(), false);
         }
@@ -630,19 +637,21 @@ public class GtReportService {
         for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
             Map parameters = new HashMap();
             parameters.put("toolNum", csv.getToolNum());
-            parameters.put("locationCode", csv.getLocationCode());
+            if ("v7".equals(request.getLabelType())) {
+                parameters.put("locationCode", csv.getLocationCode());
+            } else {
+                parameters.put("partNumber", csv.getPartNumber());
+            }
             parameters.put("calDueDate", csv.getCalDueDate());
 
-            JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(new ArrayList<>());
-
             long start = System.currentTimeMillis();
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
             System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
             printList.add(jasperPrint);
         }
         ReportResponseDTO response = new ReportResponseDTO();
         if(isNullorEmpty(fileName)) {
-            fileName = "transactionOut.pdf";
+            fileName = request.getToolNum() + ".pdf";
         }
         reportService.exportToPdf(printList, response, fileName);
         
@@ -798,12 +807,16 @@ public class GtReportService {
     public ReportResponseDTO fillReprintReceiptsByEmployee(String compiledReportFilePath, GtReprintReceiptsRequestDTO request) throws JRException {
         List<GtReprintReceiptsByEmployeeDTO> reportList = gtReportsDAO.getReprintReceiptsByEmployee(request.getToolNum(), request.getLoginId(),
                 request.getGtype(), "O", request.getBusinessUnit());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         for (GtReprintReceiptsByEmployeeDTO rep : reportList) {
             if (rep.getToolUseOutMtsn() != null) {
                 String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getToolUseOutMtsn()), rep.getBusinessUnit()).getText();
                 comment = StringHelper.filterMemoTextForPdf(comment);
                 rep.setComments(comment);
             }
+            rep.setCalDueDate(dateUtils.convertToBuTimeZone(rep.getCalDueDate(), buTimeZoneId));
+            rep.setOutDate(dateUtils.convertToBuTimeZone(rep.getOutDate(), buTimeZoneId));
+            rep.setDueDate(dateUtils.convertToBuTimeZone(rep.getDueDate(), buTimeZoneId));
         }
         JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);
         Map parameters = new HashMap();
@@ -824,12 +837,15 @@ public class GtReportService {
     public ReportResponseDTO fillReprintReceiptsByTransfer(String compiledReportFilePath, GtReprintReceiptsRequestDTO request) throws JRException {
         List<GtReprintReceiptsByTransferDTO> reportList = gtReportsDAO.getReprintReceiptsByTransfer(request.getToolNum(), request.getLoginId(),
                 request.getGtype(), "O", request.getBusinessUnit());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         for (GtReprintReceiptsByTransferDTO rep : reportList) {
             if (rep.getTransUseOutMtsn() != null) {
                 String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getTransUseOutMtsn()), rep.getBusinessUnit()).getText();
                 comment = StringHelper.filterMemoTextForPdf(comment);
                 rep.setComments(comment);
             }
+            rep.setCalDueDate(dateUtils.convertToBuTimeZone(rep.getCalDueDate(), buTimeZoneId));
+            rep.setOutDate(dateUtils.convertToBuTimeZone(rep.getOutDate(), buTimeZoneId));
         }
         JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);
         Map parameters = new HashMap();
@@ -896,6 +912,8 @@ public class GtReportService {
         
         // Tool Number Identification Sub-Report
         List<GtMaster> identificationList = new ArrayList<>();
+
+        timeZoneConvertService.convertTimeZoneGTMaster(gtMaster);
         identificationList.add(gtMaster);
         JRBeanCollectionDataSource identificationData = new JRBeanCollectionDataSource(identificationList);
         parameters.put("identificationData", identificationData);

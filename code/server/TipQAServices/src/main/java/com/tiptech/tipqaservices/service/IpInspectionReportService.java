@@ -1,4 +1,4 @@
-// LINT_TAG 997607124247CFD514CE02B66BD180E22F39C0CCF20B6B41390758A1FFDBD738
+// LINT_TAG 97ADF9FD0819DF4AD69813A455F6A9B050F2261DB4E595607546FD87229413B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.IpCriteriaSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
@@ -23,6 +24,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -83,6 +85,12 @@ public class IpInspectionReportService {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     public ReportResponseDTO generateIpReportFormUI(IpReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -168,6 +176,7 @@ public class IpInspectionReportService {
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
         List<IpRecord> ipRecords = inspectionDAO.getIpRecords(ipSnList, buList);
+        timeZoneConvertService.convertTimeZoneForIpRecords(ipRecords);
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(ipRecords);
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("ItemDataSource", itemsJRBean);
@@ -217,6 +226,7 @@ public class IpInspectionReportService {
     private void fillDataSourceAndParametersForIpReport(IpReportRequestDTO request,
                                                         List<IPInspectRecord> ipRecordDataSource, Map parameters,
                                                         AttachmentManager attachMgr) throws Exception {
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         IPInspectDetailRequestDTO requestDTO = new IPInspectDetailRequestDTO();
         requestDTO.setIpsn(request.getIpsn());
         requestDTO.setBusinessunit(request.getBusinessUnit());
@@ -233,6 +243,9 @@ public class IpInspectionReportService {
             String inspectorRemarks = "";
             List<IpCriteriaSubReportDTO> ipCriteriaSubReportList = new ArrayList<>();
             IPInspectRecord ipRecord = ipRecordDetail.getIpRec();
+            ipRecord.setDateCompleted(dateUtils.convertToBuTimeZone(ipRecord.getDateCompleted(), buTimeZoneId));
+            ipRecord.setDateInsp(dateUtils.convertToBuTimeZone(ipRecord.getDateInsp(), buTimeZoneId));
+            ipRecord.setDateModified(dateUtils.convertToBuTimeZone(ipRecord.getDateModified(), buTimeZoneId));
             ipRecordDataSource.add(ipRecord);
 
             IpType ipType = ipRecordDetail.getIpTypeObj();
@@ -287,6 +300,8 @@ public class IpInspectionReportService {
             List<IpAbbreviatedCriteriaDTO> abbreviatedCriteriaDTO = new ArrayList<>();
 
             for (InspectionCriteriaDTO ipCriteria : ipRecordDetail.getSpecificCriteriaDTOList()) {
+                ipCriteria.setRevisionDate(dateUtils.convertToBuTimeZone(ipCriteria.getRevisionDate(), buTimeZoneId));
+                ipCriteria.setDateModified(dateUtils.convertToBuTimeZone(ipCriteria.getDateModified(), buTimeZoneId));
                 IpCriteriaSubReportDTO ipCriteriaRecord = new IpCriteriaSubReportDTO();
                 BeanUtils.copyProperties(ipCriteriaRecord, ipCriteria);
                 // Instructions
@@ -354,7 +369,7 @@ public class IpInspectionReportService {
             ipLotResultrecord.setQtyScrap(ipRecord.getQtyScrap());
             ipLotResultrecord.setQtyMrb(ipRecord.getQtyMrb());
             ipLotResultrecord.setDateCompleted(ipRecord.getDateCompleted());
-            ipLotResultrecord.setDateInsp(ipRecord.getDateInsp());
+            ipLotResultrecord.setDateInsp(dateUtils.convertToBuTimeZone(ipLotResultrecord.getDateInsp(), buTimeZoneId));
             ipLotResultrecord.setInspBy(ipRecord.getInspBy());
             ipLotResultrecord.setCountry(ipRecord.getCountry());
             ipLotResultrecord.setAdditionalChanges(ipRecord.getAdditionalChanges());

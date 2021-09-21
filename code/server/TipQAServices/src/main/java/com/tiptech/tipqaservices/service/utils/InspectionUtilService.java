@@ -363,7 +363,7 @@ public class InspectionUtilService {
                         }
                     }
 
-                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    Date currentDBDate = dateUtils.getCurrentUTCDate();
                     updateWOAndWOOperationStepRecordsForNC(
                         ipInspection.getWorkOrder(),
                         businessUnit,

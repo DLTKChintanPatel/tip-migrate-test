@@ -1,4 +1,4 @@
-// LINT_TAG 6F09F375306AF7882907246484C6581E9CA95B2F10B62DAA570A0E8223E0330A
+// LINT_TAG CF3D15CD0FD20A7D98328AB8DD1CF6587D68C487F95B076790FC5C41808C0C23
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -112,7 +112,6 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_RECORD.BUSINESS_UNIT, \n");
             sql.append("    RSK_RECORD.DUE_DATE, \n");
             sql.append("    RSK_RECORD.OWNER, \n");
-            sql.append("    RSK_RECORD.SCHEDULE_STATUS, \n");
             sql.append("    RSK_RECORD.RSK_EXTENSION, \n");
             sql.append("    RSK_RECORD.RSK_MSL_LEVEL, \n");
             sql.append("    RSK_RECORD.PROCESS_DATE_CLS, \n");
@@ -121,7 +120,6 @@ public class RiskManagementDAO extends BaseDAO {
 
             sql.append("    RSK_TASK_PLAN.RSK_TASK_PLAN_PK, \n");
             sql.append("    RSK_TASK_PLAN.TPSN, \n");
-            sql.append("    RSK_TASK_PLAN.ITEM, \n");
             sql.append("    RSK_TASK_PLAN.RISK, \n");
             sql.append("    RSK_TASK_PLAN.PT_AREAS_OF_IMP, \n");
             sql.append("    RSK_TASK_PLAN.SEVERITY, \n");
@@ -130,6 +128,7 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_TASK_PLAN.RISK_RATIO, \n");;
             sql.append("    RSK_TASK_PLAN.CA_REQUIRED, \n");
             sql.append("    RSK_TASK_PLAN.CANUMBER, \n");
+            sql.append("    CORRECT.CA_STATUS, \n");
             sql.append("    RSK_TASK_PLAN.ACTION, \n");
             sql.append("    RSK_TASK_PLAN.RE_EVAL_SEVERITY, \n");
             sql.append("    RSK_TASK_PLAN.RE_EVAL_LIKELIHOOD, \n");
@@ -142,6 +141,7 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_TASK_PLAN.WHO_MODIFIED AS RSK_TASK_PLAN_WHO_MOD, \n");
             sql.append("    RSK_TASK_PLAN.DATE_MODIFIED AS RSK_TASK_PLAN_DATE_MOD, \n");
             sql.append("    RSK_TASK_PLAN.ASSIGN_TO, \n");
+            sql.append("    RSK_TASK_PLAN.OWNER AS RSK_TASK_PLAN_OWNER, \n");
             sql.append("    RSK_TASK_PLAN.DATE_ACTION_DUE, \n");
             sql.append("    RSK_TASK_PLAN.DATE_EXTENDED, \n");
             sql.append("    RSK_TASK_PLAN.EXTENDED_BY, \n");
@@ -188,7 +188,8 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (RSK_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+            sql.append("LEFT JOIN CORRECT ON RSK_TASK_PLAN.CANUMBER = CORRECT.CANUMBER AND RSK_TASK_PLAN.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyRsksnCondition = rsksn != 0;
             if(getRecordWithOnlyRsksnCondition) {
@@ -523,9 +524,9 @@ public class RiskManagementDAO extends BaseDAO {
 
         String groupBy = req.getGroupBy();
         switch (groupBy) {
-            case "rskType":
-                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
-                break;
+//            case "rskType":
+//                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
+//                break;
             case "customer":
                 sql.append("ORDER BY RSK_RECORD.CUSTOMER_NUMBER, ");
                 break;
@@ -542,7 +543,7 @@ public class RiskManagementDAO extends BaseDAO {
                 sql.append("ORDER BY RSK_RECORD.RSK_SUPPLIER, ");
                 break;
             default:
-                sql.append("ORDER BY RSK_RECORD.SCHEDULE_STATUS, ");
+                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
                 break;
         }
         sql.append("RSK_RECORD.RSKNUMBER \n");

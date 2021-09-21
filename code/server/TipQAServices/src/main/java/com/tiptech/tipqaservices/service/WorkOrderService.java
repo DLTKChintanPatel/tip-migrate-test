@@ -1,4 +1,4 @@
-// LINT_TAG 429FC021BFDE2F713E3F204EC9C1B7687AAF5BD7E130C71008F2C59A545CF50D
+// LINT_TAG CF9DAEFBEB57925F9F7F18A8577100C53042502D625F202727345A3540F0967A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -174,6 +174,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderInstDetailReportDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -352,6 +353,9 @@ public class WorkOrderService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+    
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
 
 //    private static final String TRUE_FLAG = "T";
 
@@ -683,7 +687,13 @@ public class WorkOrderService {
         WorkOrderQueryResponseDTO response = new WorkOrderQueryResponseDTO();
         String busUnit = req.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
-        List<String> allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<String> allowedApprovalGroupsList = new ArrayList<>();
+        if(req.isIsFromDashboard() && !isNullorEmpty(req.getDashboardSelectedGroup())){
+            allowedApprovalGroupsList.add(req.getDashboardSelectedGroup());
+        } else {
+            allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        }
+
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
         int max = (int) setup.getMaxRecordCount();
         int maxplus = 0;
@@ -795,7 +805,7 @@ public class WorkOrderService {
                                                      List<String> businessUnitList) throws SQLException {
 
         List<SfePriority> sfePriorityListToSave = new ArrayList<>();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         boolean result = true;
         List<SfePriority> sfePriorityList = sfePriorityDAO.getWorkOrderSFEPriorityList(workOrderList, businessUnitList);
         List<GWorkOrders> gWorkOrdersList = workOrderDAO.getWorkOrders(workOrderList, "A", businessUnitList);
@@ -837,7 +847,9 @@ public class WorkOrderService {
 
     private void saveUpdateData(GWorkOrders workOrderNew, SaveWorkOrderResponseDTO response, SaveWorkOrderDataRequestDTO request, List<String> businessUnits) throws Exception, Throwable {
 
-        Date now = dateUtils.getCurrentDBDate();
+        String buTimeZoneId = userInfo.getTimeZoneInfo().getTimeZone();
+        Date now = dateUtils.convertToBuTimeZone(dateUtils.getCurrentUTCDate(), buTimeZoneId);
+        now = DateUtils.truncate(now);
         workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
         workOrderNew.setDateModifiedRouting(now);
         workOrderNew.setWorkOrderRevision(workOrderNew.getWorkOrderRevision()+1L);
@@ -1111,7 +1123,7 @@ public class WorkOrderService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(workOrder.getBusinessUnit());
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
 
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         if(!isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             RoutingDataRequestDTO opStepReqDTO = new RoutingDataRequestDTO();
             opStepReqDTO.setRouteCode(workOrder.getTemplateRouteCodeUsed());
@@ -2011,7 +2023,7 @@ public class WorkOrderService {
             workOrder.setChangeEventNum(workOrder.getChangeEventNum() + 1L);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1L);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
-            workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+            workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
             workOrder.setWhoModifiedRouting(userInfo.getLoginId());
             workOrderDAO.saveGWorkOrders(workOrder);
             //updated -- should not increase rev if change event is happened.
@@ -2100,7 +2112,7 @@ public class WorkOrderService {
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getQryResult().getWorkOrder(), req.getBusinessUnit());
         workOrder.setPlanningApprovalType(req.getQryResult().getPlanningApprovalType());
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
-        workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+        workOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         workOrder.setWhoModifiedRouting(userInfo.getLoginId());
         workOrderDAO.saveGWorkOrders(workOrder);
         return response;
@@ -2366,7 +2378,7 @@ public class WorkOrderService {
     private void saveSpecificInstructionsWithDataSegment(GWorkOrders workOrderNew , WoOpStepResultTextDTO woOpStepResult, List<SnSpecInstructions> instructionList)  throws Throwable {
         List<SnSpecInstructions> newInstructionList = new ArrayList<>();
         Map<Long, SnSpecInstructions> instructionRelList = new HashMap<>();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
 
         // preparing new instructions to clone
         for (SnSpecInstructions instruction : instructionList) {
@@ -2400,8 +2412,10 @@ public class WorkOrderService {
         for (WorkOrderTravelerDetailReportDTO detailReport : travelerList) {
             List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList = workOrderDAO.getWOTInProcessInspectionDetailReport(workOrder,
                     businessUnit, detailReport.getStepOrder(), serialNumber);
+            timeZoneConvertService.convertTimeZoneForTravelerIPDto(procesInspectionList);
             List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList = workOrderDAO.getWOTTransactionSequencesDetailReport(workOrder,
                     businessUnit, detailReport.getStepOrder(), detailReport.getStepOrderSub(), serialNumber);
+            timeZoneConvertService.convertTimeZoneForTravelerTransaction(transactionSequencesList);
             detailReport.setTransactionSequencesList(transactionSequencesList);
             detailReport.setProcesInspectionList(procesInspectionList);
 
@@ -2537,7 +2551,7 @@ public class WorkOrderService {
                         workOrder.getWorkOrder(),
                         workOrder.getBusinessUnit());
                 workOrderList.add(workOrder);
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 List<GWorkOrders> updatedWorkOrderList = new ArrayList<>();
                 for (GWorkOrders wo : workOrderList) {
                     GWorkOrders updatedWorkOrder = getWorkOrdersWithHoldStepUpdated(wo, request.getHoldStepOrder(), request.getHoldStepOrderSub(), currentDate);
@@ -2913,7 +2927,7 @@ public class WorkOrderService {
                                                                 Long routeNumber,
                                                                 long stepOrder,
                                                                 long stepOrderSub, Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn) throws SQLException {
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(workOrder.getBusinessUnit());
         List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
                 step.getOperationCode(),
@@ -3075,7 +3089,7 @@ public class WorkOrderService {
         }
 
         List <SnSpecInstructions> instructionsList = new ArrayList<>();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         for(SnSpecInstructions instruction : instructions){
             instructionsList.add(updateSpecificInstructionWithWoData(instruction, workOrder, "NEW", now));
         }

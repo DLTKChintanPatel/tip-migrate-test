@@ -1,4 +1,4 @@
-// LINT_TAG A33EA3D11E63D2C783099069AEB60DFDC26057223DC3912851F7C10CA0DCB294
+// LINT_TAG 25AAAE360D4690B9F672E8BFF3F131BDC1A379F33CC35E4E5CF8A51A44A72D35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,10 +13,10 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitHelperDAO;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -38,28 +38,28 @@ public class AgentInfoDTO {
     private String interfaceType;
     private String agentType;
     private String agentStatus;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date nextStartTime;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date lastRunTime;
     private long interfaceOptionsPk;
     private InterfaceOptions interfaceOptions;
     private long agentOprionsPk;
     private AgentOptions agentOptions;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String mrpVersion;
     private Date mrpDateRevised;
     
     private String interfaceOptionsString;
     private String agentOptionsString;
-    
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date lastImportDate;
 
     public AgentInfoDTO() {

@@ -1,4 +1,4 @@
-// LINT_TAG 96B748C87634172D9E41594BE8DCC5A851CB52AE150460EC6480C00B9FCCD9E6
+// LINT_TAG AD32FC679401429A761AE94CD601BE63E0BEBDD11D82CF36346E9709B1719896
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1150,7 +1150,7 @@ public class SpcDAO extends BaseDAO {
         numResult.setSessionSn(sessionSn);
         numResult.setCritSn(critSn);
         numResult.setMeasure(measure);
-        numResult.setDateModified(utilDAO.getDBCurrentDate());
+        numResult.setDateModified(utilDAO.getCurrentUTCDate());
         numResult.setResultCounter(resultCounter);
         numResult.setBusinessUnit(businessUnit);
         Session session = sessionFactory.getCurrentSession();

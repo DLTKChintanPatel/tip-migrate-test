@@ -1,4 +1,4 @@
-// LINT_TAG DF6AAE8D259B815B5FA4F060C1155D40F51465A4B93CDDE4EBE3D9B73BFB91FC
+// LINT_TAG 344799040668AA0C122B91282DF352AA09450CA3328EA4B33FB90CE564A45634
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -52,10 +52,10 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gProcessCodes.getProcessCode() + ", " + moduleType);
                 }
                 for (String processCode : filteredProcessCodes) {
-                    exportTracker.logExportFailure(recordType, processCode + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, processCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredProcessCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredProcessCodes, ex);
                 throw ex;
             }
         }
@@ -78,34 +78,38 @@ public class GProcessCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgProcessCodesList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GProcessCodes> existingProcessCodeMap = getExistingProcessCodeMap(resultantMigrationDTO.getgProcessCodesList(), businessUnitList);
-            for (GProcessCodes gProcessCode : resultantMigrationDTO.getgProcessCodesList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingProcessCodeMap.get(gProcessCode.getProcessCode()) != null, importTracker);
-                RecordAndStatus<GProcessCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getProcessCodesMap(), gProcessCode.getProcessCode(), gProcessCode);
-                if (!isNull(operationType)) {
-                    try {
-                        gProcessCode.setDateRevised(currentDate);
-                        gProcessCode.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GProcessCodes previousRecord = existingProcessCodeMap.get(gProcessCode.getProcessCode());
-                            gProcessCode.setGProcessCodesPk(previousRecord.getGProcessCodesPk());
-                            gProcessCode.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            gProcessCode.setGProcessCodesPk(0);
-                            gProcessCode.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GProcessCodes> existingProcessCodeMap = getExistingProcessCodeMap(resultantMigrationDTO.getgProcessCodesList(), businessUnitList);
+                for (GProcessCodes gProcessCode : resultantMigrationDTO.getgProcessCodesList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingProcessCodeMap.get(gProcessCode.getProcessCode()) != null, importTracker);
+                    RecordAndStatus<GProcessCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getProcessCodesMap(), gProcessCode.getProcessCode(), gProcessCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            gProcessCode.setDateRevised(currentDate);
+                            gProcessCode.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GProcessCodes previousRecord = existingProcessCodeMap.get(gProcessCode.getProcessCode());
+                                gProcessCode.setGProcessCodesPk(previousRecord.getGProcessCodesPk());
+                                gProcessCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                gProcessCode.setGProcessCodesPk(0);
+                                gProcessCode.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            gProcessCodesDAO.saveOrUpdate(gProcessCode);
+                            importTracker.logSaveSuccessful(recordType, gProcessCode.getProcessCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, gProcessCode.getProcessCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        gProcessCodesDAO.saveOrUpdate(gProcessCode);
-                        importTracker.logSaveSuccessful(recordType, gProcessCode.getProcessCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, gProcessCode.getProcessCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, gProcessCode.getProcessCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, gProcessCode.getProcessCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

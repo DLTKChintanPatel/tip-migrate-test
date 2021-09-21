@@ -1,4 +1,4 @@
-// LINT_TAG CF4662E44FD165E11835BC9ED8FE442E724DA0834A35F1598C22129D4B586627
+// LINT_TAG 772F4ED05BB63E66B0DCDB90A99774ECEB155ED03D3C25ECAF05936BE4341B42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,9 +22,11 @@ import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnitExt;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
@@ -432,7 +434,7 @@ public class BusinessUnitService {
             buFromDb = businessUnitDao.getGBusinessUnit(reqBuObj.getBusinessUnit(), session);
             buFromDb.setRStatus("I");
             buFromDb.setRevisedBy(userInfo.getLoginId());
-            buFromDb.setDateRevised(utilDAO.getDBCurrentDate(session));
+            buFromDb.setDateRevised(utilDAO.getCurrentUTCDate());
             buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
             session.saveOrUpdate(buFromDb);
         }
@@ -458,8 +460,9 @@ public class BusinessUnitService {
             }
             buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
             buFromDb.setRevisedBy(userInfo.getLoginId());
-            buFromDb.setDateRevised(utilDAO.getDBCurrentDate(session));
+            buFromDb.setDateRevised(utilDAO.getCurrentUTCDate());
             buFromDb.setGBusinessUnitPk(0);
+            addBusinessUnitExtension(reqBuObj, buFromDb);
             if("T".equals(reqBuObj.getIsCommentRevised())){
                 buFromDb.setHomescreenCommentsMtsn(memoService.saveMemoHtml("AC", reqBuObj.getBusinessUnit(), reqBuObj.getCommentText(), buFromDb.getHomescreenCommentsMtsn()));
             }
@@ -477,10 +480,10 @@ public class BusinessUnitService {
                             newChildBu.setControlInspectionsAtMbu(buFromDb.getControlInspectionsAtMbu());
                             newChildBu.setBusinessUnitRev(newChildBu.getBusinessUnitRev() + 1);
                             newChildBu.setRevisedBy(userInfo.getLoginId());
-                            newChildBu.setDateRevised(utilDAO.getDBCurrentDate(session));
+                            newChildBu.setDateRevised(utilDAO.getCurrentUTCDate());
                             newChildBu.setGBusinessUnitPk(0);
                             oldChildBu.setRStatus("I");
-                            businessUnitDao.updateBusinessUnit(session, newChildBu, null, oldChildBu);
+                            addBusinessUnitExtension(oldChildBu, newChildBu);
                         }
                     }
                 }
@@ -540,6 +543,17 @@ public class BusinessUnitService {
         }
         return response;        
     }
+
+    public void addBusinessUnitExtension(GBusinessUnit requestBusinessUnit, GBusinessUnit currentBusinessUnit) {
+        GBusinessUnitExt businessUnitExt = new GBusinessUnitExt();
+        if(requestBusinessUnit.getgBusinessUnitExt() != null) {
+            BeanUtils.copyProperties(requestBusinessUnit.getgBusinessUnitExt(), businessUnitExt);
+        }
+        BeanUtils.copyProperties(currentBusinessUnit, businessUnitExt);
+        currentBusinessUnit.setgBusinessUnitExt(businessUnitExt);
+        businessUnitExt.setgBusinessUnit(currentBusinessUnit);
+
+    }
     
     public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){
         getToolForBuCreateRequestDTO response = new getToolForBuCreateRequestDTO();
@@ -552,10 +566,14 @@ public class BusinessUnitService {
         String lData = request.getStrReportHeaderImage();
         
         Session session = sessionFactory.getCurrentSession();
-        
-        businessUnit.setDateRevised(utilDAO.getDBCurrentDate(session));
+
+        businessUnit.setIpTypeCodeDefault(getDefaultIpTypeCode());
+        businessUnit.setDateRevised(utilDAO.getCurrentUTCDate());
         businessUnit.setBusinessUnitRev(1);
         businessUnit.setRevisedBy(userInfo.getLoginId());
+        addBusinessUnitExtension(request.getBusinessUnitObj(), businessUnit);
+
+
         if ("T".equals(businessUnit.getBuIsMasterBu())) {
             businessUnit.setParentBu(businessUnit.getBusinessUnit());
         } else if (!isNullorEmpty(businessUnit.getParentBu())) {
@@ -615,7 +633,7 @@ public class BusinessUnitService {
         newGt.setBusinessUnit(busUnit);
         newGt.setTypeRev(1);
         newGt.setWhoModified(userInfo.getLoginId());
-        newGt.setRevDate(utilDAO.getDBCurrentDate(session));
+        newGt.setRevDate(utilDAO.getCurrentUTCDate());
         newGt.setGtype("DFLT");
         gtTypeDao.saveOrUpdateGtType(session, newGt, true);
         
@@ -668,7 +686,8 @@ public class BusinessUnitService {
         ApqPwadmin apqPwadmin = new ApqPwadmin();
         FmePwadmin fmePwadmin = new FmePwadmin();
         RskPwadmin rskPwadmin = new RskPwadmin();
-        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, rskPwadmin, ADMIN_GROUP, businessUnit);
+        CmPwadmin cmPwadmin = new CmPwadmin();
+        securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, apqPwadmin, fmePwadmin, rskPwadmin, cmPwadmin, ADMIN_GROUP, businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "F", "F");
         businessUnitHelperDao.saveOrUpdateObjectInDb(secGroup, session);
@@ -720,7 +739,7 @@ public class BusinessUnitService {
     
     private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         if(isNullorEmpty(businessUnitObj.getParentBu()) || "T".equals(businessUnitObj.getBuIsMasterBu())){
-            Date currDate =  dateUtils.getCurrentDBDate();
+            Date currDate =  dateUtils.getCurrentUTCDate();
             GtStatus gtStatus1 = new GtStatus(0, "I", "Inactive Tool", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
             GtStatus gtStatus2 = new GtStatus(0, "IC", "Checked In from Customer", "F",businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
             GtStatus gtStatus3 = new GtStatus(0, "IE", "Checked in by Employee", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
@@ -734,7 +753,7 @@ public class BusinessUnitService {
             GtStatus gtStatus11 = new GtStatus(0, "TO", "Transferred Out", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
             String businessUnit = businessUnitObj.getBusinessUnit();
             ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
-            GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", Long.valueOf(0), Long.valueOf(1), Long.valueOf(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", Long.valueOf(0), "F", "F", "F", "F");
+            GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentUTCDate(), businessUnitObj.getRevisedBy(), "T", "T", Long.valueOf(0), Long.valueOf(1), Long.valueOf(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", Long.valueOf(0), "F", "F", "F", "F");
     //        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
             businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
             businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus1, session);
@@ -762,7 +781,7 @@ public class BusinessUnitService {
     private void handleIpModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
         ZNextId zNextIdForIpCrit = new ZNextId(0, "IP_CRITERIA", "CRIT_SN", 1, businessUnit);
-        IpCriteria ipCriteria = new IpCriteria(0, 1, "DFLT", "DFLT", "DFLT", "DFLT", Long.valueOf(1), "Default Criteria", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "%", "DFLT", "N", "T", "T", "T", Long.valueOf(1), Long.valueOf(100), Long.valueOf(0), "T", 0, businessUnit, "C", "A", 0, "A", "T", String.valueOf(1), 0, "F", Long.valueOf(0), "F", "F", Long.valueOf(0), "F", "F", "F", "F");
+        IpCriteria ipCriteria = new IpCriteria(0, 1, "DFLT", "DFLT", "DFLT", "DFLT", Long.valueOf(1), "Default Criteria", "F", dateUtils.getCurrentUTCDate(), businessUnitObj.getRevisedBy(), "%", "DFLT", "N", "T", "T", "T", Long.valueOf(1), Long.valueOf(100), Long.valueOf(0), "T", 0, businessUnit, "C", "A", 0, "A", "T", String.valueOf(1), 0, "F", Long.valueOf(0), "F", "F", Long.valueOf(0), "F", "F", "F", "F");
         IpType ipType = new IpType();
         this.getDefaultIpType(ipType, businessUnit);
         IpSetup ipSetup = new IpSetup();
@@ -817,7 +836,7 @@ public class BusinessUnitService {
         Connection conn = getConnection();
         long gAgentServersPk = getAgentServersKey(session);
         String businessUnit = businessUnitObj.getBusinessUnit();
-        java.sql.Timestamp creationDate = new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime());
+        java.sql.Timestamp creationDate = new java.sql.Timestamp(dateUtils.getCurrentUTCDate().getTime());
 
         if(isNullorEmpty(mrpType)){
             businessUnitHelperDao.insertDefaultHostInfo(session, businessUnit);
@@ -882,7 +901,7 @@ public class BusinessUnitService {
         imSetup.setMatlOverConsNotifTemplate("");
         imSetup.setReqToolNum("T");
         imSetup.setRevisedBy(userInfo.getLoginId());
-        imSetup.setRevisionDate(dateUtils.getCurrentDBDate());
+        imSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
         imSetup.setRevision(1);
         imSetup.setStockRoom("");
         imSetup.setToolNumValidate("N");
@@ -1002,15 +1021,19 @@ public class BusinessUnitService {
         ipType.setProcessGrpOrd(Long.valueOf(1));
         ipType.setDfltNewInspType("L");
         ipType.setCountry("USA");
-        ipType.setTypeCode("DEFAULT");
+        ipType.setTypeCode(getDefaultIpTypeCode());
         ipType.setBusinessUnit(businessUnit);
         ipType.setTypeRev(1);
         ipType.setTypeDesc("Default Inspection Type");
         ipType.setTypeOrder(Long.valueOf(1));
-        ipType.setRevisionDate(dateUtils.getCurrentDBDate());
+        ipType.setRevisionDate(dateUtils.getCurrentUTCDate());
         ipType.setRevisedBy("system");
         ipType.setLockManProcRef("F");
         
+    }
+
+    private String getDefaultIpTypeCode() {
+        return "DEFAULT";
     }
     
     
@@ -1018,7 +1041,7 @@ public class BusinessUnitService {
         ipSetup.setIpSetupPk(0);
         ipSetup.setIpsetupSn(1);
         ipSetup.setIgnorePartRev("T");
-        ipSetup.setRevisionDate(dateUtils.getCurrentDBDate());
+        ipSetup.setRevisionDate(dateUtils.getCurrentUTCDate());
         ipSetup.setRevisedBy("system");
         ipSetup.setDfltKeyValue("N/A");
         ipSetup.setSkipCoOfOrigin("F");

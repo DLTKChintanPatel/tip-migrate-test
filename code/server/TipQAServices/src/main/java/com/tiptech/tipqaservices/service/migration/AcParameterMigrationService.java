@@ -1,4 +1,4 @@
-// LINT_TAG 41E3B16A4662160406366FDF9A7F1A6CD65A0C678B1C6CEEBC6122B79CB2482C
+// LINT_TAG FE55155E7AC9FDD51381EB8C730F665A29BD6203AD57681B6E1850B690CE101D
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -48,7 +48,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
             try {
                 String dfltAcBuString = MigrationEnums.BU_STRING.DFLT_AC.getValue();
                 GSetupDTO gSetupDTO = globalProductSetupService.getGSetup("", "");
-                if(isNull(gSetupDTO)) {
+                if (isNull(gSetupDTO)) {
                     return;
                 }
                 if (gSetupDTO.getCommentsMtsn() != null && gSetupDTO.getCommentsMtsn() > 0) {
@@ -61,9 +61,9 @@ public class AcParameterMigrationService extends BaseMigrationService {
                 GSetupDTO exportableGSetup = new GSetupDTO();
                 PropertyHelper.copyProperties(gSetupDTO, exportableGSetup, getGSetupIgnoreProperties());
                 resultantMigrationDTO.setAcParameters(exportableGSetup);
-                exportTracker.logExportSuccess(recordType, "No Record Details");
+                exportTracker.logExportSuccess(recordType, "");
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, "No Record Details", ex);
+                exportTracker.logExportFailure(recordType, "", ex);
                 throw ex;
             }
         }
@@ -89,7 +89,7 @@ public class AcParameterMigrationService extends BaseMigrationService {
                 "clientModuleList",
                 "clientEnabledModules"
         };
-        return  propertiesToIgnore;
+        return propertiesToIgnore;
     }
 
 
@@ -98,14 +98,14 @@ public class AcParameterMigrationService extends BaseMigrationService {
                 && !isNull(resultantMigrationDTO.getAcParameters())) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             GSetupDTO acParameters = resultantMigrationDTO.getAcParameters();
             ImportTracker.OPERATION_TYPE operationType = ImportTracker.OPERATION_TYPE.OVERWRITE;
             try {
                 saveOrUpdateAcParameterMigrationData(acParameters, currentDate, importTracker);
-                importTracker.logSaveSuccessful(recordType, "No Record Details", operationType);
+                importTracker.logSaveSuccessful(recordType, "", operationType);
             } catch (Exception ex) {
-                importTracker.logException(recordType, "No Record Details", operationType, ex);
+                importTracker.logException(recordType, "", operationType, ex);
             }
         }
     }

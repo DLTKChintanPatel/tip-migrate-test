@@ -569,7 +569,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         TcmBondingMaterialLabelDTO response = null;
         if(records != null && !records.isEmpty()) {
             response = new TcmBondingMaterialLabelDTO(records.get(0));
-            response.setCurrentDate(dateUtils.getCurrentDBDate());
+            response.setCurrentDate(dateUtils.getCurrentUTCDate());
             response.setExpirationTime(response.getRoomTemperatureExpirationDate());
             String concatenatedSupplierSiteCode = response.getSupplier();
             if(!StringHelper.isNullorEmpty(response.getSiteCode()) && !("N/A".equals(response.getSiteCode()))) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8CCD7D02BF27085D108F168A9E9D068706A1A3CD32F074A4E6FDC1B759963ADE
+// LINT_TAG 75DD3B105E8ADD60FD934DFD7C8BE1764352A33D18CFB7A65FFE4FEE88143528
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,6 +162,9 @@ public class ReportService {
 
     @Autowired
     CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
 
     /**
      * Convert only one report to pdf stream
@@ -980,7 +983,7 @@ public class ReportService {
         JRBeanCollectionDataSource ganttTaskDataSource = new JRBeanCollectionDataSource(createParentChildAssociation(convertMilestones(request.getGanttChartTaskDataWithoutNull())));
 
         List<String> seriesNamesWithColors = new ArrayList<>();
-        seriesNamesWithColors.add("Blank;#66ff66");
+        seriesNamesWithColors.add("Blank;#3693F8");
         seriesNamesWithColors.add("Blank-Child;#3693F8");
         seriesNamesWithColors.add("Pending;#ffff00");
         seriesNamesWithColors.add("Late;#ff3333");
@@ -1548,5 +1551,21 @@ public class ReportService {
                 .findFirst().orElse(null);
         setValuesFromAttributesForTimeLepas(timeLapseDto, gridRow, uiElement);
         setValuesForTimeLepasFromOperationTimeLepas(timeLapseDto, operationTimeLapseRecord);
+    }
+
+    public List<UiElemRecDTO> getCustomElementsWithoutDrawerElements( String screenName, String drawerView, String typeCode, long typeRev, String businessUnit, List<UiElemRecDTO> custRec) {
+
+        List<Long> excludeCustom = null;
+        LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, typeCode, typeRev, businessUnit);
+
+        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName(drawerView);
+            excludeCustom = getCustomId(excludeView);
+        }
+
+        List<Long> finalExcludeCustom = excludeCustom;
+        List<UiElemRecDTO> temp = custRec.stream().filter(item -> ((item.getScreenName().equals(screenName)) && (!finalExcludeCustom.contains(item.getElementId())))).collect(
+                Collectors.toList());
+        return temp;
     }
 }

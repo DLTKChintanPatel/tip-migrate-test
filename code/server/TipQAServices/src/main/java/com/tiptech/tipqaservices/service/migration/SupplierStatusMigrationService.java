@@ -1,4 +1,4 @@
-// LINT_TAG 526DDD421F075E43FF9C0ADB6919DBC0F9E069382B38B5B616CE211E2B5FDBEF
+// LINT_TAG BA522BBD68944F99C11DAD8CC6A2EC2DF2F9471B4A0B0EA18C6533357F01D5BD
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
@@ -51,10 +51,10 @@ public class SupplierStatusMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, supplierStatus.getSupplierStatus() + ", AM");
                 }
                 for (String supplierStatus : newStatuses) {
-                    exportTracker.logExportFailure(recordType, supplierStatus + ", AM", null);
+                    exportTracker.logNotFound(recordType, supplierStatus + ", AM");
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(AM)", String.join(", ", newStatuses), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(AM)", newStatuses, ex);
                 throw ex;
             }
         }
@@ -73,35 +73,39 @@ public class SupplierStatusMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getSupplierStatusList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, SrValidStatus> existingSupplierStatus = getExistingSupplierStatusMap(resultantMigrationDTO.getSupplierStatusList(), businessUnitList);
-            for (SrValidStatus supplierStatus : resultantMigrationDTO.getSupplierStatusList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSupplierStatus.get(supplierStatus.getSupplierStatus()) != null, importTracker);
-                RecordAndStatus<SrValidStatus> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getSupplierStatusMap(), supplierStatus.getSupplierStatus(), supplierStatus);
-                if (!isNull(operationType)) {
-                    try {
-                        supplierStatus.setDateRevised(currentDate);
-                        supplierStatus.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            SrValidStatus previousRecord = existingSupplierStatus.get(supplierStatus.getSupplierStatus());
-                            supplierStatus.setSrValidStatusPk(previousRecord.getSrValidStatusPk());
-                            supplierStatus.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            supplierStatus.setSrValidStatusPk(0);
-                            supplierStatus.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, SrValidStatus> existingSupplierStatus = getExistingSupplierStatusMap(resultantMigrationDTO.getSupplierStatusList(), businessUnitList);
+                for (SrValidStatus supplierStatus : resultantMigrationDTO.getSupplierStatusList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingSupplierStatus.get(supplierStatus.getSupplierStatus()) != null, importTracker);
+                    RecordAndStatus<SrValidStatus> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getSupplierStatusMap(), supplierStatus.getSupplierStatus(), supplierStatus);
+                    if (!isNull(operationType)) {
+                        try {
+                            supplierStatus.setDateRevised(currentDate);
+                            supplierStatus.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                SrValidStatus previousRecord = existingSupplierStatus.get(supplierStatus.getSupplierStatus());
+                                supplierStatus.setSrValidStatusPk(previousRecord.getSrValidStatusPk());
+                                supplierStatus.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                supplierStatus.setSrValidStatusPk(0);
+                                supplierStatus.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            supplierStatusCodesDAO.saveOrUpdate(supplierStatus);
+                            importTracker.logSaveSuccessful(recordType, supplierStatus.getSupplierStatus(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, supplierStatus.getSupplierStatus(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        supplierStatusCodesDAO.saveOrUpdate(supplierStatus);
-                        importTracker.logSaveSuccessful(recordType, supplierStatus.getSupplierStatus(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, supplierStatus.getSupplierStatus());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, supplierStatus.getSupplierStatus(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, supplierStatus.getSupplierStatus());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
