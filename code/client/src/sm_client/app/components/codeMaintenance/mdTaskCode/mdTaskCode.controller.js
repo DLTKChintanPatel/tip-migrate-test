@@ -1,4 +1,4 @@
-// LINT_TAG D280E69F1E0A485EA9457408B70D0A63D80E62BC0CD6F18751BC540DD922D925
+// LINT_TAG 8C4E529DF4D832281BA5F686BB18587B1883B2D7780CD8B47826034D957C6D04
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -17,6 +17,8 @@ class MDTaskCodeController extends CodeMaintenanceController {
         this.mdTaskCodeService = mdTaskCodeService;
         this.vari = this.dataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
+        this.domain.disableNavigation = true;
+        this.domain.disableDelete = true;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -97,11 +99,11 @@ class MDTaskCodeController extends CodeMaintenanceController {
     }
 
     disableNext() {
-        return this.domain.recordEdited || !this.domain.originalGridData.length || this.domain.currentRecordIndex == this.domain.originalGridData.length - 1;
+        return this.domain.recordEdited || !this.domain.originalGridData.length || this.domain.currentRecordIndex == this.domain.originalGridData.length - 1 || this.domain.disableNavigation;
     }
 
     disablePrev() {
-        return this.domain.recordEdited || !this.domain.originalGridData.length || !this.domain.currentRecordIndex;
+        return this.domain.recordEdited || !this.domain.originalGridData.length || !this.domain.currentRecordIndex || this.domain.disableNavigation;
     }
 
     disableAdd() {
@@ -109,7 +111,7 @@ class MDTaskCodeController extends CodeMaintenanceController {
     }
 
     disableDelete() {
-        return this.domain.recordEdited || this.domain.isScreenReadOnly;
+        return this.domain.recordEdited || this.domain.isScreenReadOnly || this.domain.disableDelete;
     }
 
     disableSaveOrCancel() {

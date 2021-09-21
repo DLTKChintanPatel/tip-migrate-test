@@ -1,4 +1,4 @@
-// LINT_TAG 84C5FD8A53F201AF8D1D39E7022CB3AD6297ED2B4B545206234BE84F9A642AC8
+// LINT_TAG DE9215710DD64ED174FAE110CA2B692504A753CC4C6279CDD77E3BD5E30AB529
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -29,6 +29,8 @@ class MDTaskCodeListController extends MDTaskCodeController {
             self.changeSelectedRow();
         });
         this.domain.createMapSource();
+        this.domain.disableNavigation = false;
+        this.domain.disableDelete = false;
         this.loadData();
     }
 
