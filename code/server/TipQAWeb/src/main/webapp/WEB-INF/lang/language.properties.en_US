@@ -11135,3 +11135,5 @@ FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE=Force Component Details By Defect Code
 CONTROL_TYPE_HOURS = Control Type Hours
 CONTROL_TYPE_USE = Control Type Use
 APPLIES_TO_EVENT = Applies to Event
+RELATED_PART_NUMBERS = Related Part Numbers
+RELATED_PN = Related PN

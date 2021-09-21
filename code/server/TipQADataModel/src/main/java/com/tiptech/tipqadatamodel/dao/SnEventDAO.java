@@ -1,10 +1,13 @@
-// LINT_TAG 3F8A0D0822F193172E5E9FB0F1BE11CE95304E9B54047451456149063D51FF10
+// LINT_TAG E667B967DE02597E86EE1DB76C9B8611413825C5DC74E25E1B0B7BB8233652F9
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.SnEvent;
 import com.tiptech.tipqadatamodel.domain.SnEventHist;
 import com.tiptech.tipqadatamodel.domain.SnEventPartNumberRel;
+import com.tiptech.tipqadatamodel.domain.SnEventSegmentRel;
 import com.tiptech.tipqadatamodel.dto.EventPartNumberRelDTO;
+import com.tiptech.tipqadatamodel.dto.EventSegmentRelDTO;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -184,6 +187,89 @@ public class SnEventDAO extends BaseDAO{
         } else {
             return new ArrayList<>();
         }
+    }
+
+    @Transactional
+    public List<SnEventSegmentRel> getActualEventSegmentRelList(String businessUnit, String eventType, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if (!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(SnEventSegmentRel.class, conditions);
+    }
+
+    @Transactional
+    public List<EventSegmentRelDTO> getEventSegmentRelList(String businessUnit, String eventType, String rStatus) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT \n");
+        sql.append("R.SN_EVENT_SEGMENT_REL_PK, \n");
+        sql.append("R.EVENT_TYPE, \n");
+        sql.append("R.BUSINESS_UNIT, \n");
+        sql.append("R.ELEMENT_ID, \n");
+        sql.append("R.ORIG_BUSINESS_UNIT, \n");
+        sql.append("R.R_STATUS, \n");
+        sql.append("R.WHO_MODIFIED, \n");
+        sql.append("R.DATE_MODIFIED, \n");
+        sql.append("R.APPLIES_TO_EVENT, \n");
+        sql.append("UE.LABEL, \n");
+        sql.append("UE.ELEMENT_TYPE, \n");
+        sql.append("UE.SEGMENT_STYLE, \n");
+        sql.append("UE.SEGMENT_STYLE_FORM_DATA, \n");
+        sql.append("UE.SEGMENT_STYLE_HOURS, \n");
+        sql.append("UE.SEGMENT_STYLE_USE \n");
+        sql.append("FROM SN_EVENT_SEGMENT_REL R \n");
+        sql.append("INNER JOIN G_UI_ELEMENTS UE \n");
+        sql.append("    ON R.ELEMENT_ID = UE.ELEMENT_ID AND R.ORIG_BUSINESS_UNIT = UE.BUSINESS_UNIT \n");
+        sql.append("WHERE R.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND UE.REVISION = \n");
+        sql.append("    (SELECT MAX(UF.REVISION) FROM G_UI_ELEMENTS UF \n");
+        sql.append("     WHERE UF.ELEMENT_ID = R.ELEMENT_ID AND UF.BUSINESS_UNIT = R.ORIG_BUSINESS_UNIT) \n");
+        sql.append("AND R.EVENT_TYPE = :eventType \n");
+
+        if(!isNullorEmpty(rStatus)) {
+            sql.append("AND R.R_STATUS = :rStatus \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("eventType", eventType);
+
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<Object[]> objList = query.list();
+
+        if (!isNull(objList)) {
+            return objList.stream().map(item -> new EventSegmentRelDTO(item)).collect(Collectors.toList());
+        } else {
+            return new ArrayList<>();
+        }
+    }
+
+    @Transactional
+    public List<GItemMaster> getEventSegmentRelParts(String businessUnit, long elementId) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT IM.* \n");
+        sql.append("FROM G_ITEM_MASTER IM \n");
+        sql.append("INNER JOIN G_ITEM_MASTER_REL_SEGMENT RS \n");
+        sql.append("ON IM.PART_NUMBER = RS.PART_NUMBER AND IM.BUSINESS_UNIT = RS.BUSINESS_UNIT \n");
+        sql.append("AND IM.R_STATUS = 'A' AND RS.R_STATUS = 'A' \n");
+        sql.append("WHERE RS.ELEMENT_ID = :elementId AND RS.ORIG_BUSINESS_UNIT = :businessUnit \n");
+        sql.append("ORDER BY IM.PART_NUMBER ASC");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString(), GItemMaster.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("elementId", elementId);
+        return query.list();
     }
 
 }
