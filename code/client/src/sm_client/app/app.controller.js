@@ -1,4 +1,4 @@
-// LINT_TAG F7AB265584421EC138787192C354973C3C46EDF305068B9337C1A2A6A279E399
+// LINT_TAG A83B2D7A84537B457EDC7790A59BDC3B2E3384BB6FF30E11E892D244226DAC36
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2549,6 +2549,13 @@ class AppController extends ComponentController {
                                         "url":        "app.traceableelementtransactions.traceableelementtransactionsquery",
                                         "parentName": "app.traceableelementtransactions",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTransHist214 ? this.userData.menuAccessMap.SNfrmSnTransHist214.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214'),
+                                        "name":       lang.EVENTS,
+                                        "url":        "app.codemaintenance.events.eventsquery",
+                                        "parentName": "app.codemaintenance.events",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnEvents214 ? this.userData.menuAccessMap.SNfrmSnEvents214.accessType : "N"
                                     }
                                 ]
                             }

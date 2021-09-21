@@ -1,4 +1,4 @@
-// LINT_TAG 545881D77FF71A3E90B6ECE894AC5C0882FF9A7E76476A16013DCCB858354FA8
+// LINT_TAG 630C211AC622ACF6555DF9E62B25DF5BE2A835ED88FFED3A224A2FA614695616
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -16,6 +16,8 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         this.memoText = "";
         this.record = {};
         this.memoTextEdited = false;
+        this.domain.disableNavigation = false;
+        this.domain.disableDelete = false;
 
         let self = this;
         if (this.domain.newRecord) {
