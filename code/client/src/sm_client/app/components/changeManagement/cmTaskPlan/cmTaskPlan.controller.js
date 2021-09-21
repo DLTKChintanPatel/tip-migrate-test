@@ -1,4 +1,4 @@
-// LINT_TAG 187C677E6C1145EC73B16D2FB0575A38127046E9A0CB94C458DA0A443CD17FD9
+// LINT_TAG 8FF27CACC80A370C8A1EA986575C11CC2158920FFBF9CE56F40CE01845C5AFFE
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -462,8 +462,7 @@ class CmTaskPlanController extends ChangeManagementController {
         editorConfig.readOnly = 'vm.isScreenViewOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.taskDescText',
-            "readOnly": 'vm.isScreenViewOnly',
-            "disabled": 'false'
+            "readOnly": 'vm.isScreenViewOnly'
         };
         return editorConfig;
     }
@@ -500,8 +499,7 @@ class CmTaskPlanController extends ChangeManagementController {
         editorConfig.readOnly = 'vm.isScreenViewOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.taskResultsText',
-            "readOnly": 'vm.isScreenViewOnly',
-            "disabled": 'false'
+            "readOnly": 'vm.isScreenViewOnly'
         };
         return editorConfig;
     }
@@ -662,8 +660,7 @@ class CmTaskPlanController extends ChangeManagementController {
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
             "value":    'vm.cmTaskCodeText',
-            "readOnly": 'true',
-            "disabled": 'false'
+            "readOnly": 'true'
         };
         return editorConfig;
     }

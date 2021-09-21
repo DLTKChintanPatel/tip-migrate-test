@@ -1,4 +1,4 @@
-// LINT_TAG 6A22A3368BFA16D9A17DFF3FAA11F5DD9FEFE101BDC1974A99DCABACF1B14BFE
+// LINT_TAG A20E31F7C193700D35E882A99357192607AC7D3E95851F7A7DF3F78A4C0B2DFE
 'use strict';
 
 class CmTaskPlanService {
@@ -96,7 +96,7 @@ class CmTaskPlanService {
                     if (options.data.taskCode) {
                         container.append(`${options.data.taskCode} `);
                     }
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
+                    if (!self.isScreenReadOnly()) {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)($scope));
                     }
                 },
@@ -122,18 +122,6 @@ class CmTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang.TASK_CODE_DESC,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'isHeader',
-                "caption":            lang.HEADER,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.isHeader == 'T') ? true : false;
-                    return cellvalue;
-                },
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -175,7 +163,7 @@ class CmTaskPlanService {
                         container.append(`${options.data.assignTo} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                     }
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
+                    if (!self.isScreenReadOnly()) {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
                     }
                 },
