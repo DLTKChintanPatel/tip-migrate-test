@@ -1,4 +1,4 @@
-// LINT_TAG 3B3517C225CD1EB89DE426BD7B0F297AB1BEDE7915452D6FC12B0214452AE3CE
+// LINT_TAG 9BA810468ECDBF8FDE87CDCFBCF5F2215EEA8726A0443C893336F4E46796447F
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -23,6 +23,7 @@ class EventsPartNumbers extends EventsController {
 
         this.isScreenReadOnly = true;
         this.gridCanEdit = !this.isScreenReadOnly;
+        this.domain.isDataModified = false;
         this.active = true;
         this.deleteReactivateEnabled = false;
 
@@ -51,7 +52,7 @@ class EventsPartNumbers extends EventsController {
         });
 
         $scope.$on('SAVE_DATA', (event, arg) => {
-            this.savePartNumbers();
+            this.saveEventPartNumberRel();
         });
 
         $scope.$on('CANCEL_DATA', (event, arg) => {
@@ -77,8 +78,8 @@ class EventsPartNumbers extends EventsController {
             } );
         }
 
-        // this.eventsdomain.createNewDisable = false
-        // this.eventsdomain.deleteDisable = false
+        // this.domain.createNewDisable = false
+        // this.domain.deleteDisable = false
 
         // this.isDataModified = false
         this.loadDataOnScreen();
@@ -122,7 +123,7 @@ class EventsPartNumbers extends EventsController {
                     "businessUnit": row.businessUnit,
                     "partNumber":   row.partNumber
                 };
-                this.dataService.getIntervalControl(params).then(result => result.data).then(data => {
+                return this.dataService.getIntervalControl(params).then(result => result.data).then(data => {
                     let eventPartNumberRel = {
                         "eventType":        this.eventRecord.eventType,
                         "businessUnit":     this.userData.businessUnit,
@@ -194,7 +195,7 @@ class EventsPartNumbers extends EventsController {
     loadEventPartNumberRelList() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "partNumber":   this.eventRecord.partNumber,
+            "eventType":    this.eventRecord.eventType,
             "rstatus":      null
         };
         this.dataService.getEventPartNumberRelList(params).then(result => result.data).then(data =>{
@@ -224,11 +225,11 @@ class EventsPartNumbers extends EventsController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode":         'cell',
+            "allowEditing": false
         };
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
+            'dataSource': 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -241,28 +242,6 @@ class EventsPartNumbers extends EventsController {
                 e.component.selectRowsByIndexes( 0 );
             }
         };
-        gridConfig.onEditingStart = (e) => {
-            e.component.selectRows(e.data, false);
-            if (!this.active) {
-                e.cancel = true;
-            }
-            let hoursFields = [ 'intervalHours', 'intervalHoursWarn', 'lifeLimitHours', 'lifeHoursWarn' ];
-            if (hoursFields.includes(e.column.dataField) && e.data.segmentStyleHours != 'T' && e.data.segmentStyleHours != true) {
-                e.cancel = true;
-            }
-            let useFields = [ 'intervalUse', 'intervalUseWarn', 'lifeLimitUse', 'lifeUseWarn', 'lifeUse' ];
-            if (useFields.includes(e.column.dataField) && e.data.segmentStyleUse != 'T' && e.data.segmentStyleUse != true) {
-                e.cancel = true;
-            }
-        };
-        gridConfig.onEditorPreparing = ( e ) => {
-            if (e.parentType == 'dataRow') {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    e.row.data[e.dataField] = args.value;
-                    self.dataChanged();
-                };
-            }
-        };
         gridConfig.onSelectionChanged = (e) => {
             self.deleteReactivateEnabled = e.selectedRowsData && e.selectedRowsData.length > 0;
         };
@@ -273,155 +252,37 @@ class EventsPartNumbers extends EventsController {
         return gridConfig;
     }
 
-    lookUpElementType (lang, elementType) {
-        let elementTypes = [
-            { "id": 'checkbox', "name": lang.CHECK_BOX },
-            { "id": 'date', "name": lang.DATE },
-            { "id": 'datetimewithstamp', "name": lang.DATE_AND_TIME },
-            { "id": 'input', "name": lang.TEXT_FIELD },
-            { "id": 'number', "name": lang.NUMERIC_FIELD },
-            { "id": 'textarea', "name": lang.TEXT_BOX },
-            { "id": 'attachmentbarWithTextarea', "name": lang.TEXT_BOX_WITH_ATTACHMENT },
-            { "id": 'dropdown', "name": lang.DROPDOWN_SELECT },
-            { "id": 'timeControlled', "name": lang.TIME_CONTROLLED },
-            { "id": 'sectionHeader', "name": lang.SECTION_HEADER },
-            { "id": 'radiogroup', "name": lang.RADIO_SELECT },
-            { "id": 'timeLapseEvent', "name": lang.TIME_LAPSE_EVENT },
-            { "id": 'spcDataEntry', "name": lang.SPC_DATA_ENTRY },
-            { "id": 'customDataCalculation', "name": lang.CUSTOM_DATA_CALCULATION },
-            { "id": 'recordAsset', "name": lang.RECORD_ASSET_NUMBER_FAMILY },
-            { "id": 'receiverInterface', "name": lang.RECEIVER_INTERFACE }
-        ];
-        let item = elementTypes.find(item => item.id == elementType);
-        return item ? item.name : null;
-    }
-
-    lookUpFormData (lang, formData) {
-        let elementTypes = [
-            { "id": 'O', "name": lang.DATA_ONLY },
-            { "id": 'H', "name": lang.MAINTAIN_MAXIMUM },
-            { "id": 'L', "name": lang.MAINTAIN_MINIMUM }
-        ];
-        let item = elementTypes.find(item => item.id == formData);
-        return item ? item.name : null;
-    }
-
     getPartNumbersListGridColumns(lang) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'label',
-                "dataType":     'string',
-                "allowEditing": false,
-                "caption":      lang.SEGMENT_NAME
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "dataType":  'string',
+                "caption":   lang.PART_NUMBER
             },
             {
-                "alignment":     'center',
-                "dataField":     'elementType',
-                "dataType":      'string',
-                "allowEditing":  false,
-                "caption":       lang.SEGMENT_TYPE,
-                "customizeText": (e) => this.lookUpElementType(lang, e.value)
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "dataType":  'string',
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment":          'center',
-                "dataField":          'segmentStyleHours',
+                "dataField":          'controlTypeUse',
                 "dataType":           'boolean',
-                "allowEditing":       false,
                 "calculateCellValue": (data) => {
-                    return (data.segmentStyleHours == 'T' || data.segmentStyleHours == true) ? true : false;
+                    return (data.controlTypeUse == 'T' || data.controlTypeUse == true) ? true : false;
                 },
-                "caption": lang.INCREMENT_HOURS
+                "caption": lang.CONTROL_TYPE_USE
             },
             {
                 "alignment":          'center',
-                "dataField":          'segmentStyleUse',
+                "dataField":          'controlTypeHours',
                 "dataType":           'boolean',
-                "allowEditing":       false,
                 "calculateCellValue": (data) => {
-                    return (data.segmentStyleUse == 'T' || data.segmentStyleUse == true) ? true : false;
+                    return (data.controlTypeHours == 'T' || data.controlTypeHours == true) ? true : false;
                 },
-                "caption": lang.INCREMENT_USE
-            },
-            {
-                "alignment":     'center',
-                "dataField":     'segmentStyleFormData',
-                "dataType":      'string',
-                "allowEditing":  false,
-                "caption":       lang.FORM_DATA,
-                "customizeText": (e) => this.lookUpFormData(lang, e.value)
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'intervalHours',
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_HOURS,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalHours}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'intervalHoursWarn',
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_HOURS_WARN,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalHoursWarn}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lifeLimitHours',
-                "dataType":     'number',
-                "caption":      lang.LIFE_LIMIT_HOURS,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeLimitHours}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lifeHoursWarn',
-                "dataType":     'number',
-                "caption":      lang.LIFE_HOURS_WARN,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeHoursWarn}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'intervalUse',
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_USE,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalUse}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'intervalUseWarn',
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_USE_WARN,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalUseWarn}`);
-                }
+                "caption": lang.CONTROL_TYPE_HOURS
             },
             {
                 "alignment":    'center',
@@ -437,76 +298,45 @@ class EventsPartNumbers extends EventsController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'lifeUseWarn',
+                "dataField":    'lifeLimitHours',
                 "dataType":     'number',
-                "caption":      lang.LIFE_USE_WARN,
+                "caption":      lang.LIFE_LIMIT_HOURS,
                 "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
+                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
                         container.addClass('readonly');
                     }
-                    container.append(`${options.data.lifeUseWarn}`);
+                    container.append(`${options.data.lifeLimitHours}`);
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'lifeUse',
-                "dataType":     'number',
-                "caption":      lang.LIFE_USE,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeUse}`);
-                }
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "dataType":  'string',
+                "caption":   lang.REVISED_BY
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "dataType":     'string',
-                "allowEditing": false,
-                "caption":      lang.REVISED_BY
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "dataType":     'date',
-                "allowEditing": false,
-                "caption":      lang.DATE_REVISED
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "dataType":     'string',
-                "allowEditing": false,
-                "caption":      lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
         ];
         return columns;
     }
 
-    updateDomainEventsObjectOnTabChange () {
-        if ( this.eventRecord ) {
-            if ( this.isDataModified && !this.isScreenReadOnly ) {
-                this.eventsdomain.modifiedEventsRecord = this.eventRecord;
-            } else {
-                this.eventsdomain.modifiedEventsRecord = this.eventsdomain.modifiedEventsRecord ? this.eventsdomain.modifiedEventsRecord : null;
-            }
-        }
-    }
-
     manageScreenAccess () {
         this.isScreenReadOnly = false;
-        this.eventsdomain.saveDataDisable = this.eventsdomain.modifiedEventsRecord ? false : true;
-        if ( this.eventsdomain.accessType != "E" || (this.eventRecord && (this.eventRecord.businessUnit != this.userData.businessUnit || this.eventRecord.RStatus != "A"))) {
+        this.domain.saveDataDisable = !this.domain.isDataModified;
+        if ( this.domain.accessType != "E" || (this.eventRecord && (this.eventRecord.businessUnit != this.userData.businessUnit || this.eventRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
-            this.eventsdomain.deleteDisable = true;
-            if (this.eventsdomain.accessType != "E") {
-                this.eventsdomain.createNewDisable = true;
-                this.eventsdomain.deleteDisable = true;
+            this.domain.deleteDisable = true;
+            if (this.domain.accessType != "E") {
+                this.domain.createNewDisable = true;
+                this.domain.deleteDisable = true;
             }
-        } else if (this.eventsdomain.modifiedEventsRecord) {
-            this.eventsdomain.createNewDisable = true;
-            this.eventsdomain.deleteDisable = true;
+        } else if (this.domain.modifiedEventsRecord) {
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
         }
         this.gridCanEdit = !this.isScreenReadOnly && this.active;
     }
@@ -514,19 +344,18 @@ class EventsPartNumbers extends EventsController {
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
             this.isDataModified = true;
-            this.eventsdomain.saveDataDisable = false;
-            this.eventsdomain.createNewDisable = true;
-            this.eventsdomain.deleteDisable = true;
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
         }
     }
 
-    savePartNumbers () {
+    saveEventPartNumberRel () {
         let params = {
-            "partNumber":             this.eventRecord.partNumber,
+            "eventType":              this.eventRecord.eventType,
             "businessUnit":           this.eventRecord.businessUnit,
             "eventPartNumberRelList": this.allEventPartNumberRelList
         };
-        this.dataService.saveUpdatePartNumber(params).then(result => result.data).then(data => {
+        this.dataService.saveUpdateEventPartNumberRel(params).then(result => result.data).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -534,9 +363,8 @@ class EventsPartNumbers extends EventsController {
                 this.allEventPartNumberRelList.splice(0, this.allEventPartNumberRelList.length, ...data.eventPartNumberRelList);
                 this.applyRStatusFilter();
                 this.isDataModified = false;
-                this.eventsdomain.saveDataDisable = true;
-                this.eventsdomain.createNewDisable = false;
-                this.eventsdomain.deleteDisable = false;
+                this.domain.recordEdited = false;
+                this.domain.saveDataDisable = true;
             }
         });
     }
@@ -548,11 +376,9 @@ class EventsPartNumbers extends EventsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.isDataModified || this.eventsdomain.modifiedEventsRecord ) {
+                if ( this.isDataModified || this.domain.modifiedEventsRecord ) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.updateDomainEventsObjectOnTabChange();
                 }
                 doLogout = false;
 

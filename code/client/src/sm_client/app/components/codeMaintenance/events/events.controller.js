@@ -1,4 +1,4 @@
-// LINT_TAG 377C0B8F8034C3FF59413168D429A01499F60941043257A99BEA1EC1B6EBD707
+// LINT_TAG 400AD61CFE35C603673C55B81693BFCCFD4266A974632D56C82747ECEA589FB7
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -21,6 +21,7 @@ class EventsController extends MaintenanceController {
         }
 
         let menuAccess = this.getMenuAccess('SNfrmSnEvents');
+        this.domain.accessType = menuAccess.accessType;
         if (menuAccess.accessType != 'N') {
             this.domain.viewOnly = menuAccess.accessType != 'E';
         } else {
@@ -136,7 +137,7 @@ class EventsController extends MaintenanceController {
     deleteSegment(reactivate = false) {
         let params = {
             "isNew":        false,
-            "event":  this.domain.currentSelectedRecord,
+            "event":        this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.event.RStatus = reactivate ? "A" : "I";

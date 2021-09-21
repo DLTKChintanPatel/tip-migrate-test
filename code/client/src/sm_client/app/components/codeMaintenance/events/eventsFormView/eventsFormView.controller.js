@@ -1,4 +1,4 @@
-// LINT_TAG CB640A8157B01A2C401CED27D11366F291720C7F8F29EEDC4D0AA1A31F79B919
+// LINT_TAG 1BF7946B959DF4E505D956708C9DD2FF470B54A5F45C56008DE3C081F874B10A
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -124,7 +124,7 @@ class EventsFormViewController extends EventsController {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.auditGridData.splice(0, this.auditGridData.length, data.eventList);
+                this.auditGridData.splice(0, this.auditGridData.length, ...data.eventAuditList);
                 this.firstLoad = true;
                 angular.element('#auditTrail').modal('show');
             }
