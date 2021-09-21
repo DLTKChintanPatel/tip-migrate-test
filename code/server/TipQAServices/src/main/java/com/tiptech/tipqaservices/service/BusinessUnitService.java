@@ -141,23 +141,23 @@ public class BusinessUnitService {
     public List<String> getChildParentBusinessUnitList(Session session, String businessUnit) {
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
         List<String> businessUnitList = new ArrayList<>();
-        
-        businessUnitList.add(gBusinessUnit.getBusinessUnit());
-        
-        if (gBusinessUnit != null && userInfo != null && userInfo.getConsolidatedSecurityGroup() != null) {
-            String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
-            if (gBusinessUnit.getParentBu() != null) {
-                if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
-                    if ("T".equals(allowQueryLbuCodeMaint)) {
-                        List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
-                        for (GBusinessUnit bu : childBusinessUnits) {
-                            if(!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
-                                businessUnitList.add(bu.getBusinessUnit());
+        if (gBusinessUnit != null) {
+            businessUnitList.add(gBusinessUnit.getBusinessUnit());
+            if (userInfo != null && userInfo.getConsolidatedSecurityGroup() != null) {
+                String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+                if (gBusinessUnit.getParentBu() != null) {
+                    if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                        if ("T".equals(allowQueryLbuCodeMaint)) {
+                            List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                            for (GBusinessUnit bu : childBusinessUnits) {
+                                if (!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
+                                    businessUnitList.add(bu.getBusinessUnit());
+                                }
                             }
                         }
+                    } else {
+                        businessUnitList.add(gBusinessUnit.getParentBu());
                     }
-                } else {
-                    businessUnitList.add(gBusinessUnit.getParentBu());
                 }
             }
         }

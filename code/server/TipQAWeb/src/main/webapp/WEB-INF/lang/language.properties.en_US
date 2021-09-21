@@ -11135,6 +11135,7 @@ INCREMENT_USE_SEGMENTS = Increment Use Segments
 INCREMENT_HOURS_SEGMENTS = Increment Hours Segments
 ADVANCE_INTERVAL = Advance Interval
 SEGMENT_RELATION = Segment Relation
+EVENT_NOT_FOUND = Event not found
 CM_TYPE_RELATIONS = CM Type Relations
 DUPLICATE_CM_TYPE_TO_APPR_GROUP_REL = A duplicate CM Type to Approval Group Relationship already exists. Please select a different relationship.
 CM_TYPE_APPR_GROUP_REL_NOT_FOUND = CM Type to Approval Group Relationship not found.
