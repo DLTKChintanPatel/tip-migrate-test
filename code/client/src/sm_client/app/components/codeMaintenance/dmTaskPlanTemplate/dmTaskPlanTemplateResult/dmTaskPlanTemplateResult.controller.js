@@ -1,4 +1,4 @@
-// LINT_TAG 40829B9C21AAC7E33AF9168692E82DBFE4F3D7172528753DDAA8E8CC456A5F55
+// LINT_TAG AC6621579F0CA57E95DBFD14005482EA08D83E40514EEB17500EF763B899E883
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -511,12 +511,6 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                     columns.splice(index, 1);
                 }
             });
-
-            let index = columns.findIndex(item => item.dataField == 'assignTo');
-            if (index > -1) {
-                // Making assignTo column the 4th column in the list.
-                columns.splice(3, 0, columns.splice(index, 1)[0]);
-            }
         }
         return columns;
     }
@@ -580,7 +574,6 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.domain.currentSelectedRelation.header = data[0].header;
             this.domain.currentSelectedRelation.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
             this.domain.relationRecordEdited = true;
-            this.taskCodeEditInProgress = false;
             this.loadMemoAndAttachments();
             if (this.templateText == "" || this.templateText == null || this.templateText == undefined) {
                 this.findFormMtsn = data[0].taskPlanMtsn;
