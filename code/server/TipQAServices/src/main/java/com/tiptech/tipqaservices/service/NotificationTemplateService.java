@@ -1,4 +1,4 @@
-// LINT_TAG 10734DB235EF04C32D9FACF0073C4864945966134FFEC25DD3C271A9A7E8D2FE
+// LINT_TAG 4DC4F29DF35ECA2E4816C8B9CC113935DBC905FCDE123A342B3CA8FDF3FA0889
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4842,11 +4842,11 @@ public class NotificationTemplateService {
                     isTaskAssignee, taskPlanRecord, forApprovals);
 
             tx.commit();
-        } catch (Exception e) {
+        } catch (Exception ex) {
             if(tx != null) {
                 tx.rollback();
             }
-            e.printStackTrace();
+            ex.printStackTrace();
         } finally {
             session.close();
         }
@@ -4905,7 +4905,7 @@ public class NotificationTemplateService {
             String userLogin = "";
             try {
                 userLogin = userInfo.getLoginId();
-            } catch (Exception e) {
+            } catch (Exception ex) {
                 // will arrive here if coming from cron job, as there is no userInfo object
             }
 
