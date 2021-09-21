@@ -1,4 +1,4 @@
-// LINT_TAG 11091C4CDD33CE76CBD09EF8D58B4A6ED56E5DB52C6474B6D98E781041467379
+// LINT_TAG 40829B9C21AAC7E33AF9168692E82DBFE4F3D7172528753DDAA8E8CC456A5F55
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -94,6 +94,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     isResequenceReadOnly() {
         return this.domain.screenReadOnly ||
+            this.domain.newRecord ||
             this.objectIsEmpty(this.domain.currentSelectedRecord) ||
             this.domain.currentSelectedRecord.rstatus != 'A' ||
             this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
