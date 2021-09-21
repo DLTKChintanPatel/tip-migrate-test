@@ -13,7 +13,7 @@
 
                 <button class="btn" title="New" ng-disabled="!vm.canAdd()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
                     ng-click="vm.createNewManufacturerSite()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                <button class="btn" title="Delete" ng-disabled="!vm.canDelete() || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
                     ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
                 <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancel()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"

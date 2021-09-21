@@ -1,4 +1,4 @@
-// LINT_TAG E34A9E5F69F8BC957D8EC54DDC26C315C6CF77221097EDBD6A39D7F526AEDC99
+// LINT_TAG 18E7F7303B672B15B4D87DB7023178F74145EB9425AD93AAA03CF7244B543D46
 'use strict';
 
 class Enums {
@@ -612,6 +612,8 @@ class Enums {
         this.OPPORTUNITY_COUNT_LIST_GENERIC_NAME = "opportunityCountListGenericName";
         this.ALTERNATE_PARTS_LIST_GRID_CONTAINER = "alternatePartsListGridContainer";
         this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
+        this.RELATED_SEGMENTS_LIST_GRID_CONTAINER = "relatedSegmentListGridContainer";
+        this.RELATED_SEGMENTS_LIST_GENERIC_NAME = "relatedSegmentListGenericName";
         this.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER = "itemMasterControlListGridContainer";
         this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
         this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer";
@@ -1232,6 +1234,8 @@ class Enums {
         //Agent log
         this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
         this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName2";
+
+        this.EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer";
 
         // Sample method for sample size relation constants
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
@@ -1863,6 +1867,20 @@ class Enums {
         // Item Master Interval Control List Grid
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
+
+        // Events List grid
+        this.EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer";
+        this.EVENTS_LIST_GENERIC_NAME = "eventsListGenericName";
+
+        // Events Audit List grid
+        this.EVENTS_AUDIT_LIST_GRID_CONTAINER = "eventsAuditListGridContainer";
+        this.EVENTS_AUDIT_LIST_GENERIC_NAME = "eventsAuditListGenericName";
+
+        // Event Part Number Relation List grid
+        this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
+        this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
+
+        this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
     }
 }
 

@@ -97,6 +97,9 @@
                         </div>
                     </div>
                     <div class="row pull-right" style="padding-top:10px; padding-right:20px">
+                        <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].LOG}}"
+                            ng-click="vm.openLogs()">{{vm.vari[0].LOG}}
+                        </button>
                         <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].IMPORT_PARAMETERS}}"
                             ng-disabled ="vm.isScreenReadOnly" ng-click="vm.importBuSettings()">{{vm.vari[0].IMPORT_PARAMETERS}}
                         </button>
@@ -110,3 +113,4 @@
     </div>
 </div>
 
+<export-import-log on-content-ready="vm.setExportImportLogScope(exportImportLogScope)" lang="vm.vari[0]"></export-import-log>

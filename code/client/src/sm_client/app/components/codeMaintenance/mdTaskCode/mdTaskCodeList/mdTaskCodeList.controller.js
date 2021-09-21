@@ -1,4 +1,4 @@
-// LINT_TAG E3ACFD9B7BB76CEC05BBDD9B972D5182190498FD68B848FF57FDCCA8875B1EFE
+// LINT_TAG DE9215710DD64ED174FAE110CA2B692504A753CC4C6279CDD77E3BD5E30AB529
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -29,6 +29,8 @@ class MDTaskCodeListController extends MDTaskCodeController {
             self.changeSelectedRow();
         });
         this.domain.createMapSource();
+        this.domain.disableNavigation = false;
+        this.domain.disableDelete = false;
         this.loadData();
     }
 
@@ -117,6 +119,10 @@ class MDTaskCodeListController extends MDTaskCodeController {
                     this.changeSelectedRow();
                 }
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

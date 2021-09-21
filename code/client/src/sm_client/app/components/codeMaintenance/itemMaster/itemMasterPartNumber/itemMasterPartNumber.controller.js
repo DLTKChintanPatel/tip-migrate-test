@@ -1,4 +1,4 @@
-// LINT_TAG E9BB9BED1439E075D012D098ADD092063CFAD5E1351E27036DF77F2D7948E467
+// LINT_TAG 916083B793934552457C6EA20B544A7898C4E46230910889A407FABA1CB57106
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -12,7 +12,7 @@ import { openCommodityFindForm } from '../../../common/commodityFindForm/commodi
 import { openPartCriticalityFindForm } from '../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOptions } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from "../../../common/zoomMemoForm/zoomMemoForm.controller";
 import { openDataSegmentFindForm } from '../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
@@ -189,12 +189,15 @@ class ItemMasterPartNumber extends ItemMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode":          'cell',
+            "allowUpdating": true
         };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-            "disabled":   'vm.disabled'
+            "dataSource":            'vm.results',
+            "disabled":              'vm.disabled',
+            "editing.allowUpdating": 'vm.gridcanedit'
         };
+        gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -204,7 +207,7 @@ class ItemMasterPartNumber extends ItemMasterController {
                     self.firstLoad = false;
                     let selectedKeys = e.component.getSelectedRowKeys();
                     if (selectedKeys.length == 0) {
-                        e.component.selectedRowsByIndexes(0);
+                        e.component.selectRowsByIndexes(0);
                     }
                 }
                 let newFilter = e.component.getCombinedFilter();
@@ -222,7 +225,14 @@ class ItemMasterPartNumber extends ItemMasterController {
                 }
             }
         };
+        gridConfig.onSelectionChanged = (e) => {
+            self.updateIntervalControlEnabled();
+        };
         gridConfig.onEditingStart = (e) => {
+            e.component.selectRows(e.data, false);
+            if (e.column.dataField == 'controlType' && self.intervalControlListGridData.length > 1) {
+                e.cancel = true;
+            }
             if (!e.data.lifeLimited && (e.column.dataField == 'lifeLimit' || e.column.dataField == 'lifeLimitWarnAt')) {
                 e.cancel = true;
             }
@@ -270,6 +280,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         let traceView = this.getViewWithoutDataSources(this.traceView);
         let extraView = this.getViewWithoutDataSources(this.extraView);
         let temperatureControlView = this.getViewWithoutDataSources(this.temperatureControlView);
+        let fleetManagementView = this.getViewWithoutDataSources(this.fleetManagementView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         let uiLayout = {
@@ -279,6 +290,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "traceView":              traceView,
             "extraView":              extraView,
             "temperatureControlView": temperatureControlView,
+            "fleetManagementView":    fleetManagementView,
             "adminDrawerView":        adminDrawerView,
         };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
@@ -460,6 +472,7 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     traceByRecordChanged() {
         this.itemmasterdomain.isTraceByRecordChanged = true;
+        this.updateIntervalControlEnabled();
         this.dataChanged();
     }
 
@@ -576,6 +589,10 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();
+        this.intervalControlListGridData.splice(0, this.intervalControlListGridData.length);
+        this.resetIntervalControlListGridData();
+        this.updateIntervalControlEnabled();
+        this.updateIntervalControlMapSource();
     }
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -741,6 +758,29 @@ class ItemMasterPartNumber extends ItemMasterController {
                 }
             }
         };
+        this.sortableOptionsFleetManagementView = {
+            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
+                self.updateUiConfig(self);
+            },
+            "update": () => {
+                if (this.receiving) {
+                    // this.extraView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
+                    this.receiving = false;
+                }
+            }
+        };
 
         if (!this.userData.isWebAdmin || !this.isFromUIConfig) {
             this.sortableOptionsAdminDrawer = {
@@ -764,6 +804,9 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.sortableOptionsTemperatureControlView = {
                 "disabled": true
             };
+            this.sortableOptionsFleetManagementView = {
+                "disabled": true
+            };
         }
     }
 
@@ -772,7 +815,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         // this.formatDate();
         // this.populateCodes(this.lookUpUIElementById);
         this.itemMasterRecordOrig = angular.copy(this.itemMasterRecord);
-        this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView);
+        this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView);
     }
 
     /**Set screen in view only mode */
@@ -786,7 +829,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         //         });
         //     }
         // });
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         // if (this.ncData.message) {
         //     this.warningMessage = this.ncData.message;
@@ -855,6 +898,10 @@ class ItemMasterPartNumber extends ItemMasterController {
                 this.isElementValid(element);
             });
 
+            this.fleetManagementView.forEach(element => {
+                this.isElementValid(element);
+            });
+
             if (!this.validData) {
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     resolve(false);
@@ -890,8 +937,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.fleetManagementView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -910,13 +957,16 @@ class ItemMasterPartNumber extends ItemMasterController {
                         if (uiLayoutObj.temperatureControlView) {
                             this.temperatureControlView = this.mergeUiLayout(uiLayoutObj.temperatureControlView, this.temperatureControlView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.fleetManagementView) {
+                            this.fleetManagementView = this.mergeUiLayout(uiLayoutObj.fleetManagementView, this.fleetManagementView, allSavedElements, allDefaultElements);
+                        }
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
                 }
-                this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ];
+                this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView);
+                let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.manageScreenAccess();
                 this.enableDisableFields();
@@ -942,6 +992,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.traceView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.extraView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.temperatureControlView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.fleetManagementView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -992,6 +1043,9 @@ class ItemMasterPartNumber extends ItemMasterController {
                     return el.id != element;
                 });
                 this.temperatureControlView = this.temperatureControlView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.fleetManagementView = this.fleetManagementView.filter(function (el) {
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
@@ -1046,6 +1100,9 @@ class ItemMasterPartNumber extends ItemMasterController {
                     return el.id != element;
                 });
                 this.temperatureControlView = this.temperatureControlView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.fleetManagementView = this.fleetManagementView.filter(function (el) {
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
@@ -1122,7 +1179,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.setElementState("traceByLabel", "F", "O", "F");
         this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
 
-        this.setElementState("intervalControl", "F", "O", "F");
+        this.updateIntervalControlEnabled();
+        // this.setElementState("intervalControl", "T", "O", "F");
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -1206,23 +1264,24 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
     }
 
-    assignViewDataSources(generalView, revisionView, durationView, traceView, extraView, temperatureControlView, adminDrawerView) {
+    assignViewDataSources(generalView, revisionView, durationView, traceView, extraView, temperatureControlView, fleetManagementView, adminDrawerView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(revisionView);
         this.assignUILayoutDataSources(durationView);
         this.assignUILayoutDataSources(traceView);
         this.assignUILayoutDataSources(extraView);
         this.assignUILayoutDataSources(temperatureControlView);
+        this.assignUILayoutDataSources(fleetManagementView);
         this.assignUILayoutDataSources(adminDrawerView);
     }
 
@@ -2524,13 +2583,14 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isValidationIconVisible": false,
             "helpdoc_key":             "SOFTWARE_TYPE"
         },
-        {
+        ];
+        this.fleetManagementView = [ {
             "id":                                 "intervalControl",
             "elementType":                        "intervalControl",
             "displayLabelID":                     "INTERVAL_CONTROL",
             "isVisible":                          true,
             "drawRedBorder":                      false,
-            "isReadOnly":                         false,
+            "isReadOnly":                         true,
             "dataSourceName":                     "itemMasterRecord",
             "bindValue":                          "intervalControlledItem",
             "bindValue2":                         "availableForMtbfReporting",
@@ -2538,6 +2598,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "addClickEventName":                  "addIntervalControl",
             "deleteClickEventName":               "deleteIntervalControl",
             "isGridDisabled":                     true,
+            "isGridCanEdit":                      false,
             "isAvailableForMtbfReportingEnabled": false,
             "isAddEnabled":                       false,
             "isDeleteEnabled":                    false,
@@ -3158,26 +3219,44 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     loadIntervalControl () {
-        let params = {
-            "businessUnit": this.itemMasterRecord.businessUnit,
-            "partNumber":   this.itemMasterRecord.partNumber
-        };
-        this.dataService.getIntervalControl(params).then(result => result.data).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                data.intervalControlList.forEach(intervalControl => {
-                    intervalControl.lifeLimited = intervalControl.lifeLimited == 'T';
-                });
-                this.intervalControlListGridData = data.intervalControlList;
-                this.updateIntervalControlMapSource();
-            }
+        if (this.itemMasterRecord && this.itemMasterRecord.partNumber && this.itemMasterRecord.businessUnit) {
+            let params = {
+                "businessUnit": this.itemMasterRecord.businessUnit,
+                "partNumber":   this.itemMasterRecord.partNumber
+            };
+            this.dataService.getIntervalControl(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    data.intervalControlList.forEach(intervalControl => {
+                        intervalControl.lifeLimited = intervalControl.lifeLimited == 'T';
+                    });
+                    this.intervalControlListGridData.splice(0, this.intervalControlListGridData.length, ...data.intervalControlList);
+                    this.updateIntervalControlMapSource();
+                }
+                this.updateIntervalControlEnabled();
+                this.resetIntervalControlListGridData();
+            });
+        } else {
+            this.intervalControlListGridData.splice(0, this.intervalControlListGridData.length);
+            this.updateIntervalControlMapSource();
             this.updateIntervalControlEnabled();
-        });
+            this.resetIntervalControlListGridData();
+        }
+    }
+
+    resetIntervalControlListGridData () {
+        if (this.lookUpUIElementById && this.lookUpUIElementById.intervalControl) {
+            this.lookUpUIElementById.intervalControl.results = this.intervalControlListGridData;
+        }
+        let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+        if (dataGrid) {
+            dataGrid.refresh();
+        }
     }
 
     saveIntervalControl () {
-        let intervalControlList = angular.copy(intervalControlListGridData);
+        let intervalControlList = angular.copy(this.intervalControlListGridData);
         intervalControlList.forEach(intervalControl => {
             intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' : 'F';
         });
@@ -3194,17 +3273,23 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     updateIntervalControlEnabled () {
-        let dataGrid = getGridInstance(this.intervalControlListGridContainer);
-        this.lookUpUIElementById.intervalControl.isGridDisabled = this.lookUpUIElementById.intervalControl.isReadOnly || this.itemMasterPartNumberService.intervalControlledItem != 'T';
-        this.lookUpUIElementById.intervalControl.isAvailableForMtbfReportingEnabled = this.itemMasterRecord.traceBySerialNumber == 'T' && this.itemMasterPartNumberService.intervalControlledItem == 'T';
-        this.lookUpUIElementById.intervalControl.isAddEnabled = this.itemMasterRecord.traceBySerialNumber == 'T' && this.intervalControlListGridData.length < 2;
-        if (dataGrid) {
-            let data = dataGrid.getSelectedRowsData();
-            this.lookUpUIElementById.intervalControl.isDeleteEnabled = this.itemMasterRecord.traceBySerialNumber == 'T' && data && data.length > 0;
-        }
+        this.timeout(() => {
+            if (this.lookUpUIElementById && this.lookUpUIElementById.intervalControl) {
+                let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+                this.lookUpUIElementById.intervalControl.isReadOnly = this.itemMasterRecord.traceBySerialNumber != 'T';
+                this.lookUpUIElementById.intervalControl.isGridDisabled = this.lookUpUIElementById.intervalControl.isReadOnly || this.itemMasterRecord.intervalControlledItem != 'T';
+                this.lookUpUIElementById.intervalControl.isGridCanEdit = !this.lookUpUIElementById.intervalControl.isGridDisabled;
+                this.lookUpUIElementById.intervalControl.isAvailableForMtbfReportingEnabled = this.itemMasterRecord.intervalControlledItem == 'T';
+                this.lookUpUIElementById.intervalControl.isAddEnabled = this.itemMasterRecord.intervalControlledItem == 'T' && this.intervalControlListGridData.length < 2;
+                if (dataGrid) {
+                    let data = dataGrid.getSelectedRowsData();
+                    this.lookUpUIElementById.intervalControl.isDeleteEnabled = this.itemMasterRecord.intervalControlledItem == 'T' && data && data.length > 0;
+                }
+            }
+        }, 0);
     }
 
-    intervalControlUpdate () {
+    intervalControlUpdated () {
         this.timeout(() => {
             if (this.itemMasterRecord.intervalControlledItem == 'F') {
                 this.itemMasterRecord.availableForMtbfReporting = 'F';
@@ -3228,20 +3313,26 @@ class ItemMasterPartNumber extends ItemMasterController {
                 return item.controlType == 'Hours';
             });
             if (index != -1) {
-                item.controlType == 'Use';
+                item.controlType = 'Use';
             }
             this.intervalControlListGridData.push(item);
+            this.updateIntervalControlEnabled();
+            this.timeout(() => {
+                let dataGrid = getGridInstance(this.intervalControlListGridContainer);
+                dataGrid.selectRows(item, false);
+            }, 0);
         }
     }
 
     deleteIntervalControl () {
-        let dataGrid = getGridInstance(this.internalControlListGridContainer);
+        let dataGrid = getGridInstance(this.intervalControlListGridContainer);
         let data = dataGrid.getSelectedRowsData();
         if (data && data.length > 0) {
             let index = this.intervalControlListGridData.indexOf(data[0]);
             this.intervalControlListGridData.splice(index, 1);
             dataGrid.selectRowsByIndexes(0);
             this.dataChanged();
+            this.updateIntervalControlEnabled();
         }
     }
 }

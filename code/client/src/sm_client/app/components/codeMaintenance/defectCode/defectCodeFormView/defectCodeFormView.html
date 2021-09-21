@@ -60,14 +60,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row" ng-hide="!vm.userData.licenseInfo.fleetManagement">
-                        <div class="col-md-12"> 
-                            <div class="pull-right">
-                                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}">{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToMtbfReporting"/>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
             <div class="col-sm-12 col-md-6 col-lg-5">
@@ -160,6 +152,14 @@
                                         <label>{{vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" style="float:right"
                                         ng-model="vm.record.forceCompDetails" ng-focus="vm.helpModalListener(vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS, 'NC_Specific_GB', 'f006ac21188d49b13979adc7d753455723dd4cdabd8a515f210172b0658a8b28:14')"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" ng-hide="!vm.userData.licenseInfo.fleetManagement">
+                                <div class="col-md-12"> 
+                                    <div class="pull-right">
+                                        <label ng-attr-title="{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}">{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}</label>
+                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToMtbfReporting"/>
                                     </div>
                                 </div>
                             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG ADBF5B057F5A1D95315FB0FC9A9D7EB97389ED111C1804F23B703AAB568F2E7A
+// LINT_TAG 4E23BBBF2208A5A6DF726FA19370C447B580B5FCEE3AC6ABACF13D013E015695
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,11 +7,13 @@ import 'angular-sanitize';
 import importExportBuSettingsComponent from './importExportBuSettings.component.js';
 import importExportBuSettingsDomain from './importExportBuSettings.domain';
 import importExportBuSettingsService from './importExportBuSettings.svc';
+import exportImportLog from './exportImportLog/exportImportLog';
 import 'angular-ui-sortable';
 
 let importExportBuSettings = angular.module( 'app.importexportbusettings', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    exportImportLog.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

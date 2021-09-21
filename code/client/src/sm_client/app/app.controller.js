@@ -1,4 +1,4 @@
-// LINT_TAG 414D4C204B19DD5FD6D111068A425068F90B188B2CE1EDEF1E6716D0380D131
+// LINT_TAG A83B2D7A84537B457EDC7790A59BDC3B2E3384BB6FF30E11E892D244226DAC36
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2549,6 +2549,13 @@ class AppController extends ComponentController {
                                         "url":        "app.traceableelementtransactions.traceableelementtransactionsquery",
                                         "parentName": "app.traceableelementtransactions",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTransHist214 ? this.userData.menuAccessMap.SNfrmSnTransHist214.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214'),
+                                        "name":       lang.EVENTS,
+                                        "url":        "app.codemaintenance.events.eventsquery",
+                                        "parentName": "app.codemaintenance.events",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnEvents214 ? this.userData.menuAccessMap.SNfrmSnEvents214.accessType : "N"
                                     }
                                 ]
                             }
@@ -5732,7 +5739,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmStandardText953 ? this.userData.menuAccessMap.MDfrmStandardText953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.TRACEABLE_BOM,
                                         "url":        "app.traceablebom.traceablebomquery",
                                         "parentName": "app.traceablebom",

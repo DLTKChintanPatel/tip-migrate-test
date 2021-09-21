@@ -59,14 +59,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="row" ng-hide="!vm.userData.licenseInfo.fleetManagement">
-                    <div class="col-md-12"> 
-                        <div class="pull-right">
-                            <label ng-attr-title="{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}">{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}</label>
-                            <div id="appliesToMtbfChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToMtbfReporting"></div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
         <div class="col-sm-12 col-md-6 col-lg-5">
@@ -162,6 +154,14 @@
                                     <div id="forceCompDetailsChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right"
                                     ng-model="vm.domain.queryData.forceCompDetails"
                                     ng-focus="vm.helpModalListener(vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS, 'SN_Specific_GB', 'c0ef6bec685bc7dc16a0c145bd62ec8e9b3daa7fd3979183536d9e3013d57605:14')" ></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" ng-hide="!vm.userData.licenseInfo.fleetManagement">
+                            <div class="col-md-12"> 
+                                <div class="pull-right">
+                                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}">{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}</label>
+                                    <div id="appliesToMtbfChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToMtbfReporting"></div>
                                 </div>
                             </div>
                         </div>
