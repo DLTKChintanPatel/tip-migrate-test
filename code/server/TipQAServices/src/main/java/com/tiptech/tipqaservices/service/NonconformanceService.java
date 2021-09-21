@@ -1,4 +1,4 @@
-// LINT_TAG 4DC1BC5034E513027597A5BAE8D53F09D9BDFAC0FFFE149DF69C146649A7C7C1
+// LINT_TAG A83FEFD4421C1B99A71E9AF8E689ECAEB1FDACFD742E7152E4AAC5A64FD6B50
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5971,7 +5971,12 @@ public class NonconformanceService {
         NclineDListDTO response = new NclineDListDTO();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         NcTypeExtDTO ncType = ncTypeDAO.getNcTypeExtDTO(ncRecord.getNcType(), ncRecord.getNcTypeRev(), req.getBusinessUnit());
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncRecord.getBusinessUnit());
+        List<String> businessUnitList;
+        if (req.isFromInterface()) {
+            businessUnitList = businessUnitService.getBusinessUnitList(ncRecord.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncRecord.getBusinessUnit());
+        }
         List<NclineD> nclineDListResponse = new ArrayList<>();
         List<NclineD> nclineDList = req.getNcLineDList();
         List<NclineD> nclineDListFromDb = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
