@@ -1,4 +1,4 @@
-// LINT_TAG 1FD01ABA221289A7E054205B94B143BEEE9DB4641526249658594EBFC95B2D05
+// LINT_TAG 98B95E9F59D00B20F628E9E3F605EFAEDC2EF53DF1D105873B718CA405F5E8F9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,7 +8,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
-import mdManufacturingPlanRoutingService from './mdManufacturingPlanRouting.svc';
+import MdManufacturingPlanRoutingService from './mdManufacturingPlanRouting.svc';
 import mdManufacturingPlanRoutingRoute from './mdManufacturingPlanRoutingRoute/mdManufacturingPlanRoutingRoute';
 import mdManufacturingPlanRoutingOpStep from './mdManufacturingPlanRoutingOpStep/mdManufacturingPlanRoutingOpStep';
 import mdManufacturingPlanRoutingApprovals from './mdManufacturingPlanRoutingApprovals/mdManufacturingPlanRoutingApprovals';
@@ -39,5 +39,5 @@ let mdManufacturingPlanRouting = angular.module('mdManufacturingPlanRouting', [
             });
     })
     .directive('mdmanufacturingplanrouting', mdManufacturingPlanRoutingComponent)
-    .factory('mdManufacturingPlanRoutingService', mdManufacturingPlanRoutingService.factory);
+    .factory('mdManufacturingPlanRoutingService', MdManufacturingPlanRoutingService.factory);
 export default mdManufacturingPlanRouting;

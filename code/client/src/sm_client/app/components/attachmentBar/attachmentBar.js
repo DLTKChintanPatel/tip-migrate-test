@@ -1,4 +1,4 @@
-// LINT_TAG 1E059D826E5D7243DE3F0BF32FF09828F3224D8C0DCA9C25EE71BAC7C5AA2803
+// LINT_TAG 7A38FF7BE8DF70C7DB0E09CE82065910A8E91D9EF5487B8B639DFC8ECC948EBF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1110,24 +1110,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     thisScope.moduleTypeUsesLegacy = () => {
-        switch (thisScope.settings.moduleType) {
-            case 'RI':  return false;
-            case 'NC':  return false;
-            case 'CA':  return false;
-            case 'AM':  return false;
-            case 'IP':  return false;
-            case 'AC':  return false;
-            case 'SN':  return false;
-            case 'SR':  return false;
-            case 'DM':  return false;
-            case 'CH':  return false;
-            case 'TM':  return false;
-            case 'TCM': return false;
-            case 'APQ': return false;
-            case 'FME': return false;
-            case 'G':   return false;
-            default:   return !thisScope.settings.isNotLegacy;
-        }
+        return false;
     };
 
     thisScope.downloadFile = function(aFile) {
@@ -1246,7 +1229,42 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         }
     };
 
-    this.getFiles = function ( settings ) {
+    this.parseDocRev = (docRev) => {
+        let intLen = 0;
+        let charCodeZero = '0'.charCodeAt(0);
+        let charCodeNine = '0'.charCodeAt(0);
+        for (let i = 0; i < docRev.length; i++) {
+            let charCode = docRev.charCodeAt(i);
+            if (charCode >= charCodeZero && charCode <= charCodeNine) {
+                intLen = i + 1;
+            } else {
+                break;
+            }
+        }
+        if (intLen > 0) {
+            return { "major": parseInt(docRev.substring(0, intLen)), "minor": docRev.substring(intLen, doRev.length) };
+        } else {
+            return { "major": 0, "minor": docRev };
+        }
+    };
+
+    this.compareDocRevs = (a, b) => {
+        let partsA = this.parseDocRev(a.docRev);
+        let partsB = this.parseDocRev(b.docRev);
+        if (partsA.major < partsB.major) {
+            return 1;
+        } else if (partsA.major > partsB.major) {
+            return -1;
+        } else if (partsA.minor < partsB.minor) {
+            return 1;
+        } else if (partsA.minor > partsB.minor) {
+            return -1;
+        } else {
+            return 0;
+        }
+    };
+
+    this.getFiles = (settings) => {
         return new Promise((resolve, reject) => {
             if ( settings &&
                 settings.moduleType &&
@@ -1268,7 +1286,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
                 if (settings.attachmentGrp || settings.attachmentGrpList) {
                     $http.put( url, jsonData )
-                        .then( function ( response ) {
+                        .then( ( response ) => {
                             let promises = [];
                             for (let attachment of response.data) {
                                 if (attachment.dmsn && attachment.dmsnBusinessUnit) {
@@ -1278,6 +1296,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                                         "businessUnit":       attachment.dmsnBusinessUnit
                                     };
                                     promises.push(dataService.retriveDMDocuments(params).then(data => {
+                                        if (attachment.docRev) {
+                                            data.data.resultList = data.data.resultList.filter(item => item.docRev == attachment.docRev);
+                                        }
+                                        data.data.resultList.sort(this.compareDocRevs);
                                         if (data.data.resultList.length > 0) {
                                             let attachmentExtra = angular.copy(attachment);
                                             attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
@@ -1365,6 +1387,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.selectDmDocumentFind = function ( row ) {
         $log.info('selectDmDocumentFind', row);
         if ( row ) {
+            row.filename = row.releasedFileName ? row.releasedFileName : row.filename;
             let filenameSplit = row.filename.split(".");
             let fileExtension = filenameSplit[filenameSplit.length - 1].toLowerCase();
             let promise;

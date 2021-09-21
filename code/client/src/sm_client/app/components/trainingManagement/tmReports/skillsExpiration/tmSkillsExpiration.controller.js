@@ -1,4 +1,4 @@
-// LINT_TAG D0EADF9A47B5A39EC9A07F580EFB430F355AD09125D913FBF3E8BFF36CBEF1C1
+// LINT_TAG EE67EE7694D33D1B4C10F76882A13B7AB24F53601B99F0E053148357384398EB
 'use strict';
 
 import TmReportsController from "../tmReports.controller";
@@ -6,7 +6,7 @@ import { openLoginIdFindForm } from "../../../common/loginIdFindForm/loginIdFind
 import { openPersonnelIdFindForm } from "../../../common/personnelIdFindForm/personnelIdFindForm.controller";
 import { openSkillLevelFindForm } from "../../../common/skillLevelFindForm/skillLevelFindForm.controller";
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
-
+import moment from 'moment';
 class TmSkillsExpirationController extends TmReportsController {
     constructor(skillsExpirationService,  dataService, $state,  tmreportsdomain, $stateParams, $q, $scope, $timeout) {
         super('skillsExpiration', dataService, tmreportsdomain, skillsExpirationService, $state, $stateParams, $q, $scope, $timeout);
@@ -15,6 +15,7 @@ class TmSkillsExpirationController extends TmReportsController {
         this.domain = tmreportsdomain;
         this.initObject();
         this.getTmPwadmin();
+        this.vari = this.dataService.returnLanguage();
         let self = this;
         $scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);
@@ -85,7 +86,19 @@ class TmSkillsExpirationController extends TmReportsController {
         this.record.skillLevel = row.skillLevel;
     }
 
+    isValid(record) {
+        if (moment(record.dateSkillExpiresFrom).isAfter(record.dateSkillExpiresTo)) {
+            return false;
+        }
+        return true;
+    }
+
     triggerReport() {
+        if (this.record.dateSkillExpiresFrom && this.record.dateSkillExpiresTo && !this.isValid(this.record)) {
+            this.warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            angular.element('#warningSkillsExpirationReport').modal('show');
+            return ;
+        }
         let params = {
             ...this.record,
             'businessUnit': this.userData.businessUnit

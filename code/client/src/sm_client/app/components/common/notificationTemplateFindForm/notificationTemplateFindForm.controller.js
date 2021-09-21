@@ -1,4 +1,4 @@
-// LINT_TAG 2440D13046BE32FA3F3FE7AD148658D174792F7B6A9C448A872105B19DE7BFA3
+// LINT_TAG AA6F511DF0F0E59DE3AA652F5E792A225913FC7AACF002B0AAA2041665764EE3
 'use strict';
 import {
     cloneDeep,
@@ -84,6 +84,8 @@ class NotificationTemplateFindFormController {
             this.readOnly = !this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"] || this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"].accessType !== 'E';
         } else if (this.moduleType == 'AM') {
             this.readOnly = !this.userData.menuAccessMap["AMfrmNotificationTemplate472"] || this.userData.menuAccessMap["AMfrmNotificationTemplate472"].accessType !== 'E';
+        } else {
+            this.readOnly = false;
         }
         this.currentSelectedTemplate = {};
         this.recordEdited = false;
@@ -361,7 +363,9 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
                 { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
                 { 'displayKey': 'CA/PA Description', 'displayValue': 'Corrective Action / Preventive Action Description' },
-                { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' }
+                { 'displayKey': 'Task Sequence', 'displayValue': 'Task Sequence' },
+                { 'displayKey': 'Task Assigned To', 'displayValue': 'Task Assigned To' },
+                { 'displayKey': 'Task Assigned to Details', 'displayValue': 'Task Assigned to Details' }
 
             ];
         }
@@ -542,6 +546,65 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
                 { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
                 { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
+            ];
+        }
+        if (moduleType == 'FME') {
+            return [
+                { 'displayKey': 'FME Number', 'displayValue': 'FME Number' },
+                { 'displayKey': 'FME Type', 'displayValue': 'FME Type' },
+                { 'displayKey': 'FME Status', 'displayValue': 'FME Status' },
+                { 'displayKey': 'Date Created', 'displayValue': 'Date Created' },
+                { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
+                { 'displayKey': 'Project', 'displayValue': 'Project' },
+                { 'displayKey': 'Owner', 'displayValue': 'Owner' },
+                { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
+                { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Who Modified', 'displayValue': 'Who Modified' },
+                { 'displayKey': 'Who Modified Details', 'displayValue': 'Who Modified Details' },
+                { 'displayKey': 'FME Who Resp', 'displayValue': 'FME Who Resp' },
+                { 'displayKey': 'FME Who Resp Details', 'displayValue': 'FME Who Resp Details' },
+                { 'displayKey': 'Task Item', 'displayValue': 'Task Item' },
+                { 'displayKey': 'Task Functions', 'displayValue': 'Task Functions' },
+                { 'displayKey': 'Task Requirements', 'displayValue': 'Task Requirements' },
+                { 'displayKey': 'Task Failure Mode', 'displayValue': 'Task Failure Mode' },
+                { 'displayKey': 'Task Effects', 'displayValue': 'Task Effects' },
+                { 'displayKey': 'Task Severity', 'displayValue': 'Task Severity' },
+                { 'displayKey': 'Task Class', 'displayValue': 'Task Class' },
+                { 'displayKey': 'Task Causes', 'displayValue': 'Task Causes' },
+                { 'displayKey': 'Task Prevention Control', 'displayValue': 'Task Prevention Control' },
+                { 'displayKey': 'Task Occurrence', 'displayValue': 'Task Occurrence' },
+                { 'displayKey': 'Task Detection Control', 'displayValue': 'Task Detection Control' },
+                { 'displayKey': 'Task Detection', 'displayValue': 'Task Detection' },
+                { 'displayKey': 'Task CA Required', 'displayValue': 'Task CA Required' },
+                { 'displayKey': 'Task CA Number', 'displayValue': 'Task CA Number' },
+                { 'displayKey': 'Task CA Status', 'displayValue': 'Task CA Status' },
+                { 'displayKey': 'Task RPN', 'displayValue': 'Task RPN' },
+                { 'displayKey': 'Task Action', 'displayValue': 'Task Action' },
+                { 'displayKey': 'Task Assigned To', 'displayValue': 'Task Assigned To' },
+                { 'displayKey': 'Task Assigned To Details', 'displayValue': 'Task Assigned To Details' },
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' },
+                { 'displayKey': 'Task Date Extended', 'displayValue': 'Task Date Extended' },
+                { 'displayKey': 'Task Re-Evaluation Severity', 'displayValue': 'Task Re-Evaluation Severity' },
+                { 'displayKey': 'Task Re-Evaluation Occurrence', 'displayValue': 'Task Re-Evaluation Occurrence' },
+                { 'displayKey': 'Task Re-Evaluation Detection', 'displayValue': 'Task Re-Evaluation Detection' },
+                { 'displayKey': 'Task Next Escalation Due Date', 'displayValue': 'Task Next Escalation Due Date' },
+                { 'displayKey': 'Task Last Escalation ID', 'displayValue': 'Task Last Escalation ID' },
+                { 'displayKey': 'Task Date Completed', 'displayValue': 'Task Date Completed' },
+                { 'displayKey': 'Task Completed By', 'displayValue': 'Task Completed By' },
+                { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
+                { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' },
+            ];
+        }
+        if (moduleType == 'INTERFACE') {
+            return [
+                { 'displayKey': 'INTERFACE_PROFILE', 'displayValue': 'Interface Profile' },
+                { 'displayKey': 'AGENT_NAME', 'displayValue': 'Agent Name' },
+                { 'displayKey': 'AGENT_STATUS', 'displayValue': 'Agent Status' },
+                { 'displayKey': 'ERROR_CODE', 'displayValue': 'Error Code' },
+                { 'displayKey': 'RECORD_STATUS', 'displayValue': 'Record Status' }
             ];
         }
 

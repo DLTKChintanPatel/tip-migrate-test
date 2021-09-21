@@ -1,4 +1,4 @@
-// LINT_TAG A6A6A4AB405D6BBDDFF3256ABF0C8D5249B0A07D8E94A64ED955EEB260126F09
+// LINT_TAG D0B2BD7C1FE6A1F5F2BC0872DBAA6608C263EF03EF74B9F58C99E1C2E37833A1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1380,6 +1380,42 @@ class SerialAssignController extends ComponentController {
         } );
     }
 
+    checkIfSerialListDirty(callBackIfNotDirty) {
+        if (this.workOrderData && !this.isNullOrEmpty(this.workOrderData.workOrder)) {
+            let self = this;
+            let params = {
+                "workOrder":    self.workOrderData.workOrder,
+                "businessUnit": self.userData.businessUnit
+            };
+            self.serialAssignService.getSerialAssign(params).then(data => {
+                if (data.message) {
+                    self.warningMessage = self.getVariMessage(data.message);
+                    angular.element('#snAssignWarnModel').modal('show');
+                } else if (data.assignedSerialNumberList) {
+                    let isSerialListDirty = false;
+                    data.assignedSerialNumberList.forEach(nItem => {
+                        let found = self.assignGridData.find(oItem => {
+                            return oItem.serialNum == nItem.serialNum;
+                        });
+                        if (!found) {
+                            isSerialListDirty = true;
+                        }
+                    });
+                    if (isSerialListDirty) {
+                        self.messageDialogBoxService.show("SERIAL_NUMBERS_ALREADY_EXIST_FOR_THIS_WORK_ORDER_THAT_ARE_NOT_LISTED", self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            self.assignGridData = data.assignedSerialNumberList;
+                            self.updateHeaderQtys();
+                            angular.element('#snAssign').trigger('click');
+                            self.enableDisableFields();
+                        });
+                    } else {
+                        callBackIfNotDirty();
+                    }
+                }
+            });
+        }
+    }
+
     autoAssignSerials () {
         $log.info( "autoAssignSerials" );
         if (this.partIsOnHold) {
@@ -1388,40 +1424,44 @@ class SerialAssignController extends ComponentController {
             angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
             return;
         }
-        if ( this.getSerialQtyToAssign() > 0 ) {
-            this.autoAssignmentInProgress = true;
-            let customerNum = null;
-            let agencyCode = null;
-            let enterpriseId = null;
-            if ( this.buildUid ) {
-                if ( this.choice == 'C' ) {
-                    customerNum = this.customerData.customerNumber;
-                    agencyCode = this.customerData.issuingAgencyCode;
-                    enterpriseId = this.customerData.enterpriseIdentifier;
-                } else {
-                    agencyCode = this.userData.businessUnitObj.issuingAgencyCode;
-                    enterpriseId = this.userData.businessUnitObj.enterpriseIdentifier;
-                }
-                if ( agencyCode != 'D' || !enterpriseId ) {
-                    if ( !this.proceedNoUid ) {
-                        this.autoAssignSerialFlag = true;
-                        this.warningMessage = this.vari[0].NOUID_GENERATION;
-                        angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
-                        return;
-                    }
-                }
-            }
-            if ( !this.proceedRevDiff && this.snSetup.checkPartRev == "T" &&
-                    !this.isNullOrEmpty( this.workOrderData.partRevision ) &&
-                    this.workOrderData.partRevision != this.itemMaster.partRevision ) {
-                this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
-                this.focusId = 'workOrder';
-                this.autoAssignRevDiffFlag = true;
-                angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
-                return;
-            }
-            this.autoGenerateSerialNumbers ( [], customerNum );
+        if (this.getSerialQtyToAssign() > 0) {
+            this.checkIfSerialListDirty(() => this.autoAssignSerialsInit());
         }
+    }
+
+    autoAssignSerialsInit() {
+        this.autoAssignmentInProgress = true;
+        let customerNum = null;
+        let agencyCode = null;
+        let enterpriseId = null;
+        if ( this.buildUid ) {
+            if ( this.choice == 'C' ) {
+                customerNum = this.customerData.customerNumber;
+                agencyCode = this.customerData.issuingAgencyCode;
+                enterpriseId = this.customerData.enterpriseIdentifier;
+            } else {
+                agencyCode = this.userData.businessUnitObj.issuingAgencyCode;
+                enterpriseId = this.userData.businessUnitObj.enterpriseIdentifier;
+            }
+            if ( agencyCode != 'D' || !enterpriseId ) {
+                if ( !this.proceedNoUid ) {
+                    this.autoAssignSerialFlag = true;
+                    this.warningMessage = this.vari[0].NOUID_GENERATION;
+                    angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+                    return;
+                }
+            }
+        }
+        if ( !this.proceedRevDiff && this.snSetup.checkPartRev == "T" &&
+                !this.isNullOrEmpty( this.workOrderData.partRevision ) &&
+                this.workOrderData.partRevision != this.itemMaster.partRevision ) {
+            this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
+            this.focusId = 'workOrder';
+            this.autoAssignRevDiffFlag = true;
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            return;
+        }
+        this.autoGenerateSerialNumbers ( [], customerNum );
     }
 
     printSerialLabels () {
@@ -1436,7 +1476,11 @@ class SerialAssignController extends ComponentController {
         }
     }
 
-    openManualAssign ( val ) {
+    openManualAssign() {
+        this.checkIfSerialListDirty(() => this.openManualAssignInit());
+    }
+
+    openManualAssignInit ( val ) {
         this.autoAssignmentInProgress = false;
         this.snRangeGridData = [];
         this.rangePattern = "";
@@ -1464,6 +1508,10 @@ class SerialAssignController extends ComponentController {
 
     manualAssignOkClick () {
         angular.element( '#sfeSnAssignRangeModal' ).modal( 'hide' );
+        this.checkIfSerialListDirty(() => this.manualAssignOkClickInit());
+    }
+
+    manualAssignOkClickInit () {
         if ( this.itemMaster.promptCustSnInfo == 'T' && ( this.workOrderData.orderQty == 1 || this.itemMaster.allowQtyGreaterThanOne == 'T' ) ) {
             angular.element( '#sfeIternalCustomerModal' ).modal( 'show' );
         } else {
@@ -1714,7 +1762,11 @@ class SerialAssignController extends ComponentController {
         });
     }
 
-    serialRangeAdd () {
+    serialRangeAdd() {
+        this.checkIfSerialListDirty(() => this.serialRangeAddInit());
+    }
+
+    serialRangeAddInit () {
         $log.info( "serialRangeAdd" );
         // snRangeGridData
         let self = this;

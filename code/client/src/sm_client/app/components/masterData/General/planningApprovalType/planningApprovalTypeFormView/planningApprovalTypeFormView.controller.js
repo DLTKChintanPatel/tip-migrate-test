@@ -1,4 +1,4 @@
-// LINT_TAG E320B072D8E858E3DDB88CF0729A5A49B249A5308D4923B8DD874E862FAAA025
+// LINT_TAG 43448C8D4C1056B7608625F09A4B2884DAEDEC24114C95964A1B2C968CA068AD
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -277,7 +277,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                         }
                         if (!self.readOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
-                        }                        
+                        }
                     };
                     col.editCellTemplate = (container, options) => {
                         $('<div>')
@@ -336,6 +336,12 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         // gridConfig.onRowUpdating = (e) => {
         //     e.cancel = self.saveAprovalRecord(e.data);
         // };
+
+        gridConfig.onEditingStart = (e) => {
+            if (this.domain.screenIsViewOnly || !this.record || !this.record.businessUnit || this.record.businessUnit != this.userData.businessUnit) {
+                e.cancel = true;
+            }
+        },
 
         gridConfig.onRowInserted = (e) => {
             //self.saveAprovalRecord(e.data);
@@ -429,15 +435,16 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             //On Editing mode, disable the filter/sort/grouping
             $log.info('onContentReady', e);
             let grid = getGridInstance(self.gridParameters.containerName);
+            let visibleItems = grid.getDataSource().items();
+            self.visibleItems = visibleItems;
             let lastSelectedRow = self.currentSelectedRecord;
             let keys = grid.getSelectedRowKeys();
-            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}) && this.gridData && this.gridData.length > 0)) {
                 e.component.selectRowsByIndexes(0);
+                self.selectRow(this.gridData[0]);
             } else if (lastSelectedRow) {
                 this.changeSelectedRow();
             }
-            let visibleItems = grid.getDataSource().items();
-            self.visibleItems = visibleItems;
         };
         return gridConfig;
     }
@@ -597,9 +604,9 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                         });
                 } else {
                     //this.curr.0
-                    this.setApprovalsBrowseModeBtnState();
                     this.domain.currentSelectedRecord.whoModified = data2.approvalType.whoModified;
                     this.domain.currentSelectedRecord.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data2.approvalType.dateModified);
+                    this.setApprovalsBrowseModeBtnState();
                     this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
                     d.resolve();
                 }
@@ -611,7 +618,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     loadApprovalsList() {
         let params = {
             "planningApprovalType": this.record.planningApprovalType,
-            "businessUnit":         this.userData.businessUnit,
+            "businessUnit":         this.record.businessUnit,
         };
 
         this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params)

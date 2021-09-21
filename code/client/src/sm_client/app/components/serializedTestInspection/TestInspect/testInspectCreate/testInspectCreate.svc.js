@@ -1,4 +1,4 @@
-// LINT_TAG 55B45A38ABEDC50CD88E71D271550A78B11278F423DCF75F1B4B7FD91F4F628E
+// LINT_TAG 3C1549F1BEC0CB0D79626F8591BBBAD4EA3F0EF11BEC61AAB8481314738C2AA6
 'use strict';
 
 class TestInspectCreateService {
@@ -66,7 +66,12 @@ class TestInspectCreateService {
                 "required": false,
                 "invalid":  false,
                 "tooltip":  ""
-            }
+            },
+            "comSn": {
+                "required": true,
+                "invalid":  false,
+                "tooltip":  ""
+            },
         };
     }
 

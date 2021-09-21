@@ -5,8 +5,8 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLY_COURSE_TEMPLATE}}">{{vm.vari[0].APPLY_COURSE_TEMPLATE}}</legend>
                 <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COURSE_ID}}" >{{vm.vari[0].COURSE_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.valChanged()" ng-blur="vm.onCourseIdChange()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COURSE_ID, 'Course_ID', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:0')">
-                    <span ng-click="!vm.isScreenReadOnly() && vm.openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.valChanged()" ng-blur="vm.onCourseIdChange()" ng-disabled ="vm.isScreenReadOnly() || vm.disableCourseId" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COURSE_ID, 'Course_ID', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:0')">
+                    <span ng-click="!vm.isScreenReadOnly() && !vm.disableCourseId && vm.openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -14,7 +14,7 @@
                     <input type="text" maxlength="20" style="margin-top: 19px;" class="form-control" ng-model="vm.record.courseDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2">
-                    <button class="btn btn-primary form-control" style="margin-top: 19px;" ng-click="vm.clearData()" ng-disabled="vm.domain.saveDataDisable || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit)">{{vm.vari[0].CLEAR}}</button>
+                    <button class="btn btn-primary form-control" style="margin-top: 19px;" ng-click="vm.clearData()" ng-disabled="vm.isScreenReadOnly() || (vm.domain.newRecord == false && vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit) || !vm.record.courseId || (vm.record.courseId && vm.record.courseId == null)">{{vm.vari[0].CLEAR}}</button>
                 </div>
             </fieldset>
         </div>

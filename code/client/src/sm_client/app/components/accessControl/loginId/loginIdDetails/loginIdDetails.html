@@ -266,6 +266,20 @@
                         <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue"
+                        ng-focus="vm.helpModalListener('FME', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">FME</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveRskEmailValue"
+                        ng-focus="vm.helpModalListener('RSK', 'Receive_Document_Assignment_Emails')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">RSK</label>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="col-sm-12 col-md-12 col-lg-7">

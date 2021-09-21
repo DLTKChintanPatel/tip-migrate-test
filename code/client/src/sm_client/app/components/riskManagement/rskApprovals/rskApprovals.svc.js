@@ -1,4 +1,4 @@
-// LINT_TAG B89EA5CBB0F34747683369B7BA8FD43BD63D23C97F874BA912D1ADA031812A61
+// LINT_TAG 2A3E5F52B54E6B168AABBE4AB06D5AC05A4E34468A75DD0A7280F82894A2889C
 'use strict';
 
 class rskApprovalsService {
@@ -43,7 +43,7 @@ class rskApprovalsService {
                 "alignment":    'center',
                 "dataField":    'presp',
                 "dataType":     'string',
-                "caption":      lang.RESPONSIBLE_APPRO,
+                "caption":      lang.RESPONSIBLE_FOR_APPROVAL,
                 "cellTemplate": (container, options) => {
                     if (options.data.presp) {
                         container.append(`${options.data.presp} `);
@@ -55,13 +55,13 @@ class rskApprovalsService {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
                 "dataType":  'date',
-                "caption":   lang.DATE_TIME_APPRO
+                "caption":   lang.TRANSACTION_COMPLETED
             },
             {
                 "alignment":    'center',
                 "dataField":    'approvedby',
                 "dataType":     'string',
-                "caption":      lang.APPROVED_BY,
+                "caption":      lang.TRANSACTED_BY,
                 "cellTemplate": (container, options) => {
                     if (options.data.approvedby) {
                         container.append(`${options.data.approvedby} `);
@@ -75,14 +75,14 @@ class rskApprovalsService {
                 "dataType":  'string',
                 "caption":   lang.APPROVAL_STATUS,
             },
-            {
-                "alignment": 'center',
-                "dataField": 'asmntOrder',
-                "dataType":  'number',
-                "caption":   lang.TASK_SEQUENCE,
-                "sortOrder": 'asc',
-                "visible":   false
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'asmntOrder',
+            //     "dataType":  'number',
+            //     "caption":   lang.TASK_SEQUENCE,
+            //     "sortOrder": 'asc',
+            //     "visible":   false
+            // },
 
         ];
         return columns;

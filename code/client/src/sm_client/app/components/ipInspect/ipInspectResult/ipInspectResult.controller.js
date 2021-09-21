@@ -1,4 +1,4 @@
-// LINT_TAG 2243FB803A919DED2E7F0A1C46F76FFED7220A772B050E3CDAC6229A7C746D98
+// LINT_TAG 4A5AA036C3F1501B95F29D753E70FC8EFFCA79CBE2AF80C0C8E5D36FC05D37A6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -951,6 +951,9 @@ class IpInspectResultController extends IpInspectController {
             }
         }
         if (this.quantities.openQuantity < 1) {
+            if (!this.performMilStd1916Validation()) {
+                return;
+            }
             if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
                 || this.validateRequiredTools(false)) {
                 if (ignorePassFailValidation || this.performPassFailValidation(false)) {
@@ -998,6 +1001,26 @@ class IpInspectResultController extends IpInspectController {
         }
         return isValid;
     }
+
+    performMilStd1916Validation() {
+        let isValid = true;
+        let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
+        let failedcriteriaCodes = [];
+
+        for (var i = 0; i < specificCriteriaList.length; i++) {
+            if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V" && specificCriteriaList[i].critIs100PctRequired == "T" && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.inspectionData.ipRec.lotQty) {
+                failedcriteriaCodes = specificCriteriaList[i].critCode;
+            }
+        }
+        if (failedcriteriaCodes.length > 0) {
+            isValid = false;
+            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+
+        return isValid;
+    }
+
     //Validate required tools usage
     validateRequiredTools(warnContinue) {
         let isValid = true;
@@ -1176,28 +1199,11 @@ class IpInspectResultController extends IpInspectController {
         }
 
         //Check for Req Pass Fail Validation
-        if (("M" == this.inspectionData.ipTypeObj.reqPassFail) || ("P" == this.inspectionData.ipTypeObj.reqPassFail)) {
+        if ("P" == this.inspectionData.ipTypeObj.reqPassFail) { //No need to do anything for parameter "M" since we already do this in performPassFailValidation()
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.length > 0) {
-                if ("M" == this.inspectionData.ipTypeObj.reqPassFail) {
-                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
-                    ok = false;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            if (!this.warningMessage) {
-                                ok = true;
-                            } else {
-                                ok = false; //Previous messages exist. Hence need to account for them
-                            }
-                        } else {
-                            this.warningMessage = message + "\n\n" + this.warningMessage;
-                            ok = false;
-                        }
-                    });
-                } else if ("P" == this.inspectionData.ipTypeObj.reqPassFail) {
-                    this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
-                    ok = false;
-                }
+                this.warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCritCodes) + "\n\n" + this.warningMessage;
+                ok = false;
             }
         }
 

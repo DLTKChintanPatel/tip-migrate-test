@@ -20,18 +20,11 @@
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}"
-                 ng-disabled="vm.domain.workInstructions.recordEdited == true 
-                 || vm.domain.accessType != 'E' 
-                 || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus != 'W' && vm.domain.workInstructions.selectedOperationStep.operationStatus != null && vm.domain.workInstructions.selectedOperationStep.operationStatus != 'A')) 
-                 || (vm.domain.workInstructions.selectedWo && (vm.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T' && vm.domain.workInstructions.selectedWo.planApprovalStatus == 'APPROVED')) 
-                 || (vm.domain.workInstructions.specificInstructionsHeader && (vm.domain.workInstructions.specificInstructionsHeader.workOrder && vm.domain.workInstructions.specificInstructionsHeader.workOrder != 'N/A' && vm.domain.workInstructions.queryType != 'routing'))
-                 || (vm.domain.workInstructions.queryType == 'routing' && vm.domain.workInstructions.selectedRouting && vm.domain.workInstructions.selectedRouting.planNumber !== 0)
-                 || vm.hasChangeEventParent()
-                 || !vm.isEditableBasedOnHoldStep()" 
+                 ng-disabled="vm.isSpecificInstructionCreateDisabled()" 
                  ng-click="vm.createSpecificInstruction()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || vm.domain.accessType != 'E' || !vm.canEditOrDeleteSpecificInstruction() || vm.hasChangeEventParent()" ng-click="vm.deleteSpecificInstruction()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isSpecificInstructionDeleteDisabled()" ng-click="vm.deleteSpecificInstruction()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.workInstructions.recordEdited != true || vm.domain.accessType != 'E' " ng-click="vm.saveSpecificInstruction()">
@@ -47,7 +40,7 @@
         <div class="row">
             <div class="col-md-4 has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" >{{vm.vari[0].OPERATION_CODE}}</label>
-                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:1')">
+                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control" name="none" autocomplete="off" readonly ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:1')">
                 <span ng-click="vm.openOperationFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="col-md-4">

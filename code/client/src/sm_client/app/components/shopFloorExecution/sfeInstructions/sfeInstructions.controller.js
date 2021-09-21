@@ -1,4 +1,4 @@
-// LINT_TAG 8AE3AED8F1D21B9B082FC2ED66461596896E8D0AE38C23015A0819EC1A7D6EDF
+// LINT_TAG F38D1FB935489AEFDE837DEB6E21237B272D339044E399CD085AEB7AA23EE34A
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -292,6 +292,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.isViewOnlyUser = this.domain.sfeViewOnly || this.recordIsViewOnly;
                 element.isVisible = true;
                 element.canDelete = false;
+                if (this.domain.selectedWorkOrderData.orderQty == 1) {
+                    element.ngClickEventName = 'preventPriorCheckOnCustomElement';
+                }
                 element.startStampClickEventName = 'stampClickEvent';
                 element.stopStampClickEventName = 'stopStampEvent';
                 element.ngChangeEventName = 'customeElementDataInstUpdated';
@@ -713,7 +716,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         <label>{{vm.vari[0].BATCH_NUMBER}}</label>
                     </div>
                     <div class="row">
-                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.opCollectionBatchNumber" />
+                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.opCollectionBatchNumber" ng-click="vm.element.ngClickEvent()"/>
                     </div>
                 </div>
             </div>
@@ -738,21 +741,21 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             </div>
             <div class="row">
                 <div class="col-sm-3">
-                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.operationCode" />
+                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.operationCode" ng-click="vm.element.ngClickEvent()"/>
                 </div>
                 <div class="col-sm-2" style="padding: 0px">
                     <div class="col-sm-6">
-                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.stepOrder" />
+                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.stepOrder" ng-click="vm.element.ngClickEvent()"/>
                     </div>
                     <div class="col-sm-6">
-                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.subStepOrder" />
+                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.subStepOrder" ng-click="vm.element.ngClickEvent()"/>
                     </div>
                 </div>
                 <div class="col-sm-3">
-                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.segmentName" />
+                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.segmentName" ng-click="vm.element.ngClickEvent()"/>
                 </div>
                 <div class="col-sm-4">
-                    <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="element.dateTimeRow.completionDate" />
+                    <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="element.dateTimeRow.completionDate" ng-click="vm.element.ngClickEvent()"/>
                 </div>
             </div>
             <hr class="sqm-hr">
@@ -765,7 +768,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate" ng-model="vm.customElementInstData[element.id]" />
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate" ng-model="vm.customElementInstData[element.id]" ng-click="vm.element.ngClickEvent()"/>
                         </div>
                         <div class="col-sm-1">
                             <button class="btn btn-default btn-sm" ng-if="!vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" ng-click="element.startStampClickEvent(element)">
@@ -817,7 +820,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     startStampClickEvent(element) {
-        if (element.elementType == 'datetimewithstamp') {
+        if (this.priorStepIncompleteForSingleQtyWO()) {
+            this.priorStepOrdersIncomplete();
+            return;
+        } else if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
                 this.dataService.getCurrentDBTime().then(result => {
@@ -866,7 +872,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     stopStampClickEvent(element) {
         //stamp click on stop
-        if (!element.dataSource[element.bindValue3]) {
+        if (this.priorStepIncompleteForSingleQtyWO()) {
+            this.priorStepOrdersIncomplete();
+            return;
+        } else if (!element.dataSource[element.bindValue3]) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
                 element.dataSource[element.bindValue3] = this.frmtDateToDate(result.data.currentDate, true);
@@ -1138,15 +1147,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         let customElementDataDTO = [];
         if (this.customElementInstData) {
             for (var key1 in this.customElementInstData) {
-                if (key1.includes('ev2') && !this.customElementInstData[key1.replace('ev2', '')]) {
+                if (key1.includes('ev2') && (!this.customElementInstData[key1.replace('ev2', '')] && this.customElementInstData[key1.replace('ev2', '')] != 0)) {
                     let newKey = key1.replace('ev2', '');
                     this.customElementInstData[newKey] = "";
                 }
-                if (key1.includes('ev3') && !this.customElementInstData[key1.replace('ev3', '')]) {
+                if (key1.includes('ev3') && (!this.customElementInstData[key1.replace('ev3', '')] && this.customElementInstData[key1.replace('ev3', '')] != 0)) {
                     let newKey = key1.replace('ev3', '');
                     this.customElementInstData[newKey] = "";
                 }
-                if (key1.includes('oven') && !this.customElementInstData[key1.replace('oven', '')]) {
+                if (key1.includes('oven') && (!this.customElementInstData[key1.replace('oven', '')] && this.customElementInstData[key1.replace('oven', '')] != 0)) {
                     let newKey = key1.replace('oven', '');
                     this.customElementInstData[newKey] = "";
                 }
@@ -1570,7 +1579,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     stampClickEvent(element) {
-        if (element.elementType == 'datetimewithstamp') {
+        if (this.priorStepIncompleteForSingleQtyWO()) {
+            this.priorStepOrdersIncomplete();
+            return;
+        } else if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
                 this.dataService.getCurrentDBTime().then(result => {
@@ -1620,7 +1632,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     stopStampEvent(element) {
         //stamp click on stop
-        if (!element.dataSource[element.bindValue3]) {
+        if (this.priorStepIncompleteForSingleQtyWO()) {
+            this.priorStepOrdersIncomplete();
+            return;
+        } else if (!element.dataSource[element.bindValue3]) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
                 element.dataSource[element.bindValue3] = this.frmtDateToDate(result.data.currentDate, true);
@@ -1721,12 +1736,30 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         };
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
-                if (e.dataField == "measure") {
-                    if (e.row.data.retrievalMethod == "Formula" || this.objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber) {
+                if (e.dataField == "measure" && e.parentType == 'dataRow') {
+                    if (e.row.data.retrievalMethod == "Formula" || self.objectIsEmpty(self.domain.currentSelectedBatch) || !self.domain.currentSelectedBatch.batchNumber) {
                         e.editorOptions.readOnly = true;
                     } else {
                         e.editorOptions.readOnly = false;
+                        e.editorOptions.onValueChanged = function ( args ) {
+                            e.row.data.measure = args.value;
+                            const isNewBatchRecord = self.isNullOrEmpty(lodash.get(self, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
+                            if (!isNewBatchRecord && (self.domain.lockedBatchPk != self.domain.currentSelectedBatch.sfeBatchRecordsPk || self.domain.batchLockedByOther)) {
+                                self.lockBatchRecord(self.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+                                    if (self.domain.lockedBatchPk == self.domain.currentSelectedBatch.sfeBatchRecordsPk && !self.domain.batchLockedByOther) {
+                                        let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+                                        self.editCustomDataRow[id] = true;
+                                        self.editedCustomDataCalcId = id;
+                                        self.evaluateFormula(id);
+                                    }
+                                });
+                            } else {
+                                let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+                                self.editCustomDataRow[id] = true;
+                                self.editedCustomDataCalcId = id;
+                                self.evaluateFormula(id);
+                            }
+                        };
                     }
                 }
                 if (self.recordIsViewOnly) {
@@ -1738,26 +1771,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             //     self.customeElementDataInstUpdated();
             // };
         };
-        gridConfig.onRowClick = ( e ) => {
-        };
 
-        gridConfig['onRowUpdated'] = (e) => {
-            const isNewBatchRecord = self.isNullOrEmpty(lodash.get(self, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
-            if (!isNewBatchRecord && (self.domain.lockedBatchPk != self.domain.currentSelectedBatch.sfeBatchRecordsPk || self.domain.batchLockedByOther)) {
-                self.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-                    if (self.domain.lockedBatchPk == self.domain.currentSelectedBatch.sfeBatchRecordsPk && !self.domain.batchLockedByOther) {
-                        let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
-                        self.editCustomDataRow[id] = true;
-                        self.editedCustomDataCalcId = id;
-                        self.evaluateFormula(id);
-                    }
-                });
-            } else {
-                let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
-                self.editCustomDataRow[id] = true;
-                self.editedCustomDataCalcId = id;
-                self.evaluateFormula(id);
-            }
+        gridConfig.onCellClick = (e) => {
+            e.component.selectRowsByIndexes([ e.rowIndex ]);
         };
 
         // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -1890,10 +1906,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 for (let key in identifierValues) {
                     currentFormula = currentFormula.split(key).join(identifierValues[key]);
                 }
-                this.customDataCalcGridData[id][item].measure = eval(currentFormula);
+                this.timeout(() => {
+                    this.customDataCalcGridData[id][item].measure = eval(currentFormula);
+                }, 100);
             }
         }
-        getGridInstance(this.customDataCalcGridContainer + id).refresh();
     }
 
     machine(element) {
@@ -2159,15 +2176,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         // this.groupNoToAssetVal = [];
         if (this.customElementInstData) {
             for (var key1 in this.customElementInstData) {
-                if (key1.includes('ev2') && !this.customElementInstData[key1.replace('ev2', '')]) {
+                if (key1.includes('ev2') && (!this.customElementInstData[key1.replace('ev2', '')] && this.customElementInstData[key1.replace('ev2', '')] != 0)) {
                     let newKey = key1.replace('ev2', '');
                     this.customElementInstData[newKey] = "";
                 }
-                if (key1.includes('ev3') && !this.customElementInstData[key1.replace('ev3', '')]) {
+                if (key1.includes('ev3') && (!this.customElementInstData[key1.replace('ev3', '')] && this.customElementInstData[key1.replace('ev3', '')] != 0)) {
                     let newKey = key1.replace('ev3', '');
                     this.customElementInstData[newKey] = "";
                 }
-                if (key1.includes('oven') && !this.customElementInstData[key1.replace('oven', '')]) {
+                if (key1.includes('oven') && (!this.customElementInstData[key1.replace('oven', '')] && this.customElementInstData[key1.replace('oven', '')] != 0)) {
                     let newKey = key1.replace('oven', '');
                     this.customElementInstData[newKey] = "";
                 }
@@ -2516,6 +2533,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             $('#' + this.focusId).focus();
             this.focusId = "";
         }
+    }
+
+    preventPriorCheckOnCustomElement() {
+        let self = this;
+        this.timeout(() => {
+            if (this.priorStepOrdersIncomplete() && this.domain.customElementsUpdated) {
+                this.cancelInstCustomElementsData();
+            }
+        }, 300);
     }
 }
 

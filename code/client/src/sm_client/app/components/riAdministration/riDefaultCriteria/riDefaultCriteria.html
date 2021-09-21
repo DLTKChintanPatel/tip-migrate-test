@@ -225,8 +225,8 @@
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.allowAttributeSpecs" ></div> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label> -->
                                 <label>
-                                    <input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T'"
-                                    ng-model="vm.critRecord.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly"
+                                    ng-model="vm.critRecord.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.changeMeasurementReq()"
                                     ng-focus="vm.helpModalListener(vm.vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:22')">
                                     {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
                             </div>                 
@@ -303,14 +303,14 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].BI_LATETERAL }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="B" ng-focus="vm.helpModalListener(vm.vari[0].BI_LATETERAL, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:31')" >
                                 {{ vm.vari[0].BI_LATETERAL }}
                             </label>                      
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="U" ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:32')" >
                                 {{ vm.vari[0].UNILATERAL }}
                             </label> 
@@ -318,7 +318,7 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL_MAX_ONLY }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="X" ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:33')">
                                 {{ vm.vari[0].UNILATERAL_MAX_ONLY }}
                             </label>                   
@@ -327,28 +327,28 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_ONLY }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="N" ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:34')" >
                                 {{ vm.vari[0].UNILATERAL_MIN_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_MAX }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="M" ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:35')" >
                                 {{ vm.vari[0].UNILATERAL_MIN_MAX }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].TARGET_ONLY }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="T" ng-focus="vm.helpModalListener(vm.vari[0].TARGET_ONLY, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:36')" >
                                 {{ vm.vari[0].TARGET_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label ng-attr-title="{{vm.vari[0].DATA_COLLECTION }}">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="D" ng-focus="vm.helpModalListener(vm.vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:37')" >
                                 {{ vm.vari[0].DATA_COLLECTION }}
                             </label>                   
@@ -366,7 +366,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                            <input type="text" validate-number ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'"
+                            <input type="text" validate-number ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                             ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
                             ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:39')"/>                      
                         </div>
@@ -374,14 +374,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.specMinDisable"
+                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly ||vm.specMinDisable || vm.toleranceControlDisable"
                             ng-model="vm.critRecord.specMin" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM, 'Minimum_Measurement', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:40')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE }}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                            ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' || vm.negativeToleranceDisable" ng-model="vm.critRecord.negativeTolerance"
+                            ng-disabled="vm.isScreenReadOnly || vm.negativeToleranceDisable || vm.toleranceControlDisable" ng-model="vm.critRecord.negativeTolerance"
                             class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:41')" />                      
                         </div>
@@ -390,14 +390,14 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET }}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                            ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.targetDisable"  ng-model="vm.critRecord.target" class="form-control"
+                            ng-disabled="vm.isScreenReadOnly ||vm.targetDisable || vm.toleranceControlDisable"  ng-model="vm.critRecord.target" class="form-control"
                             ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].TARGET, 'Target', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:42')"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE }}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                            ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.bilateralToleranceDisable" ng-model="vm.critRecord.bilateralTolerance"
+                            ng-disabled="vm.isScreenReadOnly ||vm.bilateralToleranceDisable || vm.toleranceControlDisable" ng-model="vm.critRecord.bilateralTolerance"
                             class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].BILETERAL_TOLERANCE, 'Tolerance', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:43')" />                      
                         </div>
@@ -405,14 +405,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
-                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.specMaxDisable"
+                            <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly ||vm.specMaxDisable || vm.toleranceControlDisable"
                             ng-model="vm.critRecord.specMax" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM, 'Maximum_Measurement', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:44')"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE }}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
-                            ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.positiveToleranceDisable" ng-model="vm.critRecord.positiveTolerance"
+                            ng-disabled="vm.isScreenReadOnly ||vm.positiveToleranceDisable || vm.toleranceControlDisable" ng-model="vm.critRecord.positiveTolerance"
                             class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].POSITIVE_TOLERANCE, 'Tolerance', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:45')" />                      
                         </div>
@@ -429,7 +429,7 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}" >{{vm.vari[0].UNIT_OF_MEASURE }}</label>
-                                    <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2"
+                                    <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.units2"
                                     class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:47')"/> 
                                 </div>
@@ -438,13 +438,13 @@
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T }}</label>
                                     <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-change="vm.dataChanged()"
-                                    ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-options="temp for temp in vm.gdtPrimaryList"
+                                    ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-options="temp for temp in vm.gdtPrimaryList"
                                     ng-focus="vm.helpModalListener(vm.vari[0].GD_AND_T, 'GD_T', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:48')"></select>
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
                                     <input type="text" ng-model="vm.critRecord.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;"
-                                    ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
+                                    ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:49')" /> 
                                 </div>
                             </div>

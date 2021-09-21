@@ -1,4 +1,4 @@
-// LINT_TAG 21BB126E5FDED6E552672B5BB98AD6D435C975D39394242B800926606CA5235E
+// LINT_TAG 408A887C666DD9D9BBDEDD68BCB08F1D543272BDA6B2482EE99127A0D69AAE10
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -223,6 +223,8 @@ class LoginIdController extends ComponentController {
             "receiveSprEmailValue": false,
             "receiveTmEmailValue":  false,
             "receiveGtEmailValue":  false,
+            "receiveFmeEmailValue": false,
+            "receiveRskEmailValue": false,
             "primarySecGroup":      null,
             "rStatus":              "A"
         };
@@ -334,6 +336,8 @@ class LoginIdController extends ComponentController {
             this.domain.currentSelectedLoginIdDetail.receiveSprEmail = this.domain.currentSelectedLoginIdDetail.receiveSprEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveTmEmail = this.domain.currentSelectedLoginIdDetail.receiveTmEmailValue == true ? 'T' : 'F';
             this.domain.currentSelectedLoginIdDetail.receiveGtEmail = this.domain.currentSelectedLoginIdDetail.receiveGtEmailValue == true ? 'T' : 'F';
+            this.domain.currentSelectedLoginIdDetail.receiveFmeEmail = this.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue == true ? 'T' : 'F';
+            this.domain.currentSelectedLoginIdDetail.receiveRskEmail = this.domain.currentSelectedLoginIdDetail.receiveRskEmailValue == true ? 'T' : 'F';
             acIdsToSave = this.domain.currentSelectedLoginIdDetail;
         }
 
@@ -380,6 +384,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.rskAccess = this.domain.currentBusinessUnitDetail.rskAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.fmeAccess = this.domain.currentBusinessUnitDetail.fmeAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.cmAccess = this.domain.currentBusinessUnitDetail.cmAccessValue == true ? 'T' : 'F';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
         }
 
@@ -401,7 +406,18 @@ class LoginIdController extends ComponentController {
             }));
         }
 
-        let receiveEmailCheckboxes = [ 'receiveAmEmailValue', 'receiveCaEmailValue', 'receiveChEmailValue', 'receiveDmEmailValue', 'receiveNcEmailValue', 'receiveRiEmailValue', 'receiveTmEmailValue', 'receiveGtEmailValue' ];
+        let receiveEmailCheckboxes = [
+            'receiveAmEmailValue',
+            'receiveCaEmailValue',
+            'receiveChEmailValue',
+            'receiveDmEmailValue',
+            'receiveNcEmailValue',
+            'receiveRiEmailValue',
+            'receiveTmEmailValue',
+            'receiveGtEmailValue',
+            'receiveFmeEmailValue',
+            'receiveRskEmailValue'
+        ];
         let emailAbsent = false;
         if (!this.domain.currentSelectedLoginIdDetail.email) {
             receiveEmailCheckboxes.forEach(item => {
@@ -752,6 +768,8 @@ class LoginIdController extends ComponentController {
         self.domain.currentSelectedLoginIdDetail.receiveSprEmailValue = self.domain.currentSelectedLoginIdDetail.receiveSprEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveTmEmailValue = self.domain.currentSelectedLoginIdDetail.receiveTmEmail == 'T' ? true : false;
         self.domain.currentSelectedLoginIdDetail.receiveGtEmailValue = self.domain.currentSelectedLoginIdDetail.receiveGtEmail == 'T' ? true : false;
+        self.domain.currentSelectedLoginIdDetail.receiveFmeEmailValue = self.domain.currentSelectedLoginIdDetail.receiveFmeEmail == 'T' ? true : false;
+        self.domain.currentSelectedLoginIdDetail.receiveRskEmailValue = self.domain.currentSelectedLoginIdDetail.receiveRskEmail == 'T' ? true : false;
     }
 
     convertCurrentBusinessUnitDetailData(self) {
@@ -783,6 +801,7 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.rskAccessValue = self.domain.currentBusinessUnitDetail.rskAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.fmeAccessValue = self.domain.currentBusinessUnitDetail.fmeAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.dmViewerOnlyValue = self.domain.currentBusinessUnitDetail.dmViewerOnly == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.cmAccessValue = self.domain.currentBusinessUnitDetail.cmAccess == 'T' ? true : false;
         }
     }
 
@@ -1016,7 +1035,7 @@ class LoginIdController extends ComponentController {
     performQuery(params) {
         let self = this;
         this.loginIdService.getLoginIdQueryResult(params).then(data => {
-            if (data.message) {
+            if (data.message && !self.isMessageTypeInfo(data.message, data.messageType, self.messageDialogBoxService)) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

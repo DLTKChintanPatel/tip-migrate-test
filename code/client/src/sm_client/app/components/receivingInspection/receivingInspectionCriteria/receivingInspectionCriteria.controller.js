@@ -1,4 +1,4 @@
-// LINT_TAG 6A0AB4A7208EBB1D2C7940ADB8660546D614127ADEEE3752DCDFC196EC1839DC
+// LINT_TAG 24F0C34497B027183E2E570D24B0DFB74B8DB4461DBE3484D01537E447BAA9BA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -264,7 +264,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     setEditingStatus() {
         this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord;
         this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
-        this.fieldReadOnly = this.fieldReadOnly || lodash.get(this, "domain.riPwAdmin.insertCriteria", "F") == 'F' || this.getInspStatus() == 'W';
+        this.fieldReadOnly = this.fieldReadOnly || this.getInspStatus() == 'W';
     }
 
     loadCriteriaFromDomain() {
@@ -454,7 +454,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.originatingBusinessUnit : "",
+            "businessUnit":        this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.businessUnit : "",
             "attachmentGrp":       this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.resultAttachmentGrp : 0,
             "viewingDoc":          false
         };
@@ -1416,11 +1416,17 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                             this.domain.RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
                                             this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
                                             this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
+                                            this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
+                                            this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
+                                            this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
                                         }
                                     } else {
                                         if (this.domain.RICriteriaListData[j].riResultPk == result.riCriteriaRecords[i].riResultPk) {
                                             this.domain.RICriteriaListData[j].resultMtsn = result.riCriteriaRecords[i].resultMtsn;
                                             this.domain.RICriteriaListData[j].resultAttachmentGrp = result.riCriteriaRecords[i].resultAttachmentGrp;
+                                            this.domain.RICriteriaListData[j].kQualityIndex = result.riCriteriaRecords[i].kQualityIndex;
+                                            this.domain.RICriteriaListData[j].fValue = result.riCriteriaRecords[i].fValue;
+                                            this.domain.RICriteriaListData[j].critIs100PctRequired = result.riCriteriaRecords[i].critIs100PctRequired;
                                         }
                                     }
                                 }
@@ -1429,6 +1435,27 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             //     lodash.merge(rowData[i], saveChecks); //Reset criteria save state.
                             // }
                             this.domain.actualCriteriaGridData = angular.copy(this.domain.RICriteriaListData);
+                        }
+                        let milStd1916Message = "";
+                        if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {
+                            milStd1916Message = (this.vari[0].K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
+                        }
+                        if (result.failedCritList && result.failedCritList.length > 0) {
+                            if (milStd1916Message.length > 0) {
+                                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                            } else {
+                                milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                            }
+                        }
+                        if (result.passedCritList && result.passedCritList.length > 0) {
+                            if (milStd1916Message.length > 0) {
+                                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                            } else {
+                                milStd1916Message = (this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                            }
+                        }
+                        if (milStd1916Message.length > 0) {
+                            this.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
                     this.domain.setFlagChange(false);
@@ -1715,7 +1742,18 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.cancelNewToolUsage(0);
     }
 
-    // Manage rows
+    manageRows () {
+        if (this.domain.currentSelectedRICriteria.critIs100PctRequired == "T") {
+            let message = this.vari[0].MANAGE_ROWS_FAILED_CRITERIA_1916.replace( "%1%", this.domain.currentSelectedRICriteria.critCode );
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.addRemainingMeasureRows();
+                }
+            });
+        } else {
+            angular.element( '#riInspectManageRows' ).modal( 'show' );
+        }
+    }
 
     addMeasurement() {
         //Find current row

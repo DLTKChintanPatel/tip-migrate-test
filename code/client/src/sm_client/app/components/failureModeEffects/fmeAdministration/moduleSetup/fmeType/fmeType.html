@@ -1,18 +1,18 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-8">
-            <div class="col-md-8 col-sm-8">
+            <div class="col-md-12 col-sm-12">
                 <div class="row" style="margin-bottom: 10px !important;">
-                    <div class="col-sm-2">
+                    <div class="col-sm-1 text-right">
                         <label>{{vm.vari[0].FME_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.type" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FME_TYPE, 'FME_Type')" />
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-6">
                         <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FME_TYPE, 'FME_Type')" />
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-1 text-right">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2">
@@ -21,29 +21,29 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-2">
+                    <div class="col-sm-1 text-right">
                         <label>{{vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision')" />
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-1 text-right">
                         <label>{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_Or_Reviewed_By')" />
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-1 text-right">
                         <label>{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-3">
                         <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed')" />
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-default" ng-hide="vm.domain.showHistory" ng-disabled="vm.domain.relationDataEdited || vm.domain.recordEdited" title="{{vm.vari[0].HISTORY}}" ng-click="vm.toggleHistory()">{{vm.vari[0].HISTORY}}</button>
+                        <button class="btn btn-default" ng-hide="vm.domain.showHistory || vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="vm.domain.relationDataEdited || vm.domain.recordEdited" title="{{vm.vari[0].HISTORY}}" ng-click="vm.toggleHistory()">{{vm.vari[0].HISTORY}}</button>
                         <button class="btn btn-primary" ng-hide="!vm.domain.showHistory || vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vm.vari[0].CURRENT}}" ng-click="vm.toggleHistory()">{{vm.vari[0].CURRENT}}</button>
                     </div>
                 </div>
@@ -51,12 +51,12 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enablePrevRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enablePrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enableNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.enableNextRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.createNewFmeType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || vm.domain.isScreenReadOnly || vm.domain.showHistory || vm.domain.fmeTypeGridResults.length == 0" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || !vm.enablePrevRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || !vm.enablePrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || !vm.enableNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || !vm.enableNextRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || !vm.canNewDelete() || vm.domain.showHistory" ng-click="vm.createNewFmeType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.relationDataEdited || !vm.canNewDelete() || vm.domain.showHistory || vm.domain.fmeTypeGridResults.length == 0" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.isScreenReadOnly || vm.domain.showHistory" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>        
             </div>

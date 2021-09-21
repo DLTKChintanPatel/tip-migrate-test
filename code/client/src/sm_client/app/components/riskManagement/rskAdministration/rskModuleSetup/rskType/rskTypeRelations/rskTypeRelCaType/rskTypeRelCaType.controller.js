@@ -1,88 +1,95 @@
-// LINT_TAG EAC094C3A19DCE818BDBA1CB8CD4239B4C2A72138F4E58158796FB8050B42E5A
+// LINT_TAG 785C9C6B3E21D974071EC17426DA4A9BFAAF8E6DFE419741BD0B5E1CEE2C4E90
 'use strict';
+
 import $log from 'hlog';
 import RskTypeController from '../../rskType.controller';
-import GridController from '../../../../../../grid/grid.controller';
+import GridController from './../../../../../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
     gridDoubleClick
-} from '../../../../../../grid/grid.controller';
+} from './../../../../../../grid/grid.controller';
 
 class RskTypeRelCaTypeController extends RskTypeController {
-    constructor(rskTypeRelCaTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $location, $timeout, $compile, rskTypeService, messageDialogBoxService) {
-        super("rskTypeRelCaType", rskTypeService, dataService, $state, rskTypeDomain,  $q, $scope, $timeout, messageDialogBoxService);
+    constructor(rskTypeRelCaTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, $compile, rskTypeService, messageDialogBoxService) {
+        super("rskTypeRelCaType", rskTypeService, dataService, $state, rskTypeDomain, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
-        this.location = $location;
-        this.$state = $state;
         this.$compile = $compile;
         this.rskTypeRelCaTypeService = rskTypeRelCaTypeService;
-        this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.gridData = [];
         this.isCreatingNewRelation = false;
-        this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.currentRelationGridResults = [];
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
-        this.isAddingReportTypeRelation = true;
-        //this.gridContainer = "rskTypeRelCaType";
+        this.isFilteredOrSorted = false;
+        this.findFormLoaded = {};
+        this.isAddingCaTypeRelation = true;
         this.gridContainer = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER;
-        this.gridGenericName = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
-        // this.rskTypeRelCaTypeListgridContainer = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER;
-        //this.rskTypeRelCaTypeListGenericName = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
-        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
-            this.relationIsScreenReadOnly = false;
-        } else {
-            this.relationIsScreenReadOnly = true;
-        }
-        this.scope.$on('RSK_TYPE_RECORD_CHANGED', function(event, arg) {
-            self.loadGridData.call(self);
-        });
+        this.rskTypeRelCaTypeListGenericName = this.enums.RSK_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
+        this.createMapSource();
         this.loadCaTypeList();
+        this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+
+        this.scope.$on('RSK_TYPE_RECORD_CHANGED', (event, arg) => {
+            this.relationIsScreenReadOnly = this.domain.isScreenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.loadGridData();
+        });
     }
 
     loadCaTypeList() {
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.rskTypeRelCaTypeService.getCaTypeCurrentList(params).then(data => {
-            if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.caTypeList != null) {
-                    this.caTypeList = data.caTypeList;
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+            let params = {
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
+            this.rskTypeRelCaTypeService.getCaTypeCurrentList(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.caTypeList = [];
+                    if (data.caTypeList != null) {
+                        this.caTypeList = data.caTypeList;
+                    } else {
+                        this.caTypeList = [];
+                    }
+                    this.loadGridData();
                 }
-                this.loadGridData();
-            }
-        });
+            });
+        } else {
+            this.caTypeList = [];
+            this.loadGridData();
+        }
     }
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                "type":         this.domain.currentSelectedRecord.type,
+                "rskType":      this.domain.currentSelectedRecord.type,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
-
             };
-            this.rskTypeRelCaTypeService.getRskTypeRelCaTypelList(params).then(data => {
+            this.rskTypeRelCaTypeService.getRskTypeCaTypeRelList(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.rskTypeRelCaTypeList != null) {
-                        this.gridData = data.rskTypeRelCaTypeList;
+                    if (data.rskTypeCaTypeRelList != null) {
+                        this.gridData = data.rskTypeCaTypeRelList;
                     } else {
                         this.gridData = [];
                     }
+                    this.gridData.forEach(data => this.updateCaDescription(data));
+                    this.createMapSource();
                 }
             });
         }
+    }
+
+    createMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.gridData.slice(),
+            "paginate": false
+        });
     }
 
     getGridConfig() {
@@ -103,23 +110,48 @@ class RskTypeRelCaTypeController extends RskTypeController {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.gridData.length > 0) {
-                var keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0 && !self.selectedRelationIndex) {
-                    $log.info("Selecting First Row");
+                let filter = e.component.getCombinedFilter();
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let keys = e.component.getSelectedRowKeys();
+                let lastSelectedRow = self.selectedRelation;
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.selectedRelationIndex = 0;
-                    self.selectedRelation = self.gridData[self.selectedRelationIndex];
-                } else {
-                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
+                    self.selectedRelation = e.component.getSelectedRowsData()[0];
+                } else if (lastSelectedRow) {
+                    self.changeSelectedRow();
+                }
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.currentRelationGridResults = self.mapSource.store()._array.slice();
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.currentRelationGridResults.load().done(function(items) {
+                        self.currentRelationGridResults = items;
+                        if (!self.firstLoad) {
+                            let oldSelectedRelationIndex = self.selectedRelationIndex;
+                            let oldSelectedRelation = self.selectedRelation;
+                            self.selectedRelationIndex = self.currentRelationGridResults.indexOf(self.domain.currentSelectedRecord);
+                            if (self.selectedRelationIndex < 0) {
+                                self.selectedRelationIndex = 0;
+                                self.selectedRelation = null;
+                            } else {
+                                self.selectedRelation = self.currentRelationGridResults[self.selectedRelationIndex];
+                                if (oldSelectedRelationIndex != oldCurrentRecordIndex || self.domain.currentSelectedRecord != oldSelectedRelation) {
+                                    self.changeSelectedRow();
+                                }
+                            }
+                        } else {
+                            self.firstLoad = false;
+                        }
+                    });
                 }
             }
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (self.domain.relationDataEdited == false) {
                 self.selectedRelationIndex = self.gridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.gridData[self.selectedRelationIndex];
@@ -134,18 +166,17 @@ class RskTypeRelCaTypeController extends RskTypeController {
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
             if (self.relationIsScreenReadOnly || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
-                e.component.columnOption("caRptType", "allowEditing", false);
+                e.component.columnOption("caType", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
-                e.component.columnOption("caRptType", "allowEditing", true);
+                e.component.columnOption("caType", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
                 if (e.data) {
-                    self.selectedRecordIndex = self.gridData.indexOf(e.data);
-                    e.component.selectRowsByIndexes(self.selectedRecordIndex);
+                    self.selectedRelationIndex = self.gridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.selectedRelationIndex);
                 }
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             } else {
@@ -154,59 +185,101 @@ class RskTypeRelCaTypeController extends RskTypeController {
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            var index = self.gridData.indexOf(e.data);
+            let index = self.gridData.indexOf(e.data);
             if (self.domain.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
             }
         };
 
-        let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             $.each( columns, function ( index, col ) {
-                if (col.dataField === 'caRptType') {
+                if (col.dataField === 'caType') {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.reportTypeList
+                                "store": self.caTypeList
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'caRptType',
-                        "displayExpr": 'caRptType'
+                        "valueExpr":   'type',
+                        "displayExpr": 'type'
+                    };
+                } else if (col.dataField === 'riskImpact') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": [
+                                    { "riskImpact": self.getVariMessage('RISK_IMPACT_LOW') },
+                                    { "riskImpact": self.getVariMessage('RISK_IMPACT_MEDIUM') },
+                                    { "riskImpact": self.getVariMessage('RISK_IMPACT_HIGH') },
+                                    { "riskImpact": self.getVariMessage('RISK_IMPACT_EXTREME') }
+                                ]
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'riskImpact',
+                        "displayExpr": 'riskImpact'
                     };
                 }
             } );
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
-            if (e.parentType == 'dataRow' && e.dataField == 'caRptType') {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.caRptType = args.value;
-                    self.domain.relationDataEdited = true;
-                };
+            if (e.parentType == 'dataRow') {
+                if (e.dataField == 'caType') {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data.caType = args.value;
+                        self.domain.relationDataEdited = true;
+                        self.updateCaDescription(e.row.data);
+                    };
+                } else if (e.dataField == 'riskImpact') {
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data.riskImpact = args.value;
+                        self.domain.relationDataEdited = true;
+                    };
+                }
             }
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.rskTypeRelCaTypeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridContainer, self.gridGenericName, self.gridConfigList, self.vari[0], false);
+            getToolBarConfig(e, self, self.gridContainer, self.rskTypeRelCaTypeListGenericName, self.gridConfigList, self.vari[0], false);
         };
 
         return gridConfig;
+    }
+
+    isDeleteDisabled () {
+        return this.disableDeleteButton || !this.selectedRelation || Object.keys(this.selectedRelation).length == 0;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.selectedRelation, false);
+        this.scrollToSelectedListRow(dataGrid, this.selectedRelationIndex);
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if ( rowIndex >= 0 ) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor( rowIndex / pgSize );
+            if ( pageIndex !== dataGrid.pageIndex() ) {
+                dataGrid.pageIndex( pageIndex );
+            }
+        }
     }
 
     addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            "rskType":       this.domain.currentSelectedRecord.type,
-            "caRptType":    "",
+            "rskType":      this.domain.currentSelectedRecord.type,
+            "caType":       "",
+            "riskImpact":   "",
             "businessUnit": this.userData.businessUnit
         };
         this.gridData.push(newRelation);
+        this.createMapSource();
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
@@ -228,55 +301,77 @@ class RskTypeRelCaTypeController extends RskTypeController {
         }
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
+        this.createMapSource();
+    }
+
+    updateCaDescription (row) {
+        let caType = this.caTypeList.find(item => item.type == row.caType);
+        if (caType) {
+            row.description = caType.typeDesc;
+        } else {
+            row.description = null;
+        }
     }
 
     saveRelationChanges() {
         let params = {
-            "rskTypeReportTypeRelRecord": this.selectedRelation,
-            "isNew":                      this.isCreatingNewRelation,
-            "businessUnit":               this.userData.businessUnit
+            "rskTypeCaTypeRelRecord": this.selectedRelation,
+            "businessUnit":           this.selectedRelation.businessUnit
         };
-
-        if (params.rskTypeReportTypeRelRecord.caType) {
+        if (params.rskTypeCaTypeRelRecord.caType && params.rskTypeCaTypeRelRecord.riskImpact) {
             this.rskTypeRelCaTypeService.updateSaveRskTypeRelCaTypeRecord(params).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message != 'DUPLICATE') {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.timeout(() => {
+                                let dataGrid = getGridInstance(this.gridContainer);
+                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "caType"));
+                                dataGrid.editCell(this.selectedRelationIndex, 'caType');
+                            }, 100);
+                        });
+                    }
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
+                    this.updateCaDescription(data.rskTypeCaTypeRelRecord);
                     if (index != -1) {
-                        this.gridData[index] = data.rskTypeReportTypeRelRecord;
+                        this.gridData[index] = data.rskTypeCaTypeRelRecord;
+                    } else {
+                        this.gridData.push(data.rskTypeCaTypeRelRecord);
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
+                    this.createMapSource();
                 }
             });
         } else {
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage("INVALID_CA_TYPE_RISK_IMPACT_COMBINATION"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(this.gridContainer);
+                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "caType"));
+                    dataGrid.editCell(this.selectedRelationIndex, 'caType');
+                }, 0);
+            });
         }
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteRelation();
-                }
-            });
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteRelation();
+            }
+        });
     }
 
     deleteRelation() {
         let params = {
-            "type":         this.selectedRelation.rskType,
-            "caRptType":    this.selectedRelation.caRptType,
-            "businessUnit": this.selectedRelation.businessUnit
+            "rskTypeCaTypeRelRecord": this.selectedRelation,
+            "businessUnit":           this.selectedRelation.businessUnit
         };
-
-        this.rskTypeRelCaTypeService.deleteRskTypeReportTypeRelRecord(params).then(data => {
+        this.rskTypeRelCaTypeService.deleteRskTypeCaTypeRelRecord(params).then(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
@@ -301,6 +396,7 @@ class RskTypeRelCaTypeController extends RskTypeController {
                 }
             }
         }
+        this.createMapSource();
     }
 }
 

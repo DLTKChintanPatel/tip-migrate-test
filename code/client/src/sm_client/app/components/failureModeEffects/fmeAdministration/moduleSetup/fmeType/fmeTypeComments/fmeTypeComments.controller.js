@@ -1,4 +1,4 @@
-// LINT_TAG 6896567B5D8141C919F3F52AAA4EB5D23F2817A3F1B0B76D036BF91BB4587C6D
+// LINT_TAG 34B538BDA455D26853DEC06BF855EC1AE5FCA96933B03C34831E442C8C001F2E
 'use strict';
 
 import FmeTypeController from '../fmeType.controller';
@@ -17,6 +17,10 @@ class FmeTypeCommentsController extends FmeTypeController {
             this.loadFmeTypeComments();
         });
         this.scope.$on('FME_SHOW_HISTORY_CHANGED', (event, arg) => {
+            this.initializeAttachmentBar();
+            this.loadFmeTypeComments();
+        });
+        this.scope.$on('CANCEL_FME_TYPE_CHANGES', (event, arg) => {
             this.initializeAttachmentBar();
             this.loadFmeTypeComments();
         });

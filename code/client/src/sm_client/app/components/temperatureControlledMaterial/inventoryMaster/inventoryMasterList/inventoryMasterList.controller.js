@@ -114,7 +114,7 @@ class InventoryMasterListController extends InventoryMasterController {
         this.dataService.getTcmInventoryList(params)
             .then(data => {
                 self.domain.isDataLoading = false;
-                if (data.data.message) {
+                if (data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
                     this.warningMessage = data.data.message;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 80A51B52EBC84C44C36F3FFCD4CBD02C084C51DC404FD42C73EEA5870A64056A
+// LINT_TAG 9E84E9ABDE50B7E3609AD485BD5D0D2696F40A6CCE4A0834D0E17B2F82637C25
 'use strict';
 import $log from 'hlog';
 
@@ -373,17 +373,6 @@ class ipInspectInspectService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'gdtPrimary',
-                "caption":      lang.GDT,
-                "cellTemplate": function (cellElement, cellInfo) {
-                    cellElement.append("<div>" + cellInfo.text + "</div>")
-                        .css("font-family", "verisurfgdt");
-                },
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
                 "alignment": "center",
                 "dataField": 'piece',
                 "caption":   lang.PIECE,
@@ -657,6 +646,76 @@ class ipInspectInspectService {
                     let cellvalue = (data.critIs100PctRequired == 'T' || data.critIs100PctRequired == true) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'units2',
+                "caption":      lang.UOM,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'minimumDecimalPrecision',
+                "caption":      lang.MINIMUM_DECIMAL_PRECISION,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "minWidth":     '100',
+                "dataField":    'measurementType',
+                "caption":      lang.AV_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'gdtDescription',
+                "caption":      lang.GDT_DESC,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'negativeTolerance',
+                "caption":      lang.NEGATIVE_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'bilateralTolerance',
+                "caption":      lang.BILETERAL_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'positiveTolerance',
+                "caption":      lang.POSITIVE_TOLERANCE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceType',
+                "caption":      lang.TOLERANCE_CONTROL,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
     }

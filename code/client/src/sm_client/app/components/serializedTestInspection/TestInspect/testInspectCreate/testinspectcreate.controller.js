@@ -1,4 +1,4 @@
-// LINT_TAG 6CB3137E80C1B6947080D1D7E6DE71DD3A5C2601CFF6ED1C9F4C6C53B8FCBCB4
+// LINT_TAG 1C25698E893C8BED2C6E7881F8037B43ADADCA047928814052E2F5F47E622AE6
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -618,12 +618,18 @@ class TetsInspectionCreateController extends TestInspectController {
                         this.hideWorkOrderPartRev = true;
                     } else {
                         if (this.domain.snSetup.clearAllTiFields == 'T') {
-                            this.clearPartial();
+                            this.clearAll();
                         } else {
                             this.clearComponents();
                             if (this.isAfterNcCreation) {
                                 this.resetDefaultFlagsAfterNcCreation();
                             }
+                            //if pass clear failure chain info
+                            this.dataObject.failureSn = null;
+                            this.dataObject.failureGrouping = null;
+                            this.dataObject.isFailChain = false;
+                            this.dataObject.parentSerialNumber = null;
+                            this.dataObject.parentPartNumber = null;
                         }
                     }
                 }
@@ -886,9 +892,11 @@ class TetsInspectionCreateController extends TestInspectController {
         if (selectedDefect) {
             this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T"));
             this.validations.comRefDes.required = selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T";
+            this.validations.comSn.required = selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T";
         } else {
             this.validations.comPartNumber.required = this.dataObject.snSetup.componentValidate === "V";
             this.validations.comRefDes.required = false;
+            this.validations.comSn.required = false;
         }
     }
 

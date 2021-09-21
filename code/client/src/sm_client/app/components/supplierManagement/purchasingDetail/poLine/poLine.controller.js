@@ -1,4 +1,4 @@
-// LINT_TAG 65A0AEB257CC82E8C289BA6F865B23D59C7E8D956DF7F73F55D5659F0A0B61B6
+// LINT_TAG 784A2140E734A90ED15E22239960D68B8A8A269EDB9B97EAF03E1975D2A9565E
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -24,9 +24,9 @@ class PoLineController extends PurchasingDetailController {
             "O": this.vari[0].PURCHASE_ORDER,
             "S": this.vari[0].PURCHASE_SCHEDULE,
         };
-        $log.info('this.poLineService.currentPOLine.clauses :' + this.poLineService.currentPOLine.clauses);
+        $log.info('this.poLineService.currentPOLine.clauses :' + (this.poLineService.currentPOLine ? this.poLineService.currentPOLine.clauses : []));
         this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.poLineService.currentPOLine.clauses,
+            "store":    this.poLineService.currentPOLine ? this.poLineService.currentPOLine.clauses : [],
             "paginate": false
         });
         $log.info('this.poLineService.clauseList :' + this.poLineService.clauseList);
@@ -150,7 +150,7 @@ class PoLineController extends PurchasingDetailController {
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       this.poLineService.currentPOLine.attachmentGrp,
+            "attachmentGrp":       this.poLineService.currentPOLine ? this.poLineService.currentPOLine.attachmentGrp : 0,
             "viewingDoc":          false
         };
 
@@ -172,16 +172,18 @@ class PoLineController extends PurchasingDetailController {
     }
 
     savePOLineNoteAttachments(attachmentGrp) {
-        this.poLineService.currentPOLine.attachmentGrp = attachmentGrp;
-        this.poLineService.currentPOLine.isAttachmentRevised = 'T';
-        this.needUpdate('savePOLineNoteAttachments');
+        if (this.poLineService.currentPOLine) {
+            this.poLineService.currentPOLine.attachmentGrp = attachmentGrp;
+            this.poLineService.currentPOLine.isAttachmentRevised = 'T';
+            this.needUpdate('savePOLineNoteAttachments');
+        }
     }
 
     listGridConfig() {
         let self = this;
 
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        let isShipmentReadOnly = (!this.poLineService.currentPOLine.shipments || this.poLineService.currentPOLine.shipments.length == 0);
+        let isShipmentReadOnly = (!this.poLineService.currentPOLine || !this.poLineService.currentPOLine.shipments || this.poLineService.currentPOLine.shipments.length == 0);
         gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0], isShipmentReadOnly);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;

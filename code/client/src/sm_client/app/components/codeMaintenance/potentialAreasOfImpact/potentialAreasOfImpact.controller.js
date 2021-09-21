@@ -1,4 +1,4 @@
-// LINT_TAG F05EDD8AEEDAAACA9ACE5CB61878FABAA827EDDA925026E2BA7E8EC295E4CBA
+// LINT_TAG 8FB93BC533270098CB256A97A8939C89A59098DB38CAD50B00D27769EA82823E
 'use strict';
 
 import $log from 'hlog';
@@ -61,16 +61,12 @@ class PotentialAreasOfImpactController extends ComponentController {
     }
 
     updateRecord(record, newStatus, deleteOrReactivate) {
-        record.appliesToCa = record.appliesToCa != null ? (record.appliesToCa ? "T" : "F") : "F";
-        record.appliesToApq = record.appliesToApq != null ? (record.appliesToApq ? "T" : "F") : "F";
-        record.appliesToFme = record.appliesToFme != null ? (record.appliesToFme ? "T" : "F") : "F";
-        record.appliesToRsk = record.appliesToRsk != null ? (record.appliesToRsk ? "T" : "F") : "F";
         record.RStatus = newStatus;
         let params = {
-            "gCategory":    angular.copy(record),
-            "businessUnit": this.userData.businessUnit
+            "rskPotAreaOfImpact": angular.copy(record),
+            "businessUnit":       this.userData.businessUnit
         };
-        this.potentialAreasOfImpactService.updateSaveRskTypePotentialAreasOfImpactRecord(params).then(data => {
+        this.potentialAreasOfImpactService.updateSaveRskPotentialAreasOfImpactRecord(params).then(data => {
             $log.info("updateApprovalGroup:", data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -78,7 +74,7 @@ class PotentialAreasOfImpactController extends ComponentController {
                 if (deleteOrReactivate) {
                     this.removeFromList();
                 } else {
-                    this.updateList(data.gCategory);
+                    this.updateList(data.rskPotAreaOfImpact);
                 }
             }
         });
@@ -87,31 +83,32 @@ class PotentialAreasOfImpactController extends ComponentController {
     updateList(record) {
         if (!this.domain.isNew) {
             if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
-                let rowIndex = this.domain.originalGridData.findIndex(item => {
-                    return item.category == record.category && item.businessUnit == record.businessUnit;
-                });
+                let rowIndex = this.domain.originalGridData.findIndex(item => item.rskPotAreaOfImpactPk == record.rskPotAreaOfImpactPk);
                 if (rowIndex != -1) {
                     this.domain.originalGridData[rowIndex] = record;
                 }
+                rowIndex = this.domain.potentialAreasOfImpactGridData.findIndex(item => item.rskPotAreaOfImpactPk == record.rskPotAreaOfImpactPk);
+                if (rowIndex != -1) {
+                    this.domain.potentialAreasOfImpactGridData[rowIndex] = record;
+                }
             }
         } else {
+            this.domain.originalGridData.push(record);
             this.domain.potentialAreasOfImpactGridData.push(record);
             this.domain.createMapSource();
             this.domain.isNew = false;
+            this.domain.currentRecordIndex = this.domain.originalGridData.findIndex(item => item.rskPotAreaOfImpactPk == record.rskPotAreaOfImpactPk);
         }
+        this.domain.createMapSource();
         this.setRecord(record);
     }
 
     removeFromList() {
-        let index = this.domain.originalGridData.findIndex(item => {
-            return item.category == this.domain.currentSelectedRecord.category && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
-        });
+        let index = this.domain.originalGridData.findIndex(item => item.rskPotAreaOfImpactPk == this.domain.currentSelectedRecord.rskPotAreaOfImpactPk);
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
-        index = this.domain.potentialAreasOfImpactGridData.findIndex(item => {
-            return item.category == this.domain.currentSelectedRecord.category && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
-        });
+        index = this.domain.potentialAreasOfImpactGridData.findIndex(item => item.rskPotAreaOfImpactPk == this.domain.currentSelectedRecord.rskPotAreaOfImpactPk);
         if (index != -1) {
             this.domain.potentialAreasOfImpactGridData.splice(index, 1);
         }
@@ -152,7 +149,7 @@ class PotentialAreasOfImpactController extends ComponentController {
 
     reactivate() {
         let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
-        warningMessage = warningMessage.replace("%1%", this.getVariMessage("CATEGORY_CODE"));
+        warningMessage = warningMessage.replace("%1%", this.getVariMessage("POTENTIAL_AREAS_OF_IMPACT"));
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-// LINT_TAG 51F5F415D780603E426753CCE64B883BA2CB3F1945A620E07548CB91FDD93D3C
+// LINT_TAG 7BBBA2792AA5A1570B05FFBBA5D2867B2513A4A70D32E0622AFC64B3A62EFA52
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -219,8 +219,10 @@ class RiSpecificCriteriaController extends ComponentController {
             target = this.findFormTarget;
         }
         //Some how siteCode was getting cleared on this server request
+        let tempSiteCode;
         if (target == 'main') {
             this.domain.siteCodeList = [];
+            tempSiteCode = this.domain.headerData.siteCode;
         } else if (target == 'copyCriteria') {
             this.copyWizSiteCodeList = [];
         } else {
@@ -248,6 +250,7 @@ class RiSpecificCriteriaController extends ComponentController {
             if (target == 'main') {
                 this.domain.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 this.domain.siteCodeList.sort();
+                this.domain.headerData.siteCode = tempSiteCode;
             } else if (target == 'copyCriteria') {
                 this.copyWizSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 this.copyWizSiteCodeList.sort();
@@ -892,7 +895,7 @@ class RiSpecificCriteriaController extends ComponentController {
             "mode":               'multiple',
             "showCheckBoxesMode": 'none'
         };
-        gridConfig.height = 350;
+        gridConfig.height = window.innerHeight - 205;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -917,7 +920,7 @@ class RiSpecificCriteriaController extends ComponentController {
     getNewSpecCritWizListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0], this.showError);
-        gridConfig.height = 350;
+        gridConfig.height = 400;
         gridConfig.stateStoring = initGridStateStoring(this, this.newSpecCritGridContainer, this.newSpecCritGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false);
@@ -929,7 +932,7 @@ class RiSpecificCriteriaController extends ComponentController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.stateStoring = initGridStateStoring(this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName);
-        gridConfig.height = 350;
+        gridConfig.height = 400;
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false);
         };

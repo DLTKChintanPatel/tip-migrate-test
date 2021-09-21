@@ -37,6 +37,10 @@
             <div ng-if="vm.domain.fromModule =='APQ'" dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_APQ}'
                 ng-model="vm.record.appliesToAPQ" ng-change="vm.valueChanged()" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_APQ, 'Applies_To', '179fe622aee7c1f6bc7bb0b746460d929e586754a57320a1609c8357ae3dccd9:5')" >
             </div>
+            <div ng-if="vm.domain.fromModule =='CM'" 
+                dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_CM}'
+                ng-model="vm.record.appliesToCm" ng-change="vm.valueChanged()" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}" >
+            </div>
         </div>
     </div>
     <hr />

@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].FME_PLANNING_TRACKING}}</h4>
+            <h4>{{ vm.vari[0].FAILURE_MODE_EFFECTS_ANALYSIS_TRACKING}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -36,12 +36,12 @@
                                             <label class="wrap-lablel"
                                                 ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
                                             <input type="date" class="form-control"
-                                                ng-model="vm.record.dateCreatedFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')" />
+                                                ng-model="vm.record.dateCreatedFrom" max="9999-12-31" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')" />
                                         </div>
                                         <div class="col-md-6">
                                             <label class="wrap-lablel"
                                                 ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')" />
+                                            <input type="date" class="form-control" max="9999-12-31" ng-model="vm.record.dateCreatedTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')" />
                                         </div>
                                     </div>
                                 </fieldset>
@@ -91,7 +91,7 @@
                                     ng-attr-title="{{vm.vari[0].OWNER}}">{{vm.vari[0].OWNER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.record.whoModified" name="none"
                                     autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OWNER, 'Owner')" />
-                                <span ng-click="vm.openLoginIdForm()"
+                                <span ng-click="vm.openPersonApprovalGroupModal()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -159,12 +159,12 @@
                                         <div class="col-md-6">
                                             <label class="wrap-lablel"
                                                 ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.record.dateDueFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')" /> 
+                                            <input type="date" class="form-control" max="9999-12-31" ng-model="vm.record.dateDueFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'From')" /> 
                                         </div>
                                         <div class="col-md-6">
                                             <label class="wrap-lablel"
                                                 ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.record.dateDueTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')" />
+                                            <input type="date" class="form-control" max="9999-12-31" ng-model="vm.record.dateDueTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'To')" />
                                         </div>
                                     </div>
                                 </fieldset>
@@ -175,7 +175,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                                 <input type="text" class="form-control uppercase"
-                                    ng-model="vm.record.partCriticalityCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY, 'Part_Criticality')" />
+                                    ng-model="vm.record.partCriticalityCode" name="none" readonly autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY, 'Part_Criticality')" />
                                 <span ng-click="vm.openPartCriticalityForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -197,7 +197,7 @@
                                 <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
                                 <input type="text" class="form-control uppercase" ng-model="vm.record.productGroup"
-                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRODUCT_GROUP, 'Product_Group')" />
+                                    name="none" readonly autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRODUCT_GROUP, 'Product_Group')" />
                                 <span ng-click="vm.openProdGroupFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -242,6 +242,14 @@
                                 <span ng-click="vm.openContractFindForm()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                    ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}">{{vm.vari[0].PRIORITY_RATING}}</label>
+                                <input type="text" class="form-control uppercase" ng-model="vm.record.fmePriority"
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating')" />
                             </div>
                         </div>
                         <div class="row">
@@ -366,4 +374,4 @@
 <tipmodelnumberfindform lang="vm.vari[0]" pagescope="vm"></tipmodelnumberfindform>
 <tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
 <tipproductgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductgroupfindform>
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>

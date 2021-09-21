@@ -1,4 +1,4 @@
-// LINT_TAG C0CD7A9217A0890A66DDE97064CA7218D4A96E6B572428DDF62FB581A788AB97
+// LINT_TAG DA736D3E3FC234D8C3B61CFED12FF4DFA9702989FBE2C1E168B68DDE45CE30B3
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -232,10 +232,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.skillLevelChanged();
             // this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
+            this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
-            if (this.domain.selectedListRow.toleranceType == "C") {
-                this.isToleranceTypeCustom = true;
-            }
+            this.isToleranceTypeCustom = this.domain.selectedListRow.toleranceType == "C";
             this.methodChanged();
             if (!this.domain.recordCreationInProcess) {
                 if (!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F") {
@@ -282,28 +281,20 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     enableDisableMeasurmentReq () {
-        if ( this.domain.selectedListRow.measurementType == "A" ) {
-            this.toleranceControlDisable = true;
-            this.measurementReqDisable = true;
-            this.domain.selectedListRow.measurementReq = "F";
-            this.emptyCharecteristicFields();
-        } else {
-            this.measurementReqDisable = false;
-            this.toleranceControlDisable = false;
-            if ( !this.dataLoading ) {
-                this.domain.selectedListRow.measurementReq == "T";
-            }
-        }
+        this.measurementReqDisable = this.domain.selectedListRow.measurementType == 'A';
+        this.domain.selectedListRow.measurementReq = this.domain.selectedListRow.measurementType == 'A' ? "F" : this.domain.selectedListRow.measurementType;
         this.defaultPreloadDataCaptureInfo();
         this.setDfltMachineDataTestName();
         this.dataChanged();
     }
 
     changeMeasurementReq() {
-        if (this.domain.selectedListRow.measurementReq != "T") {
-            this.domain.selectedListRow.allowAttributeSpecs = 'F';
+        if (this.domain.selectedListRow.measurementReq != "T" && this.domain.selectedListRow.allowAttributeSpecs != "T") {
+            this.toleranceControlDisable = true;
             this.domain.selectedListRow.machineCapable = 'F';
             this.resetMachineData(this.domain.selectedListRow);
+        } else {
+            this.toleranceControlDisable = false;
         }
         this.dataChanged();
     }
@@ -808,6 +799,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.instructionMemoText = "";
         this.emptyDescriptionFields();
         this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         // this.updateHeaderInfo( this.critRecord );

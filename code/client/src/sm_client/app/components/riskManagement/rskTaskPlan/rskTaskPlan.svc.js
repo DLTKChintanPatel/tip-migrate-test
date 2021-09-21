@@ -1,256 +1,310 @@
-// LINT_TAG D10D21D8D6FC91451AAA739F7FB9DA944E63C0C613AF4344411DE75734E98769
+// LINT_TAG D85873E8398293F2E8482B6FDFB52E90D6F4A659D693C44ECE4B9A0FCDCDCE0
 'use strict';
 
 class RskTaskPlanService {
     constructor(dataService) {
         this.dataService = dataService;
+        this.severityList = [];
+        this.likelihoodList = [];
+        this.potentialAreasOfImpactList = [];
     }
 
-    getRskTaskCodeGridColumns(lang) {
+    getTaskPlanRecordsForCaColumns(lang, self) {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'taskCode',
-                "caption":   lang.TASK_CODE
+                "dataField": 'risk',
+                "caption":   lang.RISK,
             },
             {
                 "alignment": 'center',
-                "dataField": 'taskDesc',
-                "caption":   lang.DESCRIPTION
+                "dataField": 'ptAreasOfImp',
+                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT,
             },
             {
                 "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            }
-        ];
-        return columns;
-    }
-
-    getTaskPlanGridTemplateUpperColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'gtaskPlanTemplateUpper.templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
+                "dataField": 'severity',
+                "caption":   lang.SEVERITY,
             },
             {
                 "alignment": 'center',
-                "dataField": 'gtaskPlanTemplateUpper.templateDesc',
-                "caption":   lang.TASK_PLAN_DESCRIPTION
+                "dataField": 'likelihood',
+                "caption":   lang.LIKELIHOOD,
             },
             {
-                "alignment": 'center',
-                "dataField": 'gtaskPlanTemplateUpper.businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            }
-        ];
-        return columns;
-    }
-
-    getTaskPlanGridTemplateLowerColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'taskCode',
-                "caption":   lang.TASK_CODE
+                "alignment":    'center',
+                "dataField":    'riskImpact',
+                "dataType":     'number',
+                "caption":      lang.RISK_IMPACT,
+                "cellTemplate": (container, options) => {
+                    if (options.data.riskRatio || options.data.riskRatio == 0) {
+                        container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
+                        container.append(options.data.riskImpact ? options.data.riskImpact : '');
+                    }
+                }
             },
-            {
-                "alignment": 'center',
-                "dataField": 'taskDesc',
-                "caption":   lang.TASK_CODE_DESC
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'taskSequence',
-                "caption":   lang.TASK_SEQUENCE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            }
         ];
         return columns;
     }
 
     getRskTaskPlanGridColumns ( lang, self, $scope, $compile ) {
+        this.severityList = [
+            { "value": 'Acceptable', "label": lang.ACCEPTABLE },
+            { "value": 'Tolerable', "label": lang.TOLERABLE },
+            { "value": 'Undesirable', "label": lang.UNDESIRABLE },
+            { "value": 'Intolerable', "label": lang.INTOLERABLE }
+        ];
+        this.likelihoodList = [
+            { "value": 'Rare', "label": lang.RARE },
+            { "value": 'Improbable', "label": lang.IMPROBABLE },
+            { "value": 'Possible', "label": lang.POSSIBLE },
+            { "value": 'Probable', "label": lang.PROBABLE },
+            { "value": '', "label": '' }
+        ];
+        this.potentialAreasOfImpactList = self.domain.potentialAreasOfImpactList;
         let columns = [
             {
                 "alignment":    'center',
-                "dataField":    'taskCode',
-                "caption":      lang.TASK_CODE,
-                "allowEditing": true,
-                "cellTemplate": (container, options) => {
-                    if (options.data.taskCode) {
-                        container.append(`${options.data.taskCode} `);
-                    }
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.taskCode,
-                            "onValueChanged": (e) => {
-                                self.validateAndSetTaskCode(e.value, options.rowIndex, cellElement, self);
-                            }
-                        });
-                    if (!self.isScreenReadOnly()) {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
+                "dataField":    'taskSequence',
+                "dataType":     'number',
+                "caption":      lang.LINE_NO,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'taskDesc',
-                "caption":      lang.TASK_CODE_DESC,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'risk',
+                "caption":   lang.RISK,
+                "width":     300
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ptAreasOfImp',
+                "caption":   lang.POTENTIAL_AREAS_OF_IMPACT,
+                "width":     300,
+                "lookup":    {
+                    "dataSource":  this.potentialAreasOfImpactList,
+                    "valueExpr":   "potAreaOfImpactName",
+                    "displayExpr": "potAreaOfImpactName"
+                }
             },
             {
                 "alignment":          'center',
-                "dataField":          'isHeader',
-                "caption":            lang.HEADER,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.isHeader == 'T') ? true : false;
-                    return cellvalue;
+                "dataField":          'severity',
+                "caption":            lang.SEVERITY,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.addClass("red-color");
+                    columnHeader.append(`${lang.SEVERITY} *`);
                 },
+                "lookup": {
+                    "dataSource":  this.severityList,
+                    "valueExpr":   "value",
+                    "displayExpr": "label"
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'likelihood',
+                "caption":            lang.LIKELIHOOD,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.addClass("red-color");
+                    columnHeader.append(`${lang.LIKELIHOOD} *`);
+                },
+                "lookup": {
+                    "dataSource":  this.likelihoodList,
+                    "valueExpr":   "value",
+                    "displayExpr": "label"
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'riskImpact',
+                "dataType":     'number',
+                "caption":      lang.RISK_IMPACT,
+                "allowEditing": false,
+                "cellTemplate": (container, options) => {
+                    if (options.data.riskRatio || options.data.riskRatio == 0) {
+                        container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
+                        container.append(options.data.riskImpact ? options.data.riskImpact : '');
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'riskRatio',
+                "dataType":     'number',
+                "caption":      lang.RISK_RATIO,
+                "allowEditing": false,
+                "cellTemplate": (container, options) => {
+                    if (options.data.riskRatio || options.data.riskRatio == 0) {
+                        container.css('background-color', self.getRiskRatioColor(options.data.riskRatio));
+                        container.append(options.data.riskRatio || options.data.riskRatio == 0 ? options.data.riskRatio : '');
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'owner',
+                "caption":   lang.OWNER
+            },
+            {
+                "alignment": 'center',
+                "caption":   lang.RECOMMENDED_ACTION,
+                "columns":   [
+                    {
+                        "alignment":          'center',
+                        "dataField":          'caRequired',
+                        "dataType":           'boolean',
+                        "caption":            lang.CA_REQUIRED,
+                        "allowEditing":       self.isEditCaRequiredAllowed(),
+                        "calculateCellValue": function(data) {
+                            let cellvalue = (data.caRequired == 'T' || data.caRequired == true) ? true : false;
+                            return cellvalue;
+                        },
+                        "setCellValue": function(rowData, value) {
+                            var newValue = (value == true ? 'T' : 'F');
+                            this.defaultSetCellValue(rowData, newValue);
+                        }
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'caNumber',
+                        "caption":      lang.CANUMBER,
+                        "allowEditing": false,
+                        "width":        130
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'caStatus',
+                        "caption":      lang.CA_STATUS,
+                        "allowEditing": false,
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'action',
+                        "caption":      lang.ACTION,
+                        "width":        300,
+                        "allowEditing": true
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'assignTo',
+                        "caption":      lang.ASSIGNED_TO,
+                        "cellTemplate": (container, options) => {
+                            if (options.data.assignTo) {
+                                container.append(`${options.data.assignTo} `);
+                                container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                            }
+                            if (!self.isScreenReadOnly() && options.data.dateActionDue) {
+                                container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
+                            }
+                        },
+                        "editCellTemplate": (cellElement, options) => {
+                            $('<div>')
+                                .appendTo(cellElement)
+                                .dxTextBox({
+                                    "value":          options.data.assignTo,
+                                    "maxLength":      8,
+                                    "onValueChanged": (e) => {
+                                        if (self.validateAssignTo(e.value, options.data, options.rowIndex, cellElement, self)) {
+                                            if (!e.value && options.data.assignTo) {
+                                                self.clearEscalation(options.data);
+                                            }
+                                            options.setValue(e.value);
+                                        }
+                                    }
+                                });
+                            if (!self.isScreenReadOnly() && options.data.dateActionDue) {
+                                let template = "";
+                                template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                                template += `</i>`;
+                                cellElement.append($compile(template)($scope));
+                            }
+                        }
+                    },
+                    {
+                        "alignment": 'center',
+                        "dataField": 'dateActionDue',
+                        "caption":   lang.DATE_ACTION_DUE,
+                        "dataType":  "date"
+                    },
+                    {
+                        "alignment": 'center',
+                        "dataField": 'dateExtended',
+                        "caption":   lang.DATE_EXTENDED,
+                        "dataType":  "date"
+                    },
+                ]
+            },
+            {
+                "alignment": 'center',
+                "caption":   lang.REEVALUATION,
+                "columns":   [
+                    {
+                        "alignment":    'center',
+                        "dataField":    'reEvalSeverity',
+                        "dataType":     'number',
+                        "caption":      lang.SEVERITY,
+                        "allowEditing": true,
+                        "lookup":       {
+                            "dataSource":  this.severityList,
+                            "valueExpr":   "value",
+                            "displayExpr": "label"
+                        }
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'reEvalLikelihood',
+                        "dataType":     'number',
+                        "caption":      lang.LIKELIHOOD,
+                        "allowEditing": true,
+                        "lookup":       {
+                            "dataSource":  this.likelihoodList,
+                            "valueExpr":   "value",
+                            "displayExpr": "label"
+                        }
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'reEvalRiskImpact',
+                        "caption":      lang.RISK_IMPACT,
+                        "allowEditing": true,
+                        "cellTemplate": (container, options) => {
+                            if (options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0) {
+                                container.css('background-color', self.getRiskRatioColor(options.data.reEvalRiskRatio));
+                                container.append(options.data.reEvalRiskImpact ? options.data.reEvalRiskImpact : '');
+                            }
+                        }
+                    },
+                    {
+                        "alignment":    'center',
+                        "dataField":    'reEvalRiskRatio',
+                        "dataType":     'number',
+                        "caption":      lang.RISK_RATIO,
+                        "allowEditing": false,
+                        "cellTemplate": (container, options) => {
+                            if (options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0) {
+                                container.css('background-color', self.getRiskRatioColor(options.data.reEvalRiskRatio));
+                                container.append(options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0 ? options.data.reEvalRiskRatio : '');
+                            }
+                        },
+                    },
+                ]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'nextEscDate',
+                "caption":      lang.DATE_NEXT_ESCALATION_DUE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "dataType":     'date'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lastEscLoginid',
+                "caption":      lang.LAST_ESC_LOGINID,
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-            {
-                "alignment":     'center',
-                "dataField":     'percentComplete',
-                "caption":       lang.PERCENT_COMPLETE,
-                "allowEditing":  true,
-                "dataType":      "number",
-                "editorOptions": {
-                    "min": 0,
-                    "max": 100
-                }
-            },
-            {
-                "alignment":        'center',
-                "dataField":        'taskSequence',
-                "caption":          lang.TASK_SEQUENCE,
-                "allowEditing":     true,
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.taskSequence,
-                            "onValueChanged": (e) => {
-                                if (self.validateTaskSequence(e.value, options.rowIndex, cellElement, self)) {
-                                    options.setValue(e.value);
-                                }
-                            }
-                        });
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'riskAssessmentLevel',
-                "caption":      lang.RISK_ASSESSMENT_LEVEL,
-                "allowEditing": false,
-                "cellTemplate": (container, options) => {
-                    if (options.data.riskAssessmentLevel) {
-                        container.append(`${options.data.riskAssessmentLevel} `);
-                    }
-                    if (!self.isScreenReadOnly()) {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.riskAssessmentLevel,
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value);
-                            }
-                        });
-                    if (!self.isScreenReadOnly()) {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openRiskAssessmentModal(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'assignTo',
-                "caption":      lang.ASSIGNED_TO,
-                "cellTemplate": (container, options) => {
-                    if (options.data.assignTo) {
-                        container.append(`${options.data.assignTo} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
-                    }
-                    if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
-                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
-                    }
-                },
-                "editCellTemplate": (cellElement, options) => {
-                    $('<div>')
-                        .appendTo(cellElement)
-                        .dxTextBox({
-                            "value":          options.data.assignTo,
-                            "maxLength":      8,
-                            "onValueChanged": (e) => {
-                                options.setValue(e.value);
-                            }
-                        });
-                    if (!self.isScreenReadOnly()) {
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append($compile(template)($scope));
-                    }
-                }
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'scheduledStartDate',
-                "caption":   lang.SCHEDULED_START_DATE,
-                "dataType":  "date"
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'daysRequired',
-                "caption":   lang.DAYS_REQUIRED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateActionDue',
-                "caption":   lang.DATE_ACTION_DUE,
-                "dataType":  "date"
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateExtended',
-                "caption":   lang.DATE_EXTENDED,
-                "dataType":  "date"
             },
             {
                 "alignment": 'center',
@@ -265,78 +319,6 @@ class RskTaskPlanService {
                 "cssClass":     'readonly',
                 "allowEditing": false
             },
-            {
-                "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "caption":      lang.NEXT_ESC_DATE,
-                "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     'date'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lastEscLoginid',
-                "caption":      lang.LAST_ESC_LOGINID,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'extendedBy',
-                "caption":      lang.EXTENDED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'revision',
-                "caption":      lang.REVISION,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang.DATE_REVISED,
-                "dataType":     'date',
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":          'center',
-                "dataField":          'isTaskPlanTextRevised',
-                "caption":            lang.IS_TEXT_REVISED,
-                "dataType":           'boolean',
-                "calculateCellValue": function (data) {
-                    let cellvalue = (data.isTaskPlanTextRevised == 'T') ? true : false;
-                    return cellvalue;
-                },
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    "center",
-                "dataField":    'scheduleStatus',
-                "caption":      lang.SCHEDULE_STATUS,
-                "allowEditing": self.domain.RskData.RskType.scheduleAutomation == "M",
-                "cellTemplate": function ( container, options ) {
-                    container[0].innerText = options.data.scheduleStatus;
-                    if (self.isNullOrEmpty(options.data.dateCompleted)) {
-                        if (options.data.scheduleStatus == 'Pending') {
-                            container.addClass('tip-yellow-background');
-                        } else if (options.data.scheduleStatus == 'Late') {
-                            container.addClass('tip-red-background');
-                        }
-                    }
-                }
-            }
         ];
         return columns;
     }

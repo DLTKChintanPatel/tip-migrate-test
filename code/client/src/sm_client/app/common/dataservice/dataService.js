@@ -1,4 +1,4 @@
-// LINT_TAG F959AC3CF2706E8D1A73C48F604955EEC43FA8D91BC32676A7361BD25FC5B462
+// LINT_TAG A934DA81703A2F87061ECE30BCC490C384216B67B7DB07D319ABEAE70F44C5D7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -212,6 +212,10 @@ class DataService {
 
     getCurrentDBTime() {
         return this.doPut('getCurrentDBDate', {});
+    }
+
+    getAllTimeZoneList() {
+        return this.doPut('getAllTimeZoneList', {});
     }
 
     initStartMs() {
@@ -707,7 +711,7 @@ class DataService {
 
         if (additionalFormAttributes &&  Object.keys(additionalFormAttributes).length) {
             for (let key in additionalFormAttributes) {
-                if (ignoredFields.indexOf(key) == -1) {
+                if (ignoredFields.indexOf(key) == -1 && additionalFormAttributes[key] != null) {
                     formData.append(key, additionalFormAttributes[key]);
                 }
             }
@@ -2524,6 +2528,10 @@ class DataService {
         return this.doPut('ca/updateSaveCaTypeRecord', params);
     }
 
+    createOrUpdateRskApproval(params) {
+        return this.doPut('rsk/createOrUpdateRskApproval', params);
+    }
+
     getCaProcessCodeListForCodeUsage(params) {
         return this.doPut('ca/getCaProcessCodeList', params);
     }
@@ -2534,6 +2542,10 @@ class DataService {
 
     getRskTypeApprGroupRelList(params) {
         return this.doPut('rsk/getRskTypeApprGroupRelList', params);
+    }
+
+    getRskTypeCaTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeCaTypeRelList', params);
     }
 
     updateSaveCaApprGroupRelRecord(params) {
@@ -4580,6 +4592,14 @@ class DataService {
         return this.doPut('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 
+    getIntervalControl(params) {
+        return this.doPut('itemMaster/getIntervalControl', params);
+    }
+
+    saveUpdateIntervalControl(params) {
+        return this.doPut('itemMaster/saveUpdateIntervalControl', params);
+    }
+
     getOpportunityCountDataForItemMaster(params) {
         return this.doPut('itemMaster/getOpportunityCountList', params);
     }
@@ -5061,6 +5081,10 @@ class DataService {
         return this.doPut('nc/dataCapture/getSavedData', params);
     }
 
+    getSavedCustomElementAuditDataForNc(params) {
+        return this.doPut('nc/dataCapture/getSavedAuditData', params);
+    }
+
     saveCustomElementDataForNc(params) {
         return this.doPut('nc/dataCapture/saveData', params);
     }
@@ -5136,6 +5160,14 @@ class DataService {
 
     customElementAuditTrail(params) {
         return this.doPut('dataCapture/dataSegment/auditTrail', params);
+    }
+
+    getRelatedSegmentList (params) {
+        return this.doPut('itemMaster/getRelatedSegmentList', params);
+    }
+
+    saveUpdateRelatedSegment (params) {
+        return this.doPut('itemMaster/saveUpdateRelatedSegment', params);
     }
 
     getMinStepSn(params) {
@@ -5473,6 +5505,18 @@ class DataService {
 
     saveUpdateFailureMode(params) {
         return this.doPut('cm/updateSaveFailureMode', params);
+    }
+
+    getEventList (params) {
+        return this.doPut('cm/getEventList', params);
+    }
+
+    getEventAudit (params) {
+        return this.doPut('cm/getEventAudit', params);
+    }
+
+    saveUpdateEvent (params) {
+        return this.doPut('cm/updateSaveEvent', params);
     }
 
     getCauseCodeList(params) {
@@ -5960,6 +6004,10 @@ class DataService {
 
     getFmeTypeCaRelation(params) {
         return this.doPut('fme/getFmeTypeCaRelation', params);
+    }
+
+    getRskTypeCaRelation(params) {
+        return this.doPut('rsk/getRskTypeCaRelation', params);
     }
 
     findBinLocList(params) {
@@ -7970,6 +8018,10 @@ class DataService {
         return this.doPut('interface/testRestConnection', params);
     }
 
+    testDeltekRestConnection(params) {
+        return this.doPut('interface/testDeltekRestConnection', params);
+    }
+
     testSoapMethod(params) {
         return this.doPut('interface/testSoapMethod', params);
     }
@@ -9225,6 +9277,10 @@ class DataService {
         return this.doPut('ca/deleteCaTypeReportTypeRelRecord', params);
     }
 
+    deleteRskTypeCaTypeRelRecord(params) {
+        return this.doPut('rsk/deleteRskTypeCaTypeRelRecord', params);
+    }
+
     getCaReportTypeList(params) {
         return this.doPut('ca/getCaReportTypeList', params);
     }
@@ -9792,6 +9848,14 @@ class DataService {
         return this.doPut('fme/dataCapture/saveData', params);
     }
 
+    getSavedCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForRsk(params) {
+        return this.doPut('rsk/dataCapture/saveData', params);
+    }
+
     getSecGrpToFmeTypeRelList(params) {
         return this.doPut("securityGroup/fmeTypeRel/list", params);
     }
@@ -9850,6 +9914,10 @@ class DataService {
 
     voidFme(params) {
         return this.doPut('fme/voidFmeDocument', params);
+    }
+
+    voidRsk(params) {
+        return this.doPut('rsk/voidRskDocument', params);
     }
 
     deleteFme(params) {
@@ -9936,12 +10004,8 @@ class DataService {
         return this.doPut('rsk/getRskTypePotAreaOfImpactList', params);
     }
 
-    updateSaveRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
-    }
-
-    deleteRskTypePotentialAreasOfImpactRecord(params) {
-        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
+    deleteRskTypePotAreaOfImpactRecord(params) {
+        return this.doPut('rsk/deleteRskTypePotAreaOfImpactRecord', params);
     }
 
     saveApqTaskPlans(params) {
@@ -9972,12 +10036,28 @@ class DataService {
         return this.doPut('subscription/deleteFmeSubscriptionRelation', params);
     }
 
+    getRskSubscriptionList(params) {
+        return this.doPut('subscription/getRskSubscriptionList', params);
+    }
+
+    updateSaveRskSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveRskSubscriptionRelation', params);
+    }
+
+    deleteRskSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteRskSubscriptionRelation', params);
+    }
+
     getFmeTaskPlanList(params) {
         return this.doPut('fme/getFmeTaskPlanList', params);
     }
 
     saveFmeTaskPlans(params) {
         return this.doPut('fme/saveFmeTaskPlans', params);
+    }
+
+    saveRskTaskPlans(params) {
+        return this.doPut('rsk/saveRskTaskPlans', params);
     }
 
     saveOrUpdateSrLetterDistribution(params) {
@@ -10082,6 +10162,10 @@ class DataService {
 
     saveLabelData(params) {
         return this.doPut('saveLabelData', params);
+    }
+
+    getRskTypeToRptTypeRelList(params) {
+        return this.doPut('rsk/getRskTypeToRptTypeRelList', params);
     }
 
     exportGanttChart(params) {
@@ -10216,6 +10300,10 @@ class DataService {
 
     getRskAuxiliaryData(params) {
         return this.doPut('rsk/getRskAuxiliaryData', params);
+    }
+
+    getRskApprovalsList(params) {
+        return this.doPut('rsk/getRskApprovalsList', params);
     }
 
     getRskTypesForReport(params) {
@@ -10397,7 +10485,7 @@ class DataService {
     }
 
     getCharManagementBubbles(params) {
-        return this.doPut('getCharManagementBubbles', params);
+        return this.doPut('getCharManagementBubbles', params, true);
     }
 
     completeCharManagement(params) {
@@ -10449,6 +10537,131 @@ class DataService {
 
     updateActionHistory(params) {
         return this.doPut('nc/updateActionHistory', params);
+    }
+
+    queryRskList(params) {
+        return this.doPut('rsk/queryRskList', params);
+    }
+
+    processToNextRSKStatus(params) {
+        return this.doPut('rsk/processToNextStatus', params);
+    }
+
+    getRskData(params) {
+        return this.doPut('rsk/getRiskManagementData', params);
+    }
+
+    getPotentialAreasOfImpactList(params) {
+        return this.doPut('rsk/getPotentialAreasOfImpactList', params);
+    }
+
+    updateSaveRskPotentialAreasOfImpactRecord(params) {
+        return this.doPut('rsk/saveUpdateRskPotentialAreasOfImpactRecord', params);
+    }
+
+    updateSaveRskTypePotAreaOfImpactRecord(params) {
+        return this.doPut('rsk/updateSaveRskTypePotAreaOfImpactRecord', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params) {
+        return this.doPut('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params) {
+        return this.doPut('interface/testActiveDirectoryConnection', params);
+    }
+
+    getActiveDirectoryAttributesList(params) {
+        return this.doPut('interface/getActiveDirectoryAttributesList', params);
+    }
+
+    // CM Type API calls
+    getCmTypeList(params) {
+        return this.doPut('cm/getCmTypeList', params);
+    }
+
+    getCmTypeHistList(params) {
+        return this.doPut('cm/getCmTypeHistList', params);
+    }
+
+    saveOrUpdateCmType(params) {
+        return this.doPut('cm/saveOrUpdateCmType', params);
+    }
+
+    deleteCmType(params) {
+        return this.doPut('cm/deleteCmType', params);
+    }
+
+    saveOrUpdateChangeManagementModule(params) {
+        return this.doPut('saveOrUpdateChangeManagementModule', params);
+    }
+
+    queryCmList(params) {
+        return this.doPut('cm/queryCmList', params);
+    }
+
+    saveUpdateChangeDisposition(params) {
+        return this.doPut('cm/updateSaveChangeDisposition', params);
+    }
+
+    getChangeDispositionList(params) {
+        return this.doPut('cm/getChangeDispositionList', params);
+    }
+
+    saveUpdateChangeClassification(params) {
+        return this.doPut('cm/updateSaveChangeClassification', params);
+    }
+
+    getChangeClassificationList(params) {
+        return this.doPut('cm/getChangeClassificationList', params);
+    }
+
+    saveUpdateChangePriority(params) {
+        return this.doPut('cm/updateSaveChangePriority', params);
+    }
+
+    getChangePriorityList(params) {
+        return this.doPut('cm/getChangePriorityList', params);
+    }
+
+    getCmAuxiliaryData(params) {
+        return this.doPut('cm/getCmAuxiliaryData', params);
+    }
+
+    getCmData(params) {
+        return this.doPut('cm/getCmData', params);
+    }
+
+    getSavedCustomElementData(params) {
+        return this.doPut('generic/dataCapture/getSavedDataa', params);
+    }
+
+    saveCustomElementDataForCm(params) {
+        return this.doPut('cm/dataCapture/saveData', params);
+    }
+
+    getCmTypesToCreate(params) {
+        return this.doPut("cm/getCmTypesToCreate", params);
+    }
+
+    saveOrUpdateCmRecord(params) {
+        return this.doPut('cm/createOrUpdate', params);
+    }
+
+    getCmActionHistoryList(params) {
+        return this.doPut('cm/getCmActionHistoryList', params);
+    }
+
+    findChangeManagement(params) {
+        return this.doPut('find/changeManagement', params);
+    }
+
+    deleteCm(params) {
+        return this.doPut("cm/delete", params);
+    }
+
+    getExportImportLogs(params) {
+        return this.doPut('importexportbuSettings/getExportImportLogs', params);
     }
 
     static factory($q, $http, restService) {

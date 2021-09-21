@@ -8,8 +8,8 @@ import { setupConditionFormat, openConditionFormat, formatGridRows } from "../..
 import moment from 'moment';
 
 class ViewAllocationsListController extends ViewAllocationsController {
-    constructor ( viewAllocationsListService, dataService, $state, viewAllocationsDomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'viewAllocationsList', dataService, viewAllocationsDomain, viewAllocationsListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( viewAllocationsListService, dataService, $state, viewAllocationsDomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'viewAllocationsList', dataService, viewAllocationsDomain, viewAllocationsListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -264,7 +264,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.domain.lastQuery = angular.copy(params);
         this.viewAllocationsListService.getViewAllocationQueryList(params).then(data => {
             $log.info('getViewAllocationQueryList: ', data);
-            if ( data.message ) {
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessViewAllocationsList').modal('show');
             } else {

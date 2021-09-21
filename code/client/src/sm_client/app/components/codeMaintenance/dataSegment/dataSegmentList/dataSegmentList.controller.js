@@ -1,4 +1,4 @@
-// LINT_TAG 1919DFA9F77E31450C0EE8A6D74A4E1CE41B1A6BE25F0DCBA2DCB88D58E59E46
+// LINT_TAG EC79B4459E82FD46B8B489FEE51DBDADDE099E8BF365F55BABC19084FA6E749A
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -19,7 +19,7 @@ class DataSegmentListController extends DataSegmentController {
         this.dataSegmentGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = false;
-        this.domain.deleteDisable = true;
+        this.domain.deleteDisable = false;
         this.domain.saveDataDisable = true;
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();
@@ -53,7 +53,7 @@ class DataSegmentListController extends DataSegmentController {
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.vari[0], this.segmentTypeList);
+        gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.vari[0], this.segmentTypeList, this);
         gridConfig.scrolling = {
             "mode": 'standard'
         };

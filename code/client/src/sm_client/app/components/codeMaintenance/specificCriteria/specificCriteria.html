@@ -33,7 +33,7 @@
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()" ng-disabled="!vm.allowNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.allowNext()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteRecord()"  ng-disabled="vm.domain.deleteDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0)" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteRecord()"  ng-disabled="vm.domain.deleteDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
@@ -175,8 +175,8 @@
 
 <!-- Copy Wizard Modal -->
 <div class="modal" id="copyWizardModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
+    <div class="modal-dialog modal-lg modal-dialog-fullscreen" role="document" style="margin-top: 160px;">
+        <div class="modal-content modal-content-fullscreen">
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].COPY_CRITERIA_WIZARD}}</h5>
             </div>

@@ -673,6 +673,100 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-12">
+            <div ng-if="vm.queryData.agentType == 'Personnel'">
+                <div class="row margin-btn-rows">
+                    <div class="col">
+                        <label style="float:left">{{vm.vari[0].INTEGRATE_WITH_ACTIVE_DIRECTORY}}</label>
+                    </div>
+                    <div class="col">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.IntWithActiveDirectory"/>
+                    </div>
+                </div>
+                <div class = "row">
+                    <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ACTIVE_DIRECTORY_CONFIGURATION}}">{{vm.vari[0].ACTIVE_DIRECTORY_CONFIGURATION}}</legend>
+                    <div class="row">                        
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right" ng-attr-title="{{vm.vari[0].HOST_URL}}">{{vm.vari[0].HOST_URL}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input type="input" class="form-control" maxlength="100" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryHostUrl"/>
+                            </div>
+                        </div>
+        
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right" ng-attr-title="{{vm.vari[0].USER_CONTEXT}}">{{vm.vari[0].USER_CONTEXT}}</label>
+                            </div>
+                            <div class="col-md-8 col-sm-6">
+                                <input type="input" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserContext"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right" ng-attr-title="{{vm.vari[0].USER_DN}}">{{vm.vari[0].USER_DN}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input type="text" ng-change="vm.valueChanged()" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserDn" name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input type="password" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserPassword">
+                            </div>
+                            <div class="col-md-3" style="padding-left: 0">
+                                <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.testActiveDirectoryConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                                    {{vm.vari[0].TEST_CONNECTION}}
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-5 col-xs-3">
+                                <label style="float:right" ng-attr-title="{{vm.vari[0].USER_SCHEMA_DN}}">{{vm.vari[0].USER_SCHEMA_DN}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6">
+                                <input type="input" class="form-control" ng-change="vm.valueChanged()" maxlength="100" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj.ActiveDirectoryUserSchemaDn"/>
+                            </div>
+                        </div>
+                    </div>
+                    </fieldset>
+                </div>
+                <div class = "row">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ACTIVE_DIRECTORY_AGENT_MAPPING}}">{{vm.vari[0].ACTIVE_DIRECTORY_AGENT_MAPPING}}</legend>
+                        <div class="row">
+                            <div class = "col-sm-12">
+                                <tipgrid
+                                    gridcontainer="vm.activeDirectoryAgentDBMappingGridContainer"
+                                    gridconfig="vm.activeDirectoryAgentDBMappingGridConfig"
+                                    results="vm.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.activeDirectoryAgentDBMappingGridContainer]"
+                                    lang="vm.vari[0]"
+                                    pagescope="vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </fieldset>    
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-8 col-md-8">
+            <div ng-if="vm.queryData.agentType == 'Inventory'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9" style="text-align:right; padding-top:8px">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AVAILABLE_SUBINVENTORIES}}">{{vm.vari[0].AVAILABLE_SUBINVENTORIES}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.SubInventories" name="none" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
     <div class="row" ng-if="vm.queryData.mrpType == 'SAP'">
         <div ng-if="vm.queryData.agentType == 'Vendor'">

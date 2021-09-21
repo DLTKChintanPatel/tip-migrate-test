@@ -1,6 +1,7 @@
-// LINT_TAG D75F2F66886C39BDD440247EF0E279B6400710F8486B30315228256EC0CE4886
+// LINT_TAG 9E50098B30C5F3CC77FFEB65B1738024A58A9DD3C5AEF5280113B9BD98344407
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 import AdvProductQualityController from '../advProductQuality.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
@@ -9,6 +10,7 @@ import { getGridInstance, gridGetSelectedRowsData, initGridStateStoring, getTool
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openDmTaskCodeFindForm } from '../../common/dmTaskCodeFindForm/dmTaskCodeFindForm.controller';
 import { openApqStatusPresentationModal } from "./apqStatusPresentationModal/apqStatusPresentationModal.controller";
+import { saveAttachmentBars, cancelAttachmentBars } from "../../attachmentBar/attachmentBar";
 import lodash from 'lodash';
 
 class ApqTaskPlanController extends AdvProductQualityController {
@@ -28,6 +30,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.taskPlanTemplateUpper = [];
         this.apqTypeTaskPlanTempRelList = [];
         this.currentSelectedRecordApqType = null;
+        this.allAttachmentBarSettings = [];
         this.activate(false);
 
         $scope.$on( this.BROADCAST_MESSAGES.APQ_RECORD_CHANGED, () => {
@@ -403,24 +406,26 @@ class ApqTaskPlanController extends AdvProductQualityController {
                 deferred.resolve(false);
             });
         } else {
-            let request = {
-                "apqsn":              this.apqRecord.apqsn,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "recordBusinessUnit": this.apqRecord.businessUnit,
-                "apqTaskPlans":       this.apqTaskPlanGridData,
-            };
-
-            this.apqTaskPlanService.saveApqTaskPlans(request).then(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    deferred.resolve(false);
-                } else {
-                    this.isModified = false;
-                    this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
-                    this.prepareApqTaskPlanGridData();
-                    deferred.resolve(true);
-                }
+            saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+                let request = {
+                    "apqsn":              this.apqRecord.apqsn,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "recordBusinessUnit": this.apqRecord.businessUnit,
+                    "apqTaskPlans":       this.apqTaskPlanGridData,
+                };
+                this.formatDatesToString(request.apqTaskPlans);
+                this.apqTaskPlanService.saveApqTaskPlans(request).then(data => {
+                    if (data.message) {
+                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        deferred.resolve(false);
+                    } else {
+                        this.isModified = false;
+                        this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                        this.prepareApqTaskPlanGridData();
+                        deferred.resolve(true);
+                    }
+                });
             });
         }
         return deferred.promise;
@@ -556,6 +561,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
         this.setupAttachBars(this.taskResultsAttachSettings);
         this.setupAttachBars(this.apqTaskCodeAttachSettings);
         this.setupAttachBars(this.apqTaskTemplateAttachSettings);
+        this.allAttachmentBarSettings = [
+            this.taskDescriptionAttachSettings,
+            this.taskResultsAttachSettings
+        ];
     }
 
     saveTaskDescriptionAttachments(attachmentGrp) {
@@ -656,8 +665,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
     }
 
     cancelAndNavBack() {
-        this.isModified = false;
-        this.navBackToApqProcessing();
+        cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+            this.isModified = false;
+            this.navBackToApqProcessing();
+        });
     }
 
     loadApqTaskCodeMemoText(e) {
@@ -1232,6 +1243,21 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
         } else {
             return true;
+        }
+    }
+
+    getTaskPlanDateFields() {
+        return [ 'dateCompleted', 'dateModified', 'dateActionDue', 'dateExtended', 'scheduledStartDate' ];
+    }
+
+    formatDatesToString(taskPlanList) {
+        if (taskPlanList) {
+            let allDateFields = this.getTaskPlanDateFields();
+            taskPlanList.forEach(taskPlan => {
+                allDateFields.forEach(dateField => {
+                    taskPlan[dateField] = taskPlan[dateField] ? moment(taskPlan[dateField]).format('MM/DD/YYYY hh:mm:ss') : null;
+                });
+            });
         }
     }
 }

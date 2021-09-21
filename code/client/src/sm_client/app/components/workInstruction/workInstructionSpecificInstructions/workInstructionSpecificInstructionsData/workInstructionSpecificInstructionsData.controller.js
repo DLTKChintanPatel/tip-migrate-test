@@ -1,4 +1,4 @@
-// LINT_TAG 915766EE77498DBA27BE6DFEBB26411FA94E01A0210ED580F3C94018054A5470
+// LINT_TAG 49EC319426F2E446EF8A72F32D71FDD8E7D349104D26479F0B8986F4D17E2973
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -43,15 +43,16 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         };
 
         this.specificAttachSettings = {
-            "isViewOnly":          !this.canEditOrDeleteSpecificInstruction(),
-            "moduleType":          "SN",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
-            "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
-            "viewingDoc":          false
+            "isViewOnly":              !this.canEditOrDeleteSpecificInstruction(),
+            "moduleType":              "SN",
+            "canInsertAttachment":     true,
+            "maxAttachmentSize":       0,
+            "allowProprietary":        false,
+            "canShowProprietary":      false,
+            "businessUnit":            this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            "attachmentGrp":           this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
+            "viewingDoc":              false,
+            "requirePagesForPdfFiles": true
         };
 
         this.auditTrailVisibleAttachmentSettings = {
@@ -262,7 +263,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         && (record.workOrder == header.workOrder))
         && (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && self.domain.canEditCurrentOperationStep)
         && (self.domain.workInstructions.selectedWo && (self.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || self.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
-        ) && this.isEditableBasedOnHoldStep();
+        ) && self.isEditableBasedOnHoldStep()
+        && self.isEditableBasedOnOpStep();
     }
 
     saveTimeLapseEventChanges (operationTimeLapseDataList) {

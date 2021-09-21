@@ -1,4 +1,5 @@
-// LINT_TAG 89CAE1C765A0207627A104E8FCB3EF7FBD579BE67FCF17A9488933C4CC75D4AA
+
+// LINT_TAG 8B70C6ACA17E9E50BB566F9C14139913A911BF9CEA313806F4DA773F99D165B4
 'use strict';
 
 const AP = new WeakMap();
@@ -48,7 +49,6 @@ class FmeTypeDomain {
         this.relationDataEdited = false;
         this.saveDataDisable = true;
         this.isScreenReadOnly = false;
-        this.savedIsScreenReadOnly = false;
         this.isCommentsUpdated = false;
         this.comments = "";
         this.currentRecordIndex = 0;

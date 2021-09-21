@@ -100,7 +100,7 @@
             <!-- <button type="button" class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
             <button type="button" class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button> -->
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.domain.riPwAdmin.insertCriteria == 'F'"  ng-click="vm.openInsertCriteria()">{{vm.vari[0].INSERT_CRITERIA}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.domain.currentSelectedRICriteria.measurementType != 'V' || vm.domain.currentSelectedRICriteria.critType == 'X'" data-toggle="modal" data-target="#riInspectManageRows">{{vm.vari[0].MANAGE_ROWS}}</button>
+            <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly || vm.domain.currentSelectedRICriteria.measurementType != 'V' || vm.domain.currentSelectedRICriteria.critType == 'X'" ng-click="vm.manageRows()">{{vm.vari[0].MANAGE_ROWS}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.createTimeStamp()">{{vm.vari[0].TIMESTAMP}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.openStandardRemarks()" style="width:130px">{{vm.vari[0].STANDARD_RESULT}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.riRecordToolsClick()" data-toggle="modal" data-target="#riRecordTools">{{vm.vari[0].RECORD_TOOLS}}</button>
@@ -467,7 +467,6 @@
 <tipskillvalidation lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillvalidation"></tipskillvalidation>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipassetnumberfindform"></tipassetnumberfindform>
 <tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillleveloverridemodal"></tipskillleveloverridemodal>
-<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ></ritraceabilitymodal>
 
 <!-- Custom Modal -->
 <div class="modal" id="riCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

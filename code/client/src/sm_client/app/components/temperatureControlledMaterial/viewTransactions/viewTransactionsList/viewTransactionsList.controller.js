@@ -10,8 +10,8 @@ import { setupConditionFormat, openConditionFormat, formatGridRows } from "../..
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 import moment from 'moment';
 class ViewTransactionsListController extends ViewTransactionsController {
-    constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'viewTransactionsList', dataService, viewtransactionsdomain, viewTransactionsListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'viewTransactionsList', dataService, viewtransactionsdomain, viewTransactionsListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -191,7 +191,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.domain.lastQuery = angular.copy(params);
         this.viewTransactionsListService.getViewTransactionQueryList(params).then(data => {
             $log.info('getViewTransactionQueryList: ', data);
-            if ( data.message ) {
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType, this.messageDialogBoxService)) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessViewTransactionsList').modal('show');
             } else {

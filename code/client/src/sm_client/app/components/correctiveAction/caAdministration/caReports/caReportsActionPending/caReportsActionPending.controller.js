@@ -1,4 +1,4 @@
-// LINT_TAG C245E6141D408EA40703F8C5D050DB5908ED7E87B8DF8D259534DBFAB5679FA0
+// LINT_TAG 605A86FF0F1CAEC4D3ECC4A493C7983A1F40520BB808DE06A7C836512CDB94E6
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -72,6 +72,7 @@ class caReportsActionPendingController extends caReportsController {
     }
 
     triggerReport() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         this.domain.downloadReportScope = this;
         if (!this.record.caType || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;

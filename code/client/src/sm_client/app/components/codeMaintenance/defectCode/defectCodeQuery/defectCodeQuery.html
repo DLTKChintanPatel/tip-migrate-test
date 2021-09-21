@@ -157,6 +157,14 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="row" ng-hide="!vm.userData.licenseInfo.fleetManagement">
+                            <div class="col-md-12"> 
+                                <div class="pull-right">
+                                    <label ng-attr-title="{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}">{{vm.vari[0].APPLIES_TO_MTBF_REPORTING}}</label>
+                                    <div id="appliesToMtbfChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToMtbfReporting"></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="row">

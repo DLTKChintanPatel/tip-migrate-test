@@ -303,6 +303,14 @@
                             <span class="title">{{vm.vari[0].AM}}</span>
                         </a>
                     </li>
+                    <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('CM') && vm.userData.licenseInfo.cm && vm.isCMEnabled)">
+                        <a ng-click="vm.megaMenu('CM', 'images/icons/change_management.png')" id="cmMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/change_management.png" title="Change Management">
+                            </span>
+                            <span class="title">{{vm.vari[0].CHANGE_MANAGEMENT}}</span>
+                        </a>
+                    </li>
                     <li class="start nav-item side_Menu"
                         ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('CA') && vm.userData.licenseInfo.ca && vm.isCAEnabled">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
@@ -383,7 +391,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RSK') && vm.userData.licenseInfo.rsk &&  vm.isRSKEnabled">
-                        <a ng-click="vm.megaMenu('RSK', 'images/icons/risk_management.png','rskMenuLink')" id="rskMenuLink">
+                        <a ng-click="vm.megaMenu('RSK', 'images/icons/Risk_Management.png','rskMenuLink')" id="rskMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/risk_management.png" title="{{vm.vari[0].RISK_MANAGEMENT}}">
                             </span>

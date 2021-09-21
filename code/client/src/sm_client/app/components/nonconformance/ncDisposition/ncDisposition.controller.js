@@ -1,4 +1,4 @@
-// LINT_TAG 96064D388C823B722F33795D1FF5E18FAD22E63A088B7551C4B64BEE980A8BBE
+// LINT_TAG B21B056325657341A5B28BDA7E60912026D969F45B1CE524C5C61B84A2A85D62
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1310,7 +1310,8 @@ class ncDispositionController extends NonconformanceController {
                     this.processToNextNcStatus();
                 });
             } else {
-                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
+                let docRevision = this.getDocRevision(this.ncLineItem, this.ncData.nclinesD);
+                this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
                     this.processToNextNcStatus();
                 });
             }
@@ -1652,6 +1653,10 @@ class ncDispositionController extends NonconformanceController {
             let ncLineList = angular.copy(this.ncData.nclinesD);
             for (var i = 0; i < ncLineList.length; i++) {
                 ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+
+                if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
+                    ncLineList[i].isLetterUpdating = "T";
+                }
             }
             let params = {
                 "ncLineDList":       ncLineList,
@@ -1687,7 +1692,10 @@ class ncDispositionController extends NonconformanceController {
                         this.openPopup67();
                     }
 
-                    this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
+                    this.setCustomElementsReadOnlyLogic(!data.ncLineDList || data.ncLineDList.length == 0);
+                    let docRevision = this.getDocRevision(this.ncLineItem, data.ncLineDList);
+
+                    this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision).then(() => {
                         this.ncData.nclinesD = data.ncLineDList;
                         this.resetMemoTextFlags();
                         super.ncDataWasSaved();
@@ -1843,8 +1851,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     shouldCheckDispositionTaskPlanTemplates () {
-        return !this.isNullOrEmpty(this.ncLineItemOrig.disposition)
-        && !this.isNullOrEmpty(this.ncLineItem.disposition)
+        return this.ncLineItemOrig &&  !this.isNullOrEmpty(this.ncLineItemOrig.disposition)
+        && this.ncLineItem && !this.isNullOrEmpty(this.ncLineItem.disposition)
         && this.ncLineItemOrig.disposition != this.ncLineItem.disposition;
     }
 
@@ -2150,7 +2158,7 @@ class ncDispositionController extends NonconformanceController {
         angular.element( "#allocateDeallocate" ).modal( 'hide' );
         this.timeout(() => {
             this.domain.dispositionNeedsToBeSaved = true;
-            if (this.ncType.childDocType != null) {
+            if (this.ncType.childDocType != null && this.ncType.childDocType != "") {
                 let params = {
                     "typeCode":     this.ncType.childDocType,
                     "businessUnit": this.userData.businessUnit,
@@ -2285,7 +2293,7 @@ class ncDispositionController extends NonconformanceController {
             }
         };
         let typeSrClass = this.domain.isShopFloorNc ? "P" : "";
-        let modLinkFrom = "";
+        let modLinkFrom = "NC";
 
         this.ncDispositionService.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {
@@ -2931,8 +2939,10 @@ class ncDispositionController extends NonconformanceController {
     }
 
     navigateToChildNc() {
-        if (this.ncLineItem.childDocNcsn) {
+        if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
             this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
+        } else if (this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
         }
     }
 
@@ -3463,7 +3473,7 @@ class ncDispositionController extends NonconformanceController {
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements();
+        let loadCustomElementPromise = this.loadCustomElements(!this.ncData.nclinesD || this.ncData.nclinesD.length == 0);
         Promise.all( [ loadCustomElementPromise ] ).then( () => {
             console.log(`LOADED CUSTOM ELEMENTS`);
             let ncType = this.ncType.typeCode;
@@ -4478,7 +4488,8 @@ class ncDispositionController extends NonconformanceController {
             }
         });
         return this.saveExistingNCData(this.ncData, cleanup).then(() => {
-            return this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+            let docRevision = this.getDocRevision(this.ncLineItem, this.ncData.nclinesD);
+            return this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision);
         });
     }
 
@@ -5005,8 +5016,8 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         // this.saveData(false, false);
                         let isFromSfeIp = this.domain.previousState && this.domain.previousState.url == "/sfeipinspectresult";
-                        if ((!super.getGoingToState().includes("app.nonconformance")
-                                || super.getGoingToState().includes("app.nonconformance.nclist"))
+                        if (((!super.getGoingToState().includes("app.nonconformance") && !super.getGoingToState().includes("app.shopfloorexecution.sfenonconformance"))
+                                || super.getGoingToState().includes("app.nonconformance.nclist") || super.getGoingToState().includes("app.shopfloorexecution.sfenclist"))
                             && this.ncRecord && this.ncRecord.ncsn && !isFromSfeIp) {
                             super.unlockNc(this.ncRecord.ncsn, true);
                             this.domain.stateToReturn = null;

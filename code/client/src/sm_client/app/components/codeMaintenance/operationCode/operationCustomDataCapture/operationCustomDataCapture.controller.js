@@ -1,6 +1,7 @@
-// LINT_TAG 776C4868E87F592C85BE38790B9AB4642D363C147FF9DC44F70E2CE6A2577997
+// LINT_TAG 488D369DA5E5311687E92629AE6B013A520C2C2DA2A692B3ACDE94FD78E7ADDF
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import OperationCodeController from '../operationCode.controller';
 import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
@@ -37,7 +38,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         $scope.$on( 'OPERATION_RECORD_CHANGED', function () {
             self.initializeVariables();
             if (self.domain.currentSelectedOperationRecord.goperationPk) {
-                self.screenIsViewOnly = false;
+                self.screenIsViewOnly = !self.domain.isRecordEditableBasedOnOpMethod();
                 self.viewPieceGrid = false;
                 self.disableEditPieceLevelData = true;
                 self.loadElements();
@@ -61,7 +62,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         super.activate();
         this.initializeVariables();
         if (this.domain.currentSelectedOperationRecord.goperationPk) {
-            this.screenIsViewOnly = false;
+            this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
             this.disableEditPieceLevelData = true;
             this.initializeCustomVariable();
             this.loadElements();
@@ -321,6 +322,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.whoModified = null;
         this.customRecordRev = null;
         this.applyUserAccess();
+        this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
         //this.$timeout( () => {  }, 0); // sync only
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];
@@ -523,6 +525,29 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             }
             elementToView.subElements = subElements;
         }
+
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            if (this.objectIsEmpty(lodash.get(elementToView, "attachmentSettings", null))) {
+                elementToView.attachmentSettings = this.getAttachmentSettings();
+            }
+            elementToView.attachmentSettings.isViewOnly = this.screenIsViewOnly;
+        }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          this.screenIsViewOnly,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
     }
 
     dataModified () {

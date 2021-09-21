@@ -1,7 +1,8 @@
-// LINT_TAG 9CE8C997F49C388CB39D0D91337C8141D0BDB3AB613C8C83ED960F620D3621D5
+// LINT_TAG 2A2BDB69C8FB6B33375E7D2BB8A900A799B1665A2CED4A77314F00B0C705F71F
 'use strict';
 import $log from 'hlog';
 import fmeVoidController from '../fmeVoid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class fmeVoidFormController extends fmeVoidController {
     constructor(fmeVoidFormService, dataService, $state, fmevoiddomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -206,13 +207,17 @@ class fmeVoidFormController extends fmeVoidController {
     }
 
     voidCommentCancel() {
-        angular.element('#voidCommentModal').modal('hide');
-        this.query.voidComment = "";
+        cancelAttachmentBars([ this.commentsAttachSettings ]).then(() => {
+            angular.element('#voidCommentModal').modal('hide');
+            this.query.voidComment = "";
+        });
     }
 
     voidCommentOK() {
-        angular.element('#voidCommentModal').modal('hide');
-        this.doVoid();
+        saveAttachmentBars([ this.commentsAttachSettings ]).then(() => {
+            angular.element('#voidCommentModal').modal('hide');
+            this.doVoid();
+        });
     }
 
     removeCurrentRecord() {

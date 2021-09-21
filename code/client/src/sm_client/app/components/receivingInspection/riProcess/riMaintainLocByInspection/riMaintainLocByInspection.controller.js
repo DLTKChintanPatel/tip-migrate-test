@@ -1,10 +1,10 @@
-// LINT_TAG 6C3092C29378DB5459703DD18FF8B56657A1923B79F386075E0DB3399B469A1F
+// LINT_TAG 5EC8804F96C1320E0AD1DB399A349FA805533DFB92CAB1CB04E29D10C8C00A6C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components.controller';
 
 class RiMaintainLocByInspectionController extends ComponentController {
-    constructor ( name, dataService, rimaintainlocbyinspectiondomain, rimaintainlocbyinspectionservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, rimaintainlocbyinspectiondomain, rimaintainlocbyinspectionservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = rimaintainlocbyinspectiondomain;
         this.Scope = $scope.vm;
@@ -13,6 +13,7 @@ class RiMaintainLocByInspectionController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.riMaintainLocByInspectionService = rimaintainlocbyinspectionservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.findFormLoaded = {};
 

@@ -13,6 +13,7 @@ class Enums {
         this.MODULE_NAME.SFE = 'SFE';
         this.MODULE_NAME.APQ = 'APQ';
         this.MODULE_NAME.FME = 'FME';
+        this.MODULE_NAME.RSK = 'RSK';
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'AuditResultGridContainer';
@@ -611,6 +612,8 @@ class Enums {
         this.OPPORTUNITY_COUNT_LIST_GENERIC_NAME = "opportunityCountListGenericName";
         this.ALTERNATE_PARTS_LIST_GRID_CONTAINER = "alternatePartsListGridContainer";
         this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
+        this.RELATED_SEGMENTS_LIST_GRID_CONTAINER = "relatedSegmentListGridContainer";
+        this.RELATED_SEGMENTS_LIST_GENERIC_NAME = "relatedSegmentListGenericName";
         this.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER = "itemMasterControlListGridContainer";
         this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
         this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer";
@@ -1232,6 +1235,8 @@ class Enums {
         this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
         this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName2";
 
+        this.EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer";
+
         // Sample method for sample size relation constants
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME = "sampleMethodForSampleSizeRelationListGenericName";
@@ -1654,6 +1659,14 @@ class Enums {
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "rskTypeRelApprovalGroupGridContainer";
         this.RSK_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "rskTypeRelApprovalGroupGridGenericName";
 
+        // RSK Type Process Report Relation
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "rskTypeRelProcessReportGridContainer";
+        this.RSK_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "rskTypeRelProcessReportGridGenericName";
+
+        // RSK Type Potential Areas of Impact Relation
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_CONTAINER = "rskTypeRelPotentialAreasOfImpactGridContainer";
+        this.RSK_TYPE_REL_POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME = "rskTypeRelPotentialAreasOfImpactGridGenericName";
+
         // RSK Action History
         this.RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer";
         this.RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName";
@@ -1800,10 +1813,68 @@ class Enums {
         this.FME_SUBSCRIPTION_GRID_CONTAINER = 'fmeSubscriptionGridContainer';
         this.FME_SUBSCRIPTION_GRID_GENERIC_NAME = 'fmeSubscriptionGridGenericName';
 
+        // CM Process List
+        this.CM_PROCESS_LIST_GRID_CONTAINER = 'cmProcessListGridContainer';
+        this.CM_PROCESS_LIST_GRID_GENERIC_NAME = 'cmProcessListGridGenericName';
+        this.CM_LIST_PIVOT_CONTAINER = 'cmProcessListPivotGridContainer';
+        this.CM_LIST_PIVOT_GENERIC_NAME = 'cmProcessListPivotGridGenericName';
+
+        // CM Action History
+        this.CM_ACTION_HISTORY_GRID_CONTAINER = "cmActionHistoryGridContainer";
+        this.CM_ACTION_HISTORY_GENERIC_NAME = "cmActionHistoryGenericName";
+
+        // CM Type
+        this.CM_TYPE_LIST_GRID_CONTAINER = 'cmTypeListGridContainer';
+        this.CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName';
+
+        //RSK LIST
+        this.RSK_PRODUCT_QUALITY_LIST_GRID_CONTAINER = 'rskProductQualityListGridContainer';
+        this.RSK_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME = 'rskProductQualityListGridGenericName';
+
+        //RSK Potential Areas Of Impact
+        this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_CONTAINER = 'rskPotAreaOfImpactGridContainer';
+        this.POTENTIAL_AREAS_OF_IMPACT_LIST_GRID_GENERIC_NAME = 'rskPotAreaOfImpactGenericName';
+
+        // Personnel Agent Active directory and Database Mapping grid
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer';
+        this.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName';
+
+        //Change Disposition grid
+        this.CM_CHANGE_DISPOSITION_LIST_GRID_CONTAINER = 'cmChangeDispositionListGridContainer';
+        this.CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME = 'cmChangeDispositionListGenericName';
+
+        //Change Classification grid
+        this.CM_CHANGE_CLASSIFICATION_LIST_GRID_CONTAINER = 'cmChangeClassificationListGridContainer';
+        this.CM_CHANGE_CLASSIFICATION_LIST_GENERIC_NAME = 'cmChangeClassificationListGenericName';
+
+        //Change Priority grid
+        this.CM_CHANGE_PRIORITY_LIST_GRID_CONTAINER = 'cmChangePriorityListGridContainer';
+        this.CM_CHANGE_PRIORITY_LIST_GENERIC_NAME = 'cmChangePriorityListGenericName';
+
         this.LOCAL_STORAGE_KEYS = {
             "MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS":  'mfgPlanReportIncludeAttachments',
             "MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE": 'mfgPlanReportIncludeHeaderImage'
         };
+
+        //RI Traceable Element Select Grid
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER = 'riTraceableElementSelectGridContainer';
+        this.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME = 'riTraceableElementSelectGridGenericName';
+
+        // CM Type List For CM Create
+        this.SELECT_CM_TYPE_LIST_GRID_CONTAINER = "selectCMTypeListGridContainer";
+        this.SELECT_CM_TYPE_LIST_GRID_GENERIC_NAME = "selectCMTypeListGridGenericName";
+
+        // Item Master Interval Control List Grid
+        this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
+        this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
+
+        // Events List grid
+        this.EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer";
+        this.EVENTS_LIST_GENERIC_NAME = "eventsListGenericName";
+
+        // Events Audit List grid
+        this.EVENTS_AUDIT_LIST_GRID_CONTAINER = "eventsAuditListGridContainer";
+        this.EVENTS_AUDIT_LIST_GENERIC_NAME = "eventsAuditListGenericName";
 
         this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
             "text":    'text',

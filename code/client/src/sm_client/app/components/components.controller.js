@@ -39,6 +39,7 @@ class ComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.auditTrailModule = "";
+        this.auditCustomElementListByAuditIndex = [];
         this.selectedGridColumnsWithOriginalOrder = null;
         //Added to clear domain on business Unit change
         if (domain) {
@@ -137,6 +138,10 @@ class ComponentController {
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
+        };
+
+        this.moduleAuditTablesMapper = {
+            "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
         };
 
         this.initModal();
@@ -627,7 +632,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isFlowOverIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, helpName, ...elementWithoutDataSources } = element;
+        const { dataSource, isGridDisabled, isGridCanEdit, gridContainer, gridConfig, genericName, results, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, addClickEvent, addClickEventName, deleteClickEvent, deleteClickEventName, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, bindValue2, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isFlowOverIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, isAddEnabled, isDeleteEnabled, isGridEnabled, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, helpName, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -737,6 +742,16 @@ class ComponentController {
                 if (element.ngClickEvent2Name) {
                     element.ngClickEvent2 = (id) => {
                         this[element.ngClickEvent2Name](id);
+                    };
+                }
+                if (element.addClickEventName) {
+                    element.addClickEvent = (id) => {
+                        this[element.addClickEventName](id);
+                    };
+                }
+                if (element.deleteClickEventName) {
+                    element.deleteClickEvent = (id) => {
+                        this[element.deleteClickEventName](id);
                     };
                 }
                 if (element.startStampClickEventName) {
@@ -1348,6 +1363,9 @@ class ComponentController {
             str = "" + date.getSeconds();
             let seconds = pad.substring(0, pad.length - str.length) + str;
             let amOrPm = hours >= 12 ? ' pm' : ' am';
+            if (hours > 12) {
+                hours = hours - 12;
+            }
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             if (frmtDate.includes("NaN")) {
@@ -1519,12 +1537,14 @@ class ComponentController {
             this.initAuditTrailGridData();
             this.initAuditTrailMemoAttach();
             this.currentResultRemarkMemoText = "";
+            this.auditCustomElementListByAuditIndex = [];
             setTimeout(() => {
                 for (let i = 0; i < this.allAuditTrails.length; i++) {
                     let gridInstanceTmp = getGridInstance(this.auditTrailGridContainers[i]);
                     if (gridInstanceTmp !== undefined) {
                         getGridInstance(this.auditTrailGridContainers[i]).updateDimensions();
                     }
+                    this.auditCustomElementListByAuditIndex.push([]);
                 }
                 MYSCOPE.get(this).$apply();
             }, 0);
@@ -1670,6 +1690,7 @@ class ComponentController {
             $log.info('onSelectionChanged', e);
             this.loadAuditGridMemoAttach(e);
             this.loadAuditResultRemark(e.selectedRowsData[0]);
+            this.loadAuditDataSegments(e);
         };
 
         return gridConfig;
@@ -1688,6 +1709,28 @@ class ComponentController {
                     self.loadMemoText(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
                     self.setupAttachment(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
                 }
+            }
+        }
+    }
+
+    loadAuditDataSegments(e) {
+        let table = e.model.vm.gridcontainer.slice(14);
+
+        if (this.isNullOrUndefined(this.moduleAuditTablesMapper[this.auditTrailModule]) || !this.moduleAuditTablesMapper[this.auditTrailModule].includes(table)) {
+            return;
+        }
+
+        let selectedAuditRecord = e.selectedRowsData[0];
+
+        for (let i = 0; i < this.allAuditTrails.length; i++) {
+            if (this.allAuditTrails[i].tableName == table) {
+                let param = {
+                    "auditTrailIndex":     i,
+                    "tableName":           table,
+                    "selectedAuditRecord": selectedAuditRecord,
+                };
+                MYSCOPE.get(this).$broadcast('LOAD_DATA_SEGMENT_FOR_AUDIT_REV', param);
+                break;
             }
         }
     }
@@ -2547,6 +2590,24 @@ class ComponentController {
         });
     }
 
+    // Get SFE PwAdmin Data
+    getSfePwadmin(messageDialogBoxService) {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+        };
+        return this.dataService.getSFEPwAdmin(params)
+            .then(result => result.data)
+            .then(data => {
+                $log.info('get sfepwadmin: ', data);
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                return data;
+            });
+    }
+
     //Creates a general topic name for record lock subscription
     createRecordLockSubscriptionTopic(moduleName, uniqueIdentifier, busienssUnit) {
         return moduleName + uniqueIdentifier + busienssUnit;
@@ -2630,7 +2691,7 @@ class ComponentController {
         }
 
         if (!addon) {
-            return [];
+            return gridColumns;
         }
 
         let state = dataGrid.state();
@@ -2822,6 +2883,25 @@ class ComponentController {
                 this.commonLogoutEventListener();
             }
         });
+    }
+
+    fillUpFromToDatesIfNull(record, fromField, toField) {
+        if (this.isNullOrEmpty(record[toField])) {
+            record[toField] = new Date();
+            record[toField] = !this.isNullOrEmpty(record[fromField]) && record[fromField] > record[toField] ? record[fromField] : record[toField];
+        }
+        if (this.isNullOrEmpty(record[fromField])) {
+            record[fromField] = new Date();
+            record[fromField] = !this.isNullOrEmpty(record[toField]) && record[toField] < record[fromField] ? record[toField] : record[fromField];
+        }
+    }
+
+    isMessageTypeInfo(message, messageType, messageDialogBoxService) {
+        if (messageType == "INFO") {
+            messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+        return false;
     }
 
     getTcmImSetup(e) {

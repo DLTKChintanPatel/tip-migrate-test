@@ -1,4 +1,4 @@
-// LINT_TAG 48F52D3214A8CD4469836318549D735FE3B6298A8987C22FB2A6A3515BBA836
+// LINT_TAG 291158F35E576E6718F2CA116E7683A5A21FE1851E2E0BD567C8D1CE7C6D7FA1
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ import ComponentController from '../../../components.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
+import moment from 'moment';
 
 class IpFaiController extends ComponentController {
     constructor(ipFaiService, dataService, $state, ipFaiDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -41,17 +42,27 @@ class IpFaiController extends ComponentController {
         });
     }
 
+    isValid(record) {
+        if (moment(record.firstDateFrom).isAfter(record.firstDateTo)) {
+            return false;
+        }
+        return true;
+    }
+
     runReport() {
-        // validate?
+        this.params.firstDateFrom = this.firstDateFrom;
+        this.params.firstDateTo = this.firstDateTo;
+        this.fillUpFromToDatesIfNull(this.params, "firstDateFrom", "firstDateTo");
+        this.firstDateFrom = this.params.firstDateFrom;
+        this.firstDateTo = this.params.firstDateTo;
+        if (!this.isValid(this.params)) {
+            this.messageDialogBoxService.show("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return ;
+        }
         if ( this.params.ipsn || this.params.partNumber || this.params.partRevision || this.firstDateFrom || this.firstDateTo ||
                 this.params.serialNum || this.params.reviewedBy || this.params.mfgProcessRef || this.params.workOrder ) {
-            if (this.firstDateFrom) {
-                this.params.firstDateFrom = this.dateToFrmtDate(this.firstDateFrom);
-            }
-            if (this.firstDateTo) {
-                this.params.firstDateTo = this.dateToFrmtDate(this.firstDateTo);
-            }
-
+            this.params.firstDateFrom = this.dateToFrmtDate(this.params.firstDateFrom);
+            this.params.firstDateTo = this.dateToFrmtDate(this.params.firstDateTo);
             this.getFaiReport();
         } else {
             this.messageDialogBoxService.show("RPT_GEN_AT_LEAST_ONE", this.enums.MESSAGE_DIALOG_BOX.OK);

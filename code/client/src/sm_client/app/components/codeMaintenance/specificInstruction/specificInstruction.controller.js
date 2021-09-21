@@ -1,4 +1,4 @@
-// LINT_TAG CFDBC682DFF84096BBDF267C8C2AB99546453752608F436AF10B3E276D20E442
+// LINT_TAG 78A141CFA9F915B2C5D9DE5117FDB0AF59EEFA631C55C0B3541D60A93AA28127
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -62,9 +62,12 @@ class SpecificInstructionController extends ComponentController {
         } else {
             this.displayDetail = false;
         }
-        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
 
         this.initStateForManufacturingPlan();
+        if (!(this.$state.previousState == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions'
+            || this.$state.previousState == 'app.codemaintenance.specificinstruction')) {
+            this.getSfeSetup();
+        }
 
         let self = this;
         $scope.$on('HIDE_HEADER', function (event, data) {
@@ -121,7 +124,27 @@ class SpecificInstructionController extends ComponentController {
             (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
             (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
             (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-        );
+        ) && (!this.isFromMfgPlan || this.canEditSpecInstBasedOnSfeParam());
+    }
+
+    canEditSpecInst() {
+        return this.canEditSpecInstBasedOnSfeParam();
+    }
+
+    canEditSpecInstBasedOnSfeParam() {
+        let record = this.isFromMfgPlan ? this.domain.selectedStep : this.domain.currentSelectedSpecificInstructionRecord;
+        return !this.domain.alwEditRouteInspStepOnly
+                || this.domain.allowedOpMethods.includes(lodash.get(record, "launchExternalType", ""));
+    }
+
+    getSfeSetup() {
+        return this.getSfePwadmin(this.messageDialogBoxService)
+            .then(data => {
+                if (this.isNullOrEmptyString(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
+                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                }
+            });
     }
 
     setRecord(record) {
@@ -238,6 +261,9 @@ class SpecificInstructionController extends ComponentController {
         let findFormParams = {};
         findFormParams.appliesTo = [];
         findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
+        if (this.domain.alwEditRouteInspStepOnly) {
+            findFormParams.launchExternalTypeList = this.domain.allowedOpMethods;
+        }
         angular.element("#OperationFind").modal("show");
         openOperationFindForm( this, findFormParams );
     }
@@ -377,6 +403,8 @@ class SpecificInstructionController extends ComponentController {
                             this.domain.operationStepsGridData = data.data.operationSteps ? data.data.operationSteps : [];
                             if (this.domain.operationStepsGridData.length > 0) {
                                 this.domain.selectedStep = this.domain.operationStepsGridData[0];
+                                this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+                                this.domain.deleteDisable = !this.canEditSpecInst();
                                 this.domain.operationStepsLoaded = true;
                                 let dataGrid = getGridInstance(this.operationStepsGridContainer);
                                 if (dataGrid) {
@@ -467,6 +495,8 @@ class SpecificInstructionController extends ComponentController {
             self.domain.syncSpecificInstructionSelection = (self.isInMfgPlanSpecificInstruction()
                 && !self.domain.showCurrentOperationSelected
                 && !self.domain.syncOperationStepSelection);
+            self.domain.createNewDisable = !self.canCreateSpecificInstruction();
+            self.domain.deleteDisable = !self.canEditSpecInst();
             self.specificInstructionScope.$broadcast('OPERATION_STEP_SELECTION_CHANGED');
             self.domain.syncOperationStepSelection = false;
         };
@@ -519,6 +549,8 @@ class SpecificInstructionController extends ComponentController {
             this.domain.selectedStep = {};
             this.deselectAllOperationStepRows();
         }
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+        this.domain.deleteDisable = !this.canEditSpecInst();
         this.domain.syncOperationStepSelection = false;
     }
 

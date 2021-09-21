@@ -40,7 +40,7 @@
             <button class="btn" title="Forward" ng-click="vm.nextRecord()"  ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn" title="New" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.isCreateButtonDisabled()" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.isDeleteButtonDisabled()" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.isDeleteButtonDisabled() || vm.domain.currentSelectedSpecificInstructionRecord.businessUnit != vm.userData.businessUnit" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <!-- <button class="btn" title="Reactivate" ng-hide="vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E'|| vm.domain.deleteDisable  || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button> -->
             <button class="btn" title="Save" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -55,8 +55,7 @@
                     <label>{{ vm.vari[0].OPERATION_CODE}}</label>
                     <span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
                     <input id="operationCodeField" type="text" maxlength="15" ng-change="vm.domain.dataModified()"
-                    ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase"
-                    ng-readonly="!vm.domain.isCreatingNewSpecificInstruction" name="operationCodeField" autocomplete="off"
+                    ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" readonly name="operationCodeField" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:1')" >
                     <span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>

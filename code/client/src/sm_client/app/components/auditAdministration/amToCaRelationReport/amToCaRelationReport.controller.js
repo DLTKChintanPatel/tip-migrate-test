@@ -1,4 +1,4 @@
-// LINT_TAG F32CB78FD1CB5A81DBE6C043557080E1F357ECE81A78613DCDB31136EBA1673D
+// LINT_TAG BC9EABC317A9C45BC890F443D7635AAC791547FC76383B9774CF25F43DFBC3B9
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -11,9 +11,9 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
-
+import moment from 'moment';
 class amToCaRelationReportController extends auditAdministrationController {
-    constructor(amToCaRelationReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
+    constructor(amToCaRelationReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('amToCaRelationReport', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
         this.dataService = dataService;
         this.scope = $scope;
@@ -30,7 +30,7 @@ class amToCaRelationReportController extends auditAdministrationController {
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.activate();
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.siteCodeList = [];
 
         $scope.$on( 'tip:logout', () => {
@@ -66,7 +66,19 @@ class amToCaRelationReportController extends auditAdministrationController {
             } );
     }
 
+    isValid(record) {
+        if (moment(record.dateCreatedFrom).isAfter(record.dateCreatedTo)) {
+            return false;
+        }
+        return true;
+    }
+
     triggerReport() {
+        this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
+        if (!this.isValid(this.record)) {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return ;
+        }
         if (this.record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }

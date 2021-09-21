@@ -563,7 +563,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.queryPromise = this.dataService[this.domain.current.query](params);
         this.queryResultPromise = this.queryPromise.then(data => {
             $log.info('Received: ', data);
-            if (data.data.message) {
+            if (data.data.message && !self.isMessageTypeInfo(data.data.message, data.data.messageType, self.domain.messageDialogBoxService)) {
                 self.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 21E008397ED47E9E626CC26AE605A26CEFCD88982710642B74828BFC73A50FCD
+// LINT_TAG 6229ECABD86231B194CCADD54DA463B47DB0FCE52C3D3E1EA9925AF3B61BB95B
 'use strict';
 import $log from 'hlog';
 import fmeEscalationController from '../fmeEscalation.controller';
@@ -20,6 +20,7 @@ class fmeEscalationListController extends fmeEscalationController {
         this.gridListContainer = this.enums.FME_ESCALATION_LIST_GRID_CONTAINER;
         this.fmeEscalationListGenericName = this.enums.FME_ESCALATION_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
+        this.isFilteredOrSorted = true;
 
         let self = this;
         $scope.$on('FME_CHANGED', function (event, arg) {
@@ -60,9 +61,6 @@ class fmeEscalationListController extends fmeEscalationController {
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results',
         };
-        gridConfig.scrolling = {
-            "mode": 'standard'
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.paging = {
             "enabled":  false,
@@ -76,19 +74,21 @@ class fmeEscalationListController extends fmeEscalationController {
             $log.info('filter', filter);
             let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
+            let keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && !self.domain.currentSelectedRecord) {
+                e.component.selectRowsByIndexes(0);
                 self.domain.currentRecordIndex = 0;
-                self.domain.currentSelectedRecord = (self.domain.currentGridResults && self.domain.currentGridResults.length > 0) ? self.domain.currentGridResults[0] : {};
-            } else if (self.domain.currentGridResults) {
+                self.domain.currentSelectedRecord = e.component.getSelectedRowKeys()[0];
+            } else if (self.domain.currentSelectedRecord) {
                 e.component.selectRows([ self.domain.currentSelectedRecord ], false);
             }
 
             self.domain.mapSource.filter(filter ? filter : null);
             self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-            self.domain.currentGridResults = self.domain.mapSource.store()._array;
+            self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
-            if (filter || sortOptions) {
+            if (filter || sortOptions || self.isFilteredOrSorted) {
+                self.isFilteredOrSorted = filter || sortOptions;
                 self.domain.mapSource.load().done(items => {
                     self.domain.currentGridResults = items;
                     let oldCurrentRecordIndex = self.domain.currentRecordIndex;
@@ -98,7 +98,7 @@ class fmeEscalationListController extends fmeEscalationController {
                     }
                     self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
                     if (self.domain.currentRecordIndex != oldCurrentRecordIndex) {
-                        self.changeSelectedRecord();
+                        self.changeSelectedRow();
                     }
                 });
             }
