@@ -30,6 +30,9 @@
         <property name="dateModified" type="timestamp">
             <column length="7" name="DATE_MODIFIED" not-null="true"/>
         </property>
+        <property name="appliesToEvent" type="string">
+            <column name="APPLIES_TO_EVENT" length="1" not-null="true" default="'T'" />
+        </property>
    </class>
 
   <database-object>
