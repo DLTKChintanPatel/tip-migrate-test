@@ -1,4 +1,4 @@
-// LINT_TAG 8FF27CACC80A370C8A1EA986575C11CC2158920FFBF9CE56F40CE01845C5AFFE
+// LINT_TAG 723147B95AFAA2C449818C5D5EA5BBE163260641A34439514655B7EDA281D735
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -285,36 +285,6 @@ class CmTaskPlanController extends ChangeManagementController {
             } else {
                 d.resolve();
             }
-        };
-
-        // Drop Down
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'scheduleStatus') {
-                    col.lookup = {
-                        "dataSource": [ {
-                            "key":   'Pending',
-                            "value": 'Pending'
-                        },
-                        {
-                            "key":   'Late',
-                            "value": 'Late'
-                        },
-                        {
-                            "key":   '',
-                            "value": ''
-                        }
-                        ],
-                        "valueExpr":   'key',
-                        "displayExpr": 'value'
-                    };
-                }
-            });
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.cmTaskPlanGridContainer, self.cmTaskPlanGridGenericName);
@@ -728,7 +698,7 @@ class CmTaskPlanController extends ChangeManagementController {
 
         let nullFields = [
             "parentTpsn", "dateCompleted", "completedBy", "dateInspected", "inspectedBy", "dateModified",
-            "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid", "scheduledStartDate", "organization"
+            "assignTo", "dateActionDue", "dateExtended", "extendedBy", "nextEscDate", "lastEscLoginid",  "organization"
         ];
 
         for (let i = 0; i < selectedRows.length; i++) {
