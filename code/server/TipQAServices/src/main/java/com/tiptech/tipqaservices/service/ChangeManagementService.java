@@ -1,4 +1,4 @@
-// LINT_TAG FFFBEB50806A8A407008EE874D306FA342A01CC4016E53CC6884A632440EA4EF
+// LINT_TAG DA20E1E3D1514D25E5AD92619213EFB55AA0770DDCD0215879C9B0F49CC7F0AE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -747,7 +747,7 @@ public class ChangeManagementService {
         }
 
         List<CmTaskPlan> responseTaskPlanList = new ArrayList<>();
-        boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
+        boolean priorTaskCompleted = false;
         CmTaskPlan priorTaskPlan = new CmTaskPlan();
         List<CmTaskPlan> planListToSave = new ArrayList<>();
         Date currentDate = dateUtils.getCurrentUTCDate();
@@ -756,10 +756,12 @@ public class ChangeManagementService {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
             boolean canSave = false;
             boolean taskComplete = false;
+            boolean isAssignToUpdated = false;
             CmTaskPlan taskPlanToSave = new CmTaskPlan();
 
             if (isNew) {
                 canSave = true;
+                isAssignToUpdated = !isNullorEmpty(taskPlanFromReq.getAssignTo());
 
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, cmType, req.getLoginId(), priorTaskPlan);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
@@ -778,7 +780,7 @@ public class ChangeManagementService {
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
 
                 canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
-
+                isAssignToUpdated = !isNullorEmpty(taskPlanToSave.getAssignTo()) && !taskPlanToSave.getAssignTo().equals(taskPlanOrig.getAssignTo());
             }
 
             taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
@@ -794,7 +796,7 @@ public class ChangeManagementService {
             }
 
             if (canSave) {
-                planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate, cmRecord, cmType));
+                planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate, cmRecord, cmType, isAssignToUpdated));
             }
 
             if (isNullorEmpty(taskPlanToSave.getRiskAssessmentReq())) {
@@ -883,18 +885,18 @@ public class ChangeManagementService {
         }
     }
 
-    public CmTaskPlan prepareTaskPlanBeforeSaving(CmTaskPlan taskPlan, String loginId, Date currentDate, CmRecord cmRecord, CmTypeHist cmType) throws Exception {
-        return prepareTaskPlanBeforeSaving(null, taskPlan, loginId, currentDate, cmRecord, cmType);
+    public CmTaskPlan prepareTaskPlanBeforeSaving(CmTaskPlan taskPlan, String loginId, Date currentDate, CmRecord cmRecord, CmTypeHist cmType, boolean isAssignToUpdated) throws Exception {
+        return prepareTaskPlanBeforeSaving(null, taskPlan, loginId, currentDate, cmRecord, cmType, isAssignToUpdated);
     }
 
-    public CmTaskPlan prepareTaskPlanBeforeSaving(Session session, CmTaskPlan taskPlan, String loginId, Date currentDate, CmRecord cmRecord, CmTypeHist cmType) throws Exception {
+    public CmTaskPlan prepareTaskPlanBeforeSaving(Session session, CmTaskPlan taskPlan, String loginId, Date currentDate, CmRecord cmRecord, CmTypeHist cmType, boolean isAssignToUpdated) throws Exception {
 
         taskPlan.setRevision(taskPlan.getRevision() + 1);
         taskPlan.setWhoModified(loginId);
         taskPlan.setDateModified(currentDate);
 
         // Send email on assignedTo
-        if (!isNull(cmRecord) && "T".equals(cmType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlan.getAssignTo())) {
+        if (!isNull(cmRecord) && isAssignToUpdated && "T".equals(cmType.getSendTaskEmailAssigned())) {
             if (isNull(session)) {
                 notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(),
                         "", taskPlan.getAssignTo(), "", false, true, taskPlan, false);
