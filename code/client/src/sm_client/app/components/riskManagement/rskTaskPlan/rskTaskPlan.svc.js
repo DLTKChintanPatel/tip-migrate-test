@@ -1,22 +1,11 @@
-// LINT_TAG 30A4705DD4F985F8EBFDD26B71626D8404AA05E18C336FCC134432A6A8806DF5
+// LINT_TAG D85873E8398293F2E8482B6FDFB52E90D6F4A659D693C44ECE4B9A0FCDCDCE0
 'use strict';
 
 class RskTaskPlanService {
     constructor(dataService) {
         this.dataService = dataService;
-        this.severityList = [
-            { "value": 'Acceptable', "label": 'Acceptable' },
-            { "value": 'Tolerable', "label": 'Tolerable' },
-            { "value": 'Undesirable', "label": 'Undesirable' },
-            { "value": 'Intolerable', "label": 'Intolerable' }
-        ];
-        this.likelihoodList = [
-            { "value": 'Rare', "label": 'Rare' },
-            { "value": 'Improbable', "label": 'Improbable' },
-            { "value": 'Possible', "label": 'Possible' },
-            { "value": 'Probable', "label": 'Probable' },
-            { "value": '', "label": '' }
-        ];
+        this.severityList = [];
+        this.likelihoodList = [];
         this.potentialAreasOfImpactList = [];
     }
 
@@ -59,6 +48,19 @@ class RskTaskPlanService {
     }
 
     getRskTaskPlanGridColumns ( lang, self, $scope, $compile ) {
+        this.severityList = [
+            { "value": 'Acceptable', "label": lang.ACCEPTABLE },
+            { "value": 'Tolerable', "label": lang.TOLERABLE },
+            { "value": 'Undesirable', "label": lang.UNDESIRABLE },
+            { "value": 'Intolerable', "label": lang.INTOLERABLE }
+        ];
+        this.likelihoodList = [
+            { "value": 'Rare', "label": lang.RARE },
+            { "value": 'Improbable', "label": lang.IMPROBABLE },
+            { "value": 'Possible', "label": lang.POSSIBLE },
+            { "value": 'Probable', "label": lang.PROBABLE },
+            { "value": '', "label": '' }
+        ];
         this.potentialAreasOfImpactList = self.domain.potentialAreasOfImpactList;
         let columns = [
             {
@@ -78,6 +80,7 @@ class RskTaskPlanService {
                 "alignment": 'center',
                 "dataField": 'ptAreasOfImp',
                 "caption":   lang.POTENTIAL_AREAS_OF_IMPACT,
+                "width":     300,
                 "lookup":    {
                     "dataSource":  this.potentialAreasOfImpactList,
                     "valueExpr":   "potAreaOfImpactName",
@@ -164,7 +167,7 @@ class RskTaskPlanService {
                     },
                     {
                         "alignment":    'center',
-                        "dataField":    'canumber',
+                        "dataField":    'caNumber',
                         "caption":      lang.CANUMBER,
                         "allowEditing": false,
                         "width":        130

@@ -74,6 +74,14 @@
                         <label ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">{{vm.vari[0].FME_MODULE}}</label>
                     </div>
                 </div>
+                <hr style="background: #ddd; height: 2px; margin: 5px 0;" ng-hide="!vm.userData.licenseInfo.fleetManagement">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12" ng-hide="!vm.userData.licenseInfo.fleetManagement">
+                        <div id="appliesToFleetManagement" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToFleetManagement"
+                        ng-focus="vm.helpModalListener('Fleet_Management', 'Applies_to')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].FLEET_MANAGEMENT}}">{{vm.vari[0].FLEET_MANAGEMENT}}</label>
+                    </div>
+                </div>
                 <hr style="background: #ddd; height: 2px; margin: 5px 0;">
                 <div class="row">
                     <div class="col-sm-4 col-md-4">

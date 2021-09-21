@@ -1,4 +1,4 @@
-// LINT_TAG 18348F59B6FE4AC9BF5D057682FBF6962B8DA062E8BCBCEF01EADFA36BCAF589
+// LINT_TAG CCB968C33B33148A562875900F64460F895D20530248FC551443C13E56D10C8A
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -32,6 +32,7 @@ import { openMasterDataModule } from '../../../common/moduleSetup/masterDataModu
 import { openAdvProductQualityModule } from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule.controller';
 import { openRiskManagementModule } from '../../../common/moduleSetup/riskManagementModule/riskManagementModule.controller';
 import { openFailureModeEffectsModule } from '../../../common/moduleSetup/failureModeEffectsModule/failureModeEffectsModule.controller';
+import { openChangeManagementModule } from '../../../common/moduleSetup/changeManagementModule/changeManagementModule.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -304,6 +305,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                     //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list
                     let tempMenuItemAccessList = [ 860, 861, 939 ];
                     let filterMenuItemAccessList = data.menuItemAccessList.filter(element => !tempMenuItemAccessList.includes(element.menuId));
+                    if (!this.userData.licenseInfo.fleetManagement) {
+                        let filteredOut = [ 'frmSnLogEvents', 'frmSnEvents', 'frmMTBFReporting' ];
+                        filterMenuItemAccessList = filterMenuItemAccessList.filter(element => !filteredOut.includes(element.menuItem));
+                    }
                     this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList);
                     // this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
                     this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
@@ -609,6 +614,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 break;
             case "FME":
                 openFailureModeEffectsModule(this);
+                break;
+            case "CM":
+                openChangeManagementModule(this);
                 break;
             default:
                 break;

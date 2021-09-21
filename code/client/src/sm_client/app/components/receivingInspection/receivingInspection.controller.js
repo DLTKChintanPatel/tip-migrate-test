@@ -1,4 +1,4 @@
-// LINT_TAG ED3821074E3230C98C6D4EB0D46AE02792EA561C45E6098D40557EDC84F74D3A
+// LINT_TAG BFBF415AC2961C346AB4E2715CA161B02BB021CE584FBDBDD6AE631CE0278259
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -934,7 +934,7 @@ class ReceivingInspectionController extends ComponentController {
         return null;
     }
 
-    saveRITransactList(serialOnly = false, deleteMissing) {
+    saveRITransactList(serialOnly = false, deleteMissing, doValidation) {
         deleteMissing == null ? deleteMissing = false : deleteMissing;
         this.saveFunction = this.saveRITransactList;
         return this.$q((resolve, reject) => {
@@ -945,7 +945,8 @@ class ReceivingInspectionController extends ComponentController {
                 "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
                 "transactList":         angular.copy(this.convertDateForRiTransactRecord(this.transactList)),
                 "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
-                "deleteMissing":        deleteMissing
+                "deleteMissing":        deleteMissing,
+                "doValidation":         doValidation
             };
             this.receivingInspectionService.saveRITransactList(params).then(data => {
                 if (data.message) {
@@ -1390,6 +1391,54 @@ class ReceivingInspectionController extends ComponentController {
         this.domain.queryCheckBoxData.waitingSourceInspection = false;
         this.domain.queryCheckBoxData.startedSourceInspection = false;
         this.domain.queryCheckBoxData.completedSourceInspection = false;
+    }
+
+    getUniqueTraceableElementList() {
+        let list = this.domain.modifiedRiIdentRec.transactList ? angular.copy(this.domain.modifiedRiIdentRec.transactList) : [];
+        let traceableElementMap = new Map();
+        list.forEach(item => {
+            if (item.lotCode || item.heatCode || item.dateCode) {
+                let key = this.getUniqueKeyOfTraceableElement(item);
+                if (!traceableElementMap.has(key)) {
+                    item.serialsAdded = [];
+                    if (item.beginningSn) {
+                        item.serialsAdded.push(item.beginningSn);
+                    }
+                    traceableElementMap.set(key, item);
+                } else {
+                    let mapItem = traceableElementMap.get(key);
+                    item.qtySn += mapItem.qtySn;
+                    item.serialsAdded = mapItem.serialsAdded;
+                    if (item.beginningSn) {
+                        item.serialsAdded.push(item.beginningSn);
+                    }
+                    traceableElementMap.set(key, item);
+                }
+            }
+        });
+        return traceableElementMap.values() ? [ ...traceableElementMap.values() ] : [];
+    }
+
+    getUniqueKeyOfTraceableElement(traceElement) {
+        let lc = traceElement.lotCode ? traceElement.lotCode : '';
+        let hc = traceElement.heatCode ? traceElement.heatCode : '';
+        let dc = traceElement.dateCode ? traceElement.dateCode : '';
+        return lc + '#' + hc + '#' + dc;
+    }
+
+    takeConfirmationToOpenTraceableElementSelectModal() {
+        return this.messageDialogBoxService
+            .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
+    }
+
+    updateRiRecordLocally(transactList, hasSerial) {
+        if (hasSerial) {
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (transactList.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (transactList.length) ? 'T' : 'F';
+        } else {
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
+        }
     }
 }
 

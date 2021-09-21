@@ -1,6 +1,7 @@
-// LINT_TAG CD026A783DF1BB1A4657592993ED826E8F923BCF2242DBA099E06CC9A924C45A
+// LINT_TAG 4E43F670BF9642E8660E97546F9E43A89270A53165D9163734B936BDA80357E5
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
@@ -9,6 +10,7 @@ import ReceivingInspectionController from '../../receivingInspection.controller'
 import { openRISerialNumberModal } from '../RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
+import { openTraceableElementSelectModal } from './../riTraceableElementSelect/riTraceableElementSelect.controller';
 
 var riic;
 class RIInitiationController extends ReceivingInspectionController {
@@ -47,10 +49,20 @@ class RIInitiationController extends ReceivingInspectionController {
         }
         promise.then(() => {
             this.transactList = this.domain.modifiedRiIdentRec.transactList;
-            this.saveRITransactList(false, false).then(res => {
+            let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
+            this.transactList.forEach(item => {
+                if (item.shelfLifeExpire != null) {
+                    item.shelfLifeExpire = this.dateToFrmtDate(item.shelfLifeExpire);
+                }
+            });
+            this.saveRITransactList(hasSerialNumber, true, true).then(res => {
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
                 this.domain.initiationData = angular.copy(this.inspectionParams);
-                this.parentscope[this.okfunction]();
+                this.domain.initiationRecordsSavedLocally = false;
+                this.okOrCancelClickedInInitiationModal = true;
+                this.saveRiRecord().then(() => {
+                    this.parentscope[this.okfunction]();
+                });
             });
         });
     }
@@ -129,6 +141,7 @@ class RIInitiationController extends ReceivingInspectionController {
                         }
                     }, 100);
                 }
+                this.originalTransactList = angular.copy(this.domain.modifiedRiIdentRec.transactList);
             });
         } else {
             this.updateSiteCode();
@@ -147,6 +160,7 @@ class RIInitiationController extends ReceivingInspectionController {
                     }
                 }, 100);
             }
+            this.originalTransactList = angular.copy(this.domain.modifiedRiIdentRec.transactList);
         }
     }
 
@@ -392,6 +406,10 @@ class RIInitiationController extends ReceivingInspectionController {
 
     cancelChanges() {
         this.domain.cancelChanges();
+        this.okOrCancelClickedInInitiationModal = true;
+        if (this.domain.initiationRecordsSavedLocally) {
+            this.domain.modifiedRiIdentRec.transactList = angular.copy(this.originalTransactList);
+        }
         if (this.parentscope.RIInitiationClickCancel) {
             this.parentscope.RIInitiationClickCancel();
         }
@@ -674,11 +692,32 @@ class RIInitiationController extends ReceivingInspectionController {
     // Other modals
 
     openAddOrRemoveSerialModal() {
-        openRISerialNumberModal();
+        if (this.isEligibleToOpenSerialModal()) {
+            let uniqueTraceableElementList = this.getUniqueTraceableElementList();
+            if (uniqueTraceableElementList.length > 0) {
+                this.takeConfirmationToOpenTraceableElementSelectModal().then(confirm => {
+                    if (confirm) {
+                        openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                    }
+                });
+            } else {
+                openRISerialNumberModal({ "parentscope":          this,
+                    "saveevent":            "updateSerialList",
+                    "confirmModalYesEvent": "reinspectRecord",
+                    "confirmModalNoEvent":  "",
+                    "warningModalOkEvent":  "reinspectRecord" });
+            }
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("SERIAL_NUMBERS_CANNOT_BE_ASSIGNED_WITH_ONLY_PARTIAL_TRACEABLE_ELEMENTS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     openRITraceabilityModal() {
-        openRITraceabilityModal(true);
+        if (this.isEligibleToOpenTraceabilityModal()) {
+            openRITraceabilityModal(true, { "parentscope": this, "saveevent": 'updateTransactList' });
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     canAddOrRemoveTraceability() {
@@ -721,6 +760,37 @@ class RIInitiationController extends ReceivingInspectionController {
     disableAddSubTier() {
         return this.domain.riSetup.activateSupplierDetail == "D";
     }
+
+    isEligibleToOpenSerialModal() {
+        let lotQty = lodash.get(this, 'domain.currentSelectedRI.lotQty');
+        let transactList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        transactList = transactList.filter(item => this.isNullOrEmptyString(item.beginningSn));
+        let totalQty = this.getTotalQtyOfTransactList(transactList);
+        return totalQty == 0 || totalQty == lotQty;
+    }
+
+    isEligibleToOpenTraceabilityModal() {
+        let lotQty = lodash.get(this, 'domain.currentSelectedRI.lotQty');
+        let transactList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        transactList = transactList.filter(item => item.beginningSn);
+        return transactList.length == 0 || transactList.length == lotQty;
+    }
+
+    getTotalQtyOfTransactList(transactList) {
+        let totalQty = 0;
+        transactList.forEach(item => totalQty += item.qtySn);
+        return totalQty;
+    }
+
+    setOriginalTransactListIfEscapeButtonClicked(modalId) {
+        $("#" + modalId).on("hide.bs.modal", () => {
+            if (!this.okOrCancelClickedInInitiationModal) {
+                this.domain.cancelChanges();
+                this.domain.modifiedRiIdentRec.transactList = angular.copy(this.originalTransactList);
+            }
+            $("#" + modalId).off('hide.bs.modal');
+        });
+    }
 }
 
 export function openRIInitiationModal() {
@@ -728,6 +798,8 @@ export function openRIInitiationModal() {
     riic.getMaster();
     riic.defaultInspectionTypeSet = false;
     riic.initializeUILayout();
+    riic.okOrCancelClickedInInitiationModal = false;
+    riic.setOriginalTransactListIfEscapeButtonClicked('riinitiationmodal');
 }
 
 export default RIInitiationController;

@@ -112,6 +112,37 @@
     </div>
 </div>
 
+<!--Gt Label Version Select Modal-->
+<div class="modal" id="gtLabelVersionSelectModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-center">{{vm.vari[0].GT_LABEL_OPTION}}</h3>
+            </div>
+            <div class="modal-body">
+                <fieldset class="scheduler-border tipitem">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LABEL_TYPES}}">{{vm.vari[0].LABEL_TYPES}}</legend>
+                    <div class="row">
+                        <input type="radio" ng-model="vm.gtLabelVersion" value="v7"/>
+                        <label>{{vm.vari[0].VERSION_7_375_X_1_625_INCLUDING_LOCATION}}</label>
+                    </div>
+                    <div class="row">
+                        <input type="radio" ng-model="vm.gtLabelVersion" value="v9"/>
+                        <label>{{vm.vari[0].VERSION_9_1_X_1_5_INCLUDING_PART_NUMBER}}</label>
+                    </div>
+                    <div style="clear: both;"></div>
+                </fieldset>
+            </div>
+            <div class="modal-footer">
+                <div class="col-sm-12">
+                    <button type="btn btn-primary" class="btn btn-primary" ng-click="vm.gtLabelVersionSelected()" data-dismiss="modal">{{vm.vari[0].OK}}</button>  
+                    <button type="btn btn-primary" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
 <tipmanufacturerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.manufacturerFindForm" pagescope="vm"></tipmanufacturerfindform>
 <tipcontractfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.contractFindForm" pagescope="vm"></tipcontractfindform>

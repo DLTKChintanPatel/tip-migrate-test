@@ -1,4 +1,4 @@
-// LINT_TAG 9400C5588358D54F59851EDC80AD630291D8E681260300A39CDBB1FC7AD31D3F
+// LINT_TAG AB40F0FBF75C4D75172F077C240E7257F71FBDFA0DE997742E4A4ECC826B8750
 'use strict';
 import {
     cloneDeep,
@@ -84,6 +84,8 @@ class NotificationTemplateFindFormController {
             this.readOnly = !this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"] || this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"].accessType !== 'E';
         } else if (this.moduleType == 'AM') {
             this.readOnly = !this.userData.menuAccessMap["AMfrmNotificationTemplate472"] || this.userData.menuAccessMap["AMfrmNotificationTemplate472"].accessType !== 'E';
+        } else {
+            this.readOnly = false;
         }
         this.currentSelectedTemplate = {};
         this.recordEdited = false;
@@ -138,8 +140,12 @@ class NotificationTemplateFindFormController {
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_NOTIFICATION_DESCRIPTION'));
             response = false;
         } else if (this.isNullOrEmpty(this.currentSelectedTemplate.fromEmail)) {
-            this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_FROM_EMAIL'));
-            response = false;
+            if (this.moduleType == 'INTERFACE') {
+                this.currentSelectedTemplate.fromEmail = this.enums.DEFUALT_FROM_EMAIL;
+            } else {
+                this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_FROM_EMAIL'));
+                response = false;
+            }
         }
         return response;
     }
@@ -594,6 +600,17 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'Task Completed By', 'displayValue': 'Task Completed By' },
                 { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
                 { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' },
+            ];
+        }
+        if (moduleType == 'INTERFACE') {
+            return [
+                { 'displayKey': 'INTERFACE_PROFILE', 'displayValue': 'Interface Profile' },
+                { 'displayKey': 'AGENT_NAME', 'displayValue': 'Agent Name' },
+                { 'displayKey': 'AGENT_STATUS', 'displayValue': 'Agent Status' },
+                { 'displayKey': 'ERROR_CODE', 'displayValue': 'Error Code' },
+                { 'displayKey': 'RECORD_STATUS', 'displayValue': 'Record Status' },
+                { 'displayKey': 'ERROR_MSG', 'displayValue': 'Error Message' },
+                { 'displayKey': 'TRANS_TYPE', 'displayValue': 'Transaction Type' }
             ];
         }
 

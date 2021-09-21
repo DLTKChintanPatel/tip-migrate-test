@@ -1,4 +1,4 @@
-// LINT_TAG 92C9F08D036835E3DDF8E8A454E31552DB0864EBDF5D9555B8E6C6B595295E52
+// LINT_TAG 535530B9E18F7239071F6F87F0BAFBBBD39167BD7FCBBA3CB4ADBD423D17F9BC
 'use strict';
 import $log from 'hlog';
 
@@ -7,11 +7,11 @@ class dmTaskPlanTemplateResultService {
         this.dataService = dataService;
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang, self) {
         let columns = [ {
             "alignment": 'center',
             "dataField": 'taskCode',
-            "caption":   lang.TASK_CODE,
+            "caption":   self.domain.fromModule == 'CM' ? lang.CM_TASK_CODE : lang.TASK_CODE,
             "cssClass":  'uppercase'
         },
         {

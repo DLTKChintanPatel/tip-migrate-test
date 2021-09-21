@@ -1,4 +1,4 @@
-// LINT_TAG E02A25CEB116283A83D2F04CCEC38E4B44F46F29B4C91B1D759D250001FB0759
+// LINT_TAG 4EFA3B6A8DA286ED1F25D21EA91FF66117214302D4D498F610F53314E4188E23
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -151,6 +151,9 @@ class LinkedCaCreationPromptController {
                 } else {
                     let intersect = [];
                     if (data.caRelation && data.caRelation.length > 0 && data.caTypeList && data.caTypeList.length > 0) {
+                        if (this.parentModule == 'RSK') {
+                            data.caRelation = data.caRelation.filter(relation => relation.riskImpact == this.parentRecord.maxRiskImpact);
+                        }
                         for (let i = 0 ; i < data.caRelation.length ; i++ ) {
                             let res = data.caTypeList.find( item => {
                                 return item.type == data.caRelation[i].type;
@@ -392,6 +395,9 @@ class LinkedCaCreationPromptController {
                             break;
                         case 'RSK':
                             modLinkNum = this.parentRecord.rsknumber;
+                            break;
+                        case 'CH':
+                            modLinkNum = this.parentRecord.chnumber;
                             break;
                         default:
                             modLinkNum = "";
