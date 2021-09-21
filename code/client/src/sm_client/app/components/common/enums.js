@@ -1,4 +1,4 @@
-// LINT_TAG BC9DB8262852B4E97B40DD4CA806867F96ED76B462A877B9F38C1FA213E148D
+// LINT_TAG 18E7F7303B672B15B4D87DB7023178F74145EB9425AD93AAA03CF7244B543D46
 'use strict';
 
 class Enums {
@@ -1879,6 +1879,8 @@ class Enums {
         // Event Part Number Relation List grid
         this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
         this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
+
+        this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
     }
 }
 
