@@ -1,4 +1,4 @@
-// LINT_TAG 12E192B616AF1881D658D3BEF90F63DD9564F0AE953615884AF3D4A5314DEB33
+// LINT_TAG D280E69F1E0A485EA9457408B70D0A63D80E62BC0CD6F18751BC540DD922D925
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -21,6 +21,8 @@ class MDTaskCodeController extends CodeMaintenanceController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        this.validateUnAuthorizedAccess("MDfrmGTaskCodes953", "NOT_AUTHORIZED");
 
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {

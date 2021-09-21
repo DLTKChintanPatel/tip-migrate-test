@@ -1,4 +1,4 @@
-// LINT_TAG E3ACFD9B7BB76CEC05BBDD9B972D5182190498FD68B848FF57FDCCA8875B1EFE
+// LINT_TAG 84C5FD8A53F201AF8D1D39E7022CB3AD6297ED2B4B545206234BE84F9A642AC8
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -117,6 +117,10 @@ class MDTaskCodeListController extends MDTaskCodeController {
                     this.changeSelectedRow();
                 }
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;
