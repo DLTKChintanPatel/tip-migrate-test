@@ -1,4 +1,4 @@
-// LINT_TAG 8BDC83D3C34D30FF8FA26C5D7F285EDDB5B0618F6F40ED03F82C5270D9641E00
+// LINT_TAG 7B5AC9C6589ABD4232D2D7FF4611C6B6E64510FEB1C7E4704F092ADAE654F562
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2292,7 +2292,8 @@ public class GtReportsDAO {
         sb.append(" GT_MASTER.BUSINESS_UNIT, ");
         sb.append(" GT_CAL_RECORD.COMPLETE_DATE,\n");
         sb.append(" GT_CAL_RECORD.CAL_DUE_DATE, ");
-        sb.append(" GT_MASTER.LAST_CAL_DATE, ");
+        sb.append(" (SELECT MAX(cal.COMPLETE_DATE) FROM GT_CAL_RECORD cal \n" +
+                "    WHERE cal.TOOL_NUM = GT_MASTER.TOOL_NUM AND cal.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND cal.COMPLETE_DATE < GT_CAL_RECORD.START_DATE) AS lastCalibrated ,");
         sb.append(" GT_CAL_RECORD.NEXT_CAL_DATE,");
         sb.append(" GT_CAL_RECORD.END_LOGINID, ");
         sb.append(" GT_CAL_RECORD.CERTIFICATE_NUM, \n");
