@@ -1,4 +1,4 @@
-// LINT_TAG 335B088F127393509DFE516613D4840A2643BA78023E55BAC75702D64A85143A
+// LINT_TAG BD4DA510344666542705B83EECA3EE8E91D56203B0EAEBEB7559188C95B3F29E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ApqAging;
@@ -33,6 +33,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static java.util.Objects.isNull;
@@ -266,18 +267,17 @@ public class AdvProductQualityDAO extends BaseDAO {
         List<ApqListResultDTO> processedList = new ArrayList<>();
         Set<String> apqNumberList = new HashSet<>();
 
-        // collect records based on (ApqNumber, CurrentBU) combination
         for (ApqListResultDTO apq : apqList) {
-            if ((StringUtils.isEmpty(apq.getItemMasterBu()) || businessUnit.equals(apq.getItemMasterBu())) && !apqNumberList.contains(apq.getApqnumber())) {
-                processedList.add(apq);
-                apqNumberList.add(apq.getApqnumber());
-            }
-        }
-
-        // collect records when there is no (ApqNumber, CurrentBU) combination record, but has (ApqNumber, OtherAssociatedBU) combination record
-        for (int i = 0; i < apqList.size(); ++i) {
-            ApqListResultDTO apq = apqList.get(i);
-            if (!businessUnit.equals(apq.getItemMasterBu()) && !apqNumberList.contains(apq.getApqnumber())) {
+            if (apqNumberList.contains(apq.getApqnumber())) {
+                if (businessUnit.equals(apq.getItemMasterBu())) {
+                    int index = IntStream.range(0, processedList.size())
+                            .filter(i -> processedList.get(i).getApqnumber().equals(apq.getApqnumber()))
+                            .findFirst()
+                            .orElse(-1);
+                    processedList.remove(index);
+                    processedList.add(apq);
+                }
+            } else {
                 processedList.add(apq);
                 apqNumberList.add(apq.getApqnumber());
             }
