@@ -169,16 +169,6 @@
                 <comment>A numeric field indicating the percentage amount of the completion.</comment>
             </column>
         </property>
-        <property name="scheduledStartDate" type="timestamp">
-            <column name="SCHEDULED_START_DATE" length="7">
-                <comment>The Date when the task is scheduled to start.</comment>
-            </column>
-        </property>
-        <property name="riskAssessmentLevel" type="string">
-            <column name="RISK_ASSESSMENT_LEVEL" length="20">
-                <comment>An alphanumeric field refering to the Risk Assessment level</comment>
-            </column>
-        </property>
         <property name="occurrence" type="big_decimal">
             <column name="OCCURRENCE" precision="10" scale="0">
                 <comment>A numeric field refering to Likelihood of Occurrence</comment>
@@ -203,24 +193,6 @@
             <column name="CM_TASK_PLAN_PK" precision="10" scale="0" not-null="true">
                 <comment>A numeric field refering the pk of the CM_TASK_PLAN table record.</comment>
             </column>
-        </property>
-        <property name="riskDesc" type="string">
-            <column name="RISK_DESC" length="60">
-                <comment>An alphanumeric field describing Risk Assessment level</comment>
-            </column>
-        </property>
-        <property name="riskMitigations" type="string">
-            <column name="RISK_MITIGATIONS" length="60">
-                <comment>An alphanumeric field describing Risk Mitigations</comment>
-            </column>
-        </property>
-        <property name="scheduleStatus" type="string">
-            <column name="SCHEDULE_STATUS" length="8">
-                <comment>Schedule Status: The field indicated current schedule status of the task plan record.</comment>
-            </column>
-        </property>
-        <property name="riskAssessmentReq" type="string">
-            <column name="RISK_ASSESSMENT_REQ" length="1" not-null="true" default="'F'"></column>
         </property>
     </class>
 
