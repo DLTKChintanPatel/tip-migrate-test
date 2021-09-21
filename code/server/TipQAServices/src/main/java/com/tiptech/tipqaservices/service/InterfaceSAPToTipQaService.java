@@ -293,10 +293,16 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
     private StgPersonnelBum populatePersonnelBumFromJSON(JsonNode personnelObject, AgentInfoDTO agentInfo) throws Exception {
         StgPersonnelBum personnel = new StgPersonnelBum();
         populateDefaultValuesForPersonnelBum(personnel, agentInfo);
-        personnel.setWorkShift(personnelObject.get("WorkshiftDesc").asText());
+
+        if(personnelObject.has("WorkshiftDesc")) {
+            personnel.setWorkShift(personnelObject.get("WorkshiftDesc").asText());
+        }
         personnel.setTmSupervisor(personnelObject.get("Spernr").asText());
         personnel.setPersonnelId(personnelObject.get("Pernr").asText());
-        personnel.setPersonnelTitle(personnelObject.get("PositionDesc").asText());
+
+        if(personnelObject.has("PositionDesc")) {
+            personnel.setPersonnelTitle(personnelObject.get("PositionDesc").asText());
+        }
 
         //personnel.setAcSupervisor(personnelObject.get("Spernr").asText()); SAP login id is 12 chars
         return personnel;

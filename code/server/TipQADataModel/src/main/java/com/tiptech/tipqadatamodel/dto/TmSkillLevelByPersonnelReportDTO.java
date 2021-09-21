@@ -1,4 +1,4 @@
-// LINT_TAG 7533072E22F6E3475BC2CE249E1108F714A207FEF8A49A4CF3A06FE8673FE956
+// LINT_TAG 26916730742198DDA9048723C2FDA01A8C27F89D64851309822EB102CFE6B5E4
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -17,6 +17,7 @@ public class TmSkillLevelByPersonnelReportDTO  {
     private String lastName;
     private String loginId;
     private String fullName;
+    private String personnelId;
 
     public String getSkillLevel() {
         return skillLevel;
@@ -120,5 +121,13 @@ public class TmSkillLevelByPersonnelReportDTO  {
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
+    }
+
+    public String getPersonnelId() {
+        return personnelId;
+    }
+
+    public void setPersonnelId(String personnelId) {
+        this.personnelId = personnelId;
     }
 }
