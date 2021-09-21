@@ -287,6 +287,8 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(taskCode)) {
             sql.append("AND ( G_TASK_PLAN_TEMPLATE_LOWER.TASK_CODE = :taskCode)");
         }
+
+        sql.append(" ORDER BY G_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
