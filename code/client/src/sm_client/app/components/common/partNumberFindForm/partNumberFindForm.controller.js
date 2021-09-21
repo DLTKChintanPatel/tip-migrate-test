@@ -1,4 +1,4 @@
-// LINT_TAG 8A5C990C79D320A117CF46726072FB993004DBA71E32F40C303E8E0D23462585
+// LINT_TAG AFDD7B86EDB312933F011D279B0791E8821A4ABD6150EBCB69FE33E1274776AA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -59,7 +59,7 @@ class PartNumberFindFormController {
         };
     }
 
-    initialize() {
+    initialize(params) {
         let ids = [
             '#partNumberQuery',
             '#partNumberQueryPrevent',
@@ -76,6 +76,12 @@ class PartNumberFindFormController {
         this.partNumberQueryListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
+        if (params && params.forceIntervalControlledItem != null && params.forceIntervalControlledItem != undefined) {
+            this.findForm.intervalControlledItem = params.forceIntervalControlledItem;
+            this.disableIntervalControlledItem = true;
+        } else {
+            this.disableIntervalControlledItem = false;
+        }
     }
 
     isNullOrEmpty ( field ) {
@@ -89,19 +95,21 @@ class PartNumberFindFormController {
         angular.element( '#fpnumResult' ).trigger( 'click' );
         this.partNumberQueryListGridData = [];
         let params = {
-            "partNumber":         this.findForm.partNumber ? ( this.findForm.partNumber ).toUpperCase() : this.findForm.partNumber,
-            "partGroup":          this.findForm.partGroup ? ( this.findForm.partGroup ).toUpperCase() : this.findForm.partGroup,
-            "partDesc":           this.findForm.partDesc,
-            "commodityCode":      this.findForm.commodityCode ? ( this.findForm.commodityCode ).toUpperCase() : this.findForm.commodityCode,
-            "routeCode":          this.findForm.routeCode ? ( this.findForm.routeCode ).toUpperCase() : this.findForm.routeCode,
-            "altMfgPart":         null,
-            "isTypeAhead":        false,
-            "itemMake":           this.findForm.itemMake == true ? 'T' : ( this.findForm.itemMake == false ? 'F' : this.findForm.itemMake ),
-            "inspRequired":       this.findForm.inspRequired == true ? 'T' : ( this.findForm.inspRequired == false ? 'F' : this.findForm.inspRequired ),
-            "itemBuy":            this.findForm.itemBuy == true ? 'T' : ( this.findForm.itemBuy == false ? 'F' : this.findForm.itemBuy ),
-            "riPlanningRequired": this.findForm.riPlanningRequired == true ? 'T' : ( this.findForm.riPlanningRequired == false ? 'F' : this.findForm.riPlanningRequired ),
-            "itemType":           this.findForm.itemType,
-            "businessUnit":       this.userData.businessUnit
+            "partNumber":             this.findForm.partNumber ? ( this.findForm.partNumber ).toUpperCase() : this.findForm.partNumber,
+            "partGroup":              this.findForm.partGroup ? ( this.findForm.partGroup ).toUpperCase() : this.findForm.partGroup,
+            "partDesc":               this.findForm.partDesc,
+            "commodityCode":          this.findForm.commodityCode ? ( this.findForm.commodityCode ).toUpperCase() : this.findForm.commodityCode,
+            "routeCode":              this.findForm.routeCode ? ( this.findForm.routeCode ).toUpperCase() : this.findForm.routeCode,
+            "altMfgPart":             null,
+            "isTypeAhead":            false,
+            "itemMake":               this.findForm.itemMake == true ? 'T' : ( this.findForm.itemMake == false ? 'F' : this.findForm.itemMake ),
+            "inspRequired":           this.findForm.inspRequired == true ? 'T' : ( this.findForm.inspRequired == false ? 'F' : this.findForm.inspRequired ),
+            "itemBuy":                this.findForm.itemBuy == true ? 'T' : ( this.findForm.itemBuy == false ? 'F' : this.findForm.itemBuy ),
+            "riPlanningRequired":     this.findForm.riPlanningRequired == true ? 'T' : ( this.findForm.riPlanningRequired == false ? 'F' : this.findForm.riPlanningRequired ),
+            "traceBySerialNumber":    this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
+            "intervalControlledItem": this.findForm.intervalControlledItem == true ? 'T' : (this.findForm.intervalControlledItem == false ? 'F' : this.findForm.intervalControlledItem),
+            "itemType":               this.findForm.itemType,
+            "businessUnit":           this.userData.businessUnit
         };
         this.dataService.getPartNumberList( params ).then( data =>{
             if ( data.data.message ) {
@@ -305,7 +313,7 @@ class PartNumberFindFormController {
     }
 }
 
-export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
+export function openPartNumberFindForm ( pageScope, selectionModeSingle, params) {
     if (pageScope.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
         angular.element( '#partNumberQuery' ).modal( 'show' );
 
@@ -328,7 +336,7 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
             pnff.partNumberQueryListGridData = parentScope.pnData;
             // pnff.findPartNumbers();
         } else {
-            pnff.initialize();
+            pnff.initialize(params);
         }
 
         // console.log(parentScope.getMultiPartObjectFromThis(fieldName));

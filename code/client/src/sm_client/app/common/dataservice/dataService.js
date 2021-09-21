@@ -1,4 +1,4 @@
-// LINT_TAG 15BBBEA701A65BF25CF9F1F13A686CD213D0C5031BEFDEB254552B40F416E189
+// LINT_TAG B9AFEC0C9C534B9FED3264C79A0DC3AF2F996C44932092B0170474C673E50789
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5505,6 +5505,26 @@ class DataService {
 
     saveUpdateFailureMode(params) {
         return this.doPut('cm/updateSaveFailureMode', params);
+    }
+
+    getEventList (params) {
+        return this.doPut('cm/getEventList', params);
+    }
+
+    getEventAudit (params) {
+        return this.doPut('cm/getEventAudit', params);
+    }
+
+    saveUpdateEvent (params) {
+        return this.doPut('cm/updateSaveEvent', params);
+    }
+
+    getEventPartNumberRelList (params) {
+        return this.doPut('cm/getEventPartNumberRelList', params);
+    }
+
+    saveUpdateEventPartNumberRel (params) {
+        return this.doPut('cm/saveUpdateEventPartNumberRel', params);
     }
 
     getCauseCodeList(params) {
