@@ -135,12 +135,12 @@ public class RiPoDistributionsDAO {
         }
     }
 
-    public List<RiPoDistributions> getRiPodistributionsByPoDistIdList( String businessUnit, long poDistribuionId, String receiverNum) {
+    public List<RiPoDistributions> getRiPodistributionsByPoDistIdList( String businessUnit, long poDistribuionId) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiPoDistributions.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("poDistributionId", poDistribuionId));
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
+//        cr.add(Restrictions.eq("receiverNum", receiverNum));
 //        cr.add(Restrictions.gt("riPoDistributionsPk", riPoDistributionsPk));
         List<RiPoDistributions> results = cr.list();
         for (RiPoDistributions status: results) {

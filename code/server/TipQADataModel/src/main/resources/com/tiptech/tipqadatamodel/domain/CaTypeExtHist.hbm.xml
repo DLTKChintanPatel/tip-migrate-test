@@ -106,6 +106,9 @@
                 <comment>Default Standard Text Description's Table Name for CA Follow-Up Comment Tab.</comment>
             </column>
         </property>
+        <property name="forceActionDueDate" type="string">
+            <column length="1" name="FORCE_ACTION_DUE_DATE" not-null="true" default="'F'"></column>
+        </property>
     </class>
 
   <database-object>
