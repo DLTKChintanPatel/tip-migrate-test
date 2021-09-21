@@ -11132,3 +11132,5 @@ EVENT_NOT_FOUND = Event not found
 AUTO_MARK_RETEST_REINSP_IF_A_PREVIOUS_INSPECTION_TRANSACTION_EXISTS_FOR_A_GIVEN_OPERATION_SERIAL_NUM_AND_PART_NUM=Automatically mark Retest/Reinspection if a Previous Inspection Transaction Exists for a Given Operation, Serial Number and Part Number Combination
 VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM=Validate/Obtain the Component Part Number and/or Reference Designator using BOM
 FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE=Force Component Details By Defect Code
+CONTROL_TYPE_HOURS = Control Type Hours
+CONTROL_TYPE_USE = Control Type Use

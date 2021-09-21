@@ -1,4 +1,4 @@
-// LINT_TAG 67496D65EFD88C720B5DF9443D273F2854319DFED6BC9294324D14C0309B9CB9
+// LINT_TAG F81C0341F048E8B3C8CA8361A8500B0AAB995827124E4DEEE12BB80CBA4E9526
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -565,6 +565,7 @@ import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
@@ -1221,9 +1222,9 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public EventListResponseDTO getEventAudit(EventListRequestDTO request) throws Exception {
-        EventListResponseDTO response = new EventListResponseDTO();
-        response.setEventList(snEventDAO.getEventAudit(request.getEventType(), request.getBusinessUnit()));
+    public EventAuditListResponseDTO getEventAudit(EventListRequestDTO request) throws Exception {
+        EventAuditListResponseDTO response = new EventAuditListResponseDTO();
+        response.setEventAuditList(snEventDAO.getEventAudit(request.getEventType(), request.getBusinessUnit()));
         return response;
     }
 
@@ -7032,8 +7033,10 @@ public class CommonCodeMaintService {
             boolean found = false;
             for (int i = 0; i < newEventPartNumberRelList.size(); i++) {
                 SnEventPartNumberRel newEventPartNumberRel = newEventPartNumberRelList.get(i);
-                if (eventPartNumberRel.getPartNumber() == newEventPartNumberRel.getPartNumber() && !isNull(eventPartNumberRel.getOrigBusinessUnit())
-                        && !isNull(newEventPartNumberRel.getOrigBusinessUnit()) && eventPartNumberRel.getOrigBusinessUnit().equals(newEventPartNumberRel.getOrigBusinessUnit())){
+                if (!isNull(eventPartNumberRel.getPartNumber()) && !isNull(newEventPartNumberRel.getPartNumber())
+                        && eventPartNumberRel.getPartNumber().equals(newEventPartNumberRel.getPartNumber())
+                        && !isNull(eventPartNumberRel.getOrigBusinessUnit()) && !isNull(newEventPartNumberRel.getOrigBusinessUnit()) &&
+                        eventPartNumberRel.getOrigBusinessUnit().equals(newEventPartNumberRel.getOrigBusinessUnit())){
                     copyProperties(newEventPartNumberRel, eventPartNumberRel, new String[]{ "snEventPartNumberRelPk", "eventType", "businessUnit" });
                     saveUpdateEventPartNumberRelList.add(eventPartNumberRel);
                     newEventPartNumberRelList.remove(i);

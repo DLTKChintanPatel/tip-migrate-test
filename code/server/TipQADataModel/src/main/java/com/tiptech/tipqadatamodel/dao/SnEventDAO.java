@@ -1,4 +1,4 @@
-// LINT_TAG 113CD01AD2247278B5F54B058A78AA918E2A105FAAE6D5E436DE0D7B8BD9B31F
+// LINT_TAG 3F8A0D0822F193172E5E9FB0F1BE11CE95304E9B54047451456149063D51FF10
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnEvent;
@@ -80,13 +80,13 @@ public class SnEventDAO extends BaseDAO{
         return events;
     }
 
-    public List<SnEvent> getEventAudit(String eventType, String businessUnit) {
+    public List<SnEventHist> getEventAudit(String eventType, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnEventHist.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("eventType", eventType));
         cr.addOrder(Order.desc("revision"));
-        List<SnEvent> events = cr.list();
+        List<SnEventHist> events = cr.list();
         return events;
     }
 
@@ -145,10 +145,10 @@ public class SnEventDAO extends BaseDAO{
         sql.append("R.WHO_MODIFIED, \n");
         sql.append("R.DATE_MODIFIED, \n");
         sql.append("IM.PART_DESC, \n");
-        sql.append("(SELECT CASE WHEN IH.CONTROL_TYPE = 'Hours' THEN 'T' ELSE 'F' END), \n");
-        sql.append("(SELECT CASE WHEN IU.CONTROL_TYPE = 'Use' THEN 'T' ELSE 'F' END), \n");
-        sql.append("(SELECT CASE WHEN IH.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END), \n");
-        sql.append("(SELECT CASE WHEN IU.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) \n");
+        sql.append("(SELECT CASE WHEN IH.CONTROL_TYPE = 'Hours' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_HOURS, \n");
+        sql.append("(SELECT CASE WHEN IU.CONTROL_TYPE = 'Use' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_USE, \n");
+        sql.append("(SELECT CASE WHEN IH.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_HOURS, \n");
+        sql.append("(SELECT CASE WHEN IU.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_USE \n");
 
         sql.append("FROM SN_EVENT_PART_NUMBER_REL R \n");
         sql.append("INNER JOIN G_ITEM_MASTER IM \n");

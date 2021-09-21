@@ -1,4 +1,4 @@
-// LINT_TAG 596FA167EC7C27088B3F4B3C3CE2A15C6DE6B5704165A286ABF0E68C757FFE46
+// LINT_TAG 5582810F2D0E6BF94D00C0A96651E1B7D182C0DA0E9247F223E3A192E83A797A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -296,6 +296,7 @@ import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
@@ -892,15 +893,15 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/getEventAudit", method = RequestMethod.PUT)
-    public EventListResponseDTO getEventAudit(@RequestBody EventListRequestDTO request) {
-        EventListResponseDTO response = null;
+    public EventAuditListResponseDTO getEventAudit(@RequestBody EventListRequestDTO request) {
+        EventAuditListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
                 response = commonCodeMaintService.getEventAudit(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new EventListResponseDTO();
+            response = new EventAuditListResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
@@ -939,7 +940,7 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "itemMaster/saveUpdateEventPartNumberRel", method = RequestMethod.PUT)
+    @RequestMapping(value = "cm/saveUpdateEventPartNumberRel", method = RequestMethod.PUT)
     public @ResponseBody
     GetEventPartNumberRelListResponseDTO saveUpdateEventPartNumberRel(@RequestBody SaveUpdateEventPartNumberRelRequestDTO req) {
         GetEventPartNumberRelListResponseDTO response = null;
