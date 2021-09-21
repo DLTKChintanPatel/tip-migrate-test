@@ -6096,7 +6096,7 @@ public class InterfaceToTipQaDataService {
 
                             //update open Qty in remaining riPoDistribution records with same distribution ID(For ASN Type Receiver we need to update all records with same distribution ID)
                             List<RiPoDistributions> riPoDistributionsbyPoDistIdList = riPoDistributionsDAO.getRiPodistributionsByPoDistIdList(
-                                    riPoDistributions.getBusinessUnit(), riPoDistributions.getPoDistributionId(), riPoDistributions.getReceiverNum());
+                                    riPoDistributions.getBusinessUnit(), riPoDistributions.getPoDistributionId());
                             if (riPoDistributionsbyPoDistIdList != null && riPoDistributionsbyPoDistIdList.size() > 0) {
                                 for (RiPoDistributions riPoDistRecord : riPoDistributionsbyPoDistIdList) {
                                     if (riPoDistRecord.getRiPoDistributionsPk() != riPoDistributions.getRiPoDistributionsPk()) {
@@ -6334,7 +6334,7 @@ public class InterfaceToTipQaDataService {
 
                     //update open Qty in remaining riPoDistribution records with same distribution ID (TCS-750)
                     List<RiPoDistributions> riPoDistributionsbyPoDistIdList = riPoDistributionsDAO.getRiPodistributionsByPoDistIdList(
-                            riPoDistribution.getBusinessUnit(), riPoDistribution.getPoDistributionId(), riPoDistribution.getReceiverNum());
+                            riPoDistribution.getBusinessUnit(), riPoDistribution.getPoDistributionId());
                     if (riPoDistributionsbyPoDistIdList != null && riPoDistributionsbyPoDistIdList.size() > 0) {
                         for (RiPoDistributions riPoDistRecord : riPoDistributionsbyPoDistIdList) {
                             if (riPoDistRecord.getRiPoDistributionsPk() != riPoDistribution.getRiPoDistributionsPk()) {

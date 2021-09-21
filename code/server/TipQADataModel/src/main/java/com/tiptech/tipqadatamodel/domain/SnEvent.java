@@ -1,4 +1,4 @@
-// LINT_TAG C96BB73B199CFEA01E99136C3DD84CBC7C53CA35FAF70E2BAF64F3F9C1C9D6B1
+// LINT_TAG B2FD2F251593D20B76D0C0BB3FCD146E98482B165A79BEF5B75CDFE55967264C
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -17,7 +17,7 @@ public class SnEvent extends DomainBase {
     @JsonProperty("RStatus")
     private String RStatus;
     private String cascadeEvent;
-    private String incrIntervalitems;
+    private String incrIntervalItems;
     private String incrIntItemHours;
     private String incrIntItemUse;
     private String resetIntervalItems;
@@ -148,12 +148,12 @@ public class SnEvent extends DomainBase {
         this.incrIntItemHours = incrIntItemHours;
     }
 
-    public String getIncrIntervalitems() {
-        return incrIntervalitems;
+    public String getIncrIntervalItems() {
+        return incrIntervalItems;
     }
 
-    public void setIncrIntervalitems(String incrIntervalitems) {
-        this.incrIntervalitems = incrIntervalitems;
+    public void setIncrIntervalItems(String incrIntervalItems) {
+        this.incrIntervalItems = incrIntervalItems;
     }
 
     public String getCascadeEvent() {
