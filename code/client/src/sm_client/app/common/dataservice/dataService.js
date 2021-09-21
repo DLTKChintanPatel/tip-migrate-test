@@ -1,4 +1,4 @@
-// LINT_TAG EDE5CB960CE546DE8A5F3B268329445F9A8D2684267E0E8FD445192D3BBE8530
+// LINT_TAG B9AFEC0C9C534B9FED3264C79A0DC3AF2F996C44932092B0170474C673E50789
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -711,7 +711,7 @@ class DataService {
 
         if (additionalFormAttributes &&  Object.keys(additionalFormAttributes).length) {
             for (let key in additionalFormAttributes) {
-                if (ignoredFields.indexOf(key) == -1) {
+                if (ignoredFields.indexOf(key) == -1 && additionalFormAttributes[key] != null) {
                     formData.append(key, additionalFormAttributes[key]);
                 }
             }
@@ -5162,6 +5162,14 @@ class DataService {
         return this.doPut('dataCapture/dataSegment/auditTrail', params);
     }
 
+    getRelatedSegmentList (params) {
+        return this.doPut('itemMaster/getRelatedSegmentList', params);
+    }
+
+    saveUpdateRelatedSegment (params) {
+        return this.doPut('itemMaster/saveUpdateRelatedSegment', params);
+    }
+
     getMinStepSn(params) {
         return this.doPut('sf/getMinStepSn', params);
     }
@@ -5497,6 +5505,26 @@ class DataService {
 
     saveUpdateFailureMode(params) {
         return this.doPut('cm/updateSaveFailureMode', params);
+    }
+
+    getEventList (params) {
+        return this.doPut('cm/getEventList', params);
+    }
+
+    getEventAudit (params) {
+        return this.doPut('cm/getEventAudit', params);
+    }
+
+    saveUpdateEvent (params) {
+        return this.doPut('cm/updateSaveEvent', params);
+    }
+
+    getEventPartNumberRelList (params) {
+        return this.doPut('cm/getEventPartNumberRelList', params);
+    }
+
+    saveUpdateEventPartNumberRel (params) {
+        return this.doPut('cm/saveUpdateEventPartNumberRel', params);
     }
 
     getCauseCodeList(params) {

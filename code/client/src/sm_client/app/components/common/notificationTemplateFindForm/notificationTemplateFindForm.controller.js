@@ -1,4 +1,4 @@
-// LINT_TAG AA6F511DF0F0E59DE3AA652F5E792A225913FC7AACF002B0AAA2041665764EE3
+// LINT_TAG AB40F0FBF75C4D75172F077C240E7257F71FBDFA0DE997742E4A4ECC826B8750
 'use strict';
 import {
     cloneDeep,
@@ -140,8 +140,12 @@ class NotificationTemplateFindFormController {
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_NOTIFICATION_DESCRIPTION'));
             response = false;
         } else if (this.isNullOrEmpty(this.currentSelectedTemplate.fromEmail)) {
-            this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_FROM_EMAIL'));
-            response = false;
+            if (this.moduleType == 'INTERFACE') {
+                this.currentSelectedTemplate.fromEmail = this.enums.DEFUALT_FROM_EMAIL;
+            } else {
+                this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_FROM_EMAIL'));
+                response = false;
+            }
         }
         return response;
     }
@@ -604,7 +608,9 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'AGENT_NAME', 'displayValue': 'Agent Name' },
                 { 'displayKey': 'AGENT_STATUS', 'displayValue': 'Agent Status' },
                 { 'displayKey': 'ERROR_CODE', 'displayValue': 'Error Code' },
-                { 'displayKey': 'RECORD_STATUS', 'displayValue': 'Record Status' }
+                { 'displayKey': 'RECORD_STATUS', 'displayValue': 'Record Status' },
+                { 'displayKey': 'ERROR_MSG', 'displayValue': 'Error Message' },
+                { 'displayKey': 'TRANS_TYPE', 'displayValue': 'Transaction Type' }
             ];
         }
 

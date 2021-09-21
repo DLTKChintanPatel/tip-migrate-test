@@ -111,7 +111,13 @@
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.routeCode" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code')" name="none" autocomplete="off"/>
                         </div>
-                    </div>             
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <div id="intervalControlledItem" dx-check-box='{value: undefined}' ng-disabled="vm.disableIntervalControlledItem" ng-model="vm.findForm.intervalControlledItem"></div>
+                                    <label>{{vm.vari[0].INTERVAL_CONTROLLED_ITEM}}</label>
+                        </div>
+                    </div>
                 </div>
                 <div id="findPartNumberQueryResult" class="tabcontent white-bk" ng-keyup="$event.keyCode == 13 && vm.clickPartNumberOkFunction()">
                     <div class="row margin-btn-rows">
