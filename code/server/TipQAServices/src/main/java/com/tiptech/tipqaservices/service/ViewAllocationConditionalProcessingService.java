@@ -1,4 +1,4 @@
-// LINT_TAG 52CD73BD1D6A7070C08E87FA233A0635AD936BE0688C4F46D040DE1D1F1EF664
+// LINT_TAG D606E15E5FB8FDD5FCE5638BECE262F15972219CF68DB8734FF3EF0A50E2ABE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -86,7 +86,7 @@ public class ViewAllocationConditionalProcessingService extends ConditionalForma
     }
 
     private void processEmailNotification(List<ViewAllocationDTO> allocationList, ConditionalFormat conditionalFormat) throws Exception{
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         for (ViewAllocationDTO record : allocationList) {
             List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
             

@@ -1,4 +1,4 @@
-// LINT_TAG 849BF37532D12855CD0F6B971251EEF127A4E1A9F3233E8E4FAE9CBA21620FF2
+// LINT_TAG CCCD503EAE453CD99F2EACE1510AE679D055EE78F0379DA57541AF2C336947B0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -240,15 +240,15 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
             }
 
             if (!hasOperation && !hasAllocation) {
-                visitedWorkOrdersPk = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), "G_WORK_ORDERS")
+                visitedWorkOrdersPk = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.G_WORK_ORDERS.getValue())
                         .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
             }
             if (hasOperation) {
-                visitedWorkOrderStepsPk = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), "G_WORK_ORDER_OPERATION_STEPS")
+                visitedWorkOrderStepsPk = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.G_WORK_ORDER_OPERATION_STEPS.getValue())
                         .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
             }
             if (hasAllocation) {
-                visitedMaterialAllocationsPk = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), "IM_MATERIAL_ALLOCATION")
+                visitedMaterialAllocationsPk = emailHistoryDAO.getEmailHistoryByFormatId(conditionalFormat.getConditionalFormatId(), EnumTypes.CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES.IM_MATERIAL_ALLOCATION.getValue())
                         .stream().map(ConditionalFormatEmailHistory::getRefTableNamePk).distinct().collect(Collectors.toList());
             }
 
@@ -301,7 +301,7 @@ public class ShopFloorConditionalProcessingService extends ConditionalFormatQuer
     }
 
     private void processEmailNotification(List<SFEWorkOrderDTO> workOrderList, List<SFEWorkOrderDTO> materialList, ConditionalFormat conditionalFormat, boolean hasOperation) throws Exception{
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
         for (SFEWorkOrderDTO record : workOrderList) {
 

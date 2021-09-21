@@ -1,10 +1,10 @@
-// LINT_TAG 3E627967927744962E79B5318DEBEB620030A3C8F3E7991998F4977514AD8F9
+// LINT_TAG 5711986F76D60ABABB2A405017EC35BDA371E9ABA15289D293B06A58B2088FF0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -12,19 +12,19 @@ import java.util.Date;
 public class SfeMaterialAllocationDTO {
     //IM_MATERIAL_ALLOCATION
     private String workOrder;
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date coolerExpirationDate;
     private Long remainingCoolerMinutes;
 
     //TCM_INVENTORY
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date shelfLifeExpirationDate;
 
     //TCM_TRANSACTION
-    @JsonSerialize(using= JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
 
     public SfeMaterialAllocationDTO() { }

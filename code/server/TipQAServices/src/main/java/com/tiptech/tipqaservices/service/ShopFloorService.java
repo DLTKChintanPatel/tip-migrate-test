@@ -1,4 +1,4 @@
-// LINT_TAG D21F032AF0B004A7C1996CD2CAC7AD73BD410E5353ADA68FEC58835B71CBE4D9
+// LINT_TAG 8CC11EA6D9256DECDE9022173782D2B633254EE5997DBB78970ADC35FD3ACDAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -844,7 +844,7 @@ public class ShopFloorService {
         Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
         List<Long> timeControlledElements = new ArrayList<>();
         List<Long> timeLapseElements = new ArrayList<>();
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         
         for(SFEWorkOrderDTO row : newResponse) {
             //If WO routing is at revision 1 then stepSn will be minimum

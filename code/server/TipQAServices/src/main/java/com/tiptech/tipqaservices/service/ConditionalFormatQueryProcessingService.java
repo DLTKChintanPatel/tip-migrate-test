@@ -1,4 +1,4 @@
-// LINT_TAG CE5A1DBE232A061634D1386963C2A486459ACF55ACB8F7DA8026C6400D493C57
+// LINT_TAG 9A900B3F1A3A0ED5AA625D3835D328D7F81AF78C19D4494DB49F02675A16A89C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -351,7 +351,7 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
     public boolean processMatchTcmDate(Date recordValue, String operation, int conditionValue) {
         boolean result = false;
         if (operation.equals("DAYREMAIN") && recordValue != null) {
-            Date currentDate = DateUtils.truncate(dateUtils.getCurrentDBDate(), Calendar.DAY_OF_MONTH);
+            Date currentDate = DateUtils.truncate(dateUtils.getCurrentUTCDate(), Calendar.DAY_OF_MONTH);
             currentDate = dateUtils.addDay(currentDate, conditionValue);
             if (currentDate.compareTo(DateUtils.truncate(recordValue, Calendar.DAY_OF_MONTH)) == 0){
                 result = true;

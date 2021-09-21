@@ -1,4 +1,4 @@
-// LINT_TAG 60D54DBDFF363180FDAFA7444D5A8238AE8F3B7972726502D29A8915C4AA1594
+// LINT_TAG ED2EC4A4839FBF97B2DE7B9294BDF94CB9DE7978E91693055F7D14A864E0C090
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -77,7 +77,7 @@ public class InventoryMasterConditionalProcessingService extends ConditionalForm
     }
     
     private void processEmailNotification(List<TCMInventoryRecordDTO> inventoryList, ConditionalFormat conditionalFormat) throws Exception{
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         for (TCMInventoryRecordDTO record : inventoryList) {
             List<ConditionalFormatEmailRecipient> recipients = conditionalFormatDAO.getEmailRecipientList(conditionalFormat.getOwnerId(), conditionalFormat.getFormatName(), conditionalFormat.getModuleType());
             

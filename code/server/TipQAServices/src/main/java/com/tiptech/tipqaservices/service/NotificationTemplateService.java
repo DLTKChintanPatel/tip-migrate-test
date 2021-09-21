@@ -1,4 +1,4 @@
-// LINT_TAG C427F1EA26D51CB6FFA87FE8D7FED0E1F61401DD4FE74C67520B0B50E40BFE12
+// LINT_TAG 60654FC0CF000242E7063BBADCB5C42C0E9EDE3889866CDA683678F2E4E6EE9D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4868,7 +4868,7 @@ public class NotificationTemplateService {
             notificationTemplate.setDescription(conditionalFormat.getFormatName());
         }
         
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         List<String> toEmails = new ArrayList<>();
         AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
         if (acIds != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
@@ -4922,7 +4922,7 @@ public class NotificationTemplateService {
             notificationTemplate.setDescription(conditionalFormat.getFormatName());
         }
 
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         List<String> toEmails = new ArrayList<>();
         AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
         if (acIds != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
@@ -4982,7 +4982,7 @@ public class NotificationTemplateService {
             notificationTemplate.setDescription(conditionalFormat.getFormatName());
         }
 
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         List<String> toEmails = new ArrayList<>();
         AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
         if (acIds != null && acIds.getEmail() != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
@@ -5049,7 +5049,7 @@ public class NotificationTemplateService {
             notificationTemplate.setDescription(conditionalFormat.getFormatName());
         }
 
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         List<String> toEmails = new ArrayList<>();
         AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
         if (acIds != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
