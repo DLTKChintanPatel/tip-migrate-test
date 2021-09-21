@@ -1,4 +1,4 @@
-// LINT_TAG 537804E9092B8F3B1D75A49BD1EE105A99EE600714089DDAFBE81FC4C9C9497F
+// LINT_TAG 15880B84C46FE398BB3897FE77A91F24AE3FD0995274101EF078BB30F96015DE
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
@@ -52,10 +52,10 @@ public class NcProcessReportMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, ncProcessReport.getNcRptType());
                 }
                 for (String reportType : newTypes) {
-                    exportTracker.logExportFailure(recordType, reportType, null);
+                    exportTracker.logNotFound(recordType, reportType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newTypes, ex);
                 throw ex;
             }
         }
@@ -71,25 +71,29 @@ public class NcProcessReportMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getNcProcessReportList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, NcProcessReport> existingReportMap = getExistingNCProcessReportMap(resultantMigrationDTO.getNcProcessReportList(), businessUnitList);
+            try {
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, NcProcessReport> existingReportMap = getExistingNCProcessReportMap(resultantMigrationDTO.getNcProcessReportList(), businessUnitList);
 
-            for (NcProcessReport ncProcessReport : resultantMigrationDTO.getNcProcessReportList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(ncProcessReport.getNcRptType()) != null, importTracker);
-                RecordAndStatus<NcProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getNcProcessReportMap(), ncProcessReport.getNcRptType(), ncProcessReport);
-                if (!isNull(operationType)) {
-                    try {
-                        importNcProcesReport(ncProcessReport, operationType, existingReportMap);
-                        importTracker.logSaveSuccessful(recordType, ncProcessReport.getNcRptType(), operationType);
+                for (NcProcessReport ncProcessReport : resultantMigrationDTO.getNcProcessReportList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingReportMap.get(ncProcessReport.getNcRptType()) != null, importTracker);
+                    RecordAndStatus<NcProcessReport> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getNcProcessReportMap(), ncProcessReport.getNcRptType(), ncProcessReport);
+                    if (!isNull(operationType)) {
+                        try {
+                            importNcProcesReport(ncProcessReport, operationType, existingReportMap);
+                            importTracker.logSaveSuccessful(recordType, ncProcessReport.getNcRptType(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, ncProcessReport.getNcRptType(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, ncProcessReport.getNcRptType());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, ncProcessReport.getNcRptType(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, ncProcessReport.getNcRptType());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

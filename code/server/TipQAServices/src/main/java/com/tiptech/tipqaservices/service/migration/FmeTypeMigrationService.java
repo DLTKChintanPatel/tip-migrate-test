@@ -1,4 +1,4 @@
-// LINT_TAG 4375DD0BA6254A20DA7A51DBEF9B8AC14DB132262122D21CDAE3D7B3FC58D91
+// LINT_TAG 714821BC8520CD7407C866D19DCC64E7393A803FC3D006BEAA8E6C39EA8D3E94
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
@@ -37,6 +37,9 @@ import static java.util.Objects.isNull;
 @Service(value = "FmeTypeMigrationService")
 public class FmeTypeMigrationService extends BaseMigrationService {
     final String recordType = "FME Type";
+    final String approvalGroupRelation = "FME Type to ApprovalGroup Relation";
+    final String reportTypeRelation = "FME Type to ReportType Relation";
+    final String caTypeRelation = "FME Type to CaType Relation";
     final String ImportExportKeyForList = "fmeTypeList";
     final List<String> screensForUILayout = Arrays.asList(
             "fmeIdentification",
@@ -120,17 +123,17 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                 }
                 notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templateNames, "FME", businessUnitList);
                 for (String type : newFmeTypes) {
-                    exportTracker.logExportFailure(recordType, type, null);
+                    exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newFmeTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newFmeTypes, ex);
                 throw ex;
             }
         }
     }
 
     private Map<String, List<FmeApprovals>> getApprovalGroupRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                               List<String> fmeTypes, List<String> businessUnitList) {
+                                                                   List<String> fmeTypes, List<String> businessUnitList) {
         List<FmeApprovals> fmeApprovals = fmeTypeDAO.getFmeRelDataList(businessUnitList, fmeTypes, "fmeType", FmeApprovals.class);
         Set<String> approvalGroups = fmeApprovals.stream().map(FmeApprovals::getGroupId).collect(Collectors.toSet());
         approvalGroupMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(approvalGroups), businessUnitList);
@@ -138,7 +141,7 @@ public class FmeTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<FmeTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                   List<String> fmeTypes, List<String> businessUnitList) throws SQLException {
+                                                                List<String> fmeTypes, List<String> businessUnitList) throws SQLException {
         List<FmeTypeCaTypeRel> caTypeRels = fmeTypeDAO.getFmeRelDataList(businessUnitList, fmeTypes, "fmeType", FmeTypeCaTypeRel.class);
         caTypeMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -150,7 +153,7 @@ public class FmeTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<FmeTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                List<String> fmeTypes, List<String> businessUnitList) {
+                                                                     List<String> fmeTypes, List<String> businessUnitList) {
         List<FmeTypeRptTypeRel> reportTypeRels = fmeTypeDAO.getFmeRelDataList(businessUnitList, fmeTypes, "fmeType", FmeTypeRptTypeRel.class);
         fmeProcessReportMigrationService.exportBatch(
                 resultantMigrationDTO,
@@ -171,20 +174,20 @@ public class FmeTypeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getFmeTypeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<FmeTypeMigrationDTO> typeList = resultantMigrationDTO.getFmeTypeList();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            List<String> types = typeList.stream().map(FmeTypeMigrationDTO::getFmeType).map(FmeType::getType).collect(Collectors.toList());
-            Map<String, RecordIdentityInfo> pkMap = fmeTypeDAO.getFmeTypeIdentityInfo(types, businessUnitList);
-            Map<String, RecordIdentityInfo> typeRevMap = fmeTypeDAO.getFmeTypeHistIdentityInfo(types, businessUnitList);
-            importChildEntityRecords(importTracker, resultantMigrationDTO);
-
             try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<FmeTypeMigrationDTO> typeList = resultantMigrationDTO.getFmeTypeList();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                List<String> types = typeList.stream().map(FmeTypeMigrationDTO::getFmeType).map(FmeType::getType).collect(Collectors.toList());
+                Map<String, RecordIdentityInfo> pkMap = fmeTypeDAO.getFmeTypeIdentityInfo(types, businessUnitList);
+                Map<String, RecordIdentityInfo> typeRevMap = fmeTypeDAO.getFmeTypeHistIdentityInfo(types, businessUnitList);
+                importChildEntityRecords(importTracker, resultantMigrationDTO);
+
                 for (FmeTypeMigrationDTO fmeTypeMigrationDTO : typeList) {
                     importSingleType(importTracker, resultantMigrationDTO, fmeTypeMigrationDTO, currentDate, pkMap, typeRevMap);
                 }
             } catch (Exception ex) {
-                importTracker.getMigrationLoggerService().error("Error occurred while processing FME types", ex);
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -196,13 +199,13 @@ public class FmeTypeMigrationService extends BaseMigrationService {
             approvalGroupMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
             notificationTemplateMigrationService.importAllNotificationTemplates(migrationDTO, importTracker, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 
     private void importSingleType(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO, FmeTypeMigrationDTO fmeTypeMigrationDTO,
                                   Date currentDate, Map<String, RecordIdentityInfo> pkMap, Map<String, RecordIdentityInfo> typeRevMap) {
-
+        importTracker.logProcessing(recordType, fmeTypeMigrationDTO.getFmeType().getType());
         RecordAndStatus<FmeTypeMigrationDTO> recordAndStatus = getRecordAndStatus(
                 importTracker.getRecordMapForImport().getFmeTypeMap(),
                 getKey(fmeTypeMigrationDTO),
@@ -218,6 +221,7 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                 importApprovalGroupRels(importTracker, fmeTypeMigrationDTO);
                 importReportTypeRels(importTracker, fmeTypeMigrationDTO);
                 importCaTypeRels(importTracker, fmeTypeMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, fmeTypeMigrationDTO.getFmeType().getType());
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         fmeTypeMigrationDTO.getFmeType().getType(),
@@ -234,9 +238,8 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                 importTracker.logSaveSuccessful(recordType, getKey(fmeTypeMigrationDTO), operationType);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
             } catch (Exception ex) {
-                importTracker.logException(recordType, getKey(fmeTypeMigrationDTO), ex);
+                importTracker.logException(recordType, getKey(fmeTypeMigrationDTO), operationType, ex);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                ex.printStackTrace();
             }
         } else {
             importTracker.logDuplicate(recordType, getKey(fmeTypeMigrationDTO));
@@ -275,46 +278,76 @@ public class FmeTypeMigrationService extends BaseMigrationService {
                 NotificationTemplateMigrationService.getKey(template, "NC"), template);
     }
 
+    public <T> void deleteFmeTypeRelations(List<String> businessUnitList, String fmeType, String typeField, Class<T> className, String label, ImportTracker tracker) {
+        try {
+            fmeTypeDAO.deleteFmeTypeRelations(businessUnitList, fmeType, typeField, className);
+            tracker.logSaveSuccessful(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, true);
+        } catch (Exception ex) {
+            tracker.logException(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, ex);
+        }
+    }
+
     private void importApprovalGroupRels(ImportTracker importTracker, FmeTypeMigrationDTO fmeTypeMigrationDTO) {
         FmeType fmeType = fmeTypeMigrationDTO.getFmeType();
-        fmeTypeDAO.deleteFmeTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), fmeType.getType(), "fmeType", FmeApprovals.class);
+        deleteFmeTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), fmeType.getType(), "fmeType", FmeApprovals.class, approvalGroupRelation, importTracker);
         for (FmeApprovals rel : fmeTypeMigrationDTO.getFmeApprovalsList()) {
-            RecordAndStatus<GApprGroups> recordAndStatus = importTracker.getRecordMapForImport().getApprovalGroupsMap().get(rel.getGroupId());
-            if (isRecordStatusPassed(recordAndStatus)) {
-                rel.setFmeApprovalsPk(0);
-                rel.setDateModified(fmeType.getDateModified());
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(fmeType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                fmeTypeDAO.saveOrUpdate(rel);
+            try {
+                RecordAndStatus<GApprGroups> recordAndStatus = importTracker.getRecordMapForImport().getApprovalGroupsMap().get(rel.getGroupId());
+                if (isRecordStatusPassed(recordAndStatus)) {
+                    rel.setFmeApprovalsPk(0);
+                    rel.setDateModified(fmeType.getDateModified());
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(fmeType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    fmeTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(approvalGroupRelation, rel.getGroupId(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(approvalGroupRelation, rel.getGroupId(), "Approval Group");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(approvalGroupRelation, rel.getGroupId(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importReportTypeRels(ImportTracker importTracker, FmeTypeMigrationDTO fmeTypeMigrationDTO) {
         FmeType fmeType = fmeTypeMigrationDTO.getFmeType();
-        fmeTypeDAO.deleteFmeTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), fmeType.getType(), "fmeType", FmeTypeRptTypeRel.class);
+        deleteFmeTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), fmeType.getType(), "fmeType", FmeTypeRptTypeRel.class, reportTypeRelation, importTracker);
         for (FmeTypeRptTypeRel rel : fmeTypeMigrationDTO.getFmeTypeRptTypeRelList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getFmeProcessReportMap(), rel.getFmeRptType())) {
-                rel.setFmeTypeRptTypeRelPk(0);
-                rel.setDateModified(fmeType.getDateModified());
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(fmeType.getBusinessUnit());
-                fmeTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getFmeProcessReportMap(), rel.getFmeRptType())) {
+                    rel.setFmeTypeRptTypeRelPk(0);
+                    rel.setDateModified(fmeType.getDateModified());
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(fmeType.getBusinessUnit());
+                    fmeTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(reportTypeRelation, rel.getFmeRptType(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(reportTypeRelation, rel.getFmeRptType(), "FME Report Type");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(reportTypeRelation, rel.getFmeRptType(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importCaTypeRels(ImportTracker importTracker, FmeTypeMigrationDTO fmeTypeMigrationDTO) {
         FmeType fmeType = fmeTypeMigrationDTO.getFmeType();
-        fmeTypeDAO.deleteFmeTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), fmeType.getType(), "fmeType", FmeTypeCaTypeRel.class);
+        deleteFmeTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), fmeType.getType(), "fmeType", FmeTypeCaTypeRel.class, caTypeRelation, importTracker);
         for (FmeTypeCaTypeRel rel : fmeTypeMigrationDTO.getFmeTypeCaTypeRelList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTypeMap(), rel.getCaType())) {
-                rel.setFmeTypeCaTypeRelPk(0);
-                rel.setDateModified(fmeType.getDateModified());
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(fmeType.getBusinessUnit());
-                fmeTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTypeMap(), rel.getCaType())) {
+                    rel.setFmeTypeCaTypeRelPk(0);
+                    rel.setDateModified(fmeType.getDateModified());
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(fmeType.getBusinessUnit());
+                    fmeTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(caTypeRelation, rel.getCaType(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(caTypeRelation, rel.getCaType(), "CA Type");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(caTypeRelation, rel.getCaType(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }

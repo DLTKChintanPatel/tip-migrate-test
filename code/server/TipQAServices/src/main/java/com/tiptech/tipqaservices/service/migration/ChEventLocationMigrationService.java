@@ -1,4 +1,4 @@
-// LINT_TAG 7538218CB992209E498794EB759510E2A4C31DFE084D03FECA3C67F293E952AE
+// LINT_TAG 916968D868D1298006FA76F613D136259957B499A39888CA728F4A20E036A464
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -40,7 +40,7 @@ public class ChEventLocationMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> eventLocations, List<String> businessUnitList) {
-        Set<String> newEventLocations = eventLocations.stream().filter(loc -> !exportTracker.getChEventLocationSet().contains(loc)  && !StringHelper.isNullorEmpty(loc)).collect(Collectors.toSet());
+        Set<String> newEventLocations = eventLocations.stream().filter(loc -> !exportTracker.getChEventLocationSet().contains(loc) && !StringHelper.isNullorEmpty(loc)).collect(Collectors.toSet());
         if (!newEventLocations.isEmpty()) {
             try {
                 List<ChEventLocation> eventLocationList = complaintHandlingDAO.getChTypeRelData(
@@ -55,10 +55,10 @@ public class ChEventLocationMigrationService extends BaseMigrationService {
                     newEventLocations.remove(eventLocation.getEventLocation());
                 }
                 for (String eventLocation : newEventLocations) {
-                    exportTracker.logExportFailure(recordType, eventLocation, null);
+                    exportTracker.logNotFound(recordType, eventLocation);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newEventLocations), ex);
+                exportTracker.logExportFailureInBatch(recordType, newEventLocations, ex);
                 throw ex;
             }
         }
@@ -67,35 +67,39 @@ public class ChEventLocationMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChEventLocationList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, ChEventLocation> existingChEventLocation = getExistingEventLocationMap(resultantMigrationDTO.getChEventLocationList(), businessUnitList);
-            for (ChEventLocation eventLocation : resultantMigrationDTO.getChEventLocationList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChEventLocation.get(eventLocation.getEventLocation()) != null, importTracker);
-                RecordAndStatus<ChEventLocation> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChEventLocationMap(), eventLocation.getEventLocation(), eventLocation);
-                if (!isNull(operationType)) {
-                    try {
-                        eventLocation.setDateRevised(currentDate);
-                        eventLocation.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            ChEventLocation previousRecord = existingChEventLocation.get(eventLocation.getEventLocation());
-                            eventLocation.setChEventLocationPk(previousRecord.getChEventLocationPk());
-                            eventLocation.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            eventLocation.setChEventLocationPk(0);
-                            eventLocation.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, ChEventLocation> existingChEventLocation = getExistingEventLocationMap(resultantMigrationDTO.getChEventLocationList(), businessUnitList);
+                for (ChEventLocation eventLocation : resultantMigrationDTO.getChEventLocationList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChEventLocation.get(eventLocation.getEventLocation()) != null, importTracker);
+                    RecordAndStatus<ChEventLocation> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChEventLocationMap(), eventLocation.getEventLocation(), eventLocation);
+                    if (!isNull(operationType)) {
+                        try {
+                            eventLocation.setDateRevised(currentDate);
+                            eventLocation.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                ChEventLocation previousRecord = existingChEventLocation.get(eventLocation.getEventLocation());
+                                eventLocation.setChEventLocationPk(previousRecord.getChEventLocationPk());
+                                eventLocation.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                eventLocation.setChEventLocationPk(0);
+                                eventLocation.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            complaintHandlingDAO.saveOrUpdate(eventLocation);
+                            importTracker.logSaveSuccessful(recordType, eventLocation.getEventLocation(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, eventLocation.getEventLocation(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        complaintHandlingDAO.saveOrUpdate(eventLocation);
-                        importTracker.logSaveSuccessful(recordType, eventLocation.getEventLocation(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, eventLocation.getEventLocation());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, eventLocation.getEventLocation(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, eventLocation.getEventLocation());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

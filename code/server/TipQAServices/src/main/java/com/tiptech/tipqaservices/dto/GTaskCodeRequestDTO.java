@@ -1,4 +1,4 @@
-// LINT_TAG 636B61696986079652ED178DC535859AC56BD62CD906377F7112348FA9B2EB98
+// LINT_TAG C1FE6C412DA1166A1E77A1438678DB504B9E9ED326EE61E875EFFCCA532D0006
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,8 @@ public class GTaskCodeRequestDTO extends RequestDTO {
      private String appliesToAPQ;
      private String header;
      private String riskAssesmentRequired;
-    private String alwScheduleStatImpactApq;
+     private String alwScheduleStatImpactApq;
+     private String appliesToCm;
 
     public String getAppliesToAPQ() {
         return appliesToAPQ;
@@ -149,6 +150,14 @@ public class GTaskCodeRequestDTO extends RequestDTO {
 
     public void setAlwScheduleStatImpactApq(String alwScheduleStatImpactApq) {
         this.alwScheduleStatImpactApq = alwScheduleStatImpactApq;
+    }
+
+    public String getAppliesToCm() {
+        return appliesToCm;
+    }
+
+    public void setAppliesToCm(String appliesToCm) {
+        this.appliesToCm = appliesToCm;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG FB5BF3A618B57B4481067AB9736BAAF283FEED621AC9B321A8A83DB3E6EA8E46
+// LINT_TAG D00899900B487CC2465411E3AD4EEF5D8D65DECCE6DC6BFB1C816FD057ABA8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ApqPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.FmePwadmin;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
@@ -336,7 +337,7 @@ public class SecurityDAO extends BaseDAO {
         if (modules == null || modules.isEmpty()) {
             modules = new ArrayList<>(Arrays.asList("GT", "CH", "DM", "SR", "PS", "AM", "IP", "CA",
                     "NC", "RI", "SFE", "SN", "MD",
-                    "AC", "SPC", "TM","TCM", "APQ","RSK", "FME"));
+                    "AC", "SPC", "TM","TCM", "APQ","RSK", "FME", "CM"));
         }
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
@@ -1505,6 +1506,7 @@ public class SecurityDAO extends BaseDAO {
         modulePropertyMap.put("apqAccess", "APQ");
         modulePropertyMap.put("fmeAccess", "FME");
         modulePropertyMap.put("rskAccess", "RSK");
+        modulePropertyMap.put("cmAccess", "CM");
 
         return modulePropertyMap;
     }
@@ -1605,6 +1607,13 @@ public class SecurityDAO extends BaseDAO {
         return querySingle(ApqPwadmin.class, conditions);
     }
 
+    public CmPwadmin getChangeManagementModuleData(String securityGroup, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(CmPwadmin.class, conditions);
+    }
+
     public FmePwadmin getFailureModeEffectsModuleData(String securityGroup, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
@@ -1633,5 +1642,14 @@ public class SecurityDAO extends BaseDAO {
             sb.append(") MA ON MNU.MENU_ID = MA.MENU_ID ");
 
             return sb;
+    }
+
+    public List getUserCMypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        //TODO: G_SEC_TO_CM_TYPE table is yet to be created under TWJ-5820
+        List<String> userCMTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_CREATE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userCMTypesCreateList);
+        userCMTypesCreateList.addAll(temp);
+        return userCMTypesCreateList;
     }
 }

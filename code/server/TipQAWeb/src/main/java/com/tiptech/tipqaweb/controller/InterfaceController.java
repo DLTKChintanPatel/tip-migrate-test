@@ -1,4 +1,4 @@
-// LINT_TAG E3755FF879383A63C9AD0677CF6F503588DF248538536F0E28374C34CEFB72FE
+// LINT_TAG 55363DC33349053BADE3EBBAC9242A2EF1769C317BD619F511B69CB5EE66325
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentsInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
@@ -31,6 +32,9 @@ import com.tiptech.tipqadatamodel.dto.SAPAgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryConnectionTestReqDTO;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapReqDTO;
+import com.tiptech.tipqaservices.dto.ActiveDirectoryStgTableMapRespDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AgentLogUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
@@ -231,6 +235,19 @@ public class InterfaceController {
 
     @RequestMapping(value = "/interface/testRestConnection", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO testRestConnection(@RequestBody RestConnectionRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            response = interfaceService.testRestConnection(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.toString());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/testDeltekRestConnection", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO testDeltekRestConnection(@RequestBody DeltekRestConnectionRequestDTO request) {
         BaseDTO response = null;
         try {
             response = interfaceService.testRestConnection(request);
@@ -682,6 +699,54 @@ public class InterfaceController {
             logger.error(e.getMessage(),e);
             response = new RefreshSendAndCompleteResponseAndBUDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getStgTableMappingWithActiveDir", method = RequestMethod.PUT)
+    public @ResponseBody
+    ActiveDirectoryStgTableMapRespDTO getStgTableColumnsListForMapping(@RequestBody ActiveDirectoryStgTableMapReqDTO request) {
+        ActiveDirectoryStgTableMapRespDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getActiveDirMappingObjectForAgent(request);
+            }
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new ActiveDirectoryStgTableMapRespDTO();
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/testActiveDirectoryConnection", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO testActiveDirectoryConnection(@RequestBody ActiveDirectoryConnectionTestReqDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null) {
+                response = interfaceService.connectToActiveDirectory(request.getActiveDirectoryConfigurationObj(), null);
+            }
+        } catch (Throwable ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new BaseDTO();
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getActiveDirectoryAttributesList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ActiveDirectoryStgTableMapRespDTO getActiveDirectoryAttributesList(@RequestBody ActiveDirectoryConnectionTestReqDTO request) {
+        ActiveDirectoryStgTableMapRespDTO response = null;
+        try {
+            if (request != null) {
+                response = interfaceService.getActiveDirectoryAttributesList(request.getActiveDirectoryConfigurationObj());
+            }
+        } catch (Throwable ex) {
+            logger.error(ex.getMessage(), ex);
+            response = new ActiveDirectoryStgTableMapRespDTO();
+            response.setMessage(ex.getMessage());
         }
         return response;
     }

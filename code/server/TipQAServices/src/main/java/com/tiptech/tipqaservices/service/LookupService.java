@@ -1,4 +1,4 @@
-// LINT_TAG 4C1A8A95ADA974D8B7D4CF43AC9ABAADD3F1726ABFAC57C09784F10A506C1010
+// LINT_TAG B9F5D4EA9CE6EF0E7F4B6322C9EFEB925D275434A4BF36D8CF31F84FFAFABEC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -116,6 +117,9 @@ import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
@@ -450,6 +454,9 @@ public class LookupService {
     @Autowired
     private WorkOrderService workOrderService;
 
+    @Autowired
+    private ChangeManagementDAO changeManagementDAO;
+
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
@@ -511,10 +518,17 @@ public class LookupService {
                     item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
                     item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
                     item.setManufacturingPlanRequired(itemExt.getManufacturingPlanRequired());
+                    item.setIntervalControlledItem(itemExt.getIntervalControlledItem());
+                    item.setAvailableForMtbfReporting(itemExt.getAvailableForMtbfReporting());
                     break;
                 }
             }
             filteredItemMaster.add(item);
+        }
+        if(!isNullorEmpty(request.getIntervalControlledItem())) {
+            filteredItemMaster = filteredItemMaster.stream()
+                    .filter(item -> !isNullorEmpty(item.getIntervalControlledItem()) && request.getIntervalControlledItem().equals(item.getIntervalControlledItem()))
+                    .collect(Collectors.toList());
         }
         logger.debug("findPartNumberList count=" + filteredItemMaster.size());
 
@@ -1163,6 +1177,16 @@ public class LookupService {
         return response;
     }
 
+    public FindFormChangeManagementListResponseDTO getChangeManagementFindFormList(FindFormChangeManagementRequestDTO req) {
+        FindFormChangeManagementListResponseDTO response = new FindFormChangeManagementListResponseDTO();
+        if(isNullorEmpty(req.getBusinessUnit())) {
+            req.setBusinessUnit(userInfo.getBusinessUnit());
+        }
+        List<FindFormChangeManagementResponseDTO> changeManagementList = changeManagementDAO.getChangeManagementList(req);
+        response.setChangeManagementList(changeManagementList);
+        return response;
+    }
+
     public FindFormCountryCodeListResponseDTO getCountryCodeList(FindFormCountryCodeListRequestDTO req) {
         FindFormCountryCodeListResponseDTO response = new FindFormCountryCodeListResponseDTO();
         List<GCountryCode> countryCodeList = countryCodeDAO.getCountryCodeList(req.getCountryCode(), req.getCountryName());
@@ -1255,7 +1279,7 @@ public class LookupService {
         response.setComplaintList(complaintHandlingDAO.getComplaintsForFindForm(chTypeList, request.getChnumber(), request.getChSummary(),
                 request.getCustomerNumber(), request.getChDateCreatFrom(), request.getChDateCreatTo(), request.getDateModifiedFrom(),
                 request.getDateModifiedTo(), request.getPartNumber(), request.getProductGroup(), request.getProject(),
-                request.getProgramCode(), request.getBusinessUnit()));
+                request.getProgramCode(), request.getBusinessUnit(), request.getChType()));
         return response;
     }
 

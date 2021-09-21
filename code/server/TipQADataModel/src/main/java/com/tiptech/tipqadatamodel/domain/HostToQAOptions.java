@@ -1,4 +1,4 @@
-// LINT_TAG 4B22594AA7B9B0E6E9F7B66F18113526AACF62EB16B8463552D387BAA50FC35D
+// LINT_TAG 39732EBA7EF98664FE5B10AAF120CFD1CAD598D9D21C3BB645E86ABAE2786DA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,5 +57,16 @@ public class HostToQAOptions {
     
     @JsonProperty("EmailTemplateWoRoute")
     public String emailTemplateWoRoute;
-    
+
+    @JsonProperty("IntWithActiveDirectory")
+    public String intWithActiveDirectory;
+
+    @JsonProperty("ActiveDirectoryConfigurationObj")
+    public ActiveDirectoryConfigurationObj activeDirectoryConfigurationObj;
+
+    @JsonProperty("ActiveDirDatabaseFieldMapForPersonnel")
+    public List<ActiveDirectoryAndDatabaseFieldMap> activeDirDatabaseFieldMapForPersonnel;
+
+    @JsonProperty("SubInventories")
+    public String subInventories;
 }

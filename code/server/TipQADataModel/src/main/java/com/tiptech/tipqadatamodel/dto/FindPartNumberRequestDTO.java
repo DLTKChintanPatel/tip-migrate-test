@@ -1,4 +1,4 @@
-// LINT_TAG 9A4810FE4F01B08B222F3D13436D421095199AE540E564230799EB1116EC93AA
+// LINT_TAG 9870573CFFA3B317E9FD36D1E23CAE83556CA96EF73E4AEA6FE1C5C0696A8031
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,26 @@ public class FindPartNumberRequestDTO {
     private String itemType;
     private String partFamily;
     private String serialNumberUniqueness;
+    private String traceBySerialNumber;
+    private String intervalControlledItem;
+
     public FindPartNumberRequestDTO() {}
+
+    public String getTraceBySerialNumber() {
+        return traceBySerialNumber;
+    }
+
+    public void setTraceBySerialNumber(String traceBySerialNumber) {
+        this.traceBySerialNumber = traceBySerialNumber;
+    }
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
+    }
 
     public String getBusinessUnit() {
         return businessUnit;

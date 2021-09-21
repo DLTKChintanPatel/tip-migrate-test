@@ -1,4 +1,4 @@
-// LINT_TAG 4FE619370A4438117DAF518DF1CC4A3EC171345A1C2270790CA5DB1B96997F5C
+// LINT_TAG 8A31A7C4C81C6EF774434C140C84CA94C11169F5DF9DA4FBAB32E1B0E49ECAB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -384,9 +384,8 @@ public class GtReportService {
     }
     
     public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);
+        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, simpleBuList);
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         gtsnRecord.setCompleteDate(dateUtils.convertToBuTimeZone(gtsnRecord.getCompleteDate(), buTimeZoneId));
         Map parameters = new HashMap();
@@ -416,13 +415,15 @@ public class GtReportService {
         parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
         parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
 
-        MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
-        certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
-        certReportMemoReq.setModuleType("GT");
-        certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
-        String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
-        certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
-        parameters.put("certReportMemoText", certReportMemoText);
+        if(gtsnRecord.getCertReportMtsn() != null) {
+            MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
+            certReportMemoReq.setMtsn(gtsnRecord.getCertReportMtsn());
+            certReportMemoReq.setModuleType("GT");
+            certReportMemoReq.setBusinessUnit(req.getBusinessUnit());
+            String certReportMemoText = memoService.getMemoText(certReportMemoReq, req.getBusinessUnit()).getText();
+            certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
+            parameters.put("certReportMemoText", certReportMemoText);
+        }
 
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
@@ -431,7 +432,7 @@ public class GtReportService {
             parameters.put("companyLogo", image);
         }
         if(!isNull(gtsnRecord)){
-            List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnitList, req.getGtsn());
+            List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(simpleBuList, req.getGtsn());
             for(gtToolCriteriaDTO crit : resultList){
                 //get Common or Specific Criteria
                 if(("C").equals(crit.getCritType()) || ("I").equals(crit.getCritType())){
@@ -611,20 +612,20 @@ public class GtReportService {
     public ReportResponseDTO downloadTransactionOutPdf(GtTransactionOutCvsDTO request) throws Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtTransactionOut" + File.separator + "gtTransactionOut.jasper";
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator
+                + "gtTransactionOut" + File.separator + ("v7".equals(request.getLabelType()) ?  "gtTransactionOut.jasper" : "gtTransactionOut_V9.jasper");
         List<ReportRequestToWriteDTO> fileListToZip = new ArrayList<>();
         for(int i=0;i<request.getCvsList().size();i++) {
             GtTransactionOutCvsDTO singleRequest = new GtTransactionOutCvsDTO();
             copyProperties(request, singleRequest);
             singleRequest.setCvsList(request.getCvsList().subList(i, i+1));
-            String fileName = request.getCvsList().get(i).getToolNum() + "_transactionOut.pdf";
+            String fileName = request.getCvsList().get(i).getToolNum() + ".pdf";
             ReportRequestToWriteDTO fileResponse = new ReportRequestToWriteDTO();
             fileResponse.setReportResponse(this.fillTransactionOutPdf(compiledReportFilePath, singleRequest, fileName));
             fileListToZip.add(fileResponse);
         }
         if(fileListToZip.size() == 1) {
             response = fileListToZip.get(0).getReportResponse();
-            response.setFilename("transactionOut.pdf");
         } else if (fileListToZip.size() > 1){
             response = reportService.generateZipReport(fileListToZip, "TransactionOutReport", userInfo.getBusinessUnit(), false);
         }
@@ -636,19 +637,21 @@ public class GtReportService {
         for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
             Map parameters = new HashMap();
             parameters.put("toolNum", csv.getToolNum());
-            parameters.put("locationCode", csv.getLocationCode());
+            if ("v7".equals(request.getLabelType())) {
+                parameters.put("locationCode", csv.getLocationCode());
+            } else {
+                parameters.put("partNumber", csv.getPartNumber());
+            }
             parameters.put("calDueDate", csv.getCalDueDate());
 
-            JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(new ArrayList<>());
-
             long start = System.currentTimeMillis();
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
             System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
             printList.add(jasperPrint);
         }
         ReportResponseDTO response = new ReportResponseDTO();
         if(isNullorEmpty(fileName)) {
-            fileName = "transactionOut.pdf";
+            fileName = request.getToolNum() + ".pdf";
         }
         reportService.exportToPdf(printList, response, fileName);
         

@@ -535,6 +535,7 @@ public class BusinessUnitDAO extends BaseDAO {
                 acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
                 acIdsBum.setRskAccess(acIdsBumExt.getRskAccess());
                 acIdsBum.setFmeAccess(acIdsBumExt.getFmeAccess());
+                acIdsBum.setCmAccess(acIdsBumExt.getCmAccess());
             }
         }
         this.setDefaultAcIdBum(acIdsBum, loginid, businessUnit, modifiedBy);
@@ -571,6 +572,7 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setApqAccess("T");
         acIdsBum.setRskAccess("T");
         acIdsBum.setFmeAccess("T");
+        acIdsBum.setCmAccess("T");
     }
      
     @Transactional

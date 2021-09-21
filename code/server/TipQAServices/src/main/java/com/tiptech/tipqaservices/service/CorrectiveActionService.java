@@ -1,4 +1,4 @@
-// LINT_TAG FA55F1868705A4EDA7187473FE99E18E83F17FD06396D1216B7EDBC65595EFD0
+// LINT_TAG 7719A3686675C1BA52D03A0C7D9C7DB8FE16A1255FDF5F0C66216975A2C2904C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -90,6 +91,8 @@ import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -416,6 +419,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     @Autowired
     private FailureModeEffectsDAO failureModeEffectsDAO;
+
+    @Autowired
+    private RiskManagementDAO riskManagementDAO;
     
     @Autowired
     private AccessControlDAO accessControlDao;
@@ -1409,17 +1415,14 @@ public class CorrectiveActionService extends BaseDAO {
                                     ncsn = 0;
                                 }
                                 if(ncsn > 0) {
-                                    CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
-                                    linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
-                                    linkedDocument.setModLinkSn(ncsn);
-                                    linkedDocument.setModLinkFrom("NC");
-                                    linkedDocument.setModLinkNum(request.getModLinkNum());
-                                    linkedDocument.setCasn(caRecord.getCasn());
-                                    linkedDocument.setIsmaster("T");
-                                    correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
-                                    createdCaLinkedDocumentFromNC = linkedDocument;
+                                    createdCaLinkedDocumentFromNC = prepareAndSaveCaLinkedDocuments(caRecord,
+                                            "NC", ncsn, request.getModLinkNum());
                                 }
                             }
+                        }
+                        if ("CH".equals(caRecord.getModLinkFrom()) && !isNull(caRecord.getModLinkSn()) && caRecord.getModLinkSn() > 0L) {
+                            createdCaLinkedDocumentFromNC = prepareAndSaveCaLinkedDocuments(caRecord,
+                                    caRecord.getModLinkFrom(), caRecord.getModLinkSn(), request.getModLinkNum());
                         }
                     }
                 } else {
@@ -2320,6 +2323,14 @@ public class CorrectiveActionService extends BaseDAO {
                         }
                     }
                     response.setCalineCls(calineCls);
+                }
+                if ("T".equals(caTypeObj.getEffectiveness()) && "T".equals(caTypeObj.getUseDateEffectivenessDue())) {
+                    Date currentDate = dateUtils.getCurrentUTCDate();
+                    int dfltEffectivenessDays = caTypeObj.getDfltEffectivenessDays() != null ? caTypeObj.getDfltEffectivenessDays().intValue(): 0;
+                    currentDate.setDate(currentDate.getDate() + dfltEffectivenessDays);
+                    correctObj.setDateEffectivenessDue(currentDate);
+                    correctObj.setNextEscDate(currentDate);
+                    correctObj.setLastEscLoginid(null);
                 }
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
@@ -3650,7 +3661,15 @@ public class CorrectiveActionService extends BaseDAO {
                     if (!isNullorEmpty(result.getCanumber()) && result.getCanumber().equals(ca.getCanumber())) {
                         result.setCanumber(null);
                         failureModeEffectsDAO.updateOrSaveObject(result);
-            }
+                    }
+                }
+            } else if("RSK".equals(ca.getModLinkFrom())) {
+                List<RskTaskPlan> results = riskManagementDAO.getRskTaskPlansFromDb(req.getBusinessUnit(), ca.getModLinkSn());
+                for(RskTaskPlan result : results) {
+                    if (!isNullorEmpty(result.getCaNumber()) && result.getCaNumber().equals(ca.getCanumber())) {
+                        result.setCaNumber(null);
+                        riskManagementDAO.updateOrSaveObject(result);
+                    }
                 }
             }
 
@@ -3854,6 +3873,13 @@ public class CorrectiveActionService extends BaseDAO {
         } else if ("FME".equals(request.getLinkedDocument().getModLinkFrom())) {
             FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
             if (isNull(fmeRecord)) {
+                response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        } else if ("RSK".equals(request.getLinkedDocument().getModLinkFrom())) {
+            RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(request.getLinkedDocument().getModLinkSn(), request.getLinkedDocument().getBusinessUnit());
+            if (isNull(rskRecord)) {
                 response.setMessage(PropertyUtil.getString("DOCUMENT_DOES_NOT_EXIST"));
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
@@ -4390,5 +4416,17 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         return warningMessages;
+    }
+
+    private CaLinkedDocuments prepareAndSaveCaLinkedDocuments(Correct caRecord, String modLinkFrom, long modLinkSn, String modLinkNum) {
+        CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
+        linkedDocument.setBusinessUnit(caRecord.getBusinessUnit());
+        linkedDocument.setModLinkSn(modLinkSn);
+        linkedDocument.setModLinkFrom(modLinkFrom);
+        linkedDocument.setModLinkNum(modLinkNum);
+        linkedDocument.setCasn(caRecord.getCasn());
+        linkedDocument.setIsmaster("T");
+        correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+        return linkedDocument;
     }
 }

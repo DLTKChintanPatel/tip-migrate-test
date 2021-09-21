@@ -1,12 +1,12 @@
-// LINT_TAG 19A1777F778470B7BC7CE9DFA6B31861EEF0BEA147DE4F644DCAD2258EB7DF20
+// LINT_TAG 64EA17EFEA52B710DDFB5EDB7351EB978BFD8D123E846B740A89DBE349C5BB49
 
 package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -112,8 +112,8 @@ public class RskType extends DomainBase {
     private String rskTypeClass;
     private String mustEnterRskDesc;
     private String appliesToPs;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private Long typeOrder;
@@ -263,8 +263,8 @@ public class RskType extends DomainBase {
     private Long riskPrioritySpecRatio;
     private String usingCaTrace;
 
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date nextRunDate;
 
     public String getUsingCaTrace() {
