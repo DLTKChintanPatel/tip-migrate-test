@@ -173,6 +173,11 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary pull-right" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
                         <tipgrid
                             gridcontainer="vm.auditGridListContainer"
                             gridconfig="vm.auditGridListConfig"
@@ -187,9 +192,6 @@
                         </tipgrid>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary pull-right" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CLOSE}}">{{vm.vari[0].CLOSE}}</button>
             </div>
         </div>
     </div>

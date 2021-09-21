@@ -1,11 +1,11 @@
-// LINT_TAG 539961426060EE96980822A182A67AF7EC169ED4965BEF52DA18FC5B4056A1D1
+// LINT_TAG 54F7148B7F58FDF99080191B0C7BF13C0025674D92439C46DE959EE5886AA83B
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
 
 class EventsQueryController extends EventsController {
-    constructor(eventsQueryService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(eventsQueryService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(eventsQueryService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
+        super(eventsQueryService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;

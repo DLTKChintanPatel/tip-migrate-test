@@ -1,4 +1,4 @@
-// LINT_TAG 9BA810468ECDBF8FDE87CDCFBCF5F2215EEA8726A0443C893336F4E46796447F
+// LINT_TAG 554664FC38E3B9FE72DD660C24C2C5B33E5DC47680AE8CACD9CA76C026D71141
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -8,8 +8,8 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class EventsPartNumbers extends EventsController {
-    constructor ( eventsPartNumberRelationService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super(eventsPartNumberRelationService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
+    constructor ( eventsPartNumberRelationService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile ) {
+        super(eventsPartNumberRelationService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile );
         this.scope = $scope;
         this.fromState = $stateParams.fromState;
         this.domain = eventsdomain;
@@ -60,10 +60,6 @@ class EventsPartNumbers extends EventsController {
             this.loadDataOnScreen();
         });
 
-        $scope.$on( 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
-        });
-
         this.eventPartNumberRelListGridContainer = this.enums.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER;
         this.eventPartNumberRelListGenericName = this.enums.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME;
         this.allEventPartNumberRelList = [];
@@ -72,9 +68,9 @@ class EventsPartNumbers extends EventsController {
         if ( this.vari ) {
             this.eventPartNumberRelListGridConfig = this.listGetGridConfig( this );
         } else {
-            $scope.$on( 'LANGUAGE_READY', function () {
-                self.vari = self.dataService.returnLanguage();
-                self.eventPartNumberRelListGridConfig = self.listGetGridConfig( self );
+            $scope.$on( 'LANGUAGE_READY', () => {
+                this.vari = this.dataService.returnLanguage();
+                this.eventPartNumberRelListGridConfig = this.listGetGridConfig( this );
             } );
         }
 
@@ -334,9 +330,6 @@ class EventsPartNumbers extends EventsController {
                 this.domain.createNewDisable = true;
                 this.domain.deleteDisable = true;
             }
-        } else if (this.domain.modifiedEventsRecord) {
-            this.domain.createNewDisable = true;
-            this.domain.deleteDisable = true;
         }
         this.gridCanEdit = !this.isScreenReadOnly && this.active;
     }
@@ -376,7 +369,7 @@ class EventsPartNumbers extends EventsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.isDataModified || this.domain.modifiedEventsRecord ) {
+                if ( this.isDataModified ) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -395,17 +388,6 @@ class EventsPartNumbers extends EventsController {
                 break;
         }
         return doLogout;
-    }
-
-    warnClickOK () {
-        switch ( this.okExecute ) {
-            case "methodReset":
-                this.resetMethod();
-                break;
-            default:
-                break;
-        }
-        this.okExecute = null;
     }
 }
 
