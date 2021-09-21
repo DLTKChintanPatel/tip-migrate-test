@@ -1,4 +1,4 @@
-// LINT_TAG 2F3CE406A1A545C2854FC0C3ACF0B01FDA696198C405945A75116E24599B5865
+// LINT_TAG BC9DB8262852B4E97B40DD4CA806867F96ED76B462A877B9F38C1FA213E148D
 'use strict';
 
 class Enums {
@@ -1867,6 +1867,18 @@ class Enums {
         // Item Master Interval Control List Grid
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
+
+        // Events List grid
+        this.EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer";
+        this.EVENTS_LIST_GENERIC_NAME = "eventsListGenericName";
+
+        // Events Audit List grid
+        this.EVENTS_AUDIT_LIST_GRID_CONTAINER = "eventsAuditListGridContainer";
+        this.EVENTS_AUDIT_LIST_GENERIC_NAME = "eventsAuditListGenericName";
+
+        // Event Part Number Relation List grid
+        this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
+        this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
     }
 }
 
