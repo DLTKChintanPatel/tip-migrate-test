@@ -1,4 +1,4 @@
-// LINT_TAG DA20E1E3D1514D25E5AD92619213EFB55AA0770DDCD0215879C9B0F49CC7F0AE
+// LINT_TAG 190F3BE7CC2876BCFF4376C1028C5CAAC79338DB7701F3D5AA0585BECF5E7D9F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -799,10 +799,6 @@ public class ChangeManagementService {
                 planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate, cmRecord, cmType, isAssignToUpdated));
             }
 
-            if (isNullorEmpty(taskPlanToSave.getRiskAssessmentReq())) {
-                taskPlanToSave.setRiskAssessmentReq("F");
-            }
-
             priorTaskCompleted = taskComplete;
             priorTaskPlan = priorTaskCompleted ? taskPlanToSave : new CmTaskPlan();
             responseTaskPlanList.add(taskPlanToSave);
@@ -863,7 +859,6 @@ public class ChangeManagementService {
             if (cmType.getEscNotifyWp() != null) {
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), cmType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
-            taskPlanFromReq.setScheduledStartDate(dateToday);
         }
     }
 
