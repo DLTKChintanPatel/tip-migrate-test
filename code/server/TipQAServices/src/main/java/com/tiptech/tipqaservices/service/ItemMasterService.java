@@ -1,4 +1,4 @@
-// LINT_TAG 860C626243617F74B1BF2617A16A400E7F7BB8E160E44A1DE8AEBEF48CFE3E8
+// LINT_TAG 98F0D8FBDDBE2E753FF07278823C683A793C73C64730DC823B304F13C914205A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
+import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -55,6 +56,7 @@ import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateIntervalControlRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateRelatedSegmentRequestDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -69,6 +71,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -638,6 +641,48 @@ public class ItemMasterService {
     public GetRelatedSegmentListResponseDTO getRelatedSegmentList(GetRelatedSegmentListRequestDTO req) {
         GetRelatedSegmentListResponseDTO response = new GetRelatedSegmentListResponseDTO();
         response.setRelatedSegmentList(itemDAO.getRelatedSegmentList(req.getBusinessUnit(), req.getPartNumber(), req.getrStatus()));
+        return response;
+    }
+
+    public GetRelatedSegmentListResponseDTO saveUpdateRelatedSegment(SaveUpdateRelatedSegmentRequestDTO req) {
+        GetRelatedSegmentListResponseDTO response = new GetRelatedSegmentListResponseDTO();
+        List<GItemMasterRelSegment> oldRelatedSegmentList = itemDAO.getActualRelatedSegmentList(req.getBusinessUnit(), req.getPartNumber(), null);
+        List<GItemMasterRelSegment> newRelatedSegmentList = req.getRelatedSegmentList();
+        List<GItemMasterRelSegment> saveUpdateRelatedSegmentList = new ArrayList<>();
+        List<GItemMasterRelSegment> deleteRelatedSegmentList = new ArrayList<>();
+        for (GItemMasterRelSegment relatedSegment : oldRelatedSegmentList) {
+            boolean found = false;
+            for (int i = 0; i < newRelatedSegmentList.size(); i++) {
+                GItemMasterRelSegment newRelatedSegment = newRelatedSegmentList.get(i);
+                if (relatedSegment.getElementId() == newRelatedSegment.getElementId() && !isNull(relatedSegment.getOrigBusinessUnit())
+                        && !isNull(newRelatedSegment.getOrigBusinessUnit()) && relatedSegment.getOrigBusinessUnit().equals(newRelatedSegment.getOrigBusinessUnit())){
+                    copyProperties(newRelatedSegment, relatedSegment, new String[]{ "GItemMasterRelSegmentPk", "partNumber", "businessUnit" });
+                    saveUpdateRelatedSegmentList.add(relatedSegment);
+                    newRelatedSegmentList.remove(i);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                deleteRelatedSegmentList.add(relatedSegment);
+            }
+        }
+        Date now = dateUtils.getCurrentUTCDate();
+        for (GItemMasterRelSegment relatedSegment : newRelatedSegmentList) {
+            relatedSegment.setGItemMasterRelSegmentPk(0);
+            relatedSegment.setPartNumber(req.getPartNumber());
+            relatedSegment.setBusinessUnit(req.getBusinessUnit());
+            relatedSegment.setDateModified(now);
+            relatedSegment.setWhoModified(userInfo.getLoginId());
+        }
+        for (GItemMasterRelSegment relatedSegment : saveUpdateRelatedSegmentList) {
+            relatedSegment.setDateModified(now);
+            relatedSegment.setWhoModified(userInfo.getLoginId());
+        }
+        itemDAO.saveObjects(newRelatedSegmentList);
+        itemDAO.saveOrUpdateObjects(saveUpdateRelatedSegmentList);
+        itemDAO.deleteObjects(deleteRelatedSegmentList);
+        response.setRelatedSegmentList(itemDAO.getRelatedSegmentList(req.getBusinessUnit(), req.getPartNumber(), null));
         return response;
     }
 }

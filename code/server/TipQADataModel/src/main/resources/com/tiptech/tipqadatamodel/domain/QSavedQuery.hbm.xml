@@ -90,7 +90,7 @@ Contributor(s):
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "Q_SAVED_QUERY_IDX" ON "Q_SAVED_QUERY" ("OWNER_ID", "NAME", "Q_TYPE") 
+      CREATE UNIQUE INDEX "Q_SAVED_QUERY_IDX" ON "Q_SAVED_QUERY" ("OWNER_ID", "NAME", "Q_TYPE", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
