@@ -1,4 +1,4 @@
-// LINT_TAG 6B1C925B90BB5DE9DA97587E7BFEA986409185BE2D75B5FAE95BE4C21316DE1B
+// LINT_TAG 2817459DB353631B362A9E900A1764E691C86C7DF38529DCCC3159DDD6CA151F
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from './../mdTaskCode.controller';
@@ -16,6 +16,8 @@ class MDTaskCodeQueryController extends MDTaskCodeController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.mdTaskCodeService = mdTaskCodeService;
         this.domain = mdTaskCodeDomain;
+        this.domain.disableNavigation = true;
+        this.domain.disableDelete = true;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
