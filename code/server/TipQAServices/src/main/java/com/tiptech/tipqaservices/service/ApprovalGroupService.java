@@ -1,4 +1,4 @@
-// LINT_TAG 97FB591AC78F41AF690D56EE188B9A84509E53557CE5D39D44016C48AEE52CFA
+// LINT_TAG 165B542306EF9464347294D0C0A839CD80384AE19DB02C32839FD1E113458CDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -393,8 +393,9 @@ public class ApprovalGroupService {
                     }
                     break;
                 case CM:
-                    //No checkbox for CM module in login id's "Receive document assignment email from Module" section
-                    loginIdToNotify = loginIdToCheckForNotification;
+                    if ( "T".equals( acidsRec.getReceiveCmEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
                     break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
@@ -595,6 +596,9 @@ public class ApprovalGroupService {
                 break;
             case "FME":
                 result = loginIdObj.getReceiveFmeEmail();
+                break;
+            case "CM":
+                result = loginIdObj.getReceiveCmEmail();
                 break;
             default:
                 break;
