@@ -1,4 +1,4 @@
-// LINT_TAG 777F4E1B5BBCDFF4050B117BE89531263BA34859F555556070F45372B835962E
+// LINT_TAG 5E85D7696635B1B4AE1F0CADBC9313D4E054E1AAA34561373F2A654DEF8D7A26
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -8,7 +8,6 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridGetSelectedRowsData, initGridStateStoring, getToolBarConfig, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridGetSelectedRowKeys } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openDmTaskCodeFindForm } from '../../common/dmTaskCodeFindForm/dmTaskCodeFindForm.controller';
-// import { openCmStatusPresentationModal } from "./cmStatusPresentationModal/cmStatusPresentationModal.controller";
 import { saveAttachmentBars, cancelAttachmentBars } from "../../attachmentBar/attachmentBar";
 import lodash from 'lodash';
 
@@ -74,7 +73,7 @@ class CmTaskPlanController extends ChangeManagementController {
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
 
-        if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.cmRecord.cmsn) {
+        if (this.gridCanEdit && this.domain.lockedSnInCurrentSession != this.cmRecord.cmsn) {
             this.lockCm(this.cmRecord.cmsn);
             this.subscribeCmRecord();
         }
@@ -109,7 +108,6 @@ class CmTaskPlanController extends ChangeManagementController {
         if (loadGridData) {
             this.loadCmTaskPlanGrid();
         } else {
-            this.cmTaskPlanGridData = this.domain.cmTaskPlanGridData;
             this.cmTaskPlanGridData = this.filter('orderBy')(this.domain.cmTaskPlanGridData, 'taskSequence');
             this.prepareCmTaskPlanGridData();
         }
@@ -145,9 +143,9 @@ class CmTaskPlanController extends ChangeManagementController {
             if ( keys.length == 0) {
                 self.selectedCmTaskPlanRowIndex = self.selectedCmTaskPlanRowIndex ? self.selectedCmTaskPlanRowIndex : 0;
                 console.log("selecting from contentReady", self.selectedCmTaskPlanRowIndex);
-                if (self.selectedCmTaskPlanRowIndex >= 0)
+                if (self.selectedCmTaskPlanRowIndex >= 0) {
                     e.component.selectRowsByIndexes(self.selectedCmTaskPlanRowIndex);
-                else if (self.cmTaskPlanGridData && self.cmTaskPlanGridData.length > 0) {
+                } else if (self.cmTaskPlanGridData && self.cmTaskPlanGridData.length > 0) {
                     self.selectedCmTaskPlanRowIndex = 0;
                     e.component.selectRowsByIndexes(0);
                 }
@@ -161,6 +159,7 @@ class CmTaskPlanController extends ChangeManagementController {
             self.updateViews();
             self.initDragging( e.element, this );
         };
+
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             let currentRow = gridGetRowIndexByKey( self.cmTaskPlanGridContainer, e.key );
@@ -186,6 +185,7 @@ class CmTaskPlanController extends ChangeManagementController {
                 }
             }
         };
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
@@ -209,6 +209,7 @@ class CmTaskPlanController extends ChangeManagementController {
                 }
             }
         };
+
         gridConfig.onRowRemoved = ( e ) => {
             $log.info( 'onRowRemoved', e );
             gridSaveEditData( self.cmTaskPlanGridContainer );
@@ -252,6 +253,7 @@ class CmTaskPlanController extends ChangeManagementController {
             this.indexNeedsToBeSelectedAfterUpdate = -1;
             this.isTaskPlanGridCellUpdating = false;
         };
+
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
             self.isModified = true;
@@ -291,12 +293,12 @@ class CmTaskPlanController extends ChangeManagementController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.cmTaskPlanGridContainer, self.cmTaskPlanGridGenericName, self.gridConfigList, self.vari[0]);
         };
+
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
     }
 
     // CM Task Plan Grid Section
-
     checkIfTaskPlansAreSame(taskPlanA, taskPlanB) {
         return taskPlanA.taskCode == taskPlanB.taskCode && taskPlanA.taskSequence == taskPlanB.taskSequence;
     }
@@ -367,6 +369,7 @@ class CmTaskPlanController extends ChangeManagementController {
                 }
             }
         });
+
         if (errorMsg.length > 0) {
             errorMsg = errorMsg.slice(2);
             let warningMsg = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE").replace("%1%", errorMsg);

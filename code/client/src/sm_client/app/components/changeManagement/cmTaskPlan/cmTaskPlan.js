@@ -1,14 +1,14 @@
-// LINT_TAG 8658E117FFE7B3AB3CAD5C02DE844220A4436264C56DBE036B322D57B1845CD0
+// LINT_TAG 9C58C7F10ACE3B8A6ACDD308A2B8C1BC4C739D268A870C1BEC254B91AE407099
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import Grid from '../../grid/grid';
+import grid from '../../grid/grid';
 import * as dx from 'DevExpress/dist/js/dx.all';
 import cmTaskPlanComponent from './cmTaskPlan.component.js';
-import CmTaskPlanService from './cmTaskPlan.svc';
-import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import cmTaskPlanService from './cmTaskPlan.svc';
+import zoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import dmTaskCodeFindFormModule from '../../common/dmTaskCodeFindForm/dmTaskCodeFindForm';
 
 let cmTaskPlan = angular.module('cmTaskPlan', [
@@ -16,8 +16,8 @@ let cmTaskPlan = angular.module('cmTaskPlan', [
     'ui.router',
     'ui.bootstrap',
     'ngSanitize',
-    ZoomMemoForm.name,
-    Grid.name,
+    zoomMemoForm.name,
+    grid.name,
     dmTaskCodeFindFormModule.name,
 ]).config(($stateProvider, $urlRouterProvider) => {
     $urlRouterProvider.otherwise('/');
@@ -27,6 +27,6 @@ let cmTaskPlan = angular.module('cmTaskPlan', [
     });
 })
     .directive('cmtaskplan', cmTaskPlanComponent)
-    .factory('cmTaskPlanService', CmTaskPlanService.factory);
+    .factory('cmTaskPlanService', cmTaskPlanService.factory);
 
 export default cmTaskPlan;
