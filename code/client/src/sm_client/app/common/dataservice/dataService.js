@@ -1,4 +1,4 @@
-// LINT_TAG 13886CD666AD5931CADA5BA5B424EB6303234828BAA7CD661DF9002435E5958A
+// LINT_TAG 11840E5871A13AD6BBBC9E9DE861E4195713AAC5A166FC35D85E4C52F4E7F36C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -711,7 +711,7 @@ class DataService {
 
         if (additionalFormAttributes &&  Object.keys(additionalFormAttributes).length) {
             for (let key in additionalFormAttributes) {
-                if (ignoredFields.indexOf(key) == -1) {
+                if (ignoredFields.indexOf(key) == -1 && additionalFormAttributes[key] != null) {
                     formData.append(key, additionalFormAttributes[key]);
                 }
             }
@@ -4592,6 +4592,14 @@ class DataService {
         return this.doPut('itemMaster/getItemMaster', params, hideLoadPanel);
     }
 
+    getIntervalControl(params) {
+        return this.doPut('itemMaster/getIntervalControl', params);
+    }
+
+    saveUpdateIntervalControl(params) {
+        return this.doPut('itemMaster/saveUpdateIntervalControl', params);
+    }
+
     getOpportunityCountDataForItemMaster(params) {
         return this.doPut('itemMaster/getOpportunityCountList', params);
     }
@@ -5154,6 +5162,14 @@ class DataService {
         return this.doPut('dataCapture/dataSegment/auditTrail', params);
     }
 
+    getRelatedSegmentList (params) {
+        return this.doPut('itemMaster/getRelatedSegmentList', params);
+    }
+
+    saveUpdateRelatedSegment (params) {
+        return this.doPut('itemMaster/saveUpdateRelatedSegment', params);
+    }
+
     getMinStepSn(params) {
         return this.doPut('sf/getMinStepSn', params);
     }
@@ -5489,6 +5505,38 @@ class DataService {
 
     saveUpdateFailureMode(params) {
         return this.doPut('cm/updateSaveFailureMode', params);
+    }
+
+    getEventList (params) {
+        return this.doPut('cm/getEventList', params);
+    }
+
+    getEventAudit (params) {
+        return this.doPut('cm/getEventAudit', params);
+    }
+
+    saveUpdateEvent (params) {
+        return this.doPut('cm/updateSaveEvent', params);
+    }
+
+    getEventPartNumberRelList (params) {
+        return this.doPut('cm/getEventPartNumberRelList', params);
+    }
+
+    saveUpdateEventPartNumberRel (params) {
+        return this.doPut('cm/saveUpdateEventPartNumberRel', params);
+    }
+
+    getEventSegmentRelList (params) {
+        return this.doPut('cm/getEventSegmentRelList', params);
+    }
+
+    getEventSegmentRelParts (params) {
+        return this.doPut('cm/getEventSegmentRelParts', params);
+    }
+
+    saveUpdateEventSegmentRel (params) {
+        return this.doPut('cm/saveUpdateEventSegmentRel', params);
     }
 
     getCauseCodeList(params) {
@@ -7988,6 +8036,10 @@ class DataService {
 
     testRestConnection(params) {
         return this.doPut('interface/testRestConnection', params);
+    }
+
+    testDeltekRestConnection(params) {
+        return this.doPut('interface/testDeltekRestConnection', params);
     }
 
     testSoapMethod(params) {
@@ -10626,6 +10678,10 @@ class DataService {
 
     deleteCm(params) {
         return this.doPut("cm/delete", params);
+    }
+
+    getExportImportLogs(params) {
+        return this.doPut('importexportbuSettings/getExportImportLogs', params);
     }
 
     static factory($q, $http, restService) {

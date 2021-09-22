@@ -1,6 +1,7 @@
-// LINT_TAG D622986A490FB072EF91D9D5675BE8B13D526A237272B2442AAC19DB491FBC4
+// LINT_TAG 9E50098B30C5F3CC77FFEB65B1738024A58A9DD3C5AEF5280113B9BD98344407
 'use strict';
 import $log from 'hlog';
+import moment from 'moment';
 import AdvProductQualityController from '../advProductQuality.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
@@ -413,7 +414,7 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     "recordBusinessUnit": this.apqRecord.businessUnit,
                     "apqTaskPlans":       this.apqTaskPlanGridData,
                 };
-
+                this.formatDatesToString(request.apqTaskPlans);
                 this.apqTaskPlanService.saveApqTaskPlans(request).then(data => {
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1242,6 +1243,21 @@ class ApqTaskPlanController extends AdvProductQualityController {
             }
         } else {
             return true;
+        }
+    }
+
+    getTaskPlanDateFields() {
+        return [ 'dateCompleted', 'dateModified', 'dateActionDue', 'dateExtended', 'scheduledStartDate' ];
+    }
+
+    formatDatesToString(taskPlanList) {
+        if (taskPlanList) {
+            let allDateFields = this.getTaskPlanDateFields();
+            taskPlanList.forEach(taskPlan => {
+                allDateFields.forEach(dateField => {
+                    taskPlan[dateField] = taskPlan[dateField] ? moment(taskPlan[dateField]).format('MM/DD/YYYY hh:mm:ss') : null;
+                });
+            });
         }
     }
 }

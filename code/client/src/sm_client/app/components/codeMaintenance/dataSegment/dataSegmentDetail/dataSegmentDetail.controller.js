@@ -1,4 +1,4 @@
-// LINT_TAG 55E8E121C028E65925C95C082B579D5984A323F55F13A77D022513F4FC10D9E9
+// LINT_TAG 286AAA3B35905416A0AE91583B9C3B4F8F102261562B9222DD6D76D7CAB898CA
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -50,6 +50,9 @@ class DataSegmentDetailController extends DataSegmentController {
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
         this.isTimeLapseRowInsertEditing = false;
+        this.oldSegmentStyle = null;
+        this.domain.disableNavigation = false;
+        this.domain.disableReactivate = false;
         this.loadTimeLapseEventListGrid();
         this.loadData();
         $scope.$on('LANGUAGE_READY', function (event, arg) {
@@ -70,10 +73,7 @@ class DataSegmentDetailController extends DataSegmentController {
         $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self.initNew();
         });
-        $scope.$on('DELETE_SEGMENT', function (event, arg) {
-            self.deleteCustomElement();
-        });
-
+        
         if ($stateParams.initNew) {
             self.initNew();
         }
@@ -195,7 +195,8 @@ class DataSegmentDetailController extends DataSegmentController {
                     (this.segmentRecord.appliesToSR != 'T' || this.segmentRecord.appliesToSR == false) &&
                     (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false) &&
                     (this.segmentRecord.appliesToRSK != 'T' || this.segmentRecord.appliesToRSK == false) &&
-                    (this.segmentRecord.appliesToFME != 'T' || this.segmentRecord.appliesToFME == false)) {
+                    (this.segmentRecord.appliesToFME != 'T' || this.segmentRecord.appliesToFME == false) &&
+                    (this.segmentRecord.appliesToFleetManagement != 'T' || this.segmentRecord.appliesToFleetManagement == false)) {
                 if (this.segmentRecord.dataCaptureLevel == 'P') {
                     sortedSegmentTypeList = this.pieceSegmentTypeList.slice();
                 } else {
@@ -209,6 +210,26 @@ class DataSegmentDetailController extends DataSegmentController {
                 sortedSegmentTypeList = sortedSegmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
             }
             return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+        }
+    }
+
+    isSegmentStyleDisabled () {
+        switch (this.selectedElementType) {
+            case 'date':
+            case 'datetimewithstamp':
+            case 'textarea':
+            case 'attachmentbarWithTextarea':
+            case 'dropdown':
+            case 'timeControlled':
+            case 'radiogroup':
+            case 'timeLapseEvent':
+            case 'spcDataEntry':
+            case 'customDataCalculation':
+            case 'recordAsset':
+            case 'receiverInterface':
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -261,6 +282,7 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.appliesToAPQ = ((this.domain.currentSelectedDataSegment.appliesToAPQ == true || this.domain.currentSelectedDataSegment.appliesToAPQ == 'T') ? true : false);
             this.segmentRecord.appliesToRSK = ((this.domain.currentSelectedDataSegment.appliesToRSK == true || this.domain.currentSelectedDataSegment.appliesToRSK == 'T') ? true : false);
             this.segmentRecord.appliesToFME = ((this.domain.currentSelectedDataSegment.appliesToFME == true || this.domain.currentSelectedDataSegment.appliesToFME == 'T') ? true : false);
+            this.segmentRecord.appliesToFleetManagement = ((this.domain.currentSelectedDataSegment.appliesToFleetManagement == true || this.domain.currentSelectedDataSegment.appliesToFleetManagement == 'T') ? true : false);
             this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
             this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
             if (this.segmentRecord.elementType == "customDataCalculation") {
@@ -291,8 +313,10 @@ class DataSegmentDetailController extends DataSegmentController {
             }
             this.updatePreviewElement();
             this.methodChanged();
+            this.oldSegmentStyle = this.segmentRecord.segmentStyle;
         } else {
             this.segmentRecord = {};
+            this.oldSegmentStyle = null;
         }
         this.setUserAccess();
     }
@@ -433,10 +457,15 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.appliesToAPQ = false;
         this.segmentRecord.appliesToRSK = false;
         this.segmentRecord.appliesToFME = false;
+        this.segmentRecord.appliesToFleetManagement = false;
         this.segmentRecord.machineCapable = "F";
         this.segmentRecord.machineDataRetrievalMethod = "S";
         this.segmentRecord.dataCaptureLevel = "O";
         this.segmentRecord.toleranceValidation = "N";
+        this.segmentRecord.segmentStyle = "F";
+        this.segmentRecord.segmentStyleFormData = "O";
+        this.segmentRecord.segmentStyleHours = "F";
+        this.segmentRecord.segmentStyleUse = "F";
         this.screenIsViewOnly = false;
         this.newRecord = true;
         this.isFirstTimeLapseRow = true;
@@ -450,6 +479,24 @@ class DataSegmentDetailController extends DataSegmentController {
         this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
         this.dataModified();
         this.initializeAppliesTo();
+    }
+
+    defaultSegmentStyle () {
+        this.segmentRecord.segmentStyle = 'F';
+        this.segmentRecord.segmentStyleFormData = 'O';
+        this.segmentRecord.segmentStyleHours = 'F';
+        this.segmentRecord.segmentStyleUse = 'F';
+    }
+
+    segmentStyleChanged() {
+        this.timeout(() => {
+            if (this.segmentRecord.segmentStyle != this.oldSegmentStyle) {
+                this.segmentRecord.segmentStyleFormData = 'O';
+                this.segmentRecord.segmentStyleHours = 'F';
+                this.segmentRecord.segmentStyleUse = 'F';
+                this.oldSegmentStyle = this.segmentRecord.segmentStyle;
+            }
+        }, 0);
     }
 
     initializeAppliesTo() {
@@ -470,6 +517,7 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.appliesToAPQ = false;
             this.segmentRecord.appliesToRSK = false;
             this.segmentRecord.appliesToFME = false;
+            this.segmentRecord.appliesToFleetManagement = false;
         }
         this.initializedAppliesTo = true;
     }
@@ -489,7 +537,8 @@ class DataSegmentDetailController extends DataSegmentController {
                  (this.segmentRecord.appliesToSR != 'F' && this.segmentRecord.appliesToSR != false) ||
                  (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false) ||
                  (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false) ||
-                 (this.segmentRecord.appliesToFME != 'F' && this.segmentRecord.appliesToFME != false));
+                 (this.segmentRecord.appliesToFME != 'F' && this.segmentRecord.appliesToFME != false) ||
+                 (this.segmentRecord.appliesToFleetManagement != 'F' && this.segmentRecord.appliesToFleetManagement != false));
     }
 
     isNotAppliesToOperation () {
@@ -506,7 +555,26 @@ class DataSegmentDetailController extends DataSegmentController {
                  (this.segmentRecord.appliesToSR != 'F' && this.segmentRecord.appliesToSR != false) ||
                  (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false) ||
                  (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false) ||
-                 (this.segmentRecord.appliesToFME != 'F' && this.segmentRecord.appliesToFME != false));
+                 (this.segmentRecord.appliesToFME != 'F' && this.segmentRecord.appliesToFME != false) ||
+                 (this.segmentRecord.appliesToFleetManagement != 'F' && this.segmentRecord.appliesToFleetManagement != false));
+    }
+
+    isNotFleetManagement () {
+        return this.segmentRecord &&
+                ((this.segmentRecord.appliesToAM != 'F' && this.segmentRecord.appliesToAM != false) ||
+                 (this.segmentRecord.appliesToCA != 'F' && this.segmentRecord.appliesToCA != false) ||
+                 (this.segmentRecord.appliesToCH != 'F' && this.segmentRecord.appliesToCH != false) ||
+                 (this.segmentRecord.appliesToDM != 'F' && this.segmentRecord.appliesToDM != false) ||
+                 (this.segmentRecord.appliesToGT != 'F' && this.segmentRecord.appliesToGT != false) ||
+                 (this.segmentRecord.appliesToIP != 'F' && this.segmentRecord.appliesToIP != false) ||
+                 (this.segmentRecord.appliesToNC != 'F' && this.segmentRecord.appliesToNC != false) ||
+                 (this.segmentRecord.appliesToRI != 'F' && this.segmentRecord.appliesToRI != false) ||
+                 (this.segmentRecord.appliesToSN != 'F' && this.segmentRecord.appliesToSN != false) ||
+                 (this.segmentRecord.appliesToSR != 'F' && this.segmentRecord.appliesToSR != false) ||
+                 (this.segmentRecord.appliesToAPQ != 'F' && this.segmentRecord.appliesToAPQ != false) ||
+                 (this.segmentRecord.appliesToRSK != 'F' && this.segmentRecord.appliesToRSK != false) ||
+                 (this.segmentRecord.appliesToFME != 'F' && this.segmentRecord.appliesToFME != false) ||
+                 (this.segmentRecord.appliesToOperation != 'F' && this.segmentRecord.appliesToOperation != false));
     }
 
     dataModified() {
@@ -545,6 +613,8 @@ class DataSegmentDetailController extends DataSegmentController {
 
     cancelChanges() {
         this.domain.saveDataDisable = true;
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = false;
         this.selectedTimeLapseIndex = 0;
         this.editCustomDataRow = false;
         this.isTimeLapseRowInsertEditing = false;
@@ -553,41 +623,6 @@ class DataSegmentDetailController extends DataSegmentController {
             this.timeLapseRowLookUp.splice(indexToRemove, 1);
         }
         this.loadData();
-    }
-
-    deleteCustomElement(confirm) {
-        let params = {
-            "guiElementsPk": this.segmentRecord.guiElementsPk,
-            "loginId":       this.userData.loginId,
-            "businessUnit":  this.userData.businessUnit
-        };
-        if (confirm) {
-            this.dataSegmentService.deleteCustomElement(params).then(data => {
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningModal').modal('show');
-                } else {
-                    if (data.success) {
-                        this.domain.currentSelectedDataSegment = "";
-                        this.domain.elementType = "";
-                        this.domain.label = "";
-                        if (this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
-                            for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
-                                if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === this.segmentRecord.guiElementsPk) {
-                                    this.domain.dataSegmentGridData.splice(i, 1);
-                                    break;
-                                }
-                            }
-                        }
-                        this.$state.go("app.datasegment.datasegmentlist");
-                    }
-                }
-                angular.element('#customElementDeleteConfirm').modal('hide');
-            });
-        } else {
-            angular.element('#customElementDeleteConfirm').modal('show');
-        }
     }
 
     updateDataSegmentGridListData(updatedSegmentRecord) {
@@ -631,6 +666,11 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
             newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
             newElement.appliesToFME = ((this.segmentRecord.appliesToFME == true || this.segmentRecord.appliesToFME == 'T') ? 'T' : 'F');
+            newElement.appliesToFleetManagement = ((this.segmentRecord.appliesToFleetManagement == true || this.segmentRecord.appliesToFleetManagement == 'T') ? 'T' : 'F');
+            newElement.segmentStyle = this.segmentRecord.segmentStyle;
+            newElement.segmentStyleFormData = this.segmentRecord.segmentStyleFormData;
+            newElement.segmentStyleHours = this.segmentRecord.segmentStyleHours;
+            newElement.segmentStyleUse = this.segmentRecord.segmentStyleUse;
 
             newElement.toleranceValidation = this.segmentRecord.toleranceValidation;
             //Prepare data to send to server-- start
@@ -697,6 +737,9 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.newRecord = false;
                     }
                     this.setUserAccess();
+                    this.domain.saveDataDisable = true;
+                    this.domain.createNewDisable = false;
+                    this.domain.deleteDisable = false;
                     //Redirect to previsous state when needed
                     if (this.redirectToState) {
                         this.$state.go(this.redirectToState);
@@ -784,12 +827,17 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
         newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
         newElement.appliesToFME = ((this.segmentRecord.appliesToFME == true || this.segmentRecord.appliesToFME == 'T') ? 'T' : 'F');
+        newElement.appliesToFleetManagement = ((this.segmentRecord.appliesToFleetManagement == true || this.segmentRecord.appliesToFleetManagement == 'T') ? 'T' : 'F');
         newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
         newElement.machineCapable = this.segmentRecord.machineCapable;
         newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
         newElement.machineDataDeviceId = this.segmentRecord.machineDataDeviceId;
         newElement.machineDataTestName = this.segmentRecord.machineDataTestName;
         newElement.toleranceValidation = this.segmentRecord.toleranceValidation || "N";
+        newElement.segmentStyle = this.segmentRecord.segmentStyle;
+        newElement.segmentStyleFormData = this.segmentRecord.segmentStyleFormData;
+        newElement.segmentStyleHours = this.segmentRecord.segmentStyleHours;
+        newElement.segmentStyleUse = this.segmentRecord.segmentStyleUse;
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
         //create clob---Start
@@ -978,6 +1026,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.appliesToAPQ = ((this.segmentRecord.appliesToAPQ == true || this.segmentRecord.appliesToAPQ == 'T') ? 'T' : 'F');
         newElement.appliesToRSK = ((this.segmentRecord.appliesToRSK == true || this.segmentRecord.appliesToRSK == 'T') ? 'T' : 'F');
         newElement.appliesToFME = ((this.segmentRecord.appliesToFME == true || this.segmentRecord.appliesToFME == 'T') ? 'T' : 'F');
+        newElement.appliesToFleetManagement = ((this.segmentRecord.appliesToFleetManagement == true || this.segmentRecord.appliesToFleetManagement == 'T') ? 'T' : 'F');
         newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
         newElement.toleranceValidation = this.segmentRecord.toleranceValidation;
         //Prepare data to send to server-- start
@@ -1082,6 +1131,7 @@ class DataSegmentDetailController extends DataSegmentController {
                      this.segmentRecord.appliesToAPQ == true ||
                      this.segmentRecord.appliesToRSK == true ||
                      this.segmentRecord.appliesToFME == true ||
+                     this.segmentRecord.appliesToFleetManagement == true ||
                      this.selectedElementType.id == 'textarea' ||
                      this.selectedElementType.id == 'attachmentbarWithTextarea' ||
                      this.selectedElementType.id == 'timeControlled' ||
@@ -1158,6 +1208,7 @@ class DataSegmentDetailController extends DataSegmentController {
         || (this.segmentRecord.appliesToAPQ == true)
         || (this.segmentRecord.appliesToRSK == true)
         || (this.segmentRecord.appliesToFME == true)
+        || (this.segmentRecord.appliesToFleetManagement == true)
         || (this.segmentRecord.appliesToCH == true));
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;

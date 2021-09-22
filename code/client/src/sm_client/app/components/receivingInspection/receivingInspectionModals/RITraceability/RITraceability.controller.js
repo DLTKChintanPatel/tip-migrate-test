@@ -1,4 +1,4 @@
-// LINT_TAG 242703E67F0CD85737C45D11C872128A8A8FE90728CD0C90B5E3BBD3B34D343E
+// LINT_TAG 551CB2E7BB4D9D89A864D4C0DC6359DE1288C8E45AE8C829059602C277BD98D
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -26,6 +26,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         ritc = this;
         this.RiTraceCount = 0;
         this.domain = receivingInspectionDomain;
+        this.riDomain = receivingInspectionDomain;
         this.isViewOnly = false;
         if (this.domain && this.domain.isScreenReadOnly) {
             this.isViewOnly = true;
@@ -483,12 +484,15 @@ export function openRITraceabilityModal(childModal, { parentscope,
     saveevent,
     confirmModalYesEvent,
     confirmModalNoEvent,
-    warningModalOkEvent } = {}) {
+    warningModalOkEvent } = {}, parentDomain) {
     ritc.riTraceGridData = [];
     if (childModal) {
         angular.element('#riTraceabilityModal').modal( { "backdrop": false } );
     }
     angular.element('#riTraceabilityModal').modal('show');
+
+    ritc.domain = parentDomain ? parentDomain : ritc.riDomain;
+
     ritc.loadTraceableGrid(parentscope,
         saveevent,
         confirmModalYesEvent,

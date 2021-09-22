@@ -1,4 +1,4 @@
-// LINT_TAG A3C8F3B50231C1EF444BE3B8D9837312E1D070FD24B82BEC539E5E32ECB099C3
+// LINT_TAG 23C4805E5E3C2F18E2C8669DDAD2D41085A02CF280EB0C12D6642A9386E1889B
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -318,6 +318,8 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.unitOfMeasure = null;
         this.itemmasterdomain.queryObj.partStdCost = null;
         this.itemmasterdomain.queryObj.routeNumber = null;
+        this.itemmasterdomain.queryObj.intervalControlledItem = undefined;
+        this.itemmasterdomain.queryObj.availableForMtbfReporting = undefined;
     }
 
     handleEnterKey () {
@@ -429,6 +431,8 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.temperatureControlledItem = (this.itemmasterdomain.queryObj.temperatureControlledItem == true || this.itemmasterdomain.queryObj.temperatureControlledItem == false) ? ((this.itemmasterdomain.queryObj.temperatureControlledItem == true) ? "T" : "F") : undefined;
         queryParam.proprietary = (this.itemmasterdomain.queryObj.proprietary == true || this.itemmasterdomain.queryObj.proprietary == false) ? ((this.itemmasterdomain.queryObj.proprietary == true) ? "T" : "F") : undefined;
         queryParam.emailReceipt = (this.itemmasterdomain.queryObj.emailReceipt == true || this.itemmasterdomain.queryObj.emailReceipt == false) ? ((this.itemmasterdomain.queryObj.emailReceipt == true) ? "T" : "F") : undefined;
+        queryParam.intervalControlledItem = (this.itemmasterdomain.queryObj.intervalControlledItem == true || this.itemmasterdomain.queryObj.intervalControlledItem == false) ? ((this.itemmasterdomain.queryObj.intervalControlledItem == true) ? "T" : "F") : undefined;
+        queryParam.availableForMtbfReporting = (this.itemmasterdomain.queryObj.availableForMtbfReporting == true || this.itemmasterdomain.queryObj.availableForMtbfReporting == false) ? ((this.itemmasterdomain.queryObj.availableForMtbfReporting == true) ? "T" : "F") : undefined;
     }
 
     clear() {
@@ -1711,6 +1715,40 @@ class ItemMasterQueryController extends ItemMasterController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
             "helpdoc_key":             "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST"
+        },
+        {
+            "id":                      "intervalControlledItem",
+            "elementType":             "tristatecheckbox",
+            "displayLabelID":          "INTERVAL_CONTROLLED_ITEM",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "intervalControlledItem",
+            // "ngChangeEventName":       "dataChanged",
+            "ngEnterEventName":        "handleEnterKey",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
+        },
+        {
+            "id":                      "availableForMtbfReporting",
+            "elementType":             "tristatecheckbox",
+            "displayLabelID":          "AVAILABLE_FOR_MTBF_REPORTING",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "availableForMtbfReporting",
+            // "ngChangeEventName":       "dataChanged",
+            "ngEnterEventName":        "handleEnterKey",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false,
         },
         ];
         this.durationView = [ {
