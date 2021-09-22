@@ -1,4 +1,4 @@
-// LINT_TAG E8BDC1443B8D036A23C8E062588C4746D6E1371D7D9F5800A1950A640BE356A
+// LINT_TAG 2844ED8E7B9C715734D82E281E4C5A387DDEFB998CDCB96C910C08FB964011D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2207,7 +2207,6 @@ public class CustomElementDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<T> query = session.createNativeQuery(sql.toString(), className);
-        query.addEntity(className);
         query.setParameter("sn", sn);
         query.setParameter("screenName", screenName);
         query.setParameter("businessUnit", businessUnit);
