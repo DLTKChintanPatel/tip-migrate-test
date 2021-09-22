@@ -1,4 +1,4 @@
-// LINT_TAG 630C211AC622ACF6555DF9E62B25DF5BE2A835ED88FFED3A224A2FA614695616
+// LINT_TAG 471190EDC657566C4D58EFB8C7C7A446D2AC12666DA5DE16FDB463166017CE4C
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -246,6 +246,11 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
 
     disableTaskCompletion() {
         return this.domain.isScreenReadOnly || !this.record.appliesToDM;
+    }
+
+    headerChanged() {
+        this.dataModified();
+        this.record.riskAssesmentRequired = this.record.header ? false : this.record.riskAssesmentRequired ;
     }
 }
 
