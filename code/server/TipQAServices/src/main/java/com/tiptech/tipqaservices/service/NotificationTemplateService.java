@@ -1,4 +1,4 @@
-// LINT_TAG 4DC4F29DF35ECA2E4816C8B9CC113935DBC905FCDE123A342B3CA8FDF3FA0889
+// LINT_TAG FD7E167561774A9A3A2FF235AF1DCF85E66D9AA5D21BFEF3EC2C8E7230BF1DE0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -5033,5 +5033,44 @@ public class NotificationTemplateService {
             }
         }
         return text;
+    }
+
+    @Transactional
+    public EmailResponseDTO writeEmailRecordForCmEscalation(CmRecord cmRecord, String templateDescription, String comments,
+                                                             boolean isTaskAssignee, CmTaskPlan taskPlanRecord) throws Exception {
+
+        boolean isEmailSent = false;
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
+        emailResponse.setSentSuccess(false);
+        AcIds acIds = null;
+        String toId = "";
+        String lastEscLoginid = (isTaskAssignee) ? taskPlanRecord.getLastEscLoginid() : cmRecord.getLastEscLoginid();
+
+        if (!isNullorEmpty(lastEscLoginid)) {
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(lastEscLoginid, cmRecord.getBusinessUnit());
+            if (acIdsBums != null) {
+                toId = acIdsBums.getSupervisor();
+            }
+        } else {
+            toId = (isTaskAssignee) ? taskPlanRecord.getAssignTo() : cmRecord.getCmWhoResp();
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        if (!isNullorEmpty(toId)) {
+            isEmailSent = writeEmailRecordForCm(session, cmRecord, templateDescription, comments,
+                    toId, null, true,
+                    isTaskAssignee, taskPlanRecord, false).getLeft();
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+        }
+        if(!isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
+            acIds = businessUnitDAO.getAcIds(session, toId);
+        }
+        if (isEmailSent) {
+            emailResponse.setLastSuccessfulSentId(acIds);
+            emailResponse.setSentSuccess(true);
+        }
+
+        return emailResponse;
     }
 }
