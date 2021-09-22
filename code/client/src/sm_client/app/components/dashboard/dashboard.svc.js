@@ -804,12 +804,12 @@ class DashboardService {
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         },
@@ -1800,12 +1800,12 @@ class DashboardService {
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         }

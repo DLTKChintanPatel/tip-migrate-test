@@ -6,7 +6,7 @@
         <div class="col-sm-4">
             <button class="btn btn-primary pull-right" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-disabled="vm.isScreenReadOnly || !vm.deleteReactivateEnabled" ng-if="!vm.active" ng-click="vm.reactivateClick()">{{vm.vari[0].REACTIVATE}}</button>
             <button class="btn pull-right" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isScreenReadOnly || !vm.deleteReactivateEnabled" ng-if="vm.active" ng-click="vm.deleteClick()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn pull-right" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isScreenReadOnly" ng-click="vm.addClick()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn pull-right" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isScreenReadOnly || !vm.active" ng-click="vm.addClick()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
         </div>
     </div>
     <div class="row">   
@@ -14,8 +14,7 @@
             <tipgrid 
                 gridcontainer= "vm.eventPartNumberRelListGridContainer" 
                 gridconfig= "vm.eventPartNumberRelListGridConfig" 
-                results= "vm.eventPartNumberRelList" 
-                gridcanedit= "vm.gridCanEdit"
+                results= "vm.eventPartNumberRelList"
                 stategenericname= "vm.eventPartNumberRelListGenericName"
                 selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.eventPartNumberRelListGridContainer]" 
                 lang= "vm.vari[0]"

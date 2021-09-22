@@ -8,11 +8,11 @@
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.domain.viewOnly || (vm.domain.currentSelectedDataSegment && vm.domain.currentSelectedDataSegment.rstatus == 'I')" ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.viewOnly || (vm.domain.currentSelectedDataSegment && vm.domain.currentSelectedDataSegment.rstatus == 'I')" ng-click="vm.deleteSegment()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.domain.viewOnly || (vm.domain.currentSelectedDataSegment && vm.domain.currentSelectedDataSegment.rstatus == 'I') || !vm.domain.active" ng-click="vm.createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.viewOnly || (vm.domain.currentSelectedDataSegment && vm.domain.currentSelectedDataSegment.rstatus == 'I')  || !vm.domain.currentSelectedDataSegment || !vm.domain.active" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>    
-            <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.active || !vm.domain.currentSelectedDataSegment.rstatus || vm.domain.currentSelectedDataSegment.rstatus != 'I' || vm.domain.viewOnly" ng-hide="vm.domain.active" ng-click="vm.reactivateSegment()"> {{ vm.vari[0].REACTIVATE }} </i></button>
+            <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.active || !vm.domain.currentSelectedDataSegment.rstatus || vm.domain.currentSelectedDataSegment.rstatus != 'I' || vm.domain.viewOnly || vm.domain.disableReactivate" ng-hide="vm.domain.active" ng-click="vm.reactivateSegment()"> {{ vm.vari[0].REACTIVATE }} </i></button>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -61,5 +61,19 @@
             </li>
         </ul>
         <ui-view></ui-view>
+    </div>
+</div>
+<!--Custom Element Delete Confirmation -->
+<div class="modal" id="customElementDeleteConfirm" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteCustomElement(true)">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
     </div>
 </div>
