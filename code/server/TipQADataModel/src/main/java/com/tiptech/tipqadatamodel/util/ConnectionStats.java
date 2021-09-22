@@ -31,8 +31,8 @@ public class ConnectionStats {
         Connection conn = null;
         try {
             System.getProperties().put("hibernate.id.new_generator_mappings", "false");
-            //System.getProperties().put("jakarta.xml.soap.SAAJMetaFactory", "com.sun.xml.messaging.saaj.soap.SAAJMetaFactoryImpl");
-            System.getProperties().put("javax.xml.soap.MessageFactory", "com.sun.xml.messaging.saaj.soap.ver1_1.SOAPMessageFactory1_1Impl");
+            //System.getProperties().put("javax.xml.soap.MessageFactory", "com.sun.xml.messaging.saaj.soap.ver1_1.SOAPMessageFactory1_1Impl");
+            System.getProperties().put("jakarta.xml.soap.SAAJMetaFactory", "com.sun.xml.messaging.saaj.soap.SAAJMetaFactoryImpl");
 
             InitialContext ctx = new InitialContext();
             Object dsObj = ctx.lookup("java:comp/env/jdbc/tipqa");
