@@ -1,4 +1,4 @@
-// LINT_TAG D710F2D4CBADA44D78E53D71846DE28067B06EB8B44A93E1BFF4F8D85641FD81
+// LINT_TAG 5723DB466FC4DBE8460570325127971B4F811A439637BA95DF9A4FC5A3F39663
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -49,6 +49,7 @@ public class StgPersonnel extends StgMasterBase {
     private Date nextAssessmentDate;
     private String receiveFmeEmail;
     private String receiveRskEmail;
+    private String receiveCmEmail;
     private String approvalGroup;
     @JsonIgnore
     @Lob
@@ -396,5 +397,13 @@ public class StgPersonnel extends StgMasterBase {
     public void setSecurityGroupsClob(Clob securityGroupsClob) throws Exception {
         this.securityGroupsClob = securityGroupsClob;
         this.securityGroups = StringHelper.clobToString(securityGroupsClob);
+    }
+
+    public String getReceiveCmEmail() {
+        return receiveCmEmail;
+    }
+
+    public void setReceiveCmEmail(String receiveCmEmail) {
+        this.receiveCmEmail = receiveCmEmail;
     }
 }
