@@ -1,4 +1,4 @@
-// LINT_TAG 9BFF90E9189DD88FC0F0EEDE50CCE1DE1164FB7B47406B3E3B17DEF45B377193
+// LINT_TAG D168880E3E7F46B683F6B197B17AF1E734F9F9EE40B0774C81A2BE0271FBB806
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,6 +162,9 @@ public class ReportService {
 
     @Autowired
     CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
 
     /**
      * Convert only one report to pdf stream
@@ -764,7 +767,7 @@ public class ReportService {
         dto.setSvg(svg);
         dto.setHtml(html);
     }
-
+    @Transactional
     public void buildCustFields(String busUnit, List<UiElemRecDTO> custRec, List<CustomReportFieldDTO> customData, AttachmentManager attachMgr, String module, boolean getFat) throws SQLException {
         if (custRec != null && !custRec.isEmpty()) {
             for (UiElemRecDTO rec : custRec) {
@@ -772,7 +775,8 @@ public class ReportService {
                 dto.setLabel(rec.getLabel());
                 if (rec.getData() != null) {
                     if (rec.getData().getAttachmentGrp() > 0) {
-                        List<String> attachments = getAttachmentList(attachMgr,
+                        Session session = sessionFactory.getCurrentSession();
+                        List<String> attachments = getAttachmentList(session,attachMgr,
                                 new AttachmentRequestDTO(module, "A", rec.getData().getAttachmentGrp(), rec.getData().getBusinessUnit()), getFat);
                         dto.setAttachments(attachments);
                     }
@@ -1548,5 +1552,21 @@ public class ReportService {
                 .findFirst().orElse(null);
         setValuesFromAttributesForTimeLepas(timeLapseDto, gridRow, uiElement);
         setValuesForTimeLepasFromOperationTimeLepas(timeLapseDto, operationTimeLapseRecord);
+    }
+
+    public List<UiElemRecDTO> getCustomElementsWithoutDrawerElements( String screenName, String drawerView, String typeCode, long typeRev, String businessUnit, List<UiElemRecDTO> custRec) {
+
+        List<Long> excludeCustom = null;
+        LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, typeCode, typeRev, businessUnit);
+
+        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName(drawerView);
+            excludeCustom = getCustomId(excludeView);
+        }
+
+        List<Long> finalExcludeCustom = excludeCustom;
+        List<UiElemRecDTO> temp = custRec.stream().filter(item -> ((item.getScreenName().equals(screenName)) && (!finalExcludeCustom.contains(item.getElementId())))).collect(
+                Collectors.toList());
+        return temp;
     }
 }

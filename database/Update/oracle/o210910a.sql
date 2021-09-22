@@ -10,6 +10,8 @@
              3) Inserting new notification template for each active Business Unit.
 */
 
+set define off;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
