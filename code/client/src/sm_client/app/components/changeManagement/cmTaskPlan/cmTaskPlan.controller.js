@@ -1,4 +1,4 @@
-// LINT_TAG 723147B95AFAA2C449818C5D5EA5BBE163260641A34439514655B7EDA281D735
+// LINT_TAG 777F4E1B5BBCDFF4050B117BE89531263BA34859F555556070F45372B835962E
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -302,7 +302,7 @@ class CmTaskPlanController extends ChangeManagementController {
     }
 
     clickDelete() {
-        this.showMessageBox('DELETING_TASK_PLAN_WILL_ALSO_DELETE_ASSOCIATED_RISK_ASSESSMENT_DO_YOU_WISH_TO_CONTINUE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.showMessageBox('DELETE_TASK_CONFIRM', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteTasks();
             }
@@ -340,9 +340,14 @@ class CmTaskPlanController extends ChangeManagementController {
     clickComplete() {
         let row = this.getSelectedRow();
         if (row) {
-            row.taskReopening = row.taskComplete;
-            row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
-            this.saveTaskPlans();
+            let msg = row.taskComplete == 'F' ? 'COMPLETE_TASK_CONFIRM' : 'REOPEN_TASK_CONFIRM';
+            this.showMessageBox(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    row.taskReopening = row.taskComplete;
+                    row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
+                    this.saveTaskPlans();
+                }
+            });
         }
     }
 
