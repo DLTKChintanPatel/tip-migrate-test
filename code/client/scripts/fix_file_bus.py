@@ -19,8 +19,8 @@ def move_file(old_bu, new_bu, old_filename, new_filename, base_path):
             dir_path = os.path.join(base_path, new_bu, CRIT_ATTACH_DIR)
             if not os.path.exists(dir_path):
                 os.makedirs(dir_path)
-            with open(old_path, 'r') as old_file:
-                with open(new_path, 'w') as new_file:
+            with open(old_path, 'rb') as old_file:
+                with open(new_path, 'wb') as new_file:
                     new_file.write(old_file.read())
                     new_file.close()
                 old_file.close()
