@@ -1,4 +1,4 @@
-// LINT_TAG 190F3BE7CC2876BCFF4376C1028C5CAAC79338DB7701F3D5AA0585BECF5E7D9F
+// LINT_TAG 12906E6420D41B5EF1ABE38C8E7A988DE5E528D3C9EF339831E545871B7A7AA8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -893,10 +893,10 @@ public class ChangeManagementService {
         // Send email on assignedTo
         if (!isNull(cmRecord) && isAssignToUpdated && "T".equals(cmType.getSendTaskEmailAssigned())) {
             if (isNull(session)) {
-                notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(),
+                notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltReassigned(),
                         "", taskPlan.getAssignTo(), "", false, true, taskPlan, false);
             } else {
-                notificationTemplateService.writeEmailRecordForCm(session, cmRecord, cmType.getNotifiTempltTaskCompleted(),
+                notificationTemplateService.writeEmailRecordForCm(session, cmRecord, cmType.getNotifiTempltReassigned(),
                         "", taskPlan.getAssignTo(), "", false, true, taskPlan, false);
             }
         }
