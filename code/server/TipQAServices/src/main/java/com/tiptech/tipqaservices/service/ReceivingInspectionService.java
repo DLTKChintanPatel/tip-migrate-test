@@ -1,4 +1,4 @@
-// LINT_TAG D357B98B84DF5B4A79D5B5EB04298C2674A761F052BACAEF41E063B79CF12A65
+// LINT_TAG 5A67D679110B2837714AA43A635873173E9D06BBB72B19D235A1818E967D352
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2585,7 +2585,7 @@ public class ReceivingInspectionService {
                 if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
                     List<String> serialNumbers = getSerialList(req.getSerialList());
                     if (serialNumbers != null && !serialNumbers.isEmpty()) {
-                        List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                        List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers, riRecord.getInspOrigin());
 
                         if (!curList.isEmpty()) {
                             if ("M".equals(riSetup.getCheckDupPnSn())) {
@@ -5072,7 +5072,7 @@ public class ReceivingInspectionService {
                 (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
             if(serialNumbers != null && !serialNumbers.isEmpty()) {
-                List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers, riRecord.getInspOrigin());
                 if (!curList.isEmpty()) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);

@@ -11137,3 +11137,12 @@ CONTROL_TYPE_USE = Control Type Use
 APPLIES_TO_EVENT = Applies to Event
 RELATED_PART_NUMBERS = Related Part Numbers
 RELATED_PN = Related PN
+TRACEABLE_SOURCE_INSP = Traceable Source Inspection
+SERIALIZED_SOURCE_INSP = Serialized Source Inspection
+SERIALIZED_INSP = Serialized Inspection
+TRACEABLE_INSP = Traceable Controlled Inspection
+SOURCE_INSP_TRACEABILITY = Source Inspection Traceability
+THIS_SOURCE_INSPECTION_REQ_THE_FOLLOWING_TRACEABILITY = This Source Inspection Requires the following traceability to be recorded:
+THE_RECEIVER_SERIALS_DOES_NOT_MATCH_WITH_LINKED_SI_SERIAL = The Receiver Serial Number(s) do not match the Serial Numbers from the linked Source Inspection. Cancelling edit.
+THE_RECEIVER_TRACEABILITY_DOES_NOT_MATCH_WITH_LINKED_SI_TRACEABILITY = The Receiver Traceability does not match the Traceability from the linked Source Inspection. Cancelling edit.
+
