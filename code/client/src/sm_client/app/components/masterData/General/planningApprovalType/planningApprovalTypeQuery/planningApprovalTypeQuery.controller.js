@@ -1,4 +1,4 @@
-// LINT_TAG 531C4080DCAE500326C2D22C8290A05C22A822CAF4051F45FAEF72308547A6F
+// LINT_TAG 8FC3EDA0DB0F4EDD090AA244777FFB1D436AED3082DE463457417B34A53ABDC4
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from '../planningApprovalType.controller';
@@ -29,7 +29,7 @@ class PlanningApprovalTypeQueryController extends PlanningApprovalTypeController
             "approvalType":      this.domain.queryModel.approvalType,
             "description":       this.domain.queryModel.approvalDesc,
             "approvalGroup":     this.domain.queryModel.approvalGroup,
-            "requireCompleteCm": this.domain.queryModel.requireCompleteCm ? (this.domain.queryModel.requireCompleteCm == true ? "T" : "F") : null,
+            "requireCompleteCm": (this.domain.queryModel.requireCompleteCm != null && this.domain.queryModel.requireCompleteCm != undefined) ? (this.domain.queryModel.requireCompleteCm == true ? "T" : "F") : null,
             "active":            this.domain.queryModel.active,
             "businessUnit":      this.userData.businessUnit,
         };
