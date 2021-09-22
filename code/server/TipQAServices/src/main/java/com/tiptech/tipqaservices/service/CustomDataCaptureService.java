@@ -1,4 +1,4 @@
-// LINT_TAG 670D4256CFD6912B5C384FF34D513F8788F2E33F9F9F0DA28FAB4EE052E5E133
+// LINT_TAG A1B96A918EA3EDA6B44B9C069581FE26FA9266228971FDCAFC294EFF16308551
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,12 +79,15 @@ import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -175,6 +178,7 @@ import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.StepCustomElementSaveDataDTO;
+import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigCustomDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigCustomDataResponseDTO;
@@ -288,6 +292,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private UiLayoutDAO uiLayoutDAO;
+
+    @Autowired
+    private TraceableConfigurationListService traceableConfigurationListService;
     
     public class AttributeClass {
         
@@ -911,7 +918,9 @@ public class CustomDataCaptureService {
         uiElements.addAll(uiElementsWithRevisions);
         Map<Long, GUiElements> elementsMap = new HashMap<>();
         for(GUiElements gUiElement : uiElements) {
-            elementsMap.put(gUiElement.getElementId(), gUiElement);
+            if (gUiElement != null) {
+                elementsMap.put(gUiElement.getElementId(), gUiElement);
+            }
         }
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiRecordsToElements recordToElementRel : recordsToElements){
@@ -3454,17 +3463,49 @@ public class CustomDataCaptureService {
         return success;
     }
 
-    public TraceableConfigCustomDataResponseDTO getSavedCustomElementDataForTraceableConfig(TraceableConfigCustomDataRequestDTO request) {
+    public TraceableConfigCustomDataResponseDTO getSavedCustomElementDataForTraceableConfig(TraceableConfigCustomDataRequestDTO request) throws Exception {
+        // Upper level Custom Data
         TraceableConfigCustomDataResponseDTO response = new TraceableConfigCustomDataResponseDTO();
-        if (!isNull(request.getUlRev()) && !isNull(request.getUlsn()) && !request.getUpperLevelElementIdList().isEmpty()) {
-            List<TraceableCustomData> upperLevelCustomData = customElementDao.getUpperLevelCustomData(
-                    request.getUlsn(),
-                    request.getUlRev(),
-                    request.getBusinessUnit(),
-                    request.getUpperLevelElementIdList()
-            );
-            response.setCustomElementsData(upperLevelCustomData);
+        List<TraceableCustomData> upperLevelCustomData = customElementDao.getTraceableConfigCustomData(
+                request.getUlsn(),
+                request.getUlRev(),
+                request.getBusinessUnit(),
+                request.getUpperLevelElementIdList(),
+                true
+        );
+        response.setCustomElementsData(upperLevelCustomData);
+
+        // Lower level Custom Data
+        TcGetResponseDTO tcGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(new TcGetLowerRequestDTO(request.getUlsn()));
+        List<LowerLevelResponseDTO> lowerLevelList = tcGetResponseDTO.getLowerConfigurationList();
+        List<GUiElements> elements = customElementDao.getLatestElementsByIds(new HashSet<>(request.getLowerLevelElementIdList()));
+        Map<Long, GUiElements> idToElement = ListUtils.listToMap(elements, GUiElements::getElementId);
+        List<TraceableCustomData> lowerLevelCustomData = customElementDao.getTraceableConfigCustomData(
+                request.getUlsn(),
+                request.getUlRev(),
+                request.getBusinessUnit(),
+                request.getLowerLevelElementIdList(),
+                false
+        );
+        Map<String, TraceableCustomData> lowerLevelToCustomDataMap = new HashMap<>();
+        for (TraceableCustomData customData : lowerLevelCustomData) {
+            lowerLevelToCustomDataMap.put(customData.getLlsn() + "+" + customData.getElementId(), customData);
         }
+        for (LowerLevelResponseDTO lowerLevel : lowerLevelList) {
+            lowerLevel.setCustomElementDataMap(new HashMap<>());
+            for (Long elementId : request.getLowerLevelElementIdList()) {
+                TraceableCustomData customData = lowerLevelToCustomDataMap.get(lowerLevel.getLlsn() + "+" + elementId);
+                if (isNull(customData)) {
+                    customData = new TraceableCustomData();
+                    customData.setElementId(elementId);
+                    customData.setBusinessUnit(userInfo.getBusinessUnit());
+                    customData.setGUiElementsFk(idToElement.get(elementId).getGUiElementsPk());
+                }
+                lowerLevel.getCustomElementDataMap().put(elementId, customData);
+            }
+        }
+        response.setLowerLevelList(lowerLevelList);
+
         return response;
     }
 }

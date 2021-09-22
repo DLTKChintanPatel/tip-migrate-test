@@ -1,4 +1,4 @@
-// LINT_TAG E8BDC1443B8D036A23C8E062588C4746D6E1371D7D9F5800A1950A640BE356A
+// LINT_TAG A13B0D5AAD95510275E22FF103AB257B09665A93D07C6390E0669769EE912DC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2241,15 +2241,15 @@ public class CustomElementDAO extends BaseDAO {
         return (T) cr.uniqueResult();
     }
 
-    public List<TraceableCustomData> getUpperLevelCustomData(Long ulsn, BigDecimal ulRev, String businessUnit, List<Long> elementIds) {
+    public List<TraceableCustomData> getTraceableConfigCustomData(Long ulsn, BigDecimal ulRev, String businessUnit, List<Long> elementIds, boolean isUpperLevel) {
         List<QueryCondition> conditions = new ArrayList<>();
         if (elementIds != null && !elementIds.isEmpty()) {
             conditions.add(new QueryCondition(ConditionType.IN, "elementId", elementIds));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", ulsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
-        conditions.add(new QueryCondition(ConditionType.EQ, "llsn", 0));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(isUpperLevel ? ConditionType.EQ : ConditionType.GT, "llsn", 0));
         return queryList(TraceableCustomData.class, conditions);
     }
 }

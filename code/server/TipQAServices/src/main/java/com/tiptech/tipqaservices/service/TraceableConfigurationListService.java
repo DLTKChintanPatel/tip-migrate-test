@@ -1,4 +1,4 @@
-// LINT_TAG 1E03D56268804B2471382D3D9E8635E26CE6D29CB3006A6ADC0D0431C48D15B9
+// LINT_TAG 7A5D50DE21FE8553534DD19B458EF24233AF9A62F0217D5D186C70A02720AA8A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1261,6 +1261,7 @@ public class TraceableConfigurationListService {
                 LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
                 lowerConfigurationDTO.setUlRev(UlRev);
                 lowerConfigurationDTO.setIsModified(true);
+                SnLowerLevel newSnLowerLevel = new SnLowerLevel();
 
                 if(isNull(lowerConfigurationDTO.isIsDeleted()) || isNull(lowerConfigurationDTO.isIsInserted()) || isNull(lowerConfigurationDTO.isIsModified())) {
                     throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
@@ -1282,7 +1283,7 @@ public class TraceableConfigurationListService {
                     memosDAO.deleteMemo("SN", requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn());
                 }
                 else if(lowerConfigurationDTO.isIsInserted()) {
-                    SnLowerLevel newSnLowerLevel = new SnLowerLevel();
+                    newSnLowerLevel = new SnLowerLevel();
                     newSnLowerLevel.setLlOrder(1);
                     newSnLowerLevel.setAttachmentGrp(0);
                     newSnLowerLevel.setTraceByDateCode("F");
@@ -1346,7 +1347,7 @@ public class TraceableConfigurationListService {
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
-                    SnLowerLevel newSnLowerLevel = new SnLowerLevel();
+                    newSnLowerLevel = new SnLowerLevel();
                     BeanUtils.copyProperties(newSnLowerLevel, oldSnLowerLevel);
                     BeanUtils.copyProperties(newSnLowerLevel, lowerConfigurationDTO);
                     if(isNull(lowerConfigurationDTO.isIsTextRevised())) {
@@ -1389,14 +1390,27 @@ public class TraceableConfigurationListService {
                     }
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(oldSnLowerLevel);
                 }
+
+                // Updataing Lower Level Custom data
+                for (Map.Entry<Long, TraceableCustomData> entry : lowerConfigurationDTO.getCustomElementDataMap().entrySet()) {
+                    TraceableCustomData customData = entry.getValue();
+                    customData.setUlRev(newSnLowerLevel.getUlRev());
+                    customData.setLlsn(newSnLowerLevel.getLlsn());
+                    customData.setUlsn(newSnLowerLevel.getLlUlsn());
+                    customData.setWhoModified(userInfo.getLoginId());
+                    customData.setDateModified(dateUtils.getCurrentUTCDate());
+                    customData.setBusinessUnit(userInfo.getBusinessUnit());
+                    customElementDAO.saveOrUpdate(customData);
+                }
             }
 
-            // Updating ulRev of existing Custom Element Data
-            List<TraceableCustomData> upperLevelCustomData = customElementDAO.getUpperLevelCustomData(
+            // Updataing Upper Level Custom data
+            List<TraceableCustomData> upperLevelCustomData = customElementDAO.getTraceableConfigCustomData(
                     newSnUpperLevel.getUlsn(),
-                    newSnUpperLevel.getUlRev(),
+                    requestDTO.getUlRev(), // Old UlRev
                     newSnUpperLevel.getBusinessUnit(),
-                    null
+                    null,
+                    true
             );
             for (TraceableCustomData customData : upperLevelCustomData) {
                 customData.setUlRev(newSnUpperLevel.getUlRev());
@@ -1405,7 +1419,7 @@ public class TraceableConfigurationListService {
 
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
             response.setSuccess("T");
-            response.setUlRev(UlRev);
+            response.setSnUpperLevel(newSnUpperLevel);
             response.setLowerConfigurationList(responseConfigList);
             if(snSetup.getEnableLowerTraceConfEmail().equals("T") && (addedLowerLevelConfigurations.size() > 0 || deletedLowerLevelConfigurations.size() > 0)) {
                 try{
@@ -4515,7 +4529,7 @@ public class TraceableConfigurationListService {
         }else if(requestDTO.getInventoryItemNumber() != null && requestDTO.getWorkOrder() != null && requestDTO.getLotCode() != null){
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(),requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits);
         }else if(requestDTO.getUlsn() != 0) {
-            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits);
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), busUnit, businessUnits);
         }
 
         if(snUpperLevelDto == null) {

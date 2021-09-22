@@ -1,4 +1,4 @@
-// LINT_TAG C91AD4BD5C232E9D28C3736A0AB133B3D5DE66E2F4BECE6C08C5DF77D85BB331
+// LINT_TAG 9ACC1CD6C7E7C94B043C92D4BB5C19E837FF2A8FEBAC5F23F402336D3C9274CF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -7,19 +7,12 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public class TraceableConfigCustomDataRequestDTO extends BaseDTO {
-    private List<Long> upperLevelElementIdList;
     private Long ulsn;
     private BigDecimal ulRev;
     private String screenName;
     private String businessUnit;
-
-    public List<Long> getUpperLevelElementIdList() {
-        return upperLevelElementIdList;
-    }
-
-    public void setUpperLevelElementIdList(List<Long> upperLevelElementIdList) {
-        this.upperLevelElementIdList = upperLevelElementIdList;
-    }
+    private List<Long> upperLevelElementIdList;
+    private List<Long> lowerLevelElementIdList;
 
     public Long getUlsn() {
         return ulsn;
@@ -51,5 +44,21 @@ public class TraceableConfigCustomDataRequestDTO extends BaseDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public List<Long> getUpperLevelElementIdList() {
+        return upperLevelElementIdList;
+    }
+
+    public void setUpperLevelElementIdList(List<Long> upperLevelElementIdList) {
+        this.upperLevelElementIdList = upperLevelElementIdList;
+    }
+
+    public List<Long> getLowerLevelElementIdList() {
+        return lowerLevelElementIdList;
+    }
+
+    public void setLowerLevelElementIdList(List<Long> lowerLevelElementIdList) {
+        this.lowerLevelElementIdList = lowerLevelElementIdList;
     }
 }
