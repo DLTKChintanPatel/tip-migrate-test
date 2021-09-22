@@ -1,4 +1,4 @@
-// LINT_TAG A529A16023BE9402AEFA54FC84148C9D38F25BCA970C38A1057D82EF833280D3
+// LINT_TAG 152B17F7B8C5CFA4F140D4D3C1F034343ACD8B66E76AA86CBFF52633E8456D2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7074,7 +7074,7 @@ public class CommonCodeMaintService {
         snEventDAO.saveOrUpdateObjects(saveUpdateEventPartNumberRelList);
         snEventDAO.deleteObjects(deleteEventPartNumberRelList);
         List<SnEventPartNumberRel> activeEventPartNumberRel =
-                allEventPartNumberRel.stream().filter(rel -> "T".equals(rel.getRStatus())).collect(Collectors.toList());
+                allEventPartNumberRel.stream().filter(rel -> "A".equals(rel.getRStatus())).collect(Collectors.toList());
         List<SnEventSegmentRel> segmentRelList = snEventDAO.getActualEventSegmentRelList(req.getBusinessUnit(), req.getEventType(), "A");
         List<SnEventSegmentRel> newSegmentRelList = new ArrayList<>();
         for (SnEventPartNumberRel eventPartNumberRel : activeEventPartNumberRel) {
@@ -7082,7 +7082,7 @@ public class CommonCodeMaintService {
             for(GItemMasterRelSegment relSegment : relSegmentList) {
                 boolean found = false;
                 for (int i = 0; i < newSegmentRelList.size(); i++) {
-                    SnEventSegmentRel segmentRel = segmentRelList.get(i);
+                    SnEventSegmentRel segmentRel = newSegmentRelList.get(i);
                     if (!isNull(relSegment.getOrigBusinessUnit()) && relSegment.getOrigBusinessUnit().equals(segmentRel.getOrigBusinessUnit()) &&
                             relSegment.getElementId() == segmentRel.getElementId()) {
                         found = true;
@@ -7108,6 +7108,7 @@ public class CommonCodeMaintService {
                     newSegmentRel.setElementId(relSegment.getElementId());
                     newSegmentRel.setOrigBusinessUnit(relSegment.getOrigBusinessUnit());
                     newSegmentRel.setRStatus("A");
+                    newSegmentRel.setAppliesToEvent("T");
                     newSegmentRelList.add(newSegmentRel);
                 }
             }
