@@ -243,7 +243,7 @@ public class DatabaseConnection {
 
     public static void runSQLFile(ConnectionSettings connectionSettings, 
             String serverName, File file) throws Exception {
-        String severTimeZoneId = TimeZone.getDefault().getID();
+        String severTimeZoneId = Utils.getDBTimeZoneID();
         ProcessBuilder processBuilder = new ProcessBuilder();
         String sqlCommand;
         Process proc;
