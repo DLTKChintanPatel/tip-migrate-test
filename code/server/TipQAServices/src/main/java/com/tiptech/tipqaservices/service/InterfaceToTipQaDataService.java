@@ -9366,6 +9366,7 @@ stgSpecificCriteria.getSiteCode() : null,
         ncLineDReqDTO.setNcsn(ncsn);
         ncLineDReqDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         ncLineDReqDTO.setNcLineDList(nclineDList);
+        ncLineDReqDTO.setFromInterface(true);
         nonconformanceService.saveNclineDForNc(ncLineDReqDTO);
     }
 
