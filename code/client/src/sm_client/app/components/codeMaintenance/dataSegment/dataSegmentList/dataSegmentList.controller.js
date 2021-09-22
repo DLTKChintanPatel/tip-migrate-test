@@ -1,4 +1,4 @@
-// LINT_TAG EC79B4459E82FD46B8B489FEE51DBDADDE099E8BF365F55BABC19084FA6E749A
+// LINT_TAG F800A66B96DE1549527EC8D91967FCAC77F60795F587E2F6401B3906B3766A25
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -21,6 +21,8 @@ class DataSegmentListController extends DataSegmentController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.saveDataDisable = true;
+        this.domain.disableNavigation = false;
+        this.domain.disableReactivate = false;
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();
         let self1 = this;
