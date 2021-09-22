@@ -1,4 +1,4 @@
-// LINT_TAG D357B98B84DF5B4A79D5B5EB04298C2674A761F052BACAEF41E063B79CF12A65
+// LINT_TAG 5A67D679110B2837714AA43A635873173E9D06BBB72B19D235A1818E967D352
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2585,7 +2585,7 @@ public class ReceivingInspectionService {
                 if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
                     List<String> serialNumbers = getSerialList(req.getSerialList());
                     if (serialNumbers != null && !serialNumbers.isEmpty()) {
-                        List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                        List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers, riRecord.getInspOrigin());
 
                         if (!curList.isEmpty()) {
                             if ("M".equals(riSetup.getCheckDupPnSn())) {
@@ -5072,7 +5072,7 @@ public class ReceivingInspectionService {
                 (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
             if(serialNumbers != null && !serialNumbers.isEmpty()) {
-                List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers, riRecord.getInspOrigin());
                 if (!curList.isEmpty()) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
@@ -6188,8 +6188,6 @@ public class ReceivingInspectionService {
 
         if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
-        } else if (MRP_TYPE.TIPQA.getValue().equals(req.getRiRecord().getHostMrpType())) {
-            saveGHostTransGeneric(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
         } else {
             saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
         }
@@ -6520,9 +6518,6 @@ public class ReceivingInspectionService {
             receivingDAO.saveRiRecord(session, riRecord);
             if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType())) {
                 saveGHostTransDeltek(riRecord, riTransactList, origRiRecord);
-            } else if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
-                List<RiTransactDTO> oldRiTransactList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
-                saveGHostTransGeneric(riRecord, riTransactList, oldRiTransactList, origRiRecord);
             } else {
                 List<RiTransactDTO> oldRiTransactList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
                 saveGHostTrans(riRecord, riTransactList, oldRiTransactList, origRiRecord);
@@ -7506,6 +7501,9 @@ public class ReceivingInspectionService {
         } else {
             //Handle LOT, SERIAL, etc... 
             boolean shouldCorrectPreviousTransaction = !("T".equals(bu.getSendOnlyCompletedReceiver()));
+            if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
+                shouldCorrectPreviousTransaction = true;
+            }
             Map< String, Map<String, BigDecimal> > hostOrderNumberToQtyMap = mergeRiTransactQuantityByHostOrderNumber(transactList, olRiTransactList, riTransToUpdate, shouldCorrectPreviousTransaction);
             for(String hostOrderNumber: hostOrderNumberToQtyMap.keySet()) {
                 Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
