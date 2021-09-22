@@ -1,4 +1,4 @@
-// LINT_TAG BE7F9CF9F9783134C90B1113B28B7A126F3C5E3D034F0707246DB010DB97529F
+// LINT_TAG CB4233C408A27AD3DBBD986BD4C3C1E49CFB3F8FB250CCEDA39B73F2DDF6D617
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -643,26 +643,14 @@ class CharManagementFormViewController extends CharManagementController {
                         self.currentBubbleId = bubbleElement.id;
                         self.currentBubbleRecord = self.getBubble(bubbleElement.id, self.domain.bubbleList);
                         if (self.currentBubbleRecord) {
-                            self.charDimensionsList = JSON.parse(self.currentBubbleRecord.charDimPropertiesString);
-                            if (self.charDimensionsList && self.isNullOrEmptyString(self.charDimensionsList[0].critCode)) {
-                                if (self.charDimensionsList.length > 1) {
-                                    let i = 1;
-                                    self.charDimensionsList.forEach(row => {
-                                        row.critCode += bubbleElement.id + "." + i;
-                                        i++;
-                                    });
-                                } else {
-                                    self.charDimensionsList[0].critCode = bubbleElement.id + "";
-                                }
-                                self.charDimEdited = true;
-                            }
+                            self.charDimensionsList = JSON.parse(self.currentBubbleRecord.charDimProperties);
                             self.currentBubbleRow = (self.charDimensionsList && self.charDimensionsList.length > 0) ?
                                 self.charDimensionsList[0] : {};
                             self.currentBubbleRowIndex = 0;
                         }
                         self.charDimEnabled = self.currentBubbleRecord.bubbleState == "N";
                         self.acceptEditLabel = self.charDimEnabled ? self.getVariMessage("ACCEPT") : self.getVariMessage("EDIT");
-                        self.updateCharDim(self, self.currentBubbleRecord.bubbleTextString);
+                        self.updateCharDim(self, self.currentBubbleRecord.bubbleText);
                         self.prepareHint(self, 1, self.charDimensionsList.length);
                         if (!self.charDimensionPaneVisible) {
                             self.showCharDimensionPanel();
@@ -1559,16 +1547,16 @@ class CharManagementFormViewController extends CharManagementController {
             "width":  this.detectionParams.width
         };
         let bubble = {
-            "gCharManagementPk":    this.domain.currentSelectedRecord.gCharManagementPk,
-            "bubbleNo":             this.newBubbleNo,
-            "bubbleLocationString": JSON.stringify(bubbleLocation),
-            "bubbleState":          "N",
-            "bubbleTextString":     text,
-            "businessUnit":         this.userData.businessUnit,
-            "rStatus":              "A",
-            "pageNo":               this.currentPage
+            "gCharManagementPk": this.domain.currentSelectedRecord.gCharManagementPk,
+            "bubbleNo":          this.newBubbleNo,
+            "bubbleLocation":    JSON.stringify(bubbleLocation),
+            "bubbleState":       "N",
+            "bubbleText":        text,
+            "businessUnit":      this.userData.businessUnit,
+            "rStatus":           "A",
+            "pageNo":            this.currentPage
         };
-        bubble.charDimPropertiesString = this.initCharDimProperties(text);
+        bubble.charDimProperties = this.initCharDimProperties(text);
         this.domain.bubbleList.push(bubble);
         this.domain.updatedBubbleList.push(lodash.cloneDeep(bubble));
         this.stage.update();
@@ -1579,10 +1567,10 @@ class CharManagementFormViewController extends CharManagementController {
         self.domain.bubbleList.forEach(bubble => {
             if (bubble.pageNo == self.currentPage && bubble.rStatus == "A") {
                 self.newBubbleNo = bubble.bubbleNo;
-                let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
+                let bubbleLocation = JSON.parse(bubble.bubbleLocation);
                 self.detectionParams = bubbleLocation;
                 self.detectionParams.bubbleState = bubble.bubbleState;
-                self.postDetection(bubble.bubbleTextString, true);
+                self.postDetection(bubble.bubbleText, true);
             }
         });
     }
@@ -1670,9 +1658,9 @@ class CharManagementFormViewController extends CharManagementController {
                 "height": this.detectionParams.height,
                 "width":  this.detectionParams.width
             };
-            this.domain.bubbleList[bubbleIndex].bubbleTextString = text;
-            this.domain.bubbleList[bubbleIndex].bubbleLocationString = JSON.stringify(bubbleLocation);
-            this.domain.bubbleList[bubbleIndex].charDimPropertiesString = this.initCharDimProperties(text);
+            this.domain.bubbleList[bubbleIndex].bubbleText = text;
+            this.domain.bubbleList[bubbleIndex].bubbleLocation = JSON.stringify(bubbleLocation);
+            this.domain.bubbleList[bubbleIndex].charDimProperties = this.initCharDimProperties(text);
             let updatedIndex = this.getBubbleIndex(id, this.domain.updatedBubbleList);
             if (updatedIndex > -1) {
                 this.domain.updatedBubbleList[updatedIndex] = lodash.cloneDeep(this.domain.bubbleList[bubbleIndex]);
@@ -1746,13 +1734,13 @@ class CharManagementFormViewController extends CharManagementController {
         if (self.charDimEdited) {
             self.charDimEdited = false;
             self.charDimensionsList[self.currentBubbleRowIndex] = self.currentBubbleRow;
-            self.currentBubbleRecord.charDimPropertiesString = JSON.stringify(self.charDimensionsList);
+            self.currentBubbleRecord.charDimProperties = JSON.stringify(self.charDimensionsList);
             if (self.charDimTextEdited) {
                 let updatedText = "";
                 self.charDimensionsList.forEach(row => {
                     updatedText += row.rowText + '\n';
                 });
-                self.currentBubbleRecord.bubbleTextString = updatedText;
+                self.currentBubbleRecord.bubbleText = updatedText;
                 self.charDimTextEdited = false;
             }
             let updatedIndex = self.getBubbleIndex(self.currentBubbleId, self.domain.updatedBubbleList);
@@ -2045,10 +2033,10 @@ class CharManagementFormViewController extends CharManagementController {
         let element = self.getBubbleElement(self.currentBubbleId);
         if (bubble) {
             this.removeIfPreviousExist(this.headerToMap);
-            this.charManagementRecord[this.headerToMap] = bubble.bubbleTextString.replaceAll("\n", "");
+            this.charManagementRecord[this.headerToMap] = bubble.bubbleText.replaceAll("\n", "");
             bubble.bubbleType = "H";
             bubble.mappedField = this.headerToMap;
-            let location = JSON.parse(bubble.bubbleLocationString);
+            let location = JSON.parse(bubble.bubbleLocation);
             this.bubbleUpdated(bubble.bubbleNo, 0, false);
             this.drawLinkedIcon(element, location.x + location.width - 10, location.y - 30);
             this.dataModified();
@@ -2218,9 +2206,9 @@ class CharManagementFormViewController extends CharManagementController {
         let self = this;
         if (existingBubbles && existingBubbles.length > 0) {
             existingBubbles.forEach(b => {
-                let element = self.bubbleElements.find(elem => elem.value == b.bubbleTextString);
+                let element = self.bubbleElements.find(elem => elem.value == b.bubbleText);
                 if (element) {
-                    let location = JSON.parse(b.bubbleLocationString);
+                    let location = JSON.parse(b.bubbleLocation);
                     if (self.checkIfOverlap(element.location, location)) {
                         self.colorCircle(element.circle, self.acceptedBubbleColor);
                     }
@@ -2237,7 +2225,7 @@ class CharManagementFormViewController extends CharManagementController {
             let bubbleNo = criteriaToBubbleMap[criteria.critCode];
             if (bubbleNo) {
                 let bubble = self.getBubble(bubbleNo, self.domain.bubbleList);
-                let bubbleLocation = JSON.parse(bubble.bubbleLocationString);
+                let bubbleLocation = JSON.parse(bubble.bubbleLocation);
                 let bufferCanvas = document.getElementById('cropped');
                 let bufferContext = bufferCanvas.getContext('2d');
                 bufferCanvas.width = self.attachmentSize * self.scale;
