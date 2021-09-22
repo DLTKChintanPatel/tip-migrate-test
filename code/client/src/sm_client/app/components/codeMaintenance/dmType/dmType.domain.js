@@ -1,5 +1,5 @@
 
-// LINT_TAG B0FE000B200CD7817A51A6227B4CD699B50DFE6D7F54CAA3A836AB6DF8810E50
+// LINT_TAG 635E945609DB2B83E183F657F6DE90B9FEEF8266E6DD7E76834018A2CF62D448
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -115,7 +115,8 @@ class dmTypeDomain {
                 "useEmailForDm":        userData.businessUnitObj.useEmailForDm,
                 "notiTempltWarnUser":   'Default DM Escalation Template',
                 "notiTempltEscalation": 'Default DM Escalation Template',
-                "notiTempltReassigned": 'Default DM Notification Template'
+                "notiTempltReassigned": 'Default DM Notification Template',
+                "requireCompleteCm":    'F'
             }
 
         };

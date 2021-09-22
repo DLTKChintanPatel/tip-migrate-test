@@ -1,4 +1,4 @@
-// LINT_TAG A4FBE097DB722F37BCF89C0E1E5303E113108EA42AA32905427E52AFDD7F4D0F
+// LINT_TAG A00526CCC0EC75D64818548CE05AD97A74B97549AD5FFA845F7AFC0B9771517F
 'use strict';
 import $log from 'hlog';
 
@@ -136,11 +136,11 @@ class PlanningApprovalTypeDomain {
 
     resetQueryModel() {
         this.queryModel = {
-            "active":                  true,
-            "planningApprovalType":    '',
-            "planningApprovalDesc":    '',
-            "approvalGroup":           '',
-            "requireCompleteCmRecord": false
+            "active":               true,
+            "planningApprovalType": '',
+            "planningApprovalDesc": '',
+            "approvalGroup":        '',
+            "requireCompleteCm":    undefined
         };
     }
 

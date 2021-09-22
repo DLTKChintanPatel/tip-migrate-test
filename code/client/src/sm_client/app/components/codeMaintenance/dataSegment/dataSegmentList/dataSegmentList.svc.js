@@ -1,4 +1,4 @@
-// LINT_TAG 39035951E42D1314F6D19D26ADBD38CA8981D231124A8A9DA749C3E0C33B1204
+// LINT_TAG D3DDAE56A92F162497B89C6DF265A34D93F01F20DDD686D0AA73F8664EE15AA5
 'use strict';
 
 class dataSegmentListService {
@@ -190,7 +190,7 @@ class dataSegmentListService {
             },
             {
                 "alignment":          'center',
-                "dataField":          'appliesToFME',
+                "dataField":          'appliesToCM',
                 "caption":            lang.APPLIES_TO_CM,
                 "dataType":           'boolean',
                 "calculateCellValue": (data) => {
