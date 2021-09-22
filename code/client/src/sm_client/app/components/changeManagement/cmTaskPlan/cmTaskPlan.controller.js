@@ -1,4 +1,4 @@
-// LINT_TAG 5E85D7696635B1B4AE1F0CADBC9313D4E054E1AAA34561373F2A654DEF8D7A26
+// LINT_TAG 7CB5F7ACF6D8CB5160D4BAA766EA4AD0CEDF8D4E5141883F1CC467BBB93CEB8
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -150,7 +150,10 @@ class CmTaskPlanController extends ChangeManagementController {
                     e.component.selectRowsByIndexes(0);
                 }
             } else if (self.cmTaskPlanGridData) {
-                let index = self.cmTaskPlanGridData.findIndex(element => element.taskCode === keys[0].taskCode);
+                let index = self.cmTaskPlanGridData.findIndex(element => element.cmTaskPlanPk === keys[0].cmTaskPlanPk);
+                if (index == -1 && self.selectedCmTaskPlanRowIndex >= self.cmTaskPlanGridData.length) {
+                    index = self.cmTaskPlanGridData.length - 1;
+                }
                 if (index >= 0) {
                     self.selectedCmTaskPlanRowIndex = index;
                     e.component.selectRows(keys[0], true);
@@ -991,7 +994,7 @@ class CmTaskPlanController extends ChangeManagementController {
     updateViews() {
         let row = this.getSelectedRow();
         if (row) {
-            let index = this.cmTaskPlanGridData.findIndex(element => element.taskCode === row.taskCode);
+            let index = this.cmTaskPlanGridData.findIndex(element => element.cmTaskPlanPk === row.cmTaskPlanPk);
             if (index >= 0) {
                 if (row.isTaskPlanTextRevised != 'T' && row.isResultTextRevised != 'T' ) {
                     this.updateMemoText(row);
