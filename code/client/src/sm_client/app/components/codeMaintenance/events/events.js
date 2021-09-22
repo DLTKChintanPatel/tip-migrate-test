@@ -1,4 +1,4 @@
-// LINT_TAG FB8A707A9E726AB574A39F165F0EBA3FA6EA894523E065E0A19EADDC17BAFB56
+// LINT_TAG EC1DFEE1E8F960D57B59715A30F380DCF6B5F058733255B77DC1A457D3F213D5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,6 +13,7 @@ import eventsService from './events.svc';
 import eventsQuery from './eventsQuery/eventsQuery';
 import eventsList from './eventsList/eventsList';
 import eventsFormView from './eventsFormView/eventsFormView';
+import eventsPartNumberRelation from './eventsPartNumberRelation/eventsPartNumberRelation';
 import eventsDomain from './events.domain';
 
 import 'angular-ui-sortable';
@@ -23,7 +24,8 @@ let events = angular.module('events', [
     messageDialogBox.name,
     eventsQuery.name,
     eventsList.name,
-    eventsFormView.name
+    eventsFormView.name,
+    eventsPartNumberRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

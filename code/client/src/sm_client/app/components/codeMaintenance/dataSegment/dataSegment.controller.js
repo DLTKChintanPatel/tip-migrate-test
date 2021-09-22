@@ -1,4 +1,4 @@
-// LINT_TAG DB1D2BA4B2A28D305C6DA8E16D17B5D3DF0B50115C844F8C94F49EDA5FCBA362
+// LINT_TAG 7D5C8B7C5A966CFCF2BB6AEC9E219A3BD61E66612E11EAF65BEB7A384AA7411F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -17,6 +17,8 @@ class DataSegmentController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.dataSegmentService = datasegmentservice;
         this.vari = this.dataService.returnLanguage();
+        this.domain.disableNavigation = true;
+        this.domain.disableReactivate = true;
 
         this.validateUnAuthorizedAccess("MDfrmDataSegments953", "NOT_AUTHORIZED");
         if ($stateParams && $stateParams.accessType) {
@@ -62,6 +64,48 @@ class DataSegmentController extends ComponentController {
         this.domain.elementType = "";
         this.domain.label = "";
         this.segmentScope.$broadcast('CREATE_SEGMENT');
+    }
+
+    triggerDelete() {
+        this.deleteCustomElement(false);
+    }
+
+    deleteCustomElement(confirm) {
+        let params = {
+            "guiElementsPk": this.domain.currentSelectedDataSegment.guiElementsPk,
+            "loginId":       this.userData.loginId,
+            "businessUnit":  this.userData.businessUnit
+        };
+        if (confirm) {
+            this.dataSegmentService.deleteCustomElement(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.success) {
+                        //let deletedGuiElementsPk = this.domain.currentSelectedDataSegment.guiElementsPk;
+                        //this.domain.currentSelectedDataSegment = "";
+                        //this.domain.elementType = "";
+                        //this.domain.label = "";
+                        //if (this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
+                        //    for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
+                        //        if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === deletedGuiElementsPk) {
+                        //            this.domain.dataSegmentGridData.splice(i, 1);
+                        //            break;
+                        //        }
+                        //    }
+                        //}
+                        this.removeFromGrid();
+                        this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+                        this.$state.go("app.datasegment.datasegmentlist");
+                    }
+                }
+                angular.element('#customElementDeleteConfirm').modal('hide');
+            });
+        } else {
+            angular.element('#customElementDeleteConfirm').modal('show');
+        }
     }
 
     deleteSegment() {
@@ -124,13 +168,14 @@ class DataSegmentController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedDataSegment = record;
-        let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-        let segmentType = segmentTypeList.find( x => x.id === record.elementType );
-        this.domain.elementType = segmentType ? segmentType.name : record.elementType;
-        //this.domain.elementType = record.elementType;
-        this.domain.label = record.label;
-        this.segmentScope.$broadcast('SEGMENT_RECORD_CHANGED');
+        if (record) {
+            this.domain.currentSelectedDataSegment = record;
+            let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+            let segmentType = segmentTypeList.find( x => x.id === record.elementType );
+            this.domain.elementType = segmentType ? segmentType.name : record.elementType;
+            this.domain.label = record.label;
+            this.segmentScope.$broadcast('SEGMENT_RECORD_CHANGED');
+        }
     }
 
     removeFromGrid() {
@@ -147,11 +192,11 @@ class DataSegmentController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 && !this.domain.disableNavigation) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) && !this.domain.disableNavigation) ? true : false;
     }
 }
 
