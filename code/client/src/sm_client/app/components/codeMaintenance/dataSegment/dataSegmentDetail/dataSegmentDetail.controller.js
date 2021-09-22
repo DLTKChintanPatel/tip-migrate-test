@@ -1,4 +1,4 @@
-// LINT_TAG 3DBE3CC0A3BBB8118BB83B59152F8057C43F0CD5E554B6F97C41BDDD57A1369
+// LINT_TAG 286AAA3B35905416A0AE91583B9C3B4F8F102261562B9222DD6D76D7CAB898CA
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -51,6 +51,8 @@ class DataSegmentDetailController extends DataSegmentController {
         this.nextTimeLapseId = 1;
         this.isTimeLapseRowInsertEditing = false;
         this.oldSegmentStyle = null;
+        this.domain.disableNavigation = false;
+        this.domain.disableReactivate = false;
         this.loadTimeLapseEventListGrid();
         this.loadData();
         $scope.$on('LANGUAGE_READY', function (event, arg) {
@@ -71,10 +73,7 @@ class DataSegmentDetailController extends DataSegmentController {
         $scope.$on('CREATE_SEGMENT', function (event, arg) {
             self.initNew();
         });
-        $scope.$on('DELETE_SEGMENT', function (event, arg) {
-            self.deleteCustomElement();
-        });
-
+        
         if ($stateParams.initNew) {
             self.initNew();
         }
@@ -614,6 +613,8 @@ class DataSegmentDetailController extends DataSegmentController {
 
     cancelChanges() {
         this.domain.saveDataDisable = true;
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = false;
         this.selectedTimeLapseIndex = 0;
         this.editCustomDataRow = false;
         this.isTimeLapseRowInsertEditing = false;
@@ -622,41 +623,6 @@ class DataSegmentDetailController extends DataSegmentController {
             this.timeLapseRowLookUp.splice(indexToRemove, 1);
         }
         this.loadData();
-    }
-
-    deleteCustomElement(confirm) {
-        let params = {
-            "guiElementsPk": this.segmentRecord.guiElementsPk,
-            "loginId":       this.userData.loginId,
-            "businessUnit":  this.userData.businessUnit
-        };
-        if (confirm) {
-            this.dataSegmentService.deleteCustomElement(params).then(data => {
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningModal').modal('show');
-                } else {
-                    if (data.success) {
-                        this.domain.currentSelectedDataSegment = "";
-                        this.domain.elementType = "";
-                        this.domain.label = "";
-                        if (this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
-                            for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
-                                if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === this.segmentRecord.guiElementsPk) {
-                                    this.domain.dataSegmentGridData.splice(i, 1);
-                                    break;
-                                }
-                            }
-                        }
-                        this.$state.go("app.datasegment.datasegmentlist");
-                    }
-                }
-                angular.element('#customElementDeleteConfirm').modal('hide');
-            });
-        } else {
-            angular.element('#customElementDeleteConfirm').modal('show');
-        }
     }
 
     updateDataSegmentGridListData(updatedSegmentRecord) {
@@ -771,6 +737,9 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.newRecord = false;
                     }
                     this.setUserAccess();
+                    this.domain.saveDataDisable = true;
+                    this.domain.createNewDisable = false;
+                    this.domain.deleteDisable = false;
                     //Redirect to previsous state when needed
                     if (this.redirectToState) {
                         this.$state.go(this.redirectToState);

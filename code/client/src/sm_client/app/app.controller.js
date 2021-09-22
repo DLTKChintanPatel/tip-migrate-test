@@ -1,4 +1,4 @@
-// LINT_TAG F7AB265584421EC138787192C354973C3C46EDF305068B9337C1A2A6A279E399
+// LINT_TAG EE1BD73AC7B9F2BCD0585983FEBAE7955709D834132FF79F37A2D5C65FABF80B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2549,6 +2549,13 @@ class AppController extends ComponentController {
                                         "url":        "app.traceableelementtransactions.traceableelementtransactionsquery",
                                         "parentName": "app.traceableelementtransactions",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTransHist214 ? this.userData.menuAccessMap.SNfrmSnTransHist214.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214') && this.userData.licenseInfo.fleetManagement,
+                                        "name":       lang.EVENTS,
+                                        "url":        "app.codemaintenance.events.eventsquery",
+                                        "parentName": "app.codemaintenance.events",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnEvents214 ? this.userData.menuAccessMap.SNfrmSnEvents214.accessType : "N"
                                     }
                                 ]
                             }
@@ -6091,6 +6098,13 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.apqprocessreporttype",
                                     //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
                                     // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmNotificationTemplate1135'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.cmnotificationtemplate",
+                                        "parentName": "app",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmNotificationTemplate1135 ? this.userData.menuAccessMap.CMfrmCmNotificationTemplate1135.accessType : "N"
+                                    },
                                 ]
                             }
                         ]

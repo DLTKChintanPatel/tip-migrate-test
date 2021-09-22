@@ -1,4 +1,4 @@
-// LINT_TAG C9CB3BB874976F4FA6BB4D08784944F8035E482D9E50F6259D8EB6F2AF4EDCD6
+// LINT_TAG BD997E37DBFD362D25A5E0F7C1B8B3164AD352ABEDF32FA410925E0CEFA195B0
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -75,7 +75,6 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     getCommonOperationMethods() {
         return {
-            "":  this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION
         };
@@ -249,7 +248,6 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.hostMrpType = null;
         this.operationRecord.hostOrganization = null;
         this.operationRecord.hostLastImportDate = null;
-        this.operationRecord.launchExternalType = "N";
         this.operationRecord.opControlFromHost = "F";
         this.operationRecord.opControlInspection = "F";
         this.operationRecord.opControlManufacturing = "T";
@@ -297,11 +295,17 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.isDataModified = true;
         this.warningMessage = "";
         this.operationMethodList = this.domain.alwEditRouteInspStepOnly ? this.getCommonOperationMethods() : this.getAllOperationMethods();
+        this.operationRecord.launchExternalType = this.getDefaultValueForLaunchExternalType();
+        this.operationMethodChanged();
         this.screenIsViewOnly = false;
         this.isNew = true;
         this.updateIsApprovalStatus();
         this.initializeDmTemplate();
         this.requiredToolChanged(false);
+    }
+
+    getDefaultValueForLaunchExternalType() {
+        return this.domain.alwEditRouteInspStepOnly ? "I" : "N";
     }
 
     requiredToolsListGridConfig(self) {
