@@ -12,6 +12,7 @@ DECLARE
 	filename VARCHAR(10);
 	res NUMBER;
 	ex NUMBER;
+	zid NUMBER;
 	oId VARCHAR(8);
 	fName VARCHAR(255);
 	mType VARCHAR(20);
@@ -38,7 +39,14 @@ BEGIN
 			where upper(column_name) = 'CONDITIONAL_FORMAT_ID' and upper(table_name) = 'CONDITIONAL_FORMAT';
 			
 		if (ex = 0) then
-			cnt := 0;
+			Select count(*) into zid
+				FROM Z_GLOBAL_ID WHERE NAME = 'CONDITIONAL_FORMAT_KEY';
+			if (zid = 0) then
+				cnt := 0;
+			else
+				SELECT NEXT_ID INTO cnt FROM Z_GLOBAL_ID WHERE NAME = 'CONDITIONAL_FORMAT_KEY';
+			end if;
+			
 			
 			OPEN cur; 
 			LOOP 
@@ -54,15 +62,11 @@ BEGIN
 			CLOSE cur;
 			
 			cnt := cnt + 1;
-			Select count(*) into ex
-				FROM Z_GLOBAL_ID WHERE NAME = 'CONDITIONAL_FORMAT_KEY';
 			
-			if (ex = 0) then
-				INSERT INTO Z_GLOBAL_ID (NAME, NEXT_ID) 
-				VALUES ('CONDITIONAL_FORMAT_KEY', cnt);
+			if (zid = 0) then
+				INSERT INTO Z_GLOBAL_ID (NAME, NEXT_ID) VALUES ('CONDITIONAL_FORMAT_KEY', cnt);
 			else
-				UPDATE Z_GLOBAL_ID SET NEXT_ID = cnt 
-				WHERE NAME = 'CONDITIONAL_FORMAT_KEY';
+				UPDATE Z_GLOBAL_ID SET NEXT_ID = cnt WHERE NAME = 'CONDITIONAL_FORMAT_KEY';
 			end if;
 		end if;
 		-- ----------------------------------------------------------------------

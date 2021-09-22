@@ -1,4 +1,4 @@
-// LINT_TAG 60654FC0CF000242E7063BBADCB5C42C0E9EDE3889866CDA683678F2E4E6EE9D
+// LINT_TAG E206FE3F23B19B46F0C2AB0C6DBD1CEE26ED56AF55B2CDB9578B691A275966E3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4845,16 +4845,17 @@ public class NotificationTemplateService {
             buList.add(ownerAcId.getDfltBusinessUnit());
         }
         GNotificationTemplate notificationTemplate = null;
-        
-        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Inventory Item Number:\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
+
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
+        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Inventory Item Number:<br>Inventory Item Number: <Inventory Item Number><br>Shelf Life Expiration Date: <Shelf Life Expiration Date><br>Shelf Life WIP Expiration Date: <Shelf Life WIP Expiration Date><br>";
         if (!inventoryRecordDTO.getInventoryItemNumber().trim().isEmpty()) {
             text = text.replace(generateKeyForFields(true, "Inventory Item Number"), sanitizeString(inventoryRecordDTO.getInventoryItemNumber()));
         }
         if (inventoryRecordDTO.getShelfLifeExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), sanitizeString(inventoryRecordDTO.getShelfLifeExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), sanitizeString(formatter.format(inventoryRecordDTO.getShelfLifeExpirationDate())));
         }
         if (inventoryRecordDTO.getShelfLifeWipExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Shelf Life WIP Expiration Date"), sanitizeString(inventoryRecordDTO.getShelfLifeWipExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Shelf Life WIP Expiration Date"), sanitizeString(formatter.format(inventoryRecordDTO.getShelfLifeWipExpirationDate())));
         }
 
         if (notificationTemplate == null) {
@@ -4900,15 +4901,16 @@ public class NotificationTemplateService {
         }
         GNotificationTemplate notificationTemplate = null;
 
-        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Inventory Item Number:\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
+        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Inventory Item Number:<br>Inventory Item Number: <Inventory Item Number><br>Shelf Life Expiration Date: <Shelf Life Expiration Date><br>Room Temperature Expiration Date: <Room Temperature Expiration Date><br>";
         if (!viewTransactionDTO.getInventoryItemNumber().trim().isEmpty()) {
             text = text.replace(generateKeyForFields(true, "Inventory Item Number"), sanitizeString(viewTransactionDTO.getInventoryItemNumber()));
         }
         if (viewTransactionDTO.getShelfLifeExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), sanitizeString(viewTransactionDTO.getShelfLifeExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), sanitizeString(formatter.format(viewTransactionDTO.getShelfLifeExpirationDate())));
         }
         if (viewTransactionDTO.getRoomTemperatureExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Room Temperature Expiration Date"), sanitizeString(viewTransactionDTO.getRoomTemperatureExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Room Temperature Expiration Date"), sanitizeString(formatter.format(viewTransactionDTO.getRoomTemperatureExpirationDate())));
         }
 
         if (notificationTemplate == null) {
@@ -4954,7 +4956,8 @@ public class NotificationTemplateService {
         }
         GNotificationTemplate notificationTemplate = null;
 
-        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Work Order:\n<Work Order>\n<Operation Code>\n<Step Order>\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
+        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Work Order:<br>Work Order: <Work Order><br>Inventory Item Number: <Inventory Item Number><br>Shelf Life Expiration Date: <Shelf Life Expiration Date><br>Shelf Life WIP Expiration Date: <Shelf Life WIP Expiration Date><br>Room Temperature Expiration Date: <Room Temperature Expiration Date><br>";
         if (!viewAllocationDTO.getWorkOrder().trim().isEmpty()) {
             text = text.replace(generateKeyForFields(true, "Work Order"), sanitizeString(viewAllocationDTO.getWorkOrder()));
         }
@@ -4962,13 +4965,13 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields(true, "Inventory Item Number"), sanitizeString(viewAllocationDTO.getInventoryItemNumber()));
         }
         if (viewAllocationDTO.getShelfLifeExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), sanitizeString(viewAllocationDTO.getShelfLifeExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), sanitizeString(formatter.format(viewAllocationDTO.getShelfLifeExpirationDate())));
         }
         if(viewAllocationDTO.getShelfLifeWipExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Shelf Life WIP Expiration Date"), sanitizeString(viewAllocationDTO.getShelfLifeWipExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Shelf Life WIP Expiration Date"), sanitizeString(formatter.format(viewAllocationDTO.getShelfLifeWipExpirationDate())));
         }
         if (viewAllocationDTO.getRoomTemperatureExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Room Temperature Expiration Date"), sanitizeString(viewAllocationDTO.getRoomTemperatureExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Room Temperature Expiration Date"), sanitizeString(formatter.format(viewAllocationDTO.getRoomTemperatureExpirationDate())));
         }
 
         if (notificationTemplate == null) {
@@ -5015,7 +5018,8 @@ public class NotificationTemplateService {
         }
         GNotificationTemplate notificationTemplate = null;
 
-        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Work Order:\n<Work Order>\n<Operation Code>\n<Step Order>\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
+        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Work Order:<br>Work Order: <Work Order><br>Operation Code: <Operation Code><br>Step Order: <Step Order><br>Inventory Item Number: <Inventory Item Number><br>Shelf Life Expiration Date: <Shelf Life Expiration Date><br>Shelf Life WIP Expiration Date: <Shelf Life WIP Expiration Date><br>Room Temperature Expiration Date: <Room Temperature Expiration Date><br>";
         if (!sfeWorkOrderDTO.getWorkOrder().trim().isEmpty()) {
             text = text.replace(generateKeyForFields(true, "Work Order"), sanitizeString(sfeWorkOrderDTO.getWorkOrder()));
         }
@@ -5029,13 +5033,13 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields(true, "Inventory Item Number"), excludeMaterial ? "" : sanitizeString(sfeWorkOrderDTO.getInventoryItemNumber()));
         }
         if (sfeWorkOrderDTO.getShelfLifeExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), excludeMaterial ? "" : sanitizeString(sfeWorkOrderDTO.getShelfLifeExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), excludeMaterial ? "" : sanitizeString(formatter.format(sfeWorkOrderDTO.getShelfLifeExpirationDate())));
         }
         if (sfeWorkOrderDTO.getShelfLifeWipExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Shelf Life WIP Expiration Date"), excludeMaterial ? "" : sanitizeString(sfeWorkOrderDTO.getShelfLifeWipExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Shelf Life WIP Expiration Date"), excludeMaterial ? "" : sanitizeString(formatter.format(sfeWorkOrderDTO.getShelfLifeWipExpirationDate())));
         }
         if (sfeWorkOrderDTO.getRoomTemperatureExpirationDate() != null) {
-            text = text.replace(generateKeyForFields(true, "Room Temperature Expiration Date"), excludeMaterial ? "" : sanitizeString(sfeWorkOrderDTO.getRoomTemperatureExpirationDate().toString()));
+            text = text.replace(generateKeyForFields(true, "Room Temperature Expiration Date"), excludeMaterial ? "" : sanitizeString(formatter.format(sfeWorkOrderDTO.getRoomTemperatureExpirationDate())));
         }
 
         if (notificationTemplate == null) {

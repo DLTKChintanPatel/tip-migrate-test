@@ -1,11 +1,11 @@
-// LINT_TAG 9A900B3F1A3A0ED5AA625D3835D328D7F81AF78C19D4494DB49F02675A16A89C
+// LINT_TAG F6BC1A4864A1AEDF7DF7F37AE9DF109EB98D30F168F4F117FA978A60C2633156
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -19,7 +19,6 @@ import java.util.Map;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public abstract class ConditionalFormatQueryProcessingService<T> {
 
@@ -59,17 +58,17 @@ public abstract class ConditionalFormatQueryProcessingService<T> {
         
         List<MasterBUDTO> masterBUDTOList = businessUnitDao.getBU(ownerId, true);
         for (MasterBUDTO item : masterBUDTOList) {
-            if (!businessUnitList.contains(item.getBusinessUnit())) {
-                List<String> securityGroups = securityDAO.getSecurityGroups(item.getBusinessUnit())
-                        .stream().map(record -> record.getSecurityGroup()).collect(Collectors.toList());
-                TcmPwadmin pwAdmin = securityDAO.getPwadmin(securityGroups, item.getBusinessUnit(), TcmPwadmin.class);
-                if (pwAdmin != null && pwAdmin.getConditionalFormattingAllowance() > 0) {
-                    businessUnitList.add(item.getBusinessUnit());
+            if (item.getBusinessUnit() != null && !item.getBusinessUnit().trim().isEmpty()) {
+                businessUnitList.add(item.getBusinessUnit());
+            }
+            for (ChildBUDTO chileItem : item.getChildBU()) {
+                if (chileItem.getChildBU() != null && !chileItem.getChildBU().trim().isEmpty()) {
+                    businessUnitList.add(chileItem.getChildBU());
                 }
             }
         }
         
-        return businessUnitList.stream().toList();
+        return securityDAO.getConditionalFormatAllowedBUList(ownerId, businessUnitList.stream().toList());
     }
     
     

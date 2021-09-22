@@ -13,6 +13,7 @@ select @filename = 'm210920c'
 DECLARE @res int
 
 DECLARE @ex int
+DECLARE @zid int
 
 DECLARE @oId nvarchar(8)
 DECLARE @fName nvarchar(255)
@@ -35,7 +36,12 @@ Begin
 	SET @ex = dbo.columnExists('CONDITIONAL_FORMAT', 'CONDITIONAL_FORMAT_ID');
 		IF @ex > 0
 		BEGIN
-			SET @cnt = 0;
+			SELECT @zid = COUNT(1) FROM Z_GLOBAL_ID WHERE NAME = 'CONDITIONAL_FORMAT_KEY';
+			IF @zid < 1 
+				SET @cnt = 0;
+			ELSE 
+				SELECT @cnt = NEXT_ID FROM Z_GLOBAL_ID WHERE NAME = 'CONDITIONAL_FORMAT_KEY';
+			
 			SET @cur = CURSOR FOR 
 				SELECT OWNER_ID, FORMAT_NAME, MODULE_TYPE FROM CONDITIONAL_FORMAT
 				
@@ -53,8 +59,7 @@ Begin
 			DEALLOCATE @cur;
 
 			SET @cnt += 1;
-			SELECT @ex = COUNT(1) FROM Z_GLOBAL_ID WHERE NAME = 'CONDITIONAL_FORMAT_KEY';
-			IF @ex < 1 
+			IF @zid < 1 
 				INSERT INTO Z_GLOBAL_ID VALUES ('CONDITIONAL_FORMAT_KEY', @cnt);
 			ELSE 
 				UPDATE Z_GLOBAL_ID SET NEXT_ID = @cnt WHERE NAME = 'CONDITIONAL_FORMAT_KEY';

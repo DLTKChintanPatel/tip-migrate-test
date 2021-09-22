@@ -1,4 +1,4 @@
-// LINT_TAG 15A3A88D9F5308EA9EF016A0CAAF2F08931D8F474B127B42108702AA0113F1CB
+// LINT_TAG DD5028B513F0CE85937202E38D5A86ADCC0BB919219FE66D96CA208FF128BD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3261,10 +3261,15 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("AND ( \n");
             sql.append("        SELECT count(1) from G_UI_CUSTOM_RECORDS custom \n");
             sql.append("        LEFT JOIN G_UI_RECORDS_TO_ELEMENTS relation ON relation.G_UI_CUSTOM_RECORDS_PK = custom.G_UI_CUSTOM_RECORDS_PK AND relation.SCREEN_NAME = 'shopData' \n");
-            sql.append("        LEFT JOIN G_UI_ELEMENTS elements ON relation.G_UI_ELEMENTS_PK = elements.G_UI_ELEMENTS_PK \n");
+            sql.append("        LEFT JOIN G_UI_ELEMENTS elements ON relation.G_UI_ELEMENTS_PK = elements.ELEMENT_ID AND relation.G_UI_ELEMENTS_REVISION = elements.REVISION \n");
             sql.append("        WHERE custom.MODULE_NAME = 'SN' \n");
             sql.append("        AND custom.MODULE_FK = G_OPERATION_HIST.G_OPERATION_PK \n");
             sql.append("        AND custom.MODULE_REV = G_OPERATION_HIST.REVISION \n");
+            sql.append("        AND custom.REVISION = ( SELECT MAX(max_custom.REVISION) \n");
+            sql.append("                                FROM G_UI_CUSTOM_RECORDS max_custom \n");
+            sql.append("                                WHERE max_custom.MODULE_NAME = 'SN' \n");
+            sql.append("                                AND max_custom.MODULE_FK = custom.MODULE_FK \n");
+            sql.append("                                AND max_custom.MODULE_REV = custom.REVISION ) \n");
             sql.append("        AND elements.ELEMENT_TYPE IS NOT NULL \n");
             if(timeControlledRequired) {
                 sql.append("        AND elements.ELEMENT_TYPE = 'timeControlled' \n");
