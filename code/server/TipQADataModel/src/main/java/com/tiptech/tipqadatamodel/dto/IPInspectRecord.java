@@ -1,4 +1,4 @@
-// LINT_TAG 2147B2775FA31638F737697DB5CA8532A3AD74388319B740095C7658FA126D70
+// LINT_TAG A57AC09BBC2D01D4FE6B8AEDE10FC74604EEBFB72792F0440358A93EFFD23322
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,10 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -22,8 +23,8 @@ import java.util.List;
  */
 public class IPInspectRecord {
 
-    @JsonSerialize( using = JsonDateDetailedSerializer.class )
-    @JsonDeserialize( using = JsonDateDetailedDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateInsp;
     private String workOrder;
     private String partNumber;
@@ -38,11 +39,11 @@ public class IPInspectRecord {
     private String workCenter;
     private BigDecimal lotQty;
     private String commRefNum;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date orderDate;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dueDate;
     private String location;
     private String project;
@@ -55,8 +56,8 @@ public class IPInspectRecord {
     private BigDecimal qtyScrap;
     private BigDecimal qtyMrb;
     private String country;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateCompleted;
     private String hostOrderNumber;
     private Long ipsn;
@@ -86,8 +87,8 @@ public class IPInspectRecord {
     private String hostOrganization;
     private String typeCode;
     private String isSerialized;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = UTCDateSerializer.class )
+    @JsonDeserialize( using = UTCDateDeserializer.class )
     private Date dateModified;
     private String whoModified;
     private Long revision;

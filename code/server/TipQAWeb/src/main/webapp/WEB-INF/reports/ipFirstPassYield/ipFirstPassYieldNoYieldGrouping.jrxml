@@ -63,7 +63,7 @@
 	<group name="Group1">
 		<groupFooter>
 			<band height="21">
-				<textField pattern="#.#######">
+				<textField pattern="#.#######" isBlankWhenNull="true">
 					<reportElement x="258" y="1" width="89" height="20" uuid="12dc5871-1545-4141-a4cb-26b8ba17c143">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -76,7 +76,7 @@
 					<textElement textAlignment="Center"/>
 					<textFieldExpression><![CDATA[$V{inspQtySum}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#.#######">
+				<textField pattern="#.#######" isBlankWhenNull="true">
 					<reportElement x="342" y="1" width="75" height="20" uuid="595d46ba-7a07-465e-87b3-aae25dabaa0c">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -89,7 +89,7 @@
 					<textElement textAlignment="Center"/>
 					<textFieldExpression><![CDATA[$V{ncQtySum}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#.#######">
+				<textField pattern="#.#######" isBlankWhenNull="true">
 					<reportElement x="424" y="1" width="75" height="20" uuid="35f716ca-14a2-47da-a649-9c39fec83a13">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -102,7 +102,7 @@
 					<textElement textAlignment="Center"/>
 					<textFieldExpression><![CDATA[$V{firstPassAcceptSum}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#.#######">
+				<textField pattern="#.#######" isBlankWhenNull="true">
 					<reportElement x="508" y="1" width="75" height="20" uuid="94b6b3b6-ada9-452f-8252-7a7b04fc5434">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>

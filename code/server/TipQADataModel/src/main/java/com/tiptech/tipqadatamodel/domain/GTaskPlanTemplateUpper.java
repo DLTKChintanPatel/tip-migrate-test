@@ -1,4 +1,4 @@
-// LINT_TAG B840A89B989F536E3565F02AD8FF88F72B2A63CF8613C250CAAA9BB7BB5C3A2F
+// LINT_TAG 6F1DD9539221E67E0770EF0207AB7B04962A9A46E73085FA6EDCC6D6A0C8A009
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 
@@ -26,11 +27,12 @@ public class GTaskPlanTemplateUpper extends DomainBase {
      private String RStatus;
      private String businessUnit;
      private String appliesToDM;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String appliesToAPQ;
+     private String appliesToCm;
      private List<GTaskPlanTemplateLower> gtaskPlanTemplateLower;
 
     public GTaskPlanTemplateUpper() {
@@ -145,5 +147,13 @@ public class GTaskPlanTemplateUpper extends DomainBase {
 
     public void setAppliesToAPQ(String appliesToAPQ) {
         this.appliesToAPQ = appliesToAPQ;
+    }
+
+    public String getAppliesToCm() {
+        return appliesToCm;
+    }
+
+    public void setAppliesToCm(String appliesToCm) {
+        this.appliesToCm = appliesToCm;
     }
 }

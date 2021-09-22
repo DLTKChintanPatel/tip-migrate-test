@@ -1,7 +1,12 @@
-// LINT_TAG C7B84AE7EBD2BDCFB8293A7047EF859DB5470763E337DD58109592B637B3BD5B
+// LINT_TAG 10E4F83190E2ADB1EBE53AD183710460626A6407CCDB3542FAFDF7DA5D3A2A46
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -31,6 +36,8 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
      private String VNumber;
      private String startedBy;
      private String whoModified;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private BigDecimal temperature;
      private BigDecimal humidity;

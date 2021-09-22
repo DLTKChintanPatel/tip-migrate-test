@@ -20,11 +20,6 @@
                 <comment>The Task Plan Serial Number.</comment>
             </column>
         </property>
-        <!--        <property name="parentTpsn" type="long">-->
-        <!--            <column name="PARENT_TPSN" precision="10" scale="0" not-null="true">-->
-        <!--                <comment>The Parent Task Plan Serial Number.</comment>-->
-        <!--            </column>-->
-        <!--        </property>-->
         <property name="rsksn" type="long">
             <column name="RSKSN" precision="10" scale="0" not-null="true">
                 <comment>The RSK record Task Plan Serial Number.</comment>
@@ -41,74 +36,44 @@
                 <comment>An alphanumeric field referring to the Item.</comment>
             </column>
         </property>
-        <property name="functions" type="string">
-            <column name="FUNCTIONS" length="255">
-                <comment>An alphanumeric field referring to the Functions.</comment>
+        <property name="risk" type="string">
+            <column name="RISK" length="30">
+                <comment>An alphanumeric field referring to the RISK.</comment>
             </column>
         </property>
-        <property name="requirements" type="string">
-            <column name="REQUIREMENTS" length="255">
-                <comment>An alphanumeric field referring to the Requirements.</comment>
+        <property name="ptAreasOfImp" type="string">
+            <column name="PT_AREAS_OF_IMP" length="25">
+                <comment>An alphanumeric field referring to the ptAreasOfImp.</comment>
             </column>
         </property>
-        <property name="failureMode" type="string">
-            <column name="FAILURE_MODE" length="255">
-                <comment>An alphanumeric field referring to the Failure Mode.</comment>
+        <property name="likelihood" type="string">
+            <column name="LIKELIHOOD" length="25">
+                <comment>An alphanumeric field referring to the likelihood.</comment>
             </column>
         </property>
-        <property name="effects" type="string">
-            <column name="EFFECTS" length="255">
-                <comment>An alphanumeric field referring to the Effects.</comment>
+        <property name="riskImpact" type="string">
+            <column name="RISK_IMPACT" length="25">
+                <comment>An alphanumeric field referring to the riskImpact.</comment>
             </column>
         </property>
-        <property name="severity" type="java.lang.Long">
-            <column name="SEVERITY" precision="10" scale="0">
-                <comment>A 1-10 numeric field referring to the Severity.</comment>
+        <property name="severity" type="string">
+            <column name="SEVERITY" length="25">
+                <comment>An alphanumeric field referring to the severity.</comment>
             </column>
         </property>
-        <property name="klass" type="string">
-            <column name="CLASS" length="1">
-                <comment>An A/B/C/D field referring to the Task Plan class.</comment>
-            </column>
-        </property>
-        <property name="causes" type="string">
-            <column name="CAUSES" length="255">
-                <comment>An alphanumeric field referring to the Causes.</comment>
-            </column>
-        </property>
-        <property name="preventionControl" type="string">
-            <column name="PREVENTION_CONTROL" length="255">
-                <comment>An alphanumeric field referring to the Prevention Control.</comment>
-            </column>
-        </property>
-        <property name="occurrence" type="java.lang.Long">
-            <column name="OCCURRENCE" precision="10" scale="0">
-                <comment>A 1-10 numeric field referring to the Occurrence.</comment>
-            </column>
-        </property>
-        <property name="detectionControl" type="string">
-            <column name="DETECTION_CONTROL" length="255">
-                <comment>An alphanumeric field referring to the Detection Control.</comment>
-            </column>
-        </property>
-        <property name="detection" type="java.lang.Long">
-            <column name="DETECTION" precision="10" scale="0">
-                <comment>A 1-10 numeric field referring to Detection.</comment>
+        <property name="riskRatio" type="long">
+            <column name="RISK_RATIO" precision="10" scale="0">
+                <comment>Revision: Numerical riskRatio of the document.</comment>
             </column>
         </property>
         <property name="caRequired" type="string">
             <column name="CA_REQUIRED" length="1" not-null="true" default="'F'">
-                <comment>A T/F field referring to CA Required</comment>
+                <comment>A T/F field referring to RSK Required</comment>
             </column>
         </property>
-        <property name="canumber" type="string">
+        <property name="caNumber" type="string">
             <column name="CANUMBER" length="10">
-                <comment>An alphanumeric field referring to the linked CA number</comment>
-            </column>
-        </property>
-        <property name="rpn" type="java.lang.Long">
-            <column name="RPN" precision="10" scale="0">
-                <comment>A numeric field referring to RPN.</comment>
+                <comment>An alphanumeric field referring to the linked RSK number</comment>
             </column>
         </property>
         <property name="action" type="string">
@@ -116,24 +81,24 @@
                 <comment>An alphanumeric field referring to the Action.</comment>
             </column>
         </property>
-        <property name="reEvalSeverity" type="java.lang.Long">
-            <column name="RE_EVAL_SEVERITY" precision="10" scale="0">
-                <comment>A 1-10 numeric field referring to Re-Evaluation Severity.</comment>
+        <property name="reEvalSeverity" type="string">
+            <column name="RE_EVAL_SEVERITY" length="25">
+                <comment>An alphanumeric field referring to the reEvalSeverity.</comment>
             </column>
         </property>
-        <property name="reEvalOccurrence" type="java.lang.Long">
-            <column name="RE_EVAL_OCCURRENCE" precision="10" scale="0">
-                <comment>A 1-10 numeric field referring to Re-Evaluation Occurrence.</comment>
+        <property name="reEvalLikelihood" type="string">
+            <column name="RE_EVAL_LIKELIHOOD" length="25">
+                <comment>An alphanumeric field referring to the reEvalLikelihood.</comment>
             </column>
         </property>
-        <property name="reEvalDetection" type="java.lang.Long">
-            <column name="RE_EVAL_DETECTION" precision="10" scale="0">
-                <comment>A 1-10 numeric field referring to Re-Evaluation Detection.</comment>
+        <property name="reEvalRiskImpact" type="string">
+            <column name="RE_EVAL_RISK_IMPACT" length="25">
+                <comment>An alphanumeric field referring to the reEvalRiskImpact.</comment>
             </column>
         </property>
-        <property name="reEvalRpn" type="java.lang.Long">
-            <column name="RE_EVAL_RPN" precision="10" scale="0">
-                <comment>A numeric field referring to Re-Evaluation RPN.</comment>
+        <property name="reEvalRiskRatio" type="java.lang.Long">
+            <column name="RE_EVAL_RISK_RATIO" precision="10" scale="0">
+                <comment>Revision: Numerical reEvalRiskRatio of the document.</comment>
             </column>
         </property>
         <property name="taskComplete" type="string">
@@ -208,6 +173,11 @@
         </property>
         <property name="escsn" type="java.lang.Long">
             <column name="ESCSN" precision="10" scale="0"/>
+        </property>
+        <property name="owner" type="string">
+            <column name="OWNER" length="8">
+                <comment>The owner.</comment>
+            </column>
         </property>
     </class>
 

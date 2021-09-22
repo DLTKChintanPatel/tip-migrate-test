@@ -51,6 +51,11 @@ and open the template in the editor.
         <comment>Applies to APQ</comment>
       </column>
     </property>
+    <property name="appliesToCm" type="string">
+      <column length="1" name="APPLIES_TO_CM" default="'F'">
+        <comment>One character field indicating if the record applies to CM Module.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

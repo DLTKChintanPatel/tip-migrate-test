@@ -1,4 +1,4 @@
-// LINT_TAG 35357C49FC18F0D3D9AD847F248D8FC996EFFBD0CF548CB0262F103BFADA3C25
+// LINT_TAG BCDCDE91A8109895E17A19861D9E3E2F8B030D777DAED3AD3C031FAF9D6BAD12
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -429,7 +429,7 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
             if(isShowLimitedRecord) {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 Date filteredDate = DateUtils.addOrSubtractMonths(currentDate, -12);
                 query.setParameter("ncDateCreat", filteredDate);
             }
@@ -626,7 +626,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
-            sql.append("        AND (G_VENDOR.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
+            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (:buList)) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
@@ -640,11 +640,6 @@ public class NonconformanceListDAO extends BaseDAO {
             }
             if (!isNull(customer) && !customer.isEmpty()) {
                 sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
-            }
-            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NC_STATUS") &&
-                !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NCNUMBER =")
-            ) {
-                sql.append("AND NONCONFORM.NC_STATUS IN ( 'NEW', 'SPR', 'WPD', 'WCA', 'WD', 'WA', 'WCL', 'CLS', 'DAM' ) \n");
             }
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);

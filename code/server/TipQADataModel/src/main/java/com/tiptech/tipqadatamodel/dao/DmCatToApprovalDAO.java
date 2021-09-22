@@ -1,4 +1,4 @@
-// LINT_TAG 9429AAB01A41075E2DF072E138361CA4946565575F6DCBF522A3E260AF3F3453
+// LINT_TAG D9236C3FB26EB25CD587F3D27BE641C40E3B147BB4E4162EBA9ACEC6C710C2E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,8 @@ public class DmCatToApprovalDAO extends BaseDAO {
 
     public boolean saveOrUpdateDmCatToApproval(DmCatToAprovals dmCatToAprovals, boolean isApprovalGroupNew, boolean isDelete) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (isApprovalGroupNew) {
@@ -48,6 +49,10 @@ public class DmCatToApprovalDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }

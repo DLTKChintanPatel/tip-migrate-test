@@ -1,4 +1,4 @@
-// LINT_TAG C81D96BA79E0193DFC7CDA09D9A5997AF673F0D62297E2630E7E45E516A3805A
+// LINT_TAG AD32FC679401429A761AE94CD601BE63E0BEBDD11D82CF36346E9709B1719896
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -764,7 +764,7 @@ public class SpcDAO extends BaseDAO {
         }
     }
 
-    public List<SpcSubgroupDTO> listSubgroups(List<String> businessUnits, SpcSubgroupListRequestDTO request) {
+    public List<SpcSubgroupDTO> listSubgroups(List<String> businessUnits, SpcSubgroupListRequestDTO request, int limit) {
         Session session = sessionFactory.getCurrentSession();
         String eitherOr;
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
@@ -975,6 +975,9 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getStepOrderSub())) {
             query.setParameter("stepOrderSub", request.getStepOrderSub());
         }
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         
         List<Object[]> results = query.list();
         List<SpcSubgroupDTO> response = new ArrayList<>();
@@ -1147,7 +1150,7 @@ public class SpcDAO extends BaseDAO {
         numResult.setSessionSn(sessionSn);
         numResult.setCritSn(critSn);
         numResult.setMeasure(measure);
-        numResult.setDateModified(utilDAO.getDBCurrentDate());
+        numResult.setDateModified(utilDAO.getCurrentUTCDate());
         numResult.setResultCounter(resultCounter);
         numResult.setBusinessUnit(businessUnit);
         Session session = sessionFactory.getCurrentSession();

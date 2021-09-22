@@ -1,4 +1,4 @@
-// LINT_TAG 32B2B01FA0970AB3F01ABAD6700ECECCA421E5D463C52F83EED83F5485D96B9F
+// LINT_TAG C1C9591569F73DBC06709BF614E69661A0B43EDD379BDE1079240B6450396818
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -100,7 +100,7 @@ public class DMCategoryService {
 
     public BaseDTO deleteOrReactivateDmCategory(DmCategoryDeleteOrReactivateRequestDTO request) throws Exception{
 
-        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategoryPk(), dateUtils.getCurrentDBDate(), userInfo.getLoginId());
+        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategoryPk(), dateUtils.getCurrentUTCDate(), userInfo.getLoginId());
     }
 
     public DmCategoryUpdateResponseDTO updateDMCategory(DMCategoryUpdateRequestDTO request) throws Throwable {
@@ -158,7 +158,7 @@ public class DMCategoryService {
         DmCategoryExt ext = new DmCategoryExt(
                 updated.getDmCategoryPk(),
                 userInfo.getLoginId(),
-                dateUtils.getCurrentDBDate(),
+                dateUtils.getCurrentUTCDate(),
                 updated.getBusinessUnit());
         
         dmCategoryDAO.saveOrUpdate(ext);
@@ -315,7 +315,14 @@ public class DMCategoryService {
                     }
                     break;
                 case FME:
-                    loginIdToNotify = loginIdToCheckForNotification;
+                    if ("T".equals(acidsRec.getReceiveFmeEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case RSK:
+                    if ("T".equals(acidsRec.getReceiveRskEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
                     break;
                 default:
                     throw new IllegalStateException("Unsupported module name :" + moduleName.toString());

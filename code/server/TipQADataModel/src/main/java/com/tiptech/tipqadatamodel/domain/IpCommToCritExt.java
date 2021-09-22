@@ -1,4 +1,4 @@
-// LINT_TAG 97BE2BB6DE66013ED8DBFD23D15000A4717141E0BE040A309E5B5A5A668B209E
+// LINT_TAG 4DF79694121108EF1C0B16957920BB0567E7BE4AC6BFDF1EC9EAB44E63C57DB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,8 +21,8 @@ public class IpCommToCritExt extends DomainBase{
     
     private long ipCommToCritPk;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private String rStatus;
 

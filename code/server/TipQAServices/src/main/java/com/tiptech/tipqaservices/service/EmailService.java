@@ -1,4 +1,4 @@
-// LINT_TAG 2C94C7C862B5E47B1EB7EB848B3A46B6F4C879993D9D824F7BEFA66BB1721848
+// LINT_TAG FBCA1ABAE2EF6DAFBB4C2913714342AD7F33734C9048172E2A1F00D1D86C8AFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -203,7 +203,7 @@ public class EmailService {
                 extraRecipients.add(subscription.getLoginId());
             }
             if("TASK_PLAN".equals(emailFor)){
-                messageText = generateNcTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
+                messageText = generateNcTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentUTCDate(), taskPlan, taskPlanDesc);
             }
             else{
                 messageText = generateNcEmailText(documentNumber, value, qtyNc, status, businessUnit, whoResp, whoRespFormattedName,
@@ -230,7 +230,7 @@ public class EmailService {
                 extraRecipients.add(subscription.getLoginId());
             }
             if("TASK_PLAN".equals(emailFor)){
-                messageText = generateCaTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
+                messageText = generateCaTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentUTCDate(), taskPlan, taskPlanDesc);
             }
             else{
                 messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
@@ -289,7 +289,7 @@ public class EmailService {
                 emailText = emailText + "was Reassigned to user "+whoRespBy+"  ("+whoRespByFullName+" – "+whoRespByEmail+") ";
             }
             emailText = emailText +" by user "+actionBy+"  ("+actionByFullName+" – "+actionByEmail+") "
-                    + "on "+dateUtils.getCurrentDBDate().toString();
+                    + "on "+dateUtils.getCurrentUTCDate().toString();
             
             if("REVERSE".equals(notificationType) || "REASSIGN".equals(notificationType)) {
                 if ((StringHelper.isNullorEmpty(memoText))) {
@@ -341,7 +341,7 @@ public class EmailService {
         emailRecord.setMessageMtsn(mtsn);
         
         emailRecord.setrStatus("A");
-        emailRecord.setEnteredDate(dateUtils.getCurrentDBDate());
+        emailRecord.setEnteredDate(dateUtils.getCurrentUTCDate());
         emailRecord.setSubject(subject);
         emailRecord.setSiteCode(siteCode);
 
@@ -417,7 +417,7 @@ public class EmailService {
         
         emailText.append(" ) ");
         
-        emailText.append(" on ").append(dateUtils.getCurrentDBDate().toString());
+        emailText.append(" on ").append(dateUtils.getCurrentUTCDate().toString());
         
         emailText.append(" with Date Response Due = ").append(dateResponseDue);
         
@@ -483,7 +483,7 @@ public class EmailService {
         
         emailText.append(" ) ");
         
-        emailText.append(" on ").append(dateUtils.getCurrentDBDate().toString());
+        emailText.append(" on ").append(dateUtils.getCurrentUTCDate().toString());
         
         if ((StringHelper.isNullorEmpty(memoText)) && mtsn == 0) {
             emailText.append(" without comment.");
@@ -524,7 +524,7 @@ public class EmailService {
         
         emailText = emailText + " ) ";
         
-        emailText = emailText + " on " + dateUtils.getCurrentDBDate().toString();
+        emailText = emailText + " on " + dateUtils.getCurrentUTCDate().toString();
         
         if ((StringHelper.isNullorEmpty(memoText)) && mtsn == 0) {
             emailText = emailText + " without comment.";
@@ -540,7 +540,7 @@ public class EmailService {
         
         String emailText = "Source Inspection " + documentNumber +
         " for " + memoText + " has been assigned to " + whoResp + " ( " + whoRespFormattedName + " ) " + whoRespEmail +
-        " by " + loginId + " ( " + whoByFormattedName + whoByEmail + " ) " + " on " +  dateUtils.getCurrentDBDate().toString() + " with Date Response Due on" + dateResponseDue;
+        " by " + loginId + " ( " + whoByFormattedName + whoByEmail + " ) " + " on " +  dateUtils.getCurrentUTCDate().toString() + " with Date Response Due on" + dateResponseDue;
         
         return emailText;
         
@@ -564,7 +564,7 @@ public class EmailService {
         emailText.append(whoByEmail); 
         emailText.append(" ) ");
         emailText.append(" on ");
-        emailText.append(dateUtils.getCurrentDBDate().toString());
+        emailText.append(dateUtils.getCurrentUTCDate().toString());
         
         return emailText.toString();
         
@@ -594,7 +594,7 @@ public class EmailService {
         }        
         
         sb.append(" )  on ");
-        sb.append(dateUtils.getCurrentDBDate().toString());
+        sb.append(dateUtils.getCurrentUTCDate().toString());
         sb.append(":\n");
         
         List<String> events = Arrays.asList(status.split(" "));
@@ -655,7 +655,8 @@ public class EmailService {
     public boolean writeEmailRecordForReports(ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForReports(session, reportResponse, req);
@@ -663,6 +664,10 @@ public class EmailService {
             session.close();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -694,7 +699,7 @@ public class EmailService {
         emailRecord.setBusinessUnit(req.getBusinessUnit());
 
 
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         emailRecord.setEnteredDate(today);
         if(!StringHelper.isNullorEmpty(req.getEmailSubject())) {
             emailRecord.setSubject(req.getEmailSubject());
@@ -708,7 +713,7 @@ public class EmailService {
             return false;
         }
 
-        InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentDBDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
+        InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
         emailRecord.setrStatus("D");
         emailRecord.setSentDate(today);
         emailDAO.insertEmailMsg(session, emailRecord);
@@ -722,7 +727,8 @@ public class EmailService {
     public boolean writeEmailRecordForSmLetterDistribution(ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
         boolean res = false;
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             res = writeEmailRecordForSmLetterDistribution(session, reportResponse, req);
@@ -730,6 +736,10 @@ public class EmailService {
             session.close();
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return res;
     }
@@ -743,6 +753,6 @@ public class EmailService {
             return false;
         }
         return  InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(),
-                dateUtils.getCurrentDBDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
+                dateUtils.getCurrentUTCDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG AC787B2032CC624FAFFEB31F1178E80C36A206E39AB359384446DA6CBFE34940
+// LINT_TAG FA3D7A863F55FA0BD35C8FA371DBC115E9088DED18F34CAD4A8E0D9F7710D894
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -681,7 +681,8 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("d.DATE_RELEASED, ");       
         sql.append("dr.DOCUMENT_STORED_AS, ");        
         sql.append("d.PROGRAM_CODE, ");
-        sql.append("dr.FILENAME rfn ");
+        sql.append("dr.FILENAME rfn, ");
+        sql.append("d.REVISION ");
         sql.append("FROM DM_DOCUMENT d, DM_TYPE t, DM_RELEASED dr ");
         sql.append("WHERE d.DM_STATUS = 'REL' ");
         sql.append("  AND dr.DMSN = d.DMSN ");
@@ -938,6 +939,7 @@ public class AttachmentsDAO extends BaseDAO {
             } else {
                 entry.setReleasedFileName((String) row[28]);
             }
+            entry.setRevision(!isNull(row[29]) ? ((BigDecimal) row[29]).longValue() : 0L);
             response.add(entry);
         }
         return response;
@@ -1318,7 +1320,7 @@ public class AttachmentsDAO extends BaseDAO {
 //            query.setParameter("DOC_REV", aRequest.getDocRev());
 //            query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
 //            query.setParameter("ATTACHMENT_GRP", attachGrp);
-//            query.setParameter("DATE_MODIFIED", dateUtils.getCurrentDBDate());
+//            query.setParameter("DATE_MODIFIED", dateUtils.getCurrentUTCDate());
 //            query.setParameter("WHO_MODIFIED", aRequest.getLoginId());
 //            rowCount = query.executeUpdate();
 //            if (rowCount == 1) {
@@ -1768,7 +1770,7 @@ public class AttachmentsDAO extends BaseDAO {
             for ( GrpToAttach oldGrp : rlist) {
                 AttachmentResponseDTO oldAt = getAttachment(session, module.toUpperCase(), oldGrp.getBusinessUnit(), oldGrp.getAtSn(), oldGrp.getAtRev());
 
-                if (oldAt != null) {
+                if (oldAt != null && oldAt.getMessage().startsWith("Success")) {
 
                     AttachmentUpdateRequestDTO ur = new AttachmentUpdateRequestDTO();
                     ur.setBusinessUnit(busUnit);
@@ -1799,6 +1801,8 @@ public class AttachmentsDAO extends BaseDAO {
                     newGrp.setAtSn(res.getAtSn());
                     newGrp.setAtRev(res.getAtRev());
                     session.save(newGrp);
+                } else if ( oldAt != null ){
+                    logger.debug(" instantiateAttachments[1743]" + oldAt.getMessage()) ;
                 }
             }
         }

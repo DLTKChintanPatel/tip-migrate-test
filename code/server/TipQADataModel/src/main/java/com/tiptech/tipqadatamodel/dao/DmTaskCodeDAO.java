@@ -1,4 +1,4 @@
-// LINT_TAG D5A055EBC4485C1D11569B0D468DB9C1114D21F70E4F3A38F1F599F4B965D93E
+// LINT_TAG 4DF3343B45A0418D0EDF3EF4737041ACB2AC619E3C26A4C3D70BF0C87997CD46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -23,6 +21,10 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -41,7 +43,8 @@ public class DmTaskCodeDAO extends BaseDAO{
     
     public boolean saveDMTaskCode(GTaskCode dmTaskCode, boolean isNew) throws Throwable {
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(isNew) {
@@ -56,6 +59,10 @@ public class DmTaskCodeDAO extends BaseDAO{
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -86,8 +93,9 @@ public class DmTaskCodeDAO extends BaseDAO{
             String appliesToAPQ,
             String header,
             String riskAssesmentRequired,
-            String alwScheduleStatImpactApq) {
-        
+            String alwScheduleStatImpactApq,
+            String appliesToCm) {
+
         Session session = sessionFactory.getCurrentSession();
 //        Session session = sessionFactory.withOptions().interceptor(new DmInterceptor()).openSession();
         Criteria cr = session.createCriteria(GTaskCode.class);
@@ -136,6 +144,10 @@ public class DmTaskCodeDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty((alwScheduleStatImpactApq))) {
             cr.add(Restrictions.eq("alwScheduleStatImpactApq", alwScheduleStatImpactApq));
         }
+
+            if (!StringHelper.isNullorEmpty((appliesToCm))) {
+                cr.add(Restrictions.eq("appliesToCm", appliesToCm));
+            }
 
         cr.addOrder(Order.asc("taskCode"));
         }catch (Exception ex) {

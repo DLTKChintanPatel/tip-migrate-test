@@ -114,6 +114,9 @@
         <comment>Date Revised</comment>
       </column>
     </property>
+    <property name="appliesToMtbfReporting" type="string">
+      <column length="1" name="APPLIES_TO_MTBF_REPORTING" default="'F'"/>
+    </property>
   </class>
 
   <database-object>

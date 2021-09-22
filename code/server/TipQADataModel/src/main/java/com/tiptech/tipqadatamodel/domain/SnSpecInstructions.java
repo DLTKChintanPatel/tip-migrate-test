@@ -1,12 +1,12 @@
-// LINT_TAG 6A0C3748502C18B97DCC6D5BD118E6C76CC43954DAEFD53E79AD3EE42D304406
+// LINT_TAG C05A5FCEA4DF310B948D815DFD5017977023E01E078815233EEC2EFC0B99A1F6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Comparator;
 import java.util.Date;
@@ -24,8 +24,8 @@ public class SnSpecInstructions extends DomainBase {
     private Long specInstOrder;
     private Long specInstMtsn;
     private long attachmentGrp;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     @JsonProperty("RStatus")
@@ -53,6 +53,7 @@ public class SnSpecInstructions extends DomainBase {
     //Non DB fields
     private String planningApprovalType;
     private long goperationPk;
+    private String launchExternalType;
 
     public SnSpecInstructions() {
     }
@@ -331,6 +332,14 @@ public class SnSpecInstructions extends DomainBase {
 
     public void setGoperationPk(long goperationPk) {
         this.goperationPk = goperationPk;
+    }
+
+    public String getLaunchExternalType() {
+        return launchExternalType;
+    }
+
+    public void setLaunchExternalType(String launchExternalType) {
+        this.launchExternalType = launchExternalType;
     }
 
     public static Comparator<SnSpecInstructions> snSpecInstrucComparatorByStepSubStep = (snSpecInstructions1, snSpecInstructions2) ->

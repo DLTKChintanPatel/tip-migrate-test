@@ -1,4 +1,4 @@
-// LINT_TAG 7633493536D931F2020C6CACE6D28CBC5C71FB9035951D29063913FDA4A70065
+// LINT_TAG 28CC53A53A7EF81AC3202351264121C4610D19A1DA88A442EC61A343CB17D7D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
@@ -439,7 +440,7 @@ public class TmCodeMaintDAO extends BaseDAO{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {  //This list should never be so big we need to commit in batches. 
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             tmSetup.setRevisionDate(currentDate);
 //            snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1); DDD: added in the service
             tx = session.beginTransaction();
@@ -490,5 +491,53 @@ public class TmCodeMaintDAO extends BaseDAO{
         List<TmCourseTemplates> courseTemplateList = cr.list();   
         return courseTemplateList;        
     }
-    
+
+    public List<TmTrainingType> getTmTrainingTypeList(List<String> types, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "trainingType", types));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmTrainingType.class, conditions);
+    }
+
+    public List<GInspSkillClass> getGInspSkillClassList(List<String> skillClassList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "skillClass", skillClassList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GInspSkillClass.class, conditions);
+    }
+
+    public List<TmTrainingMethod> getTmTrainingMethodList(List<String> methodList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "trainingMethod", methodList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmTrainingMethod.class, conditions);
+    }
+
+    public List<TmRoomSetup> getTmRoomSetupList(List<String> setupList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "roomSetup", setupList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmRoomSetup.class, conditions);
+    }
+
+    public List<TmCourseTemplates> getTmCourseTemplatesList(List<String> courseIdList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "courseId", courseIdList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmCourseTemplates.class, conditions);
+    }
+
+    public List<TmSurveyFreq> getTmSurveyFreqList(List<String> surveyFreqList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "surveyFreq", surveyFreqList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmSurveyFreq.class, conditions);
+    }
+
+    public List<TmPersonnel> getTmPersonnelList(List<String> personnelIds, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "personnelId", personnelIds));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TmPersonnel.class, conditions);
+    }
 }

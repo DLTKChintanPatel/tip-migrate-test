@@ -1,4 +1,4 @@
-// LINT_TAG 4D5215626BA97AC4D7CD55396B97D32499FAC15030579441BDBC1747D1F9E4D1
+// LINT_TAG 1EF104F34C1F43DAAFDEF4AB2939FBFCAEB3D7C7B5578BA984AB68009C6028CD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,8 +6,9 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -22,8 +23,8 @@ public class GDmVendorRel  extends DomainBase {
      private String siteCode;
      private String businessUnit;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String dmsnBusinessUnit;
 

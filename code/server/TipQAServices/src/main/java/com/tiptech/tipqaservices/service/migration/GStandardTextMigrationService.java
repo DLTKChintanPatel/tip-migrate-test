@@ -1,10 +1,11 @@
-// LINT_TAG 5AE703B2C201BABE7C5AF0DDE5806169198EE4DDE020DB1193ACB46B95D5C310
+// LINT_TAG DCD435F9F4620D52C4DF2190DD22138EF881BEC91FE1AE48AA5A912B0BDEB6CB
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -15,6 +16,7 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -45,9 +47,12 @@ public class GStandardTextMigrationService extends BaseMigrationService {
     @Autowired
     AttachmentMigrationService attachmentMigrationService;
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> descriptions, List<String> businessUnitList) {
-        boolean success = true;
-        Set<String> filteredDescriptions = descriptions.stream().filter(description -> !exportTracker.getStandardTextDescriptionSet().contains(description)).collect(Collectors.toSet());
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType,
+                            Set<String> descriptions, List<String> businessUnitList) throws SQLException {
+        Set<String> filteredDescriptions = descriptions.stream().
+                filter(description -> !exportTracker.getStandardTextDescriptionSet().contains(description) && !StringHelper.isNullorEmpty(description)).
+                collect(Collectors.toSet());
+
         if (!filteredDescriptions.isEmpty()) {
             try {
                 exportTracker.getStandardTextDescriptionSet().addAll(filteredDescriptions);
@@ -71,14 +76,13 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gStandardText.getShortDesc() + ", " + moduleType);
                 }
                 for (String description : filteredDescriptions) {
-                    exportTracker.logExportFailure(recordType, description + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, description + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredDescriptions), ex);
-                success = false;
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredDescriptions, ex);
+                throw ex;
             }
         }
-        return success;
     }
 
     private Map<String, GStandardText> getExistingStandardTextMap(List<GStandardText> standardTextToExportList, List<String> businessUnitList) {
@@ -132,24 +136,28 @@ public class GStandardTextMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgStandardTextList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GStandardText> existingStandardTextMap = getExistingStandardTextMap(resultantMigrationDTO.getgStandardTextList(), businessUnitList);
-            for (GStandardText gStandardText : resultantMigrationDTO.getgStandardTextList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStandardTextMap.get(gStandardText.getShortDesc()) != null, importTracker);
-                RecordAndStatus<GStandardText> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getStandardTextMap(), gStandardText.getShortDesc(), gStandardText);
-                if (!isNull(operationType)) {
-                    try {
-                        saveOrUpdateStandardText(importTracker, operationType, gStandardText, existingStandardTextMap, currentDate);
-                        importTracker.logSaveSuccessful(recordType, gStandardText.getShortDesc(), operationType);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GStandardText> existingStandardTextMap = getExistingStandardTextMap(resultantMigrationDTO.getgStandardTextList(), businessUnitList);
+                for (GStandardText gStandardText : resultantMigrationDTO.getgStandardTextList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingStandardTextMap.get(gStandardText.getShortDesc()) != null, importTracker);
+                    RecordAndStatus<GStandardText> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getStandardTextMap(), gStandardText.getShortDesc(), gStandardText);
+                    if (!isNull(operationType)) {
+                        try {
+                            saveOrUpdateStandardText(importTracker, operationType, gStandardText, existingStandardTextMap, currentDate);
+                            importTracker.logSaveSuccessful(recordType, gStandardText.getShortDesc(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, gStandardText.getShortDesc(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, gStandardText.getShortDesc());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, gStandardText.getShortDesc(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, gStandardText.getShortDesc());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

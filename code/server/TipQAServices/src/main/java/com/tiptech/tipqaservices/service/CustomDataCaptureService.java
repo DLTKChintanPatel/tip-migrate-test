@@ -1,4 +1,4 @@
-// LINT_TAG 6FD4EA1A0B7098E2DF4EF69F96F7E13F3960DEC6DDD76F549BDA30616E205CFF
+// LINT_TAG 6ED5EB5440AFC260D0742DB816AFABCDA4D2594C97A1DB62C662511E3A0721B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.ApqCustomData;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
+import com.tiptech.tipqadatamodel.domain.CmCustomData;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.FmeCustomData;
@@ -134,6 +135,8 @@ import com.tiptech.tipqaservices.dto.FmeCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.GUiLayoutDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
@@ -652,11 +655,12 @@ public class CustomDataCaptureService {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
         
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             
-            Date currentDate = utilDAO.getDBCurrentDate(session);
+            Date currentDate = utilDAO.getCurrentUTCDate();
 
             GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
             LOGGER.debug("The last custom record is : "+ customRecord);
@@ -785,6 +789,10 @@ public class CustomDataCaptureService {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         
         return response;
@@ -934,7 +942,7 @@ public class CustomDataCaptureService {
             this.initNewCustomRecord(customRecord, moduleName, moduleFk, moduleRev);
             customRecord.setWhoModified(loginId);
             customRecord.setEnableCustomDataCapture(enableCustomDataCapture);
-            customRecord.setDateModified(dateUtils.getCurrentDBDate());
+            customRecord.setDateModified(dateUtils.getCurrentUTCDate());
             boolean success = customElementDao.createOrUpdateCustomRecord(customRecord);
             //Copy custom_records to elements relations
             if(success){
@@ -972,6 +980,7 @@ public class CustomDataCaptureService {
                     null, 
                     null, 
                     null, 
+                    null,
                     null,
                     null,
                     null,
@@ -1036,7 +1045,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(),customElementCreateReq.getAppliesToRSK(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getDataCaptureLevel(), false, null);
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(),customElementCreateReq.getAppliesToRSK(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getAppliesToFleetManagement(), customElementCreateReq.getDataCaptureLevel(), false, null);
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -1118,6 +1127,16 @@ public class CustomDataCaptureService {
         }
         return response;
     }
+
+    public NcCustomDataGetResponseDTO getNcCustomElementsAuditData(NcCustomDataGetRequestDTO request) throws SQLException{
+        NcCustomDataGetResponseDTO response = new NcCustomDataGetResponseDTO();
+        if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
+            List<Long> elementIdList = request.getElementId();
+            List<NcCustomData> savedData = customElementDao.getNcCustomElementDataListForAudit(request.getNcsn(), request.getNcLetter(), request.getNcLine(), request.getScreenName(), elementIdList, request.getBusinessUnit());
+            response.setCustomElementsData(savedData);
+        }
+        return response;
+    }
     
     public ChCustomDataGetResponseDTO getChCustomElementsData(ChCustomDataGetRequestDTO request) throws SQLException{
         ChCustomDataGetResponseDTO response = new ChCustomDataGetResponseDTO();
@@ -1192,7 +1211,7 @@ public class CustomDataCaptureService {
             for(SfeWorkOrderGroups group: request.getGroupsToUpdate()) {
                 group.setRevision(group.getRevision() + 1);
                 group.setWhoModified(userInfo.getLoginId());
-                group.setDateModified(dateUtils.getCurrentDBDate());
+                group.setDateModified(dateUtils.getCurrentUTCDate());
             }
             shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(request.getGroupsToUpdate(), false);
             response.setUpdatedGroups(request.getGroupsToUpdate());
@@ -1212,7 +1231,7 @@ public class CustomDataCaptureService {
             batchRecord = batchRecordDTO.getBatchReocord();
             reqSerialNums = batchRecordDTO.getSerialNumbersAssociatedToBatch();
             batchRecord.setWhoModified(userInfo.getLoginId());
-            batchRecord.setDateModified(dateUtils.getCurrentDBDate());
+            batchRecord.setDateModified(dateUtils.getCurrentUTCDate());
             if(batchRecord.getSfeBatchRecordsPk() != 0) {
                 isNew = false;
                 batchRecord.setRevision(batchRecord.getRevision()+1);
@@ -1239,7 +1258,7 @@ public class CustomDataCaptureService {
                                         .collect(Collectors.toList());
                                 for(SfeBatchToSerialNums serial : updatedSerialNums) {
                                     serial.setWhoModified(userInfo.getLoginId());
-                                    serial.setDateModified(dateUtils.getCurrentDBDate());
+                                    serial.setDateModified(dateUtils.getCurrentUTCDate());
                                     relationsToSave.add(serial);
                                 }
                             }
@@ -1251,7 +1270,7 @@ public class CustomDataCaptureService {
                                         .collect(Collectors.toList());
                                 for(SfeBatchToSerialNums serial : existingSerialNums) {
                                     serial.setWhoModified(userInfo.getLoginId());
-                                    serial.setDateModified(dateUtils.getCurrentDBDate());
+                                    serial.setDateModified(dateUtils.getCurrentUTCDate());
                                     serial.setrStatus("I");
                                     relationsToSave.add(serial);
                                 }
@@ -1259,7 +1278,7 @@ public class CustomDataCaptureService {
                         } else {
                             for(SfeBatchToSerialNums serial : existingSerialNums) {
                                     serial.setWhoModified(userInfo.getLoginId());
-                                    serial.setDateModified(dateUtils.getCurrentDBDate());
+                                    serial.setDateModified(dateUtils.getCurrentUTCDate());
                                     serial.setrStatus("I");
                                     relationsToSave.add(serial);
                                 }
@@ -1268,7 +1287,7 @@ public class CustomDataCaptureService {
                         if(reqSerialNums != null && reqSerialNums.size() > 0) {
                             for(SfeBatchToSerialNums serial : reqSerialNums) {
                                     serial.setWhoModified(userInfo.getLoginId());
-                                    serial.setDateModified(dateUtils.getCurrentDBDate());
+                                    serial.setDateModified(dateUtils.getCurrentUTCDate());
                                     relationsToSave.add(serial);
                                 }
                         }
@@ -1287,7 +1306,7 @@ public class CustomDataCaptureService {
                     newTimeLapseBatchRel.setSnsn(batchRecord.getSnsn());
                     newTimeLapseBatchRel.setrStatus("A");
                     newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
-                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentDBDate());
+                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentUTCDate());
                 }
                 shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, relationsToSave, newTimeLapseBatchRel);
             } else {
@@ -1295,7 +1314,7 @@ public class CustomDataCaptureService {
                 if(req.isWorkOrderSerializable() && reqSerialNums != null && reqSerialNums.size() > 0) {
                     for(SfeBatchToSerialNums serial: reqSerialNums) {
                         serial.setWhoModified(userInfo.getLoginId());
-                        serial.setDateModified(dateUtils.getCurrentDBDate());
+                        serial.setDateModified(dateUtils.getCurrentUTCDate());
                     }
                 }
                 OpTimeLapseBatchRel newTimeLapseBatchRel = null;
@@ -1307,7 +1326,7 @@ public class CustomDataCaptureService {
                     newTimeLapseBatchRel.setSnsn(batchRecord.getSnsn());
                     newTimeLapseBatchRel.setrStatus("A");
                     newTimeLapseBatchRel.setWhoModified(userInfo.getLoginId());
-                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentDBDate());
+                    newTimeLapseBatchRel.setDateModified(dateUtils.getCurrentUTCDate());
                 }
                 shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, reqSerialNums, newTimeLapseBatchRel);
             } 
@@ -1316,7 +1335,7 @@ public class CustomDataCaptureService {
         if(req.getGroupRecord() != null) {
             req.getGroupRecord().setRevision(req.getGroupRecord().getRevision() + 1);
             req.getGroupRecord().setWhoModified(userInfo.getLoginId());
-            req.getGroupRecord().setDateModified(dateUtils.getCurrentDBDate());
+            req.getGroupRecord().setDateModified(dateUtils.getCurrentUTCDate());
             List<SfeWorkOrderGroups> groupRecords = new ArrayList<>();
             groupRecords.add(req.getGroupRecord());
             shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupRecords, false);
@@ -1444,6 +1463,7 @@ public class CustomDataCaptureService {
             uiElement = new GUiElements();
             this.initializeCustomElement(uiElement, request);
             uiElement.setElementId(oldUiElement.getElementId());
+            uiElement.setRStatus(oldUiElement.getRStatus());
             uiElement.setRevision(oldUiElement.getRevision()+1);
         } else {
             //Only for SPC
@@ -1473,7 +1493,7 @@ public class CustomDataCaptureService {
         uiElement.setRStatus("A");
         uiElement.setRevision(1);
         uiElement.setWhoModified(isNull(request.getWhoModified()) ? request.getLoginId() : request.getWhoModified());
-        uiElement.setDateModified(isNull(request.getDateModified()) ? dateUtils.getCurrentDBDate() : request.getDateModified());
+        uiElement.setDateModified(isNull(request.getDateModified()) ? dateUtils.getCurrentUTCDate() : request.getDateModified());
         uiElement.setMruCapable(request.getMruCapable());
         uiElement.setGroupName(request.getGroupName());
         uiElement.setBusinessUnit(request.getBusinessUnit());
@@ -1490,12 +1510,17 @@ public class CustomDataCaptureService {
         uiElement.setAppliesToAPQ(request.getAppliesToAPQ() != null ? request.getAppliesToAPQ() : "F");
         uiElement.setAppliesToRSK(request.getAppliesToRSK() != null ? request.getAppliesToRSK() : "F");
         uiElement.setAppliesToFME(request.getAppliesToFME() != null ? request.getAppliesToFME() : "F");
+        uiElement.setAppliesToFleetManagement(request.getAppliesToFleetManagement() != null ? request.getAppliesToFleetManagement() : "F");
         uiElement.setDataCaptureLevel(request.getDataCaptureLevel());
         uiElement.setMachineCapable(request.getMachineCapable());
         uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
         uiElement.setMachineDataRetrievalMethod(request.getMachineDataRetrievalMethod());
         uiElement.setMachineDataTestName(request.getMachineDataTestName());
         uiElement.setToleranceValidation(request.getToleranceValidation() != null ? request.getToleranceValidation() : "N");
+        uiElement.setSegmentStyle(request.getSegmentStyle());
+        uiElement.setSegmentStyleFormData(request.getSegmentStyleFormData());
+        uiElement.setSegmentStyleHours(request.getSegmentStyleHours());
+        uiElement.setSegmentStyleUse(request.getSegmentStyleUse());
     }
     
     private boolean processFormatCriteria(QueryCriteria crit, List<SnCustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
@@ -1755,7 +1780,7 @@ public class CustomDataCaptureService {
             snCustomData.setEndTime(elementData.getEndTime());
             snCustomData.setElapsedTime(elementData.getElapsedTime());
             snCustomData.setWhoModified(whoModified);
-            snCustomData.setDateModified(dateUtils.getCurrentDBDate()); 
+            snCustomData.setDateModified(dateUtils.getCurrentUTCDate());
             if(StringHelper.isNullorEmpty(screenName) ){
                 snCustomData.setScreenName("shopData");
             } else {
@@ -1884,7 +1909,7 @@ public class CustomDataCaptureService {
             if(gUiElement != null && "recordAsset".equals(gUiElement.getElementType())
                     && elementData.getRecordAssetData() != null && elementData.getRecordAssetData().size() > 0) {
                 List<SnAssetCustomData> assetDataToSave = new ArrayList<>();
-                Date now = dateUtils.getCurrentDBDate();
+                Date now = dateUtils.getCurrentUTCDate();
                 for(SnAssetCustomDataSaveDTO assetSaveDto: elementData.getRecordAssetData()) {
                     SnAssetCustomData assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkAndGroupNo(snCustomData.getSnCustomDataPk(), assetSaveDto.getGroupNo());
                     if(assetCustomData == null) {
@@ -1930,7 +1955,7 @@ public class CustomDataCaptureService {
                                 String[] propertiesToIgnore = {"snCustDataCalcHistPk", "whoModified", "dateModified", "revision", "customDataCalc"};
                                 PropertyHelper.copyProperties(customData, newSnCustDataCalcRecord, propertiesToIgnore);
                                 newSnCustDataCalcRecord.setWhoModified(userInfo.getLoginId());
-                                newSnCustDataCalcRecord.setDateModified(dateUtils.getCurrentDBDate());
+                                newSnCustDataCalcRecord.setDateModified(dateUtils.getCurrentUTCDate());
                                 newSnCustDataCalcRecord.setRevision(1); 
                                 newSnCustDataCalcRecord.setSnsn(0);
                                 newSnCustDataCalcRecord.setSnTransHistSnsn(snTransHistSn);
@@ -2012,10 +2037,11 @@ public class CustomDataCaptureService {
             ncCustomData.setStartTime(elementData.getStartTime());
             ncCustomData.setEndTime(elementData.getEndTime());
             ncCustomData.setElapsedTime(elementData.getElapsedTime());
+            ncCustomData.setDocRevision(elementData.getDocRevision());
             //End-----------actual data attributes
             
             ncCustomData.setWhoModified(whoModified);
-            ncCustomData.setDateModified(dateUtils.getCurrentDBDate()); 
+            ncCustomData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(ncCustomData);
         }
         return success;
@@ -2066,7 +2092,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate()); 
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
@@ -2116,7 +2142,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate()); 
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
@@ -2165,7 +2191,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate()); 
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
@@ -2216,7 +2242,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate());
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             customDataList.add(customData);
         }
         success = customElementDao.saveOrUpdateObjects(customDataList);
@@ -2266,7 +2292,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate()); 
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
@@ -2317,7 +2343,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate()); 
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
@@ -2340,7 +2366,7 @@ public class CustomDataCaptureService {
                 session, request.getLabel(), request.getElementType(), request.getBusinessUnit(),
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
-                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
+                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToFleetManagement(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();
@@ -2464,7 +2490,7 @@ public class CustomDataCaptureService {
         newUiElement.setRevision(newUiElement.getRevision() + 1);
         newUiElement.setRStatus(rStatus);
         newUiElement.setWhoModified(loginId);
-        newUiElement.setDateModified(dateUtils.getCurrentDBDate());
+        newUiElement.setDateModified(dateUtils.getCurrentUTCDate());
         boolean success = customElementDao.createCustomElement(newUiElement, null);
         return success;
     }
@@ -2558,7 +2584,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate()); 
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
@@ -2670,7 +2696,7 @@ public class CustomDataCaptureService {
         String[] propertiesToIgnore = {"snCustDataCalcHistPk", "whoModified", "dateModified", "revision", "customDataCalc"};
         PropertyHelper.copyProperties(dto, newSnCustDataCalcRecord, propertiesToIgnore);
         newSnCustDataCalcRecord.setWhoModified(userInfo.getLoginId());
-        newSnCustDataCalcRecord.setDateModified(dateUtils.getCurrentDBDate());
+        newSnCustDataCalcRecord.setDateModified(dateUtils.getCurrentUTCDate());
         newSnCustDataCalcRecord.setRevision(dto.getRevision()+1);
         newSnCustDataCalcRecord.setSnCustDataCalcHistPk(0);
         SnCustDataCalcHist savedSnCustData = customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, dto.getCustomDataCalc());
@@ -2825,7 +2851,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
 
             srCustomData.setWhoModified(whoModified);
-            srCustomData.setDateModified(dateUtils.getCurrentDBDate());
+            srCustomData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(srCustomData);
         }
         return success;
@@ -2939,7 +2965,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
 
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate());
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
@@ -2995,7 +3021,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
 
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate());
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
@@ -3050,7 +3076,7 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
 
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate());
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
@@ -3123,7 +3149,7 @@ public class CustomDataCaptureService {
 
     public boolean saveImCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long gitemMasterPk, String screenName, String businessUnit) throws Exception {
         boolean success = true;
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         for(CustomElementDataDTO elementData : elementDataList){
             ImCustomData customDataOld = (ImCustomData) customElementDao.getAlreadySaveCustomData(elementData.getElementId(), gitemMasterPk, businessUnit, screenName,"IM_CUSTOM_DATA", "G_ITEM_MASTER_PK", ImCustomData.class);
             ImCustomData customData = new ImCustomData();
@@ -3292,4 +3318,83 @@ public class CustomDataCaptureService {
         resp.setgUiRecordsToElementsList(customElementGetResp.getgUiRecordsToElements());
         return resp;
     }
+
+    private Class getCustomDataClass(String moduleName) {
+        if("CM".equals(moduleName)) {
+            return CmCustomData.class;
+        }
+        return null;
+    }
+
+    public GenericCustomDataGetResponseDTO getGenericCustomElementsData(GenericCustomDataGetRequestDTO request) throws Exception {
+        Class className = getCustomDataClass(request.getModuleName());
+        GenericCustomDataGetResponseDTO response = new GenericCustomDataGetResponseDTO();
+        if(className == null) {
+            throw new Exception("The module name " + request.getModuleName() + " is not supported by generic method for fetching custom data generically.");
+        }
+        if(request.getElementIdList() != null && !request.getElementIdList().isEmpty() && !StringHelper.isNullorEmpty(request.getScreenName())) {
+            List<Long> elementIdList = request.getElementIdList();
+            response.setCustomElementsData(customElementDao.getCustomElementsData(className, request.getModuleSn(),
+                    request.getScreenName(), elementIdList, request.getBusinessUnit()));
+        }
+        return response;
+    }
+
+    public CustomElementSaveResponseDTO saveCmCustomData(CustomDataSaveRequestDTO req) throws Exception{
+        CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
+        boolean success = true;
+        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && !StringHelper.isNullorEmpty(req.getScreenName())) {
+            success = this.saveCmCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getModuleSn(),
+                    req.getScreenName(), req.getBusinessUnit());
+        }
+        response.setSuccess(success);
+        return response;
+    }
+
+    public boolean saveCmCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn,
+                                            String screenName, String businessUnit) throws Exception {
+        boolean success = true;
+        for(CustomElementDataDTO elementData : elementDataList) {
+            CmCustomData customData = new CmCustomData();
+            CmCustomData customDataOld = customElementDao.getAlreadySavedDataForElement(CmCustomData.class, elementData.getElementId(), moduleSn,
+                    screenName, businessUnit);
+            if(customDataOld != null) {
+                if(!isCustomDataModified(customDataOld, elementData)) {
+                    //skip the iteration without saving data if data is not being modified
+                    continue;
+                }
+                BeanUtils.copyProperties(customDataOld, customData);
+                customData.setCmCustomDataPk(0);
+                customData.setRevision(customData.getRevision() + 1);
+            } else {
+                customData.setRevision(1);
+                customData.setElementId(elementData.getElementId());
+                customData.setGUiElementsFk(elementData.getGUiElementsFk());
+                customData.setScreenName(screenName);
+                customData.setBusinessUnit(businessUnit);
+                customData.setSn(moduleSn);
+            }
+            setDataAttributesOfCustomData(customData, elementData, "CM", businessUnit);
+
+            customData.setWhoModified(whoModified);
+            customData.setDateModified(dateUtils.getCurrentUTCDate());
+            success = customElementDao.saveOrUpdateCustomData(customData);
+        }
+        return success;
+    }
+
+    private void setDataAttributesOfCustomData(CmCustomData customData, CustomElementDataDTO elementData, String moduleType, String businessUnit) {
+        if(elementData.isIsMemoTextChanged()) {
+            long mtsn = memoService.saveMemo(moduleType, businessUnit, elementData.getMemoText(), 0L);
+            customData.setTextMtsn(mtsn);
+        }
+        customData.setTextValue(elementData.getTextValue());
+        customData.setNumberValue(elementData.getNumberValue());
+        customData.setDateValue(elementData.getDateValue());
+        customData.setAttachmentGrp(elementData.getAttachmentGrp());
+        customData.setStartTime(elementData.getStartTime());
+        customData.setEndTime(elementData.getEndTime());
+        customData.setElapsedTime(elementData.getElapsedTime());
+    }
+
 }

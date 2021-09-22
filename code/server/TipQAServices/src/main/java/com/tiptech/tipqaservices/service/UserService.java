@@ -1,4 +1,4 @@
-// LINT_TAG A3660038C5B3AB007877E5E1EA8CF5A0710C0200F08A53481BA20B870DDD08FC
+// LINT_TAG 865A882AF6EAB7720B5104124CF59F6B7A535699BF46042B8DDC41CFE5E6A017
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -85,6 +85,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TimeZone;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 
@@ -233,7 +234,7 @@ public class UserService {
         //Commented incorrect logic to check inactive login id we need to use Last Login Date (instead of last password change date)
 //        if(gSetup.getPasswdInactiveNumDays() != null && gSetup.getPasswdInactiveNumDays() > 0) {
 //            Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdInactiveNumDays());
-//            Date today = dateUtils.getCurrentDBDate();
+//            Date today = dateUtils.getCurrentUTCDate();
 //            if(dateNeeded.before(today)) {
 //                userLoginResponseDTO.setLoginId(loginId);
 //                userLoginResponseDTO.setMessage("Expired login id");
@@ -351,7 +352,7 @@ public class UserService {
                 && !applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)
                 && !applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED)) { //Do not check if user is login through 3rd party
             Date chgDate = acIds.getPasswordChgDate();
-            Date today = dateUtils.getCurrentDBDate();
+            Date today = dateUtils.getCurrentUTCDate();
             Date target = dateUtils.addDay(chgDate, gSetup.getFrcPasswordChg().intValue());
             if(target.before(today)) {
                 userLoginResponseDTO.setForcePasswordChange("T");
@@ -511,6 +512,11 @@ public class UserService {
         Map<String, Set<String>> approvalGroups = approvalGroupService.getAllApprovalGrousByLoginId(loginId, gBusinessUnit.getBusinessUnit());
         userLoginResponseDTO.setApprovalGroups(approvalGroups);
 
+        //set time zone
+        String timeZoneId = gBusinessUnit.getgBusinessUnitExt() == null ? TimeZone.getDefault().getID()
+                : gBusinessUnit.getgBusinessUnitExt().getTimeZoneId();
+        userInfo.getTimeZoneInfo().setTimeZone(timeZoneId);
+
         //Update the UserInfo object with UserLoginResponseDTO object
         this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);
         userInfo.setApplicationId(APPLICATION_ID.valueOf(licenseRequestDTO.getModuleId()));
@@ -577,7 +583,7 @@ public class UserService {
         }
         
         //get message of the day list 
-        userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentDBDate()));
+        userLoginResponseDTO.setMotdList(accessControlDAO.getMotdQueryResult(businessUnitName, dateUtils.getCurrentUTCDate()));
 
         //get Interface Profiles associated with the current BU
         userLoginResponseDTO.setInterfaceProfileListForCurrentBU(interfaceService.getInterfaceProfiles(businessUnitName).getInterfaceProfileToBuDTO());
@@ -981,7 +987,7 @@ public class UserService {
             if(strPwErrorMessage == null && (!StringHelper.isNullorEmpty(acIds.getPasswd()) && (acIds.getChgPwNextLogin() == null || "F".equals(acIds.getChgPwNextLogin()))) && acIds.getPasswordChgDate() != null && gSetup.getPasswdMinAge() > 0 && !changingOtherPassword) {
                 Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdMinAge());
                 try {
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
                     if (dateNeeded.after(today)) {
                         strPwErrorMessage = "PASSWORD_MINIMUM_TIME";
                     }

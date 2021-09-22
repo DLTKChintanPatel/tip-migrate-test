@@ -1,4 +1,4 @@
-// LINT_TAG 4743D1826686659C6F057FA2A10E8BA863ABFF2AA073E9A0C0E717A2340507DB
+// LINT_TAG 1DAC6A32029176CCCF6E2C031D5009386E1763F87451BB5DDDE3E236D1923EF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,8 +31,8 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -55,8 +55,6 @@ import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
-import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
@@ -69,8 +67,10 @@ import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessRepSectDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
@@ -93,6 +93,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -207,6 +208,9 @@ public class CorrectiveActionReportService {
     @Autowired
     private UtilService utilService;
 
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
     private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session,
                                                                      List<Triple<Long, ReportResponseDTO, T>> reports,
                                                                      String busUnit, String reportType) {
@@ -272,7 +276,7 @@ public class CorrectiveActionReportService {
 
                     String body = pr.getCaHeaderMessage();
 
-                    Date today = dateUtils.getCurrentDBDate();
+                    Date today = dateUtils.getCurrentUTCDate();
 
                     javax.mail.Session msession = NotificationService.createEmailSession(emailOptions.smtpServer,
                             emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
@@ -550,8 +554,8 @@ public class CorrectiveActionReportService {
     private void mergeCustDatatoCustRec(List<UiElemRecDTO> custRec, List<CaCustomData> custData) {
         if (custRec != null && !custRec.isEmpty() && custData != null && !custData.isEmpty()) {
             for (UiElemRecDTO elem : custRec) {
-                List<CaCustomData> res = custData.stream().filter(data -> data.getScreenName().equals(
-                        elem.getScreenName()) && data.getGUiElementsFk() == elem.getgUiElementsPk()).collect(
+                List<CaCustomData> res = custData.stream().filter(data -> (data.getScreenName().equals(
+                        elem.getScreenName()) || data.getScreenName().equals( "popup") ) && data.getElementId() == elem.getgUiElementsPk()).collect(
                         Collectors.toList());
                 if (res != null && !res.isEmpty()) {
                     CustomResultsDTO cr = new CustomResultsDTO();
@@ -566,11 +570,12 @@ public class CorrectiveActionReportService {
 
     private JasperPrint fillJasperReport(Session session, String compiledReportFilePath, CaReportRequestDTO request,
                                          CaProcessReportFullDTO reportType,
-                                         AttachmentManager attachMgr) throws IOException, JRException,
-                                          IllegalArgumentException, IllegalAccessException, SQLException {
-
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getCaBusinessUnit());
+                                         AttachmentManager attachMgr) throws Exception {
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getCaBusinessUnit());
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getCaBusinessUnit(), request.getCasn());
+        timeZoneConvertService.convertTimeZoneForCorrect(caRecord);
         CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
@@ -581,10 +586,12 @@ public class CorrectiveActionReportService {
         Map<String, String> reportLabels = reportService.getLabelsForReport(fileForLabels);
 
         // get assigned custom data elements
-        List<UiElemRecDTO> custRec = customElementDAO.getCaCustomeElementsByType(session, caRecord.getCaType(),
-                caRecord.getTypeRev(), caRecord.getBusinessUnit());
+
+        List<UiElemRecDTO> custRec = customElementDAO.getCaCustomeElementsForAllScreens(session, caRecord.getBusinessUnit(),caType);
+
+        List<Long> elementIdList= custRec.stream().map(rec -> rec.getgUiElementsPk()).collect(Collectors.toList());
         // get actual data provided, if any
-        List<CaCustomData> custData = customElementDAO.getCaCustomElementsData(session, caRecord.getCasn(),
+        List<CaCustomData> custData = customElementDAO.getCaCustomElementsData( caRecord.getCasn(),elementIdList,
                 caRecord.getBusinessUnit());
 
         //CA Report Header Data
@@ -595,8 +602,7 @@ public class CorrectiveActionReportService {
         DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
 
         //CA Identification Data
-        List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "caIdentification".equals(item.getScreenName())).collect(
-                Collectors.toList());
+        List<UiElemRecDTO> identTemp = reportService.getCustomElementsWithoutDrawerElements("caIdentification","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
         List<UiElemRecDTO> identCustRec = new ArrayList<>();
         for (UiElemRecDTO item : identTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -625,7 +631,7 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caDiscrepancyDataSource = null;
         if ("T".equals(reportType.getShowDiscrepancy())) {
             List<ProcessReportDTO> caDiscrepancyData = new ArrayList<>();
-            List<UiElemRecDTO> discTemp = custRec.stream().filter(item -> "caDiscrepancy".equals(item.getScreenName())).collect(Collectors.toList());
+            List<UiElemRecDTO> discTemp = reportService.getCustomElementsWithoutDrawerElements("caDiscrepancy","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
             List<UiElemRecDTO> discrepancyCustRec = new ArrayList<>();
             for (UiElemRecDTO item : discTemp) {
                 UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -643,7 +649,7 @@ public class CorrectiveActionReportService {
 
         //CA cause/corrective action Data
         ArrayList<ProcessReportDTO> caCauseCorrectiveData = new ArrayList<>();
-        List<UiElemRecDTO> causeTemp = custRec.stream().filter(item -> "caCauseCorrectiveAction".equals(item.getScreenName())).collect(Collectors.toList());
+        List<UiElemRecDTO> causeTemp = reportService.getCustomElementsWithoutDrawerElements("caCauseCorrectiveAction","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
         List<UiElemRecDTO> causeCustRec = new ArrayList<>();
         for (UiElemRecDTO item : causeTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -664,7 +670,7 @@ public class CorrectiveActionReportService {
 
         //CA Followup data
         ArrayList<ProcessReportDTO> ncFollowupData = new ArrayList<>();
-        List<UiElemRecDTO> followTemp = custRec.stream().filter(item -> "caFollowUp".equals(item.getScreenName())).collect(Collectors.toList());
+        List<UiElemRecDTO> followTemp = reportService.getCustomElementsWithoutDrawerElements("caFollowUp","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
         List<UiElemRecDTO> followCustRec = new ArrayList<>();
         for (UiElemRecDTO item : followTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -695,6 +701,7 @@ public class CorrectiveActionReportService {
             if(appr.getLinkedApprGroup() == null) {
                 appr.setLinkedApprGroup("");
             }
+            appr.setDatetimeAppr(dateUtils.convertToBuTimeZone(appr.getDatetimeAppr(), buTimeZoneId));
         }
         JRBeanCollectionDataSource caApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         List<String> caApprovalAttachments = approvalData.getSectContent1().getAttachmentNames();
@@ -702,7 +709,7 @@ public class CorrectiveActionReportService {
 
         //CA Closure Data        
         ArrayList<ProcessReportDTO> caClosureData = new ArrayList<>();
-        List<UiElemRecDTO> closeTemp = custRec.stream().filter(item -> "caClosure".equals(item.getScreenName())).collect(Collectors.toList());
+        List<UiElemRecDTO> closeTemp = reportService.getCustomElementsWithoutDrawerElements("caClosure","adminDrawerView",caRecord.getCaType(),caRecord.getTypeRev(),request.getCaBusinessUnit(),custRec);
         List<UiElemRecDTO> closeCustRec = new ArrayList<>();
         for (UiElemRecDTO item : closeTemp) {
             UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
@@ -722,6 +729,7 @@ public class CorrectiveActionReportService {
 
         //CA Action History Data        
         List<CaAging> actionHistoryData = fillActionHistory(session, caRecord);
+        timeZoneConvertService.convertTimeZoneForCaActionHistory(actionHistoryData);
         JRBeanCollectionDataSource caActionHistoryDataSource = new JRBeanCollectionDataSource(actionHistoryData);
 
         //CA Task Plan Data        
@@ -903,8 +911,7 @@ public class CorrectiveActionReportService {
     private void fillCaDiscrepancyData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                        Map<String, String> reportLabels, AttachmentManager attachMgr,
                                        CaReportRequestDTO request, List<UiElemRecDTO> custRec,
-                                       List<CaCustomData> custData) throws IllegalArgumentException,
-                                        IllegalAccessException, SQLException {
+                                       List<CaCustomData> custData) throws Exception {
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caDiscrepancy", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
@@ -917,6 +924,7 @@ public class CorrectiveActionReportService {
          */
 
         List<CalineD> calineList = calineDDAO.getCalineDForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
+        timeZoneConvertService.convertTimeZoneForCaLine(calineList);
         for (CalineD caLetter : calineList) {
             ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());
@@ -1063,9 +1071,11 @@ public class CorrectiveActionReportService {
          *  Section3 - "Corrective Action section and description"
          *  Section4 - "Preventive action section description section"
          */
+        String butTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
 
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
         for (CalineCaCo caLetter : calineCaCo) {
+            caLetter.setRevisedDate(dateUtils.convertToBuTimeZone(caLetter.getRevisedDate(), butTimeZoneId));
             ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());
 
@@ -1322,13 +1332,14 @@ public class CorrectiveActionReportService {
 
         List<CalineCls> caClosure = calineClsDAO.getCaClosureForCa(session, caRecord.getBusinessUnit(),
                 caRecord.getCasn());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         for (CalineCls caLetter : caClosure) {
             ProcessReportDTO letter = new ProcessReportDTO();
+            caLetter.setRevisedDate(dateUtils.convertToBuTimeZone(caLetter.getRevisedDate(), buTimeZoneId));
             letter.setLetter(caLetter.getCaLetter());
 
             List<CaCustomData> custLetterData = custData.stream().filter(cd -> letter.getLetter().equals(cd.getLetter())).collect(
                     Collectors.toList());
-
             // Section 1  Closure
             ProcessRepSectDTO sect = new ProcessRepSectDTO();
             letter.setSectContent1(sect);
@@ -1893,8 +1904,7 @@ public class CorrectiveActionReportService {
     }
 
     public ReportResponseDTO fillLateLetter(String compiledReportFilePath,
-                                            CaLateLetterRequestDTO request) throws IOException, JRException,
-            IllegalArgumentException, IllegalAccessException, SQLException {
+                                            CaLateLetterRequestDTO request) throws Exception {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
         CaLetterDTO caLetter = correctiveActionDAO.getCaLetter(request.isActionLetter() ? "LTACTION" : "LTRESPONSE",
@@ -1910,6 +1920,7 @@ public class CorrectiveActionReportService {
 //        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         List<Correct> correctData = correctiveActionDAO.getCaLateLetter(request, request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForCorrect(correctData);
         List<Correct> correctFilteredList = filterCaRecordsListByReportType(
                 request.isActionLetter() ? "LTACTION" : "LTRESPONSE", correctData);
         JRBeanCollectionDataSource caLateLetterDataSource = new JRBeanCollectionDataSource(correctFilteredList);
@@ -1956,7 +1967,7 @@ public class CorrectiveActionReportService {
     private List<Correct> filterCaRecordsListByReportType(String reportType,
                                                           List<Correct> allCaList) throws SQLException {
         List<Correct> filteredList = new ArrayList<>();
-        Date today = dateUtils.getCurrentDBDate();
+        Date today = dateUtils.getCurrentUTCDate();
         if ("LTACTION".equals(reportType)) {
             for (Correct record : allCaList) {
                 if ("WFL".equals(record.getCaStatus()) && !isNull(
@@ -2018,7 +2029,7 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
 
-        parameters.put("date", dateUtils.getCurrentDBDate().toString());
+        parameters.put("date", dateUtils.getCurrentUTCDate().toString());
         parameters.put("dateRange", getDateRangeForCaReport(request.getDateOfActionFrom(), request.getDateOfActionTo()));
         parameters.put("groupByName", groupByMap.get("groupHeader"));
         parameters.put("reportHeader", "CA Aging");
@@ -2117,7 +2128,7 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
 
-        parameters.put("date", dateUtils.getCurrentDBDate().toString());
+        parameters.put("date", dateUtils.getCurrentUTCDate().toString());
         parameters.put("dateRange", getDateRangeForCaReport(request.getCaDateCreatFrom(), request.getCaDateCreatTo()));
         parameters.put("reportHeader", "CA Listing");
         parameters.put("caListingDataSource", caListingGroupDataSource);

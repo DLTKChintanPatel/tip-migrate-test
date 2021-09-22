@@ -1,4 +1,4 @@
-// LINT_TAG E80F89637801F672F86BA325D6CE42A884E4754713486269E9521BE5904E29FF
+// LINT_TAG D3CB72868B05D7CB2D6BD371C758222C7C6DA4741E6DE8D0B0FD58D598667C08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -27,8 +28,8 @@ public class GTaskPlanTemplateLower extends DomainBase {
      private Long taskPlanMtsn;
      private long attachGrpTaskPlan;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private Long taskSequence;
      private String assignTo;

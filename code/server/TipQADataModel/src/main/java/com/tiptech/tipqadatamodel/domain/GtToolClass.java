@@ -1,11 +1,12 @@
-// LINT_TAG 5146EBB31ACD8B9F2895FD1709B89A0BAC6B303608D057F2A80986384B617146
+// LINT_TAG 2632B7407BDA0D7FC669299E3E8208F39AEEFE34EC14BBFEB8C144C374FCDD13
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,8 +21,8 @@ public class GtToolClass  extends DomainBase {
      private String businessUnit;
      private String RStatus;
      private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
 
     public GtToolClass() {

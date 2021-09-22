@@ -1,4 +1,4 @@
-// LINT_TAG 543A9C39AFA9BF6891D334CE57A5D5F3002BFA37B912A26DBB564777545851F9
+// LINT_TAG 57466ABBB66F21BF661F5964C06333BAB7D7AE4FAE8404A7B0A298C378C10B30
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -17,21 +17,10 @@ import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.io.StringReader;
-import java.math.BigDecimal;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import static java.util.Objects.isNull;
-import java.util.List;
-
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -44,6 +33,17 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.stereotype.Service;
+
+import java.io.StringReader;
+import java.math.BigDecimal;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -128,7 +128,7 @@ public class SchedulerService {
         String serverName = InetAddress.getLocalHost().getHostName();
         boolean isAgentServerUsed = agentStatusDao.isAgentServerUsed(serverName);
         if(isAgentServerUsed) {
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             currentDate.setSeconds(currentDate.getSeconds() + 5); //This is to avoid any delay of time between database and server (when it's 3 PM on server it's possible that database will have 2.59.59 PM)
             Date timeNow = dateUtils.truncateSeconds(currentDate);
             LOGGER.info("Recording hourly user count.");
@@ -157,7 +157,7 @@ public class SchedulerService {
     private boolean processJob(GDashboardConfigWeb request) {
         long delay = calculateDelay(request);
         boolean response = false;
-        Date curDate = utilDAO.getDBCurrentDate();
+        Date curDate = utilDAO.getCurrentUTCDate();
 
         LOGGER.debug("Process job at " + curDate + " for item id: " + request.getItemId());
 
@@ -240,7 +240,7 @@ public class SchedulerService {
             }
 
             BigDecimal slope;
-            Date currDate = utilDAO.getDBCurrentDate();
+            Date currDate = utilDAO.getCurrentUTCDate();
             List<GDashboardValueWeb> gDashboardValueWebList = gDashboardConfigWebDAO.getAllGDashboardValueRecordForItem(request.getItemId());
 
             if (isNull(gDashboardValueWebList) || gDashboardValueWebList.isEmpty()) {
@@ -315,6 +315,9 @@ public class SchedulerService {
                         break;
                     case "SM":
                         tableName = "G_VENDOR";
+                        break;
+                    case "FME":
+                        tableName = "FME_RECORD";
                         break;
                     default:
                         throw new IllegalArgumentException("No tableName found");

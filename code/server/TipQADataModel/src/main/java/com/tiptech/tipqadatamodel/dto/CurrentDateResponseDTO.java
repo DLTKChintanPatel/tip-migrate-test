@@ -1,3 +1,4 @@
+// LINT_TAG BA5EDB5E02D1366FA7038ED3BA12BE228C05880C757160D18AD8810649CCB406
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,16 +8,17 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 /**
  *
  * @author aef
  */
 public class CurrentDateResponseDTO extends BaseDTO implements java.io.Serializable{
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
     private Date currentDate;
 
     public Date getCurrentDate() {

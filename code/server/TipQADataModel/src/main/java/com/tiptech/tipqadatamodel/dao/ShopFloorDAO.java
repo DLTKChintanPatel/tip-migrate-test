@@ -1,4 +1,4 @@
-// LINT_TAG 8A6EA7BA7AFB050BF3D5C704C85881EA35B88E6039CF1DF166FD4319E74E98F9
+// LINT_TAG 8169187EFA0A631F6728DF31F7CE88FFD42F20A32C6F39266E17F7B315A48307
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,7 +126,7 @@ public class ShopFloorDAO extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
-    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus ) {
+    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus, int limit ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         String busUnit = businessUnitList.get( 0 );
@@ -245,8 +245,10 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
-
         query.setParameterList( "buList", businessUnitList );
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
         }
@@ -376,7 +378,7 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFETraceableItemDTO> getTraceableItemList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+    public List<SFETraceableItemDTO> getTraceableItemList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, int limit ) {
         List<SFETraceableItemDTO> response = new ArrayList<>();
 
         String busUnit = businessUnitList.get( 0 );
@@ -475,6 +477,9 @@ public class ShopFloorDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( projectsql ) ) {
             query.setParameter( "loginId", loginId );
             query.setParameter( "businessUnit", busUnit );
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
@@ -631,12 +636,16 @@ public class ShopFloorDAO extends BaseDAO {
         List<GOperation> operations = queryList(GOperation.class, conditions, session);
 
         Map<String, Long> operationPkMap = new HashedMap();
+        Map<String, String> opLaunchExternalTypeMap = new HashedMap();
         for(GOperation operation : operations) {
             String key = operation.getPlanNumber()
                     + "_" + operation.getPlanRevision()
                     + "_" + operation.getOperationCode()
                     + "_" + operation.getBusinessUnit();
+            String launchExternalTypeKey = operation.getOperationCode()
+                    + "_" + operation.getBusinessUnit();
             operationPkMap.put(key, Long.valueOf(operation.getGOperationPk()));
+            opLaunchExternalTypeMap.put(launchExternalTypeKey, operation.getLaunchExternalType());
         }
 
         List<GManufacturingPlan> manufacturingPlans = manufacturingPlanDAO.getManufacturingPlans(null, null, null, "A", businessUnits);
@@ -666,11 +675,16 @@ public class ShopFloorDAO extends BaseDAO {
             String key0 = "0_0"
                     + "_" + item.getOperationCode()
                     + "_" + item.getBusinessUnit();
+            String launchExternalTypeKey = item.getOperationCode()
+                    + "_" + item.getBusinessUnit();
 
             if(operationPkMap.containsKey(key)) {
                 item.setGoperationPk(operationPkMap.get(key).longValue());
             } else if(operationPkMap.containsKey(key0)) {
                 item.setGoperationPk(operationPkMap.get(key0).longValue());
+            }
+            if(opLaunchExternalTypeMap.containsKey(launchExternalTypeKey)) {
+                item.setLaunchExternalType(opLaunchExternalTypeMap.get(launchExternalTypeKey));
             }
         }
         
@@ -1938,7 +1952,7 @@ public class ShopFloorDAO extends BaseDAO {
         //saveTrans.setSerialNum(null);
         //saveTrans.setQuantity(req.getQuantity());
         saveTrans.setWhoWitnessed( req.getWitnessId() );
-        saveTrans.setDateWitnessed( dateUtils.getCurrentDBDate() );
+        saveTrans.setDateWitnessed( dateUtils.getCurrentUTCDate() );
         saveTrans.setWitnessCommentMtsn( req.getWitnessCommentMtsn() );
         saveTrans.setRStatus( "A" );
         saveTrans.setAttachmentGrp( req.getAttachmentGroup() != null ? req.getAttachmentGroup() : 0 );
@@ -2119,7 +2133,7 @@ public class ShopFloorDAO extends BaseDAO {
             gHostTrans.setWarehouse(workOrder.getWarehouse());
             gHostTrans.setQaOrderNumber(operationStepsReq.getWorkOrder());
             gHostTrans.setTranstat("R");
-            gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
+            gHostTrans.setDateCompleted(dateUtils.getCurrentUTCDate());
             gHostTrans.setInspBy(loginId);
             gHostTrans.setPersonnelId(personnelId);
             gHostTrans.setBusinessUnit(operationStepsReq.getBusinessUnit());
@@ -2814,7 +2828,8 @@ public class ShopFloorDAO extends BaseDAO {
     public void saveOrUpdateSfeWorkOrderGroupsList(List <SfeWorkOrderGroups> sfeWorkOrderGroupsList, boolean isNew,
                                                    List<SfeBatchRecordsDTO> batchRecordsDtos, List<OpTimeLapseBatchRel> timeLapseRelToSave) throws  Exception {
             Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             for (SfeWorkOrderGroups sfeWorkOrderGroup : sfeWorkOrderGroupsList) {
@@ -2854,6 +2869,10 @@ public class ShopFloorDAO extends BaseDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
     }
 

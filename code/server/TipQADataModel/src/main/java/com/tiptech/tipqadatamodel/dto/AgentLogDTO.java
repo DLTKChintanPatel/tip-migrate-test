@@ -1,4 +1,4 @@
-// LINT_TAG D4C9AAB193329EBB7FED037517BA23741A9B124FE18F402A99E5F3ED576BB328
+// LINT_TAG 9C9284F66816440F7286D2CD5D206FC29430DD6EBDDEF4A9E4BD98BFB33C4E39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,9 +8,10 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -27,8 +28,8 @@ public class AgentLogDTO extends BaseDTO {
     private String processType;
     private String agentType;
     private String businessUnit;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date logDate;
     private int logLevel;
     private String logTrace;

@@ -1,4 +1,4 @@
-// LINT_TAG 3E1819F2B29ADB1DD093115367A3903D04B25500036609671E4CAB130848E686
+// LINT_TAG AC82D3E50C8B1F7D2A6C13477940676AA1A5A4529E17D361528768AA94D2AF5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceRatingDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierCommunicationDAO;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCaDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
@@ -37,6 +39,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -123,6 +126,9 @@ public class SupplierPerformanceReportService {
 
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits) throws IOException{
 
@@ -275,7 +281,7 @@ public class SupplierPerformanceReportService {
         
         Calendar cal = Calendar.getInstance();
         cal.clear();
-        cal.set(startYear, startMonth-1, 1); //Year, month and day of month
+        cal.set(startYear, startMonth, 1); //Year, month and day of month
         Date toDate = cal.getTime();
 
         //calculcate fromDate for PO Details
@@ -694,7 +700,7 @@ public class SupplierPerformanceReportService {
             }
         } else {
             request.getSrLetterDistributionRecord().setRevisedBy(userInfo.getLoginId());
-            request.getSrLetterDistributionRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getSrLetterDistributionRecord().setDateRevised(dateUtils.getCurrentUTCDate());
             srLetterDistribution = supplierPerformanceReportDAO.saveOrUpdateSrLetterDistributionRecord(request.getSrLetterDistributionRecord(), request.isIsNew());
             response.setSrLetterDistributionRecord(srLetterDistribution);
         }
@@ -705,8 +711,22 @@ public class SupplierPerformanceReportService {
         SrLetterDistributionListResponseDTO response = new SrLetterDistributionListResponseDTO();
         List<String> businessUnitList = null;
         businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        int max = 0;
+        int maxplus = 0;
+        if (request.isAllowMaxRecordsLimit()) {
+            GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            max = (int) setup.getMaxRecordCount();
+            if (max > 0) {
+                maxplus = max + 1;
+            }
+        }
 
-        List<SrLetterDistribution> srLetterDistributionList = supplierPerformanceReportDAO.getSrLetterDistributionList(businessUnitList, request);
+        List<SrLetterDistribution> srLetterDistributionList = supplierPerformanceReportDAO.getSrLetterDistributionList(businessUnitList, request, maxplus);
+        if (request.isAllowMaxRecordsLimit() && srLetterDistributionList != null && max > 0 && srLetterDistributionList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            srLetterDistributionList.subList(max, srLetterDistributionList.size()).clear();
+        }
         response.setSrLetterDistributionList(srLetterDistributionList);
 
         return response;

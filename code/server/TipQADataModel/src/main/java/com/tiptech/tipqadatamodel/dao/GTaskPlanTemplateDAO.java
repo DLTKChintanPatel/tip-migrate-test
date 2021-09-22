@@ -1,4 +1,4 @@
-// LINT_TAG F86B94872D05865670D7A1E8B906598E1068473699075A02749AACDA72E0312B
+// LINT_TAG FBF14AAC892B9018D2C88316817A3B3FEBB8DF36D09F28EF087C061D98C9EF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,9 +12,6 @@ import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateLowerDetailsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -29,6 +26,11 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -110,7 +112,8 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
 
     public boolean saveOrUpdateGTaskPlanTemplate(GTaskPlanTemplateUpper gTaskPlanTemplateUpper) {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             ZNextId gTaskPlanTemplateUpperNext = null;
@@ -145,13 +148,16 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
                 }
             }
             tx.commit();
-            session.close();
         } catch (Throwable e) {
             if (tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -190,7 +196,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         return dmTaskCodeRecord;
     }
      
-    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String rStatus, List<String> businessUnitList) {
+    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String rStatus, List<String> businessUnitList, String appliesToCm) {
         
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GTaskPlanTemplateUpper.class);
@@ -217,6 +223,9 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(appliesToAPQ)) {
             ca.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
         }
+        if (!StringHelper.isNullorEmpty(appliesToCm)) {
+            ca.add(Restrictions.eq("appliesToCm", appliesToCm));
+        }
         List<GTaskPlanTemplateUpper> dmTaskPlanList = ca.list();
         return dmTaskPlanList;
     }
@@ -231,6 +240,9 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(appliesTo) && "APQ".equals(appliesTo)) {
             ca.add(Restrictions.eq("appliesToAPQ", "T"));
+        }
+        if (!StringHelper.isNullorEmpty(appliesTo) && "CM".equals(appliesTo)) {
+            ca.add(Restrictions.eq("appliesToCm", "T"));
         }
         ca.add(Restrictions.eq("taskCode", taskCode));
 

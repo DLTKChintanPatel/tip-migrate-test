@@ -1,12 +1,13 @@
-// LINT_TAG 49C84812CEE98F2A36CA20365F97633B9F2A324CA052CA44C0756E3F5D21B3D5
+// LINT_TAG 5A30468D916733E5F13C352AF21A7A10A8CD3448B086EA8A06ACD813F0E9F64D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,8 +21,8 @@ public class CalineCls  extends DomainBase {
      private String caLetter;
      private Long closureMtsn;
      private String revisedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisedDate;
      private long attachmentGrp;
      private String businessUnit;
@@ -31,8 +32,8 @@ public class CalineCls  extends DomainBase {
      private String isAttachmentRevised;
      private String teamRecognized;
      private String teamRecognizedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateTeamRecognized;
      private String isLetterDeleted;
      //These is not database fields

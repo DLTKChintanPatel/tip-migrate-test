@@ -1,4 +1,4 @@
-// LINT_TAG 8A2DB1B514BC3DCC7C3489CB4DBC90335CBEF66AAA31D616B3B986C6C8D69DB8
+// LINT_TAG 7AA44D408EB45420020D8517C40128D75B2CE94CE32A40CB19D1E5CF84A7AC1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,13 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SpcMachineDAO;
 import com.tiptech.tipqadatamodel.dao.SpcSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SpcMachines;
@@ -30,6 +32,8 @@ import com.tiptech.tipqadatamodel.dto.SpcSubgroupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcCriteriaUpdateRequestDTO;
@@ -106,6 +110,9 @@ public class SpcService {
     @Autowired
     private SecurityDAO securityDAO;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
     private static final MathContext mathContext = new MathContext(13);
 
     public SpcSetupListResponseDTO listSpcSetups(SpcSetupListRequestDTO request) {
@@ -151,8 +158,7 @@ public class SpcService {
     public SpcMachineUpdateResponseDTO updateSaveSpcMachine(SpcMachineUpdateRequestDTO request) throws Exception {
         SpcMachineUpdateResponseDTO response = new SpcMachineUpdateResponseDTO();
         if (!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
-            List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             SpcMachineListRequestDTO listRequest = new SpcMachineListRequestDTO();
             listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
             listRequest.setMachine(request.getSpcMachine().getMachine());
@@ -198,7 +204,19 @@ public class SpcService {
         businessUnits.add(request.getBusinessUnit());
         SpcSubgroupListResponseDTO response = new SpcSubgroupListResponseDTO();
         List<SpcSubgroupDTO> subgroupList;
-        subgroupList = spcDAO.listSubgroups(businessUnits, request);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        subgroupList = spcDAO.listSubgroups(businessUnits, request, maxplus);
+        if (subgroupList != null && max > 0 && subgroupList.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            subgroupList.subList(max, subgroupList.size()).clear();
+        }
         response.setSpcSubgroupList(subgroupList);
         return response;
     }
@@ -240,7 +258,7 @@ public class SpcService {
             } else {
                 criteria.setCritRev(1);
             }
-            criteria.setCritDate(utilDAO.getDBCurrentDate());
+            criteria.setCritDate(utilDAO.getCurrentUTCDate());
             criteria.setWhoModified(userInfo.getLoginId());
             spcDAO.updateSaveCriteriaExt(criteria, request.isIsNew());
             criteriaList = spcDAO.listCriteriaExt(businessUnits, criteria.getCritSn(), null, null, null, null);
@@ -269,7 +287,7 @@ public class SpcService {
                 String[] excluded = {"spcSessionPk", "sessionSn", "employee", "sessionDate"};
                 copyProperties(request.getSpcSession(), session, excluded);
                 session.setEmployee(userInfo.getLoginId());
-                session.setSessionDate(utilDAO.getDBCurrentDate());
+                session.setSessionDate(utilDAO.getCurrentUTCDate());
             }
             spcDAO.updateSaveSession(session, request.isIsNew());
             sessionList = spcDAO.listSessions(businessUnits, session.getSessionSn(), null, null, null, 1);
@@ -1198,7 +1216,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        criterion.setCritDate(utilDAO.getCurrentUTCDate());
         long response = spcDAO.updateSaveCriteria(criterion, isNew);
         return response;
     }
@@ -1233,7 +1251,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        criterion.setCritDate(utilDAO.getCurrentUTCDate());
         long response = spcDAO.updateSaveComCriteria(criterion, isNew);
         return response;
     }
@@ -1302,7 +1320,7 @@ public class SpcService {
         }
         dto.setCritType("C");
         dto.setWhoModified(userInfo.getLoginId());
-        dto.setCritDate(utilDAO.getDBCurrentDate());
+        dto.setCritDate(utilDAO.getCurrentUTCDate());
         dto.setSpecMin(req.getMinimum());
         dto.setTarget(req.getTarget());
         dto.setSpecMax(req.getMaximum());
@@ -1350,7 +1368,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        criterion.setCritDate(utilDAO.getCurrentUTCDate());
         long response = spcDAO.updateSaveCriteria(criterion, isNew);
         return response;
     }
@@ -1385,7 +1403,7 @@ public class SpcService {
         if (isNullorEmpty(criterion.getChartLimitStyle())) {
             criterion.setChartLimitStyle("N");
         }
-        criterion.setCritDate(utilDAO.getDBCurrentDate());
+        criterion.setCritDate(utilDAO.getCurrentUTCDate());
         long response = spcDAO.updateSaveComCriteria(criterion, isNew);
         return response;
     }

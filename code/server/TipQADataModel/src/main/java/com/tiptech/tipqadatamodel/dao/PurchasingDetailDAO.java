@@ -1,4 +1,4 @@
-// LINT_TAG 96082C625E261264996DCD64200E54E5D0988FF93712589B3D872EABC772ACE9
+// LINT_TAG 5898DF11AADE45E23DF3F8A3E69C9D843413A1F45F2CADD6E7B0EE70BE310C43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 //    private GSetupDAO gSetupDAO;
     
     @Transactional
-    public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList) {
+    public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList, int limit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select distinct RI.BUSINESS_UNIT, RI.PO_NUMBER, RI.PO_LINE, RI.PART_NUMBER, RI.PART_REVISION, ");
         sql.append("RI.SUPPLIER, RI.PO_LINE_STATUS, RI.INSP_REQUIRED, RI.PROCESS_DATE, RI.R_STATUS, ");
@@ -411,6 +411,10 @@ public class PurchasingDetailDAO extends BaseDAO {
             query.setParameter("dateMrpNeeded", request.getDateMrpNeeded());
         }
 
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
+
         List<Object[]> qryResponse = query.list();
 
         List<PurchasingDetailListResponseDTO> resultList = new ArrayList<>();
@@ -679,7 +683,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         try {
             riPoLineItem = getRiPoLineItemRecord(session, request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
             riPoLineItem.setWhoModified(loginId);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             riPoLineItem.setDateModified(currentDate);
             long poRevision = request.getRevision() + 1;
             riPoLineItem.setRevision(poRevision);
@@ -956,7 +960,12 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" RIC.MACHINE_DATA_RETRIEVAL_METHOD, \n");
             sql.append(" RIC.MACHINE_DATA_DEVICE_ID, \n");
             sql.append(" RIC.MACHINE_DATA_TEST_NAME, \n");
-            sql.append(" RIC.CHAR_DIMENSION_PROPERTIES \n");
+            sql.append(" RIC.CHAR_DIMENSION_PROPERTIES, \n");
+            sql.append(" RIC.GDT_PRIMARY, \n");
+            sql.append(" RIC.GDT_DESCRIPTION, \n");
+            sql.append(" RIC.NEGATIVE_TOLERANCE, \n");
+            sql.append(" RIC.BILATERAL_TOLERANCE, \n");
+            sql.append(" RIC.POSITIVE_TOLERANCE \n");
             sql.append("FROM RI_CRITERIA RIC \n");
             sql.append("LEFT JOIN G_ITEM_MASTER GIM ON GIM.PART_NUMBER = RIC.PART_NUMBER AND GIM.BUSINESS_UNIT IN ( :businessUnits ) \n");
             sql.append("WHERE (RIC.BUSINESS_UNIT in (:businessUnits)) \n");
@@ -1129,7 +1138,12 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append(" COMM.MACHINE_CAPABLE, \n");
         sql.append(" COMM.MACHINE_DATA_RETRIEVAL_METHOD, \n");
         sql.append(" COMM.MACHINE_DATA_DEVICE_ID, \n");
-        sql.append(" COMM.MACHINE_DATA_TEST_NAME \n");
+        sql.append(" COMM.MACHINE_DATA_TEST_NAME, \n");
+        sql.append(" COMM.GDT_PRIMARY, \n");
+        sql.append(" COMM.GDT_DESCRIPTION, \n");
+        sql.append(" COMM.NEGATIVE_TOLERANCE, \n");
+        sql.append(" COMM.BILATERAL_TOLERANCE, \n");
+        sql.append(" COMM.POSITIVE_TOLERANCE \n");
         return sql;
     }
     
@@ -1373,7 +1387,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         try {
             riPoLineItem = getRiPoLineItemRecord(session, request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
             riPoLineItem.setWhoModified(loginId);
-            Date currentDate = dateUtils.getCurrentDBDate();
+            Date currentDate = dateUtils.getCurrentUTCDate();
             riPoLineItem.setDateModified(currentDate);
             long poRevision = request.getRevision() + 1;
             riPoLineItem.setRevision(poRevision);

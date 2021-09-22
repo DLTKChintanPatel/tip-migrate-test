@@ -219,13 +219,13 @@ public class NcTypeService {
                 ncTypeDAO.deleteNcApproval(element);
             }
             else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
-                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setDateModified(dateUtils.getCurrentUTCDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.updateSaveNcApproval(element, true);
             }
             else{
                 if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
-                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setDateModified(dateUtils.getCurrentUTCDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.updateSaveNcApproval(element, false);
                 }
@@ -307,13 +307,13 @@ public class NcTypeService {
                 ncTypeDAO.deleteTaskPlanTemplateRelation(element);
             }
             else if(!StringHelper.isNullorEmpty(element.getIsNew()) && "T".equals(element.getIsNew())){
-                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setDateModified(dateUtils.getCurrentUTCDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.updateSaveTaskPlanTemplateRelation(element, true);
             }
             else{
                 if(!StringHelper.isNullorEmpty(element.getIsEdited()) && "T".equals(element.getIsEdited())){
-                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setDateModified(dateUtils.getCurrentUTCDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.updateSaveTaskPlanTemplateRelation(element, false);
                 }
@@ -395,13 +395,13 @@ public class NcTypeService {
                 ncTypeRptTypeRelDAO.deleteNcTypeRptTypeRel(element);
             }
             else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
-                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setDateModified(dateUtils.getCurrentUTCDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, true);
             }
             else{
                 if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
-                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setDateModified(dateUtils.getCurrentUTCDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeRptTypeRelDAO.saveOrUpdateNcTypeRptTypeRel(element, false);
                 }
@@ -503,13 +503,13 @@ public class NcTypeService {
                 ncTypeDAO.deleteNcTypeToCauseCode(element);
             }
             else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
-                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setDateModified(dateUtils.getCurrentUTCDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.createUpdateNcTypeToCauseCode(element, true);
             }
             else{
                 if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
-                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setDateModified(dateUtils.getCurrentUTCDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.createUpdateNcTypeToCauseCode(element, false);
                 }
@@ -577,13 +577,13 @@ public class NcTypeService {
                 ncTypeDAO.deleteNcTypeToDefectCode(element);
             }
             else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
-                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setDateModified(dateUtils.getCurrentUTCDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.createUpdateNcTypeToDefectCode(element, true);
             }
             else{
                 if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
-                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setDateModified(dateUtils.getCurrentUTCDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.createUpdateNcTypeToDefectCode(element, false);
                 }
@@ -651,13 +651,13 @@ public class NcTypeService {
                 ncTypeDAO.deleteNcTypeToDispCode(element);
             }
             else if(!StringHelper.isNullorEmpty(element.getIsNew()) && element.getIsNew().equals("T")){
-                element.setDateModified(dateUtils.getCurrentDBDate());
+                element.setDateModified(dateUtils.getCurrentUTCDate());
                 element.setWhoModified(userInfo.getLoginId());
                 ncTypeDAO.createUpdateNcTypeToDispCode(element, true);
             }
             else{
                 if(!StringHelper.isNullorEmpty(element.getIsEdited()) && element.getIsEdited().equals("T")){
-                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    element.setDateModified(dateUtils.getCurrentUTCDate());
                     element.setWhoModified(userInfo.getLoginId());
                     ncTypeDAO.createUpdateNcTypeToDispCode(element, false);
                 }

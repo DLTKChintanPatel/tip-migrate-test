@@ -1,4 +1,4 @@
-// LINT_TAG 7DE76A141F515D65D5CCDF252B73FFDE1E4152C46C286091678E09DBD47135BD
+// LINT_TAG D3746182744965DC22557406E7419A10912CD5959B50D54E9F13736021C7A781
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+
+import java.util.List;
 
 /**
  *
@@ -36,6 +38,7 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
     private String commonOperation;
     private Boolean nonUniqueOpcode;
     private String allowGrpOpCompletion;
+    private List<String> launchExternalTypeList;
     
 
     public FindOperationRequestDTO() {
@@ -217,4 +220,11 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
         this.allowGrpOpCompletion = allowGrpOpCompletion;
     }
 
+    public List<String> getLaunchExternalTypeList() {
+        return launchExternalTypeList;
+    }
+
+    public void setLaunchExternalTypeList(List<String> launchExternalTypeList) {
+        this.launchExternalTypeList = launchExternalTypeList;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 96891949E08074A81432AEBDC9B2685FE4AB5F646D53931D91A906603457E2DA
+// LINT_TAG 3E30C41AAECBDA43A631CA22F3D3B02A939D80711C7A206B93083B2E0027F452
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -8,6 +8,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -43,8 +46,8 @@ public class GItemMaster  extends DomainBase {
     private String traceByDateCode;
     private String traceByReceiverNumber;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String unitOfMeasure;
     private String modelNumber;
@@ -122,9 +125,27 @@ public class GItemMaster  extends DomainBase {
     private String planningApprovalType;
     private String traceByInventoryItemNumber;
     private String manufacturingPlanRequired;
+    private String intervalControlledItem;
+    private String availableForMtbfReporting;
 
     public GItemMaster() {
         super();
+    }
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
+    }
+
+    public String getAvailableForMtbfReporting() {
+        return availableForMtbfReporting;
+    }
+
+    public void setAvailableForMtbfReporting(String availableForMtbfReporting) {
+        this.availableForMtbfReporting = availableForMtbfReporting;
     }
 
     public String getPlanningApprovalType() {

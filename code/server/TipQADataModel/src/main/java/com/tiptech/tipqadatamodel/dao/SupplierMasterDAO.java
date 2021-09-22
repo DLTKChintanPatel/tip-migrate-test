@@ -1,4 +1,4 @@
-// LINT_TAG 93C8729B8145A1323923E93244D5BB158CF9766129F98110E9E6165BD6E5EDCD
+// LINT_TAG C77F992576B5A5FBF4D7D12AED3DC1C20958F87FE72706A30018E5A4519EBFD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,7 +170,7 @@ public class SupplierMasterDAO {
 //
 //    }
     
-    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO qOptions, QueryRequestDTO req){
+    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO qOptions, QueryRequestDTO req, int limit){
         
         List<SelectDTO> selects = qOptions.getSelects();
         List<String> buList = new ArrayList<>();
@@ -364,6 +364,9 @@ public class SupplierMasterDAO {
         }
        
         query.setParameterList("buList", buList);
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
         
         if(qOptions.getLists() != null && !qOptions.getLists().isEmpty()) {
             Map<String, List> vars = qOptions.getLists();
@@ -992,7 +995,8 @@ public class SupplierMasterDAO {
         
         boolean response = false; 
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
@@ -1044,6 +1048,10 @@ public class SupplierMasterDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         
         return response;
@@ -1059,7 +1067,8 @@ public class SupplierMasterDAO {
     public boolean deleteDefaultRecords(String defaultSiteCode, String businessUnit) {
         boolean response = false; 
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             deleteDefaultExtRecords(session, defaultSiteCode, businessUnit, "SR_PN_CERT_AUDIT", "SUPPLIER_NUMBER", false, "SR_PN_CERT_AUDIT_EXT", "SR_PN_CERT_AUDIT_PK");
@@ -1094,8 +1103,12 @@ public class SupplierMasterDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
-        
+
         return response;
     }
     

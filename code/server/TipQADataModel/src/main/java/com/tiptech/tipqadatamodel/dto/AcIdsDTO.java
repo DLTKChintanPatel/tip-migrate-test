@@ -1,10 +1,11 @@
-// LINT_TAG 67CFD058FC605CFC05EEC1C0A294E6D61CF25BDC282DF8BBF3BF7D6D2D771AC6
+// LINT_TAG 829DB7755A6B2D23541246066F9FC15A0B8E67F53AAB882B4578EAA6F2501F51
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 public class AcIdsDTO {
@@ -27,11 +28,11 @@ public class AcIdsDTO {
     private String receiveChEmail;
     private String loginidAlias;
     private String receiveTmEmail;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date lastLoggedInDate;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private long revision;
@@ -50,6 +51,8 @@ public class AcIdsDTO {
     private String mobilePhone;
     private long attachmentGrpSignature;
     private String primarySecGroup;
+    private String receiveFmeEmail;
+    private String receiveRskEmail;
     
     //Properties not in AcIds domain
     private String acIdsCommentText;
@@ -374,5 +377,21 @@ public class AcIdsDTO {
 
     public void setPrimarySecGroup(String primarySecGroup) {
         this.primarySecGroup = primarySecGroup;
+    }
+
+    public String getReceiveFmeEmail() {
+        return receiveFmeEmail;
+    }
+
+    public void setReceiveFmeEmail(String receiveFmeEmail) {
+        this.receiveFmeEmail = receiveFmeEmail;
+    }
+
+    public String getReceiveRskEmail() {
+        return receiveRskEmail;
+    }
+
+    public void setReceiveRskEmail(String receiveRskEmail) {
+        this.receiveRskEmail = receiveRskEmail;
     }
 }

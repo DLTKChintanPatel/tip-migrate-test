@@ -1,4 +1,4 @@
-// LINT_TAG B8D572E6FE5FA7FFB9352CA412B917200AEDFA8B1CFF068A6B0E90D2DEDFB4ED
+// LINT_TAG 7D4E409303A400342D766277A636F65582BF854F9E9025A4795C4B28305A189F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 
@@ -18,8 +19,8 @@ public class CfgWorkOrdersExclusion {
     private String hostOrganization;
     private String businessUnit;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
     private long cfgWorkOrdersExclusionPk;
 

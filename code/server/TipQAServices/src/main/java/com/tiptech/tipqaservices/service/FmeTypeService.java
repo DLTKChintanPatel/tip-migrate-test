@@ -1,4 +1,4 @@
-// LINT_TAG 3DD12D32DD09A570DABE0BE59F3BF5D40476F443233DA92172783114BC158C2C
+// LINT_TAG 130A6D410BE694A56F1557E0EE587D097D3EBC6A82209E8B1F057362749CDECF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.FmeApprovals;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
@@ -27,6 +28,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeApprGroupRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.FmeTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeHistResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeTypeRequestDTO;
@@ -120,15 +122,26 @@ public class FmeTypeService {
             if (!isNull(existingRecord)) {
                 response.setMessage("DUPLICATE_FME_TYPE");
                 return response;
+            } else {
+                List<String> justThisBU = new ArrayList<>();
+                justThisBU.add(request.getFmeType().getBusinessUnit());
+                List<FmeTypeHist> oldRecords = fmeTypeDAO.getFmeTypeHistList(request.getFmeType().getType(), justThisBU);
+                if (!oldRecords.isEmpty()) {
+                    if (!oldRecords.get(0).getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+                        response.setMessage("FME_TYPE_ALREADY_EXISTS_IN_ANOTHER_BU");
+                    } else {
+                        response.setMessage("FME_TYPE_ALREADY_EXISTS_IN_HISTORY");
+                    }
+                    return response;
+                }
             }
         } else if (!isNull(existingRecord)) {
             BeanUtils.copyProperties(existingRecord, fmeType);
         } else {
-            response.setMessage("FME_TYPE_NOT_FOUND");
-            return response;
+            request.setIsNew(true);
         }
         BeanUtils.copyProperties(request.getFmeType(), fmeType);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         fmeType.setDateModified(now);
         fmeType.setWhoModified(userInfo.getLoginId());
         fmeType.setTypeRev(fmeType.getTypeRev() + 1);
@@ -141,8 +154,16 @@ public class FmeTypeService {
         return response;
     }
 
-    public BaseDTO deleteFmeType(FmeTypeRequestDTO request) {
+    public BaseDTO deleteFmeType(FmeTypeDeleteRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        if (!request.isOverride()) {
+            List<String> businessUnits = businessUnitService.getAllChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            List<FmeRecord> fmeRecords = fmeTypeDAO.getNonVdNonClsFmeRecordsForFmeType(request.getType(), businessUnits);
+            if (fmeRecords.size() > 0) {
+                response.setMessage("NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE");
+                return response;
+            }
+        }
         FmeType fmeType = fmeTypeDAO.getFmeType(request.getType(), request.getBusinessUnit());
         if (isNull(fmeType)) {
             response.setMessage("FME_TYPE_NOT_FOUND");
@@ -175,7 +196,7 @@ public class FmeTypeService {
             response.setMessage("FME_TYPE_APPR_GROUP_REL_NOT_FOUND");
             return response;
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         approvalRecord.setDateModified(now);
         approvalRecord.setWhoModified(userInfo.getLoginId());
         fmeTypeDAO.saveOrUpdate(approvalRecord);
@@ -205,13 +226,17 @@ public class FmeTypeService {
     public FmeProcessReportTypeRelSaveUpdateResponseDTO updateSaveFmeReportTypeRelRecord(FmeProcessReportTypeRelSaveUpdateRequestDTO request) {
         FmeProcessReportTypeRelSaveUpdateResponseDTO response = new FmeProcessReportTypeRelSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        FmeTypeRptTypeRel esistingRecord = fmeTypeDAO.getFmeReportType(request.getFmeTypeReportTypeRelRecord().getFmeType(), request.getFmeTypeReportTypeRelRecord().getFmeRptType(), businessUnitList);
-        if (esistingRecord != null){
+        FmeTypeRptTypeRel record = request.getFmeTypeReportTypeRelRecord();
+        FmeTypeRptTypeRel existingRecord = fmeTypeDAO.getFmeReportType(record.getFmeType(), record.getFmeRptType(), businessUnitList);
+        if (existingRecord != null){
             response.setMessage("DUPLICATE");
             return response;
         }
+        Date now = dateUtils.getCurrentUTCDate();
+        record.setDateModified(now);
+        record.setWhoModified(userInfo.getLoginId());
         fmeTypeDAO.saveOrUpdate(request.getFmeTypeReportTypeRelRecord());
-        response.setFmeTypeReportTypeRelRecord(fmeTypeDAO.getFmeReportType(request.getFmeTypeReportTypeRelRecord().getFmeType(), request.getFmeTypeReportTypeRelRecord().getFmeRptType(), businessUnitList));
+        response.setFmeTypeReportTypeRelRecord(fmeTypeDAO.getFmeReportType(record.getFmeType(), record.getFmeRptType(), businessUnitList));
         return response;
     }
 
@@ -236,13 +261,17 @@ public class FmeTypeService {
     public FmeCaTypeRelSaveUpdateResponseDTO updateSaveFmeCaTypeRelRecord(FmeCaTypeRelSaveUpdateRequestDTO request) {
         FmeCaTypeRelSaveUpdateResponseDTO response = new FmeCaTypeRelSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        FmeTypeCaTypeRel existingRecord = fmeTypeDAO.getFmeCaType(request.getFmeTypeCaTypeRelRecord().getFmeType(), request.getFmeTypeCaTypeRelRecord().getCaType(), businessUnitList);
+        FmeTypeCaTypeRel record = request.getFmeTypeCaTypeRelRecord();
+        FmeTypeCaTypeRel existingRecord = fmeTypeDAO.getFmeCaType(record.getFmeType(), record.getCaType(), businessUnitList);
         if (existingRecord != null){
             response.setMessage("DUPLICATE");
             return response;
         }
+        Date now = dateUtils.getCurrentUTCDate();
+        record.setDateModified(now);
+        record.setWhoModified(userInfo.getLoginId());
         fmeTypeDAO.saveOrUpdate(request.getFmeTypeCaTypeRelRecord());
-        response.setFmeTypeCaTypeRelRecord(fmeTypeDAO.getFmeCaType(request.getFmeTypeCaTypeRelRecord().getFmeType(), request.getFmeTypeCaTypeRelRecord().getCaType(), businessUnitList));
+        response.setFmeTypeCaTypeRelRecord(fmeTypeDAO.getFmeCaType(record.getFmeType(), record.getCaType(), businessUnitList));
         return response;
     }
 

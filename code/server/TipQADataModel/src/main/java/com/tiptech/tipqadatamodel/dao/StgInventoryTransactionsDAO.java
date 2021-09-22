@@ -1,4 +1,4 @@
-// LINT_TAG 2833C98A1C9144ABD365AF8AA67FFBA085F1E940580429AEB2BCA0A7FDDE1286
+// LINT_TAG 1249F77BD9FDDB1A36371E88DB91D07DE7E81D242180379A2E95C5567D3B873F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.STGInventoryTransaction;
@@ -25,6 +25,8 @@ import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 
+import static java.util.Objects.isNull;
+
 @Repository(value = "StgInventoryTransactionsDAO")
 @Transactional
 public class StgInventoryTransactionsDAO {
@@ -40,13 +42,16 @@ public class StgInventoryTransactionsDAO {
    @Autowired
     private SessionFactory sessionFactory;
 
-    public List<STGInventoryTransaction> getSTGInventoryTransactions(String businessUnit) {
+    public List<STGInventoryTransaction> getSTGInventoryTransactions(String businessUnit, List<String> subInventories) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(STGInventoryTransaction.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
+        if (!isNull(subInventories)) {
+            cr.add(Restrictions.in("subinventoryCode",subInventories));
+        }
         cr.addOrder(Order.asc("createTransactionId"));
         cr.addOrder(Order.asc("lastUpdateTransactionId"));
         return (List<STGInventoryTransaction>) cr.list();
@@ -89,7 +94,7 @@ public class StgInventoryTransactionsDAO {
 
     private void validateInventoryTransaction(STGInventoryTransaction stgInventoryTransaction, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
-        Date currentTime = dateUtils.getCurrentDBDate();
+        Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(stgInventoryTransaction, logId, agentInfo, currentTime, logs);
         stgInventoryTransaction.validateAllStringColumns(validationDto);
     }

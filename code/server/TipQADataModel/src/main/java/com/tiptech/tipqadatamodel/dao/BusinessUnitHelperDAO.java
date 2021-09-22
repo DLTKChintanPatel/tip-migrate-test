@@ -1,4 +1,4 @@
-// LINT_TAG 5927853600656AB5CB5A0AA4406D1CAE4B85D27BFEA8ECF1D7366CE9F9BAD698
+// LINT_TAG CE2B1ADC8830FA8A9099421AB8B2E35A0BF89082EE7A0FFC3770856538224A50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -225,7 +225,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("MEASUREMENT_REQ", "F");
         query.setParameter("PLAN_CODE", "%");
         query.setParameter("PERIOD_TYPE", "N");
-        query.setParameter("CRIT_DATE", dateUtils.getCurrentDBDate());
+        query.setParameter("CRIT_DATE", dateUtils.getCurrentUTCDate());
         query.setParameter("WHO_MODIFIED", loginId);
         query.setParameter("FIRSTARTICLE", "T");
         query.setParameter("ENGINEERING", "T");
@@ -401,7 +401,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("DISP_LOT_NMBR_LABL", "F");
         query.setParameter("PRNT_NON_REQ_INSP", "F");
         query.setParameter("ACTIVATE_TIME_TRAC", "T");
-        query.setParameter("REVISION_DATE", dateUtils.getCurrentDBDate());
+        query.setParameter("REVISION_DATE", dateUtils.getCurrentUTCDate());
         query.setParameter("REVISED_BY", "system");
         query.setParameter("PGRP_GRP_ORD", new Long(1));
         query.setParameter("COMM_GRP_ORD", new Long(1));
@@ -534,7 +534,7 @@ public class BusinessUnitHelperDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         SnSetup record = (SnSetup)cr.uniqueResult();
         if(isNull(record)){
-            Date now = utilDAO.getDBCurrentDate(session);
+            Date now = utilDAO.getCurrentUTCDate();
             record = new SnSetup();
             record.setActivateRevDiffCheck("F");
             record.setActivateTraceItemConfig("F");
@@ -702,7 +702,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("SR_CATEGORY_DESC", "Default Category ");
         query.setParameter("SR_CATEGORY_REV", 1);
         query.setParameter("REVISED_BY", "system");
-        query.setParameter("REVISION_DATE", dateUtils.getCurrentDBDate());
+        query.setParameter("REVISION_DATE", dateUtils.getCurrentUTCDate());
         query.setParameter("VENDOR_TYPE_VALIDATE", "O");
         query.setParameter("COMMODITY_VALIDATE", "O");
         query.setParameter("CAPABILITY_VALIDATE", "O");
@@ -2185,7 +2185,7 @@ public class BusinessUnitHelperDAO {
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "POLine",
             "Receiver", "ReceiverStock", "SNConfig", "Routing", "Customer", "NC", "Gage",
-            "GtCalibration", "Personnel", "SpecificCriteria", "POClause"};
+            "GtCalibration", "Personnel", "SpecificCriteria", "POClause", "BOM", "Inventory"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -2458,7 +2458,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("REQUIRE_DATE_TESTED", "N");
         query.setParameter("REQUIRE_TEST_RESULT", "N");
         query.setParameter("ESC_SENT_TO", "B");
-        query.setParameter("REVISION_DATE", dateUtils.getCurrentDBDate());
+        query.setParameter("REVISION_DATE", dateUtils.getCurrentUTCDate());
         query.setParameter("REVISED_BY", loginId);
         query.setParameter("ATTACHMENT_GRP", 0L);
         query.setParameter("DEPT_VALIDATE", "O");

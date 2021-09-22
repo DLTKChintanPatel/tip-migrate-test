@@ -1,4 +1,4 @@
-// LINT_TAG FE3468F7F92DF19BF6939789B7D04D7ED429DFCC901E61E2BC36ACA101B64A44
+// LINT_TAG 1CAE036946820F866FD3CAE426BE68320D8888D96A6868B1E7C61ACE1235CF5B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -78,6 +78,10 @@ public class TablesNameDAO {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             e.printStackTrace();
+        } finally {
+            if (sessionImpl != null) {
+                sessionImpl.close();
+            }
         }
         return list;
 
@@ -175,6 +179,10 @@ public class TablesNameDAO {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             System.err.println("Unable to connect to database: " + e);
+        } finally {
+            if (sessionImpl != null) {
+                sessionImpl.close();
+            }
         }
 
     }
@@ -471,6 +479,10 @@ public class TablesNameDAO {
             logger.error("Exception Occured : " + e.getMessage(), e);
             e.printStackTrace();
             return oldNewDataMap;
+        } finally {
+            if (sessionImpl != null) {
+                sessionImpl.close();
+            }
         }
     }
     

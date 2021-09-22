@@ -1,4 +1,4 @@
-// LINT_TAG CE55CEDCC48F1E6AEBFA5B091CBB7198BE5CC1A5480A786ED08DDC0DA8F3B6AD
+// LINT_TAG D9EE643A7A50A8B654D2EE0B7C66F70B1914936C71856EBDB1A2993B8A2A2E5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,7 +132,7 @@ public class GInspSkillLevelDAO extends BaseDAO{
         return response;
     }
     
-    public List<GInspSkillLevel> getSkillLevelQueryResult ( List<String> businessUnits, String preSkillLevel, String skillLevel, String skillDesc, String appliesToAm, String appliesToCa, String appliesToGt, String appliesToIp, String appliesToRi, String appliesToSn, String appliesToTm, String appliesToNc, String rStatus ) {
+    public List<GInspSkillLevel> getSkillLevelQueryResult ( List<String> businessUnits, String preSkillLevel, String skillLevel, String skillDesc, String appliesToAm, String appliesToCa, String appliesToGt, String appliesToIp, String appliesToRi, String appliesToSn, String appliesToTm, String appliesToNc, String rStatus, int limit ) {
         StringBuilder sb = new StringBuilder( 1024 );
         sb.append("SELECT SL.SKILL_LEVEL, ");
         sb.append("SL.SKILL_DESC, ");
@@ -264,7 +264,11 @@ public class GInspSkillLevelDAO extends BaseDAO{
         } 
         if(!isNullorEmpty(appliesToNc)){
             query.setParameter( "appliesToNc", appliesToNc );
-        } 
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
+        }
+
         List<GInspSkillLevel> response = new ArrayList<>();
         
         List<Object[]> result = query.list();
@@ -825,5 +829,37 @@ public class GInspSkillLevelDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return queryList(GSkillsToEmp.class, conditions);
+    }
+
+    public <T, M> List<T> getSkillLevelRelData(List<M> fieldValues, List<String> businessUnitList, String field, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, field, fieldValues));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
+    }
+
+    public <T> void deleteSkillLevelRelData(String businessUnit, String skillLevel, String typeField, Class<T> className) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, typeField, skillLevel));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            List<T> relations = queryList(className, conditions, session);
+            if (relations != null && !relations.isEmpty()) {
+                for (T record: relations) {
+                    session.delete(record);
+                }
+            }
+            tx.commit();
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            ex.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 }

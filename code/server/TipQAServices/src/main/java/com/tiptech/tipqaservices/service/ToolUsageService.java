@@ -186,7 +186,7 @@ public class ToolUsageService {
         if (isNull(req) || isNull(req.getGtCalibrationInfo()) || isNull(req.getRequiresRevUpdate())) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         if(req.getRequiresRevUpdate()) {
             long rev = gtMaster.getToolNumRev() != null ? gtMaster.getToolNumRev() : 0L;
             gtMaster.setToolNumRev(rev + 1L);
@@ -221,7 +221,7 @@ public class ToolUsageService {
         if (isNull(req) || isNull(req.getPMInfo())) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }
-        Date currentDBDate = dateUtils.getCurrentDBDate();
+        Date currentDBDate = dateUtils.getCurrentUTCDate();
         if(req.getPMInfo()){
             gtPM.setPmDueDate(null);
             gtPM.setPmCalUses(0L);

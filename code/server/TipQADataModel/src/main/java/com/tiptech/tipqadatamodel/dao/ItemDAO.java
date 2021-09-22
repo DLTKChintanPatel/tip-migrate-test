@@ -1,4 +1,4 @@
-// LINT_TAG 29B56BECB56D5871B267171A61ED4689F4EF20FDE6E539356DE6D9657CA3F0C2
+// LINT_TAG C4F82DC75685EACBC00C997629929846049F338D76D8D1357A4DBA6B3C9D9C6C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GItemMasterIntControl;
+import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -28,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
+import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
@@ -64,6 +67,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -86,6 +90,14 @@ public class ItemDAO extends BaseDAO {
         List approvalList = cr.list();
 
         return approvalList;
+    }
+
+    @Transactional
+    public List<GItemMasterIntControl> getIntervalControl(String partNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GItemMasterIntControl.class, conditions);
     }
     
     @Transactional
@@ -1316,6 +1328,9 @@ public class ItemDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( request.getSerialNumberUniqueness() ) ) {
             cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
         }
+        if (!isNullorEmpty(request.getTraceBySerialNumber() )) {
+            cr.add( Restrictions.eq( "traceBySerialNumber", request.getTraceBySerialNumber()));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
         if(maxRecordCount > 0) {
              cr.setMaxResults(((int)maxRecordCount + 1));
@@ -2090,9 +2105,13 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS, ");
+        sql.append("G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.TREAT_INVENTORY_AS_SINGLE_ITEM");
+        sql.append("G_ITEM_MASTER_EXT.TREAT_INVENTORY_AS_SINGLE_ITEM, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.INTERVAL_CONTROLLED_ITEM, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.AVAILABLE_FOR_MTBF_REPORTING");
         cnt++;
         
         return cnt;
@@ -2920,7 +2939,15 @@ public class ItemDAO extends BaseDAO {
                 sql.append(" AND (UNIT_OF_MEASURE = :unitOfMeasure)\n");
             }
         }
-        
+
+        if(!isNullorEmpty(request.getIntervalControlledItem())){
+            sql.append(" AND (INTERVAL_CONTROLLED_ITEM = :intervalControlledItem) ");
+        }
+
+        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
+            sql.append(" AND (AVAILABLE_FOR_MTBF_REPORTING = :availableForMtbfReporting) ");
+        }
+
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         Session session = sessionFactory.getCurrentSession();
@@ -3218,6 +3245,15 @@ public class ItemDAO extends BaseDAO {
         if (!isNullorEmpty(request.getUnitOfMeasure())) {
             query.setParameter( "unitOfMeasure",  request.getUnitOfMeasure());
         }
+
+        if(!isNullorEmpty(request.getIntervalControlledItem())){
+            query.setParameter( "intervalControlledItem", request.getIntervalControlledItem());
+        }
+
+        if(!isNullorEmpty(request.getAvailableForMtbfReporting())){
+            query.setParameter( "availableForMtbfReporting", request.getAvailableForMtbfReporting());
+        }
+
 //        query.setParameter("rStatus", request.getrStatus());
         
         List<Object[]> resultList = query.list();
@@ -3338,7 +3374,8 @@ public class ItemDAO extends BaseDAO {
     
     public void massUpdateItemMsater(List<GItemMaster> itemMasterList){
         Transaction tx = null;
-        try(Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(10000);
             
@@ -3352,6 +3389,10 @@ public class ItemDAO extends BaseDAO {
                 tx.rollback();
             }
             throw e;
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
     }
     
@@ -3495,7 +3536,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req, List<String> businessUnitList){
+    public List<SnBomUpper> getBOMUpperLevelQueryList(TcBOMUpperQueryRequestDTO req, List<String> businessUnitList, int limit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION, \n " +
@@ -3545,6 +3586,9 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("rStatus", "I");
         }else{
             query.setParameter("rStatus", "A");
+        }
+        if (limit > 0) {
+            query.setMaxResults(limit);
         }
         
         List<Object[]> queryResult = query.list();
@@ -4419,5 +4463,76 @@ public class ItemDAO extends BaseDAO {
         }
 
         return snUpperLevel;
+    }
+
+    @Transactional
+    public List<GItemMasterRelSegment> getActualRelatedSegmentList(String businessUnit, String partNumber, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if (!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(GItemMasterRelSegment.class, conditions);
+    }
+
+    @Transactional
+    public List<ItemMasterRelSegmentDTO> getRelatedSegmentList(String businessUnit, String partNumber, String rStatus) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT \n");
+        sql.append("RS.G_ITEM_MASTER_REL_SEGMENT_PK, \n");
+        sql.append("RS.PART_NUMBER, \n");
+        sql.append("RS.BUSINESS_UNIT, \n");
+        sql.append("RS.ELEMENT_ID, \n");
+        sql.append("RS.ORIG_BUSINESS_UNIT, \n");
+        sql.append("RS.R_STATUS, \n");
+        sql.append("RS.INTERVAL_HOURS, \n");
+        sql.append("RS.INTERVAL_HOURS_WARN, \n");
+        sql.append("RS.LIFE_LIMIT_HOURS, \n");
+        sql.append("RS.LIFE_HOURS_WARN, \n");
+        sql.append("RS.INTERVAL_USE, \n");
+        sql.append("RS.INTERVAL_USE_WARN, \n");
+        sql.append("RS.LIFE_LIMIT_USE, \n");
+        sql.append("RS.LIFE_USE_WARN, \n");
+        sql.append("RS.LIFE_USE, \n");
+        sql.append("RS.WHO_MODIFIED, \n");
+        sql.append("RS.DATE_MODIFIED, \n");
+        sql.append("UE.LABEL, \n");
+        sql.append("UE.ELEMENT_TYPE, \n");
+        sql.append("UE.SEGMENT_STYLE, \n");
+        sql.append("UE.SEGMENT_STYLE_FORM_DATA, \n");
+        sql.append("UE.SEGMENT_STYLE_HOURS, \n");
+        sql.append("UE.SEGMENT_STYLE_USE \n");
+        sql.append("FROM G_ITEM_MASTER_REL_SEGMENT RS \n");
+        sql.append("INNER JOIN G_UI_ELEMENTS UE \n");
+        sql.append("    ON RS.ELEMENT_ID = UE.ELEMENT_ID AND RS.ORIG_BUSINESS_UNIT = UE.BUSINESS_UNIT \n");
+        sql.append("WHERE RS.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND UE.REVISION = \n");
+        sql.append("    (SELECT MAX(UF.REVISION) FROM G_UI_ELEMENTS UF \n");
+        sql.append("     WHERE UF.ELEMENT_ID = RS.ELEMENT_ID AND UF.BUSINESS_UNIT = RS.ORIG_BUSINESS_UNIT) \n");
+        sql.append("AND RS.PART_NUMBER = :partNumber \n");
+
+        if(!isNullorEmpty(rStatus)) {
+            sql.append("AND RS.R_STATUS = :rStatus \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("partNumber", partNumber);
+
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<Object[]> objList = query.list();
+
+        if (!isNull(objList)) {
+            return objList.stream().map(item -> new ItemMasterRelSegmentDTO(item)).collect(Collectors.toList());
+        } else {
+            return new ArrayList<>();
+        }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 6D45A551C61B781D3E2E93A33DEF3B573D8E39885B431650A9639FA1B6F5C88E
+// LINT_TAG A9C1F0D42327013ADA918B568B24280B2C905152D7DFD4B7CC0C437B9C9FA835
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -16,13 +15,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author Dhaivat
  */
 @Repository(value = "NcProcessReportDAO")
 @Transactional
-public class NcProcessReportDAO {
+public class NcProcessReportDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -47,5 +49,12 @@ public class NcProcessReportDAO {
 
         NcProcessReport ncProcessReportRecord = (NcProcessReport) cr.uniqueResult();
         return ncProcessReportRecord;
+    }
+
+    public List<NcProcessReport> getNcProcessReportList(List<String> rptTypes, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "ncRptType", rptTypes));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(NcProcessReport.class, conditions);
     }
 }

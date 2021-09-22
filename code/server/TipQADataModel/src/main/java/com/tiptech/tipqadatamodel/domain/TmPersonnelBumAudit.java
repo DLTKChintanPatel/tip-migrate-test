@@ -1,12 +1,13 @@
-// LINT_TAG A8211F1D4E3F9B4547D2FF0279A1A474612825720BD6717E996E82B60A160D9
+// LINT_TAG 6D270A5EB41EB38655B5366EF1CA322A1DEA8C3E3C9EA8F0ABB6093D5C89FE76
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -26,8 +27,8 @@ public class TmPersonnelBumAudit  extends DomainBase {
      private String workShift;
      private long revision;
      private String whoModified;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private String instructor;
      private String instructorType;

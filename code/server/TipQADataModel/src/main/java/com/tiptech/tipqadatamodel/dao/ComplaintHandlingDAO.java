@@ -1,4 +1,4 @@
-// LINT_TAG FBA1B1EAC3748895EC33DEC237D4662A8B2CED41D7CD1BC7F6B592F5DE00EE82
+// LINT_TAG 1095C3D5D85DF1C2D14783A927E27A4BBD6844E73FCDF4E4AE7F0898C914802B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,6 +119,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public ChIdentification getChRecord(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -1940,14 +1943,12 @@ public class ComplaintHandlingDAO extends BaseDAO {
     public List<ChComplaintFindFormDTO> getComplaintsForFindForm(List<String> chTypeList, String chnumber, String chSummary,
                                                                  String customerNumber, Date chDateCreatFrom, Date chDateCreatTo,
                                                                  Date dateModifiedFrom, Date dateModifiedTo, String partNumber, String productGroup, String project,
-                                                                 String programCode, String businessUnit) {
+                                                                 String programCode, String businessUnit, String chType) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                "SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED FROM CH_IDENTIFICATION ");
-        if (!isNullorEmpty(partNumber)) {
-            sql.append(" LEFT JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN)").append(
-                    " AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT)");
-        }
+                "SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED, CH_IDENTIFICATION.CH_TYPE, CH_PRODUCT.PART_NUMBER, CH_IDENTIFICATION.BUSINESS_UNIT FROM CH_IDENTIFICATION ");
+        sql.append(" LEFT JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN)").append(
+                " AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT)");
 
         if (!isNullorEmpty(productGroup) || !isNullorEmpty(programCode)) {
             sql.append(" LEFT JOIN CH_COMPLAINT_STD ON (CH_IDENTIFICATION.CHSN = CH_COMPLAINT_STD.CHSN)").append(
@@ -1973,6 +1974,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         if (!isNullorEmpty(customerNumber)) {
             sql.append(" AND (CH_IDENTIFICATION.CUSTOMER_NUMBER = :customerNumber )");
+        }
+        
+        if (!isNullorEmpty(chType)) {
+            sql.append(" AND (CH_IDENTIFICATION.CH_TYPE = :chType)");
         }
 
         if (chDateCreatFrom != null) {
@@ -2026,6 +2031,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         if (!isNullorEmpty(customerNumber)) {
             query.setParameter("customerNumber", customerNumber);
+        }
+        
+        if (!isNullorEmpty(chType)) {
+            query.setParameter("chType", chType);
         }
 
         if (chDateCreatFrom != null) {
@@ -2740,6 +2749,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChToCAResultDTO> getChToCaListingResults(String busUnit, String chnumber, String location, List<String> chTypeList, StringBuilder sb) {
         StringBuilder sql = sb;
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(busUnit).getgBusinessUnitExt().getTimeZoneId();
         if (sb == null) {
             sql = new StringBuilder(512);
         }
@@ -2790,7 +2800,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             dto.setCanumber((String) item[1]);
             dto.setCaStatus((String) item[2]);
             dto.setCaSummary((String) item[3]);
-            dto.setDateCreate((Date) item[4]);
+            dto.setDateCreate(dateUtils.convertToBuTimeZone((Date) item[4], buTimeZoneId));
             dto.setWhoResp((String) item[5]);
 
             response.add(dto);
@@ -2799,7 +2809,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public List<ChToNcResultDTO> getChToNcListingResults(String busUnit, String chnumber, String location, List<String> chTypeList, StringBuilder sb) {
+    public List<ChToNcResultDTO> getChToNcListingResults(String busUnit, String chnumber, String location, List<String> chTypeList, StringBuilder sb, String buTimeZone) {
         StringBuilder sql = sb;
         if (sb == null) {
             sql = new StringBuilder(512);
@@ -2863,7 +2873,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             dto.setNcStatus((String) item[4]);
             dto.setWhoResp((String) item[5]);
             dto.setNcSummary((String) item[6]);
-            dto.setDateCreate((Date) item[7]);
+            dto.setDateCreate(dateUtils.convertToBuTimeZone((Date) item[7], buTimeZone));
 
             response.add(dto);
         }
@@ -3341,5 +3351,12 @@ public class ComplaintHandlingDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<ChSerialEvaluation> record = cr.list();
         return record;
+    }
+
+    public <T> List<T> getChTypeRelData(List<String> valueList, List<String> businessUnitList, String fieldName, Class<T> className) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, fieldName, valueList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(className, conditions);
     }
 }

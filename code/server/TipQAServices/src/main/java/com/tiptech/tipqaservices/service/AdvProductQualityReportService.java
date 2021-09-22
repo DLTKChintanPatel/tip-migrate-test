@@ -1,4 +1,4 @@
-// LINT_TAG 5CFAC825A7C85EB809D96458DF987B6CA0D63A91326B384828706B3D371ABE3D
+// LINT_TAG 2629D4C5208B9A8CF2A2A2448B01CDF1F522ABE76C6BFDFA19D76BE21A9304DB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -43,6 +43,7 @@ import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -110,6 +111,9 @@ public class AdvProductQualityReportService extends BaseDAO {
     @Autowired
     private AccessControlDAO accessConterolDAO;
 
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
     public BaseDTO deleteApqProcessReportRecord(ApqProcessReportDeleteRequestDTO request){
         BaseDTO response = new BaseDTO();
         ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(request.getApqRptType(),
@@ -124,7 +128,8 @@ public class AdvProductQualityReportService extends BaseDAO {
 
     public ApqProcessReportListResponseDTO getApqProcessReportList(BaseRequestDTO request) {
         ApqProcessReportListResponseDTO response = new ApqProcessReportListResponseDTO();
-        List<ApqProcessReport> apqProcessReportList = apqProcessReportDAO.getApqProcessReportTypeRecordsList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<ApqProcessReport> apqProcessReportList = apqProcessReportDAO.getApqProcessReportTypeRecordsList(businessUnitList);
         response.setApqProcessReportList(apqProcessReportList);
         return response;
     }
@@ -204,7 +209,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         return response;
     }
 
-    public ReportResponseDTO fillJasperReportForAllApq(List<Long> apqsnList, String businessUnit) throws JRException, IllegalArgumentException {
+    public ReportResponseDTO fillJasperReportForAllApq(List<Long> apqsnList, String businessUnit) throws JRException, IllegalArgumentException, Exception {
         /* Fetching All APQ Records */
         List<ApqListResultDTO> apqDataList = new ArrayList<>();
 
@@ -212,6 +217,9 @@ public class AdvProductQualityReportService extends BaseDAO {
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
             apqDataList = advProductQualityDAO.getApqList(null, null, null,
                     businessUnit, businessUnitList, null, new QueryOptionsDTO(), 0, 0L, apqsnList, false);
+            for (ApqListResultDTO item : apqDataList) {
+                timeZoneConvertService.convertTimeZoneForApqListResultDTO(item);
+            }
         }
 
         /* Convert List to JRBeanCollectionDataSource */
@@ -232,9 +240,10 @@ public class AdvProductQualityReportService extends BaseDAO {
         return response;
     }
 
-    private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, ApqReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, SQLException {
+    private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, ApqReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, SQLException, Exception{
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(request.getApqsn(), request.getBusinessUnit());
+        timeZoneConvertService.convertTimeZoneForApqRecord(apqRecord);
         ApqListResultDTO apqData = new ApqListResultDTO();
 
         copyProperties(apqRecord, apqData);
@@ -259,6 +268,7 @@ public class AdvProductQualityReportService extends BaseDAO {
             if(isNull(apqTypeHist)){
                 apqTypeHist = new ApqTypeHist();
             }
+            timeZoneConvertService.convertTimeZoneForApqTypeHist(apqTypeHist);
         }
 
         ArrayList<ApqProcessreportHeaderContentDTO> headerContents = new ArrayList<>();
@@ -398,8 +408,12 @@ public class AdvProductQualityReportService extends BaseDAO {
     }
 
     private void fillApprovalData(List<ApqAppr> approvalRows, ApqRecord apqRecord, boolean showBlankApproval,
-                                  List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws SQLException{
+                                  List<String> approvalCommentDataSource, List<String> attachmentNames, List<Long> attachments) throws SQLException, Exception {
         approvalRows.addAll(advProductQualityDAO.getApqApprovals(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
+        for (ApqAppr item : approvalRows) {
+            timeZoneConvertService.convertTimeZoneForApqAppr(item);
+        }
+
         if(showBlankApproval && approvalRows.isEmpty()) {
             approvalRows.add(new ApqAppr());
         }
@@ -486,9 +500,10 @@ public class AdvProductQualityReportService extends BaseDAO {
         return String.valueOf(obj);
     }
 
-    private List<ApqAging> fillApqActionHistory(List<ApqAging> response, ApqRecord apqRecord, List<Long> attachmentList) {
+    private List<ApqAging> fillApqActionHistory(List<ApqAging> response, ApqRecord apqRecord, List<Long> attachmentList) throws Exception{
         response.addAll(advProductQualityDAO.getApqActionHistory(apqRecord.getApqsn(), apqRecord.getBusinessUnit()));
         for(ApqAging actionHistory : response){
+            timeZoneConvertService.convertTimeZoneForApqAging(actionHistory);
             if(!isNull(actionHistory.getAttachmentGrp()) && actionHistory.getAttachmentGrp() > 0){
                 attachmentList.add(actionHistory.getAttachmentGrp());
             }
@@ -496,9 +511,12 @@ public class AdvProductQualityReportService extends BaseDAO {
         return response;
     }
 
-    private void fillTaskPlanData(List<ApqTaskPlanDataSourceDTO> apqTaskPlanData,ApqRecord apqRecord, boolean includeDetail, List<Long> attachmentList) throws SQLException {
+    private void fillTaskPlanData(List<ApqTaskPlanDataSourceDTO> apqTaskPlanData,ApqRecord apqRecord, boolean includeDetail, List<Long> attachmentList) throws SQLException, Exception {
         ApqTaskPlanDataSourceDTO response = new ApqTaskPlanDataSourceDTO();
         List<ApqTaskPlan> apqTaskPlansFromDb = advProductQualityDAO.getApqTaskPlansFromDb(apqRecord.getBusinessUnit(), apqRecord.getApqsn());
+        for (ApqTaskPlan item : apqTaskPlansFromDb) {
+            timeZoneConvertService.convertTimeZoneForApqTaskPlan(item);
+        }
 
         Comparator comparator = (arg0, arg1) -> {
             ApqTaskPlan apqTaskPlan1 = (ApqTaskPlan)arg0;
@@ -569,7 +587,7 @@ public class AdvProductQualityReportService extends BaseDAO {
     private String getTaskStatus(List<ApqTaskPlan> apqTaskPlansFromDb, ApqTaskPlan headerTask){
         int index = apqTaskPlansFromDb.indexOf(headerTask);
         boolean late = false;
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         for(int i=index + 1; i< apqTaskPlansFromDb.size() && !"T".equals(apqTaskPlansFromDb.get(i).getIsHeader()); i++){
             ApqTaskPlan subTask = apqTaskPlansFromDb.get(i);
             if("F".equals(subTask.getTaskComplete()) && !isNull(subTask.getDateActionDue()) && currentDate.after(subTask.getDateActionDue())

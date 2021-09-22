@@ -1,4 +1,4 @@
-// LINT_TAG 8D782404BDAA5EF8C6A48B5015A6E46866F3179F3813697498B9135BC0286034
+// LINT_TAG D1FC5AD60AE92A4000DE6A633E82DEA8B4B448408B70CF33AB06E306AF0AC952
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,9 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -26,11 +27,11 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String workOrder;
     private String partNumber;
     private String subjobNum;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date adddate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date jobdate;
     private String project;
     private BigDecimal orderQty;
@@ -62,8 +63,8 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateModifiedRouting;
     private Long routeRev;
     private String routingFromHost;

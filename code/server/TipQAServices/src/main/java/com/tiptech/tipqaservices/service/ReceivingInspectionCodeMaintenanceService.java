@@ -1,4 +1,4 @@
-// LINT_TAG 52355408C1E909CEC021BAF89FC253FE1A95D7E60F9D52966F9C599340CBFF74
+// LINT_TAG 5A1A111C9F246C746D984BF7CE31381E75286CB643CAC9B73404FE251C944813
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,6 +138,7 @@ import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.UploadRiCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -312,6 +313,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     @Autowired
     private AttachmentsService attachmentsService;
 
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
         List<String> businessUnitList;
@@ -343,7 +347,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 //        RiSetup riSetup = receivingDAO.getRiSetup( request.getBusinessUnit() ).getRiSetup();
         RiCommCrit requestData = request.getCritRecord();
         RiCommCrit riCriteria = null;
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         long riCriteriaPk = 0;
         long critSn = 0;
         RiCommCritHist maxRevCritHist = null;
@@ -384,8 +388,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             else{
                 maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
-                if(request.getUseHistory()){ 
+                if(request.getUseHistory()){
                     org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, requestData, PropertyHelper.getNullPropertyNames(maxRevCritHist));
+                    if (maxRevCritHist.getInstMtsn() != null && !maxRevCritHist.getInstMtsn().equals(0L)) {
+                        String htmlText = memoService.getMemoText(new MemoRequestDTO("RI", "A", maxRevCritHist.getInstMtsn()), requestData.getBusinessUnit(), true).getMemoHtml();
+                        long instMtsnNew = memoService.saveMemoHtml("RI", requestData.getBusinessUnit(), htmlText, 0L);
+                        requestData.setInstMtsn(instMtsnNew);
+                    }
                 }
             }
 
@@ -573,7 +582,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     public SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecCriteria(SaveDeleteRiSpecCritRequestDTO request, boolean fromGenericIntf) throws Exception, Throwable {
 //        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         RiCriteria requestData = request.getCritRecord();
         RiCriteria riCriteria = null;
         RiCriteria riCriteriaHist = null;
@@ -701,7 +710,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if(request.isIsCreating()){
                 riCriteria.setCritRev(1L);
             } else if(request.isIsUpdating() && !isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T")){
-                riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
+                riCriteria.setDateApproved(dateUtils.getCurrentUTCDate());
                 riCriteria.setCritStatus("A");
                 riCriteria.setIsApprovedByModified("F");
             }
@@ -733,7 +742,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
             }
             
-            riCriteria.setCritDate(dateUtils.getCurrentDBDate());
+            riCriteria.setCritDate(dateUtils.getCurrentUTCDate());
             if(fromGenericIntf || request.isFromQIF()) {
                 riCriteria.setWhoModified("system");
             } else {
@@ -833,7 +842,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         if(request.isIsCreating() && !"T".equals(riSetup.getReqCritApproval())) {
             riCriteria.setCritStatus("A");
             riCriteria.setApprovedBy(request.getCritRecord().getWhoModified());
-            riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
+            riCriteria.setDateApproved(dateUtils.getCurrentUTCDate());
         }
     }
     
@@ -950,7 +959,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria.setInstMtsn(instMtsn);
         }
         
-        riCriteria.setCritDate(dateUtils.getCurrentDBDate());
+        riCriteria.setCritDate(dateUtils.getCurrentUTCDate());
         riCriteria.setWhoModified(userInfo.getLoginId());
         riCriteria.setCritRev(riCriteria.getCritRev() + 1L);
         riCriteria.setRiCriteriaPk(0);
@@ -1011,7 +1020,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         if (!isNullorEmpty(req.getFaiComplete())
                 && "T".equals(req.getFaiComplete())
                 && req.getDateCompleted() == null) {
-            req.setDateCompleted(utilDAO.getDBCurrentDate());
+            req.setDateCompleted(utilDAO.getCurrentUTCDate());
             req.setCompletedBy(userInfo.getLoginId());
         }
 
@@ -1084,7 +1093,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     private void updateModified( RiFirstArticle rec ) throws Exception {
         String loginId = userInfo.getLoginId();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         rec.setDateModified( now );
         rec.setWhoModified( loginId );
     }
@@ -1098,8 +1107,13 @@ public class ReceivingInspectionCodeMaintenanceService {
         if (!isNullorEmpty(req.getFaiComplete())
                 && "T".equals(req.getFaiComplete())
                 && req.getDateCompleted() == null) {
-            req.setDateCompleted(utilDAO.getDBCurrentDate());
+            req.setDateCompleted(utilDAO.getCurrentUTCDate());
             req.setCompletedBy(userInfo.getLoginId());
+        }
+
+        if(!isNullorEmpty(req.getFaiComplete()) && "F".equals(req.getFaiComplete())) {
+            req.setDateCompleted(null);
+            req.setCompletedBy(null);
         }
 
         copyProperties( req, rec );
@@ -1217,7 +1231,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                     criteriaDAO.saveOrUpdate(critRelRecord);
                     RiClauseToCritExt clauseToCritExt = new RiClauseToCritExt();
                     copyProperties(critRelRecord, clauseToCritExt);
-                    clauseToCritExt.setDateRevised(utilDAO.getDBCurrentDate());
+                    clauseToCritExt.setDateRevised(utilDAO.getCurrentUTCDate());
                     clauseToCritExt.setRevisedBy(userInfo.getLoginId());
                     criteriaDAO.saveOrUpdate(clauseToCritExt);
                 }
@@ -1285,7 +1299,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                     criteriaDAO.saveOrUpdate(critRelRecord);
                     RiCommToCritExt ext = new RiCommToCritExt();
                     copyProperties(critRelRecord, ext);
-                    ext.setDateRevised(utilDAO.getDBCurrentDate());
+                    ext.setDateRevised(utilDAO.getCurrentUTCDate());
                     ext.setRevisedBy(userInfo.getLoginId());
                     criteriaDAO.saveOrUpdate(ext);
                 }
@@ -1353,7 +1367,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                     criteriaDAO.saveOrUpdate(critRelRecord);
                     RiPgrpToCritExt ext = new RiPgrpToCritExt();
                     copyProperties(critRelRecord, ext);
-                    ext.setDateRevised(utilDAO.getDBCurrentDate());
+                    ext.setDateRevised(utilDAO.getCurrentUTCDate());
                     ext.setRevisedBy(userInfo.getLoginId());
                     criteriaDAO.saveOrUpdate(ext);
                 }
@@ -1494,7 +1508,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             RiFirstRcptHist maxRevFirstRecpt = null; 
             RiSkipLotHist maxRevSkipLot = null;
-    //            riMaster.setCritDate(dateUtils.getCurrentDBDate());
+    //            riMaster.setCritDate(dateUtils.getCurrentUTCDate());
     //            riCriteria.setWhoModified(userInfo.getLoginId());
             if(request.isIsReactivating()){
                 riMasterDAO.saveUpdateDeleteRiMaster(riMaster, null, null, false);
@@ -1546,8 +1560,8 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
     
     private void updateSkipLotData(RiSkipLotHist maxRevSkipLot, RiMaster recordToBeSaved) throws SQLException{
-        maxRevSkipLot.setDateModified(dateUtils.getCurrentDBDate());
-        recordToBeSaved.setSkipDateMod(dateUtils.getCurrentDBDate());
+        maxRevSkipLot.setDateModified(dateUtils.getCurrentUTCDate());
+        recordToBeSaved.setSkipDateMod(dateUtils.getCurrentUTCDate());
         if(maxRevSkipLot.getRiSkipLotHistPk() > 0){
             maxRevSkipLot.setRevision(maxRevSkipLot.getRevision() + 1);
             maxRevSkipLot.setRiSkipLotHistPk(0);
@@ -1577,8 +1591,8 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
     
     private void updateFirstRcptData(RiFirstRcptHist maxRevRcptData, RiMaster recordToBeSaved) throws SQLException{
-        maxRevRcptData.setDateModified(dateUtils.getCurrentDBDate());
-        recordToBeSaved.setFrstRcptDateMod(dateUtils.getCurrentDBDate());
+        maxRevRcptData.setDateModified(dateUtils.getCurrentUTCDate());
+        recordToBeSaved.setFrstRcptDateMod(dateUtils.getCurrentUTCDate());
         if(maxRevRcptData.getRiFirstRcptHistPk() > 0){
             maxRevRcptData.setRevision(maxRevRcptData.getRevision() + 1);
             maxRevRcptData.setRiFirstRcptHistPk(0);
@@ -1809,6 +1823,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         //ReceivingInspectionRecordReportDTO scheduleData = new ReceivingInspectionRecordReportDTO();
         scheduleData = fillRi(request);
         BigDecimal risn=null;
@@ -1816,6 +1831,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         Map parameters = new HashMap();
         if(!scheduleData.isEmpty())
         {
+         timeZoneConvertService.convertTimeZoneForRiRecordDTO(scheduleData);
          risn = scheduleData.get(0).getRisn();
          receiverNu = scheduleData.get(0).getReceiverNum();
         parameters.put("receiverNum", scheduleData.get(0).getReceiverNum());
@@ -1831,8 +1847,8 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("additionalChanges", scheduleData.get(0).getAdditionalChanges());
         parameters.put("countryOfMelt", scheduleData.get(0).getCountryOfMelt());
         parameters.put("country", scheduleData.get(0).getCountry());
-        parameters.put("dateCompleted", scheduleData.get(0).getDateCompleted());
-        parameters.put("dateInsp", scheduleData.get(0).getDateInsp());
+        parameters.put("dateCompleted", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateCompleted(), buTimeZoneId));
+        parameters.put("dateInsp", dateUtils.convertToBuTimeZone(scheduleData.get(0).getDateInsp(), buTimeZoneId));
         parameters.put("received", scheduleData.get(0).getLotQty());
         parameters.put("ardNumber", scheduleData.get(0).getArdNumber());
         parameters.put("finalQry", scheduleData.get(0).getFinalQry());
@@ -1895,7 +1911,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             critReq.setInitialize(false);
             critReq.setPreview(false);
             
-            RICriteriaListResponseDTO critResponse = receivingInspectionService.getRiCriteriaList(critReq);
+            RICriteriaListResponseDTO critResponse = receivingInspectionService.getRiCriteriaList(critReq, false);
             if(critResponse != null) {
                 measureList = critResponse.getRiCriteriaRecords();
             }
@@ -1920,6 +1936,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             continue;
                         }
                     }
+                    measure.setRevisionDate(dateUtils.convertToBuTimeZone(measure.getRevisionDate(), buTimeZoneId));
                     
                     Long riResultPk = (Long) measure.getRiResultPk();
                     if(riResultPkMap.containsKey(riResultPk)) {
@@ -2007,6 +2024,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         List<SrReceiver> srReceiverData = new ArrayList<>();
         srReceiverData= fillSrReceiver(request, receiverNu);
+        timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiverData);
         JRBeanCollectionDataSource srReceivertDataSource = new JRBeanCollectionDataSource(srReceiverData);
        
         byte companyLogoByteArray[] = userInfo.getReportHeaderImage();
@@ -2196,7 +2214,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         doc.getDocumentElement().normalize();
         
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         
         String unitOfMeasure = null;
         
@@ -2362,10 +2380,11 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
 
-    public ReportResponseDTO fillJasperReportForAllRi(Session session, ReceivingInspectionRecordRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public ReportResponseDTO fillJasperReportForAllRi(Session session, ReceivingInspectionRecordRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         /* Fetching All Ri Records */
         List<RiRecord> riRecords = getRiRecords(request.getRisnList(), businessUnitList);
+        timeZoneConvertService.convertTimeZoneForRiRecords(riRecords);
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riRecords);
@@ -2547,7 +2566,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     private void updateAndSaveRiCommonCriteria(CreateOrUpdateRICommonDTO request, RiCommCrit commonCriteria) throws Exception {
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         commonCriteria.setAccountability(request.getAccountabilityType());
         commonCriteria.setAllowAttributeSpecs(request.getShowMeasurementLimits());
         commonCriteria.setAql(request.getAqlLevel());
@@ -2732,7 +2751,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
     private void updateAndSaveRiSpecificCriteria(CreateOrUpdateRISpecificDTO request, RiCriteria specificCriteria) throws Exception {
         RiCriteria riCriteriaOriginal = specificCriteria.clone();
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         specificCriteria.setAccountability(request.getAccountabilityType());
         specificCriteria.setAllowAttributeSpecs(request.getShowMeasurementLimits());
         specificCriteria.setAql(request.getAqlLevel());

@@ -1,13 +1,16 @@
-// LINT_TAG 6AE53C6C208264DA0C553AAF7FE468D66E03247021F10BE0F622273E7E47ED8D
+// LINT_TAG C4343DEA140D459E19CA8EF652A6E6F9DAEC65481E29DD3DF4AC9F163B5EACAA
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
+import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
+import com.tiptech.tipqaservices.enums.MigrationEnums;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -36,33 +39,30 @@ public class GDefectCodeMigrationService extends BaseMigrationService {
     @Autowired
     private UserInfo userInfo;
 
-    public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                 List<String> defectCodes, String moduleType, List<String> businessUnitList) {
-        boolean isSuccess = true;
-        if (defectCodes.isEmpty()) {
-            return isSuccess;
-        }
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            List<String> defectCodes, String moduleType, List<String> businessUnitList) {
 
         Set<String> newDefectCodes = defectCodes.stream()
-                .filter(item -> !exportTracker.getDefectCodeSet().contains(item))
+                .filter(item -> !exportTracker.getDefectCodeSet().contains(item) && !StringHelper.isNullorEmpty(item))
                 .collect(Collectors.toSet());
 
-        try {
-            List<GDefectCodes> defectCodeList = defectCodesDAO.getDefectCodeList(new ArrayList<>(newDefectCodes), businessUnitList);
-            for (GDefectCodes gDefectCodes : defectCodeList) {
-                resultantMigrationDTO.getDefectCodesList().add(gDefectCodes);
-                exportTracker.getDefectCodeSet().add(gDefectCodes.getDefectCode());
-                newDefectCodes.remove(gDefectCodes.getDefectCode());
-                exportTracker.logExportSuccess(recordType, gDefectCodes.getDefectCode() + ", " + moduleType);
+        if (!newDefectCodes.isEmpty()) {
+            try {
+                List<GDefectCodes> defectCodeList = defectCodesDAO.getDefectCodeList(new ArrayList<>(newDefectCodes), businessUnitList);
+                for (GDefectCodes gDefectCodes : defectCodeList) {
+                    resultantMigrationDTO.getDefectCodesList().add(gDefectCodes);
+                    exportTracker.getDefectCodeSet().add(gDefectCodes.getDefectCode());
+                    newDefectCodes.remove(gDefectCodes.getDefectCode());
+                    exportTracker.logExportSuccess(recordType, gDefectCodes.getDefectCode() + ", " + moduleType);
+                }
+                for (String defectCode : newDefectCodes) {
+                    exportTracker.logNotFound(recordType, defectCode + ", " + moduleType);
+                }
+            } catch (Exception ex) {
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", newDefectCodes, ex);
+                throw ex;
             }
-            for (String correctCode : newDefectCodes) {
-                exportTracker.logExportFailure(recordType, correctCode + ", " + moduleType, null);
-            }
-        } catch (Exception ex) {
-            exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", newDefectCodes), ex);
-            isSuccess = false;
         }
-        return  isSuccess;
     }
 
     private Map<String, GDefectCodes> getExistingDefectCodeMap(List<GDefectCodes> defectCodeToExportList, List<String> businessUnitList) {
@@ -81,29 +81,39 @@ public class GDefectCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getDefectCodesList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GDefectCodes> existingDefectCodeMap = getExistingDefectCodeMap(resultantMigrationDTO.getDefectCodesList(), businessUnitList);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GDefectCodes> existingDefectCodeMap = getExistingDefectCodeMap(resultantMigrationDTO.getDefectCodesList(), businessUnitList);
 
-            for (GDefectCodes defectCode : resultantMigrationDTO.getDefectCodesList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingDefectCodeMap.get(defectCode.getDefectCode()) != null, importTracker);
-                if (!isNull(operationType)) {
-                    try {
-                        defectCode.setDateRevised(currentDate);
-                        defectCode.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GDefectCodes previousRecord = existingDefectCodeMap.get(defectCode.getDefectCode());
-                            defectCode.setGDefectCodesPk(previousRecord.getGDefectCodesPk());
-                            defectCode.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            defectCode.setGDefectCodesPk(0);
-                            defectCode.setBusinessUnit(userInfo.getBusinessUnit());
+                for (GDefectCodes defectCode : resultantMigrationDTO.getDefectCodesList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingDefectCodeMap.get(defectCode.getDefectCode()) != null, importTracker);
+                    RecordAndStatus<GDefectCodes> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getDefectCodesMap(), defectCode.getDefectCode(), defectCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            defectCode.setDateRevised(currentDate);
+                            defectCode.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GDefectCodes previousRecord = existingDefectCodeMap.get(defectCode.getDefectCode());
+                                defectCode.setGDefectCodesPk(previousRecord.getGDefectCodesPk());
+                                defectCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                defectCode.setGDefectCodesPk(0);
+                                defectCode.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            defectCodesDAO.saveOrUpdate(defectCode);
+                            importTracker.logSaveSuccessful(recordType, defectCode.getDefectCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, defectCode.getDefectCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        defectCodesDAO.saveOrUpdate(defectCode);
-                        importTracker.logSaveSuccessful(recordType, defectCode.getDefectCode(), operationType);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, defectCode.getDefectCode(), operationType, ex);
+                    } else {
+                        importTracker.logDuplicate(recordType, defectCode.getDefectCode());
+                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     }
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

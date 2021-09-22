@@ -1,4 +1,4 @@
-// LINT_TAG E41FDBADA5E47E2843C92E7B35A72B9BE4F250946214DF9EF0ED22FE13AEB7BB
+// LINT_TAG 8F50816C28B944F729204C80AA25B0921ABB257A4D0723082CBBF794921D3765
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
@@ -88,6 +90,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.domain.AcIdAssociationAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
@@ -231,10 +234,25 @@ public class AccessControlService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
-        List<LoginIdDTO> loginIdDTOs = accessControlDAO.getLoginIdQueryResult(request);
+        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+        int max = (int) setup.getMaxRecordCount();
+        int maxplus = 0;
+        if (max > 0) {
+            maxplus = max + 1;
+        }
+
+        List<LoginIdDTO> loginIdDTOs = accessControlDAO.getLoginIdQueryResult(request, maxplus);
+        if (loginIdDTOs != null && max > 0 && loginIdDTOs.size() > max) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            loginIdDTOs.subList(max, loginIdDTOs.size()).clear();
+        }
         response.setLoginIdList(loginIdDTOs);
         return response;
     }
@@ -340,19 +358,19 @@ public class AccessControlService {
 
         List<AcIdSecgrpRel> deletedSecurityGroups = request.getDeletedSecurityGroups();
         for (AcIdSecgrpRel group : deletedSecurityGroups) {
-            group.setDateModified(dateUtils.getCurrentDBDate());
+            group.setDateModified(dateUtils.getCurrentUTCDate());
             group.setWhoModified(userInfo.getLoginId());
         }
 
         List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
         for (AcIdSecgrpRel group : insertedSecurityGroups) {
-            group.setDateModified(dateUtils.getCurrentDBDate());
+            group.setDateModified(dateUtils.getCurrentUTCDate());
             group.setWhoModified(userInfo.getLoginId());
         }
 
         List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
         for (AcIdSecgrpRel group : updatedSecurityGroups) {
-            group.setDateModified(dateUtils.getCurrentDBDate());
+            group.setDateModified(dateUtils.getCurrentUTCDate());
             group.setWhoModified(userInfo.getLoginId());
         }
 
@@ -603,7 +621,7 @@ public class AccessControlService {
 
                     for (AcIdSecgrpRel securityGroup: request.getSecurityGroups()) {
                         securityGroup.setLoginid(request.getLoginid());
-                        securityGroup.setDateModified(dateUtils.getCurrentDBDate());
+                        securityGroup.setDateModified(dateUtils.getCurrentUTCDate());
                         securityGroup.setWhoModified(userInfo.getLoginId());
                     }
                 } else {
@@ -621,7 +639,7 @@ public class AccessControlService {
                     acIdsToSave.setCommentsMtsn(memoService.saveMemo("SN", userInfo.getBusinessUnit(), acIdsDTO.getAcIdsCommentText(), acIdsToSave.getCommentsMtsn()));
                 }
 
-                    acIdsToSave.setDateModified(dateUtils.getCurrentDBDate());
+                    acIdsToSave.setDateModified(dateUtils.getCurrentUTCDate());
                     acIdsToSave.setWhoModified(userInfo.getLoginId());
                     if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
                         acIdsToSave.setPersonnelId(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId());
@@ -645,7 +663,7 @@ public class AccessControlService {
                         AcIdCountryCodeRel acIdCountryCodeRel = new AcIdCountryCodeRel();
                         acIdCountryCodeRel.setCountryCode(countryCode.getCountryCode());
                         acIdCountryCodeRel.setLoginid(request.getLoginid());
-                        acIdCountryCodeRel.setDateModified(dateUtils.getCurrentDBDate());
+                        acIdCountryCodeRel.setDateModified(dateUtils.getCurrentUTCDate());
                         acIdCountryCodeRel.setWhoModified(userInfo.getLoginId());
                         acIdCountryCodeRel.setRecordStatus("ADDED");
                         accessControlDAO.addOrDeleteAcIdCountryCode(acIdCountryCodeRel, true);
@@ -655,7 +673,7 @@ public class AccessControlService {
                 if(request.getDeletedCountryCodeList() != null && request.getDeletedCountryCodeList().size() > 0) {
                     for(GCountryCode countryCode: request.getDeletedCountryCodeList()) {
                         AcIdCountryCodeRel acIdCountryCodeRel = accessControlDAO.getAcIdCountryCodeRelByLoginIdAndCountryCode(request.getLoginid(), countryCode.getCountryCode());
-                        acIdCountryCodeRel.setDateModified(dateUtils.getCurrentDBDate());
+                        acIdCountryCodeRel.setDateModified(dateUtils.getCurrentUTCDate());
                         acIdCountryCodeRel.setWhoModified(userInfo.getLoginId());
                         acIdCountryCodeRel.setRecordStatus("REMOVED");
                         accessControlDAO.addOrDeleteAcIdCountryCode(acIdCountryCodeRel, false);
@@ -668,7 +686,7 @@ public class AccessControlService {
                         acIdAssociation.setAssociation(association.getAssociation());
                         acIdAssociation.setAssociationType(association.getAssociationType());
                         acIdAssociation.setLoginid(request.getLoginid());
-                        acIdAssociation.setDateModified(dateUtils.getCurrentDBDate());
+                        acIdAssociation.setDateModified(dateUtils.getCurrentUTCDate());
                         acIdAssociation.setWhoModified(userInfo.getLoginId());
                         accessControlDAO.addOrDeleteAcIdAssociation(acIdAssociation, true);
                     }
@@ -677,7 +695,7 @@ public class AccessControlService {
                 if(request.getDeletedAssociationList() != null && request.getDeletedAssociationList().size() > 0) {
                     for(AcIdAssociation association: request.getDeletedAssociationList()) {
                         AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association.getAssociation(), association.getAssociationType());
-                        acIdAssociation.setDateModified(dateUtils.getCurrentDBDate());
+                        acIdAssociation.setDateModified(dateUtils.getCurrentUTCDate());
                         acIdAssociation.setWhoModified(userInfo.getLoginId());
                         accessControlDAO.addOrDeleteAcIdAssociation(acIdAssociation, false);
                     }
@@ -697,7 +715,7 @@ public class AccessControlService {
                         acIdsBum.setProjectAccess("D");
                     }
                     acIdsBum.setRevision(acIdsBum.getRevision() + 1);
-                    acIdsBum.setDateRevised(dateUtils.getCurrentDBDate());
+                    acIdsBum.setDateRevised(dateUtils.getCurrentUTCDate());
                     acIdsBum.setRevisedBy(userInfo.getLoginId());
                     accessControlDAO.saveOrUpdateAcIdsBum(acIdsBum, createNew);
                     currentBusinessUnitDTO = new CurrentBusinessUnitDTO();
@@ -723,6 +741,7 @@ public class AccessControlService {
         tmPersonnelDTO.setFirstname(acIdsDTO.getFirstname());
         tmPersonnelDTO.setLastname(acIdsDTO.getLastname());
         tmPersonnelDTO.setBusinessUnit(acIdsDTO.getDfltBusinessUnit());
+        tmPersonnelDTO.setFirstInitial(acIdsDTO.getFirstInitial());
         tmPersonnelDTO.setValidDl("F");
         tmPersonnelDTO.setDevPlanCreated("F");
 
@@ -753,7 +772,7 @@ public class AccessControlService {
 
             acIdsToDelete.setRevision(acIdsToDelete.getRevision() + 1);
             acIdsToDelete.setWhoModified(userInfo.getLoginId());
-            acIdsToDelete.setDateModified(dateUtils.getCurrentDBDate());
+            acIdsToDelete.setDateModified(dateUtils.getCurrentUTCDate());
             accessControlDAO.saveOrUpdateLoginId(acIdsToDelete, false);
             AcIdsDTO acIdsDTO = new AcIdsDTO();
             PropertyHelper.copyProperties(acIdsToDelete, acIdsDTO, PropertyHelper.getNullPropertyNames(acIdsToDelete));
@@ -877,12 +896,12 @@ public class AccessControlService {
         tmPersonnel.setLoginid(personnelListWithLoginId.getPersonnelIdList().get(0).getLoginId());
         tmPersonnel.setRevision(tmPersonnel.getRevision() + 1);
         tmPersonnel.setWhoModified(userInfo.getLoginId());
-        tmPersonnel.setDateModified(dateUtils.getCurrentDBDate());
+        tmPersonnel.setDateModified(dateUtils.getCurrentUTCDate());
 
         TmPersonnelBum tmPersonnelBum = tmPersonnelDAO.getTmPersonnelBumRecordByPk(personnelListWithLoginId.getPersonnelIdList().get(0).getTmPersonnelBumPk());
         tmPersonnelBum.setRevision(tmPersonnelBum.getRevision() + 1);
         tmPersonnelBum.setWhoModified(userInfo.getLoginId());
-        tmPersonnelBum.setDateModified(dateUtils.getCurrentDBDate());
+        tmPersonnelBum.setDateModified(dateUtils.getCurrentUTCDate());
 
         tmPersonnelDAO.saveOrUpdateObject(tmPersonnel);
         tmPersonnelDAO.saveOrUpdateObject(tmPersonnelBum);
@@ -931,7 +950,7 @@ public class AccessControlService {
                     if(!docRecord.getBusinessUnit().equals(request.getBusinessUnit())){
                         continue;
                     }
-                    Date currDbDate = dateUtils.getCurrentDBDate();
+                    Date currDbDate = dateUtils.getCurrentUTCDate();
                     String module = docRecord.getModule();
                     switch(module){
                             case "AM":
@@ -1002,7 +1021,7 @@ public class AccessControlService {
         buList.add(amRecord.getBusinessUnit());
         AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
         if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
-            Date dateToday = dateUtils.getCurrentDBDate();
+            Date dateToday = dateUtils.getCurrentUTCDate();
             int escNotify = amType.getEscNotify().intValue();
             amRecord.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotify, amRecord.getBusinessUnit()));
         }
@@ -1097,14 +1116,14 @@ public class AccessControlService {
             if ("NEW".equals(correctObj.getCaStatus())) {
                 Integer escNotifyNEW = caTypeObj.getEscNotifyNew();
                 if (escNotifyNEW != null) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = dateUtils.getCurrentUTCDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyNEW, businessUnit));
                 }
             }
             if ("WA".equals(correctObj.getCaStatus())) {
                 Integer escNotifyWa = caTypeObj.getEscNotifyWa();
                 if (escNotifyWa != null && "T".equals(caTypeObj.getResetEscIfReassign())) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = dateUtils.getCurrentUTCDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyWa, businessUnit));
                 }
                 //emailType = EnumTypes.EMAIL_TYPE.APPROVALS;
@@ -1112,14 +1131,14 @@ public class AccessControlService {
             if ("WFL".equals(correctObj.getCaStatus())) {
                 Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
                 if (escNotifyWFL != null) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = dateUtils.getCurrentUTCDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyWFL, businessUnit));
                 }
             }
             if ("WCL".equals(correctObj.getCaStatus())) {
                 Integer escNotifyWCL = caTypeObj.getEscNotifyWcl();
                 if (escNotifyWCL != null) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = dateUtils.getCurrentUTCDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyWCL, businessUnit));
                 }
             }
@@ -1171,35 +1190,35 @@ public class AccessControlService {
             if ("NEW".equals(chRecord.getChStatus())) {
                 Integer escNotifyNEW = chTypeObj.getEscNotifyNew();
                 if (escNotifyNEW != null) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = dateUtils.getCurrentUTCDate();
                     chRecord.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyNEW, businessUnit));
                 }
             }
             if ("WE".equals(chRecord.getChStatus())) {
                 Integer escNotifyWe = chTypeObj.getEscNotifyWe();
                 if (escNotifyWe != null ) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = dateUtils.getCurrentUTCDate();
                     chRecord.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyWe, businessUnit));
                 }
             }
             if ("WCA".equals(chRecord.getChStatus())) {
                 Integer escNotifyWCA = chTypeObj.getEscNotifyWca();
                 if (escNotifyWCA != null) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = dateUtils.getCurrentUTCDate();
                     chRecord.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyWCA, businessUnit));
                 }
             }
             if ("WA".equals(chRecord.getChStatus())) {
                 Integer escNotifyWa = chTypeObj.getEscNotifyWa();
                 if (escNotifyWa != null) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = dateUtils.getCurrentUTCDate();
                     chRecord.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyWa, businessUnit));
                 }
             }
             if ("WCL".equals(chRecord.getChStatus())) {
                 Integer escNotifyWcl = chTypeObj.getEscNotifyWcl();
                 if (escNotifyWcl != null) {
-                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date dateToday = dateUtils.getCurrentUTCDate();
                     chRecord.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyWcl, businessUnit));
                 }
             }

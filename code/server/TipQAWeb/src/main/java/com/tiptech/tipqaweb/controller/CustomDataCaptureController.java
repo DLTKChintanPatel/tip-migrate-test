@@ -1,4 +1,4 @@
-// LINT_TAG BE5218622DFA839EB9DAFB8A6A9DD17057E17CB59D27185B3E890C10F92F1025
+// LINT_TAG A71316245AC1BF4797C45256531A307B4328C10AD6CFAFA8D0573413F3BFFA42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.CmCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -61,6 +62,8 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.GenericCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
@@ -236,6 +239,21 @@ public class CustomDataCaptureController {
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "nc/dataCapture/getSavedAuditData", method = RequestMethod.PUT)
+    public @ResponseBody NcCustomDataGetResponseDTO getSavedCustomElementAuditDataForNc(@RequestBody NcCustomDataGetRequestDTO request) {
+        NcCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getNcCustomElementsAuditData(request);
+            }
+        } catch (Exception e) {
+            response = new NcCustomDataGetResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -868,6 +886,37 @@ public class CustomDataCaptureController {
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.saveImCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+
+    @RequestMapping(value = "generic/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody GenericCustomDataGetResponseDTO getGenericCustomElementsData(@RequestBody GenericCustomDataGetRequestDTO request) {
+        GenericCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getGenericCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new GenericCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCmCustomData(@RequestBody CustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveCmCustomData(request);
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();

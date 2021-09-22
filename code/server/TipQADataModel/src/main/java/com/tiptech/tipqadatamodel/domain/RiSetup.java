@@ -1,4 +1,4 @@
-// LINT_TAG 657725F9821EBD8A3BE1E1E5497DE2B6976D7D152B3EF5BBF73E86E4FC64F04A
+// LINT_TAG FD36EBDDA07C0182A1DF6C38B09EF08E2AA0F5025FEE12968AFBE8F9808B44AB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -54,8 +57,8 @@ public class RiSetup  extends DomainBase {
      private String dispLotNmbrLabl;
      private String prntNonReqInsp;
      private String activateTimeTrac;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private Long pgrpGrpOrd;
@@ -80,8 +83,8 @@ public class RiSetup  extends DomainBase {
      private String substPartRev;
      private String ignorePartRev;
      private String insertAutoSamp;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
      private Date autoSampRunDate;
      private String asSampMthdDflt;
      private BigDecimal asAqlDflt;

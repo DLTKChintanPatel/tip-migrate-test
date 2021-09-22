@@ -164,7 +164,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
                 parameters.put("Header1", "Parts Currently on PO");
             }
             if(riPartWarningReportList.size() > 0) {
-                String curDate = dateUtils.getCurrentDBDate().toString();
+                String curDate = dateUtils.getCurrentUTCDate().toString();
                 parameters.put("Header2", "Parts with no PO as of: " + curDate);
             }
 
@@ -195,11 +195,11 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
 
             TEmailOptions emailOptions = getEmailOptions(agentDetail.getBusinessUnit());
             
-            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients, dateUtils.getCurrentDBDate(), emailOptions, agentDetail.getAgentOptions().tRIWarningOptions.pageContent, agentInfo.getBusinessUnit());
+            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients, dateUtils.getCurrentUTCDate(), emailOptions, agentDetail.getAgentOptions().tRIWarningOptions.pageContent, agentInfo.getBusinessUnit());
             if(response) {
                 //create email record to show in event viewer.
                 GEmailMsgWeb emailMsg = createEmailMsgWeb("RI", agentInfo.getBusinessUnit(), "",
-                        "", "", "", recString, "", "", "", dateUtils.getCurrentDBDate(), agentDetail.getAgentOptions().tRIWarningOptions.pageContent, "Supplier Parts Without Planning");
+                        "", "", "", recString, "", "", "", dateUtils.getCurrentUTCDate(), agentDetail.getAgentOptions().tRIWarningOptions.pageContent, "Supplier Parts Without Planning");
                 Session hibSession = sessionFactory.getCurrentSession();
                 emailMsgWebDAO.insertEmailMsgWebRecord(hibSession, emailMsg);
             }
@@ -445,7 +445,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         return poDetailList;
     }
 
-    private TEmailOptions getEmailOptions(String businessUnit) throws Exception {
+    public TEmailOptions getEmailOptions(String businessUnit) throws Exception {
         AgentInfoDTO agentInfo = interfaceDao.getAgentInfo(businessUnit, "CRONS", "EMAIL", "CRONS");
         TEmailOptions emailOptions = new TEmailOptions();
         if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {

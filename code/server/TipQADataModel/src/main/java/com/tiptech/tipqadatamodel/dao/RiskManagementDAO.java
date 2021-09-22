@@ -1,11 +1,9 @@
-// LINT_TAG 943989AC889D3A1D4AA896016A923327E5AF8EC8B37D1437D71410BFA9FF3DD0
+// LINT_TAG CF3D15CD0FD20A7D98328AB8DD1CF6587D68C487F95B076790FC5C41808C0C23
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.ApqRecord;
-import com.tiptech.tipqadatamodel.domain.ApqRecordHist;
-import com.tiptech.tipqadatamodel.domain.ApqTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskAging;
 import com.tiptech.tipqadatamodel.domain.RskAppr;
+import com.tiptech.tipqadatamodel.domain.RskPotAreaOfImpact;
 import com.tiptech.tipqadatamodel.domain.RskProcessReport;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
 import com.tiptech.tipqadatamodel.domain.RskRecordHist;
@@ -13,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.RskTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.PotentialAreasOfImpactRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskListResultDTO;
 import com.tiptech.tipqadatamodel.dto.RskTrackingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RskTrackingReportResultDTO;
@@ -37,6 +36,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "RiskManagementDAO")
@@ -111,7 +111,54 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_RECORD.DATE_MODIFIED, \n");
             sql.append("    RSK_RECORD.BUSINESS_UNIT, \n");
             sql.append("    RSK_RECORD.DUE_DATE, \n");
-            sql.append("    RSK_RECORD.OWNER \n");
+            sql.append("    RSK_RECORD.OWNER, \n");
+            sql.append("    RSK_RECORD.RSK_EXTENSION, \n");
+            sql.append("    RSK_RECORD.RSK_MSL_LEVEL, \n");
+            sql.append("    RSK_RECORD.PROCESS_DATE_CLS, \n");
+            sql.append("    RSK_RECORD.RSK_DOCUMENT_COMPLETED, \n");
+
+
+            sql.append("    RSK_TASK_PLAN.RSK_TASK_PLAN_PK, \n");
+            sql.append("    RSK_TASK_PLAN.TPSN, \n");
+            sql.append("    RSK_TASK_PLAN.RISK, \n");
+            sql.append("    RSK_TASK_PLAN.PT_AREAS_OF_IMP, \n");
+            sql.append("    RSK_TASK_PLAN.SEVERITY, \n");
+            sql.append("    RSK_TASK_PLAN.LIKELIHOOD, \n");
+            sql.append("    RSK_TASK_PLAN.RISK_IMPACT, \n");
+            sql.append("    RSK_TASK_PLAN.RISK_RATIO, \n");;
+            sql.append("    RSK_TASK_PLAN.CA_REQUIRED, \n");
+            sql.append("    RSK_TASK_PLAN.CANUMBER, \n");
+            sql.append("    CORRECT.CA_STATUS, \n");
+            sql.append("    RSK_TASK_PLAN.ACTION, \n");
+            sql.append("    RSK_TASK_PLAN.RE_EVAL_SEVERITY, \n");
+            sql.append("    RSK_TASK_PLAN.RE_EVAL_LIKELIHOOD, \n");
+            sql.append("    RSK_TASK_PLAN.RE_EVAL_RISK_IMPACT, \n");
+            sql.append("    RSK_TASK_PLAN.RE_EVAL_RISK_RATIO, \n");
+            sql.append("    RSK_TASK_PLAN.TASK_COMPLETE, \n");
+            sql.append("    RSK_TASK_PLAN.DATE_COMPLETED, \n");
+            sql.append("    RSK_TASK_PLAN.COMPLETED_BY, \n");
+            sql.append("    RSK_TASK_PLAN.REVISION AS RSK_TASK_PLAN_REVISION, \n");
+            sql.append("    RSK_TASK_PLAN.WHO_MODIFIED AS RSK_TASK_PLAN_WHO_MOD, \n");
+            sql.append("    RSK_TASK_PLAN.DATE_MODIFIED AS RSK_TASK_PLAN_DATE_MOD, \n");
+            sql.append("    RSK_TASK_PLAN.ASSIGN_TO, \n");
+            sql.append("    RSK_TASK_PLAN.OWNER AS RSK_TASK_PLAN_OWNER, \n");
+            sql.append("    RSK_TASK_PLAN.DATE_ACTION_DUE, \n");
+            sql.append("    RSK_TASK_PLAN.DATE_EXTENDED, \n");
+            sql.append("    RSK_TASK_PLAN.EXTENDED_BY, \n");
+            sql.append("    RSK_TASK_PLAN.NEXT_ESC_DATE AS RSK_TASK_PLAN_NEXT_ESC, \n");
+            sql.append("    RSK_TASK_PLAN.LAST_ESC_LOGINID AS RSK_TASK_PLAN_LAST_ESC_L, \n");
+            sql.append("    RSK_TASK_PLAN.LAST_ESC_DATE AS RSK_TASK_PLAN_LAST_ESC_D, \n");
+            sql.append("    RSK_TASK_PLAN.TASK_SEQUENCE, \n");
+            sql.append("    RSK_TASK_PLAN.ESCSN, \n");
+
+
+            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_MED_THRES, \n");
+            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_HIGH_THRES, \n");
+            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_EXTR_THRES, \n");
+            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_LOW_COLOR, \n");
+            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_MED_COLOR, \n");
+            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_HIGH_COLOR, \n");
+            sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_EXTR_COLOR");
 
             // handle selection additions here
             // TODO: we are not handling custom data in query builder properly
@@ -129,13 +176,20 @@ public class RiskManagementDAO extends BaseDAO {
                 sql.append(join);
                 sql.append("\n");
             }
+            sql.append("INNER JOIN RSK_TYPE_HIST ON RSK_TYPE_HIST.\"TYPE\" = RSK_RECORD.RSK_TYPE \n");
+            sql.append("       AND RSK_TYPE_HIST.TYPE_REV = RSK_RECORD.TYPE_REV \n");
+            sql.append("       AND RSK_TYPE_HIST.BUSINESS_UNIT = RSK_RECORD.BUSINESS_UNIT \n");
+            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RSK_TASK_PLAN ")) {
+                sql.append("LEFT JOIN RSK_TASK_PLAN RSK_TASK_PLAN ON RSK_RECORD.RSKSN = RSK_TASK_PLAN.RSKSN AND RSK_RECORD.BUSINESS_UNIT = RSK_TASK_PLAN.BUSINESS_UNIT \n");
+            }
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (RSK_RECORD.RSK_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (RSK_RECORD.RSK_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (RSK_RECORD.RSK_SUPPLIER = G_VENDOR.V_NUMBER) \n");
             sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (RSK_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n" );
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+            sql.append("LEFT JOIN CORRECT ON RSK_TASK_PLAN.CANUMBER = CORRECT.CANUMBER AND RSK_TASK_PLAN.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyRsksnCondition = rsksn != 0;
             if(getRecordWithOnlyRsksnCondition) {
@@ -214,7 +268,7 @@ public class RiskManagementDAO extends BaseDAO {
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
-                response.add(new RskListResultDTO(item, selects, false));
+                response.add(new RskListResultDTO(item, selects));
             }
         }
         return response;
@@ -285,17 +339,22 @@ public class RiskManagementDAO extends BaseDAO {
         sql.append("SELECT RSK_RECORD.RSKNUMBER, \n");
         sql.append("RSK_RECORD.RSK_STATUS, \n");
         sql.append("RSK_RECORD.OWNER, \n");
-        sql.append("RSK_RECORD.DUE_DATE, \n");
-        sql.append("RSK_RECORD.RSK_EXTENSION, \n");
-        sql.append("RSK_RECORD.RSK_PN, \n");
-        sql.append("G_ITEM_MASTER.PART_DESC, \n");
-        sql.append("RSK_RECORD.SCHEDULE_STATUS \n");
+        sql.append("RSK_TASK_PLAN.TASK_SEQUENCE, \n");
+        sql.append("RSK_TASK_PLAN.RISK, \n");
+        sql.append("RSK_TASK_PLAN.PT_AREAS_OF_IMP, \n");
+        sql.append("RSK_TASK_PLAN.RISK_IMPACT, \n");
+        sql.append("RSK_TASK_PLAN.RISK_RATIO, \n");
+        sql.append("RSK_TASK_PLAN.CANUMBER, \n");
+        sql.append("CORRECT.CA_STATUS \n");
 
         sql.append("FROM RSK_RECORD \n");
 
-        sql.append("LEFT JOIN G_ITEM_MASTER ON \n");
-        sql.append("(RSK_RECORD.RSK_PN = G_ITEM_MASTER.PART_NUMBER AND \n");
-        sql.append("G_ITEM_MASTER.BUSINESS_UNIT IN (:buList)) \n");
+        sql.append("LEFT JOIN RSK_TASK_PLAN ON \n");
+        sql.append("(RSK_RECORD.RSKSN = RSK_TASK_PLAN.RSKSN AND \n");
+        sql.append("RSK_RECORD.BUSINESS_UNIT = RSK_TASK_PLAN.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN CORRECT ON \n");
+        sql.append("(CORRECT.CANUMBER = RSK_TASK_PLAN.CANUMBER AND \n");
+        sql.append("CORRECT.BUSINESS_UNIT = RSK_TASK_PLAN.BUSINESS_UNIT) \n");
 
         sql.append("WHERE RSK_RECORD.BUSINESS_UNIT IN (:buList) \n");
 
@@ -447,14 +506,6 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("AND RSK_RECORD.RSK_LN = :poLine \n");
         }
 
-        if (StringUtils.isNotEmpty(req.getRiskAssessmentLevel())) {
-            if (req.getRiskAssessmentLevel().contains("%") || req.getRiskAssessmentLevel().contains("_")) {
-                sql.append("AND RSK_RECORD.RISK_ASSESSMENT_LEVEL LIKE :riskAssessmentLevel \n");
-            } else {
-                sql.append("AND RSK_RECORD.RISK_ASSESSMENT_LEVEL = :riskAssessmentLevel \n");
-            }
-        }
-
         if (StringUtils.isNotEmpty(req.getPartBuyer())) {
             if (req.getPartBuyer().contains("%") || req.getPartBuyer().contains("_")) {
                 sql.append("AND RSK_RECORD.RSK_BUYER LIKE :rskBuyer \n");
@@ -473,9 +524,9 @@ public class RiskManagementDAO extends BaseDAO {
 
         String groupBy = req.getGroupBy();
         switch (groupBy) {
-            case "rskType":
-                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
-                break;
+//            case "rskType":
+//                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
+//                break;
             case "customer":
                 sql.append("ORDER BY RSK_RECORD.CUSTOMER_NUMBER, ");
                 break;
@@ -488,14 +539,11 @@ public class RiskManagementDAO extends BaseDAO {
             case "partNumber":
                 sql.append("ORDER BY RSK_RECORD.RSK_PN, ");
                 break;
-            case "riskAssessmentLevel":
-                sql.append("ORDER BY RSK_RECORD.RISK_ASSESSMENT_LEVEL, ");
-                break;
             case "supplierNumber":
                 sql.append("ORDER BY RSK_RECORD.RSK_SUPPLIER, ");
                 break;
             default:
-                sql.append("ORDER BY RSK_RECORD.SCHEDULE_STATUS, ");
+                sql.append("ORDER BY RSK_RECORD.RSK_TYPE, ");
                 break;
         }
         sql.append("RSK_RECORD.RSKNUMBER \n");
@@ -595,10 +643,6 @@ public class RiskManagementDAO extends BaseDAO {
             query.setParameter("poLine", req.getPoLine());
         }
 
-        if (StringUtils.isNotEmpty(req.getRiskAssessmentLevel())) {
-            query.setParameter("riskAssessmentLevel", req.getRiskAssessmentLevel());
-        }
-
         if (StringUtils.isNotEmpty(req.getPartBuyer())) {
             query.setParameter("rskBuyer", req.getPartBuyer());
         }
@@ -673,6 +717,28 @@ public class RiskManagementDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "actionDate"));
         return queryList(RskAging.class, conditions, orders);
+    }
+
+    public List<RskPotAreaOfImpact> getPotentialAreasOfImpactList(PotentialAreasOfImpactRequestDTO req, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        if(!isNullorEmpty(req.getPotAreaOfImpactName())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", req.getPotAreaOfImpactName()));
+        }
+        if(!isNullorEmpty(req.getrStatus())) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getrStatus()));
+        }
+        if(req.getPotAreaOfImpactNameList() != null && req.getPotAreaOfImpactNameList().size() > 0) {
+            conditions.add(new QueryCondition(ConditionType.IN, "potAreaOfImpactName", req.getPotAreaOfImpactNameList()));
+        }
+        return queryList(RskPotAreaOfImpact.class, conditions);
+    }
+
+    public RskPotAreaOfImpact getPotentialAreasOfImpact(String potAreaOfImpactName, List<String> businessUnits) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", potAreaOfImpactName));
+        return querySingle(RskPotAreaOfImpact.class, conditions);
     }
 
     public List<RskTypeRptTypeRel> getRskTypeToRptTypeRelList(List<String> businessUnitList) {

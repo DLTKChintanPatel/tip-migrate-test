@@ -1,11 +1,12 @@
-// LINT_TAG B20DE23F0DD2BE5C423400EA478655E50B3B69505EDBF7F9DE7515090BEAE0A2
+// LINT_TAG 44BA1045EB6305A453646A422432777A336B28BA2F167C5E56AE593C228BDA29
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Date;
@@ -20,12 +21,12 @@ public class NonconformanceListDTO {
     private String operationCode;
     private Long stepOrder;
     private Long subStepOrder;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date ncDateCreat;
     private String ncInspector;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date ncDateCls;
     private String whoModified;
     private String ncPn;

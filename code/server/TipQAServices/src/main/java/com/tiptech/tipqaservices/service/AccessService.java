@@ -1,4 +1,4 @@
-// LINT_TAG C149D7B6C9003D933E2EDBD5A61ECF161E5098CA8AF2B8E7EC9CF5D8057A1191
+// LINT_TAG B0630F11D89833442C8AF2783FAEF003A4E03D1A97DA8A0FCADDE431E34E602B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ import com.tiptech.tipqadatamodel.dto.ApqPwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApqPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmPwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmePwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FmePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuGtAccessListResponseDTO;
@@ -345,7 +347,7 @@ public class AccessService {
                 request.getBusinessUnit());
         if(isNull(sfePwadmin)){
             sfePwadmin =  new SfePwadmin();
-            sfePwadmin.update(0, request.getSecurityGroup(), "F", "T", request.getBusinessUnit(), "T", "T", "F","F", "F", "F", "F", "F", "F", "F", "F", "F");
+            sfePwadmin.update(0, request.getSecurityGroup(), "F", "T", request.getBusinessUnit(), "T", "T", "F","F", "F", "F", "F", "F", "F", "F", "F", "F", "F");
             Object objectFromDb = (SfePwadmin) securityDAO.saveObjectInDb(sfePwadmin);
             sfePwadmin = (SfePwadmin)objectFromDb;
          }
@@ -513,6 +515,12 @@ public class AccessService {
         return response;
     }
 
+    public CmPwAdminResponseDTO getChangeManagementModuleData(ModuleSetupRequestDTO request) {
+        CmPwAdminResponseDTO response = new CmPwAdminResponseDTO();
+        response.setCmPwadmin(securityDAO.getChangeManagementModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+
     public FmePwAdminResponseDTO getFailureModeEffectsModuleData(ModuleSetupRequestDTO request) {
         FmePwAdminResponseDTO response = new FmePwAdminResponseDTO();
         response.setFmePwadmin(securityDAO.getFailureModeEffectsModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
@@ -529,6 +537,15 @@ public class AccessService {
         ApqPwAdminResponseDTO response = new ApqPwAdminResponseDTO();
         securityDAO.saveOrUpdate(request.getApqPwadmin());
         response.setApqPwadmin(securityDAO.getAdvProductQualityModuleData(request.getApqPwadmin().getSecurityGroup(), request.getApqPwadmin().getBusinessUnit()));
+        return response;
+    }
+
+    public CmPwAdminResponseDTO saveOrUpdateChangeManagementModule(CmPwAdminRequestDTO request) {
+        CmPwAdminResponseDTO response = new CmPwAdminResponseDTO();
+        if(request.getCmPwadmin() != null) {
+            securityDAO.saveOrUpdate(request.getCmPwadmin());
+            response.setCmPwadmin(securityDAO.getChangeManagementModuleData(request.getCmPwadmin().getSecurityGroup(), request.getCmPwadmin().getBusinessUnit()));
+        }
         return response;
     }
 

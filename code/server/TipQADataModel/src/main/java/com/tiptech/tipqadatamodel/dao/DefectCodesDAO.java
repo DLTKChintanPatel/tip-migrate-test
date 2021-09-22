@@ -1,4 +1,4 @@
-// LINT_TAG 3CCDA67CFEF3528B89FA0EFB8345D79CF8AF97A1A4F8F8CF1D15A0172E4496B4
+// LINT_TAG B0CB2C68E4227900D2F69D7ED8529743AE1C48DB8578C369D4737881E165E93B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,12 +13,6 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import com.tiptech.tipqadatamodel.dao.BaseDAO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.Collections;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -33,12 +27,20 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 /**
  *
  * @author lgh
  */
 
 @Repository(value = "DefectCodesDAO")
+@Transactional
 public class DefectCodesDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
@@ -361,7 +363,11 @@ public class DefectCodesDAO extends BaseDAO {
         if(!isNullorEmpty(request.getAppliesToNc())){
             cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
         }
-        
+
+        if(!isNullorEmpty(request.getAppliesToMtbfReporting())){
+            cr.add(Restrictions.eq("appliesToMtbfReporting", request.getAppliesToMtbfReporting()));
+        }
+
         if(!isNullorEmpty(request.getrStatus())){
             cr.add(Restrictions.eq("RStatus", request.getrStatus()));
         }else{

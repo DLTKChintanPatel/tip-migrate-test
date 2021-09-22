@@ -1,4 +1,4 @@
-// LINT_TAG CB2D74CED3357637C5347698A4E0A5250BFF367A08706E09EF5A3F46F4AEA8D9
+// LINT_TAG 1E06120704D500E17BEF5DCED9CB667A029E385CC1A23C449B4DA762664CA624
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -267,6 +267,9 @@ public class FailureModeEffectsService extends BaseDAO {
             HashSet<Pair<Long, String>> seen = new HashSet<>();
             fmeRecords.removeIf(e -> !seen.add(new ImmutablePair<>(e.getFmesn(), e.getBusinessUnit())));
         }
+        if (max > 0 && fmeRecords.size() > max) {
+            fmeRecords.subList(max, fmeRecords.size()).clear();
+        }
 
         response.setFmeResultDTOList(fmeRecords);
 
@@ -302,7 +305,7 @@ public class FailureModeEffectsService extends BaseDAO {
         }
 
         validation = ValidationType.fromString(fmeTypeHist.getPoNumberValidate());
-        resultPair = validationService.validatePO(session, fmeRecord.getFmePo(), fmeRecord.getFmeLn(), fmeRecord.getReleaseNum(), fmeRecord.getBusinessUnit(), "T", validation);
+        resultPair = validationService.validatePO(session, fmeRecord.getFmePo(), fmeRecord.getFmeLn(), fmeRecord.getReleaseNum(), fmeRecord.getBusinessUnit(), "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("fmePo", validation.getText());
         }
@@ -462,7 +465,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 dateToConsider = fmeRecord.getDueDate();
                 break;
             default:
-                dateToConsider = dateUtils.getCurrentDBDate();
+                dateToConsider = dateUtils.getCurrentUTCDate();
                 break;
         }
         return dateToConsider;
@@ -474,7 +477,17 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private boolean shouldUpdateEscalationFields(FmeRecord previousFmeRecord, FmeRecord updatedFmeRecord) {
-        return previousFmeRecord == null || dateEqual(previousFmeRecord.getDueDate(), updatedFmeRecord.getDueDate());
+        boolean shouldUpdateEscalation = false;
+        if (!isNull(previousFmeRecord)) {
+            if (!isNull(updatedFmeRecord)) {
+                shouldUpdateEscalation |= !isNull(previousFmeRecord.getDueDate())
+                        || !dateEqual(previousFmeRecord.getDueDate(), updatedFmeRecord.getDueDate());
+            }
+            shouldUpdateEscalation = shouldUpdateEscalation || !isNull(updatedFmeRecord.getNextEscDate());
+        } else {
+            shouldUpdateEscalation = !isNull(updatedFmeRecord.getDueDate()) && !isNullorEmpty(updatedFmeRecord.getFmeWhoResp());
+        }
+        return shouldUpdateEscalation;
     }
 
     private void updateActionHistory(Session session,FmeRecord fmeRecord, String businessUnit, String loginId,
@@ -629,7 +642,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private void initializeOrUpdateFmeRecord(FmeRecord fmeRecord, String businessUnit, String loginId, boolean isCreating) {
-        Date dateNow = dateUtils.getCurrentDBDate();
+        Date dateNow = dateUtils.getCurrentUTCDate();
         if (isCreating) {
             fmeRecord.setFmeStatus("NEW");
             fmeRecord.setFmeWhoResp(loginId);
@@ -731,7 +744,7 @@ public class FailureModeEffectsService extends BaseDAO {
 
         List<FmeAging> actionList = fmeVoidDAO.getFmeActionHistoryList(req.getFmesn(), req.getBusinessUnit());
 
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         FmeAging last = actionList.get(0);
         long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
         try {
@@ -860,7 +873,7 @@ public class FailureModeEffectsService extends BaseDAO {
         FmeListForEscResponseDTO response = new FmeListForEscResponseDTO();
         FmeListEscalationRequestDTO req = new FmeListEscalationRequestDTO();
 
-        request.getFmeRecord().setDateModified(dateUtils.getCurrentDBDate());
+        request.getFmeRecord().setDateModified(dateUtils.getCurrentUTCDate());
         request.getFmeRecord().setWhoModified(userInfo.getLoginId());
 
         Session session = sessionFactory.getCurrentSession();
@@ -947,7 +960,11 @@ public class FailureModeEffectsService extends BaseDAO {
 
     private List<String> getUnclosedCaList(Session session, List<FmeTaskPlan> fmeTaskPlanList, String businessUnit) {
         List<String> canumberList = fmeTaskPlanList.stream().map(item -> item.getCanumber()).collect(Collectors.toList());
-        return correctiveActionDAO.getUnclosedCaList(session, canumberList, businessUnit);
+        if (!canumberList.isEmpty()) {
+            return correctiveActionDAO.getUnclosedCaList(session, canumberList, businessUnit);
+        } else {
+            return new ArrayList<>();
+        }
     }
 
     @Transactional
@@ -962,15 +979,15 @@ public class FailureModeEffectsService extends BaseDAO {
         FmePwadmin fmePwAdmin = securityDAO.getPwadmin(session, userInfo.getSecurityGroups(), req.getBusinessUnit(), FmePwadmin.class);
         FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(session, req.getFmesn(), req.getBusinessUnit());
         FmeTypeHist typeHist = fmeTypeDAO.getFmeTypeHist(session, fmeRecord.getFmeType(), fmeRecord.getTypeRev(), buList);
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         String currentStatus = fmeRecord.getFmeStatus();
         String nextStatus = getNextStatusForFme(fmeRecord.getFmeStatus());
         List<FmeTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
         List<FmeTaskPlan> fmeTaskPlanList = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(session, req.getBusinessUnit(), req.getFmesn());
+        List<String> canumberList = getUnclosedCaList(session, fmeTaskPlanList, req.getBusinessUnit());
         if(!isTaskPlansComplete(fmeTaskPlanList)) {
             response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
-        } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls())) {
-            List<String> canumberList = getUnclosedCaList(session, fmeTaskPlanList, req.getBusinessUnit());
+        } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls()) && !canumberList.isEmpty()) {
             response.setMessage(PropertyUtil.getString("THE_FME_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_FME_RECORD").replace("%1%", String.join(", ", canumberList)));
         } else {
             if ("WA".equals(nextStatus)) {
@@ -1168,7 +1185,7 @@ public class FailureModeEffectsService extends BaseDAO {
             if("T".equals(typeHist.getForceReassignComment()) && isNullorEmpty(req.getReassignCommentText())) {
                 response.setMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
             } else {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 fmeRecord.setWhoModified(userInfo.getLoginId());
                 fmeRecord.setDateModified(currentDate);
                 fmeRecord.setRevision(fmeRecord.getRevision() + 1);
@@ -1213,7 +1230,7 @@ public class FailureModeEffectsService extends BaseDAO {
             if("T".equals(typeHist.getForceReverseComment()) && isNullorEmpty(req.getComments())) {
                 response.setMessage("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING");
             } else {
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 fmeRecord.setWhoModified(userInfo.getLoginId());
                 fmeRecord.setDateModified(currentDate);
                 fmeRecord.setRevision(fmeRecord.getRevision() + 1);
@@ -1276,7 +1293,7 @@ public class FailureModeEffectsService extends BaseDAO {
                 fmeApprNew.setRevision(fmeRecord.getFmeRev());
                 failureModeEffectsDAO.saveOrUpdate(fmeApprNew);
             }
-            Date now = dateUtils.getCurrentDBDate();
+            Date now = dateUtils.getCurrentUTCDate();
             fmeAppr.setDatetimeAppr(now);
             fmeAppr.setApprovedby(userInfo.getLoginId());
             failureModeEffectsDAO.saveOrUpdate(fmeAppr);
@@ -1306,7 +1323,7 @@ public class FailureModeEffectsService extends BaseDAO {
         if (request.getAttachGrp() != null) {
             fmeRecord.setAttachGrpAppr(request.getAttachGrp());
         }
-        fmeRecord.setDateModified(dateUtils.getCurrentDBDate());
+        fmeRecord.setDateModified(dateUtils.getCurrentUTCDate());
         fmeRecord.setRevision(fmeRecord.getRevision() + 1);
         fmeRecord.setWhoModified(userInfo.getLoginId());
         failureModeEffectsDAO.updateFmeRecord(fmeRecord);
@@ -1399,7 +1416,7 @@ public class FailureModeEffectsService extends BaseDAO {
             if (canSave) {
                 taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
                 taskPlanToSave.setWhoModified(req.getLoginId());
-                taskPlanToSave.setDateModified(dateUtils.getCurrentDBDate());
+                taskPlanToSave.setDateModified(dateUtils.getCurrentUTCDate());
                 fmeTaskPlanDAO.saveOrUpdateFmeTaskPlan(taskPlanToSave);
                 FmeTaskPlanDTO dto = new FmeTaskPlanDTO();
                 copyProperties(taskPlanToSave, dto);
@@ -1423,7 +1440,7 @@ public class FailureModeEffectsService extends BaseDAO {
     }
 
     private void updateTaskPlan(FmeTaskPlanDTO taskPlanFromReq, FmeTaskPlan taskPlanOrig, FmeTypeHist fmeType, String loginId, FmeTaskPlan priorTaskPlan) { //NOPMD
-        Date dateToday = dateUtils.getCurrentDBDate();
+        Date dateToday = dateUtils.getCurrentUTCDate();
 
         // Clear escalation fields on clear of assignedTo field
         if (isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanOrig.getAssignTo())) {

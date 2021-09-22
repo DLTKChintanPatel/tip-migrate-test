@@ -147,7 +147,7 @@ public class RiMasterDAO extends BaseDAO {
     public RiMaster saveRiMaster(Session session, RiMaster riMaster, String login) throws Exception {
         boolean firstHist = false;
         boolean skipHist = false;
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         if(riMaster != null && riMaster.getRiMasterPk() == 0) {
             if(riMaster.getFrstRcptDateMod() != null) {
                 firstHist = true;
@@ -827,12 +827,12 @@ public class RiMasterDAO extends BaseDAO {
                 if(riSampLevel.getRiMasterPk() == 0){
                     riSampLevel.setRiMasterPk(riMasterPk);
                     riSampLevel.setCurrLvlRev(new Long(1));
-                    riSampLevel.setChangeDate(dateUtils.getCurrentDBDate());
+                    riSampLevel.setChangeDate(dateUtils.getCurrentUTCDate());
                     session.save(riSampLevel);
                 }
                 else{
                     riSampLevel.setCurrLvlRev(riSampLevel.getCurrLvlRev()+1);
-                    riSampLevel.setChangeDate(dateUtils.getCurrentDBDate());
+                    riSampLevel.setChangeDate(dateUtils.getCurrentUTCDate());
                     session.update(riSampLevel);
                 }
                 org.springframework.beans.BeanUtils.copyProperties(riSampLevel, riSampleLevelHist);

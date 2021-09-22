@@ -1,4 +1,4 @@
-// LINT_TAG 97E76BBCE40230A39C73F0404AD7AABE07265F5DE49654313183667CC0D9FE52
+// LINT_TAG 2FC8305FC49C69A3C0895C88C58F677FA1FD64D89DCB397CF9DDB37BF7F94E5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1127,7 +1127,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "WHERE     DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND DM_STATUS = 'REL' \n" );
-        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV ) \n" );
+        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV" +
+                " AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT ) \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
@@ -1445,7 +1446,8 @@ public class DMDocumentDAO extends BaseDAO {
     
     public boolean saveOrUpdateDmDocumentToKeyword(DmDocumentToKeyword dmDocumentToKeyword) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmDocumentToKeyword);
@@ -1456,6 +1458,10 @@ public class DMDocumentDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -1486,7 +1492,8 @@ public class DMDocumentDAO extends BaseDAO {
 
     public DmDocument saveOrUpdateDmDocument(DmDocument dmDocument) throws Exception {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             if(dmDocument.getDmsn() == 0){
                 dmDocument.setDmsn(getNextDmsn(dmDocument.getBusinessUnit()));
             }
@@ -1503,6 +1510,10 @@ public class DMDocumentDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return dmDocument;
     }
@@ -1545,7 +1556,8 @@ public class DMDocumentDAO extends BaseDAO {
      
      public boolean saveOrUpdateDmChildDocument(DmChildDocs dmChildDocs) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(dmChildDocs);
@@ -1559,6 +1571,10 @@ public class DMDocumentDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -2685,7 +2701,8 @@ public class DMDocumentDAO extends BaseDAO {
     public Boolean saveOrUpdateDmDocumentRecord(DmDocument dmDocument) throws Exception {
         Transaction tx = null;
         Boolean isSuccess = false;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             if(dmDocument.getDmsn() == 0){
                 dmDocument.setDmsn(getNextDmsn(dmDocument.getBusinessUnit()));
             }
@@ -2704,6 +2721,10 @@ public class DMDocumentDAO extends BaseDAO {
             isSuccess = false;
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return isSuccess;
     }

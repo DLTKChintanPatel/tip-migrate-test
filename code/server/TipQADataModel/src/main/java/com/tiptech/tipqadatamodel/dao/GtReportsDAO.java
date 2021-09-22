@@ -1,4 +1,4 @@
-// LINT_TAG 942F1BB8BA1599BEAB1421FAF9A1E00FEA8942BD05F4E92B1A2B90AB74C8C66F
+// LINT_TAG 7B5AC9C6589ABD4232D2D7FF4611C6B6E64510FEB1C7E4704F092ADAE654F562
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,9 @@ public class GtReportsDAO {
     
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     public List<CalibrationScheduleDTO> calibrationScheduleGroup(GtCalibrationScheduleDTO req, List<String> businuessUnitList){
         StringBuilder sql = new StringBuilder(2048);
@@ -1173,7 +1176,7 @@ public class GtReportsDAO {
     public StringBuilder calibrationScheduleConditions(GtCalibrationScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             df = new SimpleDateFormat("dd/MMM/yyyy");
@@ -1516,7 +1519,7 @@ public class GtReportsDAO {
     public StringBuilder pmScheduleConditions(GtPmScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        Date currentDbDate = dateUtils.getCurrentDBDate();
+        Date currentDbDate = dateUtils.getCurrentUTCDate();
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             df = new SimpleDateFormat("dd/MMM/yyyy");
         }
@@ -1703,6 +1706,7 @@ public class GtReportsDAO {
     }
 
     public List<GtInactiveToolsResponseDTO> getGtInactiveToolsList(GtInactiveToolsRequestDTO req) {
+        String buTimeZoneInfo =  businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         String sql = getGtInactiveToolsQueryString(req);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1736,7 +1740,7 @@ public class GtReportsDAO {
             gtMaster.setToolNum((String) item[0]);
             gtMaster.setStockRoom((String) item[1]);
             gtMaster.setGtype((String) item[2]);
-            gtMaster.setLastActivityDate((Date) item[3]);
+            gtMaster.setLastActivityDate(dateUtils.convertToBuTimeZone((Date) item[3], buTimeZoneInfo));
             gtMaster.setRStatus((String) item[4]);
             gtMaster.setBusinessUnit((String) item[5]);
             gtMaster.setLocation((String) item[6]);
@@ -1901,7 +1905,7 @@ public class GtReportsDAO {
             query.setParameter("locCode", request.getLocationCode());
         }
         
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         if(request.getDateCreatedFrom() != null){
             query.setParameter("creationDateFrom", request.getDateCreatedFrom());
             if(request.getDateCreatedTo() != null){
@@ -2071,7 +2075,7 @@ public class GtReportsDAO {
             query.setParameter("stockRoomLocation", request.getStockRoomLocation());
         }
         
-        Date currentDate = dateUtils.getCurrentDBDate();
+        Date currentDate = dateUtils.getCurrentUTCDate();
         if(request.getDateCreatedFrom() != null){
             query.setParameter("creationDateFrom", request.getDateCreatedFrom());
             sql = sql.replace(":creationDateFrom", "'" + request.getDateCreatedFrom() + "'");
@@ -2153,6 +2157,7 @@ public class GtReportsDAO {
     }
 
  public List<GtCalibrationHistorySubReportDTO> getCalibrationHistoryReportData(GtCalibrationHistoryRequestDTO req) {
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         List<GtCalibrationHistorySubReportDTO> calibrationHistorySubReports = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         String sb = getCalibrationHistoryReportSql(req);
@@ -2205,10 +2210,10 @@ public class GtReportsDAO {
                         formatter.format((Date) result[11])
                         : "");
                 subgroupDTO.setDateStarted(result[5] != null ? 
-                        formatter.format((Date) result[5])
+                        formatter.format(dateUtils.convertToBuTimeZone((Date) result[5], buTimeZoneId))
                         : "");
                 subgroupDTO.setDateCompleted(result[8] != null ? 
-                        formatter.format((Date) result[8])
+                        formatter.format(dateUtils.convertToBuTimeZone((Date) result[8], buTimeZoneId))
                         : "");
                 subgroupDTO.setStartEmp((String) result[6]);
                 subgroupDTO.setFinishEmp((String) result[12]);
@@ -2287,7 +2292,8 @@ public class GtReportsDAO {
         sb.append(" GT_MASTER.BUSINESS_UNIT, ");
         sb.append(" GT_CAL_RECORD.COMPLETE_DATE,\n");
         sb.append(" GT_CAL_RECORD.CAL_DUE_DATE, ");
-        sb.append(" GT_MASTER.LAST_CAL_DATE, ");
+        sb.append(" (SELECT MAX(cal.COMPLETE_DATE) FROM GT_CAL_RECORD cal \n" +
+                "    WHERE cal.TOOL_NUM = GT_MASTER.TOOL_NUM AND cal.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND cal.COMPLETE_DATE < GT_CAL_RECORD.START_DATE) AS lastCalibrated ,");
         sb.append(" GT_CAL_RECORD.NEXT_CAL_DATE,");
         sb.append(" GT_CAL_RECORD.END_LOGINID, ");
         sb.append(" GT_CAL_RECORD.CERTIFICATE_NUM, \n");
@@ -2743,7 +2749,7 @@ public class GtReportsDAO {
                 query.setParameter("maintenanceDateTo", df.format(request.getMaintenanceDateTo()));
             }
             else{
-                Date currentDate = dateUtils.getCurrentDBDate();
+                Date currentDate = dateUtils.getCurrentUTCDate();
                 query.setParameter("currentDate", df.format(currentDate));
             }
         }
@@ -2897,6 +2903,8 @@ public class GtReportsDAO {
         String sql = getToolCurrentlyInUseEmployeeSqlString(req);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+
         query.setParameter("businessUnit", req.getBusinessUnit());
         if (req.getDateTakenFrom() != null) {
             query.setParameter("takenFromDate", req.getDateTakenFrom());
@@ -2990,7 +2998,7 @@ public class GtReportsDAO {
                                                             (String)x[7],   // OUT_LOCATION
                                                             (String)x[6],   // ISSUED_TO_LOCATION
                                                             (String)x[5],   // WORK_ORDER
-                                                            (Date)x[3]))    // OUT_DATE 
+                                                            dateUtils.convertToBuTimeZone((Date)x[3], buTimeZoneId)))   // OUT_DATE
                                                         .collect(Collectors.toList())))))
                                   .collect(Collectors.toList())))
                             .collect(Collectors.toList())))
@@ -3025,6 +3033,7 @@ public class GtReportsDAO {
         String sql = getToolCurrentlyInUseEmployeeSqlString(req);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         query.setParameter("businessUnit", req.getBusinessUnit());
         if (req.getDateTakenFrom() != null) {
             query.setParameter("takenFromDate", req.getDateTakenFrom());
@@ -3108,7 +3117,7 @@ public class GtReportsDAO {
                                               (String)x[7],   // OUT_LOCATION
                                               (String)x[6],   // ISSUED_TO_LOCATION
                                               (String)x[5],   // WORK_ORDER
-                                              (Date)x[3]))    // OUT_DATE 
+                                              dateUtils.convertToBuTimeZone((Date)x[3], buTimeZoneId)))    // OUT_DATE
                                           .collect(Collectors.toList())))))
                       .collect(Collectors.toList())))
                 .collect(Collectors.toList());
@@ -3130,6 +3139,7 @@ public class GtReportsDAO {
     
     public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseSupplier(GtToolCurrentlyInUseReportRequestDTO req, List <String> businessUnits) {
         List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
+        String buTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         Session session = sessionFactory.getCurrentSession();
         String sb = getToolCurrentlyInUseSupplierSql(req);
         
@@ -3194,7 +3204,7 @@ public class GtReportsDAO {
                 subSubGroupDTO.setEmployee((String) result[3]);
                 subSubGroupDTO.setShipperNumber((String) result[5]);
                 subSubGroupDTO.setDateShipperDoc((Date) result[6]);
-                subSubGroupDTO.setDateTaken((Date) result[7]);
+                subSubGroupDTO.setDateTaken(dateUtils.convertToBuTimeZone((Date)result[7], buTimeZoneId));
                 
                 String subReportGroupValue = (String) result[2];
                 String subReportGroupDesc = (String) result[13];
@@ -3246,6 +3256,7 @@ public class GtReportsDAO {
         List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         String sb = getToolCurrentlyInUseTransferSql(req);
+        String butTimeZoneId = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
         
         NativeQuery query = session.createNativeQuery(sb);
         query.setParameter("businessUnit", req.getBusinessUnit());
@@ -3279,13 +3290,13 @@ public class GtReportsDAO {
         if(results != null && !results.isEmpty()) {
             for(Object[] result : results) {
                 ToolCurrentlyInUseSubSubReportDTO subSubGroupDTO = new ToolCurrentlyInUseSubSubReportDTO();
-                subSubGroupDTO.setOutDateTaken((Date) result[3]);
+                subSubGroupDTO.setOutDateTaken(dateUtils.convertToBuTimeZone((Date) result[3], butTimeZoneId));
                 subSubGroupDTO.setOutStockRoomLocation((String) result[5]);
                 subSubGroupDTO.setOutStockRoom((String) result[6]);
                 subSubGroupDTO.setOutEmployee((String) result[2]);
                 subSubGroupDTO.setOutQty((result[9] != null) ? ((Number)result[9]).longValue() : null);
                 subSubGroupDTO.setOutAssetType((String) result[14]);
-                subSubGroupDTO.setInDateTaken((Date) result[12]);
+                subSubGroupDTO.setInDateTaken(dateUtils.convertToBuTimeZone((Date) result[12], butTimeZoneId));
                 subSubGroupDTO.setInStockRoom((String) result[7]);
                 subSubGroupDTO.setInStockRoomLocation((String) result[13]);
                 subSubGroupDTO.setInEmployee((String) result[11]);

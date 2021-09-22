@@ -1,4 +1,4 @@
-// LINT_TAG DFF40667352010E98C3ECE8458DEC4C7C843FD0AEE832D55D84E28294339B04B
+// LINT_TAG CF9CB809435B9AF0D8BB2BAC1163904404ABC5B7CCF0B6E8E0B0A58A1F275989
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -531,13 +531,12 @@ public class NonconformanceListService {
     
     private void addShowTraceJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
-        
-        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_MASTER ")) {
-            String join = "LEFT JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_CREATE TNSC ")) {
+            String join = "LEFT JOIN NC_SERIAL_CREATE TNSC ON TNSC.NCSN = NONCONFORM.NCSN  AND TNSC.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND TNSC.NC_LETTER = NCLINE.NC_LETTER";
             joins.add(join);
         }
-        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_CREATE TNSC ")) {
-            String join = "INNER JOIN NC_SERIAL_CREATE TNSC ON TNSC.NCSN = NONCONFORM.NCSN AND TNSC.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN AND TNSC.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND TNSC.NC_LETTER = NCLINE.NC_LETTER";
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_MASTER ")) {
+            String join = "LEFT JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND TNSC.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN";
             joins.add(join);
         }
     }
@@ -806,7 +805,7 @@ public class NonconformanceListService {
         columns.add("NCLINE_CLS_HIST.NDATE");
         String template = curr.getOp().getTemplate();
         List vals = curr.getValues();
-        Date today = DateUtils.truncate(utilDAO.getDBCurrentDate(), java.util.Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(utilDAO.getCurrentUTCDate(), java.util.Calendar.DAY_OF_MONTH);
         List<String> dateres = queryService.processDate(dates, curr.getOp(), vals, today, "QBNCdateMod", 0 );
         //
         String temp = "";

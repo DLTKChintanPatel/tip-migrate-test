@@ -1,4 +1,4 @@
-// LINT_TAG 4F97FFAD059102598F9CA5347CCB401AD5085FD6F1A53288A4219163D20DD6
+// LINT_TAG 311D29566F288BEC87EEFEF8A8669D28BAD35CE7F4968930A05C2F0574BEEC3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -445,6 +445,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgPersonnel.setReceiveSprEmail("F");
         stgPersonnel.setReceiveRiEmail("F");
         stgPersonnel.setReceiveGtEmail("F");
+        stgPersonnel.setReceiveFmeEmail("F");
+        stgPersonnel.setReceiveRskEmail("F");
 
         stgPersonnel.setTmAcRecord(Objects.toString(queryResult[3], null));
         stgPersonnel.setValidDl("F");
@@ -460,7 +462,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgPersonnel.setPersonnelType(Objects.toString(queryResult[12], null));
         stgPersonnel.setPersonnelClass(Objects.toString(queryResult[13], null));
         stgPersonnel.setLoginid(Objects.toString(queryResult[14], null));
-        stgPersonnel.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgPersonnel.setHostLastImportDate(dateUtils.getCurrentUTCDate());
 
         stgPersonnel.setHostOrganization(Objects.toString(queryResult[15], null));
         String rStatus = Objects.toString(queryResult[16], null);
@@ -1254,7 +1256,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         columns += " CLAUSE_TEXT, ";
         columns += " PO_LINE_TYPE, ";
         columns += " HOST_ORGANIZATION, ";
-        columns += " WHSE_ID ";
+        columns += " WHSE_ID, ";
+        columns += " RELEASE_NUM ";
 
         return columns;
     }

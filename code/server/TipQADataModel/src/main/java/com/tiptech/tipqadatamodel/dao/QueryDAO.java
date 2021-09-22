@@ -1,4 +1,4 @@
-// LINT_TAG CC19C69882C0B28E10B84928CCFD4516E89BF49C216BAC243AB4AC3BE574F52B
+// LINT_TAG 3F988E1F24AE713BD61009AFAEDF8F240E7AEE9E8AD8C7B28B436FDBBE8F2C6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -350,7 +350,7 @@ public class QueryDAO extends BaseDAO {
                 if ( sql.contains( ":securityGroups" ) ) {
                     query.setParameter( "securityGroups", securityGroups );
                 }
-                if ( sql.contains( "NAME" ) ) {
+                if ( sql.contains( "\"NAME\"" ) ) {
                     List<Object[]> queryResponse = query.list();
                     choices = new ArrayList<>();
                     for ( Object[] line : queryResponse ) {
@@ -776,7 +776,8 @@ public class QueryDAO extends BaseDAO {
     // API to add items to query
     public boolean saveField(QField qField, boolean isNew) throws Throwable {
         Transaction tx = null;
-        try ( Session session = sessionFactory.openSession() ) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             if (isNew) {
@@ -793,13 +794,18 @@ public class QueryDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw(e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
     
     public boolean deleteField(QField qField) throws Throwable {
         Transaction tx = null;
-        try ( Session session = sessionFactory.openSession() ) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             session.delete(qField);
@@ -811,6 +817,10 @@ public class QueryDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw(e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -859,7 +869,8 @@ public class QueryDAO extends BaseDAO {
     
     public boolean saveJoin(QJoin join) throws Throwable {
         Transaction tx = null;
-        try ( Session session = sessionFactory.openSession() ) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             
@@ -873,13 +884,18 @@ public class QueryDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw(e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
     
     public boolean deleteJoin(QJoin join) throws Throwable {
         Transaction tx = null;
-        try ( Session session = sessionFactory.openSession() ) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             session.delete(join);
@@ -890,6 +906,10 @@ public class QueryDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw(e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -906,7 +926,8 @@ public class QueryDAO extends BaseDAO {
     
     public boolean saveTypeField(QTypeFields typeField, boolean isNew) throws Exception {
         Transaction tx = null;
-        try ( Session session = sessionFactory.openSession() ) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             if (isNew) {
@@ -923,13 +944,18 @@ public class QueryDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw(e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
     
     public boolean deleteTypeField(QTypeFields typeField) throws Throwable {
         Transaction tx = null;
-        try ( Session session = sessionFactory.openSession() ) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             session.delete(typeField);
@@ -941,6 +967,10 @@ public class QueryDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw(e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return true;
     }
@@ -1262,7 +1292,7 @@ public class QueryDAO extends BaseDAO {
             // Date in last X days
             case "105":
                 fromDays = -(((int) objectTargetList.get(0)) + 1);
-                targetDateEnd= dateUtils.endDate(dateUtils.getCurrentDBDate());
+                targetDateEnd= dateUtils.endDate(dateUtils.getCurrentUTCDate());
                 targetDateBegin = dateUtils.addDay(targetDateEnd, fromDays);
                 conditionPassed = currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd));
                 break;

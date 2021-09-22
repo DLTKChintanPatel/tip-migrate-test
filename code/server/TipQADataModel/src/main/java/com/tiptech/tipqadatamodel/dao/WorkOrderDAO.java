@@ -1,4 +1,4 @@
-// LINT_TAG 26CD9E35670C4D18AC3C3EB360EB6F2442EAE9758FCAD0CAB1BA73D314971540
+// LINT_TAG 2CBDE6367DCA2E819CFBB0FBAFDE42673D3B5C9DF24C4FA4F2CDBD4DACF471F5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -610,7 +610,7 @@ public class WorkOrderDAO extends BaseDAO {
         record.setRStatus("A");
         record.setRouteRev(routeRev);
         record.setWhoModifiedStep(loginId);
-        record.setDateModifiedStep(dateUtils.getCurrentDBDate());
+        record.setDateModifiedStep(dateUtils.getCurrentUTCDate());
         session.update(record);
     }
 
@@ -1532,7 +1532,7 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("stepOrderSub", request.getStepOrderSub());
         query.setParameter("routeRev", request.getRouteRev());
         query.setParameter("modifiedBy", request.getWhoModifiedStep());
-        query.setParameter("currentDate", dateUtils.getCurrentDBDate());
+        query.setParameter("currentDate", dateUtils.getCurrentUTCDate());
         success = query.executeUpdate() > 0;
         return success;
     }
@@ -1659,12 +1659,11 @@ public class WorkOrderDAO extends BaseDAO {
         return list;
     }
 
-    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard) {
+    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard, int limit) {
         StringBuilder sb = new StringBuilder(2048);
         Session session = sessionFactory.getCurrentSession();
         sb.append("SELECT DISTINCT  ");
-        GSetup gSetup = gSetupDao.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER);
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+        if(limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
             sb.append("TOP(:maxRecordCount) ");
         }
         sb.append("G_WORK_ORDERS.WORK_ORDER, \n ");
@@ -1779,7 +1778,11 @@ public class WorkOrderDAO extends BaseDAO {
         
         if(req.isIsFromDashboard()) {
             sb.append("        INNER JOIN (SELECT Count(ITEM_VALUE) CNT, ITEM_VALUE, BUSINESS_UNIT, PLAN_ITEM\n" +
-                        "FROM G_PLAN_APPR WHERE PLAN_APPROVAL_STATUS IS NULL AND APPROVEDBY IN (:approvalGroup)\n" +
+                        "FROM G_PLAN_APPR WHERE PLAN_APPROVAL_STATUS IS NULL AND APPROVEDBY ");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                sb.append(" COLLATE SQL_Latin1_General_Cp1_CS_AS ");
+            }
+            sb.append("  IN (:approvalGroup)\n" +
                         "GROUP BY ITEM_VALUE, BUSINESS_UNIT, PLAN_ITEM ) APPR ");
             sb.append("        ON G_WORK_ORDERS.WORK_ORDER = APPR.ITEM_VALUE");
             sb.append("        AND G_WORK_ORDERS.BUSINESS_UNIT = APPR.BUSINESS_UNIT");
@@ -2000,7 +2003,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append(" AND G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY = :hostWorkOrderPriority ");
         }
 
-        if(gSetup.getMaxRecordCount() > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+        if (limit > 0 && ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= :maxRecordCount \n ");
         }
 
@@ -2027,9 +2030,6 @@ public class WorkOrderDAO extends BaseDAO {
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
         //query.setParameter("businessUnit", req.getBusinessUnit());
-        if(gSetup.getMaxRecordCount() > 0 ) {
-            query.setParameter("maxRecordCount", gSetup.getMaxRecordCount());
-        }
         if(req.getWorkOrderStatus() != null && req.getWorkOrderStatus().size() > 0){
             query.setParameterList("workOrderStatus", req.getWorkOrderStatus());
         }
@@ -2192,6 +2192,10 @@ public class WorkOrderDAO extends BaseDAO {
 
         if(!isNullorEmpty(req.getGroupNumber())) {
             query.setParameter("groupNumber", req.getGroupNumber());
+        }
+
+        if (limit > 0) {
+            query.setParameter("maxRecordCount", limit);
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
@@ -3051,7 +3055,14 @@ public class WorkOrderDAO extends BaseDAO {
         }
     }
 
-    public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit, List<String> businessUnitList, Long routeRev) {
+    public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit,
+                                                                                      List<String> businessUnitList, Long routeRev) {
+        return getWorkOrderOpStepRelationWithOperationPlan(workOrder, businessUnit, businessUnitList, routeRev, null);
+    }
+
+    public List<WoOpStepResultDTO> getWorkOrderOpStepRelationWithOperationPlan(String workOrder, String businessUnit,
+                                                                               List<String> businessUnitList, Long routeRev,
+                                                                               List<String> launchExternalTypeList) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append(" SELECT * FROM ( ");
         sb.append(" SELECT DISTINCT ");
@@ -3125,6 +3136,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" GROUP BY GROUP_ID) \n ");
         sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
         sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
+        if (!isNull(launchExternalTypeList) && launchExternalTypeList.size() > 0) {
+            sb.append(" AND (G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE IN (:launchExternalTypeList))  \n ");
+        }
         sb.append(" ) WORK_ORDER_OPERATION_STEPS WHERE ROW_NO = 1 \n ");
         sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB ");
 
@@ -3138,6 +3152,9 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev == null ? 0L : routeRev);
+        if (!isNull(launchExternalTypeList) && launchExternalTypeList.size() > 0) {
+            query.setParameter("launchExternalTypeList", launchExternalTypeList);
+        }
         List<Object[]> queryResult = query.list();
 
         List<WoOpStepResultDTO> resultList = new ArrayList<>();

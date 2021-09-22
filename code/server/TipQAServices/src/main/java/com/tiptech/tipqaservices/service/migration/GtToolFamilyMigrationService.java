@@ -1,10 +1,11 @@
-// LINT_TAG 7DF98F0F2D336B38B63C87A1747AB13093F6B066EC3D02A72322C1C99193922C
+// LINT_TAG 4B6C19C5308AA1B585B7882B1516D9F5BD8CEF6ED519C7A6665D637417948968
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -28,7 +29,7 @@ import static java.util.Objects.isNull;
 public class GtToolFamilyMigrationService extends BaseMigrationService {
     final String recordType = "GT Asset/Tool Family";
     final String ImportExportKeyForList = "gtToolFamilyList";
-    
+
     @Autowired
     private GtToolFamilyDAO gtToolFamilyDAO;
 
@@ -41,10 +42,10 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
     public static String getKey(GtToolFamily toolFamily) {
         return toolFamily.getToolFamily();
     }
-    
+
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> toolFamily, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredToolFamily = toolFamily.stream().filter(tool -> !exportTracker.getGtToolFamilySet().contains(tool)).collect(Collectors.toSet());
+        Set<String> filteredToolFamily = toolFamily.stream().filter(tool -> !exportTracker.getGtToolFamilySet().contains(tool) && !StringHelper.isNullorEmpty(tool)).collect(Collectors.toSet());
         if (!filteredToolFamily.isEmpty()) {
             try {
                 List<GtToolFamily> gtToolFamilyList = gtToolFamilyDAO.getGtToolFamilyList(new ArrayList<>(filteredToolFamily), businessUnitList, null);
@@ -55,10 +56,10 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gtToolFamily.getToolFamily() + ", GT");
                 }
                 for (String tool : filteredToolFamily) {
-                    exportTracker.logExportFailure(recordType, tool + ", GT", null);
+                    exportTracker.logNotFound(recordType, tool + ", GT");
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(GT)", String.join(", ", filteredToolFamily), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(GT)", filteredToolFamily, ex);
                 throw ex;
             }
         }
@@ -81,36 +82,40 @@ public class GtToolFamilyMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getGtToolFamilyList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GtToolFamily> existingToolFamilyMap = getExistingToolFamilyMap(resultantMigrationDTO.getGtToolFamilyList(), businessUnitList);
-            for (GtToolFamily gtToolFamily : resultantMigrationDTO.getGtToolFamilyList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingToolFamilyMap.get(gtToolFamily.getToolFamily()) != null, importTracker);
-                RecordAndStatus<GtToolFamily> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getGtToolFamilyMap(), getKey(gtToolFamily), gtToolFamily);
-                if (!isNull(operationType)) {
-                    try {
-                        gtToolFamily.setDateModified(currentDate);
-                        gtToolFamily.setWhoModified(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GtToolFamily previousRecord = existingToolFamilyMap.get(gtToolFamily.getToolFamily());
-                            gtToolFamily.setGtToolFamilyPk(previousRecord.getGtToolFamilyPk());
-                            gtToolFamily.setRevision(previousRecord.getRevision() + 1);
-                            gtToolFamily.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            gtToolFamily.setGtToolFamilyPk(0);
-                            gtToolFamily.setRevision(1);
-                            gtToolFamily.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GtToolFamily> existingToolFamilyMap = getExistingToolFamilyMap(resultantMigrationDTO.getGtToolFamilyList(), businessUnitList);
+                for (GtToolFamily gtToolFamily : resultantMigrationDTO.getGtToolFamilyList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingToolFamilyMap.get(gtToolFamily.getToolFamily()) != null, importTracker);
+                    RecordAndStatus<GtToolFamily> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getGtToolFamilyMap(), getKey(gtToolFamily), gtToolFamily);
+                    if (!isNull(operationType)) {
+                        try {
+                            gtToolFamily.setDateModified(currentDate);
+                            gtToolFamily.setWhoModified(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GtToolFamily previousRecord = existingToolFamilyMap.get(gtToolFamily.getToolFamily());
+                                gtToolFamily.setGtToolFamilyPk(previousRecord.getGtToolFamilyPk());
+                                gtToolFamily.setRevision(previousRecord.getRevision() + 1);
+                                gtToolFamily.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                gtToolFamily.setGtToolFamilyPk(0);
+                                gtToolFamily.setRevision(1);
+                                gtToolFamily.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            gtToolFamilyDAO.saveOrUpdate(gtToolFamily);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                            importTracker.logSaveSuccessful(recordType, gtToolFamily.getToolFamily(), operationType);
+                        } catch (Exception ex) {
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                            importTracker.logException(recordType, gtToolFamily.getToolFamily(), operationType, ex);
                         }
-                        gtToolFamilyDAO.saveOrUpdate(gtToolFamily);
+                    } else {
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                        importTracker.logSaveSuccessful(recordType, gtToolFamily.getToolFamily(), operationType);
-                    } catch (Exception ex) {
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                        importTracker.logException(recordType, gtToolFamily.getToolFamily(), operationType, ex);
+                        importTracker.logDuplicate(recordType, gtToolFamily.getToolFamily());
                     }
-                } else {
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    importTracker.logDuplicate(recordType, gtToolFamily.getToolFamily());
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

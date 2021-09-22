@@ -1,10 +1,11 @@
-// LINT_TAG 4B05F64572C93F4B97B7A227AA5FA7F09281976068C8FFADDD8AD0865231C4E1
+// LINT_TAG 1DEABF0489DEFCB8FEBE32FAC5F5577D6A7266FB11804A8A36EFE6A82EABDC8C
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GTaskCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -31,23 +32,23 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
     final String ImportExportKeyForList = "gTaskCodeList";
 
     @Autowired
-    private GTaskCodeDAO gTaskCodeDAO;
+    GTaskCodeDAO gTaskCodeDAO;
 
     @Autowired
-    private MemoService memoService;
+    MemoService memoService;
 
     @Autowired
-    private DateUtils dateUtils;
+    DateUtils dateUtils;
 
     @Autowired
-    private UserInfo userInfo;
+    UserInfo userInfo;
 
     @Autowired
     AttachmentMigrationService attachmentMigrationService;
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> taskCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getTaskCodeSet().contains(taskCode)).collect(Collectors.toSet());
+        Set<String> filteredTaskCodes = taskCodes.stream().filter(taskCode -> !exportTracker.getTaskCodeSet().contains(taskCode) && !StringHelper.isNullorEmpty(taskCode)).collect(Collectors.toSet());
         if (!filteredTaskCodes.isEmpty()) {
             try {
                 List<GTaskCode> gTaskCodeList = gTaskCodeDAO.getGTaskCodeList(new ArrayList<>(filteredTaskCodes), businessUnitList, null);
@@ -60,10 +61,10 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gTaskCode.getTaskCode() + ", " + moduleType);
                 }
                 for (String taskCode : filteredTaskCodes) {
-                    exportTracker.logExportFailure(recordType, taskCode + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, taskCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredTaskCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredTaskCodes, ex);
                 success = false;
             }
         }
@@ -86,47 +87,51 @@ public class GTaskCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgTaskCodeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GTaskCode> existingTaskCodeMap = getExistingTaskCodeMap(resultantMigrationDTO.getgTaskCodeList(), businessUnitList);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GTaskCode> existingTaskCodeMap = getExistingTaskCodeMap(resultantMigrationDTO.getgTaskCodeList(), businessUnitList);
 
-            for (GTaskCode gTaskCode : resultantMigrationDTO.getgTaskCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskCodeMap.get(gTaskCode.getTaskCode()) != null, importTracker);
-                RecordAndStatus<GTaskCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskCodeMap(), gTaskCode.getTaskCode(), gTaskCode);
-                if (!isNull(operationType)) {
-                    try {
-                        String srcBusinessUnit = gTaskCode.getBusinessUnit();
-                        gTaskCode.setDateModified(currentDate);
-                        gTaskCode.setWhoModified(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            gTaskCode.setBusinessUnit(existingTaskCodeMap.get(gTaskCode.getTaskCode()).getBusinessUnit());
-                        } else {
-                            gTaskCode.setBusinessUnit(userInfo.getBusinessUnit());
+                for (GTaskCode gTaskCode : resultantMigrationDTO.getgTaskCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskCodeMap.get(gTaskCode.getTaskCode()) != null, importTracker);
+                    RecordAndStatus<GTaskCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getgTaskCodeMap(), gTaskCode.getTaskCode(), gTaskCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            String srcBusinessUnit = gTaskCode.getBusinessUnit();
+                            gTaskCode.setDateModified(currentDate);
+                            gTaskCode.setWhoModified(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                gTaskCode.setBusinessUnit(existingTaskCodeMap.get(gTaskCode.getTaskCode()).getBusinessUnit());
+                            } else {
+                                gTaskCode.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+
+                            gTaskCode.setTaskPlanMtsn(memoService.saveMemoHtml(
+                                    "G",
+                                    gTaskCode.getBusinessUnit(),
+                                    gTaskCode.getStringTaskPlanMtsn(),
+                                    gTaskCode.getTaskPlanMtsn()));
+
+                            gTaskCode.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(
+                                    importTracker,
+                                    gTaskCode.getAttachGrpTaskPlan(),
+                                    "G",
+                                    srcBusinessUnit,
+                                    gTaskCode.getBusinessUnit()));
+
+                            gTaskCodeDAO.saveOrUpdate(gTaskCode);
+                            importTracker.logSaveSuccessful(recordType, gTaskCode.getTaskCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, gTaskCode.getTaskCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-
-                        gTaskCode.setTaskPlanMtsn(memoService.saveMemoHtml(
-                                "G",
-                                gTaskCode.getBusinessUnit(),
-                                gTaskCode.getStringTaskPlanMtsn(),
-                                gTaskCode.getTaskPlanMtsn()));
-
-                        gTaskCode.setAttachGrpTaskPlan(attachmentMigrationService.importAttachmentGrp(
-                                importTracker,
-                                gTaskCode.getAttachGrpTaskPlan(),
-                                "G",
-                                srcBusinessUnit,
-                                gTaskCode.getBusinessUnit()));
-
-                        gTaskCodeDAO.saveOrUpdate(gTaskCode);
-                        importTracker.logSaveSuccessful(recordType, gTaskCode.getTaskCode(), operationType);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, gTaskCode.getTaskCode(), operationType, ex);
+                    } else {
+                        importTracker.logDuplicate(recordType, gTaskCode.getTaskCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, gTaskCode.getTaskCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

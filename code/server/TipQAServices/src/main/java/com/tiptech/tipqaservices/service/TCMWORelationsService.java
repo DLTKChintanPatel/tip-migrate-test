@@ -1,4 +1,4 @@
-// LINT_TAG 1E92041FE0E60433D959B651DFEDFC4FBDD54A391830DA1BA637A27FACCB5B7B
+// LINT_TAG 9407D458C2490E47FB5F1915D67055CABC0BD76F936CF1350F4542A022012881
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -95,7 +95,8 @@ public class TCMWORelationsService {
         Transaction transaction;
         TCMWORelationDTO result = new TCMWORelationDTO();
         TCMWOValidateResponseDTO response = new TCMWOValidateResponseDTO();
-        try (Session session = factory.openSession()) {
+        Session session = factory.openSession();
+        try {
                 transaction = session.beginTransaction();
                 transaction.setTimeout(1000);
 
@@ -122,6 +123,10 @@ public class TCMWORelationsService {
                 result.setParent(parentWorkOrder);
                 result.setChild(childWorkOrder);
                 result.setActive("A");
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
             }
         response.setTcmWoRelation(result);
         return response;
@@ -131,7 +136,8 @@ public class TCMWORelationsService {
         Transaction transaction;
         List<TCMWOPatchRequestDTO> patch = request.getTcmWoPatchList();
         TCMWOPatchRelationsResponseDTO response = new TCMWOPatchRelationsResponseDTO();
-        try (Session session = factory.openSession()) {
+        Session session = factory.openSession();
+        try {
             transaction = session.beginTransaction();
             transaction.setTimeout(2000);
              List<TCMWORelation> createList = null;
@@ -170,7 +176,11 @@ public class TCMWORelationsService {
                 
             } catch (ConstraintViolationException e) {
                 throw new Exception("THE_TARGET_CHILD_ALREADY_EXISTS");
-            } 
+            }
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return response;
     }
@@ -277,8 +287,9 @@ public class TCMWORelationsService {
                 .add("AND")
                 .add("TCM_WO_RELATION.BUSINESS_UNIT IN (:businessUnits)");
         WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
-        try(Session session = factory.openSession()) {
-            Date currentDate = dateUtils.getCurrentDBDate();
+        Session session = factory.openSession();
+        try {
+            Date currentDate = dateUtils.getCurrentUTCDate();
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameter("rStatus", active ? "A" : "I");
@@ -314,6 +325,10 @@ public class TCMWORelationsService {
                     .map(k -> k.getRoomExpiresAt().getTime())
                     .orElse(0L)
             );
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return result;
     }
@@ -368,7 +383,8 @@ public class TCMWORelationsService {
                 .add("AND")
                 .add("IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN (:businessUnits)");
         WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
-        try(Session session = factory.openSession()) {
+        Session session = factory.openSession();
+        try {
             NativeQuery query = session.createNativeQuery(sql.toString());
 
             query.setParameter("workOrder", parentWorkOrder);
@@ -380,7 +396,7 @@ public class TCMWORelationsService {
                 results.add(new MaterialInfoQueryResultDTO(raw));
             }
 
-            result = new WOMaterialInfoResponseDTO(parentWorkOrder, dateUtils.getCurrentDBDate());
+            result = new WOMaterialInfoResponseDTO(parentWorkOrder, dateUtils.getCurrentUTCDate());
 
             if ((long) results.size() < 1) {
                 return result;
@@ -409,6 +425,10 @@ public class TCMWORelationsService {
                     .map(k -> k.getRoomExpiresAt().getTime())
                     .orElse(0L)
             );
+        } finally {
+            if (session != null) {
+                session.close();
+            }
         }
         return result;
     }

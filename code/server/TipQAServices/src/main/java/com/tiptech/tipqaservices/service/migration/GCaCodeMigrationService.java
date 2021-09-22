@@ -1,10 +1,11 @@
-// LINT_TAG FB852399BD985ED95DE63BCC13C072B77B31FAFDF636638B695CE171F8443965
+// LINT_TAG 83D4BECAB602E5AC37EA15A113FCAE4AB3CF6233936A5D59AAE455DA84F6BEF8
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.migration.ExportTracker;
 import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
@@ -40,7 +41,7 @@ public class GCaCodeMigrationService extends BaseMigrationService {
 
     public boolean exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, String moduleType, Set<String> correctCodes, List<String> businessUnitList) {
         boolean success = true;
-        Set<String> filteredCorrectCodes = correctCodes.stream().filter(correctCode -> !exportTracker.getCorrectCodeSet().contains(correctCode)).collect(Collectors.toSet());
+        Set<String> filteredCorrectCodes = correctCodes.stream().filter(correctCode -> !exportTracker.getCorrectCodeSet().contains(correctCode) && !StringHelper.isNullorEmpty(correctCode)).collect(Collectors.toSet());
         if (!filteredCorrectCodes.isEmpty()) {
             try {
                 List<GCaCode> gCaCodeList = gCaCodeDAO.getGCaCodeList(new ArrayList<>(filteredCorrectCodes), businessUnitList, null);
@@ -51,10 +52,10 @@ public class GCaCodeMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, gCaCode.getCorrectCode() + ", " + moduleType);
                 }
                 for (String correctCode : filteredCorrectCodes) {
-                    exportTracker.logExportFailure(recordType, correctCode + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, correctCode + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", filteredCorrectCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", filteredCorrectCodes, ex);
                 success = false;
             }
         }
@@ -77,34 +78,38 @@ public class GCaCodeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getgCaCodeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentDBDate();
-            Map<String, GCaCode> existingCaCodeMap = getExistingCaCodeMap(resultantMigrationDTO.getgCaCodeList(), businessUnitList);
-            for (GCaCode gCaCode : resultantMigrationDTO.getgCaCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCaCodeMap.get(gCaCode.getCorrectCode()) != null, importTracker);
-                RecordAndStatus<GCaCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCorrectCodeMap(), gCaCode.getCorrectCode(), gCaCode);
-                if (!isNull(operationType)) {
-                    try {
-                        gCaCode.setDateRevised(currentDate);
-                        gCaCode.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            GCaCode previousRecord = existingCaCodeMap.get(gCaCode.getCorrectCode());
-                            gCaCode.setGCaCodePk(previousRecord.getGCaCodePk());
-                            gCaCode.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            gCaCode.setGCaCodePk(0);
-                            gCaCode.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                Map<String, GCaCode> existingCaCodeMap = getExistingCaCodeMap(resultantMigrationDTO.getgCaCodeList(), businessUnitList);
+                for (GCaCode gCaCode : resultantMigrationDTO.getgCaCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingCaCodeMap.get(gCaCode.getCorrectCode()) != null, importTracker);
+                    RecordAndStatus<GCaCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getCorrectCodeMap(), gCaCode.getCorrectCode(), gCaCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            gCaCode.setDateRevised(currentDate);
+                            gCaCode.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                GCaCode previousRecord = existingCaCodeMap.get(gCaCode.getCorrectCode());
+                                gCaCode.setGCaCodePk(previousRecord.getGCaCodePk());
+                                gCaCode.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                gCaCode.setGCaCodePk(0);
+                                gCaCode.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            gCaCodeDAO.saveOrUpdate(gCaCode);
+                            importTracker.logSaveSuccessful(recordType, gCaCode.getCorrectCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, gCaCode.getCorrectCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        gCaCodeDAO.saveOrUpdate(gCaCode);
-                        importTracker.logSaveSuccessful(recordType, gCaCode.getCorrectCode(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, gCaCode.getCorrectCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, gCaCode.getCorrectCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, gCaCode.getCorrectCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

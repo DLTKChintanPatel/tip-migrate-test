@@ -1,4 +1,4 @@
-// LINT_TAG 209E5047EAB1F37F555E31A6FE929F57F694FEDEA6A6CD5D8B45ABE467A6E6D8
+// LINT_TAG FFEDB441C4CCBF5CE875BBEDA02CF1AE4DBFA7A82A0967143FF9FA8DEB6AE70C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,14 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GSamplePlansExt;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -26,11 +18,22 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Dhaivat
  */
 @Repository(value = "GSamplePlanDAO")
+@Transactional
 public class GSamplePlanDAO extends BaseDAO{
 
     @Autowired
@@ -275,12 +278,10 @@ public class GSamplePlanDAO extends BaseDAO{
     }
 
     public List<GSamplePlansExt> getSamplePlanExtListByPkList(List<Long> planCodeExtPkList, List<String> businessUnitList) {
-        List<GSamplePlansExt> gSamplePlanExtResponseList = new ArrayList<>();
-        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "GSamplePlansPk", planCodeExtPkList));
-        conditions.add(new BaseDAO.QueryCondition(BaseDAO.ConditionType.IN, "businessUnit", businessUnitList));
-        gSamplePlanExtResponseList = queryList(GSamplePlansExt.class, conditions);
-
-        return gSamplePlanExtResponseList;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSamplePlansExt.class);
+        ca.add(Restrictions.in("GSamplePlansPk", planCodeExtPkList));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        return ca.list();
     }
 }

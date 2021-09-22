@@ -1,4 +1,4 @@
-// LINT_TAG DB8D59610871293F2AFB9D5214C3ABEF9A6C2166447164A362249D471A743C25
+// LINT_TAG 5B969537C05A871A4F62E3B8857A4A7396475739A6907472E8118F114ACD99B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,7 @@ public class GtProcessDAO extends BaseDAO {
     @Autowired
     private GtMasterDAO gtMasterDAO;
     
-    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions, String statusOptions, String inspStatus, String inspType, QueryRequestDTO req) {
+    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions, String statusOptions, String inspStatus, String inspType, QueryRequestDTO req, int limit) {
         Session session = sessionFactory.getCurrentSession();
         
         List<GtProcessItemDTO> records = new ArrayList<>();
@@ -178,6 +178,9 @@ public class GtProcessDAO extends BaseDAO {
 
         query.setParameter("busUnit", buList.get(0));
         query.setParameterList("buList", buList);
+        if (limit > 0L) {
+            query.setMaxResults(limit);
+        }
         
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {

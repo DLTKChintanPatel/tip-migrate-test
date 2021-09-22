@@ -1,4 +1,4 @@
-// LINT_TAG BCD941DAE7E460B344FDBA3FC4FAEE664FCC729BD41171932534CCE889833CFD
+// LINT_TAG 7901209AC9752641B15719606332235B563FB2AFCC8060D7A9C2D46B34EFB9F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,7 +129,7 @@ public class NotificationService {
                 AcIds acIds = accessControlDAO.getLoginId(gSetup.getInactiveUserNotify());
                 if(acIds != null && !StringHelper.isNullorEmpty(acIds.getEmail())) {
                     String emailSubject = "Session Timed out for user : " + userName;
-                    String emailBody = "The session has been timed our for User: " + userName + ", BU: " + businessUnit + ", At: " + dateUtils.getCurrentDBDate();
+                    String emailBody = "The session has been timed our for User: " + userName + ", BU: " + businessUnit + ", At: " + dateUtils.getCurrentUTCDate();
                     sendEmail(emailSubject, emailBody, acIds.getEmail(), businessUnit);
                 }
             }
@@ -172,7 +172,7 @@ public class NotificationService {
     private void scheduleNotificationThread(SendNotificationRequestDTO sendNotificationRequest, Date scheduledTime) throws SQLException, Exception {
         ScheduledExecutorService executor = scheduledTaskExecutorService.getInstance();
         NotificationServiceCallable notificationServiceCallable = new NotificationServiceCallable(sendNotificationRequest, this);
-        Date timeNow = dateUtils.getCurrentDBDate();
+        Date timeNow = dateUtils.getCurrentUTCDate();
         
         if(scheduledTime != null && scheduledTime.compareTo(timeNow) >= 0) {
             long diffInMillies = Math.abs(scheduledTime.getTime() - timeNow.getTime());
@@ -220,7 +220,7 @@ public class NotificationService {
                     emailOptions.decryptPassword(emailOptions.smtpPwd),
                     Boolean.parseBoolean(emailOptions.smtpUserAuth),
                     Boolean.parseBoolean(emailOptions.smtpUseTLS)),
-                    emailOptions.smtpUserName, emailOptions.smtpUserName, toEmail, "", emailSubject, emailBody, dateUtils.getCurrentDBDate());
+                    emailOptions.smtpUserName, emailOptions.smtpUserName, toEmail, "", emailSubject, emailBody, dateUtils.getCurrentUTCDate());
         } catch (Exception e) {
             throw e;
         }
@@ -251,7 +251,7 @@ public class NotificationService {
                             }
                         };
                         Session session = Session.getInstance(props, auth);
-                        sendEmail(session, smtpUserName, smtpUserName, email, "TIPQA Alert", request.getMessageText(), dateUtils.getCurrentDBDate());
+                        sendEmail(session, smtpUserName, smtpUserName, email, "TIPQA Alert", request.getMessageText(), dateUtils.getCurrentUTCDate());
                         response.setSuccess(true);
                     } catch (Exception e) {
                         logger.error("Email not sent", e);
@@ -275,7 +275,7 @@ public class NotificationService {
                         session.submitShortMessage("CMT",
                             TypeOfNumber.INTERNATIONAL, NumberingPlanIndicator.UNKNOWN, "1616",
                             TypeOfNumber.INTERNATIONAL, NumberingPlanIndicator.UNKNOWN, phoneNumber,
-                            new ESMClass(), (byte)0, (byte)1,  TIME_FORMATTER.format(dateUtils.getCurrentDBDate()), null,
+                            new ESMClass(), (byte)0, (byte)1,  TIME_FORMATTER.format(dateUtils.getCurrentUTCDate()), null,
                             new RegisteredDelivery(SMSCDeliveryReceipt.DEFAULT), (byte)0, new GeneralDataCoding(Alphabet.ALPHA_DEFAULT, MessageClass.CLASS1, false), (byte)0,
                             request.getMessageText().getBytes());
                             response.setSuccess(true);
@@ -303,7 +303,7 @@ public class NotificationService {
                 break;
         }
         
-        Date timeNow = dateUtils.getCurrentDBDate();
+        Date timeNow = dateUtils.getCurrentUTCDate();
         GNotification gNotificationRecord = gNotificationDao.getSavedNotificationRecord(request.getGNotificationPk());
         //If success, then  deactivate the record in G_NOTIFICATION
         //Else, reschedule the nofication again and increment the RETRIED_COUNT in G_NOTIFICATION
@@ -462,6 +462,7 @@ public class NotificationService {
                 msg.setRecipients(Message.RecipientType.CC, InternetAddress.parse(ccEmail, false));
             }
             Transport.send(msg);
+
         } catch (SendFailedException ex) {
             ex.printStackTrace();
             logger.error(ex);
@@ -481,7 +482,7 @@ public class NotificationService {
     }
    
     public void reinitializeNotifications() throws SQLException, Exception {
-        Date timeNow = dateUtils.getCurrentDBDate();
+        Date timeNow = dateUtils.getCurrentUTCDate();
         List<GNotification> gNotifications = gNotificationDao.getSavedNotificationRecord(timeNow);
         if(gNotifications != null && gNotifications.size() > 0) {
             for(GNotification gNotification : gNotifications) {

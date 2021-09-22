@@ -1,5 +1,13 @@
-// LINT_TAG ACC6B509BF79279EB797E0F6E2921717FE7BB7678704C7ABAFFEC643AC8991A5
+// LINT_TAG D710F2D4CBADA44D78E53D71846DE28067B06EB8B44A93E1BFF4F8D85641FD81
 package com.tiptech.tipqadatamodel.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import java.sql.Clob;
 import java.util.Date;
 
 public class StgPersonnel extends StgMasterBase {
@@ -14,7 +22,7 @@ public class StgPersonnel extends StgMasterBase {
     private String middleInitial;
     private String lastname;
     private String phone;
-    private String phoneExtension;
+    private String phoneExtension; //Badri
     private String email;
     private String personnelType;
     private String personnelClass;
@@ -35,10 +43,36 @@ public class StgPersonnel extends StgMasterBase {
     private String receiveSprEmail;
     private String receiveRiEmail;
     private String receiveGtEmail;
-    private String partBuyer;
-    private String partPlanner;
+    private String partBuyer;       //Badri Not supported by SAP
+    private String partPlanner;     //Badri Not supported by SAP
     private Date dateAssessed;
     private Date nextAssessmentDate;
+    private String receiveFmeEmail;
+    private String receiveRskEmail;
+    private String approvalGroup;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "SECURITY_GROUPS", columnDefinition = "CLOB", nullable = true)
+    private Clob securityGroupsClob;
+    //non-db field
+    private String securityGroups;
+
+    public String getReceiveFmeEmail() {
+        return receiveFmeEmail;
+    }
+
+    public void setReceiveFmeEmail(String receiveFmeEmail) {
+        this.receiveFmeEmail = receiveFmeEmail;
+    }
+
+    public String getReceiveRskEmail() {
+        return receiveRskEmail;
+    }
+
+    public void setReceiveRskEmail(String receiveRskEmail) {
+        this.receiveRskEmail = receiveRskEmail;
+    }
 
     public StgPersonnel() {
     }
@@ -337,4 +371,30 @@ public class StgPersonnel extends StgMasterBase {
     public Date getNextAssessmentDate() { return nextAssessmentDate; }
 
     public void setNextAssessmentDate(Date nextAssessmentDate) { this.nextAssessmentDate = nextAssessmentDate; }
+
+    public String getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(String securityGroups) throws Exception {
+        this.securityGroups = securityGroups;
+        this.securityGroupsClob = StringHelper.stringToClob(securityGroups);
+    }
+
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public Clob getSecurityGroupsClob() {
+        return securityGroupsClob;
+    }
+
+    public void setSecurityGroupsClob(Clob securityGroupsClob) throws Exception {
+        this.securityGroupsClob = securityGroupsClob;
+        this.securityGroups = StringHelper.clobToString(securityGroupsClob);
+    }
 }

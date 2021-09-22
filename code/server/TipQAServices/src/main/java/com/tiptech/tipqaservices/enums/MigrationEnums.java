@@ -1,4 +1,4 @@
-// LINT_TAG 8E33046EE496FD69C004EB96337F01E32655E9946598530B18D6D8778CD56F68
+// LINT_TAG 6D968A3009B389FABDA84A3D01B2902FDEB3CC194DB2D5463661FC82BB0E52CC
 package com.tiptech.tipqaservices.enums;
 
 public final class MigrationEnums {
@@ -11,7 +11,6 @@ public final class MigrationEnums {
         GCategory("gcategory"),
         GCaCode("gcacode"),
         NcTaskPlanTemplateUpper("nctaskplantemplateupper"),
-        NcTaskPlanTemplateLower("nctaskplantemplatelower"),
         GDefectLocation("gdefectlocation"),
         GApprGroups("gapprgroups"),
         GApprGroupsToLoginRel("gapprgroupstologinrel"),
@@ -19,7 +18,7 @@ public final class MigrationEnums {
         DmProcessReport("dmprocessreport"),
         GDefectCodes("gdefectcodes"),
         GClassCode("gclasscode"),
-        GAutoLevelMigrationDTO("gautolevelmigrationdto"),
+        GAutoLevel("gautolevel"),
         GSampleLevelMigrationDTO("gsamplelevelmigrationdto"),
         GAqlSampleMigrationDTO("gaqlsamplemigrationdto"),
         GSamplePlanMigrationDTO("gsampleplanmigrationdto"),
@@ -41,7 +40,42 @@ public final class MigrationEnums {
         ApqType("apqtypelist"),
         GtType("gttypelist"),
         CaType("catypelist"),
-        IpType("iptypelist");
+        IpType("iptypelist"),
+        SrValidStatus("supplierstatuscodes"),
+        AmType("amtypelist"),
+        ChCustomerType("chcustomertype"),
+        ChEventLocation("cheventlocation"),
+        ChProcessReport("chprocessreport"),
+        ChProductGroup("chproductgroup"),
+        ChProductSubgroup("chproductsubgroup"),
+        GDispCodes("gdispcodes"),
+        GProgramCode("gprogramcode"),
+        GLocationCodes("glocationcodes"),
+        GStandardDisp("gstandarddisp"),
+        NcProcessReport("ncprocessreport"),
+        FmeProcessReport("fmeprocessreport"),
+        NcTaskCode("nctaskcode"),
+        GInspSkillClass("ginspskillclass"),
+        SkillLevelMigrationDTO("skilllevelmigrationdto"),
+        TmTrainingType("tmtrainingtype"),
+        TmTrainingMethod("tmtrainingmethod"),
+        TmRoomSetup("tmroomsetup"),
+        TmCourseTemplates("tmcoursetemplates"),
+        TmSurveyFreq("tmsurveyfreq"),
+        ChType("chtypelist"),
+        GManufacturer("gmanufacturer"),
+        GCountryCode("gcountrycode"),
+        NcType("nctypelist"),
+        AcParameters("acParameters"),
+        TmParameters("tmParameters"),
+        TcmParameters("tcmParameters"),
+        FmeType("fmetypelist"),
+        RiParameters("riParameters"),
+        SrCategory("srcategorylist"),
+        IpParameters("ipParameters"),
+        SnParameters("snparameters"),
+        SpcParameters("spcParameters");
+
         private final String fileName;
         BU_MIGRATION_OBJECTS (String fileName) {
             this.fileName = fileName;
@@ -57,5 +91,19 @@ public final class MigrationEnums {
         IN_PROGRESS,
         FAIL,
         UNVISITED
+    }
+
+    public enum BU_STRING {
+        DFLT_AC("???"),
+        ALT_AC("AcParamBu");
+
+        private final String buString;
+        BU_STRING (String buString) {
+            this.buString = buString;
+        }
+
+        public String getValue() {
+            return this.buString;
+        }
     }
 }

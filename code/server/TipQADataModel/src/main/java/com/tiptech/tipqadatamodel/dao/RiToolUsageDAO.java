@@ -1,4 +1,4 @@
-// LINT_TAG 88D33ECDDB6C88C17450CB8E5397E644383A919EB6A29FFDEA725F487AA1C781
+// LINT_TAG 452B05E60D6432296E60095097725F6BBE9BC2B9F6B853E278BBDF59BBBD812B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
@@ -119,7 +119,8 @@ public class RiToolUsageDAO extends BaseDAO {
             riResultToolUsageHist.setUsageSn(nextId.getNextId());
 
             Transaction tx = null;
-            try(Session session = sessionFactory.openSession()) {
+            Session session = sessionFactory.openSession();
+            try {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
                 session.delete(riResultToolUsage);
@@ -130,6 +131,10 @@ public class RiToolUsageDAO extends BaseDAO {
                     tx.rollback();
                 }
                 throw e;
+            } finally {
+                if (session != null) {
+                    session.close();
+                }
             }
         }
     }

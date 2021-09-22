@@ -1,11 +1,12 @@
-// LINT_TAG 5649597D11BD879867844EF9C6FFCE2372ACD9EFEF5B1DE238E7173C02B4E96D
+// LINT_TAG 8DE24358093440F7B4DA5E263174B3E4BE31D728B4DEFF6B1AC2EDF5A6D6A9D0
 package com.tiptech.tipqadatamodel.domain;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -13,10 +14,11 @@ public class RskPotAreaOfImpact extends DomainBase {
     private long rskPotAreaOfImpactPk;
     private String potAreaOfImpactName;
     private String businessUnit;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String revisedBy;
-    @JsonSerialize(using = JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateRevised;
 
     public RskPotAreaOfImpact() {

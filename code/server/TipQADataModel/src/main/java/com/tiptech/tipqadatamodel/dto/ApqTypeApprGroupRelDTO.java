@@ -1,10 +1,10 @@
-// LINT_TAG B774ECEED4CBE29C4D996105283D7A2A2752ADD6E49616007209CF7AD459CC2C
+// LINT_TAG FFDE8680405DA32B61B8C87DAE8379D8012F5A3DCC3B9F8493CFB107CEC75C8D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -18,8 +18,8 @@ public class ApqTypeApprGroupRelDTO {
     private String businessUnit;
     private String origBusinessUnit;
     private String locateCode;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
 

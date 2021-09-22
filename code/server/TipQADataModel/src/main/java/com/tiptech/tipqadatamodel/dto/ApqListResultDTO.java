@@ -1,4 +1,4 @@
-// LINT_TAG 8CA0B2DDF481860A56EDBF5D11247D8D95BC9FFBED006B005B2D3264DD5D3F08
+// LINT_TAG 24828A9EF04327AC30CFE03975CCD12BC265D9DFBFDC698F73CC103B1E8D0EF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -41,8 +43,8 @@ public class ApqListResultDTO extends ApqRecord {
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date scheduledStartDate;
     private long daysRequired;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateCompleted;
     private String completedBy;
     @JsonSerialize(using= JsonDateSerializer.class)
@@ -52,11 +54,14 @@ public class ApqListResultDTO extends ApqRecord {
     private String extendedBy;
     private long taskPlanRevision;
     private String taskPlanWhoModified;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date taskPlanDateModified;
     private String isTaskPlanTextRevised;
     private String taskPlanScheduleStatus;
+
+    // Item Master Fields
+    private String itemMasterBu;
 
     public ApqListResultDTO() {
     }
@@ -119,6 +124,7 @@ public class ApqListResultDTO extends ApqRecord {
         this.setRiskCompletedBy((String) item[index++]);
         this.setDateRiskCompleted((Date) item[index++]);
         this.setApqDocumentCompleted((String) item[index++]);
+        this.setItemMasterBu((String) item[index++]);
 
         if (showTaskPlanningDetail) {
             this.setTaskCode((String) item[index++]);
@@ -381,5 +387,13 @@ public class ApqListResultDTO extends ApqRecord {
 
     public void setTaskPlanScheduleStatus(String taskPlanScheduleStatus) {
         this.taskPlanScheduleStatus = taskPlanScheduleStatus;
+    }
+
+    public String getItemMasterBu() {
+        return itemMasterBu;
+    }
+
+    public void setItemMasterBu(String itemMasterBu) {
+        this.itemMasterBu = itemMasterBu;
     }
 }

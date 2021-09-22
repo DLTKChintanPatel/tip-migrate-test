@@ -1,4 +1,4 @@
-// LINT_TAG 676873CD799CB493990ABE80FDC25A7C34D656D7594D14F9BDBA1915EF68365F
+// LINT_TAG FDF055C44687341E8D08F561F2D5A0B252312BA3F98EDD8755EE87E464C2C9D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -396,8 +396,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
             }
         }
 
-        if (StringUtils.isNotEmpty(req.getWhoModified())) {
-            if (req.getWhoModified().contains("%") || req.getWhoModified().contains("_")) {
+        if (StringUtils.isNotEmpty(req.getOwner())) {
+            if (req.getOwner().contains("%") || req.getOwner().contains("_")) {
                 sql.append("AND FME_RECORD.OWNER LIKE :owner \n");
             } else {
                 sql.append("AND FME_RECORD.OWNER = :owner \n");
@@ -512,6 +512,14 @@ public class FailureModeEffectsDAO extends BaseDAO {
             }
         }
 
+        if (StringUtils.isNotEmpty(req.getFmePriority())) {
+            if (req.getFmePriority().contains("%") || req.getFmePriority().contains("_")) {
+                sql.append("AND FME_RECORD.FME_PRIORITY LIKE :fmePriority \n");
+            } else {
+                sql.append("AND FME_RECORD.FME_PRIORITY = :fmePriority \n");
+            }
+        }
+
         String groupBy = req.getGroupBy();
         switch (groupBy) {
             case "fmeType":
@@ -581,8 +589,8 @@ public class FailureModeEffectsDAO extends BaseDAO {
             query.setParameter("modelNumber", req.getModelNumber());
         }
 
-        if (StringUtils.isNotEmpty(req.getWhoModified())) {
-            query.setParameter("owner", req.getWhoModified());
+        if (StringUtils.isNotEmpty(req.getOwner())) {
+            query.setParameter("owner", req.getOwner());
         }
 
         if (StringUtils.isNotEmpty(req.getCustomer())) {
@@ -639,6 +647,10 @@ public class FailureModeEffectsDAO extends BaseDAO {
 
         if (StringUtils.isNotEmpty(req.getFmeDrawNum())) {
             query.setParameter("fmeDrawNum", req.getFmeDrawNum());
+        }
+
+        if (StringUtils.isNotEmpty(req.getFmePriority())) {
+            query.setParameter("fmePriority", req.getFmePriority());
         }
 
         List<Object[]> queryResponse = query.list();

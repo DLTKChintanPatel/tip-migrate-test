@@ -244,7 +244,7 @@ public class RiResultDAO extends BaseDAO {
 
     public void updateRiNumResult(Session session, RiNumResult riNumResult, String loginId) throws Exception {
         riNumResult.setWhoModified(loginId);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         riNumResult.setDateModified(now);
         session.update(riNumResult);
     }
@@ -341,7 +341,7 @@ public class RiResultDAO extends BaseDAO {
         if(riNumResult != null) {
             riNumResult.setRStatus("I");
             riNumResult.setWhoModified(loginId);
-            riNumResult.setDateModified(dateUtils.getCurrentDBDate());
+            riNumResult.setDateModified(dateUtils.getCurrentUTCDate());
             session.save(riNumResult);
             res = 1;
         }
@@ -361,7 +361,7 @@ public class RiResultDAO extends BaseDAO {
         rev++;
         audit.setRevision(rev);
         audit.setLoginId(login);
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         audit.setRevisionDate(now);
         session.save(audit);
         session.delete(riResult);
@@ -383,7 +383,7 @@ public class RiResultDAO extends BaseDAO {
             // specific Criteria
             sql.append("  AND CRIT_SN = :critSn ");
         }
-        Date now = dateUtils.getCurrentDBDate();
+        Date now = dateUtils.getCurrentUTCDate();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("login", loginId);
         query.setParameter("now", now);

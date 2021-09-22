@@ -1,12 +1,13 @@
-// LINT_TAG 9885F3C16971DC062F93695AB0372C4B959EFDFA859301CEEC975D6175BDF6E0
+// LINT_TAG 4BF72D8BB74BD7912E34C6DB00FD4EDF86C67A0ABFF7A741E238A65210E0D99D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -22,8 +23,8 @@ public class ChAppr  extends DomainBase {
      private String businessUnit;
      private Long asmntOrder;
      private String approvedby;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date datetimeAppr;
      private String approvalStatus;
      private String linkedApprGroup;

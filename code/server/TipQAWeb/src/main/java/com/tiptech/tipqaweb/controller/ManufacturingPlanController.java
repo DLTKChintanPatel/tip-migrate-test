@@ -1,4 +1,4 @@
-// LINT_TAG 4CCC33BF1EFB0210245E4D541C4A9830145716A5A2F7533DF209D1AF977967E1
+// LINT_TAG 8DE95F917BD56BF730FFF6CB77614BD3EBF8A012568D952540002042723E313B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
@@ -389,9 +390,11 @@ public class ManufacturingPlanController {
                 response = manufacturingPlanService.getManufacturingPlanQueryList(request);
             }
         } catch(Exception e) {
-            response = new ManufacturingPlanQueryListResponseDTO();
-            response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
+            response = new ManufacturingPlanQueryListResponseDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

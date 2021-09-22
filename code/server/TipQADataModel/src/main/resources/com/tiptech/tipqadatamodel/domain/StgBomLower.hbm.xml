@@ -107,7 +107,7 @@
       <column name="ITEM_TYPE" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="softwareType" type="string">
-      <column name="SOFTWARE_TYPE" length="1" not-null="true" default="'F'"/>
+      <column name="SOFTWARE_TYPE" length="1" not-null="true" default="'N'"/>
     </property>
     <property name="phantomNextAssembly" type="string">
       <column name="PHANTOM_NEXT_ASSEMBLY" length="50"/>

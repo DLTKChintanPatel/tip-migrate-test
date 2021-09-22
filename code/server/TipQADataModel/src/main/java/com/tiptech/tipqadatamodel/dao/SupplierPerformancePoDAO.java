@@ -1,4 +1,4 @@
-// LINT_TAG DC3B5001F098A27AF9E8C891BACF0298A58E38720DCE5A318F4160E8BF3DB342
+// LINT_TAG 93C7671B6B7774E6E3AC5E5EFFE020DB15EEDBF5AD1E08A3230875015621110B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -465,9 +465,7 @@ public class SupplierPerformancePoDAO {
                     "         AND RI_RECORD.business_unit = SR_RECEIVER.business_unit\n" +
                     "         AND RI_RECORD.SUPPLIER = :SUPPLIER \n");
         //Todo: Idetify if site code is needed in query or not, remove filter if not needed
-        if(!bySiteCode){
-            sql.append("         AND (RI_RECORD.SITE_CODE = '' or RI_RECORD.SITE_CODE IS NULL) \n");
-        }else{
+        if(bySiteCode){
             sql.append("         AND RI_RECORD.SITE_CODE = :SITE_CODE \n");
         }
         sql.append("         AND (RI_RECORD.BUSINESS_UNIT IN (:BUSINESS_UNITS))\n" +
