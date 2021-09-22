@@ -6307,6 +6307,7 @@ public class InterfaceToTipQaDataService {
         boolean isCombined = false;
         boolean prefixReceiver = false;
         boolean previouslyCombined = false;
+        boolean isFromOracle = false;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
@@ -6315,6 +6316,7 @@ public class InterfaceToTipQaDataService {
                 stgReceiver.getPartNumber());
         Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
         if ("ORACLE".equals(agentInfo.getMrpType())) {
+            isFromOracle = true;
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             isCombined = !isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
             if (agentOptions.prefixReceiver != null && agentOptions.prefixReceiver) {
@@ -6340,7 +6342,7 @@ public class InterfaceToTipQaDataService {
         }
 
             previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
-                    stgReceiver.getHostOrderNumber());
+                    stgReceiver.getHostOrderNumber(), isFromOracle);
 
         if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()) && !previouslyCombined )) {
 

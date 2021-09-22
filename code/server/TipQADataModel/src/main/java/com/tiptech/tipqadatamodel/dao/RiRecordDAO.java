@@ -897,7 +897,7 @@ public class RiRecordDAO extends BaseDAO{
                 + nameSpacewithDot + "DATE_SOURCE_INSP_DUE";
     }
 
-    public Boolean receiverPreviouslyCombined(String receiverNum, String businessUnit, String hostOrderNumber) {
+    public Boolean receiverPreviouslyCombined(String receiverNum, String businessUnit, String hostOrderNumber, boolean isFromOracle) {
         Boolean response;
         if (StringHelper.isNullorEmpty(hostOrderNumber)) {
             response = false;
@@ -910,14 +910,21 @@ public class RiRecordDAO extends BaseDAO{
                     + "WHERE SR.BUSINESS_UNIT = RI.BUSINESS_UNIT \n"
                     + " AND SR.RECEIVER_NUM = RI.RECEIVER_NUM \n"
                     + " AND SR.BUSINESS_UNIT = :BUSINESS_UNIT \n"
-                    + " AND SR.HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER \n"
-                    + " AND (RI.RECEIVER_NUM <> :RECEIVER_NUM OR RI.RECEIVER_NUM = :RECEIVER_NUM )");
+                    + " AND SR.HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER \n" );
+
+            if(!isFromOracle) {
+                sql.append(" AND RI.RECEIVER_NUM = :RECEIVER_NUM ");
+            }
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("HOST_ORDER_NUMBER", hostOrderNumber);
+
+            if(!isFromOracle) {
             query.setParameter("RECEIVER_NUM", receiverNum);
+            }
+
             List<Object[]> resultList = query.list();
             response = !resultList.isEmpty();
         }
