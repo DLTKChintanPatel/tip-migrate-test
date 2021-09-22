@@ -1,4 +1,4 @@
-// LINT_TAG A934DA81703A2F87061ECE30BCC490C384216B67B7DB07D319ABEAE70F44C5D7
+// LINT_TAG B9AFEC0C9C534B9FED3264C79A0DC3AF2F996C44932092B0170474C673E50789
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5517,6 +5517,14 @@ class DataService {
 
     saveUpdateEvent (params) {
         return this.doPut('cm/updateSaveEvent', params);
+    }
+
+    getEventPartNumberRelList (params) {
+        return this.doPut('cm/getEventPartNumberRelList', params);
+    }
+
+    saveUpdateEventPartNumberRel (params) {
+        return this.doPut('cm/saveUpdateEventPartNumberRel', params);
     }
 
     getCauseCodeList(params) {
