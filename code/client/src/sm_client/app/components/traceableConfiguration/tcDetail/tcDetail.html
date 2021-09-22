@@ -249,7 +249,7 @@
                             <button class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickDeleteLower()">
                                 <span class="glyphicon glyphicon-minus"></span>
                             </button>
-                            <button class="btn btn-default btn-md" ng-click="vm.saveGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
+                            <button class="btn btn-default btn-md" ng-click="vm.saveGridChanges(true)" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
                                 <span class="glyphicon glyphicon-ok"></span>
                             </button>
                             <button class="btn btn-default btn-md" ng-click="vm.cancelGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">

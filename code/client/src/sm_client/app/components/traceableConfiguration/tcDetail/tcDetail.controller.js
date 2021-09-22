@@ -1,4 +1,4 @@
-// LINT_TAG 491C4AF900DFFE3048E13AF0E00FC831EAC0E551956F963A7186644A522B9D84
+// LINT_TAG BEC78735521FCE0CDA1263165D272F6827A12F5E26582B5C3EF895B2E42D9A6A
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2091,13 +2091,13 @@ class TcDetailController extends TraceableConfigurationController {
                                     this.uidUpperEnabled = data.data.snUpperLevel.ulSerialNumber ? true : false;
                                     //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
                                     this.isTcDetailFromChange = false;
-                                    this.updateRows().then(() => {
-                                        this.haveChangesBeenMade = false;
-                                        this.saveCustomElementsData().then(() => {
-                                            this.initializeUILayout();
+                                    this.saveCustomElementsData().then(() => {
+                                        this.updateRows().then(() => {
+                                            this.haveChangesBeenMade = false;
+                                            resolve([]);
                                         });
-                                        resolve([]);
                                     });
+
                                     angular.element('#tcModifyKeyDataModal').modal('hide');
                                 }
                             });
@@ -2813,7 +2813,9 @@ class TcDetailController extends TraceableConfigurationController {
                 this.tcOldLowerLevelList = this.tcLowerLevelList.slice(0);
                 this.tcModifiedLowerLevelList = [];
                 for (let row of this.tcLowerLevelList) {
-                    this.tcModifiedLowerLevelList.push(this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted));
+                    let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
+                    lowerLevelRow.customElementDataMap = this.getUpdatedCustomElementData(row);
+                    this.tcModifiedLowerLevelList.push(lowerLevelRow);
                 }
                 let lowerLevelList = angular.copy(this.tcModifiedLowerLevelList);
                 for (let row of lowerLevelList) {
@@ -2837,10 +2839,10 @@ class TcDetailController extends TraceableConfigurationController {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.success === 'T') {
-                            this.snUpperLevel.ulRev = data.ulRev;
+                            this.snUpperLevel = data.snUpperLevel;
                             this.haveChangesBeenMade = false;
                             // this.hasAddData = false;
-                            this.getTcLowerLevelList().then(() => {
+                            this.loadCustomElementsData().then(() => {
                                 if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
                                     this.unlockRecord(this.snUpperLevel.ulsn);
                                 }
@@ -2952,6 +2954,9 @@ class TcDetailController extends TraceableConfigurationController {
         var self = this;
         if ( this.massDataEntry || this.configurationComplete != true ) {
             if (!this.massDataEntry) {
+                if (this.validateCustomElementRequiredFields()) {
+                    return;
+                }
                 this.completeValidations(self, self.snUpperLevel, false, true).then( e => {
                     console.log( self.snUpperLevel );
                     let params = {
@@ -3315,7 +3320,10 @@ class TcDetailController extends TraceableConfigurationController {
         });
     }
 
-    saveGridChanges() {
+    saveGridChanges(onlyLowerLevel) {
+        if (onlyLowerLevel && this.domain.snSetup.validateConfigAfterChange == 'T' && this.validateCustomElementRequiredFields(onlyLowerLevel)) {
+            return;
+        }
         return saveAttachmentBars([ this.lowerLevelAttachSettings ]).then(() => {
             return getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
                 this.isApplyClicked = true;
@@ -5150,17 +5158,25 @@ class TcDetailController extends TraceableConfigurationController {
 
     loadCustomElementsData() {
         let upperLevelElementIdList = [];
+        let lowerLevelElementIdList = [];
         if (this.lookUpUIElementById) {
             for (let key in this.lookUpUIElementById) {
-                let upperLevelElement = this.upperLevelView.find(item => item.elementId && item.elementId == key);
-                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement && upperLevelElement) {
-                    upperLevelElementIdList.push(this.lookUpUIElementById[key].elementId);
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    let upperLevelElement = this.upperLevelView.find(item => item.elementId && item.elementId == key);
+                    let lowerLevelElement = this.lowerLevelView.find(item => item.elementId && item.elementId == key);
+                    if (upperLevelElement) {
+                        upperLevelElementIdList.push(this.lookUpUIElementById[key].elementId);
+                    }
+                    if (lowerLevelElement) {
+                        lowerLevelElementIdList.push(this.lookUpUIElementById[key].elementId);
+                    }
                 }
             }
         }
         if (this.snUpperLevel) {
             let params = {
                 "upperLevelElementIdList": upperLevelElementIdList,
+                "lowerLevelElementIdList": lowerLevelElementIdList,
                 "ulsn":                    this.snUpperLevel.ulsn,
                 "ulRev":                   this.snUpperLevel.ulRev,
                 "screenName":              this.name,
@@ -5174,8 +5190,21 @@ class TcDetailController extends TraceableConfigurationController {
                     if (data.customElementsData) {
                         this.assignCustomDataToElement(data.customElementsData);
                     }
+                    this.tcLowerLevelList = data.lowerLevelList;
+                    this.tcLowerLevelList.forEach(row => {
+                        row.id = this.nextId++;
+                    });
+                    this.addCustomElementDataToLowerLevelRecords();
+                    this.addCustomElementColumnsToLowerLevelGrid();
+                    this.mapSource = new DevExpress.data.DataSource({
+                        "store":    this.tcLowerLevelList,
+                        "paginate": false,
+                        "key":      "id"
+                    });
                 }
             });
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -5435,7 +5464,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     updateSnParams(scope) {
         let self = scope;
-        this.removeInvalidElementFromLowerLevelView();
+        self.removeInvalidElementFromLowerLevelView();
         if (self.isWebAdminAndFromUiConfig()) {
             self.updateCustomElementsValidations();
             self.snParamsDomain.dataChanged = true;
@@ -5531,7 +5560,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     /** Save custom element data in DB **/
     saveCustomElementsData() {
-        let dataToSave = this.createCustomElementDataDto();
+        let dataToSave = this.createCustomElementDataDtoForUpperLevel();
         if (this.snUpperLevel) {
             let params = {
                 "customElementsData": dataToSave,
@@ -5553,7 +5582,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     /** Create custom element data dto for save request that exists in Upper Level only **/
-    createCustomElementDataDto() {
+    createCustomElementDataDtoForUpperLevel() {
         let customElementDataDTO = [];
         if (this.customElementData) {
             for (let key in this.customElementData) {
@@ -5572,16 +5601,18 @@ class TcDetailController extends TraceableConfigurationController {
                     let data = {};
                     data.elementId = key;
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch ( this.lookUpUIElementById[key].elementType ) {
+                    switch (this.lookUpUIElementById[key].elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
                             data.textValue = this.customElementData[key];
+                            this.setRequiredCustomElementFieldLabelForWarning(data.textValue, key);
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
+                            this.setRequiredCustomElementFieldLabelForWarning(data.memoText, key);
                             if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             } else {
@@ -5592,11 +5623,13 @@ class TcDetailController extends TraceableConfigurationController {
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.customElementData[key] );
+                            data.numberValue = Number(this.customElementData[key]);
+                            this.setRequiredCustomElementFieldLabelForWarning(data.numberValue, key);
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
+                            this.setRequiredCustomElementFieldLabelForWarning(data.dateValue, key);
                             break;
                         default:
                             break;
@@ -5606,6 +5639,185 @@ class TcDetailController extends TraceableConfigurationController {
             }
         }
         return customElementDataDTO;
+    }
+
+    addCustomElementColumnsToLowerLevelGrid() {
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        let columns = this.tcDetailService.getLowerLevelGridColumns(this.vari[0], true, this.domain);
+
+        if (this.lowerLevelView) {
+            let customElementIds = this.getLowerLevelCustomeElementIds();
+            customElementIds.forEach(key => {
+                let columnObj = null;
+                switch (this.lookUpUIElementById[key].elementType) {
+                    case 'input':
+                        columnObj = {
+                            "alignment":    'center',
+                            "dataField":    this.lookUpUIElementById[key].elementId.toString(),
+                            "caption":      this.lookUpUIElementById[key].label,
+                            "allowEditing": true,
+                            "visible":      true
+                        };
+                        break;
+                    case 'number':
+                        columnObj = {
+                            "alignment":    'center',
+                            "dataType":     'number',
+                            "dataField":    this.lookUpUIElementById[key].elementId.toString(),
+                            "caption":      this.lookUpUIElementById[key].label,
+                            "allowEditing": true,
+                            "visible":      true
+                        };
+                        break;
+                    case 'date':
+                        columnObj = {
+                            "alignment":    'center',
+                            "dataType":     'date',
+                            "dataField":    this.lookUpUIElementById[key].elementId.toString(),
+                            "caption":      this.lookUpUIElementById[key].label,
+                            "allowEditing": true,
+                            "visible":      true
+                        };
+                        break;
+                    case 'dropdown':
+                        columnObj = {
+                            "alignment":    'center',
+                            "dataField":    this.lookUpUIElementById[key].elementId.toString(),
+                            "caption":      this.lookUpUIElementById[key].label,
+                            "allowEditing": true,
+                            "visible":      true,
+                            "lookup":       {
+                                "dataSource": this.lookUpUIElementById[key].dropdownselection
+                            }
+                        };
+                        break;
+                    case 'checkbox':
+                        columnObj = {
+                            "alignment":          'center',
+                            "dataType":           'boolean',
+                            "dataField":          this.lookUpUIElementById[key].elementId.toString(),
+                            "caption":            this.lookUpUIElementById[key].label,
+                            "allowEditing":       true,
+                            "visible":            true,
+                            "calculateCellValue": function (data) {
+                                let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;
+                                return cellvalue;
+                            },
+                            "setCellValue": function (rowData, value) {
+                                var newValue = (value == true ? 'T' : 'F');
+                                this.defaultSetCellValue(rowData, newValue);
+                            }
+                        };
+                    default:
+                        break;
+                }
+                if (columnObj) {
+                    if (this.lookUpUIElementById[key].isRequired && this.domain.snSetup.validateConfigAfterChange == 'T') {
+                        columnObj = {
+                            ...columnObj,
+                            "validationRules": [ { "type": "required" } ]
+                        };
+                    }
+                    columns.push(columnObj);
+                }
+            });
+        }
+
+        let state = dataGrid.state();
+        dataGrid.option("columns", columns);
+        dataGrid.state(state);
+        dataGrid.refresh();
+    }
+
+    getLowerLevelCustomeElementIds() {
+        return this.lowerLevelView.map(item => {
+            if (item.isCustomElement) {
+                return item.elementId;
+            }
+        });
+    }
+
+    addCustomElementDataToLowerLevelRecords() {
+        let elementIds = this.getLowerLevelCustomeElementIds();
+        for (let i = 0; i < this.tcLowerLevelList.length; i++) {
+            elementIds.forEach(key => {
+                switch (this.lookUpUIElementById[key].elementType) {
+                    case 'input':
+                    case 'checkbox':
+                    case 'dropdown':
+                        this.tcLowerLevelList[i][key] = this.tcLowerLevelList[i].customElementDataMap[key].textValue;
+                        break;
+                    case 'number':
+                        this.tcLowerLevelList[i][key] = this.tcLowerLevelList[i].customElementDataMap[key].numberValue;
+                        break;
+                    case 'date':
+                        this.tcLowerLevelList[i][key] = this.tcLowerLevelList[i].customElementDataMap[key].dateValue;
+                        break;
+                    default:
+                        break;
+                }
+            });
+        }
+    }
+
+    getUpdatedCustomElementData(lowerLevel) {
+        if (!lowerLevel.customElementDataMap) {
+            lowerLevel.customElementDataMap = {};
+        }
+        let elementIds = this.getLowerLevelCustomeElementIds();
+        elementIds.forEach(key => {
+            if (!lowerLevel.customElementDataMap[key]) {
+                lowerLevel.customElementDataMap[key] = {};
+            }
+            switch (this.lookUpUIElementById[key].elementType) {
+                case 'input':
+                case 'checkbox':
+                case 'dropdown':
+                    lowerLevel.customElementDataMap[key].textValue = lowerLevel[key];
+                    break;
+                case 'number':
+                    lowerLevel.customElementDataMap[key].numberValue = lowerLevel[key];
+                    break;
+                case 'date':
+                    lowerLevel.customElementDataMap[key].dateValue = this.frmtDateDetailedToDate(lowerLevel[key], true);
+                    break;
+                default:
+                    break;
+            }
+            lowerLevel.customElementDataMap[key].screenName = this.name;
+            lowerLevel.customElementDataMap[key].elementId = this.lookUpUIElementById[key].elementId;
+            lowerLevel.customElementDataMap[key].guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
+        });
+        return lowerLevel.customElementDataMap;
+    }
+
+    setRequiredCustomElementFieldLabelForWarning(value, key) {
+        if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isRequired && this.isNullOrEmptyZeroAsNotNull(value)) {
+            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD").replace("%1%", this.lookUpUIElementById[key].label);
+            if (!this.requiredCustomElementWarningMessage.includes(str)) {
+                this.requiredCustomElementWarningMessage += str + '\n';
+            }
+        }
+    }
+
+    validateCustomElementRequiredFields(onlyLowerLevel) {
+        this.requiredCustomElementWarningMessage = "";
+        if (!onlyLowerLevel) {
+            // Check Upper Level
+            this.createCustomElementDataDtoForUpperLevel();
+        }
+        // Check Lower Level
+        for (let id in this.tcLowerLevelList) {
+            for (let key in this.tcLowerLevelList[id]) {
+                this.setRequiredCustomElementFieldLabelForWarning(this.tcLowerLevelList[id][key], key);
+            }
+        }
+        if (this.isNullOrEmptyString(this.requiredCustomElementWarningMessage)) {
+            return false;
+        } else {
+            this.showWarningMessage(this.requiredCustomElementWarningMessage);
+            return true;
+        }
     }
 }
 
