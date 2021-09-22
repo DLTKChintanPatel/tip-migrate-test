@@ -1,4 +1,4 @@
-// LINT_TAG FFE9CDE8CCF88B1DF2E81F64B170D479E9E444BE68627BE0C277E3C7396F175C
+// LINT_TAG F39F1319E6115D8DE75A1483AFCAF8A618B89ECDB6012D350B34C5115B348B44
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -365,6 +365,7 @@ class OperationCodeController extends ComponentController {
 
     disableAddToPlan() {
         return angular.equals(this.domain.currentSelectedOperationRecord, {})
+        || this.domain.currentSelectedOperationRecord == null
         || this.objectIsEmpty(this.mdManufacturingPlanDomain)
         || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         ||  this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
@@ -377,6 +378,8 @@ class OperationCodeController extends ComponentController {
 
     disabledCopyOperation() {
         return this.domain.accessType != 'E'
+        || angular.equals(this.domain.currentSelectedOperationRecord, {})
+        || this.domain.currentSelectedOperationRecord == null
         || !this.domain.currentSelectedOperationRecord.operationCode
         || this.domain.currentSelectedOperationRecord.rstatus == 'I'
         || (this.objectIsEmpty(this.mdManufacturingPlanDomain) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
