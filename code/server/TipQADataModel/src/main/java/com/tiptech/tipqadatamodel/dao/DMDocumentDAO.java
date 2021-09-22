@@ -1,4 +1,4 @@
-// LINT_TAG B57066A83E90A4B741E15F46113745657B47CF21B2EF9B3B687A7635A609F318
+// LINT_TAG 2FC8305FC49C69A3C0895C88C58F677FA1FD64D89DCB397CF9DDB37BF7F94E5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1127,7 +1127,8 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "WHERE     DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND DM_STATUS = 'REL' \n" );
-        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV ) \n" );
+        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV" +
+                " AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT ) \n" );
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "BUSINESS_UNIT", businessUnit );

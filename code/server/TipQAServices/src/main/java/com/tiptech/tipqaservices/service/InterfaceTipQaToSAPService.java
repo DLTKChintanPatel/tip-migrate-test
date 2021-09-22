@@ -1,4 +1,4 @@
-// LINT_TAG F810A9578169E9A35F79549FD9737C8389AB6ED6BF5CDB1183A34F4FC67436AB
+// LINT_TAG 29BCE08983BF41C0CFDFAF69AE738462F843D7337EBCF97302BE09C7741CD363
 package com.tiptech.tipqaservices.service;
 
 
@@ -50,6 +50,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     private GHostTransDispDAO gHostTransDispDAO;
 
     @Autowired
+    private InterfaceAgentNotificationService interfaceAgentNotificationService;
+
+    @Autowired
     DateUtils dateUtils;
 
     private  ObjectMapper objectMapper = new ObjectMapper();
@@ -60,7 +63,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("HOST_ORDER_NUMBER", convertToString(gHostTrans.getHostOrderNumber()));
         Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-        gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(dateCompletedInInterfaceTimeZone));
+        gHostTransJSONObject.put("DATE_COMPLETED", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
         gHostTransJSONObject.put("INSP_ID", convertToString(gHostTrans.getInspId()));
         gHostTransJSONObject.put("INSP_BY", convertToString(gHostTrans.getInspBy()));
@@ -106,19 +109,23 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentReceiverOut(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentReceiverOut(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String uniqueIdentifier = "";
         try {
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent");
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
-            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT, sapOptions.sapAgentServiceNames);
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT, sapOptions.sapAgentServiceNames, agentInfo);
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("RI"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
+                uniqueIdentifier = "Host Transaction - Trans Id: " + gHostTrans.getTransId() + ", QA Order Number: " + gHostTrans.getQaOrderNumber();
                 JsonNode gHostTransJSONObject = prepareGHostTransJSONForReceiverOut(gHostTrans, interfaceTimeZoneId);
                 String errorMsg = "";
                 List<GHostTransDisp> gHostTransDispList = gHostTransDispDAO.getGHostTransDispByGHostTrans(gHostTrans);
@@ -141,6 +148,9 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
                 }
 
                 gHostTrans.setTranstat(isNullorEmpty(errorMsg) ?  "C" : "E" );
+                if (!isNullorEmpty(errorMsg)) {
+                    interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                }
                 gHostTrans.setErrorMsg(errorMsg);
                 gHostTransDAO.saveOrUpdate(gHostTrans);
 
@@ -221,7 +231,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb()));
         Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate() : gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-        gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(dateCompletedInInterfaceTimeZone));
+        gHostTransJSONObject.put("DATE_COMPLETED", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
         gHostTransJSONObject.put("PERSONNEL_ID", convertToString(gHostTrans.getPersonnelId()));
         gHostTransJSONObject.put("WAREHOUSE", convertToString(gHostTrans.getHostOrganization()));
         gHostTransJSONObject.put("STEP_ORDER", convertToString(gHostTrans.getStepOrder()));
@@ -230,14 +240,16 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     }
 
     @Override
-    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+    public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
         try {
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started OperationOut Agent");
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.OPERATION, sapOptions.sapAgentServiceNames);
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.OPERATION, sapOptions.sapAgentServiceNames, agentInfo);
             String interfaceTimeZoneInfo = getInterfaceTimeZoneId(agentInfo);
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("SFE", "IP", "SN"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
@@ -268,7 +280,7 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
         gHostTransJSONObject.put("QTY_MRB", convertToString(gHostTrans.getQtyMrb() == null ? BigDecimal.ZERO : gHostTrans.getQtyMrb()));
         Date dateCompleted = gHostTrans.getDateCompleted() == null ? dateUtils.getCurrentUTCDate(): gHostTrans.getDateCompleted();
         Date dateCompletedInInterfaceTimeZone = dateUtils.convertTimeZone(dateCompleted, EnumTypes.TIMEZONE_ID.UTC.getValue(), interfaceTimeZoneId);
-        gHostTransJSONObject.put("DATE_COMPLETED", dateFormatter.format(dateCompletedInInterfaceTimeZone));
+        gHostTransJSONObject.put("DATE_COMPLETED", timeStampFormatter.format(dateCompletedInInterfaceTimeZone));
         gHostTransJSONObject.put("LOCATION", convertToString(gHostTrans.getLocation()));
         gHostTransJSONObject.put("INSP_ID", convertToString(gHostTrans.getInspId()));
         gHostTransJSONObject.put("INSP_BY", convertToString(gHostTrans.getInspBy()));
@@ -301,26 +313,33 @@ public class InterfaceTipQaToSAPService extends InterfaceSAPService {
     }
 
     @Override
-    Boolean processAgentMaterialTransactions(AgentInfoDTO agentInfo, long logId) throws Exception {
+    Boolean processAgentMaterialTransactions(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
-        InterfaceAgentLogDTO logDTO = new InterfaceAgentLogDTO(agentInfo, logId);
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        String uniqueIdentifier = "";
+
         try {
             agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Material Transaction Agent");
 
             InterfaceRestService restService = getSAPRestService(agentInfo);
             SAPOptions sapOptions = agentInfo.getInterfaceOptions().sapOptions;
-            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.MATERIAL_TRANSACTIONS, sapOptions.sapAgentServiceNames);
+            String url = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.MATERIAL_TRANSACTIONS, sapOptions.sapAgentServiceNames, agentInfo);
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
 
             List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransRecords(Arrays.asList("TCM"), "R", agentInfo.getBusinessUnit());
             for(GHostTrans gHostTrans : gHostTransList) {
+                uniqueIdentifier = "G Host Trans Pk :"+ gHostTrans.getGHostTransPk() + " Transaction Type Id :"+ gHostTrans.getHostOrderNumber() +
+                        "  for Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
+                        + gHostTrans.getQtyAccepted();
+
                 JsonNode gHostTransJSONObject = prepareGHostTransJSONForMaterialTransaction(gHostTrans, interfaceTimeZoneId);
                 GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp(gHostTrans.getGHostTransPk(), agentInfo);
                 if(gHostTransDisp == null){
-                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "TCM Material Allocation Record Failed: No G Host Trans Disp record is associated with G HOST TRANS record. G Host Trans Pk :"+ gHostTrans.getGHostTransPk() +
-                                    " Transaction Type Id :"+ gHostTrans.getHostOrderNumber() + "  for Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
-                                    + gHostTrans.getQtyAccepted());
+                    String errorMsg = "TCM Material Allocation Record Failed: No G Host Trans Disp record is associated with G HOST TRANS record.";
+                    agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMsg + uniqueIdentifier);
+                    interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     continue;
                 }
 

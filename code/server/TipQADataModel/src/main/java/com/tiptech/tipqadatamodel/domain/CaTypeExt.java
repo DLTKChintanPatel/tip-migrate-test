@@ -1,4 +1,4 @@
-// LINT_TAG 9AB3BEC70341E4D432E3F254E99E6AF5CA54E32778C22B7477D1E6945FE20FF7
+// LINT_TAG 83EC5F0D7503C12A6030973BCF7F3F3BCF81F6906B2AAB3B77BCC12AB8BDBB25
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -29,6 +29,7 @@ public class CaTypeExt {
     private String reqApprRejectComment;
     private String reqApprRejectReason;
     private String editOwnerWoReverse;
+    private String forceActionDueDate;
     @JsonIgnore
     private CaType caType;
     private String discrepancyDesc;
@@ -250,5 +251,13 @@ public class CaTypeExt {
 
     public void setFollowUpDescTable(String followUpDescTable) {
         this.followUpDescTable = followUpDescTable;
+    }
+
+    public String getForceActionDueDate() {
+        return forceActionDueDate;
+    }
+
+    public void setForceActionDueDate(String forceActionDueDate) {
+        this.forceActionDueDate = forceActionDueDate;
     }
 }

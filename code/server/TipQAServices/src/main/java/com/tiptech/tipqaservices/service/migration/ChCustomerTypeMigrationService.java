@@ -1,4 +1,4 @@
-// LINT_TAG 659AB86D33FE7F397BACD070A8A60010B3F3F26623B3D87D1B95337FDF5FDACC
+// LINT_TAG 148688B208EA7A1B8D25E855DF5734F2C2244D1CE4FFEBCB99240C27029A8214
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -39,7 +39,7 @@ public class ChCustomerTypeMigrationService extends BaseMigrationService {
     UserInfo userInfo;
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> customerTypes, List<String> businessUnitList) {
-        Set<String> newCustomerTypes = customerTypes.stream().filter(type -> !exportTracker.getChCustomerTypeSet().contains(type) ).collect(Collectors.toSet());
+        Set<String> newCustomerTypes = customerTypes.stream().filter(type -> !exportTracker.getChCustomerTypeSet().contains(type)).collect(Collectors.toSet());
         if (!newCustomerTypes.isEmpty()) {
             try {
                 List<ChCustomerType> customerTypeList = complaintHandlingDAO.getChTypeRelData(
@@ -54,10 +54,10 @@ public class ChCustomerTypeMigrationService extends BaseMigrationService {
                     newCustomerTypes.remove(customerType.getCustomerType());
                 }
                 for (String type : newCustomerTypes) {
-                    exportTracker.logExportFailure(recordType, type, null);
+                    exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newCustomerTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newCustomerTypes, ex);
                 throw ex;
             }
         }
@@ -66,35 +66,40 @@ public class ChCustomerTypeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getChCustomerTypeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, ChCustomerType> existingChCustomerType = getExistingCustomerTypeMap(resultantMigrationDTO.getChCustomerTypeList(), businessUnitList);
-            for (ChCustomerType customerType : resultantMigrationDTO.getChCustomerTypeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChCustomerType.get(customerType.getCustomerType()) != null, importTracker);
-                RecordAndStatus<ChCustomerType> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChCustomerTypeMap(), customerType.getCustomerType(), customerType);
-                if (!isNull(operationType)) {
-                    try {
-                        customerType.setDateRevised(currentDate);
-                        customerType.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            ChCustomerType previousRecord = existingChCustomerType.get(customerType.getCustomerType());
-                            customerType.setChCustomerTypePk(previousRecord.getChCustomerTypePk());
-                            customerType.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            customerType.setChCustomerTypePk(0);
-                            customerType.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, ChCustomerType> existingChCustomerType = getExistingCustomerTypeMap(resultantMigrationDTO.getChCustomerTypeList(), businessUnitList);
+
+                for (ChCustomerType customerType : resultantMigrationDTO.getChCustomerTypeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingChCustomerType.get(customerType.getCustomerType()) != null, importTracker);
+                    RecordAndStatus<ChCustomerType> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getChCustomerTypeMap(), customerType.getCustomerType(), customerType);
+                    if (!isNull(operationType)) {
+                        try {
+                            customerType.setDateRevised(currentDate);
+                            customerType.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                ChCustomerType previousRecord = existingChCustomerType.get(customerType.getCustomerType());
+                                customerType.setChCustomerTypePk(previousRecord.getChCustomerTypePk());
+                                customerType.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                customerType.setChCustomerTypePk(0);
+                                customerType.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            complaintHandlingDAO.saveOrUpdate(customerType);
+                            importTracker.logSaveSuccessful(recordType, customerType.getCustomerType(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, customerType.getCustomerType(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        complaintHandlingDAO.saveOrUpdate(customerType);
-                        importTracker.logSaveSuccessful(recordType, customerType.getCustomerType(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, customerType.getCustomerType());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, customerType.getCustomerType(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, customerType.getCustomerType());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

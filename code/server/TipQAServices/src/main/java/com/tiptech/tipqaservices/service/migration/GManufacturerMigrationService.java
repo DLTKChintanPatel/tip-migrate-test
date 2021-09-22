@@ -1,4 +1,4 @@
-// LINT_TAG E7B6FB635CBED9FBFF9FB1FD41FA02B97779BE2726A0889916EFB80DD4C23398
+// LINT_TAG 595261B9DA75A7DBD2C3B2B946356477D48FB2E50C51840A0421BB77F910D2A
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
@@ -67,10 +67,10 @@ public class GManufacturerMigrationService extends BaseMigrationService {
                 }
                 gCountryCodeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, moduleType, countryCodeSet);
                 for (String manufacturer : newManufacturers) {
-                    exportTracker.logExportFailure(recordType, manufacturer + ", " + moduleType, null);
+                    exportTracker.logNotFound(recordType, manufacturer + ", " + moduleType);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType + "(" + moduleType + ")", String.join(", ", newManufacturers), ex);
+                exportTracker.logExportFailureInBatch(recordType + "(" + moduleType + ")", newManufacturers, ex);
                 throw ex;
             }
         }
@@ -79,26 +79,30 @@ public class GManufacturerMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getgManufacturerList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, GManufacturer> existingManufacturer = getExistingManufacturerMap(resultantMigrationDTO.getgManufacturerList(), businessUnitList);
-            gCountryCodeMigrationService.importBatch(importTracker, resultantMigrationDTO);
+            try {
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, GManufacturer> existingManufacturer = getExistingManufacturerMap(resultantMigrationDTO.getgManufacturerList(), businessUnitList);
+                gCountryCodeMigrationService.importBatch(importTracker, resultantMigrationDTO);
 
-            for (GManufacturerMigrationDTO manufacturer : resultantMigrationDTO.getgManufacturerList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingManufacturer.get(getKey(manufacturer)) != null, importTracker);
-                RecordAndStatus<GManufacturerMigrationDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getManufacturerMap(), getKey(manufacturer), manufacturer);
-                if (!isNull(operationType)) {
-                    try {
-                        importManufacturerRecord(manufacturer, operationType, importTracker, existingManufacturer);
-                        importTracker.logSaveSuccessful(recordType, getKey(manufacturer), operationType);
+                for (GManufacturerMigrationDTO manufacturer : resultantMigrationDTO.getgManufacturerList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingManufacturer.get(getKey(manufacturer)) != null, importTracker);
+                    RecordAndStatus<GManufacturerMigrationDTO> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getManufacturerMap(), getKey(manufacturer), manufacturer);
+                    if (!isNull(operationType)) {
+                        try {
+                            importManufacturerRecord(manufacturer, operationType, importTracker, existingManufacturer);
+                            importTracker.logSaveSuccessful(recordType, getKey(manufacturer), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, getKey(manufacturer), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, getKey(manufacturer));
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, getKey(manufacturer), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, getKey(manufacturer));
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -133,8 +137,12 @@ public class GManufacturerMigrationService extends BaseMigrationService {
         );
         gManufacturerDAO.saveOrUpdate(manufacturer);
         GManufacturerExt ext = dto.getgManufacturerExt();
-        ext.setGManufacturerPk(manufacturer.getGManufacturerPk());
-        ext.setBusinessUnit(manufacturer.getBusinessUnit());
-        gManufacturerDAO.saveOrUpdate(ext);
+        if(ext != null) {
+            ext.setGManufacturerPk(manufacturer.getGManufacturerPk());
+            ext.setBusinessUnit(manufacturer.getBusinessUnit());
+            gManufacturerDAO.saveOrUpdate(ext);
+        } else {
+            importTracker.getMigrationLoggerService().warning("Manufacturer record (" + getKey(dto) + ") has been saved without extension record as it does not exist in imported file.");
+        }
     }
 }

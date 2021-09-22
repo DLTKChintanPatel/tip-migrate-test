@@ -1,7 +1,5 @@
-// LINT_TAG 3ACCFFE503B11F9AA43DF56D0D58E435152A7897369203B32830AD9EBDB6E94
+// LINT_TAG 82A4CE3A6BA7DD56F6CDF0240AB18EA7388091689F1ABDE66099C126B5C333E5
 package com.tiptech.tipqadatamodel.domain;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 870A4D254AD641A3D2F6AF8F0B593E88FE787EF3DF8F31D71E5BC6D18E2142E4
+// LINT_TAG E0D4843FA21F7C40A9105536208D1E953BEEDAC0A2445CED28049FEE7A8B6AAA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -306,7 +306,7 @@ public class RiskManagementService extends BaseDAO {
         }
 
         validation = ValidationType.fromString(rskTypeHist.getPoNumberValidate());
-        resultPair = validationService.validatePO(session, rskRecord.getRskPo(), rskRecord.getRskLn(), rskRecord.getReleaseNum(), rskRecord.getBusinessUnit(), "T", validation);
+        resultPair = validationService.validatePO(session, rskRecord.getRskPo(), rskRecord.getRskLn(), rskRecord.getReleaseNum(), rskRecord.getBusinessUnit(), "T", validation, false);
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("rskPo", validation.getText());
         }
@@ -1548,14 +1548,14 @@ public class RiskManagementService extends BaseDAO {
         return response;
     }
 
-    public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskTypePotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) {
+    public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskPotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) {
         PotentialAreasOfImpactSaveUpdateResponseDTO response = new PotentialAreasOfImpactSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         RskPotAreaOfImpact rskPotAreaOfImpact = null;
         if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() == 0) {
             rskPotAreaOfImpact = riskManagementDAO.getPotentialAreasOfImpact(request.getRskPotAreaOfImpact().getPotAreaOfImpactName(), businessUnitList);
             if (rskPotAreaOfImpact != null) {
-                response.setMessage("DUPLICATE_CATEGORY_CODE");
+                response.setMessage("DUPLICATE");
                 return response;
             } else {
                 rskPotAreaOfImpact = request.getRskPotAreaOfImpact();

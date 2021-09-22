@@ -1,4 +1,4 @@
-// LINT_TAG FF69C0370BC339A2799CF7210E1BB7CAC3A3B64D877E638C6E942EBF64CA0E77
+// LINT_TAG 8422C70638F17F2C1EEFE9C8FD1B2A5037A438203F9D1613C645D648F9CD4D3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
-import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,72 +43,72 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     }
 
     @Override
-    Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentASL(agentInfo, logId);
+    Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentASL(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentBom(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentBom(agentInfo, logId);
+    Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentBom(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentCommodity(agentInfo, logId);
+    Boolean processAgentCommodity(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentCommodity(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentCustomer(agentInfo, logId);
+    Boolean processAgentCustomer(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentCustomer(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentProject(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentProject(agentInfo, logId);
+    Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentProject(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentItemMaster(agentInfo, logId);
+    Boolean processAgentItemMaster(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentItemMaster(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentPoLine(agentInfo, logId);
+    Boolean processAgentPoLine(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentPoLine(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentReceiver(agentInfo, logId);
+    Boolean processAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentReceiver(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentRouting(agentInfo, logId);
+    Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentRouting(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentRepairOrder(agentInfo, logId);
+    Boolean processAgentRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentRepairOrder(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentVendor(agentInfo, logId);
+    Boolean processAgentVendor(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentVendor(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId, null);
+    Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentWorkOrder(interfaceAgentLogDTO, null);
     }
 
     @Override
-    Boolean processAgentInventory(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return  interfaceOracleToTipQaDAO.processAgentInventory(agentInfo, logId);
+    Boolean processAgentInventory(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return  interfaceOracleToTipQaDAO.processAgentInventory(interfaceAgentLogDTO);
     }
 
     @Override
-    Boolean processAgentPoClause(AgentInfoDTO agentInfo, long logId) throws Exception {
-        return interfaceOracleToTipQaDAO.processAgentPoClause(agentInfo, logId);
+    Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentPoClause(interfaceAgentLogDTO);
     }
 }

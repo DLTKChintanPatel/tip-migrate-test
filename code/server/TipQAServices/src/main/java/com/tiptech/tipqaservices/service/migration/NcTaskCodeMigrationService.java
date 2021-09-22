@@ -1,4 +1,4 @@
-// LINT_TAG BD0D5BF376B9B2D1493FDFD6C766119C3D98046EC7B90B5C038CEE8D4D63C70
+// LINT_TAG C840CF8C86F0FC4C8DDF76BEA7DE2C681E290E2D82ABE1EFFD901F32D138DD37
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
@@ -69,10 +69,10 @@ public class NcTaskCodeMigrationService extends BaseMigrationService {
                 }
                 gInspSkillLevelMigrationService.exportBatch(resultantMigrationDTO, exportTracker, skillLevels, businessUnitList);
                 for (String taskCode : newTaskCodes) {
-                    exportTracker.logExportFailure(recordType, taskCode, null);
+                    exportTracker.logNotFound(recordType, taskCode);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newTaskCodes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newTaskCodes, ex);
                 throw ex;
             }
         }
@@ -81,27 +81,31 @@ public class NcTaskCodeMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getNcTaskCodeList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, NcTaskCode> existingTaskCodeMap = getExistingNcTaskCodeMap(resultantMigrationDTO.getNcTaskCodeList(), businessUnitList);
-            gInspSkillLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, NcTaskCode> existingTaskCodeMap = getExistingNcTaskCodeMap(resultantMigrationDTO.getNcTaskCodeList(), businessUnitList);
+                gInspSkillLevelMigrationService.importBatch(importTracker, resultantMigrationDTO);
 
-            for (NcTaskCode ncTaskCode : resultantMigrationDTO.getNcTaskCodeList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskCodeMap.get(ncTaskCode.getTaskCode()) != null, importTracker);
-                RecordAndStatus<NcTaskCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getNcTaskCodeMap(), ncTaskCode.getTaskCode(), ncTaskCode);
-                if (!isNull(operationType)) {
-                    try {
-                        importNcTaskCode(ncTaskCode, currentDate, importTracker, operationType, existingTaskCodeMap);
-                        importTracker.logSaveSuccessful(recordType, ncTaskCode.getTaskCode(), operationType);
+                for (NcTaskCode ncTaskCode : resultantMigrationDTO.getNcTaskCodeList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingTaskCodeMap.get(ncTaskCode.getTaskCode()) != null, importTracker);
+                    RecordAndStatus<NcTaskCode> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getNcTaskCodeMap(), ncTaskCode.getTaskCode(), ncTaskCode);
+                    if (!isNull(operationType)) {
+                        try {
+                            importNcTaskCode(ncTaskCode, currentDate, importTracker, operationType, existingTaskCodeMap);
+                            importTracker.logSaveSuccessful(recordType, ncTaskCode.getTaskCode(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, ncTaskCode.getTaskCode(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
+                        }
+                    } else {
+                        importTracker.logDuplicate(recordType, ncTaskCode.getTaskCode());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, ncTaskCode.getTaskCode(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, ncTaskCode.getTaskCode());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 4AF0002B516BFA3D93EF4CEBCD2EF678E34BE849485283687A2E93FE41A0A2E8
+// LINT_TAG 9A8C20F1456D54A73F7C30A64F1C71EF78C816389F7C31542A77A6E866F9EE9B
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
@@ -52,6 +52,16 @@ import static java.util.Objects.isNull;
 public class CaTypeMigrationService extends BaseMigrationService {
     final String recordType = "CA Type";
     final String ImportExportKeyForList = "caTypeList";
+    final String approvalGroupRelsLabel = "CA Type to approval  Relation";
+    final String categoryCodeRelsLabel = "CA Type to categoryCode Relation";
+    final String causeCodeRelsLabel = "CA Type to causeCode Relation";
+    final String correctiveActionRelsLabel = "CA Type to correctiveAction Relation";
+    final String defectLocationRelsLabel = "CA Type to defectLocation Relation";
+    final String factoryCodeRelsLabel = "CA Type to factoryCode Relation";
+    final String processCodeRelsLabel = "CA Type to processCode Relation";
+    final String standardTextRelsLabel = "CA Type to standardText Relation";
+    final String taskPlanTempRelsLabel = "CA Type to taskPlanTemp Relation";
+    final String reportTypeRelsLabel = "CA Type to reportType Relation";
     final List<String> screensForUILayout = Arrays.asList(
             "caIdentification",
             "caCauseCorrectiveAction",
@@ -92,7 +102,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
 
     @Autowired
     CaTaskPlanTemplateMigrationService caTaskPlanTemplateMigrationService;
-    
+
     @Autowired
     CaProcessReportMigrationService caProcessReportMigrationService;
 
@@ -176,10 +186,10 @@ public class CaTypeMigrationService extends BaseMigrationService {
                     newCaTypes.remove(caType.getType());
                 }
                 for (String type : newCaTypes) {
-                    exportTracker.logExportFailure(recordType, type, null);
+                    exportTracker.logNotFound(recordType, type);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newCaTypes), ex);
+                exportTracker.logExportFailureInBatch(recordType, newCaTypes, ex);
                 throw ex;
             }
         }
@@ -207,7 +217,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private void mapProcessCodesAndExport(ResultantMigrationDTO resultantMigrationDTO,
-                                             ExportTracker exportTracker, List<CaType> caTypeList, List<String> businessUnitList) {
+                                          ExportTracker exportTracker, List<CaType> caTypeList, List<String> businessUnitList) {
         Set<String> processCodes = caTypeList.stream().map(CaType::getForceProcessDis).collect(Collectors.toSet());
         gProcessCodeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, "CA", processCodes, businessUnitList);
     }
@@ -245,7 +255,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeCategoryCdRel>> getCategoryCodeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                         ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeCategoryCdRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeCategoryCdRel.class);
         if (!relations.isEmpty()) {
             Set<String> categoryCodes = relations.stream().map(CaTypeCategoryCdRel::getCaCategory).collect(Collectors.toSet());
@@ -255,7 +265,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeCcCdRel>> getCauseCodeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                         ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeCcCdRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeCcCdRel.class);
         if (!relations.isEmpty()) {
             Set<String> causeCodes = relations.stream().map(CaTypeCcCdRel::getCauseCode).collect(Collectors.toSet());
@@ -265,7 +275,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeCaCdRel>> getCorrectiveActionRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                       ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeCaCdRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeCaCdRel.class);
         if (!relations.isEmpty()) {
             Set<String> correctCodes = relations.stream().map(CaTypeCaCdRel::getCorrectCode).collect(Collectors.toSet());
@@ -275,7 +285,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeDefectLocationRel>> getDefectLocationRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                       ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                               ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeDefectLocationRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeDefectLocationRel.class);
         if (!relations.isEmpty()) {
             Set<String> defectLocations = relations.stream().map(CaTypeDefectLocationRel::getDefectLocation).collect(Collectors.toSet());
@@ -285,7 +295,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeFactoryCodeRel>> getFactoryCodeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                               ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                         ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeFactoryCodeRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeFactoryCodeRel.class);
         if (!relations.isEmpty()) {
             Set<String> factoryCodes = relations.stream().map(CaTypeFactoryCodeRel::getFactoryCode).collect(Collectors.toSet());
@@ -295,7 +305,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeProcessCdRel>> getProcessCodeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                         ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                       ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeProcessCdRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeProcessCdRel.class);
         if (!relations.isEmpty()) {
             Set<String> processCodes = relations.stream().map(CaTypeProcessCdRel::getProcessCode).collect(Collectors.toSet());
@@ -315,7 +325,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeTaskPlanTemplate>> getTaskPlanTempRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                    ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                            ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeTaskPlanTemplate> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeTaskPlanTemplate.class);
         if (!relations.isEmpty()) {
             Set<String> templateNames = relations.stream().map(CaTypeTaskPlanTemplate::getTemplateName).collect(Collectors.toSet());
@@ -325,7 +335,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<CaTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO,
-                                                                            ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
+                                                                    ExportTracker exportTracker, List<String> caTypes, List<String> businessUnitList) {
         List<CaTypeRptTypeRel> relations = caTypeDAO.getCaTypeRelDataByCaTypes(caTypes, businessUnitList, CaTypeRptTypeRel.class);
         if (!relations.isEmpty()) {
             Set<String> reportTypes = relations.stream().map(CaTypeRptTypeRel::getCaRptType).collect(Collectors.toSet());
@@ -348,7 +358,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
             caTaskPlanTemplateMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
             caProcessReportMigrationService.importBatch(importTracker, migrationDTO, importTracker.getConfiguration().getBusinessUnitList());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 
@@ -358,19 +368,19 @@ public class CaTypeMigrationService extends BaseMigrationService {
                 && !resultantMigrationDTO.getCaTypeList().isEmpty()) {
 
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<CaTypeMigrationDTO> caTypeMigrationDTOList = resultantMigrationDTO.getCaTypeList();
-            List<String> types = caTypeMigrationDTOList.stream().map(CaTypeMigrationDTO::getCaType).map(CaType::getType).collect(Collectors.toList());
-            Map<String, RecordIdentityInfo> pkMap = caTypeDAO.getCaTypeIdentityInfo(types, importTracker.getConfiguration().getBusinessUnitList());
-            Map<String, RecordIdentityInfo> typeRevAndBuMap = caTypeDAO.getCaTypeHistIdentityInfo(types, importTracker.getConfiguration().getBusinessUnitList());
-            importChildEntityRecords(importTracker, resultantMigrationDTO);
-
             try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<CaTypeMigrationDTO> caTypeMigrationDTOList = resultantMigrationDTO.getCaTypeList();
+                List<String> types = caTypeMigrationDTOList.stream().map(CaTypeMigrationDTO::getCaType).map(CaType::getType).collect(Collectors.toList());
+                Map<String, RecordIdentityInfo> pkMap = caTypeDAO.getCaTypeIdentityInfo(types, importTracker.getConfiguration().getBusinessUnitList());
+                Map<String, RecordIdentityInfo> typeRevAndBuMap = caTypeDAO.getCaTypeHistIdentityInfo(types, importTracker.getConfiguration().getBusinessUnitList());
+                importChildEntityRecords(importTracker, resultantMigrationDTO);
+
                 for (CaTypeMigrationDTO caTypeMigrationDTO : caTypeMigrationDTOList) {
                     importSingleType(importTracker, resultantMigrationDTO, caTypeMigrationDTO, currentDate, pkMap, typeRevAndBuMap);
                 }
             } catch (Exception ex) {
-                importTracker.getMigrationLoggerService().error("Error occurred while processing CA types", ex);
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }
@@ -389,6 +399,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
 
         if (!isNull(operationType)) {
             try {
+                importTracker.logProcessing(recordType, getKey(caTypeMigrationDTO));
                 importCaTypeRecord(importTracker, caTypeMigrationDTO, currentDate, pkInfo, revInfo, operationType);
                 importApprovalGroupRels(importTracker, caTypeMigrationDTO, currentDate);
                 importCategoryCodeRels(importTracker, caTypeMigrationDTO);
@@ -400,6 +411,7 @@ public class CaTypeMigrationService extends BaseMigrationService {
                 importStandardTextRels(importTracker, caTypeMigrationDTO);
                 importTaskPlanTempRels(importTracker, caTypeMigrationDTO);
                 importReportTypeRels(importTracker, caTypeMigrationDTO);
+                importTracker.logProcessing(recordType + " " + ImportTracker.UI_CONFIGURATION_AND_DATA_SEGMENT, getKey(caTypeMigrationDTO));
                 customElementMigrationService.saveCustomElementRelRecordsAndUILayout(
                         resultantMigrationDTO,
                         caTypeMigrationDTO.getCaType().getType(),
@@ -418,7 +430,6 @@ public class CaTypeMigrationService extends BaseMigrationService {
             } catch (Exception ex) {
                 importTracker.logException(recordType, caTypeMigrationDTO.getCaType().getType(), ex);
                 recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
-                ex.printStackTrace();
             }
         } else {
             importTracker.logDuplicate(recordType, caTypeMigrationDTO.getCaType().getType());
@@ -472,138 +483,217 @@ public class CaTypeMigrationService extends BaseMigrationService {
                 NotificationTemplateMigrationService.getKey(template, "CA"), template);
     }
 
+    private <T> void deleteCaTypeRelations(List<String> businessUnitList, String caType, String typeField, Class<T> className, String label, ImportTracker tracker) {
+        try {
+            caTypeDAO.deleteCaTypeRelations(businessUnitList, caType, typeField, className);
+            tracker.logSaveSuccessful(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, true);
+        } catch (Exception ex) {
+            tracker.logException(makeExistingRelationLabel(label), null, ImportTracker.OPERATION_TYPE.DELETE, ex);
+        }
+    }
+
     private void importApprovalGroupRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO, Date currentDate) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaApprovals.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaApprovals.class, approvalGroupRelsLabel, importTracker);
         for (CaApprovals rel : caTypeMigrationDTO.getCaTypeApprovalsList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getApprovalGroupsMap(), rel.getGroupId())) {
-                rel.setCaApprovalsPk(0);
-                rel.setDateModified(currentDate);
-                rel.setWhoModified(userInfo.getLoginId());
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getApprovalGroupsMap(), rel.getGroupId())) {
+                    rel.setCaApprovalsPk(0);
+                    rel.setDateModified(currentDate);
+                    rel.setWhoModified(userInfo.getLoginId());
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(approvalGroupRelsLabel, rel.getGroupId(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(approvalGroupRelsLabel, rel.getGroupId(), "Approval Group");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(approvalGroupRelsLabel, rel.getGroupId(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importCategoryCodeRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeCategoryCdRel.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeCategoryCdRel.class, categoryCodeRelsLabel, importTracker);
         for (CaTypeCategoryCdRel rel : caTypeMigrationDTO.getCaTypeCategoryCodeList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getCategoryCodeMap(), rel.getCaCategory())) {
-                RecordAndStatus<GCategory> recordAndStatus = importTracker.getRecordMapForImport().getCategoryCodeMap().get(rel.getCaCategory());
-                rel.setCaTypeCategoryCdRelPk(0);
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getCategoryCodeMap(), rel.getCaCategory())) {
+                    RecordAndStatus<GCategory> recordAndStatus = importTracker.getRecordMapForImport().getCategoryCodeMap().get(rel.getCaCategory());
+                    rel.setCaTypeCategoryCdRelPk(0);
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(categoryCodeRelsLabel, rel.getCaCategory(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(categoryCodeRelsLabel, rel.getCaCategory(), "CA Category");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(categoryCodeRelsLabel, rel.getCaCategory(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importCauseCodeRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeCcCdRel.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeCcCdRel.class, causeCodeRelsLabel, importTracker);
         for (CaTypeCcCdRel rel : caTypeMigrationDTO.getCaTypeCauseCodeList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getCauseCodeMap(), rel.getCauseCode())) {
-                RecordAndStatus<GCauseCodes> recordAndStatus = importTracker.getRecordMapForImport().getCauseCodeMap().get(rel.getCauseCode());
-                rel.setCaTypeCcCdRelPk(0);
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getCauseCodeMap(), rel.getCauseCode())) {
+                    RecordAndStatus<GCauseCodes> recordAndStatus = importTracker.getRecordMapForImport().getCauseCodeMap().get(rel.getCauseCode());
+                    rel.setCaTypeCcCdRelPk(0);
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(causeCodeRelsLabel, rel.getCauseCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(causeCodeRelsLabel, rel.getCauseCode(), "Cause Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(causeCodeRelsLabel, rel.getCauseCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importCorrectiveActionRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeCaCdRel.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeCaCdRel.class, correctiveActionRelsLabel, importTracker);
         for (CaTypeCaCdRel rel : caTypeMigrationDTO.getCaTypeCorrectCodeList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getCorrectCodeMap(), rel.getCorrectCode())) {
-                RecordAndStatus<GCaCode> recordAndStatus = importTracker.getRecordMapForImport().getCorrectCodeMap().get(rel.getCorrectCode());
-                rel.setCaTypeCaCdRelPk(0);
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getCorrectCodeMap(), rel.getCorrectCode())) {
+                    RecordAndStatus<GCaCode> recordAndStatus = importTracker.getRecordMapForImport().getCorrectCodeMap().get(rel.getCorrectCode());
+                    rel.setCaTypeCaCdRelPk(0);
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(correctiveActionRelsLabel, rel.getCorrectCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(correctiveActionRelsLabel, rel.getCorrectCode(), "Correct Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(correctiveActionRelsLabel, rel.getCorrectCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importDefectLocationRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeDefectLocationRel.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeDefectLocationRel.class, defectLocationRelsLabel, importTracker);
         for (CaTypeDefectLocationRel rel : caTypeMigrationDTO.getCaTypeDefectLocationList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getDefectLocationMap(), rel.getDefectLocation())) {
-                RecordAndStatus<GDefectLocation> recordAndStatus = importTracker.getRecordMapForImport().getDefectLocationMap().get(rel.getDefectLocation());
-                rel.setCaTypeDefectLocRelPk(0);
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getDefectLocationMap(), rel.getDefectLocation())) {
+                    RecordAndStatus<GDefectLocation> recordAndStatus = importTracker.getRecordMapForImport().getDefectLocationMap().get(rel.getDefectLocation());
+                    rel.setCaTypeDefectLocRelPk(0);
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(defectLocationRelsLabel, rel.getDefectLocation(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(defectLocationRelsLabel, rel.getDefectLocation(), "Defect Location");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(defectLocationRelsLabel, rel.getDefectLocation(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importFactoryCodeRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeFactoryCodeRel.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeFactoryCodeRel.class, factoryCodeRelsLabel, importTracker);
         for (CaTypeFactoryCodeRel rel : caTypeMigrationDTO.getCaTypeFactoryCodeList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getFactoryCodeMap(), rel.getFactoryCode())) {
-                RecordAndStatus<GFactoryCode> recordAndStatus = importTracker.getRecordMapForImport().getFactoryCodeMap().get(rel.getFactoryCode());
-                rel.setCaTypeFactoryCodeRelPk(0);
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getFactoryCodeMap(), rel.getFactoryCode())) {
+                    RecordAndStatus<GFactoryCode> recordAndStatus = importTracker.getRecordMapForImport().getFactoryCodeMap().get(rel.getFactoryCode());
+                    rel.setCaTypeFactoryCodeRelPk(0);
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(factoryCodeRelsLabel, rel.getFactoryCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(factoryCodeRelsLabel, rel.getFactoryCode(), "Factory Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(factoryCodeRelsLabel, rel.getFactoryCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importProcessCodeRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeProcessCdRel.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeProcessCdRel.class, processCodeRelsLabel, importTracker);
         for (CaTypeProcessCdRel rel : caTypeMigrationDTO.getCaTypeProcessCodeList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getProcessCodesMap(), rel.getProcessCode())) {
-                RecordAndStatus<GProcessCodes> recordAndStatus = importTracker.getRecordMapForImport().getProcessCodesMap().get(rel.getProcessCode());
-                rel.setCaTypeProcessCdRelPk(0);
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getProcessCodesMap(), rel.getProcessCode())) {
+                    RecordAndStatus<GProcessCodes> recordAndStatus = importTracker.getRecordMapForImport().getProcessCodesMap().get(rel.getProcessCode());
+                    rel.setCaTypeProcessCdRelPk(0);
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(processCodeRelsLabel, rel.getProcessCode(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(processCodeRelsLabel, rel.getProcessCode(), "Process Code");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(processCodeRelsLabel, rel.getProcessCode(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importStandardTextRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeStdLnRel.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeStdLnRel.class, standardTextRelsLabel, importTracker);
         for (CaTypeStdLnRel rel : caTypeMigrationDTO.getCaTypeStandardTextList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getStandardTextMap(), rel.getMessagenum())) {
-                RecordAndStatus<GStandardText> recordAndStatus = importTracker.getRecordMapForImport().getStandardTextMap().get(rel.getMessagenum());
-                rel.setCaTypeStdLnRelPk(0);
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getStandardTextMap(), rel.getMessagenum())) {
+                    RecordAndStatus<GStandardText> recordAndStatus = importTracker.getRecordMapForImport().getStandardTextMap().get(rel.getMessagenum());
+                    rel.setCaTypeStdLnRelPk(0);
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    rel.setOrigBusinessUnit(recordAndStatus.getRecord().getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(standardTextRelsLabel, rel.getMessagenum(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(standardTextRelsLabel, rel.getMessagenum(), "Standard Text");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(standardTextRelsLabel, rel.getMessagenum(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importTaskPlanTempRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeTaskPlanTemplate.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeTaskPlanTemplate.class, taskPlanTempRelsLabel, importTracker);
         for (CaTypeTaskPlanTemplate rel : caTypeMigrationDTO.getCaTypeTaskPlanTemplateList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTaskPlanTempMap(), rel.getTemplateName())) {
-                rel.setCaTypeTaskPlanTemplatePk(0);
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getCaTaskPlanTempMap(), rel.getTemplateName())) {
+                    rel.setCaTypeTaskPlanTemplatePk(0);
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(taskPlanTempRelsLabel, rel.getTemplateName(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(taskPlanTempRelsLabel, rel.getTemplateName(), "Task Plan Template");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(taskPlanTempRelsLabel, rel.getTemplateName(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }
 
     private void importReportTypeRels(ImportTracker importTracker, CaTypeMigrationDTO caTypeMigrationDTO) {
         CaType caType = caTypeMigrationDTO.getCaType();
-        caTypeDAO.deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeRptTypeRel.class);
+        deleteCaTypeRelations(importTracker.getConfiguration().getBusinessUnitList(), caType.getType(), "caType", CaTypeRptTypeRel.class, reportTypeRelsLabel, importTracker);
         for (CaTypeRptTypeRel rel : caTypeMigrationDTO.getCaTypeReportList()) {
-            if (importedRecordPassed(importTracker.getRecordMapForImport().getCaProcessReportMap(), rel.getCaRptType())) {
-                rel.setCaTypeRptTypeRelPk(0);
-                rel.setBusinessUnit(caType.getBusinessUnit());
-                caTypeDAO.saveOrUpdate(rel);
+            try {
+                if (importedRecordPassed(importTracker.getRecordMapForImport().getCaProcessReportMap(), rel.getCaRptType())) {
+                    rel.setCaTypeRptTypeRelPk(0);
+                    rel.setBusinessUnit(caType.getBusinessUnit());
+                    caTypeDAO.saveOrUpdate(rel);
+                    importTracker.logSaveSuccessful(reportTypeRelsLabel, rel.getCaRptType(), ImportTracker.OPERATION_TYPE.INSERT);
+                } else {
+                    importTracker.logSkipRecord(reportTypeRelsLabel, rel.getCaRptType(), "CA Report Type");
+                }
+            } catch (Exception ex) {
+                importTracker.logException(reportTypeRelsLabel, rel.getCaRptType(), ImportTracker.OPERATION_TYPE.INSERT, ex);
             }
         }
     }

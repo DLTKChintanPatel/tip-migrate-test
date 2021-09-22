@@ -63,6 +63,7 @@ public class AcIdsBum extends DomainBase {
      private String apqAccess;
      private String rskAccess;
      private String fmeAccess;
+    private String cmAccess;
 
     public AcIdsBum() {
         super();
@@ -368,5 +369,13 @@ public class AcIdsBum extends DomainBase {
 
     public void setFmeAccess(String fmeAccess) {
         this.fmeAccess = fmeAccess;
+    }
+
+    public String getCmAccess() {
+        return cmAccess;
+    }
+
+    public void setCmAccess(String cmAccess) {
+        this.cmAccess = cmAccess;
     }
 }

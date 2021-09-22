@@ -1,4 +1,4 @@
-// LINT_TAG 7161223B7440770669CB283C6AC3C82C829E98F451BFC78930CFEDBD60511D74
+// LINT_TAG 61A8106DD082CC7FEBDBE4F04298043A2F0AF33B083AE7611203CD30509C47EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.util.Date;
 
 /**
@@ -63,12 +63,14 @@ public class LicenseResponseDTO extends BaseDTO {
     private int overageDelayInSeconds;
     private boolean fme;
     private boolean rsk;
+    private boolean fleetManagement;
     public boolean viewonlylicense;
     public boolean customerlicense;
     public boolean supplierlicense;
     private long viewonlyseats;
     private long customerseats;
     private long supplierseats;
+    private boolean cm;
 
 
     public boolean isViewonlylicense() {
@@ -109,6 +111,14 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setRsk(boolean rsk) {
         this.rsk = rsk;
+    }
+
+    public boolean isFleetManagement() {
+        return fleetManagement;
+    }
+
+    public void setFleetManagement(boolean fleetManagement) {
+        this.fleetManagement = fleetManagement;
     }
 
     public LicenseResponseDTO() {
@@ -457,6 +467,14 @@ public class LicenseResponseDTO extends BaseDTO {
 
     public void setApq(boolean apq) {
         this.apq = apq;
+    }
+
+    public boolean isCm() {
+        return cm;
+    }
+
+    public void setCm(boolean cm) {
+        this.cm = cm;
     }
 
 }

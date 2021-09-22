@@ -1,4 +1,4 @@
-// LINT_TAG FE27ADCA5F70CD2436FACCEA677AED682DF39CF417F78CEA57EBF354EE2B213C
+// LINT_TAG D9C3BDF5756A94353590C606D774F70C014DF97B1965099E5653A1EA6A8D1A10
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -129,7 +129,7 @@ public class TcmParameterMigrationService extends BaseMigrationService {
             gtStockRoomMigrationService.importBatch(importTracker, resultantMigrationDTO, importTracker.getConfiguration().getBusinessUnitList());
             gtTypeMigrationService.importAllFromResultantMigrationDTO(importTracker, resultantMigrationDTO);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            importTracker.logDependencyException(recordType, ex);
         }
     }
 

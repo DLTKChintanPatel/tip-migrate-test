@@ -1,4 +1,4 @@
-// LINT_TAG 72B490199D80930F486B1DCBAE9D186D18FC87DD2FC2FD2CFADA8D4726562FF6
+// LINT_TAG 5FED9F92DC1509BC4E93A55F578676F8E0F51378AB9D11C0D724A703B70F4A55
 package com.tiptech.tipqaservices.service.migration;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
@@ -51,10 +51,10 @@ public class TmRoomSetupMigrationService extends BaseMigrationService {
                     exportTracker.logExportSuccess(recordType, roomSetup.getRoomSetup());
                 }
                 for (String roomSetup : newRoomSetups) {
-                    exportTracker.logExportFailure(recordType, roomSetup, null);
+                    exportTracker.logNotFound(recordType, roomSetup);
                 }
             } catch (Exception ex) {
-                exportTracker.logExportFailure(recordType, String.join(", ", newRoomSetups), ex);
+                exportTracker.logExportFailureInBatch(recordType, newRoomSetups, ex);
                 throw ex;
             }
         }
@@ -63,35 +63,39 @@ public class TmRoomSetupMigrationService extends BaseMigrationService {
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {
         if (!importTracker.getImportedNodeSet().contains(ImportExportKeyForList) && !resultantMigrationDTO.getTmRoomSetupList().isEmpty()) {
             importTracker.getImportedNodeSet().add(ImportExportKeyForList);
-            Date currentDate = dateUtils.getCurrentUTCDate();
-            List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
-            Map<String, TmRoomSetup> existingRoomSetup = getExistingRoomSetupMap(resultantMigrationDTO.getTmRoomSetupList(), businessUnitList);
-            for (TmRoomSetup roomSetup : resultantMigrationDTO.getTmRoomSetupList()) {
-                ImportTracker.OPERATION_TYPE operationType = getOperationType(existingRoomSetup.get(roomSetup.getRoomSetup()) != null, importTracker);
-                RecordAndStatus<TmRoomSetup> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getRoomSetupMap(), roomSetup.getRoomSetup(), roomSetup);
-                if (!isNull(operationType)) {
-                    try {
-                        roomSetup.setDateRevised(currentDate);
-                        roomSetup.setRevisedBy(userInfo.getLoginId());
-                        if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
-                            TmRoomSetup previousRecord = existingRoomSetup.get(roomSetup.getRoomSetup());
-                            roomSetup.setTmRoomSetupPk(previousRecord.getTmRoomSetupPk());
-                            roomSetup.setBusinessUnit(previousRecord.getBusinessUnit());
-                        } else {
-                            roomSetup.setTmRoomSetupPk(0);
-                            roomSetup.setBusinessUnit(userInfo.getBusinessUnit());
+            try {
+                Date currentDate = dateUtils.getCurrentUTCDate();
+                List<String> businessUnitList = importTracker.getConfiguration().getBusinessUnitList();
+                Map<String, TmRoomSetup> existingRoomSetup = getExistingRoomSetupMap(resultantMigrationDTO.getTmRoomSetupList(), businessUnitList);
+                for (TmRoomSetup roomSetup : resultantMigrationDTO.getTmRoomSetupList()) {
+                    ImportTracker.OPERATION_TYPE operationType = getOperationType(existingRoomSetup.get(roomSetup.getRoomSetup()) != null, importTracker);
+                    RecordAndStatus<TmRoomSetup> recordAndStatus = getRecordAndStatus(importTracker.getRecordMapForImport().getRoomSetupMap(), roomSetup.getRoomSetup(), roomSetup);
+                    if (!isNull(operationType)) {
+                        try {
+                            roomSetup.setDateRevised(currentDate);
+                            roomSetup.setRevisedBy(userInfo.getLoginId());
+                            if (operationType == ImportTracker.OPERATION_TYPE.OVERWRITE) {
+                                TmRoomSetup previousRecord = existingRoomSetup.get(roomSetup.getRoomSetup());
+                                roomSetup.setTmRoomSetupPk(previousRecord.getTmRoomSetupPk());
+                                roomSetup.setBusinessUnit(previousRecord.getBusinessUnit());
+                            } else {
+                                roomSetup.setTmRoomSetupPk(0);
+                                roomSetup.setBusinessUnit(userInfo.getBusinessUnit());
+                            }
+                            tmCodeMaintDAO.saveOrUpdate(roomSetup);
+                            importTracker.logSaveSuccessful(recordType, roomSetup.getRoomSetup(), operationType);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
+                        } catch (Exception ex) {
+                            importTracker.logException(recordType, roomSetup.getRoomSetup(), operationType, ex);
+                            recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                         }
-                        tmCodeMaintDAO.saveOrUpdate(roomSetup);
-                        importTracker.logSaveSuccessful(recordType, roomSetup.getRoomSetup(), operationType);
+                    } else {
+                        importTracker.logDuplicate(recordType, roomSetup.getRoomSetup());
                         recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
-                    } catch (Exception ex) {
-                        importTracker.logException(recordType, roomSetup.getRoomSetup(), operationType, ex);
-                        recordAndStatus.setStatus(MigrationEnums.MigrationStatus.FAIL);
                     }
-                } else {
-                    importTracker.logDuplicate(recordType, roomSetup.getRoomSetup());
-                    recordAndStatus.setStatus(MigrationEnums.MigrationStatus.PASS);
                 }
+            } catch (Exception ex) {
+                importTracker.logExceptionInBatch(recordType, ex);
             }
         }
     }

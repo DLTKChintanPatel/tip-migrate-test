@@ -1,4 +1,4 @@
-// LINT_TAG 899E0B821196C966A5910FD18BB4418CEDEE71769A0E47F629F60CB2ECAC08CB
+// LINT_TAG CABD2459D237F2C25DE9498C4BAF21A7540391B9BDF6D06A3B8ABF8E3FA2F392
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -171,6 +171,7 @@ public class Nonconform  extends DomainBase {
      private String workCenterDesc;
      private BigDecimal supplierRespQty;
     private String owner;
+    private String supplierName;
      
     public Nonconform() {
         super();
@@ -1067,6 +1068,14 @@ public class Nonconform  extends DomainBase {
 
     public void setSupplierRespQty(BigDecimal supplierRespQty) {
         this.supplierRespQty = supplierRespQty;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
     }
 
     @Override

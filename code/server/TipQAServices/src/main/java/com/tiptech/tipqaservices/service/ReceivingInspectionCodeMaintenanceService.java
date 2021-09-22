@@ -1,4 +1,4 @@
-// LINT_TAG C9AA25447DFFAB9CE6B540FA20467B6F0D65F76F1950FA85501214D40933FFD4
+// LINT_TAG 5A1A111C9F246C746D984BF7CE31381E75286CB643CAC9B73404FE251C944813
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -388,8 +388,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             else{
                 maxRevCritHist = riCommCritDAO.getRiCommonCriteriaHistRecord(requestData.getCritCode(), requestData.getBusinessUnit());
-                if(request.getUseHistory()){ 
+                if(request.getUseHistory()){
                     org.springframework.beans.BeanUtils.copyProperties(maxRevCritHist, requestData, PropertyHelper.getNullPropertyNames(maxRevCritHist));
+                    if (maxRevCritHist.getInstMtsn() != null && !maxRevCritHist.getInstMtsn().equals(0L)) {
+                        String htmlText = memoService.getMemoText(new MemoRequestDTO("RI", "A", maxRevCritHist.getInstMtsn()), requestData.getBusinessUnit(), true).getMemoHtml();
+                        long instMtsnNew = memoService.saveMemoHtml("RI", requestData.getBusinessUnit(), htmlText, 0L);
+                        requestData.setInstMtsn(instMtsnNew);
+                    }
                 }
             }
 
@@ -1906,7 +1911,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             critReq.setInitialize(false);
             critReq.setPreview(false);
             
-            RICriteriaListResponseDTO critResponse = receivingInspectionService.getRiCriteriaList(critReq);
+            RICriteriaListResponseDTO critResponse = receivingInspectionService.getRiCriteriaList(critReq, false);
             if(critResponse != null) {
                 measureList = critResponse.getRiCriteriaRecords();
             }

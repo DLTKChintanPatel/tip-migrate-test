@@ -1,4 +1,4 @@
-// LINT_TAG 8F4D95C40EBD334001335C6DCE7A6A75263AC68EF53EEA90B65366E6F456E5BC
+// LINT_TAG B7B1CED9CFF4892ACAD44DEB1BE6A36DC9860DE20C6315BD50E9B16BE2B838DE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3839,11 +3839,17 @@ public class InspectionService {
         List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
         
         List<IpCommCrit> commCritList = criteriaDAO.getIpCommonCriteriaList(buList, req.getCritCode(), null, null);
-        
+
+        if(commCritList.isEmpty()) {
+            response.setMessage("ENTER_VALID_COMM_CRIT");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+
         IpRecord ipRec = inspectionDAO.getIpRecord(session, req.getBusinessUnit(), req.getIpsn());
         IpSetup ipSetup = inspectionDAO.getIpSetup(req.getBusinessUnit());
         IpType ipType = inspectionDAO.getIpType( ipRec.getTypeCode(), ipRec.getTypeRev(), ipRec.getBusinessUnit() );
-        
+
         IpCommCrit crit = commCritList.get(0);
         
         List<IpCritRequiredTools> ipCommomCritRequiredTools = inspectionDAO.getIpCriteriaReqToolList(crit.getCritCode(), crit.getCritRev(), 0, crit.getBusinessUnit());
@@ -7432,7 +7438,7 @@ public class InspectionService {
         params.put("reportTime", sdfLong.format(new Date()));
         params.put("reportHeader", "First Pass Yield");
 
-        List<IpRecord> ipRecordForReport = inspectionDAO.getIpRecords(req, toDate);
+        List<IpRecord> ipRecordForReport = inspectionDAO.getIpRecordsWithLinedNcQty(req, toDate);
         List<IpFirstPassYieldReportDTO> ipRecordsList = getDataForFirstPassYieldReport(ipRecordForReport, req);
 
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(ipRecordsList);

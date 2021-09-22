@@ -1,4 +1,4 @@
-// LINT_TAG 7A1288BF805A6F2DB55A943E1056534DAF113483949D9B54680ABE75917D6925
+// LINT_TAG 2EB1F8279C69808129DE02191AD9F4893BB873C000A7B5BE5BDF2D2DEC35358C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class AcIdsBumExt extends DomainBase {
     private String apqAccess;
     private String rskAccess;
     private String fmeAccess;
+    private String cmAccess;
 
     public AcIdsBumExt() {
         super();
@@ -29,6 +30,7 @@ public class AcIdsBumExt extends DomainBase {
         this.dmViewerOnly = "F";
         this.rskAccess = "T";
         this.fmeAccess = "F";
+        this.cmAccess = "F";
     }
 
 //    public long getAcIdsBumExtPk() {
@@ -103,9 +105,17 @@ public class AcIdsBumExt extends DomainBase {
         this.fmeAccess = fmeAccess;
     }
 
+    public String getCmAccess() {
+        return cmAccess;
+    }
+
+    public void setCmAccess(String cmAccess) {
+        this.cmAccess = cmAccess;
+    }
+
     @Override
     public String toString() {
-        return "AcIdsBumExt{" + /*"acIdsBumExtPk=" + acIdsBumExtPk + */", loginid=" + loginid + ", businessUnit=" + businessUnit + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + ", apqAccess=" + apqAccess +", rskAccess=" + rskAccess + ", fmeAccess=" + fmeAccess + '}';
+        return "AcIdsBumExt{" + /*"acIdsBumExtPk=" + acIdsBumExtPk + */", loginid=" + loginid + ", businessUnit=" + businessUnit + ", mdAccess=" + mdAccess + ", tcmAccess=" + tcmAccess + ", apqAccess=" + apqAccess +", rskAccess=" + rskAccess + ", fmeAccess=" + fmeAccess + ", cmAccess=" + cmAccess + '}';
     }
 
     @Override
@@ -118,6 +128,7 @@ public class AcIdsBumExt extends DomainBase {
         hash = 83 * hash + Objects.hashCode(this.apqAccess);
         hash = 83 * hash + Objects.hashCode(this.rskAccess);
         hash = 83 * hash + Objects.hashCode(this.fmeAccess);
+        hash = 83 * hash + Objects.hashCode(this.cmAccess);
         return hash;
     }
 
@@ -152,6 +163,9 @@ public class AcIdsBumExt extends DomainBase {
             return false;
         }
         if (!Objects.equals(this.fmeAccess, other.fmeAccess)) {
+            return false;
+        }
+        if (!Objects.equals(this.cmAccess, other.cmAccess)) {
             return false;
         }
         return true;
