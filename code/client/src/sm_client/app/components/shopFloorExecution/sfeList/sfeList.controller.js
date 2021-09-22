@@ -1,4 +1,4 @@
-// LINT_TAG B2BEF49EA17052E42A91CDD0FBC2EF37B6EB0FADCE4DB418BC6D278BF53BBAD0
+// LINT_TAG A35EFC0E242087ECD734E6DC9F1B5CCB74F30A6161A3AE0A62FB3F0FD742993E
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1030,7 +1030,7 @@ class SfeListController extends ShopFloorExecutionController {
                         e.rowElement.removeClass("dx-row-alt");
                     }
                     if (appliesToRow && cf.textColor) {
-                        e.rowElement.css('color', cf.fillColor);
+                        e.rowElement.css('color', cf.textColor);
                     }
                 }
             }
