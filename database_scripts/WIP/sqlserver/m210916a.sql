@@ -40,10 +40,10 @@ Begin
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
 				
-				select @cnt = count(1) from  GT_CAL_CRITERIA WHERE BUSINESS_UNIT = @businessUnit AND CRIT_CODE =  'DFLT'; 
+				select @cnt = count(1) from  GT_CAL_CRITERIA WHERE BUSINESS_UNIT = @businessUnit AND CRIT_CODE =  'DFLT' AND TOOL_NUM = 'DFLT'; 
 				if @cnt < 1
 				BEGIN
-					select @cnt = count(1) FROM Z_NEXT_ID WHERE BUSINESS_UNIT = @businessUnit AND TABLE_NAME = 'GT_CRITERIA';
+					select @cnt = count(1) FROM Z_NEXT_ID WHERE BUSINESS_UNIT = @businessUnit AND TABLE_NAME = 'GT_CRITERIA' AND FIELD_NAME = 'CRIT_SN';
 					if @cnt < 1 
 					BEGIN
 					  	INSERT INTO Z_NEXT_ID
@@ -55,7 +55,7 @@ Begin
 					End;
 					ELSE 
 					BEGIN
-						select @nextIdFromZnext = NEXT_ID FROM Z_NEXT_ID WHERE BUSINESS_UNIT = @businessUnit AND TABLE_NAME = 'GT_CRITERIA';
+						select @nextIdFromZnext = NEXT_ID FROM Z_NEXT_ID WHERE BUSINESS_UNIT = @businessUnit AND TABLE_NAME = 'GT_CRITERIA' AND FIELD_NAME = 'CRIT_SN';
 						SET @nextIdFromZnext = @nextIdFromZnext + 1;
 						UPDATE Z_NEXT_ID
 						SET NEXT_ID = @nextIdFromZnext 
