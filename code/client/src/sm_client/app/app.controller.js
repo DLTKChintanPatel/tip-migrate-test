@@ -1,4 +1,4 @@
-// LINT_TAG A83B2D7A84537B457EDC7790A59BDC3B2E3384BB6FF30E11E892D244226DAC36
+// LINT_TAG C3FFB4EB361099867D5548DFF93F39CAC80397AC2513504E0B739D31D3D13FC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6098,6 +6098,13 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.apqprocessreporttype",
                                     //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
                                     // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmNotificationTemplate1135'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.cmnotificationtemplate",
+                                        "parentName": "app",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmNotificationTemplate1135 ? this.userData.menuAccessMap.CMfrmCmNotificationTemplate1135.accessType : "N"
+                                    },
                                 ]
                             }
                         ]
