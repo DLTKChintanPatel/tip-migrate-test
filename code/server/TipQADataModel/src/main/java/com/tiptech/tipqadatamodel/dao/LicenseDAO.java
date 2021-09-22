@@ -362,7 +362,6 @@ public class LicenseDAO extends BaseDAO {
             e.printStackTrace();
             logger.error("decryptLicKey-BadPaddingException: "+e.getMessage(), e);
         }
-        decryptedText = "{\"TQALicense\":{\"siteName\":\"Licensed for Test\",\"instanceID\":\"TIP_TES\",\"modSeats\":\"100\",\"location\":\"Waukesha, WI\",\"expiration\":\"2021-12-29\",\"AC\":\"true\",\"AM\":\"true\",\"APQ\":\"true\",\"CA\":\"true\",\"CH\":\"true\",\"DM\":\"true\",\"FME\":\"true\",\"GT\":\"true\",\"IP\":\"true\",\"NC\":\"true\",\"RI\":\"true\",\"RSK\":\"true\",\"SN\":\"true\",\"SPC\":\"true\",\"SR\":\"true\",\"SPR\":\"false\",\"TCM\":\"true\",\"TM\":\"true\", \"CM\":\"true\", \"MANUGISTICS\":\"true\",\"IGeneric\":\"true\",\"IOracle\":\"true\",\"IDeltek\":\"true\",\"ISAP\":\"true\",\"SFE\":\"true\",\"SFESeats\":\"50\",\"ViewOnly\":\"true\",\"viewonlyseats\":\"50\",\"Supplier\":\"true\",\"supplierseats\":\"50\",\"Customer\":\"true\",\"customerseats\":\"50\",\"licenseType\":\"test\",\"version\":\"10.0.0.15\"}}";
         return decryptedText;
     }
 

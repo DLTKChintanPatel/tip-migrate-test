@@ -1,4 +1,4 @@
-// LINT_TAG E0D4843FA21F7C40A9105536208D1E953BEEDAC0A2445CED28049FEE7A8B6AAA
+// LINT_TAG E5AF5374314F6B5AC4BAE321D55C8B63ACB02FAEB215D484E31F17DF61D05CA9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -270,6 +270,9 @@ public class RiskManagementService extends BaseDAO {
             //Remove the Duplicates
             HashSet<Pair<Long, String>> seen = new HashSet<>();
             rskRecords.removeIf(e -> !seen.add(new ImmutablePair<>(e.getRsksn(), e.getBusinessUnit())));
+        }
+        if (max > 0 && rskRecords.size() > max) {
+            rskRecords.subList(max, rskRecords.size()).clear();
         }
 
         response.setRskResultDTOList(rskRecords);
