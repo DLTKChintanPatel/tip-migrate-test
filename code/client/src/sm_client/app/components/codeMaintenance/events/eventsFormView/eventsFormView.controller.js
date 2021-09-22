@@ -1,4 +1,4 @@
-// LINT_TAG CB640A8157B01A2C401CED27D11366F291720C7F8F29EEDC4D0AA1A31F79B919
+// LINT_TAG 353E44ED7147F12AD4F45A376B56889313217B93DAEBE3280AABCBBF5827349A
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
 class EventsFormViewController extends EventsController {
-    constructor(eventsFormViewService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(eventsFormViewService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(eventsFormViewService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
+        super(eventsFormViewService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
@@ -124,7 +124,7 @@ class EventsFormViewController extends EventsController {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.auditGridData.splice(0, this.auditGridData.length, data.eventList);
+                this.auditGridData.splice(0, this.auditGridData.length, ...data.eventAuditList);
                 this.firstLoad = true;
                 angular.element('#auditTrail').modal('show');
             }

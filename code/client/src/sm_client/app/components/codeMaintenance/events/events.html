@@ -47,6 +47,12 @@
                     {{vm.vari[0].EVENTS}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].PART_NUMBER_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.events.eventpartnumberrelation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].PART_NUMBER_RELATION}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
