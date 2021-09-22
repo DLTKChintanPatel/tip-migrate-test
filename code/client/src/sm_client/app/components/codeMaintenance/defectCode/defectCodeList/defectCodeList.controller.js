@@ -1,4 +1,4 @@
-// LINT_TAG B7C636AFE7A07C6593812F6AA130EB8F1F054A7136597003C2ED32F0A8FDE015
+// LINT_TAG 12A9AE175BF5F1A0DA728B43145739FE847A09B419CF8136B31D9BD5FB9C0398
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -232,6 +232,16 @@ class DefectCodeListController extends DefectCodeController {
             },
             {
                 "alignment":          'center',
+                "dataField":          'appliesToMtbfReporting',
+                "caption":            lang.APPLIES_TO_MTBF_REPORTING,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToMtbfReporting == 'T' || data.appliesToMtbfReporting == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
                 "dataField":          'excludeFromDpm',
                 "caption":            lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS,
                 "dataType":           'boolean',
@@ -338,6 +348,10 @@ class DefectCodeListController extends DefectCodeController {
                 "caption":   lang.DATE_REVISED
             }
         ];
+        if (!this.userData.licenseInfo.fleetManagement) {
+            let index = columns.findIndex(column => column.dataField == 'appliesToMtbfReporting');
+            columns.splice(index, 1);
+        }
         return columns;
     }
 }

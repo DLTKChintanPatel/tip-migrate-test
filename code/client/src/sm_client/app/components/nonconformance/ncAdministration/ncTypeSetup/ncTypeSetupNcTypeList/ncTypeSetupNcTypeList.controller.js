@@ -1,4 +1,4 @@
-// LINT_TAG A0B6D36FB523356B824824F16A39DFF6CF515F32783BED57B00DB5313368B2A7
+// LINT_TAG 39C5CD2D7AA13F29546DB594F4B9380AC8C85295C412A0BD6398C8C5B9D7ECA1
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -49,6 +49,10 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                         this.ncTypeListGridData = data.ncTypeList;
                         this.domain.ncTypeListGridData = this.ncTypeListGridData;
                         this.domain.ncTypeNameList = data.ncTypeList.map(x => x.typeCode);
+                        this.domain.childNcTypeNameList = data.ncTypeList.filter(function(obj) {
+                            return obj.appliesToNc == 'T';
+                        }).map(x => x.typeCode);
+                        this.domain.childNcTypeNameList.unshift(""); 
                         this.domain.firstLoad = true;
                         this.domain.ncType = {};
                         this.mapSource = new DevExpress.data.DataSource({

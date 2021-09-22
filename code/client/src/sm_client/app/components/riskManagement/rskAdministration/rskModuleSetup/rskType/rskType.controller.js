@@ -1,4 +1,4 @@
-// LINT_TAG E595B4BD4C8D3FF5061338F5AB003A971276AFB312525F63574F1B8BED17E943
+// LINT_TAG EAF4BE760A8B286C7B6316721C5A2FE2C41A5D7A25164716DEAEAFB3C042C337
 'use strict';
 
 import $log from 'hlog';
@@ -15,6 +15,7 @@ class RskTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
+        this.timeout = $timeout;
         this.setScreenReadOnly();
 
         $scope.$on('tip:logout', (event) => {
@@ -388,7 +389,6 @@ class RskTypeController extends ComponentController {
             "mustEnterContainmentText":    false,
             "allowPortalViewWoCause":      false,
             "frcCmpltFlwPop":              false,
-            "calcRespWWrkday":             false,
             "priorityRatingValidate":      false,
             "forceRskDateIdentified":      false,
             "requireRsknumber":            false,
@@ -494,22 +494,22 @@ class RskTypeController extends ComponentController {
             "riskPriorityMedCaReq":        'F',
             "riskPriorityHighCaReq":       'T',
             "riskPriorityExtrCaReq":       'T',
-            "riskEvaluationAcceptable":    null,
-            "riskEvaluationTolerable":     null,
-            "riskEvaluationUndesirable":   null,
-            "riskEvaluationIntolerable":   null,
-            "riskEvaluationRare":          null,
-            "riskEvaluationImprobable":    null,
-            "riskEvaluationPossible":      null,
-            "riskEvaluationProbable":      null,
+            "riskEvalAcceptable":          null,
+            "riskEvalTolerable":           null,
+            "riskEvalUndesirable":         null,
+            "riskEvalIntolerable":         null,
+            "riskEvalRare":                null,
+            "riskEvalImprobable":          null,
+            "riskEvalPossible":            null,
+            "riskEvalProbable":            null,
             "specifiedRatio":              0,
-            "reqAllLinkedCaCls":           'F',
+            "reqAllLinkedCaCls":           false,
             "alwTaskPlanCompleteWoCa":     'N',
             "reqClsCaForTaskPlanComp":     'N',
-            "transferTextForCa":           'T',
-            "useRskTypeToCaTypeRel":       'F',
+            "transferTextForCa":           true,
+            "useRskTypeToCaTypeRel":       false,
             "limitTaskPlanComplete":       'N',
-            "specifiedRpn":                0
+            "usingCaTrace":                false
         };
     }
 

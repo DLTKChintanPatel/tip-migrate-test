@@ -1,4 +1,4 @@
-// LINT_TAG C0FA14C87631992D133185670FA589D95EEBFFF2D8129B0765495955C6F4FDE8
+// LINT_TAG 779AC44DE2EC1011F724D6BE0A186B30A397DBCEDE85CFCA254685D9F42084A6
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -374,6 +374,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     saveAMPartGroupToCommonCritData() {
         this.currentSelectedRecord.whoModified = this.userData.loginId;
         this.currentSelectedRecord.dateModified = new Date();
+        this.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.currentSelectedRecord.dateModified, true);
         this.saveAMPartGroupToCommonCritList([ this.currentSelectedRecord ]);
     }
 

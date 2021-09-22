@@ -1,4 +1,4 @@
-// LINT_TAG 358F7BED8B2D38C9D824E0CF4313BD7AC69690DC4F09B897D76C7CF798FC4531
+// LINT_TAG A95A4A4796BE23698470E1F67F32AF85B96E4B7FAB21D78B561E4BF90CBC1A25
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -160,11 +160,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncCount',
-                "caption":      lang.NC_ABBR,
+                "dataField":    'ncAssignedCount',
+                "caption":      lang.NC_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.ncCount);
-                    if (options.data.ncCount > 0) {
+                    container.append(options.data.ncAssignedCount);
+                    if (options.data.ncAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -190,6 +190,49 @@ class DashboardService {
                                             "columnValue":    132,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.nonconformance.nclist';
+                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ncApprCount',
+                "caption":      lang.NC_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.ncApprCount);
+                    if (options.data.ncApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "NC"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    229,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    132,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    133,
+                                            "operationValue": "35"
                                         }
                                     ]
                                 };
@@ -248,11 +291,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'caCount',
-                "caption":      lang.CA_ABBR,
+                "dataField":    'caAssignedCount',
+                "caption":      lang.CA_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.caCount);
-                    if (options.data.caCount > 0) {
+                    container.append(options.data.caAssignedCount);
+                    if (options.data.caAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -278,6 +321,49 @@ class DashboardService {
                                             "columnValue":    497,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.correctiveaction.calist';
+                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'caApprCount',
+                "caption":      lang.CA_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.caApprCount);
+                    if (options.data.caApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "CA"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    77,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    81,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    297,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -336,11 +422,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'chCount',
-                "caption":      lang.CH_ABBR,
+                "dataField":    'chAssignedCount',
+                "caption":      lang.CH_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.chCount);
-                    if (options.data.chCount > 0) {
+                    container.append(options.data.chAssignedCount);
+                    if (options.data.chAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -366,6 +452,49 @@ class DashboardService {
                                             "columnValue":    440,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.complainthandling.chlist';
+                                params.menuAccessMap = 'CHfrmChProcess502';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'chApprCount',
+                "caption":      lang.CH_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.chApprCount);
+                    if (options.data.chApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "CH"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    958,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    440,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    508,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -419,11 +548,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'dmCount',
-                "caption":      lang.DM_ABBR,
+                "dataField":    'dmAssignedCount',
+                "caption":      lang.DM_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.dmCount);
-                    if (options.data.dmCount > 0) {
+                    container.append(options.data.dmAssignedCount);
+                    if (options.data.dmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -444,6 +573,49 @@ class DashboardService {
                                             "columnValue":    424,
                                             "operationValue": "262",
                                             "criteriaValue":  [ "WE", "WA", "WR"  ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dmApprCount',
+                "caption":      lang.DM_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.dmApprCount);
+                    if (options.data.dmApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "DM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    422,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    424,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    425,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -525,11 +697,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'apqCount',
-                "caption":      lang.ADV_PRODUCT_QUALITY,
+                "dataField":    'apqAssignedCount',
+                "caption":      lang.APQ_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.apqCount);
-                    if (options.data.apqCount > 0) {
+                    container.append(options.data.apqAssignedCount);
+                    if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -554,6 +726,49 @@ class DashboardService {
                                             "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.advproductquality.apqlist';
+                                params.menuAccessMap = 'APQfrmApqProcess1075';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+
+            {
+                "alignment":    'center',
+                "dataField":    'apqApprCount',
+                "caption":      lang.APQ_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.apqApprCount);
+                    if (options.data.apqApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "APQ"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1255,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    910,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    945,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -589,12 +804,12 @@ class DashboardService {
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         },
@@ -615,11 +830,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'rskCount',
-                "caption":      lang.RSK,
+                "dataField":    'rskAssignedCount',
+                "caption":      lang.RSK_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.rskCount);
-                    if (options.data.rskCount > 0) {
+                    container.append(options.data.rskAssignedCount);
+                    if (options.data.rskAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -631,19 +846,61 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    950,
+                                            "columnValue":    1176,
                                             "operationValue": "31",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    1187,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    1187,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.riskmanagement.rsklist';
+                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'rskApprCount',
+                "caption":      lang.RSK_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.rskApprCount);
+                    if (options.data.rskApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "RSK"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1176,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    1187,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    1241,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -674,23 +931,23 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    955,
+                                            "columnValue":    1215,
                                             "operationValue": "31",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    1187,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    1187,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         },
                                         {
-                                            "columnValue":    1032,
-                                            "operationValue": "5"
+                                            "columnValue":    1221,
+                                            "operationValue": "110"
                                         }
                                     ]
                                 };
@@ -705,11 +962,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'fmeCount',
-                "caption":      lang.FME_MODULE,
+                "dataField":    'fmeAssignedCount',
+                "caption":      lang.FME_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.fmeCount);
-                    if (options.data.fmeCount > 0) {
+                    container.append(options.data.fmeAssignedCount);
+                    if (options.data.fmeAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -734,6 +991,48 @@ class DashboardService {
                                             "columnValue":    1112,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'fmeApprCount',
+                "caption":      lang.FME_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.fmeApprCount);
+                    if (options.data.fmeApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "FME"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1101,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    1166,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -777,6 +1076,10 @@ class DashboardService {
                                             "columnValue":    1112,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        },
+                                        {
+                                            "columnValue":    1146,
+                                            "operationValue": "110"
                                         }
                                     ]
                                 };
@@ -834,11 +1137,55 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'ncCount',
-                "caption":      lang.NC_ABBR,
+                "dataField":    'ncAssignedCount',
+                "caption":      lang.NC_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.ncCount);
-                    if (options.data.ncCount > 0) {
+                    container.append(options.data.ncAssignedCount);
+                    if (options.data.ncAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "NC"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    119,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    132,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    132,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.nonconformance.nclist';
+                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ncApprCount',
+                "caption":      lang.NC_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.ncApprCount);
+                    if (options.data.ncApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -921,11 +1268,55 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'caCount',
-                "caption":      lang.CA_ABBR,
+                "dataField":    'caAssignedCount',
+                "caption":      lang.CA_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.caCount);
-                    if (options.data.caCount > 0) {
+                    container.append(options.data.caAssignedCount);
+                    if (options.data.caAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "CA"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    144,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.correctiveaction.calist';
+                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'caApprCount',
+                "caption":      lang.CA_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.caApprCount);
+                    if (options.data.caApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -1008,11 +1399,55 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'chCount',
-                "caption":      lang.CH_ABBR,
+                "dataField":    'chAssignedCount',
+                "caption":      lang.CH_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.chCount);
-                    if (options.data.chCount > 0) {
+                    container.append(options.data.chAssignedCount);
+                    if (options.data.chAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "CH"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    652,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    440,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    440,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.complainthandling.chlist';
+                                params.menuAccessMap = 'CHfrmChProcess502';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'chApprCount',
+                "caption":      lang.CH_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.chApprCount);
+                    if (options.data.chApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -1090,11 +1525,50 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'dmCount',
-                "caption":      lang.DM_ABBR,
+                "dataField":    'dmAssignedCount',
+                "caption":      lang.DM_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.dmCount);
-                    if (options.data.dmCount > 0) {
+                    container.append(options.data.dmAssignedCount);
+                    if (options.data.dmAssignedCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "DM"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    393,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    424,
+                                            "operationValue": "262",
+                                            "criteriaValue":  [ "WE", "WA", "WR"  ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dmApprCount',
+                "caption":      lang.DM_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.dmApprCount);
+                    if (options.data.dmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -1220,11 +1694,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'apqCount',
-                "caption":      lang.ADV_PRODUCT_QUALITY,
+                "dataField":    'apqAssignedCount',
+                "caption":      lang.APQ_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.apqCount);
-                    if (options.data.apqCount > 0) {
+                    container.append(options.data.apqAssignedCount);
+                    if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -1249,6 +1723,48 @@ class DashboardService {
                                             "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.advproductquality.apqlist';
+                                params.menuAccessMap = 'APQfrmApqProcess1075';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'apqApprCount',
+                "caption":      lang.APQ_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.apqApprCount);
+                    if (options.data.apqApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "APQ"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1255,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    910,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    945,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -1284,12 +1800,12 @@ class DashboardService {
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    910,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         }
@@ -1306,11 +1822,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'rskCount',
-                "caption":      lang.RSK,
+                "dataField":    'rskAssignedCount',
+                "caption":      lang.RSK_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.rskCount);
-                    if (options.data.rskCount > 0) {
+                    container.append(options.data.rskAssignedCount);
+                    if (options.data.rskAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -1322,17 +1838,17 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    950,
+                                            "columnValue":    1176,
                                             "operationValue": "31",
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    1187,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    1187,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
                                         }
@@ -1340,7 +1856,49 @@ class DashboardService {
                                 };
                                 params.conditions = JSON.stringify(cond);
                                 let navigateToState = 'app.riskmanagement.rsklist';
-                                params.menuAccessMap = 'RSKfrmApqProcess1114';
+                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'rskApprCount',
+                "caption":      lang.RSK_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.rskApprCount);
+                    if (options.data.rskApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "RSK"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1176,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    1187,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    1241,
+                                            "operationValue": "5"
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.riskmanagement.rsklist';
+                                params.menuAccessMap = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1365,19 +1923,23 @@ class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    955,
+                                            "columnValue":    1215,
                                             "operationValue": "31",
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    1187,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    913,
+                                            "columnValue":    1187,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        },
+                                        {
+                                            "columnValue":    1221,
+                                            "operationValue": "110"
                                         }
                                     ]
                                 };
@@ -1392,11 +1954,11 @@ class DashboardService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'fmeCount',
-                "caption":      lang.FME_MODULE,
+                "dataField":    'fmeAssignedCount',
+                "caption":      lang.FME_ASSIGNED,
                 "cellTemplate": (container, options) => {
-                    container.append(options.data.fmeCount);
-                    if (options.data.fmeCount > 0) {
+                    container.append(options.data.fmeAssignedCount);
+                    if (options.data.fmeAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
@@ -1421,6 +1983,48 @@ class DashboardService {
                                             "columnValue":    1112,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                let navigateToState = 'app.failuremodeeffects.fmelist';
+                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
+                            })
+                            .appendTo(container);
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'fmeApprCount',
+                "caption":      lang.FME_APPR,
+                "cellTemplate": (container, options) => {
+                    container.append(options.data.fmeApprCount);
+                    if (options.data.fmeApprCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let params = {
+                                    "queryType": "FME"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    1257,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                        },
+                                        {
+                                            "columnValue":    1112,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ "WA" ]
+                                        },
+                                        {
+                                            "columnValue":    1166,
+                                            "operationValue": "5"
                                         }
                                     ]
                                 };
@@ -1464,6 +2068,10 @@ class DashboardService {
                                             "columnValue":    1112,
                                             "operationValue": "20",
                                             "criteriaValue":  [ "CLS" ]
+                                        },
+                                        {
+                                            "columnValue":    1146,
+                                            "operationValue": "110"
                                         }
                                     ]
                                 };
@@ -1598,19 +2206,31 @@ class DashboardService {
     getColumnsForCountAssignedRecords() {
         let ara = [
             'amCount',
-            'caCount',
+            'caAssignedCount',
+            'caApprCount',
             'caTaskCount',
-            'chCount',
-            'dmCount',
+            'chAssignedCount',
+            'chApprCount',
+            'dmAssignedCount',
+            'dmApprCount',
             'ipCommCritCount',
             'ipCriteriaCount',
             'manufacturingPlanCount',
-            'ncCount',
+            'ncAssignedCount',
+            'ncApprCount',
             'ncTaskCount',
             'riCommCritCount',
             'riCriteriaCount',
             'workOrderCount',
-            'fmeCount'
+            'fmeAssignedCount',
+            'fmeApprCount',
+            'fmeTaskCount',
+            'apqAssignedCount',
+            'apqApprCount',
+            'apqTaskCount',
+            'rskAssignedCount',
+            'rskApprCount',
+            'rskTaskCount'
         ];
         return ara;
     }

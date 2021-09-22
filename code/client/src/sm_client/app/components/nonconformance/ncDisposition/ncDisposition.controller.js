@@ -1,4 +1,4 @@
-// LINT_TAG 8B2B3530D24F04A733C33B88A4B0F4FCF555EB40534FCCAF1F3393F7B291876A
+// LINT_TAG B21B056325657341A5B28BDA7E60912026D969F45B1CE524C5C61B84A2A85D62
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1851,8 +1851,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     shouldCheckDispositionTaskPlanTemplates () {
-        return !this.isNullOrEmpty(this.ncLineItemOrig.disposition)
-        && !this.isNullOrEmpty(this.ncLineItem.disposition)
+        return this.ncLineItemOrig &&  !this.isNullOrEmpty(this.ncLineItemOrig.disposition)
+        && this.ncLineItem && !this.isNullOrEmpty(this.ncLineItem.disposition)
         && this.ncLineItemOrig.disposition != this.ncLineItem.disposition;
     }
 
@@ -2158,7 +2158,7 @@ class ncDispositionController extends NonconformanceController {
         angular.element( "#allocateDeallocate" ).modal( 'hide' );
         this.timeout(() => {
             this.domain.dispositionNeedsToBeSaved = true;
-            if (this.ncType.childDocType != null) {
+            if (this.ncType.childDocType != null && this.ncType.childDocType != "") {
                 let params = {
                     "typeCode":     this.ncType.childDocType,
                     "businessUnit": this.userData.businessUnit,

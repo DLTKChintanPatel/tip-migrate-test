@@ -1,7 +1,8 @@
-// LINT_TAG 468010CC89334F0CE407274C4AA3DF128198B36302F45826274013CEC7FC7CF3
+// LINT_TAG 96F1A7FDD12AD2A2764D11DBCE0699E96661552F927CA80F71E0FC41FB44BFC
 'use strict';
 import $log from 'hlog';
 import rskVoidController from '../rskVoid.controller';
+import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class rskVoidFormController extends rskVoidController {
     constructor(rskVoidFormService, dataService, $state, rskvoiddomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -177,8 +178,7 @@ class rskVoidFormController extends rskVoidController {
     }
 
     confirmVoid() {
-        let warningMessage = this.vari[0].RSK_VOID_WARNING;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.getVariMessage('RSK_VOID_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.getVoidAttachmentSetting();
@@ -207,13 +207,17 @@ class rskVoidFormController extends rskVoidController {
     }
 
     voidCommentCancel() {
-        angular.element('#voidCommentModal').modal('hide');
-        this.query.voidComment = "";
+        cancelAttachmentBars([ this.commentsAttachSettings ]).then(() => {
+            angular.element('#voidCommentModal').modal('hide');
+            this.query.voidComment = "";
+        });
     }
 
     voidCommentOK() {
-        angular.element('#voidCommentModal').modal('hide');
-        this.doVoid();
+        saveAttachmentBars([ this.commentsAttachSettings ]).then(() => {
+            angular.element('#voidCommentModal').modal('hide');
+            this.doVoid();
+        });
     }
 
     removeCurrentRecord() {
