@@ -1,4 +1,4 @@
-// LINT_TAG B9AFEC0C9C534B9FED3264C79A0DC3AF2F996C44932092B0170474C673E50789
+// LINT_TAG 5402B989EB324CEE9EB6D32E00DDDFF6BE2A336318A212D967F19F47C9FD09E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9696,6 +9696,10 @@ class DataService {
         return this.doPut("securityGroup/rskTypeRel/update", params);
     }
 
+    updateSecGrpToCmTypeRel(params) {
+        return this.doPut("securityGroup/cmTypeRel/update", params);
+    }
+
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
@@ -10297,6 +10301,11 @@ class DataService {
     getSecGrpToRskTypeRelList(params) {
         return this.doPut("securityGroup/rskTypeRel/list", params);
     }
+
+    getSecGrpToCmTypeRelList(params) {
+        return this.doPut("securityGroup/cmTypeRel/list", params);
+    }
+
     //Risk Management -> Rsk Type
     getRskTypeCurrentList(params) {
         return this.doPut('rsk/getRskTypeList', params);
