@@ -153,23 +153,16 @@
                                 </div>
                             </div>
                             <div class="col-sm-12">
-                                <div class = "row">
-                                    <div class="col-sm-5" style="text-align: right;">
-                                        <label>{{vm.vari[0].SERIALIZED_SOURCE_INSP}}</label>
-                                    </div>
-                                    <div class="col-sm-1" style="text-align: left;">
-                                        <input type="checkbox" ng-model="vm.siPartTraceBySerialNumber" ng-disabled="vm.disPartTraceBySerialNumber" ng-change="vm.updatePartTraceBySerialNum()"
-                                            ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
-                                        <br/>
-                                    </div>
-                                    <div class="col-sm-5" style="text-align: right;">
-                                        <label>{{vm.vari[0].TRACEABLE_SOURCE_INSP}}</label>
-                                    </div>
-                                    <div class="col-sm-1" style="text-align: left;">
-                                        <input type="checkbox" ng-model="vm.isLotControlled" ng-change="vm.updatePartTraceBySerialNum()"
-                                            ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
-                                        <br/>
-                                    </div>
+                                <div class="col-sm-6">
+                                    <label>{{vm.vari[0].SERIALIZED_SOURCE_INSP}}</label>
+                                    <input type="checkbox" ng-model="vm.siPartTraceBySerialNumber" ng-disabled="vm.disPartTraceBySerialNumber" ng-change="vm.updatePartTraceBySerialNum()"
+                                        ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label>{{vm.vari[0].TRACEABLE_SOURCE_INSP}}</label>
+                                    <input type="checkbox" ng-model="vm.isLotControlled" ng-change="vm.updatePartTraceBySerialNum()"
+                                        ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
+                                    <br/><br/>
                                 </div>
                             </div>
                             <div class="col-sm-12">

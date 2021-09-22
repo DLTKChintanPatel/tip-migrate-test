@@ -1,4 +1,4 @@
-// LINT_TAG AD83E2E51C0FEDFF1D3B71B025A8E2F58503C20F10D7C1DD303EFF696410DA68
+// LINT_TAG A78C643CC71FAD5BACFA3CA4EAF7285E23EB8DB69009310A54EC5D11F16429BA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -231,7 +231,7 @@ class SourceCreateController extends ComponentController {
                     this.siPartTraceBySerialNumber = null;
                 } else {
                     this.siPoRecord = data.siRecord;
-                    this.siPartRecord = data.siPartRecord; // !:
+                    this.siPartRecord = data.siPartRecord;
                     this.setDefaultSerialLotTraceability(this.siPartRecord);
                     // this.setSerialization();
                     this.siPoPartNumber = this.siPoRecord.partNumber;

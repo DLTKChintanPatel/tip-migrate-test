@@ -1,4 +1,4 @@
-// LINT_TAG 9F356E4FFE717046BE249DE7BDA607E652A3746932DD255068F34010774F8DBE
+// LINT_TAG 7FEBE450E3ABBB71BAB3CFA5999F3682266215E36688D31EEF26D66B45894310
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -951,7 +951,7 @@ class ReceivingInspectionController extends ComponentController {
             this.receivingInspectionService.saveRITransactList(params).then(data => {
                 if (data.message) {
                     return this.handleTransactListValidation(data.message, serialOnly).then(res => {
-                        res.yes = true && this.reinspectionConfirmed;
+                        res.yes = this.reinspectionConfirmed;
                         resolve(res);
                     }).catch(err => reject(err));
                 } else {
