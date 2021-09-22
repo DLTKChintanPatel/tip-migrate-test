@@ -1,4 +1,4 @@
-// LINT_TAG 2F3CE406A1A545C2854FC0C3ACF0B01FDA696198C405945A75116E24599B5865
+// LINT_TAG 2C50DB31BB3B09E549285E8EF378D89F953DE69057F2BE6D920A08C6B893A509
 'use strict';
 
 class Enums {
@@ -1867,6 +1867,28 @@ class Enums {
         // Item Master Interval Control List Grid
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
+
+        // Events List grid
+        this.EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer";
+        this.EVENTS_LIST_GENERIC_NAME = "eventsListGenericName";
+
+        // Events Audit List grid
+        this.EVENTS_AUDIT_LIST_GRID_CONTAINER = "eventsAuditListGridContainer";
+        this.EVENTS_AUDIT_LIST_GENERIC_NAME = "eventsAuditListGenericName";
+
+        // Event Part Number Relation List grid
+        this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
+        this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
+        
+        // Event Segment Relation List grid
+        this.EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer";
+        this.EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName";
+
+        // Event Segment Relation Related Part Number List grid
+        this.EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER = "eventSegmentRelPartsListGridContainer";
+        this.EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName";
+
+        this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 
         // CM Type relation approval group
         this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer";

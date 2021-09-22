@@ -1,4 +1,4 @@
-// LINT_TAG 42CE10C7E0D4C89CCC6776DA919330FA2B75D9391961AFAA761D881292067847
+// LINT_TAG A8E6310101638C3E8F8515ACCE1657D992214A1204659784E5A4342FE902B6B5
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -82,9 +82,9 @@ class ItemMasterRelatedSegments extends ItemMasterController {
         if ( this.vari ) {
             this.relatedSegmentListGridConfig = this.listGetGridConfig( this );
         } else {
-            $scope.$on( 'LANGUAGE_READY', function () {
-                self.vari = self.dataService.returnLanguage();
-                self.relatedSegmentListGridConfig = self.listGetGridConfig( self );
+            $scope.$on( 'LANGUAGE_READY', () => {
+                this.vari = this.dataService.returnLanguage();
+                this.relatedSegmentListGridConfig = this.listGetGridConfig( this );
             } );
         }
 
@@ -532,7 +532,7 @@ class ItemMasterRelatedSegments extends ItemMasterController {
                 this.itemmasterdomain.createNewDisable = false;
                 this.itemmasterdomain.deleteDisable = false;
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
@@ -563,17 +563,6 @@ class ItemMasterRelatedSegments extends ItemMasterController {
                 break;
         }
         return doLogout;
-    }
-
-    warnClickOK () {
-        switch ( this.okExecute ) {
-            case "methodReset":
-                this.resetMethod();
-                break;
-            default:
-                break;
-        }
-        this.okExecute = null;
     }
 }
 
