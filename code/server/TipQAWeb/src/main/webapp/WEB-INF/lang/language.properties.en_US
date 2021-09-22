@@ -4557,7 +4557,6 @@ SUPPLIER_LETTER_TYPE=Supplier Letter Type
 GT_LABEL=GT Label
 REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD=Required Text to be Entered in Results Field
 INSPECTION_LEVEL=Inspection Level
-DUPLICATE_PART_CRITICALITY_CODE=A duplicate Active or Part Criticality Code exists. Please re-enter
 CONTROL_SAMPLING_FIRST_ARTICLE_AND_SKIP_LOT_INSPECTION_AT_MASTER_BU_LEVEL=Control Sampling, First Article and Skip Lot Inspection at the Master Business Unit Level
 CHART=Chart
 DISPLAY_DOC_PAST_DUE_DATE=Allow DM Viewer to display document with a past due Periodic Review date
@@ -11145,4 +11144,5 @@ THE_RECEIVER_TRACEABILITY_DOES_NOT_MATCH_WITH_LINKED_SI_TRACEABILITY = The Recei
 PRODUCT_SUBGROUP=Product Sub Group
 ENTER_PRODUCT_SUBGROUP=Please enter a Product Sub Group
 DUPLICATE_PRODUCT_SUBGROUP=A Duplicate Product Sub Group already exists. Please re-enter.
+DUPLICATE_PART_CRITICALITY_CODE= A Duplicate Part Criticality Code already exists. Please re-enter.
 
