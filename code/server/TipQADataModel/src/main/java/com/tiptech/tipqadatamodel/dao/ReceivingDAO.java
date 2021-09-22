@@ -1,4 +1,4 @@
-// LINT_TAG D51D0A29D2A66757230639295FAB2101EEE4DD69878CC9AA5188E46626AFC1B4
+// LINT_TAG C71292FEB1242BD337F97A4FED77C45598A3DC07A54BEC0A7BD3EB12C7B83A7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2637,7 +2637,7 @@ public class ReceivingDAO extends BaseDAO {
                 + "       WHERE rt.R_STATUS <> 'I' AND (rr.R_STATUS != 'I' OR rr.R_STATUS is NUll) AND (sr.R_STATUS  <> 'I' OR sr.R_STATUS is NULL) \n"
                 + "       AND rt.BUSINESS_UNIT IN (:buList) AND rt.PART_NUMBER = :partNumber AND rt.R_STATUS = 'A'\n");
         if (serialNums != null && !serialNums.isEmpty()) {
-            sb.append("      AND rt.BEGINNING_SN  IN (:beginningSn)\n"); // :!
+            sb.append("      AND rt.BEGINNING_SN  IN (:beginningSn)\n");
         }
         if (StringUtils.isNotEmpty(receiverNum)) {
             sb.append("      AND rt.RECEIVER_NUM <> :receiverNum\n");
