@@ -1,4 +1,4 @@
-// LINT_TAG C3FFB4EB361099867D5548DFF93F39CAC80397AC2513504E0B739D31D3D13FC
+// LINT_TAG EE1BD73AC7B9F2BCD0585983FEBAE7955709D834132FF79F37A2D5C65FABF80B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2551,7 +2551,7 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTransHist214 ? this.userData.menuAccessMap.SNfrmSnTransHist214.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214') && this.userData.licenseInfo.fleetManagement,
                                         "name":       lang.EVENTS,
                                         "url":        "app.codemaintenance.events.eventsquery",
                                         "parentName": "app.codemaintenance.events",
