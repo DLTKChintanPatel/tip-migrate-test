@@ -11154,3 +11154,6 @@ DUPLICATE_CM_TYPE_TO_CA_TYPE_REL = A duplicate CM Type to CA Type Relationship a
 CM_TYPE_CA_TYPE_REL_NOT_FOUND = CM Type to CA Type Relationship not found.
 PLEASE_ENTER_VALID_CA_TYPE = Please enter valid CA Type before continuing.
 CM_TYPE_YOU_ARE_DELETING_IS_USED_BY_ACTIVE_DOCUMENT_DO_YOU_WISH_TO_CONTINUE = The CM Type you are about to delete is used by existing Documents that are not Closed or Voided. Do you wish to continue?
+DELETE_TASK_CONFIRM = Are you sure you wish to delete the selected task?
+COMPLETE_TASK_CONFIRM = Are you sure you wish to complete the selected task?
+REOPEN_TASK_CONFIRM = Are you sure you wish to reopen the selected task?
