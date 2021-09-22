@@ -1,4 +1,4 @@
-// LINT_TAG B38194B7841244876C1D0A65254BB02B786635A295B70A0D98B1C951DDC4AA
+// LINT_TAG 4DF42F78D44394E890483C0EA9B7FA893DC3D47383C798A645B6E6984D07934A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
@@ -83,12 +83,12 @@ public class ConditionalFormatDAO extends BaseDAO {
     }
 
     public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientListDTO(
-            String ownerId, String moduleType) {
-        return getEmailRecipientListDTO(ownerId, moduleType, null);
+            String ownerId, String moduleType, String businessUnit) {
+        return getEmailRecipientListDTO(ownerId, moduleType, null, businessUnit);
     }
 
     public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientListDTO(
-            String ownerId, String moduleType, String formatName) {
+            String ownerId, String moduleType, String formatName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(200);
@@ -103,9 +103,12 @@ public class ConditionalFormatDAO extends BaseDAO {
             sql.append(" AND FORMAT_NAME = :formatName");
         }
 
+        sql.append(" AND GD.BUSINESS_UNIT = :businessUnit");
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ownerId", ownerId);
         query.setParameter("moduleType", moduleType);
+        query.setParameter("businessUnit", businessUnit);
         if (formatName != null && !formatName.isEmpty()) {
             query.setParameter("formatName", formatName);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 766A6608AB7343357D8ABE044F5731F0DEB7C892A00B8B076C452D60F7CC0C60
+// LINT_TAG CFD78A22E77D0DB0DE43A332A6C7DDB93E1139579779DC0133754678EB17BF90
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
@@ -57,9 +57,9 @@ public class ConditionalFormatService {
     private ConditionalFormatEmailHistoryDAO emailHistoryDAO;
 
     private Map<String, List<ConditionalFormatEmailRecipientDTO>>
-            getRecipientMap(String userId, String moduleId) {
+            getRecipientMap(String userId, String moduleId, String businessUnit) {
         List<ConditionalFormatEmailRecipientDTO> emailRList
-                = conditionalFormatDAO.getEmailRecipientListDTO(userId, moduleId);
+                = conditionalFormatDAO.getEmailRecipientListDTO(userId, moduleId, businessUnit);
 
         Map<String, List<ConditionalFormatEmailRecipientDTO>> recipientMap
                 = new HashMap<>();
@@ -79,6 +79,11 @@ public class ConditionalFormatService {
             currentList.add(item);
         });
         return recipientMap;
+    }
+
+    private Map<String, List<ConditionalFormatEmailRecipientDTO>> getRecipientMap(String userId, String moduleId) {
+        String businessUnit = userInfo.getBusinessUnit();
+        return getRecipientMap(userId, moduleId, businessUnit);
     }
 
     public ConditionalFormatListResultDTO getList(ConditionalFormatListRequestDTO request) throws Throwable {
