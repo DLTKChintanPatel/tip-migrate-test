@@ -1,4 +1,4 @@
-// LINT_TAG F6E3DBF2A4D95F56E42FB10FBB91666786B3DC3ED28462647E8FEC5477EDEB03
+// LINT_TAG 19306C32BAC6EAE462E1FA636AB7CEA79FC6B4C05D0751107DBB2213CD1CD824
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,23 +9,25 @@ package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.HibernateException;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 
-import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.HibernateException;
-import org.hibernate.SessionFactory;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 //import org.hibernate.boot.Metadata;
 //import org.hibernate.boot.MetadataSources;
 //import org.hibernate.boot.registry.StandardServiceRegistry;
 //import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.hibernate.cfg.Configuration;
 
 /**
  *
@@ -72,6 +74,9 @@ public final class HostConnectionUtils {
                                 interfaceProfile.getDbConnUrl(), interfaceProfile.getSchemaName(), interfaceProfile.getSchemaPassword());
                         sessionFactories.put(sessionFactoryKey, sessionFactoryHost);
                     }
+                    interfaceProfilesForERP.put(sessionFactoryKey, interfaceProfile);
+                    response = true;
+                } else if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
                     interfaceProfilesForERP.put(sessionFactoryKey, interfaceProfile);
                     response = true;
                 }

@@ -10,7 +10,7 @@
           <param name="sequence">SN_EVENT_HIST_SEQ</param>
       </generator>
     </id>
-    <property name="snEventPk" type="string">
+    <property name="snEventPk" type="long">
       <column name="SN_EVENT_PK" precision="10" scale="0" not-null="true"/>
     </property>
     <property name="eventType" type="string">
