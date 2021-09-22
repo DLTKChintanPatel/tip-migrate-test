@@ -21,7 +21,7 @@
         <comment>Bubble No: The number of the bubble on the drawing.</comment>
       </column>
     </property>
-    <property name="bubbleLocation" type="clob">
+    <property name="bubbleLocationClob" type="clob">
       <column name="BUBBLE_LOCATION">
         <comment>Bubble Location: Stores the location where the bubble is located in the drawing.</comment>
       </column>
@@ -31,7 +31,7 @@
         <comment>Bubble State: denotes if the bubble is accepted state or not. </comment>
       </column>
     </property>
-    <property name="bubbleText" type="clob">
+    <property name="bubbleTextClob" type="clob">
       <column name="BUBBLE_TEXT">
         <comment>Bubble State: stores the recognized text for the bubble. </comment>
       </column>
@@ -46,7 +46,7 @@
         <comment>Mapped Field: denotes which header field the bubble is mapped to.</comment>
       </column>
     </property>
-    <property name="charDimProperties" type="clob">
+    <property name="charDimPropertiesClob" type="clob">
       <column name="CHAR_DIM_PROPERTIES">
         <comment>Characteristics Dimensions Properties: the charecter dimension row values for the bubble. </comment>
       </column>

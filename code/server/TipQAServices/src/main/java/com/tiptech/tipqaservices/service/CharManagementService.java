@@ -1,4 +1,4 @@
-// LINT_TAG 4B7F8D4B11C0B23FDF21906F8D20CFAC598352CDF7D6A87767505B6526428DEC
+// LINT_TAG 562A918F54FEF814BD3A993B311502E9FBA4D5EDC09A7871B272B1827D30AAD5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -17,7 +17,6 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.GCharMngmntBubbleResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -167,14 +166,14 @@ public class CharManagementService {
         return resultDTO;
     }
 
-    private void prepareAndSaveRecord (GCharManagement record, boolean newRecord, List<GCharMngmntBubbleResultDTO> bubblesList) throws Exception {
+    private void prepareAndSaveRecord (GCharManagement record, boolean newRecord, List<GCharMngmntBubbles> bubblesList) throws Exception {
         Date curDate = dateUtils.getCurrentUTCDate();
         record.setRevision(newRecord ? 1L : record.getRevision() + 1L);
         record.setWhoModified(userInfo.getLoginId());
         record.setDateModified(curDate);
         List<GCharMngmntBubbles> bubblesToSave = new ArrayList<>();
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
-            for (GCharMngmntBubbleResultDTO bubble : bubblesList) {
+            for (GCharMngmntBubbles bubble : bubblesList) {
                 bubblesToSave.add(prepareBubbleToSave(bubble, curDate));
             }
         }
@@ -194,7 +193,7 @@ public class CharManagementService {
         CharManagementCompleteResponseDTO response;
         Date curDate = dateUtils.getCurrentUTCDate();
         GCharManagement record = request.getCharManagement();
-        List<GCharMngmntBubbleResultDTO> bubblesList = request.getBubbles();
+        List<GCharMngmntBubbles> bubblesList = request.getBubbles();
 
         if ("RI".equals(request.getModuleType())) {
             response = createRiCriteriaRecords(session, bubblesList, record, curDate);
@@ -214,20 +213,20 @@ public class CharManagementService {
         return response;
     }
 
-    private CharManagementCompleteResponseDTO createRiCriteriaRecords(Session session, List<GCharMngmntBubbleResultDTO> bubblesList,
+    private CharManagementCompleteResponseDTO createRiCriteriaRecords(Session session, List<GCharMngmntBubbles> bubblesList,
                                                      GCharManagement record, Date curDate) throws Exception {
         CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
         List<RiCriteria> criteriaList = new ArrayList<>();
         Map<String, Long> criteriaToBubble = new HashMap<>();
         RiSetup riSetup = riCriteriaDAO.getRiSetup(record.getBusinessUnit());
         bubblesList = bubblesList.stream()
-                .sorted(Comparator.comparingLong(GCharMngmntBubbleResultDTO::getBubbleNo)).collect(Collectors.toList());
+                .sorted(Comparator.comparingLong(GCharMngmntBubbles::getBubbleNo)).collect(Collectors.toList());
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
-            for (GCharMngmntBubbleResultDTO bubble : bubblesList) {
+            for (GCharMngmntBubbles bubble : bubblesList) {
                 if ("H".equals(bubble.getBubbleType()) || "C".equals(bubble.getBubbleState())) {
                     continue;
                 }
-                JsonNode critRows = JsonHelper.stringToJSON(bubble.getCharDimPropertiesString());
+                JsonNode critRows = JsonHelper.stringToJSON(bubble.getCharDimProperties());
 
                 for (int i = 0; i < critRows.size(); i++) {
                     JsonNode critRow = critRows.get(i);
@@ -269,18 +268,18 @@ public class CharManagementService {
         return response;
     }
 
-    private CharManagementCompleteResponseDTO createIpCriteriaRecords(Session session, List<GCharMngmntBubbleResultDTO> bubblesList,
+    private CharManagementCompleteResponseDTO createIpCriteriaRecords(Session session, List<GCharMngmntBubbles> bubblesList,
                                                      GCharManagement record, Date curDate) throws Exception {
         CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
         List<IpCriteria> criteriaList = new ArrayList<>();
         Map<String, Long> criteriaToBubble = new HashMap<>();
         IpSetup ipSetup = inspectionDAO.getIpSetup(record.getBusinessUnit());
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
-            for (GCharMngmntBubbleResultDTO bubble : bubblesList) {
+            for (GCharMngmntBubbles bubble : bubblesList) {
                 if ("H".equals(bubble.getBubbleType())) {
                     continue;
                 }
-                JsonNode critRows = JsonHelper.stringToJSON(bubble.getCharDimPropertiesString());
+                JsonNode critRows = JsonHelper.stringToJSON(bubble.getCharDimProperties());
 
                 for (int i = 0; i < critRows.size(); i++) {
                     JsonNode critRow = critRows.get(i);
@@ -521,16 +520,11 @@ public class CharManagementService {
         }
     }
 
-    private GCharMngmntBubbles prepareBubbleToSave(GCharMngmntBubbleResultDTO bubble, Date curDate) throws Exception {
-        GCharMngmntBubbles bubbleToSave = new GCharMngmntBubbles();
-        BeanUtils.copyProperties(bubble, bubbleToSave);
-        bubbleToSave.setRevision(bubbleToSave.getgCharMngmntBubblesPk() == 0L ? 1L : bubbleToSave.getRevision() + 1L);
-        bubbleToSave.setWhoModified(userInfo.getLoginId());
-        bubbleToSave.setDateModified(curDate);
-        bubbleToSave.setBubbleLocation(StringHelper.stringToClob(bubble.getBubbleLocationString()));
-        bubbleToSave.setBubbleText(StringHelper.stringToClob(bubble.getBubbleTextString()));
-        bubbleToSave.setCharDimProperties(StringHelper.stringToClob(bubble.getCharDimPropertiesString()));
-        return bubbleToSave;
+    private GCharMngmntBubbles prepareBubbleToSave(GCharMngmntBubbles bubble, Date curDate) throws Exception {
+        bubble.setRevision(bubble.getgCharMngmntBubblesPk() == 0L ? 1L : bubble.getRevision() + 1L);
+        bubble.setWhoModified(userInfo.getLoginId());
+        bubble.setDateModified(curDate);
+        return bubble;
     }
 
     private CharManagementSaveRequestDTO prepareDuplicateResponse(GCharManagement record) throws Exception {

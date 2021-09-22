@@ -1,11 +1,17 @@
-// LINT_TAG 9F9F28642B456DB861B80B561BDF42AABE6D0715E68CF1B17E0B86703E06CFDA
+// LINT_TAG CF8C2EFF8E036E783078DC05CA3565232A7626F9374B15ECF4883E0F608642B1
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -14,12 +20,9 @@ public class GCharMngmntBubbles extends DomainBase {
     private long gCharMngmntBubblesPk;
     private long gCharManagementPk;
     private Long bubbleNo;
-    private Clob bubbleLocation;
     private String bubbleState;
-    private Clob bubbleText;
     private String bubbleType;
     private String mappedField;
-    private Clob charDimProperties;
     private String businessUnit;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
@@ -28,6 +31,24 @@ public class GCharMngmntBubbles extends DomainBase {
     private String rStatus;
     private long revision;
     private long pageNo;
+    private String bubbleLocation;
+    private String bubbleText;
+    private String charDimProperties;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CHAR_DIM_PROPERTIES", columnDefinition = "CLOB", nullable = true)
+    private Clob charDimPropertiesClob;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "BUBBLE_TEXT", columnDefinition = "CLOB", nullable = true)
+    private Clob bubbleTextClob;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "BUBBLE_LOCATION", columnDefinition = "CLOB", nullable = true)
+    private Clob bubbleLocationClob;
 
     public long getgCharMngmntBubblesPk() {
         return gCharMngmntBubblesPk;
@@ -53,28 +74,12 @@ public class GCharMngmntBubbles extends DomainBase {
         this.bubbleNo = bubbleNo;
     }
 
-    public Clob getBubbleLocation() {
-        return bubbleLocation;
-    }
-
-    public void setBubbleLocation(Clob bubbleLocation) {
-        this.bubbleLocation = bubbleLocation;
-    }
-
     public String getBubbleState() {
         return bubbleState;
     }
 
     public void setBubbleState(String bubbleState) {
         this.bubbleState = bubbleState;
-    }
-
-    public Clob getBubbleText() {
-        return bubbleText;
-    }
-
-    public void setBubbleText(Clob bubbleText) {
-        this.bubbleText = bubbleText;
     }
 
     public String getBubbleType() {
@@ -133,19 +138,65 @@ public class GCharMngmntBubbles extends DomainBase {
         this.revision = revision;
     }
 
-    public Clob getCharDimProperties() {
-        return charDimProperties;
-    }
-
-    public void setCharDimProperties(Clob charDimProperties) {
-        this.charDimProperties = charDimProperties;
-    }
-
     public long getPageNo() {
         return pageNo;
     }
 
     public void setPageNo(long pageNo) {
         this.pageNo = pageNo;
+    }
+
+    public String getBubbleLocation() {
+        return bubbleLocation;
+    }
+
+    public void setBubbleLocation(String bubbleLocation) throws Exception {
+        this.bubbleLocation = bubbleLocation;
+        this.bubbleLocationClob = StringHelper.stringToClob(bubbleLocation);
+    }
+
+    public String getBubbleText() {
+        return bubbleText;
+    }
+
+    public void setBubbleText(String bubbleText) throws Exception {
+        this.bubbleText = bubbleText;
+        this.bubbleTextClob = StringHelper.stringToClob(bubbleText);
+    }
+
+    public String getCharDimProperties() {
+        return charDimProperties;
+    }
+
+    public void setCharDimProperties(String charDimProperties) throws Exception {
+        this.charDimProperties = charDimProperties;
+        this.charDimPropertiesClob = StringHelper.stringToClob(charDimProperties);
+    }
+
+    public Clob getCharDimPropertiesClob() {
+        return charDimPropertiesClob;
+    }
+
+    public void setCharDimPropertiesClob(Clob charDimPropertiesClob) throws Exception {
+        this.charDimPropertiesClob = charDimPropertiesClob;
+        this.charDimProperties = StringHelper.clobToString(charDimPropertiesClob);
+    }
+
+    public Clob getBubbleTextClob() {
+        return bubbleTextClob;
+    }
+
+    public void setBubbleTextClob(Clob bubbleTextClob) throws Exception {
+        this.bubbleTextClob = bubbleTextClob;
+        this.bubbleText = StringHelper.clobToString(bubbleTextClob);
+    }
+
+    public Clob getBubbleLocationClob() {
+        return bubbleLocationClob;
+    }
+
+    public void setBubbleLocationClob(Clob bubbleLocationClob) throws Exception {
+        this.bubbleLocationClob = bubbleLocationClob;
+        this.bubbleLocation = StringHelper.clobToString(bubbleLocationClob);
     }
 }
