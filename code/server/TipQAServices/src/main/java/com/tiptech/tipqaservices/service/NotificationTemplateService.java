@@ -1,4 +1,4 @@
-// LINT_TAG AD42D37D5F18A13CBDCC6737F13702A0DA35545E3FCA8CF8BD2F2A808358B374
+// LINT_TAG E15486D3CC0E97874ADEA18A4F11CFE2539983D60228064560C9A622DD4A197A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -4056,94 +4056,6 @@ public class NotificationTemplateService {
         }
     }
 
-    public Pair<Boolean,Set<String>> writeEmailRecordForCm(Session session, CmRecord cmRecord, String templateDescription, String comments,
-                                                            String toId, String ccLoginId, boolean escalation,
-                                                            boolean isTaskAssignee, CmTaskPlan taskPlanRecord,  boolean forApprovals) throws Exception {
-        boolean result;
-        String taskAssignedTo = taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null;
-        Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
-        if (cmRecord != null) {
-            if (templateDescription == null || templateDescription.isEmpty()) {
-                //TODO: Need to update when cm type notification template is implemented
-                  templateDescription = escalation ? "Default APQ Escalation Template" : "Default APQ Reassignment Template";
-//                templateDescription = escalation ? "Default CM Escalation Template" : "Default CM Notification Template";
-            }
-            TEmailOptions emailOptions = this.getEmailOptions(session, cmRecord.getBusinessUnit());
-
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(cmRecord.getBusinessUnit());
-
-            //TODO: Need to change APQ to CM
-            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
-                    templateDescription, "APQ", businessUnitList);
-            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
-            if (notificationTemplateDb != null) {
-                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
-            } else {
-                notificationTemplate = null;
-            }
-
-            Map<String, String> emailByLogin = new HashMap<>();
-            Map<String, String> nameByLogin = new HashMap<>();
-            Set<String> primaryLogins = new HashSet<>();
-            Set<String> ccLogins = new HashSet<>();
-
-            if (StringUtils.isEmpty(toId)) {
-                toId = cmRecord.getCmWhoResp();
-            }
-            String rtype = processRecipientIdForEmail(session, toId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.CM, false, forApprovals);
-            if ("U".equals(rtype) && escalation && !updateCCForEscalation(session, ccLogins, !isTaskAssignee ? cmRecord.getCmWhoResp() : taskAssignedTo,
-                    toId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.CM)) {
-                return response;
-            }
-
-            if (!toId.equals(cmRecord.getCmWhoResp()) && !escalation && !isTaskAssignee) {
-                toId = cmRecord.getCmWhoResp();
-                rtype = processRecipientIdForEmail(session, toId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.CM, false, forApprovals);
-            }
-
-            if (StringUtils.isNotEmpty(ccLoginId)) {
-                processRecipientIdForEmail(session, ccLoginId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.CM, true, forApprovals);
-            }
-
-            ccLogins.removeAll(primaryLogins);
-
-            String userLogin = "";
-            try {
-                userLogin = userInfo.getLoginId();
-            } catch (Exception e) {
-                // will arrive here if coming from cron job, as there is no userInfo object
-            }
-
-            primaryLogins.remove(userLogin);
-            ccLogins.remove(userLogin);
-
-//            if (primaryLogins.isEmpty() && !ccLogins.isEmpty()) {
-//                primaryLogins.addAll(ccLogins);
-//                ccLogins.removeAll(ccLogins);
-//            }
-
-            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
-                primaryLogins.add(userLogin);
-            }
-
-            String sep = System.lineSeparator();
-
-            if (isTaskAssignee) {
-                notificationTemplate.setContentText(
-                        notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
-                                "email because one or more tasks have been assigned to you. Please review the document for further details.<b>");
-            }
-
-            result = sendCmEmail(session, notificationTemplate, templateDescription,
-                    escalation, cmRecord, emailOptions, rtype,
-                    comments, primaryLogins, ccLogins, emailByLogin, taskPlanRecord, forApprovals);
-            response = new Pair<>(result, primaryLogins);
-        }
-        session.flush();
-        return response;
-    }
-
     @Transactional
     public EmailResponseDTO writeEmailRecordForFmeEscalation(FmeRecord fmeRecord, String templateDescription, String comments,
                                                              boolean isTaskAssignee, FmeTaskPlanDTO taskPlanRecord) throws Exception {
@@ -5095,5 +5007,125 @@ public class NotificationTemplateService {
             }
         }
         return text;
+    }
+
+    public Pair<Boolean,Set<String>> writeEmailRecordForCm(Session session, CmRecord cmRecord, String templateDescription, String comments,
+                                                            String toId, String ccLoginId, boolean escalation,
+                                                            boolean isTaskAssignee, CmTaskPlan taskPlanRecord,  boolean forApprovals) throws Exception {
+        boolean result;
+        String taskAssignedTo = taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null;
+        Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
+        if (cmRecord != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = escalation ? "Default CM Escalation Template" :
+                        (isTaskAssignee? "Default CM Task Plan Template" : "Default CM Notification Template");
+            }
+            TEmailOptions emailOptions = this.getEmailOptions(session, cmRecord.getBusinessUnit());
+
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(cmRecord.getBusinessUnit());
+
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "CM", businessUnitList);
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate = null;
+            }
+
+            Map<String, String> emailByLogin = new HashMap<>();
+            Map<String, String> nameByLogin = new HashMap<>();
+            Set<String> primaryLogins = new HashSet<>();
+            Set<String> ccLogins = new HashSet<>();
+
+            if (StringUtils.isEmpty(toId)) {
+                toId = cmRecord.getCmWhoResp();
+            }
+            String rtype = processRecipientIdForEmail(session, toId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.CM, false, forApprovals);
+            if ("U".equals(rtype) && escalation && !updateCCForEscalation(session, ccLogins, !isTaskAssignee ? cmRecord.getCmWhoResp() : taskAssignedTo,
+                    toId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.CM)) {
+                return response;
+            }
+
+            if (!toId.equals(cmRecord.getCmWhoResp()) && !escalation && !isTaskAssignee) {
+                toId = cmRecord.getCmWhoResp();
+                rtype = processRecipientIdForEmail(session, toId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.CM, false, forApprovals);
+            }
+
+            if (StringUtils.isNotEmpty(ccLoginId)) {
+                processRecipientIdForEmail(session, ccLoginId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.CM, true, forApprovals);
+            }
+
+            ccLogins.removeAll(primaryLogins);
+
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception ex) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
+            }
+
+            String sep = System.lineSeparator();
+
+            if (isTaskAssignee) {
+                notificationTemplate.setContentText(
+                        notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
+                                "email because one or more tasks have been assigned to you. Please review the document for further details.<b>");
+            }
+
+            result = sendCmEmail(session, notificationTemplate, templateDescription,
+                    escalation, cmRecord, emailOptions, rtype,
+                    comments, primaryLogins, ccLogins, emailByLogin, taskPlanRecord, forApprovals);
+            response = new Pair<>(result, primaryLogins);
+        }
+        session.flush();
+        return response;
+    }
+
+    @Transactional
+    public EmailResponseDTO writeEmailRecordForCmEscalation(CmRecord cmRecord, String templateDescription, String comments,
+                                                             boolean isTaskAssignee, CmTaskPlan taskPlanRecord) throws Exception {
+
+        boolean isEmailSent = false;
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
+        emailResponse.setSentSuccess(false);
+        AcIds acIds = null;
+        String toId = "";
+        String lastEscLoginid = (isTaskAssignee) ? taskPlanRecord.getLastEscLoginid() : cmRecord.getLastEscLoginid();
+
+        if (!isNullorEmpty(lastEscLoginid)) {
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(lastEscLoginid, cmRecord.getBusinessUnit());
+            if (acIdsBums != null) {
+                toId = acIdsBums.getSupervisor();
+            }
+        } else {
+            toId = (isTaskAssignee) ? taskPlanRecord.getAssignTo() : cmRecord.getCmWhoResp();
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        if (!isNullorEmpty(toId)) {
+            isEmailSent = writeEmailRecordForCm(session, cmRecord, templateDescription, comments,
+                    toId, null, true,
+                    isTaskAssignee, taskPlanRecord, false).getLeft();
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+        }
+        if(!isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
+            acIds = businessUnitDAO.getAcIds(session, toId);
+        }
+        if (isEmailSent) {
+            emailResponse.setLastSuccessfulSentId(acIds);
+            emailResponse.setSentSuccess(true);
+        }
+
+        return emailResponse;
     }
 }

@@ -11171,3 +11171,6 @@ USE_FOR_CM_ESCALATION = Use for CA Escalation
 CM_LOGIN_ID_RELATION = CM Login ID Relation
 REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL = Require Completed Change Management Record for Manufacturing Plan Revision Approval
 REQUIRE_COMPLETE_CM_RECORD_FOR_DOCUMENT_REVISION_RELEASE = Require Completed Change Management Record for Document Revision Release
+DELETE_TASK_CONFIRM = Are you sure you wish to delete the selected task?
+COMPLETE_TASK_CONFIRM = Are you sure you wish to complete the selected task?
+REOPEN_TASK_CONFIRM = Are you sure you wish to reopen the selected task?
