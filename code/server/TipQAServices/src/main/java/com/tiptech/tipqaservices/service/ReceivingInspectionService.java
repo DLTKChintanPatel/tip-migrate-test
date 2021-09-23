@@ -7501,9 +7501,6 @@ public class ReceivingInspectionService {
         } else {
             //Handle LOT, SERIAL, etc... 
             boolean shouldCorrectPreviousTransaction = !("T".equals(bu.getSendOnlyCompletedReceiver()));
-            if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
-                shouldCorrectPreviousTransaction = true;
-            }
             Map< String, Map<String, BigDecimal> > hostOrderNumberToQtyMap = mergeRiTransactQuantityByHostOrderNumber(transactList, olRiTransactList, riTransToUpdate, shouldCorrectPreviousTransaction);
             for(String hostOrderNumber: hostOrderNumberToQtyMap.keySet()) {
                 Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
@@ -7533,7 +7530,8 @@ public class ReceivingInspectionService {
         }
 
         //If we are not inserting record in G_HOST_TRANS then do not need to insert in G_HOST_TRANS_DISP (SendOnlyCompletedReceiver is only applicable for oracle)
-        if (MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+        if ((MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))
+                && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
             return;
         }
 
@@ -7977,7 +7975,8 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         */} else {
-            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver()) && MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType())) {
+            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())
+                    && (MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))) {
                 return;
             } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");

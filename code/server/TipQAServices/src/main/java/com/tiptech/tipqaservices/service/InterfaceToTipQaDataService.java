@@ -1,4 +1,4 @@
-// LINT_TAG 320772BB2CC1D13680B175AD667B0BD2E14BBF9257BBBD98F805DF2E7BEFD71D
+// LINT_TAG D24678C38861047495B3A34C6294937E2C70268B48AC35E007D0648DC5876C9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6367,6 +6367,7 @@ public class InterfaceToTipQaDataService {
         boolean isCombined = false;
         boolean prefixReceiver = false;
         boolean previouslyCombined = false;
+        boolean isFromOracle = false;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
@@ -6375,6 +6376,7 @@ public class InterfaceToTipQaDataService {
                 stgReceiver.getPartNumber());
         Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
         if ("ORACLE".equals(agentInfo.getMrpType())) {
+            isFromOracle = true;
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             isCombined = !isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
             if (agentOptions.prefixReceiver != null && agentOptions.prefixReceiver) {
@@ -6400,7 +6402,7 @@ public class InterfaceToTipQaDataService {
         }
 
         previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
-                    stgReceiver.getHostOrderNumber());
+                    stgReceiver.getHostOrderNumber(), isFromOracle);
 
         if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()) && !previouslyCombined )) {
 
@@ -7232,11 +7234,15 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
                     //TM Personnel UPDATE Begins
                     TmPersonnel tmPersonnel = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) || isIntegratingActiveDirectory(agentInfo)) {
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     } else {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
                                 stgPersonnel.getPersonnelId());
+                    }
+
+                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && isIntegratingActiveDirectory(agentInfo)) {
+                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     }
 
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
@@ -7344,7 +7350,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Updating Login Record : Login Id " + stgPersonnel.getLoginid() + " Personnel Id :" + stgPersonnel.getPersonnelId(), logs);
+                                "Updating Login Record : " + getLoginIdRecordLog(stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias(), stgPersonnel.getPersonnelId()), logs);
                         AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs,
                                 stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
                         Boolean newRecord = Boolean.FALSE;
@@ -7467,6 +7473,11 @@ public class InterfaceToTipQaDataService {
             completeAgentLogForAgent("Personnel", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    String getLoginIdRecordLog(String loginId, String loginIdAlias, String personnelId) {
+        return "Login Id : " + loginId + (!isNullorEmpty(loginIdAlias) ? (" LoginIdAlias : " + loginIdAlias) : "")
+                    + " Personnel Id : " + personnelId;
     }
 
     private void processPersonnelBumJob(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String personnelId,
@@ -7623,7 +7634,7 @@ public class InterfaceToTipQaDataService {
         for(String securityGrp: listOfSecurityGroups) {
             if(!isValidLength(securityGrp, securityGroupFieldLength)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Security group: " + stgPersonnel.getApprovalGroup() + " creation failed due to length is greater than database field length", logs);
+                        "Security group: " + securityGrp + " creation failed due to length is greater than database field length", logs);
                 continue;
             }
             SecurityGroupSaveRequestDTO request = getRequestDtoOfSecurityGrp(securityGrp, stgPersonnel.getDfltBusinessUnit());
@@ -7650,6 +7661,9 @@ public class InterfaceToTipQaDataService {
     }
 
     private boolean isValidLength(String field, int maxLength) {
+        if(field == null) {
+            return true;
+        }
         return field.length() <= maxLength;
     }
 
