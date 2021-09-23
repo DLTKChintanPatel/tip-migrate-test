@@ -1,4 +1,4 @@
-// LINT_TAG A1674EC72D3FB4402E333C97E4E75E4D38EBCE2889C15A1EAABDA7EEF41769C6
+// LINT_TAG 4C1B13DD26AF2D097A91AAC05879A4679688BED215138201700BC8C49AF78D1
 package com.tiptech.tipqaservices.service;
 
 
@@ -1502,7 +1502,8 @@ public class ComplaintHandlingReportService {
     public ChTypeReportListsResponseDTO getTypeReportLists(BusinessUnitOnlyRequestDTO req) {
         ChTypeReportListsResponseDTO response = new ChTypeReportListsResponseDTO();
 
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+
 
         List<ChProcessReportFullDTO> temp = complaintHandlingDAO.getChProcessReportList(null, buList);
         List<String> alllist = temp.stream().map(item -> (item.getChRptType())).collect(Collectors.toList());

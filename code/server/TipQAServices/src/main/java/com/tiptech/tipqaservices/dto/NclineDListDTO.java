@@ -1,4 +1,4 @@
-// LINT_TAG AF831B6DA1AAD0009EA9DAB40811245136C484CB5301999E7FFB3927D355D4DD
+// LINT_TAG 3EA8837DBF4115FE3A962EDFC557C128A32E8CCFFCABBC72DAC2F77A817D3C19
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class NclineDListDTO extends NcBaseDTO{
     private List<NclineD> ncLineDList;
     private List<NclineCls> ncLineCls;
     private boolean overWriteTaskPlan = false;
+    private boolean fromInterface;
 
     public boolean isOverWriteTaskPlan() {
         return overWriteTaskPlan;
@@ -46,6 +47,14 @@ public class NclineDListDTO extends NcBaseDTO{
     @Override
     public String toString() {
         return "NclineDListDTO{" + "ncLineDList=" + ncLineDList + '}';
+    }
+
+    public boolean isFromInterface() {
+        return fromInterface;
+    }
+
+    public void setFromInterface(boolean fromInterface) {
+        this.fromInterface = fromInterface;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F4626115B0DF0107A5F0BEA6E5ACCECBF58977F2CC34AF396A585869A1BE526
+// LINT_TAG 3B181C7D0282A9FB98754803CB696677FBE83410D91D8546031230E5905A2619
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -56,28 +56,12 @@ public class CmTaskPlanHist extends DomainBase {
     private String isResultTextRevised;
     private Long escsn;
     private BigDecimal percentComplete;
-    @JsonSerialize(using=UTCDateSerializer.class)
-    @JsonDeserialize(using=UTCDateDeserializer.class)
-    private Date scheduledStartDate;
-    private String riskAssessmentLevel;
     private BigDecimal occurrence;
     private BigDecimal organization;
     private BigDecimal effectiveness;
     private long daysRequired;
-    private String riskDesc;
-    private String riskMitigations;
     private long cmTaskPlanPk;
     private long cmTaskPlanHistPk;
-    private String scheduleStatus;
-    private String riskAssessmentReq;
-
-    public String getRiskAssessmentReq() {
-        return riskAssessmentReq;
-    }
-
-    public void setRiskAssessmentReq(String riskAssessmentReq) {
-        this.riskAssessmentReq = riskAssessmentReq;
-    }
 
     public long getTpsn() {
         return tpsn;
@@ -335,22 +319,6 @@ public class CmTaskPlanHist extends DomainBase {
         this.percentComplete = percentComplete;
     }
 
-    public Date getScheduledStartDate() {
-        return scheduledStartDate;
-    }
-
-    public void setScheduledStartDate(Date scheduledStartDate) {
-        this.scheduledStartDate = scheduledStartDate;
-    }
-
-    public String getRiskAssessmentLevel() {
-        return riskAssessmentLevel;
-    }
-
-    public void setRiskAssessmentLevel(String riskAssessmentLevel) {
-        this.riskAssessmentLevel = riskAssessmentLevel;
-    }
-
     public BigDecimal getOccurrence() {
         return occurrence;
     }
@@ -383,22 +351,6 @@ public class CmTaskPlanHist extends DomainBase {
         this.daysRequired = daysRequired;
     }
 
-    public String getRiskDesc() {
-        return riskDesc;
-    }
-
-    public void setRiskDesc(String riskDesc) {
-        this.riskDesc = riskDesc;
-    }
-
-    public String getRiskMitigations() {
-        return riskMitigations;
-    }
-
-    public void setRiskMitigations(String riskMitigations) {
-        this.riskMitigations = riskMitigations;
-    }
-
     public long getCmTaskPlanPk() {
         return cmTaskPlanPk;
     }
@@ -415,11 +367,4 @@ public class CmTaskPlanHist extends DomainBase {
         this.cmTaskPlanHistPk = cmTaskPlanHistPk;
     }
 
-    public String getScheduleStatus() {
-        return scheduleStatus;
-    }
-
-    public void setScheduleStatus(String scheduleStatus) {
-        this.scheduleStatus = scheduleStatus;
-    }
 }

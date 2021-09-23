@@ -1,4 +1,4 @@
-// LINT_TAG 75DD3B105E8ADD60FD934DFD7C8BE1764352A33D18CFB7A65FFE4FEE88143528
+// LINT_TAG D168880E3E7F46B683F6B197B17AF1E734F9F9EE40B0774C81A2BE0271FBB806
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -767,7 +767,7 @@ public class ReportService {
         dto.setSvg(svg);
         dto.setHtml(html);
     }
-
+    @Transactional
     public void buildCustFields(String busUnit, List<UiElemRecDTO> custRec, List<CustomReportFieldDTO> customData, AttachmentManager attachMgr, String module, boolean getFat) throws SQLException {
         if (custRec != null && !custRec.isEmpty()) {
             for (UiElemRecDTO rec : custRec) {
@@ -775,7 +775,8 @@ public class ReportService {
                 dto.setLabel(rec.getLabel());
                 if (rec.getData() != null) {
                     if (rec.getData().getAttachmentGrp() > 0) {
-                        List<String> attachments = getAttachmentList(attachMgr,
+                        Session session = sessionFactory.getCurrentSession();
+                        List<String> attachments = getAttachmentList(session,attachMgr,
                                 new AttachmentRequestDTO(module, "A", rec.getData().getAttachmentGrp(), rec.getData().getBusinessUnit()), getFat);
                         dto.setAttachments(attachments);
                     }

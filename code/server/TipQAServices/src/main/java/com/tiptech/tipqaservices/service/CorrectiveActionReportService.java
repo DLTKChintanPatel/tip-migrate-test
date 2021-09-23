@@ -1,4 +1,4 @@
-// LINT_TAG 1DAC6A32029176CCCF6E2C031D5009386E1763F87451BB5DDDE3E236D1923EF9
+// LINT_TAG 47029FD739E8736027DFC79D371295001D013FAF657CA5FCC88D0D5580D27336
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -591,8 +591,12 @@ public class CorrectiveActionReportService {
 
         List<Long> elementIdList= custRec.stream().map(rec -> rec.getgUiElementsPk()).collect(Collectors.toList());
         // get actual data provided, if any
-        List<CaCustomData> custData = customElementDAO.getCaCustomElementsData( caRecord.getCasn(),elementIdList,
-                caRecord.getBusinessUnit());
+        List<CaCustomData> custData = new ArrayList<>();
+        if(elementIdList.size() > 0) {
+            custData = customElementDAO.getCaCustomElementsData( caRecord.getCasn(),elementIdList,
+                    caRecord.getBusinessUnit());
+        }
+
 
         //CA Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();

@@ -216,6 +216,11 @@
                 <comment>Approval Group: Approval Group name for a particular login id.</comment>
             </column>
         </property>
+        <property name="receiveCmEmail" type="string">
+            <column length="1" name="RECEIVE_CM_EMAIL" default="'F'">
+                <comment>Receive CM E-mail: When set (T)rue, allows the user to receive email from CM.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

@@ -969,6 +969,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEvent.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventPartNumberRel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnEventSegmentRel.hbm.xml"/>
 	<mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlan.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmTaskPlanHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CmApprovals.hbm.xml"/>

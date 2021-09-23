@@ -1,4 +1,4 @@
-// LINT_TAG 7C01E42DB4492D182F9D452033312A5E5F910432DEA555A9F9CFA2BEF166B145
+// LINT_TAG 16914F309013C1168A04886F3424C274A185B32F45086088BA948CA9C5B75AD
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -52,25 +52,11 @@ public class CmTaskPlan extends DomainBase {
     private String isResultTextRevised;
     private Long escsn;
     private BigDecimal percentComplete;
-    private Date scheduledStartDate;
-    private String riskAssessmentLevel;
     private BigDecimal occurrence;
     private BigDecimal organization;
     private BigDecimal effectiveness;
     private long daysRequired;
-    private String riskDesc;
-    private String riskMitigations;
     private long cmTaskPlanPk;
-    private String scheduleStatus;
-    private String riskAssessmentReq;
-
-    public String getRiskAssessmentReq() {
-        return riskAssessmentReq;
-    }
-
-    public void setRiskAssessmentReq(String riskAssessmentReq) {
-        this.riskAssessmentReq = riskAssessmentReq;
-    }
 
     public long getTpsn() {
         return tpsn;
@@ -328,22 +314,6 @@ public class CmTaskPlan extends DomainBase {
         this.percentComplete = percentComplete;
     }
 
-    public Date getScheduledStartDate() {
-        return scheduledStartDate;
-    }
-
-    public void setScheduledStartDate(Date scheduledStartDate) {
-        this.scheduledStartDate = scheduledStartDate;
-    }
-
-    public String getRiskAssessmentLevel() {
-        return riskAssessmentLevel;
-    }
-
-    public void setRiskAssessmentLevel(String riskAssessmentLevel) {
-        this.riskAssessmentLevel = riskAssessmentLevel;
-    }
-
     public BigDecimal getOccurrence() {
         return occurrence;
     }
@@ -376,22 +346,6 @@ public class CmTaskPlan extends DomainBase {
         this.daysRequired = daysRequired;
     }
 
-    public String getRiskDesc() {
-        return riskDesc;
-    }
-
-    public void setRiskDesc(String riskDesc) {
-        this.riskDesc = riskDesc;
-    }
-
-    public String getRiskMitigations() {
-        return riskMitigations;
-    }
-
-    public void setRiskMitigations(String riskMitigations) {
-        this.riskMitigations = riskMitigations;
-    }
-
     public long getCmTaskPlanPk() {
         return cmTaskPlanPk;
     }
@@ -399,11 +353,4 @@ public class CmTaskPlan extends DomainBase {
     public void setCmTaskPlanPk(long cmTaskPlanPk) {this.cmTaskPlanPk = cmTaskPlanPk;
     }
 
-    public String getScheduleStatus() {
-        return scheduleStatus;
-    }
-
-    public void setScheduleStatus(String scheduleStatus) {
-        this.scheduleStatus = scheduleStatus;
-    }
 }

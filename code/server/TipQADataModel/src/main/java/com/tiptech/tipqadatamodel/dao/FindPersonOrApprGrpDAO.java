@@ -1,4 +1,4 @@
-// LINT_TAG 2CBDD5895C1CA1E16F36DAEFF7C06F60701E3B6630752C3F768D7A841ED65FA6
+// LINT_TAG EC4F525A21AF4465009A1B5AAC5459882C4DDC9BCFEA01D97F3627A8B7E0E035
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -184,7 +184,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :APPLIES_TO_MODULE) ");
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
-        if (receiveEmail && !isNullorEmpty(module) && !"APQ".equals(module) && !"FME".equals(module)) {
+        if (receiveEmail && !isNullorEmpty(module) && !"APQ".equals(module) && !"FME".equals(module) && !"CM".equals(module)) {
             sql.append(" AND (AC_IDS.RECEIVE_").append(module).append("_EMAIL = 'T') ");
         }
 
