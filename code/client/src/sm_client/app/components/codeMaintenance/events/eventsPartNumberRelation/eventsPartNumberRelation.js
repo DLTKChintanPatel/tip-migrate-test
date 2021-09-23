@@ -1,4 +1,4 @@
-// LINT_TAG 5E6985EFB02E40D5B02AA6C65A0BC53F575C503F2CF46EE01E7AA8A6798505D5
+// LINT_TAG 8EBBB6D3FB0039E5FF9D03AC50BD9F4FCC0CE43D890E77768566CB2876B2EF65
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -18,7 +18,7 @@ let eventsPartNumberRelation = angular.module('eventsPartNumberRelation', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.codemaintenance.events.eventpartnumberrelation', {
+            .state('app.codemaintenance.events.eventspartnumberrelation', {
                 "url":      '/eventpartnumberrelation',
                 "template": '<eventpartnumberrelation></eventpartnumberrelation>',
             });

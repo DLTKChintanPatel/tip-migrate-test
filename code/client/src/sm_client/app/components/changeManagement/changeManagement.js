@@ -1,4 +1,4 @@
-// LINT_TAG E7B39FD4F8C8C2D9188A5818A4564B6CB1479A7E9FFA115411EF0DE614737F36
+// LINT_TAG 615BD1696FE7AE93A24DA30115B89376239F9B58A9D11DFF5D72C0FEFA915119
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import changeManagementService from './changeManagement.svc';
 import changeManagementIdentification from './cmIdentification/cmIdentification';
 import cmList from './cmList/cmList';
 import cmActionHistory from './cmActionHistory/cmActionHistory';
+import cmNotificationTemplate from './cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate';
 
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
@@ -24,6 +25,7 @@ let changeManagement = angular.module('app.changemanagement', [
     changeManagementIdentification.name,
     cmList.name,
     cmActionHistory.name,
+    cmNotificationTemplate.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
