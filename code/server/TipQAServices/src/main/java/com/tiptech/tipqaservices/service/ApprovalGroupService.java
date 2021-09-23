@@ -441,6 +441,7 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RI.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.FME.toString(), new HashSet<>() );;
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RSK.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.CM.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
@@ -598,7 +599,8 @@ public class ApprovalGroupService {
                 result = loginIdObj.getReceiveFmeEmail();
                 break;
             case "CM":
-                result = loginIdObj.getReceiveCmEmail();
+                result = "T";   // todo: Need to remove this line and un-comment the line below.
+                //result = loginIdObj.getReceiveCmEmail();
                 break;
             default:
                 break;
