@@ -1,4 +1,4 @@
-// LINT_TAG ADA37BADE0D966C8197B28E6C2A96B1FA3BFE4BD0D956DA3BB84E7C59D761B70
+// LINT_TAG 580B0E94892C67900F85B048FE31A5179AB7F8734B5A307AFB40B3BAD66A6D6D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -68,7 +68,9 @@ public class InterfaceAgentNotificationService {
     }
 
     public void sendAgentNotifications(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> notifications) throws Exception {
-
+        if (notifications == null || notifications.isEmpty()) {
+            return;
+        }
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         JsonNode agentOptionsNode = JsonHelper.stringToJSON(agentInfo.getAgentOptionsString());
         String adminLoginId = agentOptionsNode.get("TInterfaceAgentOptions.Data").get("AdminLoginId").asText();
@@ -76,7 +78,7 @@ public class InterfaceAgentNotificationService {
         Date currentDate = dateUtils.getCurrentUTCDate();
         TEmailOptions emailOptions = getEmailOptions(businessUnit);
 
-        if (!StringHelper.isNullorEmpty(adminLoginId) && !notifications.isEmpty()) {
+        if (!StringHelper.isNullorEmpty(adminLoginId)) {
             AcIds acIds = businessUnitDAO.getAcIds(adminLoginId);
             GNotificationTemplate template =  notificationTemplateDAO.getNotificationTemplate(interfaceProfile.getNotifiTemplt(), "INTERFACE", List.of(businessUnit));
             template.setSubject(populateValues(template.getSubject(), interfaceProfile, agentInfo, true));
