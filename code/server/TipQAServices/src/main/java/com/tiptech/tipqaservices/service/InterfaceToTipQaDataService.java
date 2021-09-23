@@ -1,4 +1,4 @@
-// LINT_TAG 320772BB2CC1D13680B175AD667B0BD2E14BBF9257BBBD98F805DF2E7BEFD71D
+// LINT_TAG 6C91B8D57AF6C9644303BE585A6CBA4D41F57EF702DC7080AF9482536397BAA0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6367,6 +6367,7 @@ public class InterfaceToTipQaDataService {
         boolean isCombined = false;
         boolean prefixReceiver = false;
         boolean previouslyCombined = false;
+        boolean isFromOracle = false;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
@@ -6375,6 +6376,7 @@ public class InterfaceToTipQaDataService {
                 stgReceiver.getPartNumber());
         Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
         if ("ORACLE".equals(agentInfo.getMrpType())) {
+            isFromOracle = true;
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             isCombined = !isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
             if (agentOptions.prefixReceiver != null && agentOptions.prefixReceiver) {
@@ -6400,7 +6402,7 @@ public class InterfaceToTipQaDataService {
         }
 
         previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
-                    stgReceiver.getHostOrderNumber());
+                    stgReceiver.getHostOrderNumber(), isFromOracle);
 
         if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()) && !previouslyCombined )) {
 

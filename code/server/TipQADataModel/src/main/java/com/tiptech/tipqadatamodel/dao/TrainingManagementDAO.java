@@ -1,4 +1,4 @@
-// LINT_TAG B93D5A4950AC5460BE56C9A9BC5756447E70F1D5B719282D7DB4CEFB790AE146
+// LINT_TAG F1A18BEAF9A50352DD55994648B8F13953222D0D1510BAD8D3FF2A99FF06BF1D
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -995,7 +995,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" \n");
         
         sql.append("FROM TM_PERSONNEL \n");
-        sql.append("LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL_BUM.PISN = TM_PERSONNEL.PISN AND TM_PERSONNEL_BUM.BUSINESS_UNIT = :bu \n");
+        sql.append("LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL_BUM.PISN = TM_PERSONNEL.PISN AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList) \n");
         sql.append("LEFT JOIN AC_IDS AC_IDSS ON AC_IDSS.LOGINID = TM_PERSONNEL_BUM.SUPERVISOR \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
@@ -1021,7 +1021,6 @@ public class TrainingManagementDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(qStr);
         
         query.setParameter("status", active);
-        query.setParameter("bu", buList.get(0));
         if(qStr.contains("buList")) {
             query.setParameterList("buList", buList);
         }
