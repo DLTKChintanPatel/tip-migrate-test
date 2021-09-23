@@ -1,4 +1,4 @@
-// LINT_TAG 449755F5BD6F95F8A1B794CEE484006A25A605F3C5CC7451ED717B61EDC475A
+// LINT_TAG 4439F4A31B0D07E052473F6B1DB518A66349E27F77F43C4674E2E170BE006B26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3165,6 +3165,30 @@ public class InterfaceService {
         ignoredColumns.add("ERROR_MSG");
         ignoredColumns.add("ERROR_CODE");
         ignoredColumns.add("SECURITY_GROUPS");
+        //PersonnelBum Columns that should be ignored.
+        ignoredColumns.add("TM_ALLOW_BU_ACCESS");
+        ignoredColumns.add("AC_ALLOW_BU_ACCESS");
+        ignoredColumns.add("INSTRUCTOR");
+        ignoredColumns.add("SHOW_PART_COST");
+        ignoredColumns.add("PROJECT_ACCESS");
+        ignoredColumns.add("PRINT_PART_COST");
+        ignoredColumns.add("AC_TRACE");
+        ignoredColumns.add("AM_TRACE");
+        ignoredColumns.add("CA_TRACE");
+        ignoredColumns.add("CH_TRACE");
+        ignoredColumns.add("DM_TRACE");
+        ignoredColumns.add("GT_TRACE");
+        ignoredColumns.add("IP_TRACE");
+        ignoredColumns.add("NC_TRACE");
+        ignoredColumns.add("PS_TRACE");
+        ignoredColumns.add("RI_TRACE");
+        ignoredColumns.add("SN_TRACE");
+        ignoredColumns.add("SPC_TRACE");
+        ignoredColumns.add("SR_TRACE");
+        ignoredColumns.add("TM_TRACE");
+        ignoredColumns.add("SPR_TRACE");
+        ignoredColumns.add("SFE_TRACE");
+
 
         return ignoredColumns;
 }
@@ -3207,13 +3231,19 @@ public class InterfaceService {
                 .orElse(null) != null;
     }
 
+    public void addPersonnelBumFields(List<String> columns) {
+        columns.addAll(getDataBaseColumnList(StgPersonnelBum.class));
+    }
+
     public ActiveDirectoryStgTableMapRespDTO getActiveDirMappingObjectForAgent(ActiveDirectoryStgTableMapReqDTO requestDto) {
         ActiveDirectoryStgTableMapRespDTO response = new ActiveDirectoryStgTableMapRespDTO();
+
         Class className = null;
         if ("Personnel".equals(requestDto.getAgentName())) {
             className = StgPersonnel.class;
         }
         List<String> columns = getDataBaseColumnList(className);
+        addPersonnelBumFields(columns);
         List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMaps = requestDto.getActiveDirectoryAndDatabaseFieldMapList() == null ?
                 new ArrayList<>() : requestDto.getActiveDirectoryAndDatabaseFieldMapList();
         for (String column : columns) {

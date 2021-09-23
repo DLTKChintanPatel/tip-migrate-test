@@ -1,4 +1,4 @@
-// LINT_TAG 6C91B8D57AF6C9644303BE585A6CBA4D41F57EF702DC7080AF9482536397BAA0
+// LINT_TAG 9663DB5B9199444DC525E00B30ECA5F02A7C3689C2123939D81CEE65A862A34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7346,7 +7346,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Updating Login Record : Login Id " + stgPersonnel.getLoginid() + " Personnel Id :" + stgPersonnel.getPersonnelId(), logs);
+                                "Updating Login Record : Login Id " + stgPersonnel.getLoginid() + " Login Id Alias: " + stgPersonnel.getLoginidAlias() + " Personnel Id :" + stgPersonnel.getPersonnelId(), logs);
                         AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs,
                                 stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
                         Boolean newRecord = Boolean.FALSE;
@@ -7625,7 +7625,7 @@ public class InterfaceToTipQaDataService {
         for(String securityGrp: listOfSecurityGroups) {
             if(!isValidLength(securityGrp, securityGroupFieldLength)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Security group: " + stgPersonnel.getApprovalGroup() + " creation failed due to length is greater than database field length", logs);
+                        "Security group: " + securityGrp + " creation failed due to length is greater than database field length", logs);
                 continue;
             }
             SecurityGroupSaveRequestDTO request = getRequestDtoOfSecurityGrp(securityGrp, stgPersonnel.getDfltBusinessUnit());
@@ -7652,6 +7652,9 @@ public class InterfaceToTipQaDataService {
     }
 
     private boolean isValidLength(String field, int maxLength) {
+        if(field == null) {
+            return true;
+        }
         return field.length() <= maxLength;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CFCDFC270CD1EC4398A81850240D21CCD1A8A890EDFC287D86569B1610129405
+// LINT_TAG B6F94A2D71994525B0854900957EBF4DB0FF56F41E449FE8C134D9F66D39C8E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -417,8 +417,10 @@ public class ApprovalGroupService {
         List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelByLoginId( loginId, businessUnitService.getBusinessUnitList( businessUnit ) );
         for ( GApprGroupsToLoginRel approvalGrpToLoginIdRel : approvalGroupsToLoginIdRelation ) {
             Set<String> approvalGrps = approvalGrpByModule.get( approvalGrpToLoginIdRel.getAppliesToModule() );
-            approvalGrps.add( approvalGrpToLoginIdRel.getApprovalGroup() );
-            approvalGrpByModule.put( approvalGrpToLoginIdRel.getAppliesToModule(), approvalGrps );
+            if (!isNull(approvalGrps)) {
+                approvalGrps.add( approvalGrpToLoginIdRel.getApprovalGroup() );
+                approvalGrpByModule.put( approvalGrpToLoginIdRel.getAppliesToModule(), approvalGrps );
+            }
         }
         return approvalGrpByModule;
     }
