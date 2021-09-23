@@ -1,4 +1,4 @@
-// LINT_TAG 4439F4A31B0D07E052473F6B1DB518A66349E27F77F43C4674E2E170BE006B26
+// LINT_TAG 324400107B8B2F1B9D50681DA292A847AFB38E47B2D678E8B9CEDF7B0904C7FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3146,6 +3146,27 @@ public class InterfaceService {
         return interfaceProfilesforBu.stream().filter(x -> mrpType.equals(x.getMrpType())).collect(Collectors.toList()).size() > 0;
     }
 
+    private List<String> getDataBaseColumnList(Class className) {
+        List<String> columns = utilDAO.getColumnsForEntity(className);
+        List<String> ignoredColumns = getDfltColumnsToBeIgnored();
+
+        columns = columns.stream().map(columnName -> {
+            columnName = columnName.replace("[", "");
+            columnName = columnName.replace("]", "");
+            return columnName;
+        }).collect(Collectors.toList());
+
+        columns = columns.stream().filter(columnName -> {
+            if (ignoredColumns.contains(columnName)) {
+                return false;
+            } else {
+                return true;
+            }
+        }).collect(Collectors.toList());
+
+        return columns;
+    }
+
 
     private List<String> getDfltColumnsToBeIgnored() {
         List<String> ignoredColumns = new ArrayList<>();
@@ -3189,30 +3210,9 @@ public class InterfaceService {
         ignoredColumns.add("SPR_TRACE");
         ignoredColumns.add("SFE_TRACE");
 
-
         return ignoredColumns;
-}
-
-    private List<String> getDataBaseColumnList(Class className) {
-        List<String> columns = utilDAO.getColumnsForEntity(className);
-        List<String> ignoredColumns = getDfltColumnsToBeIgnored();
-
-        columns = columns.stream().map(columnName -> {
-            columnName = columnName.replace("[", "");
-            columnName = columnName.replace("]", "");
-            return columnName;
-        }).collect(Collectors.toList());
-
-        columns = columns.stream().filter(columnName -> {
-            if (ignoredColumns.contains(columnName)) {
-                return false;
-            } else {
-                return true;
-            }
-        }).collect(Collectors.toList());
-
-        return columns;
     }
+
 
     private ActiveDirectoryAndDatabaseFieldMap getActiveDirDbColMapObject(String columnName, String activeDirFieldName) {
         ActiveDirectoryAndDatabaseFieldMap activeDirectoryAndDatabaseFieldMap = new ActiveDirectoryAndDatabaseFieldMap();
@@ -3303,6 +3303,8 @@ public class InterfaceService {
         defaultActiveDirFields.add("lastLogonTimestamp");
         defaultActiveDirFields.add("department");
         defaultActiveDirFields.add("countryCode");
+        defaultActiveDirFields.add("employeeID");
+        defaultActiveDirFields.add("employeeNumber");
         // Already found in the User schema. But Hard coded it, so it will not be missed
         defaultActiveDirFields.add("displayName");
 

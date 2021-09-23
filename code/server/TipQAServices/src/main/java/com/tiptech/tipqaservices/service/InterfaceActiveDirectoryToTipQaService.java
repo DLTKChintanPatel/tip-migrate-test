@@ -1,4 +1,4 @@
-// LINT_TAG 62C3C0F49EADAC0ECA0FB8C8CB264AD1764FF391C2762E72C948064C5CAD59FC
+// LINT_TAG BE3D0FDC0C70CC7DC6B83851F3FAAC470ABA64493AEF093FD7F724F07BB2FC4B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -235,33 +235,6 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
                 new SimpleDateFormat("yyyyMMddHHmmss").parse(date) : null;
     }
 
-    private void populateDefaultValuesForPersonnelBum(StgPersonnelBum stgPersonnelBum, AgentInfoDTO agentInfo) throws Exception {
-        stgPersonnelBum.setTmAllowBuAccess("F");
-        stgPersonnelBum.setAcAllowBuAccess("F");
-        stgPersonnelBum.setInstructor("F");
-        stgPersonnelBum.setShowPartCost("F");
-        stgPersonnelBum.setProjectAccess("F");
-        stgPersonnelBum.setPrintPartCost("F");
-        stgPersonnelBum.setAcTrace("F");
-        stgPersonnelBum.setAmTrace("F");
-        stgPersonnelBum.setCaTrace("F");
-        stgPersonnelBum.setChTrace("F");
-        stgPersonnelBum.setDmTrace("F");
-        stgPersonnelBum.setGtTrace("F");
-        stgPersonnelBum.setIpTrace("F");
-        stgPersonnelBum.setNcTrace("F");
-        stgPersonnelBum.setPsTrace("F");
-        stgPersonnelBum.setRiTrace("F");
-        stgPersonnelBum.setSnTrace("F");
-        stgPersonnelBum.setSpcTrace("F");
-        stgPersonnelBum.setSrTrace("F");
-        stgPersonnelBum.setTmTrace("F");
-        stgPersonnelBum.setSprTrace("F");
-        stgPersonnelBum.setSfeTrace("F");
-        stgPersonnelBum.generateDefaultValues(agentInfo);
-    }
-
-
     StgPersonnelBum populateStgPersonnelBumFromActiveDir(Attributes userInfo, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo) throws Exception {
         StgPersonnelBum personnelBum = new StgPersonnelBum();
         personnelBum.setPersonnelId(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_ID")));
@@ -320,6 +293,32 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         return personnel;
     }
 
+
+    private void populateDefaultValuesForPersonnelBum(StgPersonnelBum stgPersonnelBum, AgentInfoDTO agentInfo) throws Exception {
+        stgPersonnelBum.setTmAllowBuAccess("F");
+        stgPersonnelBum.setAcAllowBuAccess("F");
+        stgPersonnelBum.setInstructor("F");
+        stgPersonnelBum.setShowPartCost("F");
+        stgPersonnelBum.setProjectAccess("F");
+        stgPersonnelBum.setPrintPartCost("F");
+        stgPersonnelBum.setAcTrace("F");
+        stgPersonnelBum.setAmTrace("F");
+        stgPersonnelBum.setCaTrace("F");
+        stgPersonnelBum.setChTrace("F");
+        stgPersonnelBum.setDmTrace("F");
+        stgPersonnelBum.setGtTrace("F");
+        stgPersonnelBum.setIpTrace("F");
+        stgPersonnelBum.setNcTrace("F");
+        stgPersonnelBum.setPsTrace("F");
+        stgPersonnelBum.setRiTrace("F");
+        stgPersonnelBum.setSnTrace("F");
+        stgPersonnelBum.setSpcTrace("F");
+        stgPersonnelBum.setSrTrace("F");
+        stgPersonnelBum.setTmTrace("F");
+        stgPersonnelBum.setSprTrace("F");
+        stgPersonnelBum.setSfeTrace("F");
+        stgPersonnelBum.generateDefaultValues(agentInfo);
+    }
 
     private void populateSecurityGroup(Attributes userInfo, StgPersonnel personnel, Map<String, String> securityGrpNameAndDnMap) throws Exception {
         List<String> groupNamesForTheUser = getUserSecurityGrpDn(userInfo);

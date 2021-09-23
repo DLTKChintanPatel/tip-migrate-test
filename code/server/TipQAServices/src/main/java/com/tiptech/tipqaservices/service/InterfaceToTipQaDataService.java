@@ -1,4 +1,4 @@
-// LINT_TAG 9663DB5B9199444DC525E00B30ECA5F02A7C3689C2123939D81CEE65A862A34
+// LINT_TAG D24678C38861047495B3A34C6294937E2C70268B48AC35E007D0648DC5876C9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7234,11 +7234,15 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
                     //TM Personnel UPDATE Begins
                     TmPersonnel tmPersonnel = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) || isIntegratingActiveDirectory(agentInfo)) {
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     } else {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
                                 stgPersonnel.getPersonnelId());
+                    }
+
+                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && isIntegratingActiveDirectory(agentInfo)) {
+                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     }
 
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
@@ -7346,7 +7350,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Updating Login Record : Login Id " + stgPersonnel.getLoginid() + " Login Id Alias: " + stgPersonnel.getLoginidAlias() + " Personnel Id :" + stgPersonnel.getPersonnelId(), logs);
+                                "Updating Login Record : " + getLoginIdRecordLog(stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias(), stgPersonnel.getPersonnelId()), logs);
                         AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs,
                                 stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
                         Boolean newRecord = Boolean.FALSE;
@@ -7469,6 +7473,11 @@ public class InterfaceToTipQaDataService {
             completeAgentLogForAgent("Personnel", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    String getLoginIdRecordLog(String loginId, String loginIdAlias, String personnelId) {
+        return "Login Id : " + loginId + (!isNullorEmpty(loginIdAlias) ? (" LoginIdAlias : " + loginIdAlias) : "")
+                    + " Personnel Id : " + personnelId;
     }
 
     private void processPersonnelBumJob(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String personnelId,
