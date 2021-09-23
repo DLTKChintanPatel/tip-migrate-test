@@ -1,4 +1,4 @@
-// LINT_TAG 554664FC38E3B9FE72DD660C24C2C5B33E5DC47680AE8CACD9CA76C026D71141
+// LINT_TAG B9F3FABBED1BD8C6AB7777AB64169F296404DD700E353DCBE91CD267F8783674
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -322,7 +322,7 @@ class EventsPartNumbers extends EventsController {
 
     manageScreenAccess () {
         this.isScreenReadOnly = false;
-        this.domain.saveDataDisable = !this.domain.isDataModified;
+        this.domain.saveDataDisable = !this.isDataModified;
         if ( this.domain.accessType != "E" || (this.eventRecord && (this.eventRecord.businessUnit != this.userData.businessUnit || this.eventRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;
