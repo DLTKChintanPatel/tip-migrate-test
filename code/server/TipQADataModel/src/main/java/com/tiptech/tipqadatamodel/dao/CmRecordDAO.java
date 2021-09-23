@@ -1,7 +1,8 @@
-// LINT_TAG A86286FEADFCCFABA534022810929029EE62AEE2CB6B946D88B1DAE393495E62
+// LINT_TAG 56039196DBFE84984E958D16ED09126AAB7C2C965F1686236BE3475FA4BB5D24
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
+import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -58,6 +59,22 @@ public class CmRecordDAO extends BaseDAO{
     }
 
     public Boolean saveOrUpdate(Session session, CmRecord cmRecord) {
+        ZNextId zNextIdCm;
+        if(cmRecord.getCmsn() == 0){
+            zNextIdCm = getNext("CM_RECORD", cmRecord.getBusinessUnit(), "CMSN");
+            cmRecord.setCmsn(zNextIdCm.getNextId());
+            String cmnumber = cmRecord.getCmType() + getPaddedCmsn(cmRecord.getCmsn());
+            cmRecord.setCmnumber(cmnumber);
+        }
+        List<Object> objectsToBeSaved = new ArrayList<>();
+        objectsToBeSaved.add(cmRecord);
+        CmRecordHist cmRecordHist = new CmRecordHist();
+        PropertyHelper.copyProperties(cmRecord, cmRecordHist);
+        objectsToBeSaved.add(cmRecordHist);
+        return session == null ? saveOrUpdateObjects(objectsToBeSaved): saveOrUpdateObjects(session, objectsToBeSaved);
+    }
+
+    public Boolean saveOrUpdateCmRecord(Session session, CmRecord cmRecord) {
         ZNextId zNextIdCm;
         if(cmRecord.getCmsn() == 0){
             zNextIdCm = getNext("CM_RECORD", cmRecord.getBusinessUnit(), "CMSN");
@@ -330,5 +347,23 @@ public class CmRecordDAO extends BaseDAO{
         query.setParameter("cmsn", cmsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
+    }
+
+    public List<CmAppr> getApprovalsForCmRecord(Session session, long cmsn, String businessUnit, boolean onlyOpen) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if(onlyOpen) {
+            queryConditionList.add(new QueryCondition(ConditionType.NULL, "approvalStatus", null));
+            queryConditionList.add(new QueryCondition(ConditionType.NULL, "datetimeAppr", null));
+        }
+        return queryList(CmAppr.class, queryConditionList, session);
+    }
+
+    public void saveObject(Session session, Object object) {
+        session.save(object);
     }
 }

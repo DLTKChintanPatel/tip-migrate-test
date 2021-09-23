@@ -1,4 +1,4 @@
-// LINT_TAG 1182662F5FE7DAA769AA3B750027685D46E6D29A32621080270160E2EA93FD69
+// LINT_TAG 8DF2EC4000FDAF288261CC9B638EC5C686672677C34CB2E1DA3BB71C02311F94
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -18,6 +18,7 @@ import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -147,6 +148,22 @@ public class ChangeManagementController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/processToNextStatus", method = RequestMethod.PUT)
+    public CmCreateOrUpdateResponseDTO processToNextStatus(@RequestBody CmProcessStatusRequestDTO req) {
+        CmCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.processToNextStatus(req);
+            }
+        } catch (Exception e) {
+            response = new CmCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

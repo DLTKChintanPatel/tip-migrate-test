@@ -1,4 +1,4 @@
-// LINT_TAG 38B3E96D15D63807B245FBA9CF6D091EDD92F396E441F9BAA383843B1D691C2E
+// LINT_TAG 1E06120704D500E17BEF5DCED9CB667A029E385CC1A23C449B4DA762664CA624
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -266,6 +266,9 @@ public class FailureModeEffectsService extends BaseDAO {
             //Remove the Duplicates
             HashSet<Pair<Long, String>> seen = new HashSet<>();
             fmeRecords.removeIf(e -> !seen.add(new ImmutablePair<>(e.getFmesn(), e.getBusinessUnit())));
+        }
+        if (max > 0 && fmeRecords.size() > max) {
+            fmeRecords.subList(max, fmeRecords.size()).clear();
         }
 
         response.setFmeResultDTOList(fmeRecords);
