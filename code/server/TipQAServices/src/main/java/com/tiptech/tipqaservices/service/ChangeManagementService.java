@@ -1,4 +1,4 @@
-// LINT_TAG 5D52FD5822D3D458E4D513C95406CB587F114F9AAB37FF2E3DC29AFDF007CF3D
+// LINT_TAG BC2ABB2012CAE43B77B3D0AD82E17EA41F5C3AAE73C31FEFF9CE82258B783604
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1081,7 +1081,12 @@ public class ChangeManagementService {
             }
 
             if (canSave) {
-                planListToSave.add(prepareTaskPlanBeforeSaving(taskPlanToSave, req.getLoginId(), currentDate, cmRecord, cmType, isAssignToUpdated));
+                taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
+                taskPlanToSave.setWhoModified(req.getLoginId());
+                taskPlanToSave.setDateModified(currentDate);
+                planListToSave.add(taskPlanToSave);
+
+                sendEmailOnAssignToChange(taskPlanToSave, cmRecord, cmType, isAssignToUpdated);
             }
 
             priorTaskCompleted = taskComplete;
@@ -1165,15 +1170,11 @@ public class ChangeManagementService {
         }
     }
 
-    public CmTaskPlan prepareTaskPlanBeforeSaving(CmTaskPlan taskPlan, String loginId, Date currentDate, CmRecord cmRecord, CmTypeHist cmType, boolean isAssignToUpdated) throws Exception {
-        return prepareTaskPlanBeforeSaving(null, taskPlan, loginId, currentDate, cmRecord, cmType, isAssignToUpdated);
+    public void sendEmailOnAssignToChange(CmTaskPlan taskPlan, CmRecord cmRecord, CmTypeHist cmType, boolean isAssignToUpdated) throws Exception {
+        sendEmailOnAssignToChange(null, taskPlan, cmRecord, cmType, isAssignToUpdated);
     }
 
-    public CmTaskPlan prepareTaskPlanBeforeSaving(Session session, CmTaskPlan taskPlan, String loginId, Date currentDate, CmRecord cmRecord, CmTypeHist cmType, boolean isAssignToUpdated) throws Exception {
-
-        taskPlan.setRevision(taskPlan.getRevision() + 1);
-        taskPlan.setWhoModified(loginId);
-        taskPlan.setDateModified(currentDate);
+    public void sendEmailOnAssignToChange(Session session, CmTaskPlan taskPlan, CmRecord cmRecord, CmTypeHist cmType, boolean isAssignToUpdated) throws Exception {
 
         // Send email on assignedTo
         if (!isNull(cmRecord) && isAssignToUpdated && "T".equals(cmType.getSendTaskEmailAssigned())) {
@@ -1185,7 +1186,6 @@ public class ChangeManagementService {
                         "", taskPlan.getAssignTo(), "", false, true, taskPlan, false);
             }
         }
-        return taskPlan;
     }
 
 }
