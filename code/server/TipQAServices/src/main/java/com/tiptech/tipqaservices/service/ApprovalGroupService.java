@@ -1,4 +1,4 @@
-// LINT_TAG D15CD5D13F26E189B1AA2E187AC060F416D642F0D155ADAB6DC3564ECAF9B611
+// LINT_TAG 165B542306EF9464347294D0C0A839CD80384AE19DB02C32839FD1E113458CDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -393,8 +393,9 @@ public class ApprovalGroupService {
                     }
                     break;
                 case CM:
-                    // acidsRec.getReceiveCmEmail is not available yet. Once it's available, "T".equals( acidsRec.getReceiveCmEmail() condition should take effect
-                    loginIdToNotify = loginIdToCheckForNotification;
+                    if ( "T".equals( acidsRec.getReceiveCmEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
                     break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
@@ -595,6 +596,9 @@ public class ApprovalGroupService {
                 break;
             case "FME":
                 result = loginIdObj.getReceiveFmeEmail();
+                break;
+            case "CM":
+                result = loginIdObj.getReceiveCmEmail();
                 break;
             default:
                 break;

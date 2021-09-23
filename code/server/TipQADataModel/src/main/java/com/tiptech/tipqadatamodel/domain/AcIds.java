@@ -1,4 +1,4 @@
-// LINT_TAG 694885BC9DF79BE70878FA7B1B6163648287044A3058615B9C7B4506FF2F5B12
+// LINT_TAG F3EBB28EC1F4201366825962627310A9A13716464FB0A0054091EE5CFFABC321
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -64,6 +64,7 @@ public class AcIds  extends DomainBase {
      private long attachmentGrpSignature;
     private String receiveFmeEmail;
     private String receiveRskEmail;
+    private String receiveCmEmail;
 
     public String getReceiveFmeEmail() {
         return receiveFmeEmail;
@@ -390,5 +391,13 @@ public class AcIds  extends DomainBase {
 
     public long getAttachmentGrpSignature() {
         return attachmentGrpSignature;
+    }
+
+    public String getReceiveCmEmail() {
+        return receiveCmEmail;
+    }
+
+    public void setReceiveCmEmail(String receiveCmEmail) {
+        this.receiveCmEmail = receiveCmEmail;
     }
 }
