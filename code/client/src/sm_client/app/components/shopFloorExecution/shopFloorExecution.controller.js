@@ -1,4 +1,4 @@
-// LINT_TAG AE6180737492C698796102313F653A7BBDB17EB37C84D1D867563D6A673DF0D0
+// LINT_TAG 8BDD055920A105D090E86DFFA7AFAE9E947C35766E56D05BC96C8F6259DAC29B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -865,7 +865,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.addQEMRUEntry(this.QEValue);
 
             // TODO what do we do when querying?
-            let params = {};
+            let params = {
+                "rStatus": 'A'
+            };
             let tempCondition = {};
             let crit = [ tempCondition ];
             let op = "2";

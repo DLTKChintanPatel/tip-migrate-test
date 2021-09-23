@@ -1,4 +1,4 @@
-// LINT_TAG FDDC3F13030A9F25FFB79FF137CFC31EB2A241A4602C3EBC620FE4B5C0A10180
+// LINT_TAG 323489CDF044D3CB608233F9EC40BD50EADDE4861A8D218725A5601319F32578
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
 class EventsListController extends EventsController {
-    constructor(eventsListService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(eventsListService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(eventsListService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
+        super(eventsListService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;

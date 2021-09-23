@@ -1,4 +1,4 @@
-// LINT_TAG 18E7F7303B672B15B4D87DB7023178F74145EB9425AD93AAA03CF7244B543D46
+// LINT_TAG 2C50DB31BB3B09E549285E8EF378D89F953DE69057F2BE6D920A08C6B893A509
 'use strict';
 
 class Enums {
@@ -1887,6 +1887,14 @@ class Enums {
         // Event Part Number Relation List grid
         this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
         this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
+
+        // Event Segment Relation List grid
+        this.EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer";
+        this.EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName";
+
+        // Event Segment Relation Related Part Number List grid
+        this.EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER = "eventSegmentRelPartsListGridContainer";
+        this.EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName";
 
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
     }
