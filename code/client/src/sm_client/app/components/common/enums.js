@@ -862,6 +862,14 @@ class Enums {
         this.ASSET_CATEGORY_LIST_GENERIC_NAME = "assetCategoryListGenericName";
         this.ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer";
 
+        // asset inventory action
+        this.ASSET_INVENTORY_LIST_GENERIC_NAME = "assetInventoryListGenericName";
+        this.ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer";
+
+        // asset repair action
+        this.ASSET_REPAIR_LIST_GENERIC_NAME = "assetRepairListGenericName";
+        this.ASSET_REPAIR_LIST_GRID_CONTAINER = "assetRepairGridContainer";
+
         // asset classification action
         this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
         this.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER = "assetClassificationGridContainer";
