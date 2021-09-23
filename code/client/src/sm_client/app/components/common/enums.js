@@ -1,4 +1,4 @@
-// LINT_TAG 2C50DB31BB3B09E549285E8EF378D89F953DE69057F2BE6D920A08C6B893A509
+// LINT_TAG F907CCFF970AE70005F57AB7E0C932FA47266F356E07CCB1B9940603BF93E7F2
 'use strict';
 
 class Enums {
@@ -869,6 +869,10 @@ class Enums {
         // asset repair action
         this.ASSET_REPAIR_LIST_GENERIC_NAME = "assetRepairListGenericName";
         this.ASSET_REPAIR_LIST_GRID_CONTAINER = "assetRepairGridContainer";
+
+        // asset repair action
+        this.SAMPLE_ADJUST_GENERIC_NAME = "sampleAdjustListGenericName";
+        this.SAMPLE_ADJUST_LIST_GRID_CONTAINER = "sampleAdjustGridContainer";
 
         // asset classification action
         this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
