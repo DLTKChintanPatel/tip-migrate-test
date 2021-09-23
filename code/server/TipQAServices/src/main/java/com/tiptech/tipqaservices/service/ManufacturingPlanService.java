@@ -1,4 +1,4 @@
-// LINT_TAG E9588FAC07EB06A7FDE8E47ACBD42E594852EDBCB86F1D36DC16D1F803451539
+// LINT_TAG B67E1ED71390A68DF8D506DD70486416A30490A093115C180A2782CD08B5186C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1990,7 +1990,7 @@ public class ManufacturingPlanService {
         Set<String> opCodeSet = new HashSet<>();
         List<SnSpecInstructions> snSpecInstructionsListOfNonPlan = new ArrayList<>();
         RoutingStepRelationResponseDTO resp = getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit());
-        if (resp != null) {
+        if (resp != null && resp.getOperationSteps() != null) {
             for (GRouteOperationSteps step : resp.getOperationSteps()) {
                 SnSpecInstructions inst = snSpecInstructionsList.stream().filter(x ->
                         x.getOperationCode().equals(step.getOperationCode()) &&
