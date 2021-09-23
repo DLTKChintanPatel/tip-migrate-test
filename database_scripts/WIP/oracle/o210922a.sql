@@ -163,14 +163,64 @@ BEGIN
     select count(1) INTO cnt from q_join where join_table = 'CH_CUSTOM_DATA' and q_type = 'CH' and join_level = 2;
 	IF cnt < 1 THEN
 	BEGIN
-		insert into q_join (join_table, q_type, join_text, join_level) values('CH_CUSTOM_DATA', 'CH', 'LEFT JOIN G_UI_ELEMENTS_REVISIONS GER ON CH_IDENTIFICATION.CHSN = GER.MODULE_SN AND CH_IDENTIFICATION.BUSINESS_UNIT = GER.BUSINESS_UNIT AND GER.MODULE_NAME = "CH" AND GER.ELEMENT_ID = %2%', 2);
+		insert into q_join (join_table, q_type, join_text, join_level) values('CH_CUSTOM_DATA', 'CH', 'LEFT JOIN G_UI_ELEMENTS_REVISIONS GER ON CH_IDENTIFICATION.CHSN = GER.MODULE_SN AND CH_IDENTIFICATION.BUSINESS_UNIT = GER.BUSINESS_UNIT AND GER.MODULE_NAME = ''CH'' AND GER.ELEMENT_ID = %2%', 2);
 	End;
 	else
 	BEGIN
-		UPDATE q_join SET join_text = 'LEFT JOIN G_UI_ELEMENTS_REVISIONS GER ON CH_IDENTIFICATION.CHSN = GER.MODULE_SN AND CH_IDENTIFICATION.BUSINESS_UNIT = GER.BUSINESS_UNIT AND GER.MODULE_NAME = "CH" AND GER.ELEMENT_ID = %2% ' 
+		UPDATE q_join SET join_text = 'LEFT JOIN G_UI_ELEMENTS_REVISIONS GER ON CH_IDENTIFICATION.CHSN = GER.MODULE_SN AND CH_IDENTIFICATION.BUSINESS_UNIT = GER.BUSINESS_UNIT AND GER.MODULE_NAME = ''CH'' AND GER.ELEMENT_ID = %2% ' 
 		WHERE join_table = 'CH_CUSTOM_DATA' and q_type = 'CH' and join_level = 2;
 	END;
     END IF;
+
+
+	select count(1) INTO cnt from q_join where join_table = 'CH_EVALUATION_STD' and q_type = 'CH' and join_level = 1;
+	IF cnt < 1 THEN
+	BEGIN
+		insert into q_join (join_table, q_type, join_text, join_level) values('CH_EVALUATION_STD', 'CH', 'LEFT JOIN CH_EVALUATION_STD ON CH_EVALUATION_STD.CHSN = CH_PRODUCT.CHSN AND CH_EVALUATION_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_EVALUATION_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT', 1);
+	End;
+	else
+	BEGIN
+		UPDATE q_join SET join_text = 'LEFT JOIN CH_EVALUATION_STD ON CH_EVALUATION_STD.CHSN = CH_PRODUCT.CHSN AND CH_EVALUATION_STD.CH_LETTER = CH_PRODUCT.CH_LETTER AND CH_EVALUATION_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT ' 
+		WHERE join_table = 'CH_EVALUATION_STD' and q_type = 'CH' and join_level = 1;
+	END;
+    END IF;
+
+
+	select count(1) INTO cnt from q_field where id = 501;
+	IF cnt < 1 THEN
+	BEGIN
+		insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values(501, 'NCNUMBER', 'EVAL_GROUP','number','CH_EVALUATION.NCSN');
+	End;
+	else
+	BEGIN
+		UPDATE q_field SET Q_OP_GROUP_NAME = 'number' WHERE id = 501;
+	END;
+	END IF;
+
+
+	select count(1) INTO cnt from q_field where id = 491;
+	IF cnt < 1 THEN
+	BEGIN
+		insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values(491, 'ENV_CODE', 'COMPLAINT_GROUP','text','CH_COMPLAINT_STD.ENVIRONMENT');
+	End;
+	else
+	BEGIN
+		UPDATE q_field SET DB_FIELD = 'CH_COMPLAINT_STD.ENVIRONMENT' WHERE id = 491;
+	END;
+	END IF;
+
+
+	select count(1) INTO cnt from q_field where id = 483;
+	IF cnt < 1 THEN
+	BEGIN
+		insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values(483, 'VALUE', 'PROD_GROUP','number','CH_PRODUCT_STD.VALUE');
+	END;
+	else
+	BEGIN
+		UPDATE q_field SET Q_OP_GROUP_NAME = 'number' WHERE id = 483;
+	END;
+	END IF;
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
