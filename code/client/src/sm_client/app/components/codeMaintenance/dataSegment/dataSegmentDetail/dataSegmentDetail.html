@@ -149,6 +149,10 @@
                             <div id="appliesToFME" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly' }}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToFME" ng-focus="vm.helpModalListener('FME', 'Applies_to')"></div>
                             <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">{{vm.vari[0].FME_MODULE}}</label>
                         </div>
+                        <div class="col-sm-3 col-md-3">
+                            <div id="appliesToCM" dx-check-box="{bindingOptions: {disabled: 'vm.screenIsViewOnly || vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.segmentRecord.appliesToFleetManagement || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCM"></div>
+                            <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" ng-attr-title="{{vm.vari[0].CHANGE_MANAGEMENT}}">{{vm.vari[0].CM_MODULE}}</label>
+                        </div>
                     </div>
                     <hr style="background: #ddd; height: 1.5px; margin: 5px 0;" ng-hide="!vm.userData.licenseInfo.fleetManagement">
                     <div class="row">
