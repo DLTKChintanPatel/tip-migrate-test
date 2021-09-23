@@ -1,4 +1,4 @@
-// LINT_TAG 32D5D34A0F09D48A259E197320B321C6EFFA2B437D9D136DAFFCBD9AFDC1E0E0
+// LINT_TAG E15486D3CC0E97874ADEA18A4F11CFE2539983D60228064560C9A622DD4A197A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -5017,7 +5017,8 @@ public class NotificationTemplateService {
         Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
         if (cmRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
-                templateDescription = escalation ? "Default CM Escalation Template" : "Default CM Notification Template";
+                templateDescription = escalation ? "Default CM Escalation Template" :
+                        (isTaskAssignee? "Default CM Task Plan Template" : "Default CM Notification Template");
             }
             TEmailOptions emailOptions = this.getEmailOptions(session, cmRecord.getBusinessUnit());
 
