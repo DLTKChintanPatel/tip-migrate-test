@@ -1,4 +1,4 @@
-// LINT_TAG 6ED5EB5440AFC260D0742DB816AFABCDA4D2594C97A1DB62C662511E3A0721B6
+// LINT_TAG A7565ACD37A8AC59F4C597031EEB041C84A2EB2B170EF4A7B887A882ACCE14D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -991,6 +991,8 @@ public class CustomDataCaptureService {
                     null,
                     null,
                     false,
+                    null,
+                    null,
                     null);
             
             if(!customElements.isEmpty()) {
@@ -1045,7 +1047,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(),customElementCreateReq.getAppliesToRSK(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getAppliesToFleetManagement(), customElementCreateReq.getDataCaptureLevel(), false, null);
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getAppliesToSR(), customElementCreateReq.getAppliesToAPQ(),customElementCreateReq.getAppliesToRSK(), customElementCreateReq.getAppliesToFME(), customElementCreateReq.getAppliesToFleetManagement(), customElementCreateReq.getDataCaptureLevel(), false, null, null, null);
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -2366,7 +2368,9 @@ public class CustomDataCaptureService {
                 session, request.getLabel(), request.getElementType(), request.getBusinessUnit(),
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
-                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToFleetManagement(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
+                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToFleetManagement(),
+                request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(),
+                request.getForEventType(), request.getForEventBusinessUnit(), request.getRStatus());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();

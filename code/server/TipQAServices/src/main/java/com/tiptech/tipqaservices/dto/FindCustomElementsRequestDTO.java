@@ -1,4 +1,4 @@
-// LINT_TAG 784A3FC9562B9C5B87716EE9E6C74E9F4DD0F55359AC7BDC860C6B4FB53931AB
+// LINT_TAG 7C84BA2B90B90D63E373EAC7E8C50DA2AB384DD607142792B6C63B78EB547D9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,8 @@ public class FindCustomElementsRequestDTO {
     private String appliesToRSK;
     private String appliesToFME;
     private String appliesToFleetManagement;
+    private String forEventType;
+    private String forEventBusinessUnit;
     private String dataCaptureLevel;
     private boolean isFromDataSegmentQuery;
     private String machineCapable;
@@ -170,6 +172,22 @@ public class FindCustomElementsRequestDTO {
 
     public void setMachineCapable(String machineCapable) {
         this.machineCapable = machineCapable;
+    }
+
+    public String getForEventType() {
+        return forEventType;
+    }
+
+    public void setForEventType(String forEventType) {
+        this.forEventType = forEventType;
+    }
+
+    public String getForEventBusinessUnit() {
+        return forEventBusinessUnit;
+    }
+
+    public void setForEventBusinessUnit(String forEventBusinessUnit) {
+        this.forEventBusinessUnit = forEventBusinessUnit;
     }
 
     public String getRStatus() {
