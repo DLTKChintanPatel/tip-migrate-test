@@ -43,6 +43,8 @@ def main():
                 if not skip_row:
                     move_file(row[0], row[1], row[2], row[3], sys.argv[2])
             csv_file.close()
+    else:
+        sys.exit('Usage: python %s <csv-file-path> <base-path>' % sys.argv[0])
 
 if __name__ == '__main__':
     main()

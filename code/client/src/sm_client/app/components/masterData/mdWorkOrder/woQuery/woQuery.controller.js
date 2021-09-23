@@ -1,4 +1,4 @@
-// LINT_TAG AD11AA8EEDFAEEA3FC473597A73A7AA2E5B4CF23511303F3E9CE1E0D8B87F015
+// LINT_TAG 4AEB0B688A0EB196452F1710BE49C553ECE6FB823F72D1DE47A195FF6808F116
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -16,7 +16,7 @@ import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCo
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class WOQueryController extends MasterDataController {
-    constructor(woQueryService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(woQueryService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('woQuery', dataService, mdworkorderdomain, woQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
@@ -24,6 +24,7 @@ class WOQueryController extends MasterDataController {
         this.domain = mdworkorderdomain;
         this.woQueryService = woQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.messageDialogBoxService = messageDialogBoxService;
         if (this.domain.queryData && this.domain.queryData != null) {
             //blank for now
         } else {
@@ -164,7 +165,7 @@ class WOQueryController extends MasterDataController {
         var self = this;
         this.woQueryService.getWOQueryResult( params ).then( data => {
             $log.info("getWOQueryResult: ", data);
-            if (data.message) {
+            if (data.message && !self.isMessageTypeInfo(data.message, data.messageType, self.messageDialogBoxService)) {
                 self.warningMessage = self.getVariMessage( data.message );
                 angular.element('#warningMessWOQuery').modal('show');
             } else {
