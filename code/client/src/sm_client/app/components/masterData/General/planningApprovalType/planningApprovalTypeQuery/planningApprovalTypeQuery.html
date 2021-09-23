@@ -26,7 +26,9 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <div dx-check-box='{value: undefined, text: vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}' ng-model="vm.domain.queryModel.requireCompleteCm" class="dx-check-box-font-fix"></div>
+                            <div id="requireCompleteCMId" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' 
+                            ng-model="vm.domain.queryModel.requireCompleteCm" class="dx-check-box-font-fix"></div>
+                            <label>{{vm.vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
                         </div>
                     </div>
                 </div>
