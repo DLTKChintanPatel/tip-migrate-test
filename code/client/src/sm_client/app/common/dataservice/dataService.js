@@ -10680,6 +10680,10 @@ class DataService {
         return this.doPut("cm/delete", params);
     }
 
+    processToNextCMStatus(params) {
+        return this.doPut("cm/processToNextStatus", params);
+    }
+
     getExportImportLogs(params) {
         return this.doPut('importexportbuSettings/getExportImportLogs', params);
     }
