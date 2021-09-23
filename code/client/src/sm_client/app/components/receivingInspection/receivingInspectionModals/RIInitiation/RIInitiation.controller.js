@@ -1,4 +1,4 @@
-// LINT_TAG 4E43F670BF9642E8660E97546F9E43A89270A53165D9163734B936BDA80357E5
+// LINT_TAG 530D5E02BA5929E72DF45DB11C67A87F64330C053527D21E538E33D71938FB09
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,6 +44,7 @@ class RIInitiationController extends ReceivingInspectionController {
 
     clickOK() {
         let promise = this.$q.resolve([]);
+        this.reinspectionConfirmed = false;
         if (this.savedManufacturer != this.inspectionParams.manufacturer) {
             promise = this.manufacturerChanged();
         }
@@ -56,6 +57,9 @@ class RIInitiationController extends ReceivingInspectionController {
                 }
             });
             this.saveRITransactList(hasSerialNumber, true, true).then(res => {
+                if (res.yes) {
+                    this.reinspectRecord();
+                }
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
                 this.domain.initiationData = angular.copy(this.inspectionParams);
                 this.domain.initiationRecordsSavedLocally = false;
@@ -722,6 +726,9 @@ class RIInitiationController extends ReceivingInspectionController {
 
     canAddOrRemoveTraceability() {
         //return true;
+        if (this.isSourceInspRecord()) {
+            return !this.isSourceInspAndNotLotControlled();
+        }
         return ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
     }
 
@@ -758,7 +765,11 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     disableAddSubTier() {
-        return this.domain.riSetup.activateSupplierDetail == "D";
+        return this.domain.riSetup.activateSupplierDetail == "D" || this.isSourceInspRecord();
+    }
+
+    isSourceInspRecord() {
+        return this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspOrigin == 'S';
     }
 
     isEligibleToOpenSerialModal() {
@@ -790,6 +801,16 @@ class RIInitiationController extends ReceivingInspectionController {
             }
             $("#" + modalId).off('hide.bs.modal');
         });
+    }
+
+    isSourceInspAndNotSerialize() {
+        return this.isSourceInspRecord()
+                && this.domain.currentSelectedRI.isSerialized != 'T';
+    }
+
+    isSourceInspAndNotLotControlled() {
+        return this.isSourceInspRecord()
+                && this.domain.currentSelectedRI.isLotControlled != 'T';
     }
 }
 
