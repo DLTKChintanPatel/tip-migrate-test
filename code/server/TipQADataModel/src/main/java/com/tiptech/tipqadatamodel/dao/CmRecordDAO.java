@@ -1,4 +1,4 @@
-// LINT_TAG 56039196DBFE84984E958D16ED09126AAB7C2C965F1686236BE3475FA4BB5D24
+// LINT_TAG AB4E027312DFDE9731485CCE48BDACF9217DF9DB8DB37FDFFED44CF56188166D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,39 +38,6 @@ public class CmRecordDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(session, CmRecord.class, conditions);
-    }
-
-    public void saveOrUpdate(CmRecord cmRecord) {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            saveOrUpdate(session, cmRecord);
-            tx.commit();
-        } catch (Exception ex) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw ex;
-        } finally {
-            session.close();
-        }
-    }
-
-    public Boolean saveOrUpdate(Session session, CmRecord cmRecord) {
-        ZNextId zNextIdCm;
-        if(cmRecord.getCmsn() == 0){
-            zNextIdCm = getNext("CM_RECORD", cmRecord.getBusinessUnit(), "CMSN");
-            cmRecord.setCmsn(zNextIdCm.getNextId());
-            String cmnumber = cmRecord.getCmType() + getPaddedCmsn(cmRecord.getCmsn());
-            cmRecord.setCmnumber(cmnumber);
-        }
-        List<Object> objectsToBeSaved = new ArrayList<>();
-        objectsToBeSaved.add(cmRecord);
-        CmRecordHist cmRecordHist = new CmRecordHist();
-        PropertyHelper.copyProperties(cmRecord, cmRecordHist);
-        objectsToBeSaved.add(cmRecordHist);
-        return session == null ? saveOrUpdateObjects(objectsToBeSaved): saveOrUpdateObjects(session, objectsToBeSaved);
     }
 
     public Boolean saveOrUpdateCmRecord(Session session, CmRecord cmRecord) {
