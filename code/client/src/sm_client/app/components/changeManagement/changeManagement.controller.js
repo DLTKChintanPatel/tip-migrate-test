@@ -1,4 +1,4 @@
-// LINT_TAG 885FDA6D390003CAA1677439D935EE528F4D9F3A03598F26FDAA4C0B984382DD
+// LINT_TAG 619A5708655F5443E31F4C453D06FCDB10B1365A644015A846946FEFED1EC78
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -91,20 +91,21 @@ class ChangeManagementController extends ComponentController {
         return !this.isEditingRecord() && !this.isScreenReadOnly();
     }
 
-    // canProcessCmRecord() {
-    //     return !this.isEditingRecord() &&
-    //         !this.isScreenReadOnly() &&
-    //         (
-    //             (this.domain.currentTab == "cmProcessing" && this.canProcessCmRecordOnProcessingTab()) ||
-    //             (this.domain.currentTab == "cmApproval" && this.getCmRecordToRead().cmStatus == "WA") ||
-    //             (this.domain.currentTab == "cmClosure" && this.canProcessCmRecordOnClosureTab())
-    //         );
-    // }
+    canProcessCmRecord() {
+        return !this.isEditingRecord() &&
+            !this.isScreenReadOnly() &&
+            (
+                (this.domain.currentTab == "cmProcessing" && this.canProcessCmRecordOnProcessingTab())
+                // ||
+                // (this.domain.currentTab == "cmApproval" && this.getCmRecordToRead().cmStatus == "WA") ||
+                // (this.domain.currentTab == "cmClosure" && this.canProcessCmRecordOnClosureTab())
+            );
+    }
 
-    // canProcessCmRecordOnProcessingTab() {
-    //     return (this.getCmRecordToRead().cmStatus == "NEW" && lodash.get(this, "domain.cmPwadmin.allowProcNew", "F") == "T")
-    //         || (this.getCmRecordToRead().cmStatus == "WP" && lodash.get(this, "domain.cmPwadmin.allowProcWp", "F") == "T");
-    // }
+    canProcessCmRecordOnProcessingTab() {
+        return (this.getCmRecordToRead().cmStatus == "NEW" && lodash.get(this, "domain.cmPwadmin.allowProcNew", "F") == "T")
+            || (this.getCmRecordToRead().cmStatus == "WP" && lodash.get(this, "domain.cmPwadmin.allowProcWp", "F") == "T");
+    }
 
     // canProcessCmRecordOnClosureTab() {
     //     return (this.getCmRecordToRead().cmStatus == "WCL" && lodash.get(this, "domain.cmPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(this.getCmRecordToRead(), this.domain.getCmType()));
@@ -1257,34 +1258,62 @@ class ChangeManagementController extends ComponentController {
         return doLogout;
     }
 
-    // processToNextStatus(approvalOrLoginId) {
-    //     saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-    //         this.requireGroupForProcess = false;
-    //         let cmsn = this.domain.getCmRecord().cmsn;
-    //         this.lockCm(cmsn);
-    //         let params = {
-    //             "cmsn":             cmsn,
-    //             "businessUnit":      this.userData.businessUnit,
-    //             "conditions":        this.getListQueryConditions(),
-    //             "approvalOrLoginId": approvalOrLoginId
-    //         };
-    //         this.changeManagementService.processToNextStatus(params).then(data => {
-    //             if (data.validationFailed) {
-    //                 this.handleProcessValidationErrors(data.message);
-    //             } else if (data.approvalOrLoginIdRequired) {
-    //                 this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
-    //                 openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
-    //             } else if (data.message) {
-    //                 this.showWarningMessage(data.message);
-    //             } else {
-    //                 this.saveDataCompleted(data.cmData, data.cmListRow, false);
-    //                 this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
-    //                 this.navigateToTabBasedOnStatus();
-    //             }
-    //             this.unlockCm(cmsn);
-    //         });
-    //     });
-    // }
+    getReassignInfoForProcess() {
+        let cmRecord = this.domain.getCmRecord();
+        let cmType = angular.copy(this.domain.cmData.cmType);
+        let reassignInfo = {
+            "reassignCmRecord": false
+        };
+        if (cmType.sendEmailReassigned) {
+            switch (cmRecord.cmStatus) {
+                case "NEW":
+                    //Target status WP
+                    if (!this.isNullOrEmpty(cmType.loginApprWpAssignee)) {
+                        reassignInfo = {
+                            ...reassignInfo,
+                            "reassignCmRecord":    true,
+                            "reassignTo":          cmType.loginApprWpAssignee,
+                            "reassignToCcLoginId": cmType.loginApprWpCcEmail
+                        };
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return reassignInfo;
+    }
+
+    processToNextStatus(approvalOrLoginId) {
+        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.requireGroupForProcess = false;
+            let cmsn = this.domain.getCmRecord().cmsn;
+            this.lockCm(cmsn);
+            let reassignInfoForProcess = this.getReassignInfoForProcess();
+            let params = {
+                "cmsn":              cmsn,
+                "businessUnit":      this.userData.businessUnit,
+                "conditions":        this.getListQueryConditions(),
+                "approvalOrLoginId": approvalOrLoginId,
+                ...reassignInfoForProcess
+            };
+            this.changeManagementService.processToNextStatus(params).then(data => {
+                if (data.validationFailed) {
+                    this.handleProcessValidationErrors(data.message);
+                } else if (data.approvalOrLoginIdRequired) {
+                    this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
+                    openPersonApprovalGroupModal(this, "SINGLE_LOGIN_OR_APPROVAL_GROUP", false, false);
+                } else if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                    this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
+                    this.navigateToTabBasedOnStatus();
+                }
+                this.unlockCm(cmsn);
+            });
+        });
+    }
 
     // approvalGroupFindFormGridClickOK(approvalOrLoginId) {
     //     if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
@@ -1293,20 +1322,20 @@ class ChangeManagementController extends ComponentController {
     //     }
     // }
 
-    // navigateToTabBasedOnStatus() {
-    //     if (this.getCmRecordToRead().cmStatus == "WA") {
-    //         this.navigateToApproval();
-    //     } else if (this.getCmRecordToRead().cmStatus == "WCL") {
-    //         this.navigateToClosure();
-    //     }
-    // }
+    navigateToTabBasedOnStatus() {
+        if (this.getCmRecordToRead().cmStatus == "WA") {
+            // this.navigateToApproval();
+        } else if (this.getCmRecordToRead().cmStatus == "WCL") {
+            // this.navigateToClosure();
+        }
+    }
 
-    // handleProcessValidationErrors(message) {
-    //     let errorAndWarningMessageObj = this.handleValidationErrors(message, true);
-    //     let errorMessage = errorAndWarningMessageObj['errorMessage'];
+    handleProcessValidationErrors(message) {
+        let errorAndWarningMessageObj = this.handleValidationErrors(message, true);
+        let errorMessage = errorAndWarningMessageObj['errorMessage'];
 
-    //     this.isUserAcceptedWarning(errorMessage, null); // only show prevent messages
-    // }
+        this.isUserAcceptedWarning(errorMessage, null); // only show prevent messages
+    }
 
     isViewOnlyUIConfig() {
         return lodash.get(this, 'userData.menuAccessMap.CMfrmCmType1135.accessType', null) != 'E';
@@ -1437,21 +1466,24 @@ class ChangeManagementController extends ComponentController {
 
     getAllValidationRequiredFieldWithDisplayLabel() {
         return {
-            'cmSummary':            'CM_SUMMARY',
-            'cmPo':                 'PO_NUMBER',
-            'cmSupplier':           'SUPPLIER',
-            'siteCode':             'SITE_CODE',
-            'cmPn':                 'PART_NUMBER',
-            'cmProgramcode':        'PROGRAM_CODE',
-            'cmProject':            'PROJECT',
-            'cmContract':           'CONTRACT',
-            'customerNumber':       'CUSTOMER',
-            'owner':                'OWNER',
-            'dueDate':              'DATE_DUE',
-            'category':             'CATEGORY_CODE',
-            'changeClassification': 'CHANGE_CLASSIFICATION',
-            'changeDisposition':    'CHANGE_DISPOSITION',
-            'changePriority':       'CHANGE_PRIORITY',
+            'cmSummary':              'CM_SUMMARY',
+            'cmPo':                   'PO_NUMBER',
+            'cmSupplier':             'SUPPLIER',
+            'siteCode':               'SITE_CODE',
+            'cmPn':                   'PART_NUMBER',
+            'cmProgramcode':          'PROGRAM_CODE',
+            'cmProject':              'PROJECT',
+            'cmContract':             'CONTRACT',
+            'customerNumber':         'CUSTOMER',
+            'owner':                  'OWNER',
+            'dueDate':                'DATE_DUE',
+            'category':               'CATEGORY_CODE',
+            'changeClassification':   'CHANGE_CLASSIFICATION',
+            'changeDisposition':      'CHANGE_DISPOSITION',
+            'changePriority':         'CHANGE_PRIORITY',
+            "changeDescComment":      'CHANGE_DESC',
+            "reasonForChangeComment": 'REASON_FOR_CHANGE',
+            "dmNum":                  'DM_NUMBER'
         };
     }
 
