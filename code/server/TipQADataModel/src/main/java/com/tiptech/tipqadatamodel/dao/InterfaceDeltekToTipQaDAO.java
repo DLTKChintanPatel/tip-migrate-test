@@ -1,4 +1,4 @@
-// LINT_TAG E67532583CE647B83F4F23500AC5B678CA5E5DA46D903FEFB4D575D870AEAEDD
+// LINT_TAG 17A7CD46DE5B371FC90D3C6DBB3E78241D8C915ED0B259E669167A4BBE4B5BF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1227,16 +1227,16 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
     }
     String appendLastRunForPoLineClause(Date poLineClauseTimeStamp){
         String sqlString = " ";
-        Boolean add = false;
         if(!isNull(poLineClauseTimeStamp)) {
-            sqlString += " PO_LN_CLAUSE_TIME_STAMP > :poLineClauseTimeStamp OR ";
-            add = true;
+            sqlString += " AND PO_LN_CLAUSE_TIME_STAMP > :poLineClauseTimeStamp ";
         }
-        if(add) {
-            sqlString = " AND ( " + sqlString;
-            sqlString += " 1=0 ) ";
-        } else {
-            sqlString = " ";
+
+        return sqlString;
+    }
+    String appendLastRunForPoClause(Date stdTextTimeStamp){
+        String sqlString = " ";
+        if(!isNull(stdTextTimeStamp)) {
+            sqlString += " AND HOST_LAST_MODIFIED_DATE > :stdTextTimeStamp ";
         }
 
         return sqlString;
@@ -1248,24 +1248,17 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         columns += " PO_LINE, ";
         columns += " RELEASE_NUM, ";
         columns += " CLAUSE_CODE, ";
-        columns += " PO_LINE_TYPE, ";
-        columns += " HOST_ORGANIZATION, ";
-        columns += " WHSE_ID ";
+        columns += " HOST_ORGANIZATION ";
 
         return columns;
     }
-    String getColumnListForClause() {
+    String getColumnListForPoClause() {
         String columns = "";
         columns += " CLAUSE_CODE, ";
         columns += " CLAUSE_DESC, ";
         columns += " CLAUSE_TEXT, ";
         columns += " R_STATUS, ";
-        columns += " TRANS_TYPE, ";
-        columns += " ATTACHMENT_FILE_NAME, ";
-        columns += " FILE_ATTACHMENT, ";
-        columns += " HOST_MRP_TYPE, ";
         columns += " HOST_ORGANIZATION, ";
-        columns += " HOST_LAST_IMPORT_DATE, ";
         columns += " HOST_LAST_MODIFIED_DATE ";
 
         return columns;
@@ -1283,13 +1276,11 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             sql.add(viewName);
             sql.add(" where PO_LINE_TYPE in :poLineTypes ");
             
-           
             addWareHouseFilter(agentOptions, sql);
             addHostOrganizationFilter(agentOptions, sql, "");
             sql.add(appendLastRunForPoLineClause(poLineClauseTimeStamp));
             
             session = sessionFactoryDeltek.openSession();
-            
             SQLQuery query = session.createSQLQuery(sql.toString());
 
             String[] poLineTypes = agentOptions.pOLineTypes.split(";");
@@ -1311,20 +1302,20 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
          return poLineClauseData;
     }
 
-    public List<Object[]> getClauseData(String viewName, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) {
+    public List<Object[]> getPoClauseData(String viewName, Date stdTextTimeStamp, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) {
         List<Object[]> clauseData = new ArrayList();
         Session session = null;
 
         try{
             StringJoiner sql = new StringJoiner(" ");
             sql.add(" select ");
-            sql.add(getColumnListForClause());
+            sql.add(getColumnListForPoClause());
             sql.add(" from ");
             sql.add(viewName);
+            sql.add(" where 1=1 ");
 
-            if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
-                sql.add(" where HOST_ORGANIZATION IN :hostOrganizationFilter ");
-            }
+            addHostOrganizationFilter(agentOptions, sql, "");
+            sql.add(appendLastRunForPoClause(stdTextTimeStamp));
 
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -1332,6 +1323,10 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             Map<String, Object> queryParams = new HashMap<>();
+            if (!isNull(stdTextTimeStamp)) {
+                queryParams.put("stdTextTimeStamp", stdTextTimeStamp);
+            }
+            
             clauseData = getQueryResultFromERP(query, queryParams, agentInfo);
 
         } finally {
