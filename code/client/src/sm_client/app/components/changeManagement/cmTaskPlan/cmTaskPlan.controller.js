@@ -1,4 +1,4 @@
-// LINT_TAG 7CB5F7ACF6D8CB5160D4BAA766EA4AD0CEDF8D4E5141883F1CC467BBB93CEB8
+// LINT_TAG 9157A797A0C6AC6B97C313BAC42A4C09EC37C19C0FC307AA85664159243A1BE3
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -1175,6 +1175,17 @@ class CmTaskPlanController extends ChangeManagementController {
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
+        }
+    }
+
+    drillDownInfoForAssignTo(index, dataField) {
+        let datagrid = getGridInstance(this.cmTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            this.findFormLoaded.infoDrillDown = true;
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data[dataField], this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A20E31F7C193700D35E882A99357192607AC7D3E95851F7A7DF3F78A4C0B2DFE
+// LINT_TAG 17FBFFD5851172246899F0E6DDA50000ED771E0A87E719134213958303F4918A
 'use strict';
 
 class CmTaskPlanService {
@@ -161,7 +161,7 @@ class CmTaskPlanService {
                 "cellTemplate": (container, options) => {
                     if (options.data.assignTo) {
                         container.append(`${options.data.assignTo} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drillDownInfoForAssignTo(${options.rowIndex}, 'assignTo')"></i>`)($scope));
                     }
                     if (!self.isScreenReadOnly()) {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
