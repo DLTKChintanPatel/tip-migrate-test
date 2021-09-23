@@ -1,4 +1,4 @@
-// LINT_TAG BEC78735521FCE0CDA1263165D272F6827A12F5E26582B5C3EF895B2E42D9A6A
+// LINT_TAG 99641E33A325371F5B2DB887749977A0B3CA113FAC66E92EB527E06FD22A84FC
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1770,12 +1770,13 @@ class TcDetailController extends TraceableConfigurationController {
     getTcLowerLevelListForMassDataEntry () {
         let deferred = this.$q.defer();
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit":            this.userData.businessUnit,
             // "ulLotCode":        this.snUpperLevelFilter.ulLotCode ? this.snUpperLevelFilter.ulLotCode : null,
             // "ulSerialNumber":   this.snUpperLevelFilter.ulSerialNumber ? this.snUpperLevelFilter.ulSerialNumber : null,
             // "ulHeatCode":       this.snUpperLevelFilter.ulHeatCode ? this.snUpperLevelFilter.ulHeatCode : null,
             // "ulDateCode":       this.snUpperLevelFilter.ulDateCode ? this.snUpperLevelFilter.ulDateCode : null,
-            "workOrder":    this.snUpperLevel.workOrder ? this.snUpperLevel.workOrder : null,
+            "workOrder":               this.snUpperLevel.workOrder ? this.snUpperLevel.workOrder : null,
+            "lowerLevelElementIdList": this.getLowerLevelCustomeElementIds(),
             // "ulReceiverNumber": this.snUpperLevelFilter.ulReceiverNumber ? this.snUpperLevelFilter.ulReceiverNumber : null,
             // "ulTraceCode":      this.snUpperLevelFilter.ulTraceCode ? this.snUpperLevelFilter.ulTraceCode : null,
             // "ulPartNumber":     this.snUpperLevelFilter.ulPartNumber ? this.snUpperLevelFilter.ulPartNumber : null
@@ -1790,6 +1791,9 @@ class TcDetailController extends TraceableConfigurationController {
                 this.tcModifiedLowerLevelList = [];
                 this.tcDetailService.updateTcDetailData ( data.itemList, this );
                 this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( this.vari[0] );
+                this.addCustomElementDataToLowerLevelRecords();
+                this.addCustomElementColumnsToLowerLevelGrid();
+
                 // wait to apply filter so all is prepped before we do
                 this.$timeout( this.filterChange, 1000, true, this );
                 return deferred.resolve( [] );
@@ -2714,6 +2718,7 @@ class TcDetailController extends TraceableConfigurationController {
             if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
                 this.unlockRecord(this.snUpperLevel.ulsn);
             }
+            this.loadCustomElementsData();
         });
     }
 
@@ -2854,7 +2859,9 @@ class TcDetailController extends TraceableConfigurationController {
             } else {
                 this.tcModifiedLowerLevelList = [];
                 for (let row of this.tcLowerLevelList) {
-                    this.tcModifiedLowerLevelList.push(this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted));
+                    let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
+                    lowerLevelRow.customElementDataMap = this.getUpdatedCustomElementData(row);
+                    this.tcModifiedLowerLevelList.push(lowerLevelRow);
                 }
                 let rows = [];
                 for (let row of this.tcModifiedLowerLevelList) {
@@ -5708,14 +5715,25 @@ class TcDetailController extends TraceableConfigurationController {
                                 this.defaultSetCellValue(rowData, newValue);
                             }
                         };
+                        break;
                     default:
                         break;
                 }
+                let editorOptions = {};
+                if (!this.isNullOrUndefined(this.lookUpUIElementById[key].maxlength)) {
+                    editorOptions.maxLength = this.lookUpUIElementById[key].maxlength;
+                }
+                if (!this.isNullOrUndefined(this.lookUpUIElementById[key].numMinValue)) {
+                    editorOptions.min = Number(this.lookUpUIElementById[key].numMinValue);
+                }
+                if (!this.isNullOrUndefined(this.lookUpUIElementById[key].numMaxValue)) {
+                    editorOptions.max = Number(this.lookUpUIElementById[key].numMaxValue);
+                }
                 if (columnObj) {
-                    if (this.lookUpUIElementById[key].isRequired && this.domain.snSetup.validateConfigAfterChange == 'T') {
+                    if (!this.objectIsEmpty(editorOptions)) {
                         columnObj = {
                             ...columnObj,
-                            "validationRules": [ { "type": "required" } ]
+                            "editorOptions": editorOptions
                         };
                     }
                     columns.push(columnObj);
