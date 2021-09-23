@@ -22,6 +22,7 @@ import complaintFindForm from '../common/complaintFindForm/complaintFindForm';
 import changeManagementFindForm from '../common/changeManagementFindForm/changeManagementFindForm';
 import reassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm';
 import cmNotificationTemplate from './cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate';
+import cmTaskPlan from './cmTaskPlan/cmTaskPlan';
 
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
@@ -40,6 +41,7 @@ let changeManagement = angular.module('app.changemanagement', [
     cmActionHistory.name,
     cmProcessing.name,
     cmNotificationTemplate.name,
+    cmTaskPlan.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

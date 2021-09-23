@@ -1905,6 +1905,13 @@ class Enums {
         // Cm Type CA Type Relation grid
         this.CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer";
         this.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName";
+        
+        // CM Task Plan Grid
+        this.CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer";
+        this.CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName";
+        this.CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer";
     }
 }
 
