@@ -1,16 +1,15 @@
-// LINT_TAG 9ACC1CD6C7E7C94B043C92D4BB5C19E837FF2A8FEBAC5F23F402336D3C9274CF
+// LINT_TAG 8D2709D21A7F05C1031F6348D2A52A84568E2EFD979985F26886A644C4EDA12E
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-public class TraceableConfigCustomDataRequestDTO extends BaseDTO {
+public class TraceableConfigCustomDataRequestDTO extends BaseRequestDTO {
     private Long ulsn;
     private BigDecimal ulRev;
     private String screenName;
-    private String businessUnit;
     private List<Long> upperLevelElementIdList;
     private List<Long> lowerLevelElementIdList;
 
@@ -36,14 +35,6 @@ public class TraceableConfigCustomDataRequestDTO extends BaseDTO {
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 
     public List<Long> getUpperLevelElementIdList() {

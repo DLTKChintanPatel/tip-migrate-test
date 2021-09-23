@@ -1,4 +1,4 @@
-// LINT_TAG A1B96A918EA3EDA6B44B9C069581FE26FA9266228971FDCAFC294EFF16308551
+// LINT_TAG C778E754BC859C64DD2C5492545E2D719B22E3F08BCEF3D3559223017E72AE8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,7 +87,6 @@ import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -3478,13 +3477,20 @@ public class CustomDataCaptureService {
         // Lower level Custom Data
         TcGetResponseDTO tcGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(new TcGetLowerRequestDTO(request.getUlsn()));
         List<LowerLevelResponseDTO> lowerLevelList = tcGetResponseDTO.getLowerConfigurationList();
-        List<GUiElements> elements = customElementDao.getLatestElementsByIds(new HashSet<>(request.getLowerLevelElementIdList()));
-        Map<Long, GUiElements> idToElement = ListUtils.listToMap(elements, GUiElements::getElementId);
+        setCustomElementDataInLowerLevelList(request.getUlsn(), request.getUlRev(), request.getBusinessUnit(), request.getLowerLevelElementIdList(), lowerLevelList);
+        response.setLowerLevelList(lowerLevelList);
+
+        return response;
+    }
+
+    public void setCustomElementDataInLowerLevelList(Long ulsn, BigDecimal ulRev, String businessUnit,
+                                                     List<Long> elementIdList, List<LowerLevelResponseDTO> lowerLevelList) {
+
         List<TraceableCustomData> lowerLevelCustomData = customElementDao.getTraceableConfigCustomData(
-                request.getUlsn(),
-                request.getUlRev(),
-                request.getBusinessUnit(),
-                request.getLowerLevelElementIdList(),
+                ulsn,
+                ulRev,
+                businessUnit,
+                elementIdList,
                 false
         );
         Map<String, TraceableCustomData> lowerLevelToCustomDataMap = new HashMap<>();
@@ -3493,19 +3499,13 @@ public class CustomDataCaptureService {
         }
         for (LowerLevelResponseDTO lowerLevel : lowerLevelList) {
             lowerLevel.setCustomElementDataMap(new HashMap<>());
-            for (Long elementId : request.getLowerLevelElementIdList()) {
+            for (Long elementId : elementIdList) {
                 TraceableCustomData customData = lowerLevelToCustomDataMap.get(lowerLevel.getLlsn() + "+" + elementId);
                 if (isNull(customData)) {
                     customData = new TraceableCustomData();
-                    customData.setElementId(elementId);
-                    customData.setBusinessUnit(userInfo.getBusinessUnit());
-                    customData.setGUiElementsFk(idToElement.get(elementId).getGUiElementsPk());
                 }
                 lowerLevel.getCustomElementDataMap().put(elementId, customData);
             }
         }
-        response.setLowerLevelList(lowerLevelList);
-
-        return response;
     }
 }

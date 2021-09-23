@@ -1,4 +1,4 @@
-// LINT_TAG 7A5D50DE21FE8553534DD19B458EF24233AF9A62F0217D5D186C70A02720AA8A
+// LINT_TAG 2E6E2F9ED659CA7C870C46BDA4A599F92011F040AC844C4A4865C0C8A1602A8D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -382,6 +382,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private CustomElementDAO customElementDAO;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -2388,6 +2391,17 @@ public class TraceableConfigurationListService {
             }
             TcFilterItemResponseDTO item = new TcFilterItemResponseDTO();
             item.setSnUpperLevel(snUpperLevelDto);
+
+            if (requestDTO.getLowerLevelElementIdList() != null) {
+                customDataCaptureService.setCustomElementDataInLowerLevelList(
+                        snUpperLevelDto.getUlsn(),
+                        snUpperLevelDto.getUlRev(),
+                        snUpperLevelDto.getBusinessUnit(),
+                        requestDTO.getLowerLevelElementIdList(),
+                        lowerLevelConfiguration
+                );
+            }
+
             item.setLowerConfigurationList(lowerLevelConfiguration);
             itemList.add(item);
         }
