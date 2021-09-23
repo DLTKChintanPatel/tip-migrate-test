@@ -6188,8 +6188,6 @@ public class ReceivingInspectionService {
 
         if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
-        } else if (MRP_TYPE.TIPQA.getValue().equals(req.getRiRecord().getHostMrpType())) {
-            saveGHostTransGeneric(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
         } else {
             saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
         }
@@ -6520,9 +6518,6 @@ public class ReceivingInspectionService {
             receivingDAO.saveRiRecord(session, riRecord);
             if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType())) {
                 saveGHostTransDeltek(riRecord, riTransactList, origRiRecord);
-            } else if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
-                List<RiTransactDTO> oldRiTransactList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
-                saveGHostTransGeneric(riRecord, riTransactList, oldRiTransactList, origRiRecord);
             } else {
                 List<RiTransactDTO> oldRiTransactList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
                 saveGHostTrans(riRecord, riTransactList, oldRiTransactList, origRiRecord);
@@ -7506,6 +7501,9 @@ public class ReceivingInspectionService {
         } else {
             //Handle LOT, SERIAL, etc... 
             boolean shouldCorrectPreviousTransaction = !("T".equals(bu.getSendOnlyCompletedReceiver()));
+            if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
+                shouldCorrectPreviousTransaction = true;
+            }
             Map< String, Map<String, BigDecimal> > hostOrderNumberToQtyMap = mergeRiTransactQuantityByHostOrderNumber(transactList, olRiTransactList, riTransToUpdate, shouldCorrectPreviousTransaction);
             for(String hostOrderNumber: hostOrderNumberToQtyMap.keySet()) {
                 Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
