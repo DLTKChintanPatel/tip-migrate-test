@@ -1,4 +1,4 @@
-// LINT_TAG 62F24AB684E8189856A2940EDB23F3B593B108785EDA5656A533E946286D9FE3
+// LINT_TAG 3FAE0B0D3FDD6F5B7FD3D631406633917523AAA6DEE3A6B40EAE6CFFFB69E753
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -10,7 +10,6 @@ class EventsEventSegmentRel extends EventsController {
     constructor ( eventsSegmentRelationService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile ) {
         super(eventsSegmentRelationService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile );
         this.scope = $scope;
-        this.location = $location;
         this.fromState = $stateParams.fromState;
         this.eventsSegmentRelationService = eventsSegmentRelationService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -68,7 +67,7 @@ class EventsEventSegmentRel extends EventsController {
 
         if ( this.vari ) {
             this.eventSegmentRelListGridConfig = this.listGetGridConfig( this );
-            this.eventSegmentRelPartsListGridConfig = this.relPartslistGetGridConfig( this );
+            this.eventSegmentRelPartsListGridConfig = this.relPartsListGetGridConfig( this );
         } else {
             $scope.$on( 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
@@ -87,11 +86,13 @@ class EventsEventSegmentRel extends EventsController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.eventRecord = this.domain.modifiedEventsRecord ? angular.copy( this.domain.modifiedEventsRecord ) : angular.copy( this.domain.selectedListRow );
+        this.eventRecord = this.domain.currentSelectedRecord;
         if (this.eventRecord) {
             this.isViewOnly = this.domain.accessType != 'E' || this.eventRecord.businessUnit != this.userData.businessUnit;
             this.gridCanEdit = !this.isViewOnly;
             this.loadEventSegmentRelData();
+        } else {
+            this.gridCanEdit = false;
         }
         this.manageScreenAccess();
         setTimeout( function () {
@@ -105,7 +106,7 @@ class EventsEventSegmentRel extends EventsController {
             "eventType":    this.eventRecord.eventType,
             "rstatus":      'A'
         };
-        this.dataService.getRelatedSegmentList(params).then(result => result.data).then(data =>{
+        this.dataService.getEventSegmentRelList(params).then(result => result.data).then(data =>{
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -132,9 +133,7 @@ class EventsEventSegmentRel extends EventsController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            this.firstLoad = false;
-            var dataGrid = getGridInstance( self.eventSegmentRelListGridContainer );
-            var keys = dataGrid.getSelectedRowKeys();
+            let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
             }
@@ -143,9 +142,9 @@ class EventsEventSegmentRel extends EventsController {
             e.component.selectRows(e.data, false);
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            if (e.parentType == 'dataRow') {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    e.row.data[e.dataField] = args.value;
+            if (e.parentType == 'dataRow' && e.dataField == "appliesToEvent") {
+                e.editorOptions.onValueChanged = (args) => {
+                    e.row.data.appliesToEvent = args.value == true ? 'T' : 'F';
                     self.dataChanged();
                 };
             }
@@ -174,9 +173,7 @@ class EventsEventSegmentRel extends EventsController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            this.firstLoad = false;
-            var dataGrid = getGridInstance( self.eventSegmentRelPartsListGridContainer );
-            var keys = dataGrid.getSelectedRowKeys();
+            let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
             }
@@ -273,20 +270,15 @@ class EventsEventSegmentRel extends EventsController {
                 "allowEditing": false,
                 "caption":      lang.RELATED_PN,
                 "cellTemplate": (container, options) => {
-                    container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.openEventSegmentRelPartsModal(${options.data.origBusinessUnit}, ${options.data.elementId})"></i>`)(this.$scope));
+                    container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.openEventSegmentRelPartsModal(${options.rowIndex})"></i>`)(this.scope));
                 }
             },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToEvent',
                 "dataType":           'boolean',
-                "allowEditing":       false,
                 "calculateCellValue": (data) => {
                     return (data.appliesToEvent == 'T' || data.appliesToEvent == true) ? true : false;
-                },
-                "setCellValue": function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
                 },
                 "caption": lang.APPLIES_TO_EVENT
             },
@@ -335,7 +327,7 @@ class EventsEventSegmentRel extends EventsController {
 
     manageScreenAccess () {
         this.isScreenReadOnly = false;
-        this.domain.saveDataDisable = !this.domain.isDataModified;
+        this.domain.saveDataDisable = !this.isDataModified;
         if ( this.domain.accessType != "E" || (this.eventRecord && (this.eventRecord.businessUnit != this.userData.businessUnit || this.eventRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;
@@ -361,7 +353,7 @@ class EventsEventSegmentRel extends EventsController {
             "businessUnit":        this.eventRecord.businessUnit,
             "eventSegmentRelList": this.eventSegmentRelList
         };
-        this.dataService.saveUpdateRelatedSegment(params).then(result => result.data).then(data => {
+        this.dataService.saveUpdateEventSegmentRel(params).then(result => result.data).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -374,19 +366,25 @@ class EventsEventSegmentRel extends EventsController {
         });
     }
 
-    openEventSegmentRelPartsModal (businessUnit, elementId) {
-        let params = {
-            "elementId":    elementId,
-            "businessUnit": businessUnit
-        };
-        this.dataService.getEventSegmentRelParts(params).then(result => result.data).then(data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.eventSegmentRelPartsList.splice(0, this.eventSegmentRelPartsList.length, ...data.itemMasterList);
-                angular.element('#relParts').modal('show');
+    openEventSegmentRelPartsModal (rowIndex) {
+        let dataGrid = getGridInstance(this.eventSegmentRelListGridContainer);
+        if (dataGrid) {
+            let row = dataGrid.getVisibleRows()[rowIndex];
+            if (row) {
+                let params = {
+                    "elementId":    row.data.elementId,
+                    "businessUnit": row.data.origBusinessUnit
+                };
+                this.dataService.getEventSegmentRelParts(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.eventSegmentRelPartsList.splice(0, this.eventSegmentRelPartsList.length, ...data.itemMasterList);
+                        angular.element('#relParts').modal('show');
+                    }
+                });
             }
-        });
+        }
     }
 
     cleanup ( eventType, event ) {
@@ -399,8 +397,6 @@ class EventsEventSegmentRel extends EventsController {
                 if ( this.isDataModified ) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.updateDomainEventsObjectOnTabChange();
                 }
                 doLogout = false;
 
