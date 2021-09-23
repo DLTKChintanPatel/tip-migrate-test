@@ -1,4 +1,4 @@
-// LINT_TAG B67FAC50EA38C0A0FC54E425485C5FA0B05C58949138E045B05730542E9F3C49
+// LINT_TAG AA1869BC1D8B54D5A73D6D9E7BA4817A7A35F368786685C226700A81C1C8DFB6
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -19,6 +19,7 @@ public class GPlanningApprovalType extends DomainBase {
     @JsonSerialize(using = UTCDateSerializer.class)
     @JsonDeserialize(using = UTCDateDeserializer.class)
     private Date dateModified;
+    private String requireCompleteCm;
 
     public GPlanningApprovalType() {
     }
@@ -87,5 +88,13 @@ public class GPlanningApprovalType extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public String getRequireCompleteCm() {
+        return requireCompleteCm;
+    }
+
+    public void setRequireCompleteCm(String requireCompleteCm) {
+        this.requireCompleteCm = requireCompleteCm;
     }
 }
