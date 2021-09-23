@@ -1,4 +1,4 @@
-// LINT_TAG 64E4E70D16CEB5C122BAC44196CE95F359D572D55231811BCCF451FDDED6A2B1
+// LINT_TAG 85FCE8E430244872E50327C6E827F58B144E39A4134E11C87EB3BB014BE458C
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -112,7 +112,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
 
     riMaintenanceTraceableCodesSetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.riMaintenanceTraceableCodesService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getListGridColumns( this.vari[0] );
         // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -237,6 +237,115 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
             getToolBarConfig( e, self, self.riMaintenanceTraceableCodesListGridContainer, self.riMaintenanceTraceableCodesListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
+    }
+
+    getListGridColumns(lang) {
+        let columns = [
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'beginningSn',
+                caption:      lang.SERIAL_NUMBER
+            },
+            {
+                allowEditing: true,
+                alignment:    'center',
+                dataField:    'dateCode',
+                caption:      lang.DATE_CODE
+            },
+            {
+                allowEditing: true,
+                alignment:    'center',
+                dataField:    'lotCode',
+                caption:      lang.LOT_CODE
+            },
+            {
+                allowEditing: true,
+                alignment:    'center',
+                dataField:    'heatCode',
+                caption:      lang.HEAT_CODE
+            },
+            {
+                allowEditing: true,
+                alignment:    'center',
+                dataType:     'date',
+                dataField:    'shelfLifeExpire',
+                caption:      lang.SHELF_LIFE_EXPIRATION
+            },
+            {
+                allowEditing: true,
+                alignment:    'center',
+                dataField:    'manufacturer',
+                caption:      lang.MANUFACTURER
+            },
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'manufacturerDesc',
+                caption:      lang.MANUFACTURER_DESCRIPTION
+            },
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'systemLot',
+                caption:      lang.SYSTEM_LOT
+            },
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'traceCode',
+                caption:      lang.TRACE_CODE
+            },
+            {
+                allowEditing: this.domain.riPwAdmin ? (this.domain.riPwAdmin.editQtysOnMaint != 'T' ? false : true) : false,
+                alignment:    'center',
+                dataField:    'qtySn',
+                caption:      lang.QUANTITY
+            },
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'supplierSn',
+                caption:      lang.SUPPLIER_SERIAL_NUMBER
+            },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'revisedBy',
+            //     caption: lang.REVISED_BY
+            // },
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'riNcsn',
+                caption:      lang.NC_NUMBER
+            },
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'action',
+                caption:      lang.STATUS
+            },
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'dateTransact',
+                dataType:     'date',
+                caption:      lang.DATE_TRANSACTED
+            },
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'rawUid',
+                caption:      lang.STORED_UID
+            },
+            {
+                allowEditing: false,
+                alignment:    'center',
+                dataField:    'concatenatedUid',
+                caption:      lang.CONCATENATED_UID
+            },
+        ];
+        return columns;
     }
 
     updateTraceFromHost() {
