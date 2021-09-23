@@ -1,4 +1,4 @@
-// LINT_TAG B7B1CED9CFF4892ACAD44DEB1BE6A36DC9860DE20C6315BD50E9B16BE2B838DE
+// LINT_TAG AFDCE448FF78E578AE507DB27ACBE74DC8E0489F61492950C00FC5DA04342AA7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3298,6 +3298,7 @@ public class InspectionService {
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
             BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
             BigDecimal acceptedMrbQty = BigDecimal.ZERO;
+            BigDecimal ncrQtyToReduce = BigDecimal.ZERO;
             if ( isSerializedInspection ) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
                     //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
@@ -3403,6 +3404,8 @@ public class InspectionService {
                         writeWoUpdates = true;
                     }
                 }
+                ncrQtyToReduce = ipInspectionQuantityDelta.getQtyMrbChange().multiply(BigDecimal.valueOf(-1));
+                ncrQtyToReduce = (ncrQtyToReduce.compareTo(BigDecimal.ZERO) < 0) ? BigDecimal.ZERO : ncrQtyToReduce;
             } else {
                 // WR-II-35481-0099.1
                 if ( req.isIsCompleting() && "T".equals( ipType.getCreateWorkorderTransRecord() ) ) {
@@ -3424,7 +3427,8 @@ public class InspectionService {
                 }
             }
             
-            if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO ) || !acceptedMrbQty.equals(BigDecimal.ZERO))) {
+            if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO )
+                    || !acceptedMrbQty.equals(BigDecimal.ZERO) || !ncrQtyToReduce.equals(BigDecimal.ZERO))) {
                 String wocvMsg = inspectionUtilService.updateWOAndWOOperationStepRecords(ipRecord.getWorkOrder(),
                         ipRecord.getBusinessUnit(),
                         ( ( req.getMasterBusinessUnit() != null ) ? req.getMasterBusinessUnit() : "" ),
@@ -3436,7 +3440,8 @@ public class InspectionService {
                         inspectionQtyToScrap,
                         req.getWhoModified(),
                         currentDBDate,
-                        acceptedMrbQty); //In Proficy's case, we are sending accepted quantity alone
+                        acceptedMrbQty,
+                        ncrQtyToReduce); //In Proficy's case, we are sending accepted quantity alone
                 response.setWoCloseVerificationMsg(wocvMsg);
 
             }
