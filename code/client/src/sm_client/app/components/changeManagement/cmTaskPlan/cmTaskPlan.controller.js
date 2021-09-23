@@ -1,4 +1,4 @@
-// LINT_TAG 9157A797A0C6AC6B97C313BAC42A4C09EC37C19C0FC307AA85664159243A1BE3
+// LINT_TAG 60948374C0D7C6105625C0AD89DBD732FD1222283C95298C1FFDABBD150339FA
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -156,7 +156,7 @@ class CmTaskPlanController extends ChangeManagementController {
                 }
                 if (index >= 0) {
                     self.selectedCmTaskPlanRowIndex = index;
-                    e.component.selectRows(keys[0], true);
+                    e.component.selectRows(self.cmTaskPlanGridData[index], true);
                 }
             }
             self.updateViews();
@@ -692,11 +692,7 @@ class CmTaskPlanController extends ChangeManagementController {
         if (row) {
             lastSequence = row.taskSequence;
             let offset = selectedRows.length;
-            for (let dataIndex = 0; dataIndex < this.cmTaskPlanGridData.length; dataIndex++) {
-                if (this.cmTaskPlanGridData[dataIndex].taskSequence > lastSequence) {
-                    this.cmTaskPlanGridData[dataIndex].taskSequence += offset;
-                }
-            }
+            this.adjustRowSequenceBeforeInsert(lastSequence, offset);
         }
         let selectedRowsCopy = angular.copy(selectedRows);
         this.cloneAttachments(selectedRowsCopy, lastSequence);
@@ -863,6 +859,12 @@ class CmTaskPlanController extends ChangeManagementController {
         selectedRowsCopy.sort((a, b)=>{
             return a.taskSequence - b.taskSequence;
         });
+        let row = this.getSelectedRow();
+        if (row) {
+            lastSequence = row.taskSequence;
+            let offset = selectedRowsCopy.length;
+            this.adjustRowSequenceBeforeInsert(lastSequence, offset);
+        }
         this.cloneAttachments(selectedRowsCopy, lastSequence);
     }
 
@@ -1186,6 +1188,14 @@ class CmTaskPlanController extends ChangeManagementController {
             datagrid.byKey(key).then(data => {
                 this.viewInfoDrilldown(data[dataField], this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
+        }
+    }
+
+    adjustRowSequenceBeforeInsert(lastSequence, offset) {
+        for (let dataIndex = 0; dataIndex < this.cmTaskPlanGridData.length; dataIndex++) {
+            if (this.cmTaskPlanGridData[dataIndex].taskSequence > lastSequence) {
+                this.cmTaskPlanGridData[dataIndex].taskSequence += offset;
+            }
         }
     }
 }
