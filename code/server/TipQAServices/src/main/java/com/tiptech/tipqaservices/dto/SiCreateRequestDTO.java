@@ -1,4 +1,4 @@
-// LINT_TAG 16CB2F0B7E11F552A717D8C08E331AA5391B5176B390C78F777359BA4CCE71E3
+// LINT_TAG 4E3649DA7506081DFCBE8E6C1C5F05FBF1544530ACA9F5AA16C5509424D128C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ public class SiCreateRequestDTO {
     private String manufacturer;
     private Long releaseNum;
     private boolean overrideWarn;
+    private String isLotControlled;
 
     public String getManufacturer() {
         return manufacturer;
@@ -171,5 +172,12 @@ public class SiCreateRequestDTO {
         
         return result;
     }
-    
+
+    public String getIsLotControlled() {
+        return isLotControlled;
+    }
+
+    public void setIsLotControlled(String isLotControlled) {
+        this.isLotControlled = isLotControlled;
+    }
 }

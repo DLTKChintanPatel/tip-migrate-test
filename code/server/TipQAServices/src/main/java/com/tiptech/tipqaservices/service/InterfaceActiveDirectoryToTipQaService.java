@@ -1,4 +1,4 @@
-// LINT_TAG FB2114152DF5CF02FD0401285ABE3996CA7EF97595A43EE71B114F59238135E1
+// LINT_TAG C212516BEB4398C8968117D585071F6C5F9CB768A815BCBFEC7A99F84F6FBECB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
@@ -262,6 +262,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         personnel.setApprovalGroup(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("APPROVAL_GROUP")));
         personnel.setReceiveFmeEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_FME_EMAIL")));
         personnel.setReceiveRskEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_RSK_EMAIL")));
+        personnel.setReceiveCmEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_CM_EMAIL")));
         populateDefaultValuesForPersonnel(personnel, agentInfo);
         populateSecurityGroup(userInfo, personnel, securityGrpNameAndDnMap);
         return personnel;
@@ -318,6 +319,9 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         }
         if (isNullorEmpty(stgPersonnel.getReceiveRskEmail())) {
             stgPersonnel.setReceiveRskEmail("F");
+        }
+        if (isNullorEmpty(stgPersonnel.getReceiveCmEmail())) {
+            stgPersonnel.setReceiveCmEmail("F");
         }
 
         stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());

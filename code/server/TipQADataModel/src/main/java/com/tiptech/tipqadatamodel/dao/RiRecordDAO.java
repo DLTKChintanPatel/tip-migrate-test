@@ -1,4 +1,4 @@
-// LINT_TAG 10FBA0C354D1E99E57CFC223F26BC9A9F19CF13E0A60EFA42287F44B3FA56B10
+// LINT_TAG D831FC390BBF3829B2A9E3DD7C69E5FE49C7F9454FE90CB31C77F0386E077F5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -897,7 +897,7 @@ public class RiRecordDAO extends BaseDAO{
                 + nameSpacewithDot + "DATE_SOURCE_INSP_DUE";
     }
 
-    public Boolean receiverPreviouslyCombined(String receiverNum, String businessUnit, String hostOrderNumber) {
+    public Boolean receiverPreviouslyCombined(String receiverNum, String businessUnit, String hostOrderNumber, boolean isFromOracle) {
         Boolean response;
         if ( isNullorEmpty(hostOrderNumber) ) {
             response = false;
@@ -910,14 +910,21 @@ public class RiRecordDAO extends BaseDAO{
                     + "WHERE SR.BUSINESS_UNIT = RI.BUSINESS_UNIT \n"
                     + " AND SR.RECEIVER_NUM = RI.RECEIVER_NUM \n"
                     + " AND SR.BUSINESS_UNIT = :BUSINESS_UNIT \n"
-                    + " AND SR.HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER \n"
-                    + " AND (RI.RECEIVER_NUM <> :RECEIVER_NUM OR RI.RECEIVER_NUM = :RECEIVER_NUM )");
+                    + " AND SR.HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER \n" );
+
+            if(!isFromOracle) {
+                sql.append(" AND RI.RECEIVER_NUM = :RECEIVER_NUM ");
+            }
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("HOST_ORDER_NUMBER", hostOrderNumber);
-            query.setParameter("RECEIVER_NUM", receiverNum);
+
+            if(!isFromOracle) {
+                query.setParameter("RECEIVER_NUM", receiverNum);
+            }
+
             List<Object[]> resultList = query.list();
             response = !resultList.isEmpty();
         }

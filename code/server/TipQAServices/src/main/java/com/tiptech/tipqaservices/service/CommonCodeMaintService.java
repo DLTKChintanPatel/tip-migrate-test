@@ -1,4 +1,4 @@
-// LINT_TAG 67496D65EFD88C720B5DF9443D273F2854319DFED6BC9294324D14C0309B9CB9
+// LINT_TAG 152B17F7B8C5CFA4F140D4D3C1F034343ACD8B66E76AA86CBFF52633E8456D2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -171,6 +171,7 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFindingCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GItemMasterRelSegment;
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
@@ -261,6 +262,7 @@ import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 import com.tiptech.tipqadatamodel.domain.SnEvent;
 import com.tiptech.tipqadatamodel.domain.SnEventPartNumberRel;
+import com.tiptech.tipqadatamodel.domain.SnEventSegmentRel;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
@@ -565,6 +567,7 @@ import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
@@ -585,6 +588,10 @@ import com.tiptech.tipqaservices.dto.GTransactLogResponseDTO;
 import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetEventPartNumberRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetEventPartNumberRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetEventSegmentRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetEventSegmentRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetEventSegmentRelPartsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetEventSegmentRelPartsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCSVGenerateRequestDTO;
@@ -679,6 +686,7 @@ import com.tiptech.tipqaservices.dto.SaveLabelDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLabelDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateEventPartNumberRelRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateEventSegmentRelRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeUpdateRequestDTO;
@@ -1221,9 +1229,9 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public EventListResponseDTO getEventAudit(EventListRequestDTO request) throws Exception {
-        EventListResponseDTO response = new EventListResponseDTO();
-        response.setEventList(snEventDAO.getEventAudit(request.getEventType(), request.getBusinessUnit()));
+    public EventAuditListResponseDTO getEventAudit(EventListRequestDTO request) throws Exception {
+        EventAuditListResponseDTO response = new EventAuditListResponseDTO();
+        response.setEventAuditList(snEventDAO.getEventAudit(request.getEventType(), request.getBusinessUnit()));
         return response;
     }
 
@@ -7032,8 +7040,10 @@ public class CommonCodeMaintService {
             boolean found = false;
             for (int i = 0; i < newEventPartNumberRelList.size(); i++) {
                 SnEventPartNumberRel newEventPartNumberRel = newEventPartNumberRelList.get(i);
-                if (eventPartNumberRel.getPartNumber() == newEventPartNumberRel.getPartNumber() && !isNull(eventPartNumberRel.getOrigBusinessUnit())
-                        && !isNull(newEventPartNumberRel.getOrigBusinessUnit()) && eventPartNumberRel.getOrigBusinessUnit().equals(newEventPartNumberRel.getOrigBusinessUnit())){
+                if (!isNull(eventPartNumberRel.getPartNumber()) && !isNull(newEventPartNumberRel.getPartNumber())
+                        && eventPartNumberRel.getPartNumber().equals(newEventPartNumberRel.getPartNumber())
+                        && !isNull(eventPartNumberRel.getOrigBusinessUnit()) && !isNull(newEventPartNumberRel.getOrigBusinessUnit()) &&
+                        eventPartNumberRel.getOrigBusinessUnit().equals(newEventPartNumberRel.getOrigBusinessUnit())){
                     copyProperties(newEventPartNumberRel, eventPartNumberRel, new String[]{ "snEventPartNumberRelPk", "eventType", "businessUnit" });
                     saveUpdateEventPartNumberRelList.add(eventPartNumberRel);
                     newEventPartNumberRelList.remove(i);
@@ -7046,23 +7056,129 @@ public class CommonCodeMaintService {
             }
         }
         Date now = dateUtils.getCurrentUTCDate();
+        List<SnEventPartNumberRel> allEventPartNumberRel = new ArrayList<>();
         for (SnEventPartNumberRel eventPartNumberRel : newEventPartNumberRelList) {
             eventPartNumberRel.setSnEventPartNumberRelPk(0);
             eventPartNumberRel.setEventType(req.getEventType());
             eventPartNumberRel.setBusinessUnit(req.getBusinessUnit());
             eventPartNumberRel.setDateModified(now);
             eventPartNumberRel.setWhoModified(userInfo.getLoginId());
+            allEventPartNumberRel.add(eventPartNumberRel);
         }
         for (SnEventPartNumberRel eventPartNumberRel : saveUpdateEventPartNumberRelList) {
             eventPartNumberRel.setDateModified(now);
             eventPartNumberRel.setWhoModified(userInfo.getLoginId());
+            allEventPartNumberRel.add(eventPartNumberRel);
         }
         snEventDAO.saveObjects(newEventPartNumberRelList);
         snEventDAO.saveOrUpdateObjects(saveUpdateEventPartNumberRelList);
         snEventDAO.deleteObjects(deleteEventPartNumberRelList);
+        List<SnEventPartNumberRel> activeEventPartNumberRel =
+                allEventPartNumberRel.stream().filter(rel -> "A".equals(rel.getRStatus())).collect(Collectors.toList());
+        List<SnEventSegmentRel> segmentRelList = snEventDAO.getActualEventSegmentRelList(req.getBusinessUnit(), req.getEventType(), "A");
+        List<SnEventSegmentRel> newSegmentRelList = new ArrayList<>();
+        for (SnEventPartNumberRel eventPartNumberRel : activeEventPartNumberRel) {
+            List<GItemMasterRelSegment> relSegmentList = itemDAO.getActualRelatedSegmentList(eventPartNumberRel.getOrigBusinessUnit(), eventPartNumberRel.getPartNumber(), "A");
+            for(GItemMasterRelSegment relSegment : relSegmentList) {
+                boolean found = false;
+                for (int i = 0; i < newSegmentRelList.size(); i++) {
+                    SnEventSegmentRel segmentRel = newSegmentRelList.get(i);
+                    if (!isNull(relSegment.getOrigBusinessUnit()) && relSegment.getOrigBusinessUnit().equals(segmentRel.getOrigBusinessUnit()) &&
+                            relSegment.getElementId() == segmentRel.getElementId()) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    for (int i = 0; i < segmentRelList.size(); i++) {
+                        SnEventSegmentRel segmentRel = segmentRelList.get(i);
+                        if (!isNull(relSegment.getOrigBusinessUnit()) && relSegment.getOrigBusinessUnit().equals(segmentRel.getOrigBusinessUnit()) &&
+                                relSegment.getElementId() == segmentRel.getElementId()) {
+                            found = true;
+                            newSegmentRelList.add(segmentRel);
+                            segmentRelList.remove(i);
+                            break;
+                        }
+                    }
+                }
+                if (!found) {
+                    SnEventSegmentRel newSegmentRel = new SnEventSegmentRel();
+                    newSegmentRel.setEventType(req.getEventType());
+                    newSegmentRel.setBusinessUnit(req.getBusinessUnit());
+                    newSegmentRel.setElementId(relSegment.getElementId());
+                    newSegmentRel.setOrigBusinessUnit(relSegment.getOrigBusinessUnit());
+                    newSegmentRel.setRStatus("A");
+                    newSegmentRel.setAppliesToEvent("T");
+                    newSegmentRelList.add(newSegmentRel);
+                }
+            }
+        }
+        SaveUpdateEventSegmentRelRequestDTO saveUpdateEventSegmentRelReq = new SaveUpdateEventSegmentRelRequestDTO();
+        saveUpdateEventSegmentRelReq.setEventType(req.getEventType());
+        saveUpdateEventSegmentRelReq.setBusinessUnit(req.getBusinessUnit());
+        saveUpdateEventSegmentRelReq.setEventSegmentRelList(newSegmentRelList);
+        saveUpdateEventSegmentRel(saveUpdateEventSegmentRelReq);
         response.setEventPartNumberRelList(snEventDAO.getEventPartNumberRelList(req.getBusinessUnit(), req.getEventType(), null));
         return response;
     }
 
+    public GetEventSegmentRelListResponseDTO getEventSegmentRelList(GetEventSegmentRelListRequestDTO req) {
+        GetEventSegmentRelListResponseDTO response = new GetEventSegmentRelListResponseDTO();
+        response.setEventSegmentRelList(snEventDAO.getEventSegmentRelList(req.getBusinessUnit(), req.getEventType(), "A"));
+        return response;
+    }
 
+    public GetEventSegmentRelListResponseDTO saveUpdateEventSegmentRel(SaveUpdateEventSegmentRelRequestDTO req) {
+        GetEventSegmentRelListResponseDTO response = new GetEventSegmentRelListResponseDTO();
+        List<SnEventSegmentRel> oldEventSegmentRelList = snEventDAO.getActualEventSegmentRelList(req.getBusinessUnit(), req.getEventType(), null);
+        List<SnEventSegmentRel> newEventSegmentRelList = req.getEventSegmentRelList();
+        List<SnEventSegmentRel> saveUpdateEventSegmentRelList = new ArrayList<>();
+        List<SnEventSegmentRel> inactiveEventSegmentRelList = new ArrayList<>();
+        for (SnEventSegmentRel eventSegmentRel : oldEventSegmentRelList) {
+            boolean found = false;
+            for (int i = 0; i < newEventSegmentRelList.size(); i++) {
+                SnEventSegmentRel newEventSegmentRel = newEventSegmentRelList.get(i);
+                if (eventSegmentRel.getElementId() == newEventSegmentRel.getElementId()
+                        && !isNull(eventSegmentRel.getOrigBusinessUnit()) && !isNull(newEventSegmentRel.getOrigBusinessUnit()) &&
+                        eventSegmentRel.getOrigBusinessUnit().equals(newEventSegmentRel.getOrigBusinessUnit())) {
+                    copyProperties(newEventSegmentRel, eventSegmentRel, new String[]{"snEventSegmentRelPk", "eventType", "businessUnit"});
+                    saveUpdateEventSegmentRelList.add(eventSegmentRel);
+                    newEventSegmentRelList.remove(i);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                inactiveEventSegmentRelList.add(eventSegmentRel);
+            }
+        }
+        Date now = dateUtils.getCurrentUTCDate();
+        List<SnEventSegmentRel> allEventSegmentRel = new ArrayList<>();
+        for (SnEventSegmentRel eventSegmentRel : newEventSegmentRelList) {
+            eventSegmentRel.setSnEventSegmentRelPk(0);
+            eventSegmentRel.setEventType(req.getEventType());
+            eventSegmentRel.setBusinessUnit(req.getBusinessUnit());
+            eventSegmentRel.setDateModified(now);
+            eventSegmentRel.setWhoModified(userInfo.getLoginId());
+        }
+        for (SnEventSegmentRel inactiveSegmentRel : inactiveEventSegmentRelList) {
+            inactiveSegmentRel.setRStatus("I");
+            saveUpdateEventSegmentRelList.add(inactiveSegmentRel);
+        }
+        for (SnEventSegmentRel eventSegmentRel : saveUpdateEventSegmentRelList) {
+            eventSegmentRel.setDateModified(now);
+            eventSegmentRel.setWhoModified(userInfo.getLoginId());
+            allEventSegmentRel.add(eventSegmentRel);
+        }
+        snEventDAO.saveObjects(newEventSegmentRelList);
+        snEventDAO.saveOrUpdateObjects(saveUpdateEventSegmentRelList);
+        response.setEventSegmentRelList(snEventDAO.getEventSegmentRelList(req.getBusinessUnit(), req.getEventType(), "A"));
+        return response;
+    }
+
+    public GetEventSegmentRelPartsResponseDTO getEventSegmentRelParts(GetEventSegmentRelPartsRequestDTO req) {
+        GetEventSegmentRelPartsResponseDTO response = new GetEventSegmentRelPartsResponseDTO();
+        response.setItemMasterList(snEventDAO.getEventSegmentRelParts(req.getBusinessUnit(), req.getElementId()));
+        return response;
+    }
 }
