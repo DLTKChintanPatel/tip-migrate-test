@@ -1,4 +1,4 @@
-// LINT_TAG 11170A3A1A06925E6DFCB5542F8F5D3EC2A8C8D3C9BCBD78F3E64FE21337A86F
+// LINT_TAG 8A381C27BABD80066CD8047A4E70C2F38FF070C6E8BE4ED15E87FAC186D72DEE
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -18,6 +18,8 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain = datasegmentdomain;
         this.domain.clear();
         this.warningMessage = "";
+        this.domain.disableNavigation = true;
+        this.domain.disableReactivate = true;
 
         if ($stateParams && $stateParams.accessType && $stateParams.accessType) {
             this.domain.viewOnly = $stateParams.accessType != "E";
@@ -44,7 +46,7 @@ class DataSegmentQueryController extends DataSegmentController {
             this.screenIsViewOnly = true;
         }
         this.domain.createNewDisable = false;
-        this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
+        this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
     }
     initializeVariables() {
@@ -71,7 +73,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
-        this.domain.active = true;
+        this.domain.active = this.domain.active == false ? false : true;
     }
 
     performQuery() {

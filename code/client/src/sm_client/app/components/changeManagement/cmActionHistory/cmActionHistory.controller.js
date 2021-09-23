@@ -1,4 +1,4 @@
-// LINT_TAG 8DD7DCF4BC5BE8598626B1017E2C07F7B8EAB28DDF188537118EF82B0EF4C30E
+// LINT_TAG 38CA6F53EECD4FEE3FDB7A16C2E2D9CF8216AD49F613193132AEBB6BDC3344F5
 'use strict';
 
 import $log from 'hlog';
@@ -36,6 +36,7 @@ class CmActionHistoryController extends ChangeManagementController {
         this.scope.$on(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED, () => {
             self.activate();
         });
+        this.domain.currentTab = this.name;
     }
 
     activate() {

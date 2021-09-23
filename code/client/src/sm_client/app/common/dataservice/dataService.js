@@ -1,4 +1,4 @@
-// LINT_TAG B9AFEC0C9C534B9FED3264C79A0DC3AF2F996C44932092B0170474C673E50789
+// LINT_TAG 11840E5871A13AD6BBBC9E9DE861E4195713AAC5A166FC35D85E4C52F4E7F36C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5527,6 +5527,18 @@ class DataService {
         return this.doPut('cm/saveUpdateEventPartNumberRel', params);
     }
 
+    getEventSegmentRelList (params) {
+        return this.doPut('cm/getEventSegmentRelList', params);
+    }
+
+    getEventSegmentRelParts (params) {
+        return this.doPut('cm/getEventSegmentRelParts', params);
+    }
+
+    saveUpdateEventSegmentRel (params) {
+        return this.doPut('cm/saveUpdateEventSegmentRel', params);
+    }
+
     getCauseCodeList(params) {
         return this.doPut('cm/getCauseCodeList', params);
     }
@@ -10666,6 +10678,10 @@ class DataService {
 
     deleteCm(params) {
         return this.doPut("cm/delete", params);
+    }
+
+    processToNextCMStatus(params) {
+        return this.doPut("cm/processToNextStatus", params);
     }
 
     getExportImportLogs(params) {

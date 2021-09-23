@@ -4,11 +4,11 @@
             <div class="col-md-4">
                 <div class="row">
                     <div class="col-md-5">
-                        <label>{{vm.vari[0].SERIALIZED_RECEIPT}}</label>
+                        <label>{{vm.vari[0].SERIALIZED_INSP}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="serializedReceipt" ng-disabled="vm.domain.isFieldsReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isSerialized"
-                            ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_RECEIPT, 'Serialized_Receipt_Inspection', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:0')" />
+                            ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_INSP, 'Serialized_Receipt_Inspection', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:0')" />
                     </div>
                     <div class="col-md-5">
                         <label>{{vm.vari[0].SERIALIZED_NUMBERS_FROM_HOST}}</label>
@@ -31,13 +31,13 @@
             </div>
             <div class="col-md-4">
                 <div class="row">
-                    <div class="col-md-10">
-                        <label>{{vm.vari[0].TRACEABLE_ELEMENT_CONTROLLED_RECEIPT}}</label>
+                    <div class="col-md-6">
+                        <label>{{vm.vari[0].TRACEABLE_INSP}}</label>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-6">
                         <input type="checkbox" id="lotControlled" ng-disabled="vm.domain.riIdentRec.trace.traceFromHost || vm.domain.isFieldsReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isLotControlled"
                             ng-change="vm.valueChanged()"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ELEMENT_CONTROLLED_RECEIPT, 'TRACEABLE_ELEMENT_BUTTON', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:3')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_INSP, 'TRACEABLE_ELEMENT_BUTTON', 'c2924ddba5587bd4fbbe258568a243280ce336b1c81bb14284ce95123a50f35d:3')"/>
                     </div>
                 </div>
                 <div class="row">

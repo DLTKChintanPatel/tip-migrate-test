@@ -1,4 +1,4 @@
-// LINT_TAG 3C982549431565A156D4FAB652B23FF897814A23E5273386D4608C5D9F79D999
+// LINT_TAG 8FB0CC792D6CA54859CC6ED9E7272D75D0F8D075CC4BDAAEF2A01E17EDEC5DA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -177,6 +177,11 @@ class AssetInventoryController extends CodeMaintenanceController {
     assetNumberFindFormGridClickOK(rows) {
         angular.element('#assetNumberQuery').modal('hide');
         this.domain.toolNum = rows[0].toolNum;
+    }
+
+    showInfoTypeWarningMessage(message) {
+        this.domain.infoMessage = this.getVariMessage(message);
+        angular.element('#infoMessAssetInventory').modal('show');
     }
 }
 

@@ -1,10 +1,10 @@
-// LINT_TAG 377C0B8F8034C3FF59413168D429A01499F60941043257A99BEA1EC1B6EBD707
+// LINT_TAG AB31C99B0C1D64DA09DE65B637956EFF3191D9166791CCAD1E787A547329D668
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
 
 class EventsController extends MaintenanceController {
-    constructor(eventsservice, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(eventsservice, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
         super('events', dataService, eventsdomain, $state, $stateParams, $q, $scope);
         this.domain = eventsdomain;
         this.Scope = $scope.vm;
@@ -15,12 +15,14 @@ class EventsController extends MaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.timeout = $timeout;
+        this.$compile = $compile;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
         let menuAccess = this.getMenuAccess('SNfrmSnEvents');
+        this.domain.accessType = menuAccess.accessType;
         if (menuAccess.accessType != 'N') {
             this.domain.viewOnly = menuAccess.accessType != 'E';
         } else {
@@ -136,7 +138,7 @@ class EventsController extends MaintenanceController {
     deleteSegment(reactivate = false) {
         let params = {
             "isNew":        false,
-            "event":  this.domain.currentSelectedRecord,
+            "event":        this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.event.RStatus = reactivate ? "A" : "I";
