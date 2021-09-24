@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 09/24/2021
    versions: 10.0.0.16
-      issue: TWJ-5821
-       desc: New column APPLIES_TO_CM in Table G_UI_ELEMENTS
+      issue: TWJ-2291
+       desc: Adding RECEIVE_CM_EMAIL to AC_IDS, AC_IDS_AUDIT, and STG_PERSONNEL
 */
 
 DECLARE 
@@ -27,15 +27,29 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
-	  BEGIN
-		Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD APPLIES_TO_CM VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-
-	  -- ----------------------------------------------------------------------
+		
+		BEGIN
+	      Execute Immediate 'alter table AC_IDS add RECEIVE_CM_EMAIL varchar2(1 char) default ''F''';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+        
+        BEGIN
+	      Execute Immediate 'alter table AC_IDS_AUDIT add RECEIVE_CM_EMAIL varchar2(1 char) default ''F''';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+        
+        BEGIN
+	      Execute Immediate 'alter table STG_PERSONNEL add RECEIVE_CM_EMAIL varchar2(1 char) default ''F''';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+	    
+		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
@@ -45,4 +59,4 @@ BEGIN
   End If;	 
 END;
 /
-Exit;
+EXIT;

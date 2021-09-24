@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 09/24/2021
    versions: 10.0.0.16
-      issue: TWJ-5821
-       desc: New column APPLIES_TO_CM in Table G_UI_ELEMENTS
+      issue: TWJ-2291
+       desc: Adding RECEIVE_CM_EMAIL to AC_IDS, AC_IDS_AUDIT, and STG_PERSONNEL
 */
 
 DECLARE @filename varchar(10)
@@ -24,12 +24,24 @@ Begin
 	PRINT 'execute ' + @filename
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
-	-- ----------------------------------------------------------------------
+	-- ----------------------------------------------------------------------	
 
-  set @ex = dbo.columnExists('G_UI_ELEMENTS', 'APPLIES_TO_CM');
+	set @ex = dbo.columnExists('AC_IDS', 'RECEIVE_CM_EMAIL');
 	if @ex < 1
 	begin
-		ALTER TABLE G_UI_ELEMENTS ADD APPLIES_TO_CM NVARCHAR(1) NOT NULL DEFAULT ('F');
+		ALTER TABLE AC_IDS ADD RECEIVE_CM_EMAIL nvarchar(1) default 'F' with values;
+	end;
+
+	set @ex = dbo.columnExists('AC_IDS_AUDIT', 'RECEIVE_CM_EMAIL');
+	if @ex < 1
+	begin
+		ALTER TABLE AC_IDS_AUDIT ADD RECEIVE_CM_EMAIL nvarchar(1) default 'F' with values;
+	end;
+
+	set @ex = dbo.columnExists('STG_PERSONNEL', 'RECEIVE_CM_EMAIL');
+	if @ex < 1
+	begin
+		ALTER TABLE STG_PERSONNEL ADD RECEIVE_CM_EMAIL nvarchar(1) default 'F' with values;
 	end;
 
 	-- ----------------------------------------------------------------------
