@@ -1,4 +1,4 @@
-// LINT_TAG 365C9BA07EC2D5FBBC8AA7FF07F3E2ACB7B26D74588B1615E1AF4DB9B16D3B16
+// LINT_TAG 968333B7136E1E6C930643140D2798C6690BBA40DA6274CA5A757D8C2A5B06E7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -115,6 +115,8 @@ class DataSegmentFindFormController {
             "appliesToRSK":             self.appliesToRSK == true ? "T" : (self.appliesToRSK == false ? 'F' : self.appliesToRSK),
             "appliesToFME":             self.appliesToFME == true ? "T" : (self.appliesToFME == false ? 'F' : self.appliesToFME),
             "appliesToFleetManagement": self.appliesToFleetManagement == true ? "T" : (self.appliesToFleetManagement == false ? 'F' : self.appliesToFleetManagement),
+            "forEventType":             self.forEventType,
+            "forEventBusinessUnit":     self.forEventBusinessUnit,
             "dataCaptureLevel":         self.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,
             "machineCapable":           null // self.isFromSpecificInstruction ? "F" : null
@@ -382,6 +384,8 @@ class DataSegmentFindFormController {
         this.appliesToFME = self.isFromFME ? true : undefined;
         this.appliesToFleetManagement = self.isFromFleetManagement ? true : undefined;
         this.disableAppliesToOperation = self.disableAppliesToOperation;
+        this.forEventType = null;
+        this.forEventBusinessUnit = null;
         if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToFleetManagement) {
             this.appliesToOperation = undefined;
         } else if (self.isFromIM) {
@@ -434,6 +438,8 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         self.isFromIM = params && params.appliesTo == 'IM';
         self.isFromFleetManagement = params && params.appliesTo == 'fleetManagement';
         self.disableAppliesToOperation = params && params.disableAppliesToOperation;
+        self.forEventType = params && params.forEventType ? params.forEventType : null;
+        self.forEventBusinessUnit = params && params.forEventBusinessUnit ? params.forEventBusinessUnit : null;
         self.setup();
     }
     parentScope = pageScope;

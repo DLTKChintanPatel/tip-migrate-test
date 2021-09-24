@@ -19,8 +19,8 @@ class AssetInventoryListController extends AssetInventoryController {
         this.assetInventoryService = assetinventoryservice;
         this.domain = assetinventorydomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.gridListContainer = this.enums.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_CLASSIFICATION_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.ASSET_INVENTORY_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.ASSET_INVENTORY_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
         $scope.$emit('AssetStateChange', $state.current.name);
         let self = this;
