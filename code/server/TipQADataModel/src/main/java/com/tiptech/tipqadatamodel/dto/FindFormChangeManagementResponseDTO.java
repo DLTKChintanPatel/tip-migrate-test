@@ -1,4 +1,4 @@
-// LINT_TAG 3D011A52622BCE003CD61666B6942DE509D7EA8E150DF381B37A1E91F7EF44E8
+// LINT_TAG 126B7BE0D5AA193AE667FE1E403BBEB25035FCC10BA318A5704881188A9D428C
 package com.tiptech.tipqadatamodel.dto;
 
 public class FindFormChangeManagementResponseDTO {
@@ -9,6 +9,7 @@ public class FindFormChangeManagementResponseDTO {
     private String partNumber;
     private String cmSupplier;
     private String businessUnit;
+    private String cmStatus;
 
     public FindFormChangeManagementResponseDTO() {}
 
@@ -66,5 +67,13 @@ public class FindFormChangeManagementResponseDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getCmStatus() {
+        return cmStatus;
+    }
+
+    public void setCmStatus(String cmStatus) {
+        this.cmStatus = cmStatus;
     }
 }

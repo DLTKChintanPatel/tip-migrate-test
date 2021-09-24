@@ -1,4 +1,4 @@
-// LINT_TAG 222744F6F2905AB48B2B6C926C915AF51701788DA15B0A129548C13EFB2CF475
+// LINT_TAG 49B736EBDCBAF1536CDBB6D6C9ED4E0DA0EA4B45A05940DFDABE6660C5375652
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
@@ -29,7 +29,8 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
         sql.append("	G_PLANNING_APPROVAL_TYPE.R_STATUS, \n");
         sql.append("	G_PLANNING_APPROVAL_TYPE.BUSINESS_UNIT, \n");
         sql.append("	G_PLANNING_APPROVAL_TYPE.WHO_MODIFIED, \n");
-        sql.append("	G_PLANNING_APPROVAL_TYPE.DATE_MODIFIED \n");
+        sql.append("	G_PLANNING_APPROVAL_TYPE.DATE_MODIFIED, \n");
+        sql.append("	G_PLANNING_APPROVAL_TYPE.REQUIRE_COMPLETE_CM \n");
         sql.append("FROM \n");
         sql.append("	G_PLANNING_APPROVAL_TYPE \n");
         sql.append("LEFT JOIN G_PLAN_APPR_TYPE_APPR_GRP ON \n");
@@ -42,6 +43,10 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
             sql.append("	and G_PLANNING_APPROVAL_TYPE.R_STATUS = 'A' \n");
         } else {
             sql.append("	and G_PLANNING_APPROVAL_TYPE.R_STATUS = 'I' \n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getRequireCompleteCm())) {
+            sql.append("    and G_PLANNING_APPROVAL_TYPE.REQUIRE_COMPLETE_CM = :requireCompleteCm \n");
         }
 
         if(!StringHelper.isNullorEmpty(req.getApprovalType())){
@@ -73,6 +78,9 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
         sql.append("    ORDER BY G_PLANNING_APPROVAL_TYPE.PLANNING_APPROVAL_TYPE \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
+        if(!StringHelper.isNullorEmpty(req.getRequireCompleteCm())){
+            query.setParameter("requireCompleteCm", req.getRequireCompleteCm());
+        }
         if(!StringHelper.isNullorEmpty(req.getApprovalType())){
             query.setParameter("approvalType", req.getApprovalType());
         }
@@ -95,6 +103,7 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
             type.setBusinessUnit((String)item[4]);
             type.setWhoModified((String)item[5]);
             type.setDateModified(item[6] != null ? (Date)item[6] : null);
+            type.setRequireCompleteCm((String)item[7]);
             response.add(type);
         }
         return response;

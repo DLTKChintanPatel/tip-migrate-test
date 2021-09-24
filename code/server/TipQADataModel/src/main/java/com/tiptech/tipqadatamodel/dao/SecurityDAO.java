@@ -1,4 +1,4 @@
-// LINT_TAG 9C71A9F5ACFCFC7589DBBF5BA66EE14C303505AFB2EE9DE835982CA465C1AF48
+// LINT_TAG EEF72A848AADDEF7EB88780532AFCC18ED2E15E60DC27A4E593DA232008C825E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1143,6 +1143,46 @@ public class SecurityDAO extends BaseDAO {
         return userAPQTypesCloseList;
     }
 
+    //TODO
+
+
+
+
+    public List getUserCMTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_VIEW", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_VIEW", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userAPQTypesViewList);
+        userAPQTypesViewList.addAll(temp);
+        return userAPQTypesViewList;
+    }
+
+    public List getUserCMTypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_CREATE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userAPQTypesCreateList);
+        userAPQTypesCreateList.addAll(temp);
+        return userAPQTypesCreateList;
+    }
+
+    public List getUserCMTypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_EDIT", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_EDIT", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userAPQTypesEditList);
+        userAPQTypesEditList.addAll(temp);
+        return userAPQTypesEditList;
+    }
+
+    public List getUserCMTypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_CLOSE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userAPQTypesCloseList);
+        userAPQTypesCloseList.addAll(temp);
+        return userAPQTypesCloseList;
+    }
+
+
+//    TODO
+
     public List getUserRSKTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userRSKTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_VIEW", true);
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_VIEW", "ALLOW_DENY_RSK_TYPE", true);
@@ -1642,15 +1682,6 @@ public class SecurityDAO extends BaseDAO {
             sb.append(") MA ON MNU.MENU_ID = MA.MENU_ID ");
 
             return sb;
-    }
-
-    public List getUserCMypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
-        //TODO: G_SEC_TO_CM_TYPE table is yet to be created under TWJ-5820
-        List<String> userCMTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_CREATE", true);
-        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CM_TYPE", true);
-        temp.removeAll(userCMTypesCreateList);
-        userCMTypesCreateList.addAll(temp);
-        return userCMTypesCreateList;
     }
     
     public List<String> getConditionalFormatAllowedBUList(String loginId, List<String> businessUnitList) {

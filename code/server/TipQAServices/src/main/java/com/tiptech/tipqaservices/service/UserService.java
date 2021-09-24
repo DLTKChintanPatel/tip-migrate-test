@@ -1,4 +1,4 @@
-// LINT_TAG 865A882AF6EAB7720B5104124CF59F6B7A535699BF46042B8DDC41CFE5E6A017
+// LINT_TAG 6A214CFE8E1A029B0EF9D1B3CFAA1A30E95428B2F76C58F2AC37ACD59C255E61
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -884,6 +884,10 @@ public class UserService {
         List userFMETypesCreate = securityDAO.getUserFMETypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userFMETypesEdit = securityDAO.getUserFMETypesEdit(businessUnit, businessUnitList, securityGroupList);
         List userFMETypesClose = securityDAO.getUserFMETypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userCMTypesView = securityDAO.getUserCMTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userCMTypesCreate = securityDAO.getUserCMTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userCMTypesEdit = securityDAO.getUserCMTypesEdit(businessUnit, businessUnitList, securityGroupList);
+        List userCMTypesClose = securityDAO.getUserCMTypesClose(businessUnit, businessUnitList, securityGroupList);
 
         Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
@@ -916,6 +920,10 @@ public class UserService {
         allowDenyMap.put("FMETypesCreate", userFMETypesCreate);
         allowDenyMap.put("FMETypesEdit", userFMETypesEdit);
         allowDenyMap.put("FMETypesClose", userFMETypesClose);
+        allowDenyMap.put("CMTypesView", userCMTypesView);
+        allowDenyMap.put("CMTypesCreate", userCMTypesCreate);
+        allowDenyMap.put("CMTypesEdit", userCMTypesEdit);
+        allowDenyMap.put("CMTypesClose", userCMTypesClose);
         return allowDenyMap;
     }
 

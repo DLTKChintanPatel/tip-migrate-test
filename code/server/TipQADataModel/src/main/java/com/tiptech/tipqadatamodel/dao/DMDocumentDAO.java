@@ -1911,7 +1911,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("                DM_DOCUMENT.DM_REFERENCE_DOC, ");
         sql.append("                DM_DOCUMENT.FACTORY_CODE, ");
         sql.append("                DM_DOCUMENT.LOCATION, ");
-        sql.append("                DM_DOCUMENT.DOC_REV ");
+        sql.append("                DM_DOCUMENT.DOC_REV, ");
+        sql.append("                DM_DOCUMENT.DM_STATUS ");
         sql.append("FROM   DM_DOCUMENT ");
         if (StringUtils.isNotEmpty(request.getKeyword())) {
             sql.append("LEFT JOIN DM_DOCUMENT_TO_KEYWORD ON DM_DOCUMENT.DMSN = DM_DOCUMENT_TO_KEYWORD.DMSN ");

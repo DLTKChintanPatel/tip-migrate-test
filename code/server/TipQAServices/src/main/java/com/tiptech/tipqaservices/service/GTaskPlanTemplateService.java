@@ -1,4 +1,4 @@
-// LINT_TAG F8AA6FBC65AF0757186545CE997B2A1DA2EF64A2FB364ED85E40137D4E358302
+// LINT_TAG 45B56C8326C271D370FCB8DAF0DC170584CBC1D4D482D5CBB0BFEBDF2EC6D579
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -72,7 +73,7 @@ public class GTaskPlanTemplateService {
         GTaskPlanTemplatesResponseDTO response = new GTaskPlanTemplatesResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = gTaskPlanTemplateDAO.getTaskPlanTemplate(request.getTemplateName(),
-                request.getTemplateDesc(), request.getAppliesToDM(), request.getAppliesToAPQ(), request.getRStatus(), businessUnitList);
+                request.getTemplateDesc(), request.getAppliesToDM(), request.getAppliesToAPQ(), request.getAppliesToCM(), request.getRStatus(), businessUnitList);
 
         List<GTaskPlanTemplateDTO> taskPlanTemplateDtoList = new ArrayList();
         if (!gTaskPlanTemplateUpperList.isEmpty()) {
@@ -157,7 +158,7 @@ public class GTaskPlanTemplateService {
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
-        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(req.getTemplateName(), req.getTemplateDesc(), req.getAppliesToDM(), req.getAppliesToAPQ(), rstat, buList, req.getAppliesToCm());
+        List<GTaskPlanTemplateUpper> result = gTaskPlanTemplateDAO.getGTaskPlanTemplateUpperList(req.getTemplateName(), req.getTemplateDesc(), req.getAppliesToDM(), req.getAppliesToAPQ(), rstat, buList, req.getAppliesToCM());
         response.setGtaskPlanTemplateUpper(result);
         return response;
     }
@@ -220,11 +221,11 @@ public class GTaskPlanTemplateService {
                 
                 GTaskPlanTemplateLowerDetailsDTO duplicateLower = gTaskPlanTemplateDAO.getSingleGTaskPlanTemplateLower(
                         lowerRecord.getTemplateULSN(), lowerRecord.getTaskCode(), buList);
-                if((req.isIsNew() || req.isMultipleInsert()) && duplicateLower != null) {
+                if(!"T".equals(relation.getIsUpdating()) && (req.isIsNew() || req.isMultipleInsert()) && duplicateLower != null) {
                     response.setIsDuplicate(true);
                     response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
                     continue;
-                } else if ((!(req.isIsNew() || req.isMultipleInsert())) && duplicateLower != null && lowerRecord.getTemplateLLSN() != duplicateLower.getTemplateLLSN()) {
+                } else if (!"T".equals(relation.getIsUpdating()) && (!(req.isIsNew() || req.isMultipleInsert())) && duplicateLower != null && lowerRecord.getTemplateLLSN() != duplicateLower.getTemplateLLSN()) {
                     response.setIsDuplicate(true);
                     response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
                     continue;
@@ -240,7 +241,7 @@ public class GTaskPlanTemplateService {
                 lowerRecord.setWhoModified(userInfo.getLoginId());
                 lowerRecord.setTaskDesc(currentTaskCode.getTaskDesc());
                 lowerRecord.setTaskPlanMtsn(handleMemoTextForSaveOrUpdateTaskPlanLower(lowerRecord, currentTaskCode, req));
-                if (req.isIsNew() || req.isMultipleInsert()) {
+                if (!"T".equals(relation.getIsUpdating()) && (req.isIsNew() || req.isMultipleInsert())) {
                     ZNextId gTaskPlanTemplateLowerNext = null;
                     gTaskPlanTemplateLowerNext = gTaskPlanTemplateDAO.getNext("G_TASK_PLAN_TEMPLATE_LOWER", lowerRecord.getBusinessUnit(), "TEMPLATE_LLSN");
                     lowerRecord.setTemplateLLSN(gTaskPlanTemplateLowerNext.getNextId());
@@ -248,9 +249,11 @@ public class GTaskPlanTemplateService {
                 } else {
                     gTaskPlanTemplateDAO.saveOrUpdate(lowerRecord);
                 }
-                resultList.add(gTaskPlanTemplateDAO.getSingleGTaskPlanTemplateLower(
-                        lowerRecord.getTemplateULSN(), lowerRecord.getTaskCode(), buList));
             }
+        }
+        if (!isNull(relationList) && relationList.size() > 0) {
+            long templateUlsn = relationList.get(0).getTemplateULSN();
+            resultList = gTaskPlanTemplateDAO.getGTaskPlanTemplateLowerList(templateUlsn, buList);
         }
         response.setLowerTemplateList(resultList);
         return response;
