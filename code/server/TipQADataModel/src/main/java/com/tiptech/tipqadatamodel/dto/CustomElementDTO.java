@@ -1,4 +1,4 @@
-// LINT_TAG 8286C70F4B96C0DE4BDBE30EE3FE40E543CC330FA3BB1E86776989EF23806382
+// LINT_TAG 69AE1E341DAFB5E19D58C3A95997510401B06FE1447875D4173003AE22FEBD9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToAPQ;
     private String appliesToRSK;
     private String appliesToFME;
+    private String appliesToCM;
     private String appliesToFleetManagement;
     private String dataCaptureLevel;
     private String carryForwardData;
@@ -340,6 +341,14 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setAppliesToFME(String appliesToFME) {
         this.appliesToFME = appliesToFME;
+    }
+
+    public String getAppliesToCM() {
+        return appliesToCM;
+    }
+
+    public void setAppliesToCM(String appliesToCM) {
+        this.appliesToCM = appliesToCM;
     }
 
     public String getRStatus() {

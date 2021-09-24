@@ -17,6 +17,7 @@ import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import org.apache.commons.lang.StringUtils;
@@ -163,6 +164,21 @@ public class ChangeManagementController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/saveCmTaskPlans", method = RequestMethod.PUT)
+    public CmTaskPlanListResponseDTO saveCmTaskPlans(@RequestBody CmTaskPlanSaveRequestDTO req) {
+        CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.saveCmTaskPlans(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 5D52FD5822D3D458E4D513C95406CB587F114F9AAB37FF2E3DC29AFDF007CF3D
+// LINT_TAG BC2ABB2012CAE43B77B3D0AD82E17EA41F5C3AAE73C31FEFF9CE82258B783604
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
 import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CmTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.GCategoryListRequestDTO;
@@ -55,9 +57,11 @@ import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -71,6 +75,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -168,6 +173,12 @@ public class ChangeManagementService {
     @Autowired
     private NotificationTemplateService notificationTemplateService;
 
+    @Autowired
+    MemoService memoService;
+
+    @Autowired
+    private DmTaskCodeDAO dmTaskCodeDAO;
+    
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
 
@@ -989,6 +1000,192 @@ public class ChangeManagementService {
             }
         }
         return allComplete;
+    }
+
+    public CmTaskPlanListResponseDTO saveCmTaskPlans(CmTaskPlanSaveRequestDTO req) throws Exception {
+        CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
+        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(req.getCmsn(), req.getRecordBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
+        List<CmTaskPlanDTO> cmTaskPlans = req.getCmTaskPlans();
+        List<CmTaskPlan> cmTaskPlansFromDB = cmTaskPlanDAO.getCmTaskPlanListByCmsn(cmRecord.getBusinessUnit(), cmRecord.getCmsn());
+
+        if (!isNull(cmTaskPlansFromDB)) {
+            List<CmTaskPlan> taskPlansToDelete = new ArrayList<>();
+            for (int i = 0; i < cmTaskPlansFromDB.size(); ++i) {
+                boolean isFound = false;
+                for (int j = 0; j < cmTaskPlans.size() && !isFound && cmTaskPlans.get(j).getTpsn() != 0; ++j) {
+                    if (cmTaskPlansFromDB.get(i).getTpsn() == cmTaskPlans.get(j).getTpsn()) {
+                        isFound = true;
+                        cmTaskPlans.get(j).setIndex(i);
+                        cmTaskPlans.get(j).setExistInDb("T");
+                    }
+                }
+                if (isFound == false) {
+                    taskPlansToDelete.add(cmTaskPlansFromDB.get(i));
+                }
+            }
+            if (!taskPlansToDelete.isEmpty()) {
+                cmTaskPlanDAO.deleteObjects(taskPlansToDelete);
+            }
+        }
+
+        List<CmTaskPlan> responseTaskPlanList = new ArrayList<>();
+        boolean priorTaskCompleted = false;
+        CmTaskPlan priorTaskPlan = new CmTaskPlan();
+        List<CmTaskPlan> planListToSave = new ArrayList<>();
+        Date currentDate = dateUtils.getCurrentUTCDate();
+
+        for (CmTaskPlanDTO taskPlanFromReq : cmTaskPlans) {
+            boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
+            boolean canSave = false;
+            boolean taskComplete = false;
+            boolean isAssignToUpdated = false;
+            CmTaskPlan taskPlanToSave = new CmTaskPlan();
+
+            if (isNew) {
+                canSave = true;
+                isAssignToUpdated = !isNullorEmpty(taskPlanFromReq.getAssignTo());
+
+                updateTaskPlan(taskPlanFromReq, taskPlanToSave, cmType, req.getLoginId(), priorTaskPlan);
+                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+
+                BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
+            } else {
+                CmTaskPlan taskPlanOrig = cmTaskPlansFromDB.get(taskPlanFromReq.getIndex());
+                BeanUtils.copyProperties(taskPlanOrig, taskPlanToSave);
+
+                updateTaskPlan(taskPlanFromReq, taskPlanOrig, cmType, req.getLoginId(), priorTaskPlan);
+                updateTaskPlanMemoText(taskPlanFromReq, isNew);
+
+                BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
+
+                String[] excludedProperties = {"cmTaskPlanPk", "nextEscDate", "dateModified", "isResultTextRevised", "isTaskPlanTextRevised", "revision"};
+                boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);
+
+                canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
+                isAssignToUpdated = !isNullorEmpty(taskPlanToSave.getAssignTo()) && !taskPlanToSave.getAssignTo().equals(taskPlanOrig.getAssignTo());
+            }
+
+            taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
+
+            // Send email when previous task is completed
+            if (priorTaskCompleted && "T".equals(cmType.getSendTaskEmailPrior()) && !isNullorEmpty(taskPlanToSave.getAssignTo())) {
+                notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "", false, true, taskPlanToSave, false);
+            }
+
+            if (!isNull(taskPlanToSave.getDateCompleted()) && !taskPlanToSave.getPercentComplete().equals(new BigDecimal(100))) {
+                taskPlanToSave.setPercentComplete(BigDecimal.valueOf(100));
+                canSave = true;
+            }
+
+            if (canSave) {
+                taskPlanToSave.setRevision(taskPlanToSave.getRevision() + 1);
+                taskPlanToSave.setWhoModified(req.getLoginId());
+                taskPlanToSave.setDateModified(currentDate);
+                planListToSave.add(taskPlanToSave);
+
+                sendEmailOnAssignToChange(taskPlanToSave, cmRecord, cmType, isAssignToUpdated);
+            }
+
+            priorTaskCompleted = taskComplete;
+            priorTaskPlan = priorTaskCompleted ? taskPlanToSave : new CmTaskPlan();
+            responseTaskPlanList.add(taskPlanToSave);
+        }
+
+        cmTaskPlanDAO.saveOrUpdateCmTaskPlanList(planListToSave);
+
+        response.setCmTaskPlanList(responseTaskPlanList);
+        return response;
+    }
+
+    private void updateTaskPlan(CmTaskPlanDTO taskPlanFromReq, CmTaskPlan taskPlanOrig, CmTypeHist cmType, String loginId, CmTaskPlan priorTaskPlan) {
+        Date dateToday = dateUtils.getCurrentUTCDate();
+
+        // Clear escalation fields on clear of assignedTo field
+        if (isNullorEmpty(taskPlanFromReq.getAssignTo()) && !isNullorEmpty(taskPlanOrig.getAssignTo())) {
+            taskPlanFromReq.setNextEscDate(null);
+            taskPlanFromReq.setLastEscLoginid(null);
+        }
+
+        // Clear last escalation id on assignedTo field change
+        if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) {
+            taskPlanFromReq.setLastEscLoginid(null);
+        }
+
+        // set new escalation date on assignedTo value change
+        if ((!isNullorEmpty(taskPlanFromReq.getAssignTo()) && !taskPlanFromReq.getAssignTo().equals(taskPlanOrig.getAssignTo())) &&
+                (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && cmType.getEscNotifyWp() != null) {
+            Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
+            taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, cmType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+        }
+
+        // Clear last escalation fields on task completion
+        if ("T".equals(taskPlanFromReq.getTaskCompleting())) {
+            taskPlanFromReq.setNextEscDate(null);
+            taskPlanFromReq.setLastEscLoginid(null);
+            taskPlanFromReq.setTaskComplete("T");
+            taskPlanFromReq.setPercentComplete(BigDecimal.valueOf(100));
+            taskPlanFromReq.setDateCompleted(dateToday);
+            taskPlanFromReq.setCompletedBy(loginId);
+        }
+
+        // Clear completed date and completed by field on reopening
+        if ("T".equals(taskPlanFromReq.getTaskReopening())) {
+            taskPlanFromReq.setCompletedBy(null);
+            taskPlanFromReq.setDateCompleted(null);
+            taskPlanFromReq.setLastEscLoginid(null);
+            taskPlanFromReq.setTaskComplete("F");
+            taskPlanFromReq.setPercentComplete(BigDecimal.ZERO);
+            if (!isNullorEmpty(taskPlanFromReq.getAssignTo()) && (taskPlanFromReq.getDateActionDue() != null || taskPlanFromReq.getDateExtended() != null) && cmType.getEscNotifyWp() != null) {
+                Date indexDate = taskPlanFromReq.getDateExtended() != null ? taskPlanFromReq.getDateExtended() : taskPlanFromReq.getDateActionDue();
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, cmType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            }
+        }
+
+        if ("T".equals(priorTaskPlan.getTaskComplete()) && "F".equals(taskPlanFromReq.getTaskComplete()) && taskPlanFromReq.getDaysRequired() > 0) {
+            taskPlanFromReq.setDateActionDue(nextDateInRange.calculateNextDate(priorTaskPlan.getDateCompleted(), (int) taskPlanFromReq.getDaysRequired(), taskPlanFromReq.getBusinessUnit()));
+            if (cmType.getEscNotifyWp() != null) {
+                taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), cmType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
+            }
+        }
+    }
+
+    private void updateTaskPlanMemoText(CmTaskPlanDTO taskPlan, boolean isNew) {
+        if ("T".equals(taskPlan.getIsTaskPlanTextRevised())) {
+            String memoText = taskPlan.getTaskPlanText();
+            if (isNew) {
+                MemoRequestDTO memoReq = new MemoRequestDTO();
+                memoReq.setModuleType("G");
+                memoReq.setMtsn(taskPlan.getTaskPlanMtsn());
+                memoReq.setrStatus("A");
+                memoText = memoService.getMemoText(memoReq, taskPlan.getBusinessUnit()).getMemoHtml();
+                taskPlan.setTaskPlanMtsn(0L);
+            }
+            taskPlan.setTaskPlanMtsn(memoService.saveMemo("CM", taskPlan.getBusinessUnit(), memoText, taskPlan.getTaskPlanMtsn()));
+        }
+        if ("T".equals(taskPlan.getIsResultTextRevised())) {
+            taskPlan.setResultMtsn(memoService.saveMemo("CM", taskPlan.getBusinessUnit(), taskPlan.getTaskResultText(), taskPlan.getResultMtsn()));
+        }
+    }
+
+    public void sendEmailOnAssignToChange(CmTaskPlan taskPlan, CmRecord cmRecord, CmTypeHist cmType, boolean isAssignToUpdated) throws Exception {
+        sendEmailOnAssignToChange(null, taskPlan, cmRecord, cmType, isAssignToUpdated);
+    }
+
+    public void sendEmailOnAssignToChange(Session session, CmTaskPlan taskPlan, CmRecord cmRecord, CmTypeHist cmType, boolean isAssignToUpdated) throws Exception {
+
+        // Send email on assignedTo
+        if (!isNull(cmRecord) && isAssignToUpdated && "T".equals(cmType.getSendTaskEmailAssigned())) {
+            if (isNull(session)) {
+                notificationTemplateService.writeEmailRecordForCm(cmRecord, cmType.getNotifiTempltReassigned(),
+                        "", taskPlan.getAssignTo(), "", false, true, taskPlan, false);
+            } else {
+                notificationTemplateService.writeEmailRecordForCm(session, cmRecord, cmType.getNotifiTempltReassigned(),
+                        "", taskPlan.getAssignTo(), "", false, true, taskPlan, false);
+            }
+        }
     }
 
 }
