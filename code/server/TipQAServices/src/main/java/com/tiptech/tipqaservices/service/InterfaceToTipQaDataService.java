@@ -1,4 +1,4 @@
-// LINT_TAG 320772BB2CC1D13680B175AD667B0BD2E14BBF9257BBBD98F805DF2E7BEFD71D
+// LINT_TAG F1E917088CDCE4E6EE0BBF5936A9C366C987088C67E267366AC118CB3ECE3794
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -265,6 +265,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
@@ -311,6 +312,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
+import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import org.apache.commons.lang.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -331,6 +333,7 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -753,6 +756,11 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private InterfaceAgentNotificationService interfaceAgentNotificationService;
+
+    @Autowired
+    private TimeZoneConvertService timeZoneConvertService;
+
+    private Map<Class, HashMap<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) ) {
@@ -2133,19 +2141,12 @@ public class InterfaceToTipQaDataService {
     public void applyOverwriteSettings(Long logId, AgentInfoDTO agentInfo, Object source, Object target,
                                        Boolean newRecord, Map<String, String> missMatchProperties,
                                        String[] propertiesToSkip) throws IOException, SQLException {
-        //Nothing to do for new record
-        if (newRecord == true) {
-            if (!isNull(propertiesToSkip)) {
-                copyProperties(source, target, propertiesToSkip);
-            } else {
-                copyProperties(source, target);
-            }
-            return;
-        }
         String propertyName = null;
         String overwriteField = null;
 
         try {
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            HashMap<String, Boolean> timezoneConversionPropertyMap = getTimeZoneConversionFields(target);
             List<String> sourceObjectProperties = getObjectProperties(source);
             List<String> targetObjectProperties = getObjectProperties(target);
             List<String> mergedPropertiesToSkip = propertiesToSkip == null ? new ArrayList<>() : getMergedArrayList(
@@ -2182,23 +2183,17 @@ public class InterfaceToTipQaDataService {
                     continue;
                 }
 
-
                 Long allowType = settings.getOverwriteSetting();
-
-                if (mergedPropertiesToSkip.indexOf(
-                        propertyName) != -1) { //DO_NOT_ALLOW is also handled as code will skip the else conditions
+                Object propertyValue =  mapSourcePropToGetterMethod.get(propertyName).invoke(source);
+                if(propertyValue != null && propertyValue.getClass().equals(Timestamp.class) && timezoneConversionPropertyMap.containsKey(propertyName)) {
+                    propertyValue = dateUtils.convertToUTCTimezone((Date) propertyValue, interfaceTimeZoneId);
+                }
+                if (mergedPropertiesToSkip.indexOf(propertyName) != -1) { //DO_NOT_ALLOW is also handled as code will skip the else conditions
                     continue;
-                } else if (allowType == ALLOW) {
-                    if (mapSourcePropToGetterMethod.get(propertyName).invoke(source) == null) {
-                        mapTargetPropToSetterMethod.get(propertyName).invoke(target, (Object) null);
-                    } else {
-                        mapTargetPropToSetterMethod.get(propertyName).invoke(target,
-                                mapSourcePropToGetterMethod.get(propertyName).invoke(source));
-                    }
-                } else if (allowType == ALLOW_EXCEPT_NULL && (mapSourcePropToGetterMethod.get(propertyName).invoke(
-                        source) != null)) {
-                    mapTargetPropToSetterMethod.get(propertyName).invoke(target,
-                            mapSourcePropToGetterMethod.get(propertyName).invoke(source));
+                } else if (allowType == ALLOW || newRecord) {
+                    mapTargetPropToSetterMethod.get(propertyName).invoke(target, propertyValue);
+                } else if (allowType == ALLOW_EXCEPT_NULL && propertyValue != null) {
+                    mapTargetPropToSetterMethod.get(propertyName).invoke(target, propertyValue);
                 }
                 mergedPropertiesToSkip.add(propertyName);
             }
@@ -2727,7 +2722,7 @@ public class InterfaceToTipQaDataService {
                                             long logId, AgentInfoDTO agentInfo) throws Exception {
         StgWorkOrder stgWorkOrderCopy = new StgWorkOrder();
         copyProperties(stgWorkOrder, stgWorkOrderCopy);
-
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         boolean isOracleERP = agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
         if (newRecord) {
             workOrder.setRoutingFromHost("F");
@@ -2748,7 +2743,7 @@ public class InterfaceToTipQaDataService {
         }
 
         applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), null);
-        workOrder.setJobdate(stgWorkOrder.getJobDate());
+        workOrder.setJobdate(dateUtils.convertToUTCTimezone(stgWorkOrder.getJobDate(), interfaceTimeZoneId));
         workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
         workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
         workOrder.setAlternate(stgWorkOrder.getAlternate());
@@ -5989,6 +5984,7 @@ public class InterfaceToTipQaDataService {
             SrReceiver srReceiver = getDefaultSrReceiver();
             copyProperties(receiver, srReceiver);
             copyProperties(receiverDate, srReceiver);
+            timeZoneConvertService.convertTimeZoneForSrReceiver(srReceiver, getInterfaceTimeZoneId(agentInfo));
             boolean saveResult = true;
             String errorMessage = null;
             try {
@@ -8602,7 +8598,7 @@ stgSpecificCriteria.getSiteCode() : null,
                 errorMessage = processErrorInAgentOperation(validationResult, null, "processStgCalItem", agentInfo,
                         logs, logId);
             } else if ("A".equals(stgCalRecord.getTransType()) || "U".equals(stgCalRecord.getTransType())) {
-                gtCalRecord = saveGtCalRecord(stgCalRecord, gtCalRecord, businessUnit);
+                gtCalRecord = saveGtCalRecord(stgCalRecord, gtCalRecord, agentInfo);
                 errorMessage = processCalibrationSubAgents(stgCalRecord, businessUnit, agentInfo, logId, logs,
                         gtCalRecord != null ? gtCalRecord.getGtsn() : 0L);
             }
@@ -8626,24 +8622,26 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     private GtCalRecord saveGtCalRecord(StgGtCalRecord stgCalRecord, GtCalRecord gtCalRecord,
-                                        String businessUnit) throws SQLException {
+                                         AgentInfoDTO agentInfo) throws Exception {
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         copyProperties(stgCalRecord, gtCalRecord);
+        timeZoneConvertService.convertTimeZoneForGtCalRecord(gtCalRecord, interfaceTimeZoneId);
         long calRecordMtsn = 0L;
         if (!isNullorEmpty(stgCalRecord.getCalRecordMemoText())) {
-            calRecordMtsn = memosDAO.updateMemo("GT", stgCalRecord.getCalRecordMemoText(), businessUnit, 0L);
+            calRecordMtsn = memosDAO.updateMemo("GT", stgCalRecord.getCalRecordMemoText(), agentInfo.getBusinessUnit(), 0L);
         }
         gtCalRecord.setCalRecordMtsn(calRecordMtsn);
         long attachMentGrp = 0L;
         if (!isNull(stgCalRecord.getFileAttachment())) {
-            String defaultAttachmentName = getDefaultFileName("GT", stgCalRecord.getToolNum(), businessUnit);
-            attachMentGrp = saveAttachment("GT", businessUnit, !isNullorEmpty(
+            String defaultAttachmentName = getDefaultFileName("GT", stgCalRecord.getToolNum(), agentInfo.getBusinessUnit());
+            attachMentGrp = saveAttachment("GT", agentInfo.getBusinessUnit(), !isNullorEmpty(
                     stgCalRecord.getAttachmentFileName()) ? stgCalRecord.getAttachmentFileName() :
                      defaultAttachmentName,
                     stgCalRecord.getFileAttachment(), EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         }
         gtCalRecord.setAttachmentGrp(attachMentGrp);
         long resultGtsn = gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord);
-        return gtCalRecordDAO.getGtCalRecord(businessUnit, resultGtsn);
+        return gtCalRecordDAO.getGtCalRecord(agentInfo.getBusinessUnit(), resultGtsn);
     }
 
     private String processCalibrationSubAgents(StgGtCalRecord stgCalRecord, String businessUnit, AgentInfoDTO agentInfo,
@@ -8670,6 +8668,7 @@ stgSpecificCriteria.getSiteCode() : null,
                                                        AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs,
                                                        long gtsn) throws IOException, SQLException {
         String errorMessage = "";
+        String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         for (StgGtCalResult stgCalResult : stgGtCalResultList) {
             try {
                 GtCalResult gtCalResult = new GtCalResult();
@@ -8678,6 +8677,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         !isNullorEmpty(stgCalResult.getCalResultMemoText()) ? memosDAO.updateMemo("GT",
                                 stgCalResult.getCalResultMemoText(), businessUnit, 0L) : 0L);
                 gtCalResult.setGtsn(gtsn);
+                gtCalResult.setRevisionDate(dateUtils.convertToUTCTimezone(gtCalResult.getRevisionDate(), interfaceTimeZoneId));
                 stgGtCalResultDAO.saveOrUpdate(gtCalResult);
                 GtCalResultHist gtCalResultHist = new GtCalResultHist();
                 copyProperties(gtCalResult, gtCalResultHist);
@@ -9001,11 +9001,11 @@ stgSpecificCriteria.getSiteCode() : null,
         return allowType;
     }
 
-    private void populateLowerLevelFields(StgSnConfig stgSnConfig, LowerConfigurationDTO lowerLevelData) {
+    private void populateLowerLevelFields(StgSnConfig stgSnConfig, LowerConfigurationDTO lowerLevelData, String interfaceTimeZoneId) {
         lowerLevelData.setInventoryItemNumber(stgSnConfig.getLlInventoryItemNumber());
         lowerLevelData.setContainer(stgSnConfig.getLlContainer());
-        lowerLevelData.setShelfLifeExpiration(stgSnConfig.getLlShelfLifeExpiration());
-        lowerLevelData.setShelfLifeWipExpiration(stgSnConfig.getLlShelfLifeWipExpiration());
+        lowerLevelData.setShelfLifeExpiration(dateUtils.convertToUTCTimezone(stgSnConfig.getLlShelfLifeExpiration(), interfaceTimeZoneId));
+        lowerLevelData.setShelfLifeWipExpiration(dateUtils.convertToUTCTimezone(stgSnConfig.getLlShelfLifeWipExpiration(), interfaceTimeZoneId));
         lowerLevelData.setIssuedQuantity(stgSnConfig.getLlIssuedQuantity());
         lowerLevelData.setStepOrder(stgSnConfig.getLlStepOrder());
     }
@@ -9017,6 +9017,7 @@ stgSpecificCriteria.getSiteCode() : null,
                                                                                  AgentInfoDTO agentInfo) throws IOException, SQLException {
         TraceableConfigurationUpdateLowerLevelRequestDTO reqLowerLevel =
          new TraceableConfigurationUpdateLowerLevelRequestDTO();
+        String interfaceTimeZoneID = getInterfaceTimeZoneId(agentInfo);
         reqLowerLevel.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         reqLowerLevel.setUlRev(snUpperLevel.getUlRev());
         reqLowerLevel.setUlsn(snUpperLevel.getUlsn());
@@ -9039,7 +9040,7 @@ stgSpecificCriteria.getSiteCode() : null,
                 addLowlevel.setWorkOrder(stgSnConfig.getLlWorkOrder());
                 addLowlevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
                 addLowlevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
-                populateLowerLevelFields(stgSnConfig, addLowlevel);
+                populateLowerLevelFields(stgSnConfig, addLowlevel, interfaceTimeZoneID);
             } else {
                 addLowlevel.setIsInserted(false);
                 addLowlevel.setIsModified(false);
@@ -9059,7 +9060,7 @@ stgSpecificCriteria.getSiteCode() : null,
             newSnLowerLevel.setCustomerReportable(stgSnConfig.getLlCustomerReportable());
             newSnLowerLevel.setLineReplaceableUnit(stgSnConfig.getLlLineReplaceableUnit());
             newSnLowerLevel.setLlSupplyType(stgSnConfig.getLlSupplyType());
-            populateLowerLevelFields(stgSnConfig, newSnLowerLevel);
+            populateLowerLevelFields(stgSnConfig, newSnLowerLevel, interfaceTimeZoneID);
             lowerLevelConfigForReq.add(newSnLowerLevel);
         }
 
@@ -9483,8 +9484,9 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     GtMaster populateNewGtMasterRecord(StgGageMaster stgGageMaster, GtMaster newGtMaster, String loginid,
-                                       Date now) throws Exception {
+                                       Date now, AgentInfoDTO agentInfo) throws Exception {
         copyProperties(stgGageMaster, newGtMaster);
+        timeZoneConvertService.convertTimeZoneForGtMaster(newGtMaster, getInterfaceTimeZoneId(agentInfo));
         initializeGtMaster(newGtMaster);
         newGtMaster.setWhoModified(loginid);
         newGtMaster.setDateModified(now);
@@ -9506,13 +9508,14 @@ stgSpecificCriteria.getSiteCode() : null,
     }
 
     GtMaster populateGtMasterRecord(StgGageMaster stgGageMaster, GtMaster gtMaster, String loginid,
-                                    Date now) throws Exception {
+                                    Date now, AgentInfoDTO agentInfo) throws Exception {
         Set<String> names = new HashSet<>();
         names.add("gtMasterPk");
         names.add("toolNum");
         names.add("businessUnit");
         String[] propertiesToIgnore = names.toArray(new String[0]);
         copyProperties(stgGageMaster, gtMaster, propertiesToIgnore);
+        timeZoneConvertService.convertTimeZoneForGtMaster(gtMaster, getInterfaceTimeZoneId(agentInfo));
         if("D".equals(stgGageMaster.getTransType())) {
             gtMaster.setRStatus("I");
         }
@@ -9533,15 +9536,15 @@ stgSpecificCriteria.getSiteCode() : null,
         return gtMaster;
     }
 
-    GtMaster setGtMasterObject(StgGageMaster stgGageMaster, GtMaster gtMaster) throws Exception {
+    GtMaster setGtMasterObject(StgGageMaster stgGageMaster, GtMaster gtMaster, AgentInfoDTO agentInfo) throws Exception {
         Long gtMasterPk = gtMaster.getGtMasterPk();
         String loginid = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
         Date now = dateUtils.getCurrentUTCDate();
         if (gtMasterPk != null && gtMasterPk > 0) {
-            gtMaster = populateGtMasterRecord(stgGageMaster, gtMaster, loginid, now);
+            gtMaster = populateGtMasterRecord(stgGageMaster, gtMaster, loginid, now, agentInfo);
         } else {
             gtMaster = new GtMaster();
-            gtMaster = populateNewGtMasterRecord(stgGageMaster, gtMaster, loginid, now);
+            gtMaster = populateNewGtMasterRecord(stgGageMaster, gtMaster, loginid, now, agentInfo);
         }
         return gtMaster;
     }
@@ -9665,14 +9668,14 @@ stgSpecificCriteria.getSiteCode() : null,
         }
     }
 
-    private GtMaster saveGtMaster(StgGageMaster stgGageMaster, String businessUnit) throws Exception {
-        GtMaster gtMaster = gtMasterDAO.getGtMaster(businessUnit, stgGageMaster.getToolNum());
+    private GtMaster saveGtMaster(StgGageMaster stgGageMaster, AgentInfoDTO agentInfo) throws Exception {
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(agentInfo.getBusinessUnit(), stgGageMaster.getToolNum());
         if (gtMaster == null) {
             gtMaster = new GtMaster();
 
         }
         populateOtherRelatedTablesOfGtMaster(stgGageMaster);
-        gtMaster = setGtMasterObject(stgGageMaster, gtMaster);
+        gtMaster = setGtMasterObject(stgGageMaster, gtMaster, agentInfo);
 
         return gtMaster;
     }
@@ -9688,7 +9691,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         logs, logId);
                 return;
             }
-            saveGtMaster(stgGtMaster, businessUnit);
+            saveGtMaster(stgGtMaster, agentInfo);
         } catch (Exception e) {
             errorMessage = processErrorInAgentOperation(e.getMessage(), e, "processStgGageItem", agentInfo, logs,
                     logId);
@@ -10154,4 +10157,41 @@ stgSpecificCriteria.getSiteCode() : null,
         agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
         agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
     }
+
+    public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
+        if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            return interfaceProfile.getTimeZoneId();
+        } else {
+            return businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        }
+    }
+
+    private Map<String, Boolean> getTimeZoneConversionFields(Object object) {
+        Class className = object.getClass();
+        if(timezoneConversionFieldMap.containsKey(className)) {
+            return timezoneConversionFieldMap.get(className);
+        }
+        String[] properties = new String[0];
+        Map<String, Boolean> propertiesMap = new HashMap<>();
+        if(className.equals(GRepairOrders.class)) {
+            properties = new String[] {"dateCreated", "dateClosed"};
+        } else if(className.equals(RiRecord.class)) {
+            properties = new String[] {"dateRec", "dateCompleted"};
+        } else if (className.equals(SnBomLower.class)) {
+            properties = new String[] {"llEffectStartDate", "llEffectEndDate", "llComponentReleaseDate"};
+        } else if(className.equals(GWorkOrders.class)) {
+            properties = new String[]{"jobDate", "schCompletDate", "configEffDate"};
+        } else if(className.equals(RiPoLineItem.class)) {
+            properties = new String[]{"processDate"};
+        } else if(className.equals(Nonconform.class)) {
+            properties = new String[] {"ncDateCreat"};
+        }
+        for(String property : properties) {
+            propertiesMap.put(property, true);
+        }
+        timezoneConversionFieldMap.put(className, propertiesMap);
+        return propertiesMap;
+    }
+
 }
