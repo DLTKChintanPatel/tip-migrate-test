@@ -1,4 +1,4 @@
-// LINT_TAG 90AE5484A7D99B3F0B5EAB324FF2A392EAB2C0A8D9966DFF8BD93EBA2BA6C896
+// LINT_TAG 150E2CB0D294D358D60693F048D01602012BC893BAC6C4538CDE6418247E8BDD
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -48,6 +48,8 @@ public class ViewTransactionDTO {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date roomTemperatureExpirationDate;
+    private String businessUnit;
+    private String inventoryItemNumber;
     
     
     //RI_PO_LINE_ITEM

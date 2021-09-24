@@ -1,4 +1,4 @@
-// LINT_TAG 26228383D8923A8021DC9AD8599140110D8BD68BE604164F5911A0940BD1FCE9
+// LINT_TAG 781D805195A47E2B1583BA98C7850411FD5A3F50E0551BF79BA37774FEDD81
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -298,8 +298,8 @@ public class BusinessUnitDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("log", loginId);
         List<Object[]> queryResult = query.list();
-        for( Object[] record : queryResult ) { 
-            response.add( (String)record[0] );
+        for( Object record : queryResult ) { 
+            response.add( (String)record );
         }
         return response;
     }
