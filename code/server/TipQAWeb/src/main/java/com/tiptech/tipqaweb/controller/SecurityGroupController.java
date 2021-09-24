@@ -1,4 +1,4 @@
-// LINT_TAG 6DA876A7DEB0645789B5181D70CE192CCFABAE004D0180F95D93C784F4F4DD92
+// LINT_TAG 6984AA16D00AAC96401F5C882AC40346C8034E000314F87B0CC17505A096E5E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToCaTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToChTypeRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToCmTypeRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SecGrpToCmTypeRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDispCdRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToDmTypeRelResponseDTO;
@@ -459,6 +461,37 @@ public class SecurityGroupController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new SecGrpToRskTypeRelResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping( value = "securityGroup/cmTypeRel/list", method = RequestMethod.PUT )
+    public @ResponseBody
+    SecGrpToCmTypeRelResponseDTO getSecToCmTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
+        SecGrpToCmTypeRelResponseDTO response = new SecGrpToCmTypeRelResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = securityGroupService.getSecToCmTypeRelList( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SecGrpToCmTypeRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+
+    @RequestMapping( value = "securityGroup/cmTypeRel/update", method = RequestMethod.PUT)
+    public @ResponseBody SecGrpToCmTypeRelResponseDTO saveUpdateSecToCmTypeRel(@RequestBody SecGrpToCmTypeRelSaveRequestDTO request) {
+        SecGrpToCmTypeRelResponseDTO response = new SecGrpToCmTypeRelResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = securityGroupService.saveUpdateSecToCmTypeRel(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SecGrpToCmTypeRelResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;

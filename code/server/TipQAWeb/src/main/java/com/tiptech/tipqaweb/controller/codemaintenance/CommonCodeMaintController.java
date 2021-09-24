@@ -1,4 +1,4 @@
-// LINT_TAG B3A89A466B0F8437990D5208B1B425888C7E6A9F545C82B61F58EB84CC77E7F0
+// LINT_TAG A4607E133641746B6DC2BF8220D357E01F0BC45BEA95C526CFF2EC5381C43714
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -977,9 +977,9 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "cm/getEventSegmentRelPartsList", method = RequestMethod.PUT)
+    @RequestMapping(value = "cm/getEventSegmentRelParts", method = RequestMethod.PUT)
     public @ResponseBody
-    GetEventSegmentRelPartsResponseDTO getEventSegmentRelPartsList(@RequestBody GetEventSegmentRelPartsRequestDTO req) {
+    GetEventSegmentRelPartsResponseDTO getEventSegmentRelParts(@RequestBody GetEventSegmentRelPartsRequestDTO req) {
         GetEventSegmentRelPartsResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
