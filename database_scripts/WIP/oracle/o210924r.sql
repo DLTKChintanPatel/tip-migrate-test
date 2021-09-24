@@ -2,7 +2,7 @@
    Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: selva
-       date: 09/22/2021
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-5820
        desc: New Table G_SEC_TO_CM_TYPE

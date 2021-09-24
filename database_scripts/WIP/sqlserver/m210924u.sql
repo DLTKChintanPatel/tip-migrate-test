@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-5823
        desc: Add Query Builder items for CM module

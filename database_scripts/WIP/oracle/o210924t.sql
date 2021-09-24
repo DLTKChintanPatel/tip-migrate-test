@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/21/2021
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-5821
        desc: New column REQUIRE_COMPLETE_CM in Table G_PLANNING_APPROVAL_TYPE
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210921s';
+  filename := 'o210924t';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

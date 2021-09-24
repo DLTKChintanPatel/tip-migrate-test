@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-2291
        desc: Adding RECEIVE_CM_EMAIL to AC_IDS, AC_IDS_AUDIT, and STG_PERSONNEL
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm210824d'
+select @filename = 'm210924s'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
