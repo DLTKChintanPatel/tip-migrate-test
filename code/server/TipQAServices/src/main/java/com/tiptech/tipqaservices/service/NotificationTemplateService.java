@@ -5262,7 +5262,7 @@ public class NotificationTemplateService {
         if (cmRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default Escalation Template" :
-                        (isTaskAssignee? "Default CM Task Plan Template" : "Default CM Notification Template");
+                        (isTaskAssignee? "Default Task Plan Template" : "Default CM Notification Template");
             }
             TEmailOptions emailOptions = this.getEmailOptions(session, cmRecord.getBusinessUnit());
 
