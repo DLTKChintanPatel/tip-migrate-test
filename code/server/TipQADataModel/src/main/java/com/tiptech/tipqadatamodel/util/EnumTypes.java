@@ -1,4 +1,4 @@
-// LINT_TAG 762515797BCD99F2A4EBD7BC0563FAFFB343E2B37DD3F44BF752C5E2FF939BB6
+// LINT_TAG 998633ECA631A43CB6723A1AE0B24759ADE2CABBA9A494F1211F53F7F354C521
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -962,6 +962,39 @@ public final class EnumTypes {
         private final String value;
 
         private CM_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum CONDITIONAL_FORMAT_MODULE_NAMES {
+        TCM_INVENTORY_MASTER ("TCM_INVENTORY_MASTER"),
+        TCM_VIEW_TRANSACTION ("TCM_VIEW_TRANSACTION"),
+        TCM_VIEW_ALLOCATION ("TCM_VIEW_ALLOCATION"),
+        SFE_SHOP_FLOOR_LIST ("SN");
+        private final String value;
+
+        private CONDITIONAL_FORMAT_MODULE_NAMES(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES {
+        TCM_INVENTORY ("TCM_INVENTORY"),
+        TCM_TRANSACTION ("TCM_TRANSACTION"),
+        IM_MATERIAL_ALLOCATION ("IM_MATERIAL_ALLOCATION"),
+        G_WORK_ORDERS ("G_WORK_ORDERS"),
+        G_WORK_ORDER_OPERATION_STEPS ("G_WORK_ORDER_OPERATION_STEPS");
+        private final String value;
+
+        private CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES(String value) {
             this.value = value;
         }
 

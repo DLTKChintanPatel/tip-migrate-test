@@ -1,22 +1,22 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
        date: 09/24/2021
-   versions: WEB
-      issue: TWJ-5843
-       desc: New Table CM_TASK_PLAN
+   versions: 10.0.0.16
+      issue: TWJ-4547
+       desc: Add New Coditional Format Fields for Inventory Master, View Allocaiton and View Transaction
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-DECLARE @ex int
+DECLARE @cnt int
 select @filename = 'm210924a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
 Begin
-  PRINT 'skipped ' + @filename 
+  PRINT 'skipped ' + @filename
   RETURN
 End
 Else
@@ -26,59 +26,66 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.tableExists('CM_TASK_PLAN');
-	if @ex < 1
-	begin
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'partNumber' and MODULE_TYPE = 'TCM_INVENTORY_MASTER';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('partNumber', 'TCM_INVENTORY_MASTER', 'PART_NUMBER', 1, 'text' );
+		End;
 
-        CREATE TABLE CM_TASK_PLAN (
-			TPSN numeric(10,0) NOT NULL,
-			PARENT_TPSN numeric(10,0) NOT NULL,
-			CMSN numeric(10,0) NOT NULL,
-			BUSINESS_UNIT nvarchar(3) NOT NULL,
-			TASK_CODE nvarchar(10),
-			TASK_DESC nvarchar(50),
-			TASK_PLAN_MTSN numeric(10,0),
-			ATTACH_GRP_TASK_PLAN numeric(10,0) NOT NULL,
-			IS_TASK_PLAN_TEXT_REVISED nvarchar(1) NOT NULL,
-			TASK_COMPLETE nvarchar(1) NOT NULL,
-			DATE_COMPLETED datetime,
-			COMPLETED_BY nvarchar(8),
-			INSPECT_COMPLETE nvarchar(1) NOT NULL,
-			DATE_INSPECTED datetime,
-			INSPECTED_BY nvarchar(8),
-			REVISION numeric(10,0) NOT NULL,
-			WHO_MODIFIED nvarchar(8),
-			DATE_MODIFIED datetime,
-			TASK_ID numeric(10,0),
-			PREDECESSOR_ID numeric(10,0),
-			ASSIGN_TO nvarchar(8),
-			DATE_ACTION_DUE datetime,
-			DATE_EXTENDED datetime,
-			EXTENDED_BY nvarchar(8),
-			NEXT_ESC_DATE datetime,
-			LAST_ESC_LOGINID nvarchar(8),
-			TASK_SEQUENCE numeric(10,0),
-			RESULT_MTSN numeric(10,0),
-			ATTACH_GRP_RESULT numeric(10,0) NOT NULL,
-			IS_RESULT_TEXT_REVISED nvarchar(1) NOT NULL,
-			ESCSN numeric(10,0),
-			PERCENT_COMPLETE numeric (4, 1),
-			OCCURRENCE numeric (10, 0),
-			ORGANIZATION numeric (10, 0),
-			EFFECTIVENESS numeric (10, 0),
-			DAYS_REQUIRED numeric (4, 0),
-			CM_TASK_PLAN_PK numeric(10,0) NOT NULL IDENTITY(1,1),
-			CONSTRAINT CM_TASK_PLAN_PK PRIMARY KEY (CM_TASK_PLAN_PK)
-		);
-	end;
-	
-	set @ex = dbo.indexExists('CM_TASK_PLAN', 'CM_TASK_PLAN001');
-	if @ex < 1
-	begin
-		CREATE UNIQUE INDEX CM_TASK_PLAN001 ON CM_TASK_PLAN (TPSN, BUSINESS_UNIT);
-	end;
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'shelfLifeExpirationDate' and MODULE_TYPE = 'TCM_INVENTORY_MASTER';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('shelfLifeExpirationDate', 'TCM_INVENTORY_MASTER', 'SHELF_LIFE_EXPIRATION_DATE', 2, 'tcmDate' );
+		End;
 
-	
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'partNumber' and MODULE_TYPE = 'TCM_VIEW_TRANSACTION';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('partNumber', 'TCM_VIEW_TRANSACTION', 'PART_NUMBER', 1, 'text' );
+		End;
+
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'shelfLifeExpirationDate' and MODULE_TYPE = 'TCM_VIEW_TRANSACTION';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('shelfLifeExpirationDate', 'TCM_VIEW_TRANSACTION', 'SHELF_LIFE_EXPIRATION_DATE', 2, 'tcmDate' );
+		End;
+
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'roomTemperatureExpirationDate' and MODULE_TYPE = 'TCM_VIEW_TRANSACTION';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('roomTemperatureExpirationDate', 'TCM_VIEW_TRANSACTION', 'ROOM_TEMP_EXPIRATION', 3, 'tcmDate' );
+		End;
+
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'partNumber' and MODULE_TYPE = 'TCM_VIEW_ALLOCATION';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('partNumber', 'TCM_VIEW_ALLOCATION', 'PART_NUMBER', 1, 'text' );
+		End;
+
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'shelfLifeExpirationDate' and MODULE_TYPE = 'TCM_VIEW_ALLOCATION';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('shelfLifeExpirationDate', 'TCM_VIEW_ALLOCATION', 'SHELF_LIFE_EXPIRATION_DATE', 2, 'tcmDate' );
+		End;
+
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'roomTemperatureExpirationDate' and MODULE_TYPE = 'TCM_VIEW_ALLOCATION';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('roomTemperatureExpirationDate', 'TCM_VIEW_ALLOCATION', 'ROOM_TEMP_EXPIRATION', 3, 'tcmDate' );
+		End;
+
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'coolerExpirationDate' and MODULE_TYPE = 'TCM_VIEW_ALLOCATION';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('coolerExpirationDate', 'TCM_VIEW_ALLOCATION', 'COOLER_EXPIRATION_DATE', 4, 'tcmDate' );
+		End;
+
+    select @cnt = count(1) from CONDITIONAL_FIELD where id = 'remainingCoolerMinutes' and MODULE_TYPE = 'TCM_VIEW_ALLOCATION';
+		if @cnt < 1
+		BEGIN
+			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('remainingCoolerMinutes', 'TCM_VIEW_ALLOCATION', 'REMAINING_COOLER_MINUTES', 5, 'numeric' );
+		End;
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
