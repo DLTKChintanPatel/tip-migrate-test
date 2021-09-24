@@ -1,4 +1,4 @@
-// LINT_TAG 2DE1B4249F9DD8107841DA43302DCD7ED06CD3C63DCD57320B7C382EEF5F1A4
+// LINT_TAG 6E43A57B9FC1BC8E2C0F73EBBD50ECDAE283C94DF5D866DF85768ED6E9E2F96C
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -60,6 +60,9 @@ public class GCharManagement  extends DomainBase {
     private long revision;
     private String fileName;
     private String isComplete;
+    private BigDecimal decimalTolXX;
+    private BigDecimal decimalTolXXX;
+    private BigDecimal angleTol;
 
     public long getgCharManagementPk() {
         return gCharManagementPk;
@@ -395,6 +398,30 @@ public class GCharManagement  extends DomainBase {
 
     public void setIsComplete(String isComplete) {
         this.isComplete = isComplete;
+    }
+
+    public BigDecimal getDecimalTolXX() {
+        return decimalTolXX;
+    }
+
+    public void setDecimalTolXX(BigDecimal decimalTolXX) {
+        this.decimalTolXX = decimalTolXX;
+    }
+
+    public BigDecimal getDecimalTolXXX() {
+        return decimalTolXXX;
+    }
+
+    public void setDecimalTolXXX(BigDecimal decimalTolXXX) {
+        this.decimalTolXXX = decimalTolXXX;
+    }
+
+    public BigDecimal getAngleTol() {
+        return angleTol;
+    }
+
+    public void setAngleTol(BigDecimal angleTol) {
+        this.angleTol = angleTol;
     }
 }
 

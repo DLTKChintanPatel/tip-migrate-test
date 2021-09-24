@@ -1,4 +1,4 @@
-// LINT_TAG C154FFED4AB0336C5249D495A89238740D5D267EF480B710ABFA4EFC1B3CDC73
+// LINT_TAG E7A8679B62431D3FCDEACFA4FFF6C281E718E6A962517B92BCCC317F9BCF5B37
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -61,6 +61,9 @@ public class GCharManagementHist extends DomainBase {
     private long revision;
     private String fileName;
     private String isComplete;
+    private BigDecimal decimalTolXX;
+    private BigDecimal decimalTolXXX;
+    private BigDecimal angleTol;
 
     public long getgCharManagementHistPk() {
         return gCharManagementHistPk;
@@ -404,6 +407,30 @@ public class GCharManagementHist extends DomainBase {
 
     public void setIsComplete(String isComplete) {
         this.isComplete = isComplete;
+    }
+
+    public BigDecimal getDecimalTolXX() {
+        return decimalTolXX;
+    }
+
+    public void setDecimalTolXX(BigDecimal decimalTolXX) {
+        this.decimalTolXX = decimalTolXX;
+    }
+
+    public BigDecimal getDecimalTolXXX() {
+        return decimalTolXXX;
+    }
+
+    public void setDecimalTolXXX(BigDecimal decimalTolXXX) {
+        this.decimalTolXXX = decimalTolXXX;
+    }
+
+    public BigDecimal getAngleTol() {
+        return angleTol;
+    }
+
+    public void setAngleTol(BigDecimal angleTol) {
+        this.angleTol = angleTol;
     }
 }
 
