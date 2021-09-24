@@ -34,6 +34,9 @@
         <property name="notiTempltEscalation" type="string">
             <column name="NOTI_TEMPLT_ESCALATION" length="100"/>
         </property>
+        <property name="requireCompleteCm" type="string">
+            <column name="REQUIRE_COMPLETE_CM" length="1" not-null="true"/>
+        </property>
     </class>
 
   <database-object>

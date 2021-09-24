@@ -1,4 +1,4 @@
-// LINT_TAG C0F5420AA00AD0DE6BA603D24FD33C3677EA3F2BEFD11864A034FC35E972D578
+// LINT_TAG F6FEB19C0F3E945777B22EE7A43025C3C20A626B20984F04FB3D7D981E354422
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1043,13 +1043,13 @@ public class CustomElementDAO extends BaseDAO {
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
-            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit) {
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, "A");
+            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit) {
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToCm, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, "A");
     }
 
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n");
@@ -1108,6 +1108,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!isNullorEmpty(appliesToFme)) {
             sql.append(" AND APPLIES_TO_FME = :appliesToFme \n");
+        }
+        if (!isNullorEmpty(appliesToCm)) {
+            sql.append(" AND APPLIES_TO_CM = :appliesToCm \n");
         }
         if (!isNullorEmpty(appliesToFleetManagement)) {
             sql.append(" AND APPLIES_TO_FLEET_MANAGEMENT = :appliesToFleetManagement \n");
@@ -1205,6 +1208,9 @@ public class CustomElementDAO extends BaseDAO {
         }
         if (!isNullorEmpty(appliesToFme)) {
             query.setParameter("appliesToFme", appliesToFme);
+        }
+        if (!isNullorEmpty(appliesToCm)) {
+            query.setParameter("appliesToCm", appliesToCm);
         }
         if (!isNullorEmpty(appliesToFleetManagement)) {
             query.setParameter("appliesToFleetManagement", appliesToFleetManagement);

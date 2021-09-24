@@ -1,4 +1,4 @@
-// LINT_TAG 7C84BA2B90B90D63E373EAC7E8C50DA2AB384DD607142792B6C63B78EB547D9A
+// LINT_TAG C3CD4FF67EEDF7F84850FEF28BEBF5AAF578B78BE7893464F593670BE7CE4156
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ public class FindCustomElementsRequestDTO {
     private String appliesToAPQ;
     private String appliesToRSK;
     private String appliesToFME;
+    private String appliesToCM;
     private String appliesToFleetManagement;
     private String forEventType;
     private String forEventBusinessUnit;
@@ -239,5 +240,13 @@ public class FindCustomElementsRequestDTO {
 
     public void setAppliesToFME(String appliesToFME) {
         this.appliesToFME = appliesToFME;
+    }
+
+    public String getAppliesToCM() {
+        return appliesToCM;
+    }
+
+    public void setAppliesToCM(String appliesToCM) {
+        this.appliesToCM = appliesToCM;
     }
 }
