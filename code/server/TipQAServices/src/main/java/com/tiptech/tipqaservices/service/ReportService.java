@@ -1,4 +1,4 @@
-// LINT_TAG E5B4DCAF2C38E70C507877B48ECBECABA4766EA4AF2C493E1AFBABCE775B202E
+// LINT_TAG 116FD134132FFD82F52FCECB58440E01BAB272810259C46DA4E31892FE8C7073
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -696,7 +696,6 @@ public class ReportService {
     private void buildCustomResults(String busUnit, UiElemRecDTO rec, CustomReportFieldDTO dto, String module) {
         CustomResultsDTO cres = rec.getData();
         SimpleDateFormat dateTime = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
-        SimpleDateFormat dateOnly = new SimpleDateFormat("yyyy-MM-dd");
         String svg = "";
         String html = "";
         String dval;
@@ -713,7 +712,12 @@ public class ReportService {
                 }
                 break;
             case "date":
-                dval = ((cres != null && cres.getDateValue() != null) ? dateOnly.format(cres.getDateValue()) : "");
+                if (cres != null && cres.getDateValue() != null) {
+                    DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+                    dval = df.format(cres.getDateValue());
+                } else {
+                    dval = "";
+                }
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
                         "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
                 dto.setSvg(svg);
