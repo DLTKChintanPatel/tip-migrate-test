@@ -51,6 +51,11 @@ public class MainMenu extends JFrame {
         boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", true);
         if(checkConnection() && hasTipQADirectory) {
             checkVersion(true, false);
+            try {
+                (new TriggerService()).enableTriggers();
+            } catch (Exception ex) {
+                Log.appendLog("Error occurred while enabling trigger : " + ex.getMessage(), ex);
+            }
         }
     }
 

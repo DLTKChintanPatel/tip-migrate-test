@@ -74,4 +74,5 @@ public class Settings {
 
 
     public static String ORACLE_SERVER_OUTPUT_SQL = "set serveroutput on;";
+    public static String triggerSavedFileName = "triggers.txt";
 }

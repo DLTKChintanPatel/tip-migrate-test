@@ -1,0 +1,200 @@
+package com.tiptech.dbupdaterapplication;
+
+import com.tiptech.dbupdaterapplication.entities.TriggerDTO;
+import org.w3c.dom.Document;
+import org.w3c.dom.NodeList;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class TriggerService {
+
+    private final String TRIGGER_FILE_PATH = Utils.getAppdataDirectory() + File.separator + Settings.triggerSavedFileName;
+
+    public void disableTriggers() throws Exception {
+        ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+        Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+        try {
+            List<TriggerDTO> triggersToDisable = getTriggerListToDisable(connectionSettings, connection);
+            for (TriggerDTO trigger : triggersToDisable) {
+                addDisabledTriggerToFile(trigger);
+                enableDisableTrigger(trigger, connectionSettings, connection, false);
+            }
+        } finally {
+            connection.close();
+        }
+    }
+
+    public void enableTriggers() throws Exception {
+        List<TriggerDTO> disabledTriggers = getDisabledTriggers();
+        ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+        Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+        try {
+            for (TriggerDTO trigger : disabledTriggers) {
+                enableDisableTrigger(trigger, connectionSettings, connection, true);
+                removeDisabledTriggerFromFile(trigger);
+            }
+        } finally {
+            connection.close();
+        }
+    }
+
+    private void enableDisableTrigger(TriggerDTO trigger,ConnectionSettings connectionSettings, Connection connection, boolean isEnable) throws SQLException {
+        String sql = null;
+        String triggerStatus = isEnable ? "ENABLE" : "DISABLE";
+        if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
+            sql = "ALTER TRIGGER " + trigger.getTriggerName() + " " + triggerStatus;
+        } else {
+            sql = triggerStatus + " TRIGGER " + trigger.getTriggerName() + " ON " + trigger.getTableName();
+        }
+        DatabaseConnection.runSql(connection, sql);
+
+    }
+
+    private List<TriggerDTO> getTriggerListToDisable(ConnectionSettings connectionSettings, Connection connection) throws Exception {
+        List<TriggerDTO> databaseTriggers = getDatabaseActiveTriggers(connectionSettings, connection);
+        if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
+            List<String> tipqaTriggers = getTipqaTriggers();
+            HashMap<String, Boolean> tipqaTriggerMap = new HashMap<>();
+            List<TriggerDTO> triggerToDisable = new ArrayList<>();
+            tipqaTriggers.forEach(triggerName -> {
+                tipqaTriggerMap.put(triggerName, true);
+            });
+            databaseTriggers.forEach(trigger -> {
+                if(!tipqaTriggerMap.containsKey(trigger.getTriggerName())) {
+                    triggerToDisable.add(trigger);
+                }
+            });
+            return triggerToDisable;
+
+        }
+        return databaseTriggers;
+    }
+
+    private List<String> getTipqaTriggers() throws Exception {
+        List<String> triggerList = new ArrayList<>();
+        String xmlFolderPath = null;
+        xmlFolderPath = Utils.copyHbmToDomainXmlFiles();
+        File domainFolder = new File(xmlFolderPath);
+        File[] listofHbmFiles = domainFolder.listFiles();
+        List<File> hbmFileList = new ArrayList<>();
+        for(File hbmFile : listofHbmFiles) {
+            if(hbmFile.isFile()) {
+                String[] fileExtension = hbmFile.getName().split("\\.");
+                if (fileExtension[fileExtension.length-1].equals("xml") &&
+                        !("DmTaskCode.hbm.xml".equals(hbmFile.getName())) && //This file is being compared as GTaskCode
+                        !("GEscalationDocument.hbm.xml".equals(hbmFile.getName())) && //This file is being compared as DmDocument
+                        !("GEscalationDocumentHist.hbm.xml".equals(hbmFile.getName())) && //This file is being compared as DmDocumentHist
+                        !("GEscalationDocumentToKeyword.hbm.xml".equals(hbmFile.getName()))) { //This files is being compared as DmDocumentToKeyword
+                    hbmFileList.add(hbmFile);
+                }
+            }
+        }
+        Date startTime = new Date();
+        hbmFileList.forEach(file -> {
+            try {
+                DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+                DocumentBuilder builder = factory.newDocumentBuilder();
+                Document doc = builder.parse(file);
+                doc.getDocumentElement().normalize();
+                NodeList databaseObjectNodes =  doc.getElementsByTagName("database-object");
+                Pattern triggerPattern = Pattern.compile("\"([^\"]*)\"");
+                for (int index = 0; index < databaseObjectNodes.getLength(); index++) {
+                    String text = databaseObjectNodes.item(index).getTextContent();
+                    if (Pattern.compile(Pattern.quote("CREATE OR REPLACE TRIGGER"),
+                            Pattern.CASE_INSENSITIVE).matcher(text).find()) {
+                        Matcher triggerMatcher = triggerPattern.matcher(text);
+                        if (triggerMatcher.find()) {
+                            triggerList.add(triggerMatcher.group().replace("\"", ""));
+                        }
+                    }
+                }
+
+            } catch (Exception ex) {
+                Log.appendLog("Error Occurred while getting Triggers" , ex);
+                ex.printStackTrace();
+            }
+        });
+        return triggerList;
+    }
+
+
+    public List<TriggerDTO> getDatabaseActiveTriggers(ConnectionSettings connectionSettings, Connection connection) throws Exception {
+        List<TriggerDTO> databaseTriggers = new ArrayList<>();
+        ResultSet sqlResult = DatabaseConnection.runSqlQuery(connection, getSqlForTrigger(connectionSettings));
+        while(sqlResult.next()) {
+            String triggerName = sqlResult.getString(1);
+            String tableName = sqlResult.getString(2);
+            databaseTriggers.add(new TriggerDTO(triggerName, tableName));
+        }
+        return databaseTriggers;
+    }
+
+    public String getSqlForTrigger(ConnectionSettings connectionSettings) {
+        String sql = null;
+        if(connectionSettings.getDatabaseType().equalsIgnoreCase("oracle")) {
+            sql = "SELECT TRIGGER_NAME, TABLE_NAME FROM ALL_TRIGGERS " +
+                    "WHERE OWNER = '" + connectionSettings.getUserName().toUpperCase() + "'" +
+                    " AND STATUS = 'ENABLED'";
+        } else {
+            sql = "SELECT NAME, OBJECT_NAME(PARENT_ID) FROM sys.triggers" +
+                    " WHERE IS_DISABLED = 0";
+        }
+        return sql;
+    }
+
+    public void addDisabledTriggerToFile(TriggerDTO trigger) throws Exception {
+        String triggerString = trigger.getTriggerName() + "#" + trigger.getTableName() + "\n";
+        FileOutputStream fileOutputStream = new FileOutputStream(TRIGGER_FILE_PATH, true);
+        fileOutputStream.write(triggerString.getBytes());
+        fileOutputStream.close();
+    }
+
+    public List<TriggerDTO> getDisabledTriggers() throws Exception {
+        List<TriggerDTO> triggerList = new ArrayList<>();
+        try {
+            FileInputStream fileInputStream = new FileInputStream(TRIGGER_FILE_PATH);
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(fileInputStream));
+            String line;
+            while((line = bufferedReader.readLine()) != null ) {
+                String[] trigger = line.split("#");
+                triggerList.add(new TriggerDTO(trigger[0], trigger[1]));
+            }
+            bufferedReader.close();
+            fileInputStream.close();
+        } catch (FileNotFoundException ex) {
+           // no trigger to disable.
+        }
+        return triggerList;
+    }
+
+    public void removeDisabledTriggerFromFile(TriggerDTO triggerDTO) throws Exception {
+        String trigger = triggerDTO.getTriggerName() + "#" + triggerDTO.getTableName() + "\n";
+        Path triggerFilePath = Paths.get(TRIGGER_FILE_PATH);
+        String text = Files.readString(triggerFilePath);
+        text = text.replace(trigger, "");
+        FileOutputStream fileOutputStream = new FileOutputStream(TRIGGER_FILE_PATH);
+        fileOutputStream.write(text.getBytes());
+        fileOutputStream.close();
+    }
+}
