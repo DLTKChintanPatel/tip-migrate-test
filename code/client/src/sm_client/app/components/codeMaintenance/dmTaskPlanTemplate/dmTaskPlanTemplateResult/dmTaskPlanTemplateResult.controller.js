@@ -1,4 +1,4 @@
-// LINT_TAG 11ECB150E062F8D0B71E5B57FF130F6230929DE0210E60BAB65C208B93785809
+// LINT_TAG 707537396F5C78A46889F1C02EA7C8AD1E3714DE9C4FECF46A690A1B93A0423
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -448,24 +448,24 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
+                        $('<div class="col-sm-9">')
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.assignTo,
                                 "inputAttr": {
-                                    'style': "text-transform: uppercase"
+                                    //'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
-                                    this.domain.relationRecordEdited = true;
-                                    this.refreshDataGrid();
+                                    self.domain.relationRecordEdited = true;
+                                    self.refreshDataGrid();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' ) && !self.screenIsReadOnlyforBU) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                            template += `<div class="col-sm-2"><i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
-                            template += `</i>`;
+                            template += `</i></div>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
