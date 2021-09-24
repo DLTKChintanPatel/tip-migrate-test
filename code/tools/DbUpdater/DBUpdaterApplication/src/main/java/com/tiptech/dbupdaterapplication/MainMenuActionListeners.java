@@ -47,6 +47,7 @@ public class MainMenuActionListeners implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String actionCommand = e.getActionCommand().toLowerCase();
         boolean hasTipQADirectory =  DbUpdaterHelper.checkTipQADirectory(mainMenu, actionCommand, true);
+        Notifications.clearNotifications();
         if (hasTipQADirectory) {
             switch (actionCommand) {
                 case "create":
@@ -729,6 +730,8 @@ public class MainMenuActionListeners implements ActionListener {
                 Log.appendLog("Connection Rejected", ex);
             }
             return false;
+        } finally {
+            Notifications.showNotification();
         }
     }
 

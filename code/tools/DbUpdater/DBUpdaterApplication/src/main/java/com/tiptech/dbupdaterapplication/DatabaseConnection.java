@@ -3,6 +3,7 @@ package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
 import com.tiptech.dbupdaterapplication.entities.CommandLineParameter;
+import com.tiptech.dbupdaterapplication.entities.NotificationMessages;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -243,15 +244,20 @@ public class DatabaseConnection {
 
     public static void runSQLFile(ConnectionSettings connectionSettings, 
             String serverName, File file) throws Exception {
-        String severTimeZoneId = Utils.getDBTimeZoneID();
         ProcessBuilder processBuilder = new ProcessBuilder();
         String sqlCommand;
         Process proc;
         boolean isMsSQL = connectionSettings.getDatabaseType().equalsIgnoreCase("mssql");
         try {
             if(isMsSQL) {
-                sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
-                        " -v timeZoneId = \"" + severTimeZoneId +"\" -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
+                if (file.getName().equals("m210902b.sql")) {
+                    String  severTimeZoneId = Utils.getDBTimeZoneID();
+                    sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
+                            " -v timeZoneId = \"" + severTimeZoneId + "\" -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
+                } else {
+                    sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
+                            " -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
+                }
             } else {
                 sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
             }
@@ -269,6 +275,7 @@ public class DatabaseConnection {
 
             if(!isMsSQL){
                 if (file.getName().equals("o210902b.sql")) {
+                    String severTimeZoneId = Utils.getDBTimeZoneID();
                     CommandLineParameter commandLineParameter = new CommandLineParameter(
                             "timeZoneId",
                             "varchar2(35)",
@@ -288,6 +295,9 @@ public class DatabaseConnection {
                     Log.appendLog(file.getName() + "-" +s +": Error");
                     throw new Exception("SQL Error at " + file.getName() + "-" +s);
                 } else if(s.toLowerCase().contains("execute")) {
+                    if (file.getName().contains("210902b.sql")) {
+                        Notifications.addNotification(NotificationMessages.timeZoneNotificationText);
+                    }
                     Log.appendLog(file.getName() + ": Executing");
                 }
             }

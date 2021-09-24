@@ -179,6 +179,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             @Override
             protected void done() {
                 try {
+                    Notifications.showNotification();
                     MainMenu.completeProgressBar();
                     mainMenu.enableDisableCreateDatabaseButton(true);
                 }
