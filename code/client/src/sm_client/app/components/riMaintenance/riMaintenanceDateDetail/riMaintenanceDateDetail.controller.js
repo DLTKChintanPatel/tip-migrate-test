@@ -1,4 +1,4 @@
-// LINT_TAG D83B8DF5D4C2558BD12F011B47B5A1D5377B5085FB4778BFF09F18641A3B10D
+// LINT_TAG 5B478AA4FD9E9CCB2A8B080BAEF69EF8E6F0CB2EEA8725D678DF1072AADF8F74
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -296,7 +296,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     listGetDeliveryDateDetailGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.riMaintenanceDateDetailService.getListGridColumns(self.vari[0]);
+        gridConfig.columns = this.getListGridColumns(self.vari[0]);
         // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -396,6 +396,45 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             getToolBarConfig( e, this, this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
         };
         return gridConfig;
+    }
+
+    getListGridColumns(lang) {
+        let columns = [
+            {
+                "allowEditing": this.domain.riPwAdmin ? (this.domain.riPwAdmin.editQtysOnMaint != 'T' ? false : true) : false,
+                "alignment":    'center',
+                "dataField":    'lotQty',
+                "dataType":     'number',
+                "caption":      lang.LOT_QUANTITY,
+            },
+            {
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'scheduleDate',
+                "dataType":     'date',
+                "caption":      lang.DATE_SCHEDULED
+            },
+            {
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'dateOrgPromised',
+                "dataType":     'date',
+                "caption":      lang.DATE_ORIGINALLY_PROMISED
+            },
+            {
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'hostOrderNumber',
+                "caption":      lang.HOST_ORDER_NUMBER
+            },
+            {
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'shipmentNum',
+                "caption":      lang.SHIPMENT_NUMBER
+            },
+        ];
+        return columns;
     }
 
     allowFirstDateDetail() {

@@ -1,4 +1,4 @@
-// LINT_TAG 6CC5D2A8FB889851BA83D41FABAD9847F505CA94D98DDE2AEE375DA96674E817
+// LINT_TAG 15FE12EF48947D14C1D9909B9915EFD1D18131EA5EB91D7F2F89ADE8665E7041
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -150,10 +150,10 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                         deliveryDateDetail.dateOrgPromised = deliveryDateDetail.dateOrgPromised ? this.dateToFrmtDate(deliveryDateDetail.dateOrgPromised) : null;
                     }
                 }
-                if (this.domain.riSetup.forceRiMaintCmnts == "T" && !params.riRecord.riComment) {
+                if (this.domain.riSetup.forceRiMaintCmnts == "T" && !params.riRecord.riComment || (params.riRecord.riComment == this.domain.riCommentOld)) {
                     this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
-                            $("#riComment").focus();
+                            this.focusIdentificationField('riComment');
                         }, 100);
                     });
                     return;

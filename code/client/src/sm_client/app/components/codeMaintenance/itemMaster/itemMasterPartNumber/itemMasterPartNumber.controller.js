@@ -1,4 +1,4 @@
-// LINT_TAG 916083B793934552457C6EA20B544A7898C4E46230910889A407FABA1CB57106
+// LINT_TAG 577F77AE58A605B604D1422FBA160E93BC067FB80897CC0B08BC6B16A5D1B46B
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -2982,6 +2982,8 @@ class ItemMasterPartNumber extends ItemMasterController {
         elementToView.bindValue = elementToView.elementId;
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
