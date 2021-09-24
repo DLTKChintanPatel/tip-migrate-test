@@ -1,4 +1,4 @@
-// LINT_TAG 3A25A6FC846553173D740C4B022DD81C21F6352138E9CDE5C0218F63C58A2A3D
+// LINT_TAG 8FED22EA636B622C7F845A4DD4125EF2CEE090F67859A64004B03137BD199054
 'use strict';
 
 class Enums {
@@ -861,6 +861,18 @@ class Enums {
         // asset category action
         this.ASSET_CATEGORY_LIST_GENERIC_NAME = "assetCategoryListGenericName";
         this.ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer";
+
+        // asset inventory action
+        this.ASSET_INVENTORY_LIST_GENERIC_NAME = "assetInventoryListGenericName";
+        this.ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer";
+
+        // asset repair action
+        this.ASSET_REPAIR_LIST_GENERIC_NAME = "assetRepairListGenericName";
+        this.ASSET_REPAIR_LIST_GRID_CONTAINER = "assetRepairGridContainer";
+
+        // asset repair action
+        this.SAMPLE_ADJUST_GENERIC_NAME = "sampleAdjustListGenericName";
+        this.SAMPLE_ADJUST_LIST_GRID_CONTAINER = "sampleAdjustGridContainer";
 
         // asset classification action
         this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
@@ -1879,6 +1891,14 @@ class Enums {
         // Event Part Number Relation List grid
         this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
         this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
+
+        // Event Segment Relation List grid
+        this.EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer";
+        this.EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName";
+
+        // Event Segment Relation Related Part Number List grid
+        this.EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER = "eventSegmentRelPartsListGridContainer";
+        this.EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName";
 
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
 

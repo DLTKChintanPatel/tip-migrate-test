@@ -1,4 +1,4 @@
-// LINT_TAG A35EFC0E242087ECD734E6DC9F1B5CCB74F30A6161A3AE0A62FB3F0FD742993E
+// LINT_TAG BDA93BD2D56E3DA086601CD9CBC4516EAAFA8A7E8DD8D163EFF828F445920AA
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -480,9 +480,12 @@ class SfeListController extends ShopFloorExecutionController {
                     "location": "before",
                     "widget":   "dxButton",
                     "options":  {
-                        "hint":    self.vari[0].QUERY,
-                        "icon":    "search",
-                        "onClick": function () {
+                        "hint":        self.vari[0].QUERY_BUILDER,
+                        "stylingMode": "contained",
+                        "text":        self.vari[0].QUERY_BUILDER,
+                        "type":        "default",
+                        "width":       120,
+                        "onClick":     function () {
                             self.openQueryPopup();
                         },
                     },

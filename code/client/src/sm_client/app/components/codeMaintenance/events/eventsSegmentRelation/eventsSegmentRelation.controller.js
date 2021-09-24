@@ -1,31 +1,26 @@
-// LINT_TAG C053567BD2BCA7CECBDFCE913B824552EF845B3A720D7B0457F75D4C0C12663A
+// LINT_TAG 3FAE0B0D3FDD6F5B7FD3D631406633917523AAA6DEE3A6B40EAE6CFFFB69E753
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
 import GridController from '../../../grid/grid.controller';
-import { openDataSegmentFindForm } from '../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
-class EventsRelatedSegments extends EventsController {
-    constructor ( eventsSegmentRelationService, dataService, $state, eventsdomain, eventsService, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
-        super( 'eventsSegmentRelation', dataService, eventsdomain, eventsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
+class EventsEventSegmentRel extends EventsController {
+    constructor ( eventsSegmentRelationService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile ) {
+        super(eventsSegmentRelationService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile );
         this.scope = $scope;
-        this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.eventsdomain = eventsdomain;
         this.eventsSegmentRelationService = eventsSegmentRelationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
         this.$state = $state;
         this.timeout = $timeout;
-        this.findFormLoaded = {};
+        this.$compile = $compile;
 
         this.isScreenReadOnly = true;
         this.gridCanEdit = !this.isScreenReadOnly;
-        this.active = true;
-        this.deleteReactivateEnabled = false;
 
         if (!this.userData.licenseInfo.fleetManagement) {
             this.$state.go('error', { "data": this.getVariMessage('NOT_AUTHORIZED') });
@@ -48,48 +43,41 @@ class EventsRelatedSegments extends EventsController {
             }
         } );
 
-        $scope.$on('SAVE_RELATED_SEGMENTS', (event, arg) => {
-            this.saveRelatedSegments();
+        $scope.$on('RECORD_CHANGED', (event, arg) => {
+            this.isDataModified = false;
+            this.loadDataOnScreen();
         });
 
-        $scope.$on( 'LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
-        } );
+        $scope.$on('SAVE_DATA', (event, arg) => {
+            this.saveEventSegmentRel();
+        });
 
-        $scope.$on( 'UPDATE_DOMAIN_OBJ', function ( event, arg ) {
-            self.updateDomainEventsObjectOnTabChange();
-        } );
+        $scope.$on('CANCEL_DATA', (event, arg) => {
+            this.isDataModified = false;
+            this.loadDataOnScreen();
+        });
 
-        $scope.$on( 'CREATE_NEW_CRIT', function ( event, arg ) {
-            self.createNewCrit();
-        } );
+        this.eventSegmentRelListGridContainer = this.enums.EVENT_SEGMENT_REL_LIST_GRID_CONTAINER;
+        this.eventSegmentRelListGenericName = this.enums.EVENT_SEGMENT_REL_LIST_GENERIC_NAME;
+        this.eventSegmentRelList = [];
 
-        $scope.$on( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
-            self.isDataModified = false;
-            self.loadDataOnScreen();
-        } );
-
-        $scope.$on( 'LOAD_EVENTS_HOLD_DATA', function ( event, arg ) {
-            self.isDataModified = false;
-            self.loadDataOnScreen();
-        } );
-
-        this.relatedSegmentListGridContainer = this.enums.RELATED_SEGMENTS_LIST_GRID_CONTAINER;
-        this.relatedSegmentListGenericName = this.enums.RELATED_SEGMENTS_LIST_GENERIC_NAME;
-        this.allRelatedSegmentList = [];
-        this.relatedSegmentList = [];
+        this.eventSegmentRelPartsListGridContainer = this.enums.EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER;
+        this.eventSegmentRelPartsListGenericName = this.enums.EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME;
+        this.eventSegmentRelPartsList = [];
 
         if ( this.vari ) {
-            this.relatedSegmentListGridConfig = this.listGetGridConfig( this );
+            this.eventSegmentRelListGridConfig = this.listGetGridConfig( this );
+            this.eventSegmentRelPartsListGridConfig = this.relPartsListGetGridConfig( this );
         } else {
-            $scope.$on( 'LANGUAGE_READY', function () {
-                self.vari = self.dataService.returnLanguage();
-                self.relatedSegmentListGridConfig = self.listGetGridConfig( self );
+            $scope.$on( 'LANGUAGE_READY', () => {
+                this.vari = this.dataService.returnLanguage();
+                this.eventSegmentRelListGridConfig = this.listGetGridConfig( this );
+                this.eventSegmentRelPartsListGridConfig = this.relPartsListGetGridConfig( this );
             } );
         }
 
-        // this.eventsdomain.createNewDisable = false
-        // this.eventsdomain.deleteDisable = false
+        // this.domain.createNewDisable = false
+        // this.domain.deleteDisable = false
 
         // this.isDataModified = false
         this.loadDataOnScreen();
@@ -98,11 +86,13 @@ class EventsRelatedSegments extends EventsController {
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.eventsRecord = this.eventsdomain.modifiedEventsRecord ? angular.copy( this.eventsdomain.modifiedEventsRecord ) : angular.copy( this.eventsdomain.selectedListRow );
-        if (this.eventsRecord) {
-            this.isViewOnly = this.domain.accessType != 'E' || this.eventsRecord.businessUnit != this.userData.businessUnit;
+        this.eventRecord = this.domain.currentSelectedRecord;
+        if (this.eventRecord) {
+            this.isViewOnly = this.domain.accessType != 'E' || this.eventRecord.businessUnit != this.userData.businessUnit;
             this.gridCanEdit = !this.isViewOnly;
-            this.loadRelatedSegmentsData();
+            this.loadEventSegmentRelData();
+        } else {
+            this.gridCanEdit = false;
         }
         this.manageScreenAccess();
         setTimeout( function () {
@@ -110,110 +100,25 @@ class EventsRelatedSegments extends EventsController {
         }, 300 );
     }
 
-    activeUpdated () {
-        this.applyRStatusFilter();
-        this.manageScreenAccess();
-    }
-
-    addClick () {
-        this.findFormLoaded.dataSegment = true;
-        this.timeout(() => {
-            let params = {
-                "appliesTo": 'fleetManagement'
-            };
-            openDataSegmentFindForm(this, false, params);
-        }, 0);
-    }
-
-    dataSegmentFindFormGridClickOK (rows) {
-        if (rows && rows.length > 0) {
-            rows.forEach(row => {
-                let found = this.allRelatedSegmentList.find(row1 => row1.elementId == row.elementId && row1.origBusinessUnit == row.businessUnit);
-                if (!found) {
-                    this.allRelatedSegmentList.push({
-                        "partNumber":           this.eventsRecord.partNumber,
-                        "businessUnit":         this.userData.businessUnit,
-                        "rstatus":              'A',
-                        "elementId":            row.elementId,
-                        "origBusinessUnit":     row.businessUnit,
-                        "label":                row.label,
-                        "elementType":          row.elementType,
-                        "segmentStyleFormData": row.segmentStyleFormData,
-                        "segmentStyleHours":    row.segmentStyleHours,
-                        "segmentStyleUse":      row.segmentStyleUse,
-                        "intervalHours":        0,
-                        "intervalHoursWarn":    0,
-                        "lifeLimitHours":       0,
-                        "lifeHoursWarn":        0,
-                        "intervalUse":          0,
-                        "intervalUseWarn":      0,
-                        "lifeLimitUse":         0,
-                        "lifeUseWarn":          0,
-                        "lifeUse":              0,
-                        "whoModified":          null,
-                        "dateModified":         null
-                    });
-                }
-            });
-            this.applyRStatusFilter();
-            this.dataChanged();
-        }
-    }
-
-    deleteClick () {
-        this.messageDialogBoxService.show(this.getVariMessage('CONFIRM_DELETE_RELATION_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRecord(false);
-            }
-        });
-    }
-
-    reactivateClick () {
-        this.messageDialogBoxService.show(this.getVariMessage('CONFIRM_REACTIVATE_RELATION_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRecord(true);
-            }
-        });
-    }
-
-    deleteRecord (reactivate) {
-        let dataGrid = getGridInstance(this.relatedSegmentListGridContainer);
-        dataGrid.getSelectedRowsData().forEach(row => {
-            row.rstatus = reactivate ? 'A' : 'I';
-        });
-        this.dataChanged();
-        this.applyRStatusFilter();
-    }
-
-    loadRelatedSegmentsData() {
+    loadEventSegmentRelData() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "partNumber":   this.eventsRecord.partNumber,
-            "rstatus":      null
+            "eventType":    this.eventRecord.eventType,
+            "rstatus":      'A'
         };
-        this.dataService.getRelatedSegmentList(params).then(result => result.data).then(data =>{
+        this.dataService.getEventSegmentRelList(params).then(result => result.data).then(data =>{
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                data.relatedSegmentList = data.relatedSegmentList ? data.relatedSegmentList : [];
-                this.allRelatedSegmentList.splice(0, this.allRelatedSegmentList.length, ...data.relatedSegmentList);
-                this.applyRStatusFilter();
-            }
-        });
-    }
-
-    applyRStatusFilter () {
-        this.relatedSegmentList.splice(0, this.relatedSegmentList.length);
-        this.allRelatedSegmentList.forEach(row => {
-            if ((this.active && row.rstatus == 'A') || (!this.active && row.rstatus == 'I')) {
-                this.relatedSegmentList.push(row);
+                data.eventSegmentRelList = data.eventSegmentRelList ? data.eventSegmentRelList : [];
+                this.eventSegmentRelList.splice(0, this.eventSegmentRelList.length, ...data.eventSegmentRelList);
             }
         });
     }
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getRelatedSegmentsListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getEventSegmentRelListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -228,41 +133,54 @@ class EventsRelatedSegments extends EventsController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            this.firstLoad = false;
-            var dataGrid = getGridInstance( self.relatedSegmentListGridContainer );
-            var keys = dataGrid.getSelectedRowKeys();
+            let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
             }
         };
         gridConfig.onEditingStart = (e) => {
             e.component.selectRows(e.data, false);
-            if (!this.active) {
-                e.cancel = true;
-            }
-            let hoursFields = [ 'intervalHours', 'intervalHoursWarn', 'lifeLimitHours', 'lifeHoursWarn' ];
-            if (hoursFields.includes(e.column.dataField) && e.data.segmentStyleHours != 'T' && e.data.segmentStyleHours != true) {
-                e.cancel = true;
-            }
-            let useFields = [ 'intervalUse', 'intervalUseWarn', 'lifeLimitUse', 'lifeUseWarn', 'lifeUse' ];
-            if (useFields.includes(e.column.dataField) && e.data.segmentStyleUse != 'T' && e.data.segmentStyleUse != true) {
-                e.cancel = true;
-            }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            if (e.parentType == 'dataRow') {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    e.row.data[e.dataField] = args.value;
+            if (e.parentType == 'dataRow' && e.dataField == "appliesToEvent") {
+                e.editorOptions.onValueChanged = (args) => {
+                    e.row.data.appliesToEvent = args.value == true ? 'T' : 'F';
                     self.dataChanged();
                 };
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            self.deleteReactivateEnabled = e.selectedRowsData && e.selectedRowsData.length > 0;
-        };
-        gridConfig.stateStoring = initGridStateStoring( self, self.relatedSegmentListGridContainer, self.relatedSegmentListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.eventSegmentRelListGridContainer, self.eventSegmentRelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.relatedSegmentListGridContainer, self.relatedSegmentListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.eventSegmentRelListGridContainer, self.eventSegmentRelListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+        };
+        return gridConfig;
+    }
+
+    relPartsListGetGridConfig ( self ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getEventSegmentRelPartsListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": false
+        };
+        gridConfig.bindingOptions = {
+            'dataSource': 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.eventSegmentRelPartsListGridContainer, self.eventSegmentRelPartsListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.eventSegmentRelPartsListGridContainer, self.eventSegmentRelPartsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
         };
         return gridConfig;
     }
@@ -300,14 +218,14 @@ class EventsRelatedSegments extends EventsController {
         return item ? item.name : null;
     }
 
-    getRelatedSegmentsListGridColumns(lang) {
+    getEventSegmentRelListGridColumns(lang) {
         let columns = [
             {
                 "alignment":    'center',
                 "dataField":    'label',
                 "dataType":     'string',
                 "allowEditing": false,
-                "caption":      lang.SEGMENT_NAME
+                "caption":      lang.DESCRIPTION
             },
             {
                 "alignment":     'center',
@@ -347,111 +265,22 @@ class EventsRelatedSegments extends EventsController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'intervalHours',
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_HOURS,
+                "dataField":    'snEventSegmentRelPk',
+                "dataType":     'string',
+                "allowEditing": false,
+                "caption":      lang.RELATED_PN,
                 "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalHours}`);
+                    container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.openEventSegmentRelPartsModal(${options.rowIndex})"></i>`)(this.scope));
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'intervalHoursWarn',
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_HOURS_WARN,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalHoursWarn}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lifeLimitHours',
-                "dataType":     'number',
-                "caption":      lang.LIFE_LIMIT_HOURS,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeLimitHours}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lifeHoursWarn',
-                "dataType":     'number',
-                "caption":      lang.LIFE_HOURS_WARN,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeHoursWarn}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'intervalUse',
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_USE,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalUse}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'intervalUseWarn',
-                "dataType":     'number',
-                "caption":      lang.INTERVAL_USE_WARN,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.intervalUseWarn}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lifeLimitUse',
-                "dataType":     'number',
-                "caption":      lang.LIFE_LIMIT_USE,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeLimitUse}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lifeUseWarn',
-                "dataType":     'number',
-                "caption":      lang.LIFE_USE_WARN,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeUseWarn}`);
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lifeUse',
-                "dataType":     'number',
-                "caption":      lang.LIFE_USE,
-                "cellTemplate": (container, options) => {
-                    if (!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true)) {
-                        container.addClass('readonly');
-                    }
-                    container.append(`${options.data.lifeUse}`);
-                }
+                "alignment":          'center',
+                "dataField":          'appliesToEvent',
+                "dataType":           'boolean',
+                "calculateCellValue": (data) => {
+                    return (data.appliesToEvent == 'T' || data.appliesToEvent == true) ? true : false;
+                },
+                "caption": lang.APPLIES_TO_EVENT
             },
             {
                 "alignment":    'center',
@@ -478,61 +307,84 @@ class EventsRelatedSegments extends EventsController {
         return columns;
     }
 
-    updateDomainEventsObjectOnTabChange () {
-        if ( this.eventsRecord ) {
-            if ( this.isDataModified && !this.isScreenReadOnly ) {
-                this.eventsdomain.modifiedEventsRecord = this.eventsRecord;
-            } else {
-                this.eventsdomain.modifiedEventsRecord = this.eventsdomain.modifiedEventsRecord ? this.eventsdomain.modifiedEventsRecord : null;
-            }
-        }
+    getEventSegmentRelPartsListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "dataType":  'string',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "dataType":  'string',
+                "caption":   lang.DESCRIPTION
+            },
+        ];
+        return columns;
     }
 
     manageScreenAccess () {
         this.isScreenReadOnly = false;
-        this.eventsdomain.saveDataDisable = this.eventsdomain.modifiedEventsRecord ? false : true;
-        if ( this.eventsdomain.accessType != "E" || (this.eventsRecord && (this.eventsRecord.businessUnit != this.userData.businessUnit || this.eventsRecord.RStatus != "A"))) {
+        this.domain.saveDataDisable = !this.isDataModified;
+        if ( this.domain.accessType != "E" || (this.eventRecord && (this.eventRecord.businessUnit != this.userData.businessUnit || this.eventRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
-            this.eventsdomain.deleteDisable = true;
-            if (this.eventsdomain.accessType != "E") {
-                this.eventsdomain.createNewDisable = true;
-                this.eventsdomain.deleteDisable = true;
+            this.domain.deleteDisable = true;
+            if (this.domain.accessType != "E") {
+                this.domain.createNewDisable = true;
+                this.domain.deleteDisable = true;
             }
-        } else if (this.eventsdomain.modifiedEventsRecord) {
-            this.eventsdomain.createNewDisable = true;
-            this.eventsdomain.deleteDisable = true;
         }
-        this.gridCanEdit = !this.isScreenReadOnly && this.active;
+        this.gridCanEdit = !this.isScreenReadOnly;
     }
 
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
             this.isDataModified = true;
-            this.eventsdomain.saveDataDisable = false;
-            this.eventsdomain.createNewDisable = true;
-            this.eventsdomain.deleteDisable = true;
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
         }
     }
 
-    saveRelatedSegments () {
+    saveEventSegmentRel () {
         let params = {
-            "partNumber":         this.eventsRecord.partNumber,
-            "businessUnit":       this.eventsRecord.businessUnit,
-            "relatedSegmentList": this.allRelatedSegmentList
+            "eventType":           this.eventRecord.eventType,
+            "businessUnit":        this.eventRecord.businessUnit,
+            "eventSegmentRelList": this.eventSegmentRelList
         };
-        this.dataService.saveUpdateRelatedSegment(params).then(result => result.data).then(data => {
+        this.dataService.saveUpdateEventSegmentRel(params).then(result => result.data).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                data.relatedSegmentList = data.relatedSegmentList ? data.relatedSegmentList : [];
-                this.allRelatedSegmentList.splice(0, this.allRelatedSegmentList.length, ...data.relatedSegmentList);
-                this.applyRStatusFilter();
+                data.eventSegmentRelList = data.eventSegmentRelList ? data.eventSegmentRelList : [];
+                this.eventSegmentRelList.splice(0, this.eventSegmentRelList.length, ...data.eventSegmentRelList);
                 this.isDataModified = false;
-                this.eventsdomain.saveDataDisable = true;
-                this.eventsdomain.createNewDisable = false;
-                this.eventsdomain.deleteDisable = false;
+                this.domain.recordEdited = false;
+                this.domain.saveDataDisable = true;
             }
         });
+    }
+
+    openEventSegmentRelPartsModal (rowIndex) {
+        let dataGrid = getGridInstance(this.eventSegmentRelListGridContainer);
+        if (dataGrid) {
+            let row = dataGrid.getVisibleRows()[rowIndex];
+            if (row) {
+                let params = {
+                    "elementId":    row.data.elementId,
+                    "businessUnit": row.data.origBusinessUnit
+                };
+                this.dataService.getEventSegmentRelParts(params).then(result => result.data).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.eventSegmentRelPartsList.splice(0, this.eventSegmentRelPartsList.length, ...data.itemMasterList);
+                        angular.element('#relParts').modal('show');
+                    }
+                });
+            }
+        }
     }
 
     cleanup ( eventType, event ) {
@@ -542,11 +394,9 @@ class EventsRelatedSegments extends EventsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.isDataModified || this.eventsdomain.modifiedEventsRecord ) {
+                if ( this.isDataModified ) {
                     event.preventDefault();
                     this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.updateDomainEventsObjectOnTabChange();
                 }
                 doLogout = false;
 
@@ -564,17 +414,6 @@ class EventsRelatedSegments extends EventsController {
         }
         return doLogout;
     }
-
-    warnClickOK () {
-        switch ( this.okExecute ) {
-            case "methodReset":
-                this.resetMethod();
-                break;
-            default:
-                break;
-        }
-        this.okExecute = null;
-    }
 }
 
-export default EventsRelatedSegments;
+export default EventsEventSegmentRel;

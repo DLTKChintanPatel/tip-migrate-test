@@ -21,6 +21,16 @@
                         </label>                                    
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'"
+                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION, 'Only_Send_Receiving', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:6')" />
+                            {{vm.vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION}}
+                        </label>
+                    </div>
+                </div>
                 <!-- <div class="row">    
                     <div class="col-sm-12">
                         <label>

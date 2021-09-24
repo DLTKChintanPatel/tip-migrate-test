@@ -1,4 +1,4 @@
-// LINT_TAG CB640A8157B01A2C401CED27D11366F291720C7F8F29EEDC4D0AA1A31F79B919
+// LINT_TAG 648AB4E1C2C012C67CE5E2C923BEDD47B531BDAF7FD0685A3556FF739A34DD8A
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
 class EventsFormViewController extends EventsController {
-    constructor(eventsFormViewService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(eventsFormViewService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(eventsFormViewService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
+        super(eventsFormViewService, dataService, $state, eventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
@@ -51,28 +51,7 @@ class EventsFormViewController extends EventsController {
             this.manageAccess(this.record);
         });
         $scope.$on('CREATE_DATA', (event, arg) => {
-            this.record = {
-                "eventType":                 null,
-                "description":               null,
-                "RStatus":                   'A',
-                "businessUnit":              this.userData.businessUnit,
-                "cascadeEvent":              'F',
-                "incrIntervalItems":         'F',
-                "incrIntItemHours":          'F',
-                "incrIntItemUse":            'F',
-                "resetIntervalItems":        'F',
-                "resetIntItemHours":         'F',
-                "resetIntItemUse":           'F',
-                "incrUseSegAdvInterval":     'F',
-                "incrUseSegResetInterval":   'F',
-                "incrHoursSegAdvInterval":   'F',
-                "incrHoursSegResetInterval": 'F',
-                "uiConfigWidth":             null,
-                "uiConfigHeight":            null,
-                "whoModified":               null,
-                "dateModified":              null,
-                "revision":                  0
-            };
+            this.createRecord();
             this.manageAccess(this.record);
         });
         $scope.$on('DELETE_DATA', (event, arg) => {
@@ -124,7 +103,7 @@ class EventsFormViewController extends EventsController {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.auditGridData.splice(0, this.auditGridData.length, data.eventList);
+                this.auditGridData.splice(0, this.auditGridData.length, ...data.eventAuditList);
                 this.firstLoad = true;
                 angular.element('#auditTrail').modal('show');
             }

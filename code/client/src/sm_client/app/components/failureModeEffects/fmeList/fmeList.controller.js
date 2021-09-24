@@ -1,4 +1,4 @@
-// LINT_TAG 119EDA87F696F65EDFE857042077F53DDF2980353FC0219A5318B8631E686BFF
+// LINT_TAG CAB8CFF0694D5195478C931EC99DD47DDEA71AB51AEE383F7A5C1BBBADC96118
 'use strict';
 import $log from 'hlog';
 import FailureModeEffectsController from '../failureModeEffects.controller';
@@ -233,7 +233,7 @@ class FmeListController extends FailureModeEffectsController {
         this.dataService.queryFmeList( params )
             .then( data => {
                 $log.info( 'loadFmeList Received: ', data );
-                if ( data.data.message ) {
+                if (data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
                     this.showWarningMessage(data.data.message);
                 } else {
                     $log.info( "loadFmeList.messageType: " + data.data.messageType );
