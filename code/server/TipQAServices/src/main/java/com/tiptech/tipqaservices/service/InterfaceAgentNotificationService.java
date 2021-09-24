@@ -1,4 +1,4 @@
-// LINT_TAG 91214E7F63F4AF2BDBACB32E3AF3648735420FCC969B62DE17A57D15FE012E91
+// LINT_TAG 580B0E94892C67900F85B048FE31A5179AB7F8734B5A307AFB40B3BAD66A6D6D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -51,7 +51,7 @@ public class InterfaceAgentNotificationService {
     private NotificationTemplateService notificationTemplateService;
 
     public void handleAgentNotifications(StgBase stgBase, String identifier, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
-        if (stgBase.getAgentStat() == EnumTypes.AGENT_STAT.FAILURE) {
+        if (stgBase.getAgentStat() == EnumTypes.AGENT_STAT.FAILURE || "E".equals(stgBase.getrStatus())) {
             InterfaceAgentNotificationDTO agentNotificationDTO = new InterfaceAgentNotificationDTO();
             BeanUtils.copyProperties(stgBase, agentNotificationDTO);
             agentNotificationDTO.setRecordIdentifier(identifier);
@@ -68,7 +68,9 @@ public class InterfaceAgentNotificationService {
     }
 
     public void sendAgentNotifications(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> notifications) throws Exception {
-
+        if (notifications == null || notifications.isEmpty()) {
+            return;
+        }
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         JsonNode agentOptionsNode = JsonHelper.stringToJSON(agentInfo.getAgentOptionsString());
         String adminLoginId = agentOptionsNode.get("TInterfaceAgentOptions.Data").get("AdminLoginId").asText();
@@ -76,14 +78,20 @@ public class InterfaceAgentNotificationService {
         Date currentDate = dateUtils.getCurrentUTCDate();
         TEmailOptions emailOptions = getEmailOptions(businessUnit);
 
-        if (!StringHelper.isNullorEmpty(adminLoginId) && !notifications.isEmpty()) {
+        if (!StringHelper.isNullorEmpty(adminLoginId)) {
             AcIds acIds = businessUnitDAO.getAcIds(adminLoginId);
             GNotificationTemplate template =  notificationTemplateDAO.getNotificationTemplate(interfaceProfile.getNotifiTemplt(), "INTERFACE", List.of(businessUnit));
             template.setSubject(populateValues(template.getSubject(), interfaceProfile, agentInfo, true));
             template.setContentText(populateValues(template.getContentText(), interfaceProfile, agentInfo, false));
-            template.setContentText(concatErrorLogs(template.getContentText(), notifications, agentInfo));
-            GEmailMsgWeb gEmailMsg = notificationTemplateService.createEmailMsgWeb(template, acIds, List.of(acIds.getEmail()), currentDate, false);
 
+            String errorMsgKey = generateKeyForFields(false, "ERROR_MSG");
+            if (template.getContentText().contains(errorMsgKey)) {
+                template.setContentText(template.getContentText().replace(errorMsgKey, concatErrorLogs("", notifications, agentInfo)));
+            } else {
+                template.setContentText(concatErrorLogs(template.getContentText(), notifications, agentInfo));
+            }
+
+            GEmailMsgWeb gEmailMsg = notificationTemplateService.createEmailMsgWeb(template, acIds, List.of(acIds.getEmail()), currentDate, false);
             String header = "Interface Error Notification Mail";
             String successMessage = "Successfully sent " + header;
             notificationTemplateService.sendEmailAndInsertLogEmail(gEmailMsg, currentDate, header, successMessage, emailOptions);
@@ -103,6 +111,7 @@ public class InterfaceAgentNotificationService {
         text = text.replace(generateKeyForFields(isSubject, "INTERFACE_PROFILE"), interfaceProfile.getProfileName());
         text = text.replace(generateKeyForFields(isSubject, "AGENT_NAME"), agentInfo.getAgentType());
         text = text.replace(generateKeyForFields(isSubject, "AGENT_STATUS"), agentInfo.getAgentStatus());
+        text = text.replace(generateKeyForFields(isSubject, "TRANS_TYPE"), "E");
         return text;
     }
 

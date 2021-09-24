@@ -1,7 +1,9 @@
-// LINT_TAG B5B79D72E75759891427FA9B8869E022A9B50CB3B2D2DD1E4CA1AA2813399488
+// LINT_TAG CFD78A22E77D0DB0DE43A332A6C7DDB93E1139579779DC0133754678EB17BF90
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
+import com.tiptech.tipqadatamodel.dao.ConditionalFormatEmailHistoryDAO;
+import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormatEmailRecipient;
@@ -47,11 +49,17 @@ public class ConditionalFormatService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private ZGlobalIdDAO globalIdDAO;
+
+    @Autowired
+    private ConditionalFormatEmailHistoryDAO emailHistoryDAO;
 
     private Map<String, List<ConditionalFormatEmailRecipientDTO>>
-            getRecipientMap(String userId, String moduleId) {
+            getRecipientMap(String userId, String moduleId, String businessUnit) {
         List<ConditionalFormatEmailRecipientDTO> emailRList
-                = conditionalFormatDAO.getEmailRecipientListDTO(userId, moduleId);
+                = conditionalFormatDAO.getEmailRecipientListDTO(userId, moduleId, businessUnit);
 
         Map<String, List<ConditionalFormatEmailRecipientDTO>> recipientMap
                 = new HashMap<>();
@@ -71,6 +79,11 @@ public class ConditionalFormatService {
             currentList.add(item);
         });
         return recipientMap;
+    }
+
+    private Map<String, List<ConditionalFormatEmailRecipientDTO>> getRecipientMap(String userId, String moduleId) {
+        String businessUnit = userInfo.getBusinessUnit();
+        return getRecipientMap(userId, moduleId, businessUnit);
     }
 
     public ConditionalFormatListResultDTO getList(ConditionalFormatListRequestDTO request) throws Throwable {
@@ -146,6 +159,7 @@ public class ConditionalFormatService {
         String userId = userInfo.getLoginId();
         ConditionalFormat format = new ConditionalFormat();
         format.setOwnerId(userId);
+        format.setConditionalFormatId(request.getConditionalFormatId());
         format.setFormatName(request.getFormatName());
         format.setModuleType(request.getModuleType());
         if (StringUtils.isNotEmpty(request.getEnabled())) {
@@ -163,7 +177,22 @@ public class ConditionalFormatService {
             format.setRecipients(userId);
         }
         format.setConditions(request.getConditions());
-        conditionalFormatDAO.save(request.getIsNew(), format);
+
+        ConditionalFormat conditionalFormat = conditionalFormatDAO.getSingle(userId, request.getFormatName(), request.getModuleType());
+        long conditionalFormatId = 0;
+        boolean isConditionChanged = false;
+        if (conditionalFormat != null) {
+            conditionalFormatId = conditionalFormat.getConditionalFormatId();
+            isConditionChanged = !conditionalFormat.getConditions().equals(request.getConditions());
+        }
+        
+        if (request.getIsNew() && conditionalFormatId == 0) {
+            format.setConditionalFormatId(globalIdDAO.getNextId("CONDITIONAL_FORMAT_KEY"));
+        }
+        boolean isSuccess = conditionalFormatDAO.save(request.getIsNew(), format);
+        if (isSuccess && isConditionChanged) {
+            emailHistoryDAO.deleteAllHistoryByFormatId(conditionalFormatId, null);
+        }
 
         //Delete Previous list
         List<ConditionalFormatEmailRecipient> oldList
@@ -196,9 +225,13 @@ public class ConditionalFormatService {
         ConditionalFormatListResultDTO response = new ConditionalFormatListResultDTO();
 
         String userId = userInfo.getLoginId();
-
+        ConditionalFormat conditionalFormat = conditionalFormatDAO.getSingle(userId, request.getFormatName(), request.getModuleType());
+        long conditionalFormatId = conditionalFormat != null ? conditionalFormat.getConditionalFormatId() : 0;
         boolean res = conditionalFormatDAO.delete(userId, request.getFormatName(), request.getModuleType());
-        if (!res) {
+        if (res) {
+            emailHistoryDAO.deleteAllHistoryByFormatId(conditionalFormatId, null);
+        }
+        else  {
             response.setMessage("CONDFORMAT_DELETE_FAIL");
             return response;
         }

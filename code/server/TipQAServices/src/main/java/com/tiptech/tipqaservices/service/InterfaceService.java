@@ -1,4 +1,4 @@
-// LINT_TAG 449755F5BD6F95F8A1B794CEE484006A25A605F3C5CC7451ED717B61EDC475A
+// LINT_TAG 324400107B8B2F1B9D50681DA292A847AFB38E47B2D678E8B9CEDF7B0904C7FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3146,29 +3146,6 @@ public class InterfaceService {
         return interfaceProfilesforBu.stream().filter(x -> mrpType.equals(x.getMrpType())).collect(Collectors.toList()).size() > 0;
     }
 
-
-    private List<String> getDfltColumnsToBeIgnored() {
-        List<String> ignoredColumns = new ArrayList<>();
-        ignoredColumns.add("BUSINESS_UNIT");
-        ignoredColumns.add("R_STATUS");
-        ignoredColumns.add("TRANS_TYPE");
-        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
-        ignoredColumns.add("HOST_MRP_TYPE");
-        ignoredColumns.add("HOST_ORGANIZATION");
-        ignoredColumns.add("FROM_HOST");
-        ignoredColumns.add("WHO_MODIFIED");
-        ignoredColumns.add("MODIFIED_BY");
-        ignoredColumns.add("DATE_MODIFIED");
-        ignoredColumns.add("MODIFIED_DATE");
-        ignoredColumns.add("DATE_REVISED");
-        ignoredColumns.add("REVISED_BY");
-        ignoredColumns.add("ERROR_MSG");
-        ignoredColumns.add("ERROR_CODE");
-        ignoredColumns.add("SECURITY_GROUPS");
-
-        return ignoredColumns;
-}
-
     private List<String> getDataBaseColumnList(Class className) {
         List<String> columns = utilDAO.getColumnsForEntity(className);
         List<String> ignoredColumns = getDfltColumnsToBeIgnored();
@@ -3190,6 +3167,53 @@ public class InterfaceService {
         return columns;
     }
 
+
+    private List<String> getDfltColumnsToBeIgnored() {
+        List<String> ignoredColumns = new ArrayList<>();
+        ignoredColumns.add("BUSINESS_UNIT");
+        ignoredColumns.add("R_STATUS");
+        ignoredColumns.add("TRANS_TYPE");
+        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+        ignoredColumns.add("HOST_MRP_TYPE");
+        ignoredColumns.add("HOST_ORGANIZATION");
+        ignoredColumns.add("FROM_HOST");
+        ignoredColumns.add("WHO_MODIFIED");
+        ignoredColumns.add("MODIFIED_BY");
+        ignoredColumns.add("DATE_MODIFIED");
+        ignoredColumns.add("MODIFIED_DATE");
+        ignoredColumns.add("DATE_REVISED");
+        ignoredColumns.add("REVISED_BY");
+        ignoredColumns.add("ERROR_MSG");
+        ignoredColumns.add("ERROR_CODE");
+        ignoredColumns.add("SECURITY_GROUPS");
+        //PersonnelBum Columns that should be ignored.
+        ignoredColumns.add("TM_ALLOW_BU_ACCESS");
+        ignoredColumns.add("AC_ALLOW_BU_ACCESS");
+        ignoredColumns.add("INSTRUCTOR");
+        ignoredColumns.add("SHOW_PART_COST");
+        ignoredColumns.add("PROJECT_ACCESS");
+        ignoredColumns.add("PRINT_PART_COST");
+        ignoredColumns.add("AC_TRACE");
+        ignoredColumns.add("AM_TRACE");
+        ignoredColumns.add("CA_TRACE");
+        ignoredColumns.add("CH_TRACE");
+        ignoredColumns.add("DM_TRACE");
+        ignoredColumns.add("GT_TRACE");
+        ignoredColumns.add("IP_TRACE");
+        ignoredColumns.add("NC_TRACE");
+        ignoredColumns.add("PS_TRACE");
+        ignoredColumns.add("RI_TRACE");
+        ignoredColumns.add("SN_TRACE");
+        ignoredColumns.add("SPC_TRACE");
+        ignoredColumns.add("SR_TRACE");
+        ignoredColumns.add("TM_TRACE");
+        ignoredColumns.add("SPR_TRACE");
+        ignoredColumns.add("SFE_TRACE");
+
+        return ignoredColumns;
+    }
+
+
     private ActiveDirectoryAndDatabaseFieldMap getActiveDirDbColMapObject(String columnName, String activeDirFieldName) {
         ActiveDirectoryAndDatabaseFieldMap activeDirectoryAndDatabaseFieldMap = new ActiveDirectoryAndDatabaseFieldMap();
         activeDirectoryAndDatabaseFieldMap.databaseField = columnName;
@@ -3207,13 +3231,19 @@ public class InterfaceService {
                 .orElse(null) != null;
     }
 
+    public void addPersonnelBumFields(List<String> columns) {
+        columns.addAll(getDataBaseColumnList(StgPersonnelBum.class));
+    }
+
     public ActiveDirectoryStgTableMapRespDTO getActiveDirMappingObjectForAgent(ActiveDirectoryStgTableMapReqDTO requestDto) {
         ActiveDirectoryStgTableMapRespDTO response = new ActiveDirectoryStgTableMapRespDTO();
+
         Class className = null;
         if ("Personnel".equals(requestDto.getAgentName())) {
             className = StgPersonnel.class;
         }
         List<String> columns = getDataBaseColumnList(className);
+        addPersonnelBumFields(columns);
         List<ActiveDirectoryAndDatabaseFieldMap> activeDirectoryAndDatabaseFieldMaps = requestDto.getActiveDirectoryAndDatabaseFieldMapList() == null ?
                 new ArrayList<>() : requestDto.getActiveDirectoryAndDatabaseFieldMapList();
         for (String column : columns) {
@@ -3273,6 +3303,8 @@ public class InterfaceService {
         defaultActiveDirFields.add("lastLogonTimestamp");
         defaultActiveDirFields.add("department");
         defaultActiveDirFields.add("countryCode");
+        defaultActiveDirFields.add("employeeID");
+        defaultActiveDirFields.add("employeeNumber");
         // Already found in the User schema. But Hard coded it, so it will not be missed
         defaultActiveDirFields.add("displayName");
 
