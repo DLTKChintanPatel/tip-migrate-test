@@ -1,17 +1,17 @@
-// LINT_TAG 99E4870F1F38CE4E8B122FE04CB07F5A24EDE3B0EBA19D1D7B8815A6F61F1ED2
+// LINT_TAG 5B6F6F72F8FBEC93275AD6795FC629E95DEBFBE4F6701E0E972074AFDCEDD671
 'use strict';
 
 class CmTypeDomain {
     constructor () {
         this.clear();
 
-        this.booleanFields = this.getBooleaFields();
+        this.booleanFields = this.getBooleanFields();
         this.detailedDateFields = [
             "dateModified",
         ];
     }
 
-    getBooleaFields() {
+    getBooleanFields() {
         return [
             "autoAssignAuthorWa",
             "autoAssignAuthorWcl",
@@ -21,8 +21,28 @@ class CmTypeDomain {
             "loginApprWpPriInterCont",
             "loginApprWclPriInterCont",
             "reqlinkedCaClsBefCompCm",
-            "transferTextGenCA",
             "useCmTypeToCaTypeRel",
+            "restrictCls",
+            "alwRvrsFromCls",
+            "rvrsCmntPrmpt",
+            "forceReverseComment",
+            "reasCmntPrmpt",
+            "forceReassignComment",
+            "limitReassignToAuthor",
+            "forceCmSummary",
+            "lockSupplierFld",
+            "lockPnFld",
+            "lockContractFld",
+            "lockProjectFld",
+            "lockPoFld",
+            "lockPlannerFld",
+            "lockProgramFld",
+            "lockCustomerNumber",
+            "lockPoLineFld",
+            "lockSiteCode",
+            "lockBuyerFld",
+            "sendTaskEmailPrior",
+            "transferTextGenCA",
             "reqCategoryCode",
             "reqChangeClassification",
             "reqChangeDesc",
@@ -35,15 +55,10 @@ class CmTypeDomain {
             "alwVdFromWa",
             "alwVdFromWcl",
             "alwVdFromCls",
-            "restrictCls",
-            "alwRvrsFromCls",
-            "rvrsCmntPrmpt",
-            "forceReverseComment",
-            "reasCmntPrmpt",
-            "forceReassignComment",
             "resetEscIfReassign",
-            "limitReassignToAuthor",
-            "forceCmSummary"
+            "reqTaskActionDueDate",
+            "sendTaskEmailAssigned",
+            "sendEmailReassigned"
         ];
     }
 
