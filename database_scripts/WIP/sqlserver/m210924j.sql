@@ -14,7 +14,7 @@ DECLARE @cnt int
 DECLARE @currQFieldId int
 DECLARE @currQbOrderId int
 DECLARE @qOpId int
-select @filename = 'm210924u'
+select @filename = 'm210924j'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -28,9 +28,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-    SET @currQFieldId = 1252;
+    SET @currQFieldId = 1261;
     SET @currQbOrderId = 1;
-    SET @qOpId = 428;
+    SET @qOpId = 450;
 
 
     select @cnt = count(1) from q_field where id = @currQFieldId;
@@ -629,68 +629,6 @@ Begin
     SET @currQbOrderId = @currQbOrderId + 1;
 
 
-    select @cnt = count(1) from q_field where id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_FIELD
-        (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-        VALUES(@currQFieldId, 'RISK_ASSESSMENT_COMPLETED', 'CM_INFO_GROUP', 'tfOnly', 'CM_RECORD.RISK_COMPLETED', 'F');
-    END;
-    
-    select @cnt = count(1) from q_type_fields where q_type = 'CM' and q_field_id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_TYPE_FIELDS
-        (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-        VALUES('CM', @currQFieldId, @currQbOrderId, 'CM_INFO_GROUP', 'tfOnly');
-    END;                 
-
-    SET @currQFieldId = @currQFieldId + 1;
-    SET @currQbOrderId = @currQbOrderId + 1;
-
-
-
-    select @cnt = count(1) from q_field where id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_FIELD
-        (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-        VALUES(@currQFieldId, 'RISK_ASSESSMENT_COMPLETED_BY', 'CM_INFO_GROUP', 'text', 'CM_RECORD.RISK_COMPLETED_BY', 'F');
-    END;
-    
-    select @cnt = count(1) from q_type_fields where q_type = 'CM' and q_field_id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_TYPE_FIELDS
-        (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MODAL_NAME)
-        VALUES('CM', @currQFieldId, @currQbOrderId, 'CM_INFO_GROUP', 'textfind', 'loginIdFindForm');
-    END;                 
-
-    SET @currQFieldId = @currQFieldId + 1;
-    SET @currQbOrderId = @currQbOrderId + 1;
-
-
-    select @cnt = count(1) from q_field where id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_FIELD
-        (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-        VALUES(@currQFieldId, 'RISK_ASSESSMENT_LEVEL', 'CM_INFO_GROUP', 'cmRiskLevel', 'CM_RECORD.RISK_ASSESSMENT_LEVEL', 'F');
-    END;
-    
-    select @cnt = count(1) from q_type_fields where q_type = 'CM' and q_field_id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_TYPE_FIELDS
-        (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME)
-        VALUES('CM', @currQFieldId, @currQbOrderId, 'CM_INFO_GROUP', 'cmRiskLevel');
-    END;                 
-
-    
-    SET @currQFieldId = @currQFieldId + 1;
-    SET @currQbOrderId = @currQbOrderId + 1;
-
-
 
     select @cnt = count(1) from q_field where id = @currQFieldId;
     if @cnt < 1
@@ -937,26 +875,6 @@ Begin
     BEGIN
         INSERT INTO Q_FIELD
         (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-        VALUES(@currQFieldId, 'ACTION', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ACTION', 'F');
-    END;
-
-    select @cnt = count(1) from q_type_fields where q_type = 'CM' and q_field_id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_TYPE_FIELDS
-        (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-        VALUES('CM', @currQFieldId, @currQbOrderId, 'CM_TASK_PLAN_GROUP', 'text', NULL, NULL);
-    END;
-
-    SET @currQFieldId = @currQFieldId + 1;
-    SET @currQbOrderId = @currQbOrderId + 1;
-
-
-    select @cnt = count(1) from q_field where id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_FIELD
-        (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
         VALUES(@currQFieldId, 'ACTION_DUE_DATE', 'CM_TASK_PLAN_GROUP', 'date', 'CM_TASK_PLAN.DATE_ACTION_DUE', 'F');
     END;
 
@@ -977,7 +895,7 @@ Begin
     BEGIN
     INSERT INTO Q_FIELD
     (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-    VALUES(@currQFieldId, 'ASSIGNED_TO', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ASSIGNED_TO', 'F');
+    VALUES(@currQFieldId, 'ASSIGNED_TO', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ASSIGN_TO', 'F');
     END;
 
     select @cnt = count(1) from q_type_fields where q_type = 'CM' and q_field_id = @currQFieldId;
@@ -1212,7 +1130,7 @@ Begin
     BEGIN
         INSERT INTO Q_FIELD
         (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-        VALUES(@currQFieldId, 'DATE_NEXT_ESCALATION_DUE', 'CM_PROCESSING_GROUP', 'date', 'CM_TASK_PLAN.NEXT_ESC_DATE', 'F');
+        VALUES(@currQFieldId, 'DATE_NEXT_ESCALATION_DUE', 'CM_PROCESSING_GROUP', 'date', 'CM_RECORD.NEXT_ESC_DATE', 'F');
     END;
 
     select @cnt = count(1) from q_type_fields where q_type = 'CM' and q_field_id = @currQFieldId;
@@ -1254,7 +1172,7 @@ Begin
     BEGIN
         INSERT INTO Q_FIELD
         (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-        VALUES(@currQFieldId, 'LAST_ITEM_ESCALATION_DATE', 'CM_PROCESSING_GROUP', 'date', 'CM_TASK_PLAN.LAST_ESC_DATE', 'F');
+        VALUES(@currQFieldId, 'LAST_ESC_LOGINID', 'CM_PROCESSING_GROUP', 'text', 'CM_TASK_PLAN.LAST_ESC_LOGINID', 'F');
     END;
 
     select @cnt = count(1) from q_type_fields where q_type = 'CM' and q_field_id = @currQFieldId;
@@ -1262,7 +1180,7 @@ Begin
     BEGIN
         INSERT INTO Q_TYPE_FIELDS
         (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-        VALUES('CM', @currQFieldId, @currQbOrderId, 'CM_PROCESSING_GROUP', 'date', NULL, NULL);
+        VALUES('CM', @currQFieldId, @currQbOrderId, 'CM_PROCESSING_GROUP', 'text', NULL, NULL);
     END;
 
     SET @currQFieldId = @currQFieldId + 1;
@@ -1336,6 +1254,26 @@ Begin
     
 
 
+    select @cnt = count(1) from q_field where id = @currQFieldId;
+    if @cnt < 1
+    BEGIN
+    INSERT INTO Q_FIELD
+    (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+    VALUES(@currQFieldId, 'TASK_ASSIGNED_TO', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ASSIGN_TO', 'F');
+    END;
+
+    select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'CM' and q_field_id = @currQFieldId;
+    if @cnt < 1
+    BEGIN
+        INSERT INTO Q_TYPE_QUICKFIELD
+        (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+        VALUES('CM', @currQFieldId, 10, 'textfind', NULL, 'approvalFindForm');
+    END;
+
+    SET @currQFieldId = @currQFieldId + 1;
+    
+
+
 
     select @cnt = count(1) from q_field where id = @currQFieldId;
     if @cnt < 1
@@ -1350,27 +1288,7 @@ Begin
     BEGIN
         INSERT INTO Q_TYPE_QUICKFIELD
         (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-        VALUES('CM', @currQFieldId, 10, 'date', NULL, NULL);
-    END;
-
-    SET @currQFieldId = @currQFieldId + 1;
-    
-
-
-    select @cnt = count(1) from q_field where id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-    INSERT INTO Q_FIELD
-    (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-    VALUES(@currQFieldId, 'TASK_ASSIGNED_TO', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ASSIGNED_TO', 'F');
-    END;
-
-    select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'CM' and q_field_id = @currQFieldId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_TYPE_QUICKFIELD
-        (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-        VALUES('CM', @currQFieldId, 11, 'textfind', NULL, 'approvalFindForm');
+        VALUES('CM', @currQFieldId, 11, 'date', NULL, NULL);
     END;
 
     SET @currQFieldId = @currQFieldId + 1;
@@ -1383,7 +1301,7 @@ Begin
     BEGIN
         INSERT INTO Q_FIELD
         (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-        VALUES(@currQFieldId, 'TASK_ITEM', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ITEM', 'F');
+        VALUES(@currQFieldId, 'TASK_TASK_CODE', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.TASK_CODE', 'F');
     END;
 
     select @cnt = count(1) from Q_TYPE_QUICKFIELD where q_type = 'CM' and q_field_id = @currQFieldId;
@@ -1482,27 +1400,6 @@ Begin
     SET @qOpId = @qOpId + 1;
 
 
-    select @cnt = count(1) from q_operation where id = @qOpId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES 
-        (@qOpId, 'WHICH_IS_BLANK', 'cmRiskLevel', '(col is null or col = '''')', 'text', 'F');
-    End;
-
-
-    SET @qOpId = @qOpId + 1;
-
-    select @cnt = count(1) from q_operation where id = @qOpId;
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES 
-        (@qOpId, 'TEXT_CONTAINED_IN_LIST', 'cmRiskLevel', 'col in (snip)', 'choicemulti', 'T');
-    End;
-
-
-    SET @qOpId = @qOpId + 1;
-
-
     -- Q_OP_GROUP table insertion --
 
     select @cnt = count(1) from q_op_group where name = 'cmStatus';
@@ -1516,12 +1413,6 @@ Begin
     BEGIN
         INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('cmType', 'select type as "VAL" from cm_type where business_unit in ( :buList ) order by type_order, type');
     End;
-
-    select @cnt = count(1) from q_op_group where name = 'cmRiskLevel';
-    if @cnt < 1
-    BEGIN
-        INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('cmRiskLevel', 'select RISK_ASSESSMENT_LEVEL as "VAL" from G_RISK_ASSESSMENT_LEVEL where business_unit in ( :buList ) order by DISPLAY_ORDER, RISK_ASSESSMENT_LEVEL');
-    End; 
      
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
