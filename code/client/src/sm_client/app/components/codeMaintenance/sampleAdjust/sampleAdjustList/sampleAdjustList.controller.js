@@ -1,8 +1,8 @@
-// LINT_TAG F834F68830F4AC0089066EC4EAEBD9F983F499EE4C169B00559BAB70CC9A6A7E
+// LINT_TAG 8D67E11340A3412123304115367C10B8749F999469A942349E000F8E8EAE6544
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance } from '../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../grid/grid.controller';
 import SampleAdjustController from '../sampleAdjust.controller';
 
 class SampleAdjustListController extends SampleAdjustController {
@@ -11,7 +11,8 @@ class SampleAdjustListController extends SampleAdjustController {
 
         this.sampleAdjustListService = sampleAdjustListService;
 
-        this.sampleAdjustGridContainer = "sampleAdjustGridContainer";
+        this.sampleAdjustGridContainer = this.enums.SAMPLE_ADJUST_LIST_GRID_CONTAINER;
+        this.sampleAdjustListGenericName = this.enums.SAMPLE_ADJUST_GENERIC_NAME;
         this.sampleAdjustGridConfig = this.getGridConfig();
 
         var self = this;
@@ -80,6 +81,10 @@ class SampleAdjustListController extends SampleAdjustController {
                 self.domain.currentRecord = self.domain.autoLevelListData[self.domain.currentRecordIndex];
                 self.$state.go('app.codemaintenance.sampleadjust.sampleadjustdetail');
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.sampleAdjustGridContainer, self.sampleAdjustListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.sampleAdjustGridContainer, self.sampleAdjustListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 353E44ED7147F12AD4F45A376B56889313217B93DAEBE3280AABCBBF5827349A
+// LINT_TAG 648AB4E1C2C012C67CE5E2C923BEDD47B531BDAF7FD0685A3556FF739A34DD8A
 'use strict';
 import $log from 'hlog';
 import EventsController from '../events.controller';
@@ -51,28 +51,7 @@ class EventsFormViewController extends EventsController {
             this.manageAccess(this.record);
         });
         $scope.$on('CREATE_DATA', (event, arg) => {
-            this.record = {
-                "eventType":                 null,
-                "description":               null,
-                "RStatus":                   'A',
-                "businessUnit":              this.userData.businessUnit,
-                "cascadeEvent":              'F',
-                "incrIntervalItems":         'F',
-                "incrIntItemHours":          'F',
-                "incrIntItemUse":            'F',
-                "resetIntervalItems":        'F',
-                "resetIntItemHours":         'F',
-                "resetIntItemUse":           'F',
-                "incrUseSegAdvInterval":     'F',
-                "incrUseSegResetInterval":   'F',
-                "incrHoursSegAdvInterval":   'F',
-                "incrHoursSegResetInterval": 'F',
-                "uiConfigWidth":             null,
-                "uiConfigHeight":            null,
-                "whoModified":               null,
-                "dateModified":              null,
-                "revision":                  0
-            };
+            this.createRecord();
             this.manageAccess(this.record);
         });
         $scope.$on('DELETE_DATA', (event, arg) => {

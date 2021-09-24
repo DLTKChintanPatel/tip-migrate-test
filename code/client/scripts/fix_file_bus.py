@@ -19,8 +19,8 @@ def move_file(old_bu, new_bu, old_filename, new_filename, base_path):
             dir_path = os.path.join(base_path, new_bu, CRIT_ATTACH_DIR)
             if not os.path.exists(dir_path):
                 os.makedirs(dir_path)
-            with open(old_path, 'r') as old_file:
-                with open(new_path, 'w') as new_file:
+            with open(old_path, 'rb') as old_file:
+                with open(new_path, 'wb') as new_file:
                     new_file.write(old_file.read())
                     new_file.close()
                 old_file.close()
@@ -43,6 +43,8 @@ def main():
                 if not skip_row:
                     move_file(row[0], row[1], row[2], row[3], sys.argv[2])
             csv_file.close()
+    else:
+        sys.exit('Usage: python %s <csv-file-path> <base-path>' % sys.argv[0])
 
 if __name__ == '__main__':
     main()
