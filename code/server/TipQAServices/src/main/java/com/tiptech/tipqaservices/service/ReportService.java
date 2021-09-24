@@ -1,4 +1,4 @@
-// LINT_TAG D168880E3E7F46B683F6B197B17AF1E734F9F9EE40B0774C81A2BE0271FBB806
+// LINT_TAG E5B4DCAF2C38E70C507877B48ECBECABA4766EA4AF2C493E1AFBABCE775B202E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -722,7 +722,12 @@ public class ReportService {
                 break;
             case "timeLapseEvent":
             case "datetime":
-                dval = ((cres != null && cres.getDateValue() != null ) ? dateTime.format(cres.getDateValue()) : "");
+                if (cres != null && cres.getDateValue() != null) {
+                    DateFormat df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
+                    dval = df.format(cres.getDateValue());
+                } else {
+                    dval = "";
+                }
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
                         "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
                 html = "<html><body><p>" + dval  + "</p></body></html>";
