@@ -1,4 +1,4 @@
-// LINT_TAG 677033BD54A901394815ECBBD42147B30E52196CBA198D782B669C7E55DCD90
+// LINT_TAG EAFE0D8ECE8AFF65B06C6A094D7D6DD71FC5EAC6AD9698F3E27A9F93938FAB42
 package com.tiptech.tipqadatamodel.dto;
 
 public class FindFormDmNumberRecordDTO {
@@ -11,6 +11,7 @@ public class FindFormDmNumberRecordDTO {
     private String factoryCode;
     private String location;
     private String docRev;
+    private String dmStatus;
 
     public FindFormDmNumberRecordDTO(Object[] element) {
         this.dmsn = element[0] == null ? null : ((Number) element[0]).longValue();
@@ -21,6 +22,7 @@ public class FindFormDmNumberRecordDTO {
         this.factoryCode = (String) element[5];
         this.location = (String) element[6];
         this.docRev = (String) element[7];
+        this.dmStatus = (String) element[8];
     }
 
     public long getDmsn() {
@@ -85,5 +87,13 @@ public class FindFormDmNumberRecordDTO {
 
     public void setDocRev(String docRev) {
         this.docRev = docRev;
+    }
+
+    public String getDmStatus() {
+        return dmStatus;
+    }
+
+    public void setDmStatus(String dmStatus) {
+        this.dmStatus = dmStatus;
     }
 }

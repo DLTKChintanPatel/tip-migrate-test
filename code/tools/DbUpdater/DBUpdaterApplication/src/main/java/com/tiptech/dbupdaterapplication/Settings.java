@@ -1,3 +1,4 @@
+// LINT_TAG FE61EBDD5D4615AA2BC6043F3FD3F894B2667257F18BF0ADECC77E7CDB621115
 package com.tiptech.dbupdaterapplication;
 
 
@@ -74,4 +75,5 @@ public class Settings {
 
 
     public static String ORACLE_SERVER_OUTPUT_SQL = "set serveroutput on;";
+    public static String triggerSavedFileName = "triggers.txt";
 }

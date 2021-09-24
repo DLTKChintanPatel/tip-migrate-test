@@ -1,14 +1,26 @@
-// LINT_TAG 6FDE4AFD72FEEAC624F0104CF08B6C8D476558BF52E4912CA9274BC4CD601554
+// LINT_TAG E702F95DDC014F22E428EFDD2DEACF96B6F6DA59E2E8B5DDA436DA8909E3CC
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeReportTypeRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeReportTypeRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmTypeReportTypeRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeSaveOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.service.CmTypeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -98,6 +110,182 @@ public class CmTypeController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new CmTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeApprGroupRelList", method = RequestMethod.PUT)
+    public CmTypeApprGroupRelListResponseDTO getCmTypeApprGroupRelList(@RequestBody CmTypeRequestDTO request) {
+        CmTypeApprGroupRelListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = cmTypeService.getCmTypeApprGroupRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeApprGroupRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/updateSaveCmApprGroupRelRecord", method = RequestMethod.PUT)
+    public CmTypeApprGroupRelUpdateSaveResponseDTO updateSaveCmApprGroupRelRecord(@RequestBody CmTypeApprGroupRelUpdateSaveRequestDTO request){
+        CmTypeApprGroupRelUpdateSaveResponseDTO response = null;
+        try {
+            response = cmTypeService.updateSaveCmApprGroupRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeApprGroupRelUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/deleteCmTypeApprGroupRelRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteCmTypeApprGroupRelRecord(@RequestBody CmTypeApprGroupRelUpdateSaveRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = cmTypeService.deleteCmTypeApprGroupRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeTaskPlanTempRelList", method = RequestMethod.PUT)
+    public CmTypeTaskPlanTempRelListResponseDTO getCmTypeTaskPlanTempRelList(@RequestBody CmTypeRequestDTO request) {
+        CmTypeTaskPlanTempRelListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = cmTypeService.getCmTypeTaskPlanTempRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeTaskPlanTempRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/updateSaveCmTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
+    public CmTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveCmTaskPlanTempRelRecord(@RequestBody CmTypeTaskPlanTempRelUpdateSaveRequestDTO request){
+        CmTypeTaskPlanTempRelUpdateSaveResponseDTO response = null;
+        try {
+            response = cmTypeService.updateSaveCmTaskPlanTempRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeTaskPlanTempRelUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/deleteCmTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteCmTypeTaskPlanTempRelRecord(@RequestBody CmTypeTaskPlanTempRelUpdateSaveRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = cmTypeService.deleteCmTypeTaskPlanTempRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeReportTypeRelList", method = RequestMethod.PUT)
+    public CmTypeReportTypeRelListResponseDTO getCmTypeReportTypeRelList(@RequestBody CmTypeRequestDTO request) {
+        CmTypeReportTypeRelListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = cmTypeService.getCmTypeReportTypeRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeReportTypeRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/updateSaveCmReportTypeRelRecord", method = RequestMethod.PUT)
+    public CmTypeReportTypeRelUpdateSaveResponseDTO updateSaveCmReportTypeRelRecord(@RequestBody CmTypeReportTypeRelUpdateSaveRequestDTO request){
+        CmTypeReportTypeRelUpdateSaveResponseDTO response = null;
+        try {
+            response = cmTypeService.updateSaveCmReportTypeRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeReportTypeRelUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/deleteCmTypeReportTypeRelRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteCmTypeReportTypeRelRecord(@RequestBody CmTypeReportTypeRelUpdateSaveRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = cmTypeService.deleteCmTypeReportTypeRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeToCaTypeList", method = RequestMethod.PUT)
+    public CmTypeCaTypeRelListResponseDTO getCmTypeToCaTypeRelList(@RequestBody CmTypeRequestDTO request) {
+        CmTypeCaTypeRelListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = cmTypeService.getCmTypeCaTypeRelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeCaTypeRelListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/saveUpdateCmTypeToCaType", method = RequestMethod.PUT)
+    public CmTypeCaTypeRelUpdateSaveResponseDTO updateSaveCmTypeToCaTypeRelRecord(@RequestBody CmTypeCaTypeRelUpdateSaveRequestDTO request){
+        CmTypeCaTypeRelUpdateSaveResponseDTO response = null;
+        try {
+            response = cmTypeService.updateSaveCmTypeCaTypeRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeCaTypeRelUpdateSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/deleteCmTypeToCaType", method = RequestMethod.PUT)
+    public BaseDTO deleteCmTypeToCaTypeRelRecord(@RequestBody CmTypeCaTypeRelUpdateSaveRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = cmTypeService.deleteCmTypeCaTypeRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
