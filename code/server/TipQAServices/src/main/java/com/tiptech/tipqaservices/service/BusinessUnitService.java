@@ -1,4 +1,4 @@
-// LINT_TAG 772F4ED05BB63E66B0DCDB90A99774ECEB155ED03D3C25ECAF05936BE4341B42
+// LINT_TAG 478D3907DD10B54D7FD5B9D47B20A9CDD13ECA4AFEBC1067CFA139AA0826E2C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,23 +141,23 @@ public class BusinessUnitService {
     public List<String> getChildParentBusinessUnitList(Session session, String businessUnit) {
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
         List<String> businessUnitList = new ArrayList<>();
-        
-        businessUnitList.add(gBusinessUnit.getBusinessUnit());
-        
-        if (gBusinessUnit != null && userInfo != null && userInfo.getConsolidatedSecurityGroup() != null) {
-            String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
-            if (gBusinessUnit.getParentBu() != null) {
-                if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
-                    if ("T".equals(allowQueryLbuCodeMaint)) {
-                        List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
-                        for (GBusinessUnit bu : childBusinessUnits) {
-                            if(!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
-                                businessUnitList.add(bu.getBusinessUnit());
+        if (gBusinessUnit != null) {
+            businessUnitList.add(gBusinessUnit.getBusinessUnit());
+            if (userInfo != null && userInfo.getConsolidatedSecurityGroup() != null) {
+                String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+                if (gBusinessUnit.getParentBu() != null) {
+                    if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                        if ("T".equals(allowQueryLbuCodeMaint)) {
+                            List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                            for (GBusinessUnit bu : childBusinessUnits) {
+                                if (!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
+                                    businessUnitList.add(bu.getBusinessUnit());
+                                }
                             }
                         }
+                    } else {
+                        businessUnitList.add(gBusinessUnit.getParentBu());
                     }
-                } else {
-                    businessUnitList.add(gBusinessUnit.getParentBu());
                 }
             }
         }
@@ -601,8 +601,8 @@ public class BusinessUnitService {
         this.handleLegacyPopupData(businessUnit, session);
         session.flush();
         
-        if ("T".equals(businessUnit.getBuIsMasterBu()) || StringUtils.isEmpty(businessUnit.getParentBu())) {
-            // if master or standalone
+        if (!"T".equals(businessUnit.getBuIsMasterBu())) {
+            // if child or standalone
             String gtType = request.getGtType();
             String gtTypeBusUnit = request.getGtTypeBusUnit();
 
@@ -738,7 +738,7 @@ public class BusinessUnitService {
     }
     
     private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
-        if(isNullorEmpty(businessUnitObj.getParentBu()) || "T".equals(businessUnitObj.getBuIsMasterBu())){
+        if(!"T".equals(businessUnitObj.getBuIsMasterBu())){
             Date currDate =  dateUtils.getCurrentUTCDate();
             GtStatus gtStatus1 = new GtStatus(0, "I", "Inactive Tool", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
             GtStatus gtStatus2 = new GtStatus(0, "IC", "Checked In from Customer", "F",businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");

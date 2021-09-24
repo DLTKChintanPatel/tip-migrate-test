@@ -1,4 +1,4 @@
-// LINT_TAG A41266D23F7DA56927393D8B621453699B059DC414687A54CB7A8EFA04344953
+// LINT_TAG B88F0798831F5A82995FFC5E347A4632AFE4B5FC24E85B0D1EF55E6DCB2C893B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -419,7 +419,7 @@ public class SourceInspectionService {
             siRecord.setRevision(0);
             siRecord.setIsKeyDataModified("F");
             siRecord.setHasInspectorAttach("F");
-            siRecord.setIsLotControlled("F");
+            siRecord.setIsLotControlled(isNullorEmpty(siRecord.getIsLotControlled()) ? "F" : siRecord.getIsLotControlled());
             siRecord.setPurchDetailViewed("F");
             siRecord.setPurchAttachmentGrp(0);
             siRecord.setSerializedDateCd("F");

@@ -1,24 +1,31 @@
-// LINT_TAG 21017E2E55DADE8AD31EC9D9DB3B3DBDDA44AA1283769E297F9AEC579ACD6C6B
+// LINT_TAG E667B967DE02597E86EE1DB76C9B8611413825C5DC74E25E1B0B7BB8233652F9
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.SnEvent;
+import com.tiptech.tipqadatamodel.domain.SnEventHist;
+import com.tiptech.tipqadatamodel.domain.SnEventPartNumberRel;
+import com.tiptech.tipqadatamodel.domain.SnEventSegmentRel;
+import com.tiptech.tipqadatamodel.dto.EventPartNumberRelDTO;
+import com.tiptech.tipqadatamodel.dto.EventSegmentRelDTO;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -33,16 +40,9 @@ public class SnEventDAO extends BaseDAO{
 
     public SnEvent getEvent (String eventType, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEvent.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
-        maxRevisionQuery.add(Restrictions.in("businessUnit", businessUnitList));
-        maxRevisionQuery.setProjection(proj);
-
         Criteria cr = session.createCriteria(SnEvent.class);
         cr.add(Restrictions.eq("eventType", eventType));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
 
         if (!isNullorEmpty(RStatus)) {
             cr.add(Restrictions.eq("RStatus", RStatus));
@@ -55,14 +55,8 @@ public class SnEventDAO extends BaseDAO{
     public List<SnEvent> getEventList(String eventType, String description, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnEvent.class);
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnEvent.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("eventType", eventType));
-        maxRevisionQuery.add(Restrictions.in("businessUnit", businessUnitList));
-        maxRevisionQuery.setProjection(proj);
 
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
 
         if (!isNullorEmpty(RStatus)){
             cr.add(Restrictions.eq("RStatus", RStatus));
@@ -89,24 +83,13 @@ public class SnEventDAO extends BaseDAO{
         return events;
     }
 
-    public List<SnEvent> getEventAudit(String eventType, String businessUnit) {
+    public List<SnEventHist> getEventAudit(String eventType, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnEvent.class);
-
+        Criteria cr = session.createCriteria(SnEventHist.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-
-        if(!isNullorEmpty(eventType)){
-            if(eventType.contains("%") || eventType.contains("_")){
-                cr.add(Restrictions.like("eventType", eventType));
-            }else{
-                cr.add(Restrictions.eq("eventType", eventType));
-            }
-        }
-
+        cr.add(Restrictions.eq("eventType", eventType));
         cr.addOrder(Order.desc("revision"));
-
-        List<SnEvent> events = cr.list();
-
+        List<SnEventHist> events = cr.list();
         return events;
     }
 
@@ -125,6 +108,10 @@ public class SnEventDAO extends BaseDAO{
                 session.update(event);
             }
 
+            SnEventHist hist = new SnEventHist();
+            copyProperties(event, hist);
+            session.save(hist);
+
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -134,6 +121,155 @@ public class SnEventDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+
+    @Transactional
+    public List<SnEventPartNumberRel> getActualEventPartNumberRelList(String businessUnit, String eventType, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if (!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(SnEventPartNumberRel.class, conditions);
+    }
+
+    @Transactional
+    public List<EventPartNumberRelDTO> getEventPartNumberRelList(String businessUnit, String eventType, String rStatus) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT \n");
+        sql.append("R.SN_EVENT_PART_NUMBER_REL_PK, \n");
+        sql.append("R.EVENT_TYPE, \n");
+        sql.append("R.BUSINESS_UNIT, \n");
+        sql.append("R.PART_NUMBER, \n");
+        sql.append("R.ORIG_BUSINESS_UNIT, \n");
+        sql.append("R.R_STATUS, \n");
+        sql.append("R.WHO_MODIFIED, \n");
+        sql.append("R.DATE_MODIFIED, \n");
+        sql.append("IM.PART_DESC, \n");
+        sql.append("(SELECT CASE WHEN IH.CONTROL_TYPE = 'Hours' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_HOURS, \n");
+        sql.append("(SELECT CASE WHEN IU.CONTROL_TYPE = 'Use' THEN 'T' ELSE 'F' END) AS CONTROL_TYPE_USE, \n");
+        sql.append("(SELECT CASE WHEN IH.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_HOURS, \n");
+        sql.append("(SELECT CASE WHEN IU.LIFE_LIMITED = 'T' THEN 'T' ELSE 'F' END) AS LIFE_LIMIT_USE \n");
+
+        sql.append("FROM SN_EVENT_PART_NUMBER_REL R \n");
+        sql.append("INNER JOIN G_ITEM_MASTER IM \n");
+        sql.append("    ON R.PART_NUMBER = IM.PART_NUMBER AND R.ORIG_BUSINESS_UNIT = IM.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL IH \n");
+        sql.append("    ON R.PART_NUMBER = IH.PART_NUMBER AND R.ORIG_BUSINESS_UNIT = IH.BUSINESS_UNIT \n");
+        sql.append("    AND IH.CONTROL_TYPE = 'Hours' \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER_INT_CONTROL IU \n");
+        sql.append("    ON R.PART_NUMBER = IU.PART_NUMBER AND R.ORIG_BUSINESS_UNIT = IU.BUSINESS_UNIT \n");
+        sql.append("    AND IU.CONTROL_TYPE = 'Use' \n");
+
+        sql.append("WHERE R.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND R.EVENT_TYPE = :eventType \n");
+
+        if(!isNullorEmpty(rStatus)) {
+            sql.append("AND R.R_STATUS = :rStatus \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("eventType", eventType);
+
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<Object[]> objList = query.list();
+
+        if (!isNull(objList)) {
+            return objList.stream().map(item -> new EventPartNumberRelDTO(item)).collect(Collectors.toList());
+        } else {
+            return new ArrayList<>();
+        }
+    }
+
+    @Transactional
+    public List<SnEventSegmentRel> getActualEventSegmentRelList(String businessUnit, String eventType, String rStatus) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if (!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        }
+        return queryList(SnEventSegmentRel.class, conditions);
+    }
+
+    @Transactional
+    public List<EventSegmentRelDTO> getEventSegmentRelList(String businessUnit, String eventType, String rStatus) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT \n");
+        sql.append("R.SN_EVENT_SEGMENT_REL_PK, \n");
+        sql.append("R.EVENT_TYPE, \n");
+        sql.append("R.BUSINESS_UNIT, \n");
+        sql.append("R.ELEMENT_ID, \n");
+        sql.append("R.ORIG_BUSINESS_UNIT, \n");
+        sql.append("R.R_STATUS, \n");
+        sql.append("R.WHO_MODIFIED, \n");
+        sql.append("R.DATE_MODIFIED, \n");
+        sql.append("R.APPLIES_TO_EVENT, \n");
+        sql.append("UE.LABEL, \n");
+        sql.append("UE.ELEMENT_TYPE, \n");
+        sql.append("UE.SEGMENT_STYLE, \n");
+        sql.append("UE.SEGMENT_STYLE_FORM_DATA, \n");
+        sql.append("UE.SEGMENT_STYLE_HOURS, \n");
+        sql.append("UE.SEGMENT_STYLE_USE \n");
+        sql.append("FROM SN_EVENT_SEGMENT_REL R \n");
+        sql.append("INNER JOIN G_UI_ELEMENTS UE \n");
+        sql.append("    ON R.ELEMENT_ID = UE.ELEMENT_ID AND R.ORIG_BUSINESS_UNIT = UE.BUSINESS_UNIT \n");
+        sql.append("WHERE R.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND UE.REVISION = \n");
+        sql.append("    (SELECT MAX(UF.REVISION) FROM G_UI_ELEMENTS UF \n");
+        sql.append("     WHERE UF.ELEMENT_ID = R.ELEMENT_ID AND UF.BUSINESS_UNIT = R.ORIG_BUSINESS_UNIT) \n");
+        sql.append("AND R.EVENT_TYPE = :eventType \n");
+
+        if(!isNullorEmpty(rStatus)) {
+            sql.append("AND R.R_STATUS = :rStatus \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("eventType", eventType);
+
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<Object[]> objList = query.list();
+
+        if (!isNull(objList)) {
+            return objList.stream().map(item -> new EventSegmentRelDTO(item)).collect(Collectors.toList());
+        } else {
+            return new ArrayList<>();
+        }
+    }
+
+    @Transactional
+    public List<GItemMaster> getEventSegmentRelParts(String businessUnit, long elementId) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT IM.* \n");
+        sql.append("FROM G_ITEM_MASTER IM \n");
+        sql.append("INNER JOIN G_ITEM_MASTER_REL_SEGMENT RS \n");
+        sql.append("ON IM.PART_NUMBER = RS.PART_NUMBER AND IM.BUSINESS_UNIT = RS.BUSINESS_UNIT \n");
+        sql.append("AND IM.R_STATUS = 'A' AND RS.R_STATUS = 'A' \n");
+        sql.append("WHERE RS.ELEMENT_ID = :elementId AND RS.ORIG_BUSINESS_UNIT = :businessUnit \n");
+        sql.append("ORDER BY IM.PART_NUMBER ASC");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString(), GItemMaster.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("elementId", elementId);
+        return query.list();
     }
 
 }

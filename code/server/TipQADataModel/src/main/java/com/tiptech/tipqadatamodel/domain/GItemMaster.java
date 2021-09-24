@@ -1,4 +1,4 @@
-// LINT_TAG 8D53709097F1C5E9AD447256C2F779062C15E0E6686D53F58F0E285DC7BF1096
+// LINT_TAG 3E30C41AAECBDA43A631CA22F3D3B02A939D80711C7A206B93083B2E0027F452
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -125,9 +125,27 @@ public class GItemMaster  extends DomainBase {
     private String planningApprovalType;
     private String traceByInventoryItemNumber;
     private String manufacturingPlanRequired;
+    private String intervalControlledItem;
+    private String availableForMtbfReporting;
 
     public GItemMaster() {
         super();
+    }
+
+    public String getIntervalControlledItem() {
+        return intervalControlledItem;
+    }
+
+    public void setIntervalControlledItem(String intervalControlledItem) {
+        this.intervalControlledItem = intervalControlledItem;
+    }
+
+    public String getAvailableForMtbfReporting() {
+        return availableForMtbfReporting;
+    }
+
+    public void setAvailableForMtbfReporting(String availableForMtbfReporting) {
+        this.availableForMtbfReporting = availableForMtbfReporting;
     }
 
     public String getPlanningApprovalType() {

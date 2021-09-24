@@ -1,4 +1,4 @@
-// LINT_TAG ED6127D9AD1B1375B48881ADA9E1A9CFAE2500CF664F3A2DDE6F4A8622D5A459
+// LINT_TAG D24678C38861047495B3A34C6294937E2C70268B48AC35E007D0648DC5876C9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1030,6 +1030,7 @@ public class InterfaceToTipQaDataService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomUpper);
                         setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, agentLogExceptionPrefix);
+                        interfaceAgentNotificationService.handleAgentNotifications(stgBomUpper, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
 
                         if(isWOSubAgent){
                             StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgBomUpper.getWorkOrder());
@@ -1087,6 +1088,7 @@ public class InterfaceToTipQaDataService {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingWorkOrder, logs);
                             ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingWorkOrder, stgBomUpper);
                             setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, agentLogExceptionPrefix);
+                            interfaceAgentNotificationService.handleAgentNotifications(stgBomUpper, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                             continue;
                         }
                     } else {
@@ -1213,6 +1215,7 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                 stgBomlower.setrStatus("E");
                 ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
+                interfaceAgentNotificationService.handleAgentNotifications(stgBomlower, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
 
                 if(!"E".equals(stgBomUpper.getrStatus())){
                     ErrorHandler.setStgTableError(EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED, stgBomUpper);
@@ -2970,6 +2973,7 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveSetAgentProcessedRecordStatus(stgWorkOrderRouteHeader, false, errorMessage);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrderRouteHeader, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     continue;
                 }
                 GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
@@ -2979,6 +2983,7 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveSetAgentProcessedRecordStatus(stgWorkOrderRouteHeader, false, errorMessage);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgWorkOrderRouteHeader, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     continue;
                 }
 
@@ -5795,6 +5800,7 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveSetAgentProcessedRecordStatus(stgWoCustomer, false, errorMessage);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgWoCustomer, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 }
             }
             return true;
@@ -5940,6 +5946,7 @@ public class InterfaceToTipQaDataService {
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
                                 EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
                                 processSubAgentReceiverDates(businessUnit, agentInfo, logId, stgReceiver, logs);
+                                interfaceAgentNotificationService.handleAgentNotifications(stgReceiver, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                             }
                         }
                     }
@@ -6360,6 +6367,7 @@ public class InterfaceToTipQaDataService {
         boolean isCombined = false;
         boolean prefixReceiver = false;
         boolean previouslyCombined = false;
+        boolean isFromOracle = false;
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
@@ -6368,6 +6376,7 @@ public class InterfaceToTipQaDataService {
                 stgReceiver.getPartNumber());
         Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
         if ("ORACLE".equals(agentInfo.getMrpType())) {
+            isFromOracle = true;
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             isCombined = !isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
             if (agentOptions.prefixReceiver != null && agentOptions.prefixReceiver) {
@@ -6393,7 +6402,7 @@ public class InterfaceToTipQaDataService {
         }
 
         previouslyCombined = riRecordDAO.receiverPreviouslyCombined(stgReceiver.getReceiverNum(), businessUnit,
-                    stgReceiver.getHostOrderNumber());
+                    stgReceiver.getHostOrderNumber(), isFromOracle);
 
         if((riRecord == null && !previouslyCombined) || (riRecord != null && "W".equals(riRecord.getInspStatus()) && !previouslyCombined )) {
 
@@ -7225,11 +7234,15 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Updating TM " + uniqueIdentifier, logs);
                     //TM Personnel UPDATE Begins
                     TmPersonnel tmPersonnel = null;
-                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) || isIntegratingActiveDirectory(agentInfo)) {
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     } else {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
                                 stgPersonnel.getPersonnelId());
+                    }
+
+                    if(!(tmPersonnel.getTmPersonnelPk() > 0L) && isIntegratingActiveDirectory(agentInfo)) {
+                        tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     }
 
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
@@ -7337,7 +7350,7 @@ public class InterfaceToTipQaDataService {
                     } else {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Updating Login Record : Login Id " + stgPersonnel.getLoginid() + " Personnel Id :" + stgPersonnel.getPersonnelId(), logs);
+                                "Updating Login Record : " + getLoginIdRecordLog(stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias(), stgPersonnel.getPersonnelId()), logs);
                         AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs,
                                 stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
                         Boolean newRecord = Boolean.FALSE;
@@ -7460,6 +7473,11 @@ public class InterfaceToTipQaDataService {
             completeAgentLogForAgent("Personnel", agentRecordProcessCount, interfaceAgentLogDTO);
         }
         return response;
+    }
+
+    String getLoginIdRecordLog(String loginId, String loginIdAlias, String personnelId) {
+        return "Login Id : " + loginId + (!isNullorEmpty(loginIdAlias) ? (" LoginIdAlias : " + loginIdAlias) : "")
+                    + " Personnel Id : " + personnelId;
     }
 
     private void processPersonnelBumJob(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String personnelId,
@@ -7616,7 +7634,7 @@ public class InterfaceToTipQaDataService {
         for(String securityGrp: listOfSecurityGroups) {
             if(!isValidLength(securityGrp, securityGroupFieldLength)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Security group: " + stgPersonnel.getApprovalGroup() + " creation failed due to length is greater than database field length", logs);
+                        "Security group: " + securityGrp + " creation failed due to length is greater than database field length", logs);
                 continue;
             }
             SecurityGroupSaveRequestDTO request = getRequestDtoOfSecurityGrp(securityGrp, stgPersonnel.getDfltBusinessUnit());
@@ -7643,6 +7661,9 @@ public class InterfaceToTipQaDataService {
     }
 
     private boolean isValidLength(String field, int maxLength) {
+        if(field == null) {
+            return true;
+        }
         return field.length() <= maxLength;
     }
 
@@ -8075,6 +8096,7 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgReceiverStock, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     continue;
                 }
                 if (!lockRiRecord(riRecord, businessUnit)) {
@@ -8083,6 +8105,7 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgReceiverStock, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     continue;
                 }
                 try {
@@ -8097,10 +8120,12 @@ public class InterfaceToTipQaDataService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 errorMessage, logs);
                         saveStgReceiverStock(stgReceiverStock, false, false, errorMessage, agentInfo, logId, logs);
+                        interfaceAgentNotificationService.handleAgentNotifications(stgReceiverStock, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                         continue;
                     }
                     boolean setQty = setQtyStockToRiRecord(riRecord, stgReceiverStock, agentInfo, logId, errorMessage,
                             logs);
+                    interfaceAgentNotificationService.handleAgentNotifications(stgReceiverStock, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     if (!setQty) {
                         continue;
                     }
@@ -8817,6 +8842,7 @@ stgSpecificCriteria.getSiteCode() : null,
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Sn Upper Level Insertion Failed: " + errorMessage, logs);
                         saveStgSnConfig(stgSnConfig, false, false, errorMessage, agentInfo, logId, logs);
+                        interfaceAgentNotificationService.handleAgentNotifications(stgSnConfig, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                     } else {
                         snUpperLevel = resp.getSnUpperLevelList().get(0);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -9354,6 +9380,7 @@ stgSpecificCriteria.getSiteCode() : null,
         ncLineDReqDTO.setNcsn(ncsn);
         ncLineDReqDTO.setLoginId(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         ncLineDReqDTO.setNcLineDList(nclineDList);
+        ncLineDReqDTO.setFromInterface(true);
         nonconformanceService.saveNclineDForNc(ncLineDReqDTO);
     }
 

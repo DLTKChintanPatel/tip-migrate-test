@@ -158,8 +158,7 @@ public class SpcService {
     public SpcMachineUpdateResponseDTO updateSaveSpcMachine(SpcMachineUpdateRequestDTO request) throws Exception {
         SpcMachineUpdateResponseDTO response = new SpcMachineUpdateResponseDTO();
         if (!isNullorEmpty(request.getSpcMachine().getMachine()) && !request.getSpcMachine().getMachine().trim().isEmpty()) {
-            List<String> businessUnits = new ArrayList<>();
-            businessUnits.add(request.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             SpcMachineListRequestDTO listRequest = new SpcMachineListRequestDTO();
             listRequest.setBusinessUnit(request.getSpcMachine().getBusinessUnit());
             listRequest.setMachine(request.getSpcMachine().getMachine());

@@ -28,7 +28,7 @@
     <property name="cascadeEvent" type="string">
       <column length="1" name="CASCADE_EVENT" not-null="true" default="'F'"/>
     </property>
-    <property name="incrIntervalitems" type="string">
+    <property name="incrIntervalItems" type="string">
       <column length="1" name="INCR_INTERVAL_ITEMS" not-null="true" default="'F'"/>
     </property>
     <property name="incrIntItemHours" type="string">
@@ -89,7 +89,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "SN_EVENT001" ON "SN_EVENT" ("EVENT_TYPE", "BUSINESS_UNIT", "REVISION")
+      CREATE UNIQUE INDEX "SN_EVENT001" ON "SN_EVENT" ("EVENT_TYPE", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
