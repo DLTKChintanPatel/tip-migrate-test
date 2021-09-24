@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/20/2021
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-4547
        desc: Populate data for CONDITIONAL_FORMAT_ID column
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm210920c'
+select @filename = 'm210924c'
 DECLARE @res int
 
 DECLARE @ex int

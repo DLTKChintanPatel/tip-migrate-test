@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/20/2021
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-4547
        desc: Populate data for CONDITIONAL_FORMAT_ID column
@@ -21,7 +21,7 @@ CURSOR cur IS
 	SELECT OWNER_ID, FORMAT_NAME, MODULE_TYPE FROM CONDITIONAL_FORMAT;
 
 BEGIN
-  filename := 'o210920c';
+  filename := 'o210924c';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

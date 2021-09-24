@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/20/2021
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-4547
        desc: Update column OP_GROUP_NAME with valid data to the CONDITIONAL_FIELD table
@@ -15,7 +15,7 @@ DECLARE
 	exd NUMBER;
 
 BEGIN
-  filename := 'o210920f';
+  filename := 'o210924f';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin

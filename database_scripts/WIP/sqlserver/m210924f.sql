@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/20/2021
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-4547
        desc: Update column OP_GROUP_NAME with valid data to the CONDITIONAL_FIELD table
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm210920f'
+select @filename = 'm210924f'
 DECLARE @res int
 
 DECLARE @exn int

@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/20/2021
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-4547
-       desc: Alter the colums CONDITIONAL_FORMAT_ID in CONDITIONAL_FORMAT table as not null
+       desc: Add new table CONDTNL_FRMT_EMAIL_HIST
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
 	ex NUMBER;
 
 BEGIN
-  filename := 'o210920d';
+  filename := 'o210924e';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -27,13 +27,23 @@ BEGIN
 		-- ----------------------------------------------------------------------
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
-		Select count(*) into ex
-			from user_tab_cols
-			where upper(column_name) = 'CONDITIONAL_FORMAT_ID' and upper(table_name) = 'CONDITIONAL_FORMAT';
-			
-		if (ex = 0) then
-			execute immediate 'ALTER TABLE CONDITIONAL_FORMAT MODIFY CONDITIONAL_FORMAT_ID NOT NULL';
-		end if;
+		Execute Immediate 
+		'create table CONDTNL_FRMT_EMAIL_HIST (
+			CONDTNL_FRMT_EMAIL_HIST_PK number(10,0) not null,
+			CONDITIONAL_FORMAT_ID number(10,0) not null,
+			REF_TABLE_NAME varchar2(30 char) not null,
+			REF_TABLE_NAME_PK number(10,0) not null,
+			PROCESSED_DATE date not null
+		)'; 
+
+		Execute Immediate
+			'CREATE SEQUENCE CONDTNL_FRMT_EMAIL_HIST_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
+		  
+		Execute Immediate 
+			'Alter Table CONDTNL_FRMT_EMAIL_HIST Add Constraint CONDTNL_FRMT_EMAIL_HIST_PK Primary Key (CONDTNL_FRMT_EMAIL_HIST_PK)';
+		
+		Execute Immediate 
+			'create unique index CONDTNL_FRMT_EMAIL_HIST001 on CONDTNL_FRMT_EMAIL_HIST (CONDITIONAL_FORMAT_ID, REF_TABLE_NAME, REF_TABLE_NAME_PK)';
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------
