@@ -1,4 +1,4 @@
-// LINT_TAG EB439A67221D57E343E76109E2E038514B123E3534D0B63429F0BF14C491A481
+// LINT_TAG 7EB25E2B2EC99FEA03109F44A9D9800DF6CFA7E1096DA92EBEA7A13ABB071B7F
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -15,6 +15,7 @@ public class DmTypeExtHist extends DomainBase {
     private String notiTempltWarnUser;
     private String notiTempltReassigned;
     private String notiTempltEscalation;
+    private String requireCompleteCm;
 
     // one-to-one
     @JsonIgnore
@@ -105,5 +106,13 @@ public class DmTypeExtHist extends DomainBase {
 
     public void setDmTypeHist(DmTypeHist dmTypeHist) {
         this.dmTypeHist = dmTypeHist;
+    }
+
+    public String getRequireCompleteCm() {
+        return requireCompleteCm;
+    }
+
+    public void setRequireCompleteCm(String requireCompleteCm) {
+        this.requireCompleteCm = requireCompleteCm;
     }
 }
