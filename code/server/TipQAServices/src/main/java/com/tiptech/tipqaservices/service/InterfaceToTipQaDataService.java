@@ -1,4 +1,4 @@
-// LINT_TAG F1E917088CDCE4E6EE0BBF5936A9C366C987088C67E267366AC118CB3ECE3794
+// LINT_TAG 9520A80C654768B3F2D1C3AD5913BE98778C9431095A9B03BADF782B4B5FDA66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -760,7 +760,7 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
 
-    private Map<Class, HashMap<String, Boolean> > timezoneConversionFieldMap = new HashMap();
+    private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) ) {
@@ -2146,7 +2146,7 @@ public class InterfaceToTipQaDataService {
 
         try {
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            HashMap<String, Boolean> timezoneConversionPropertyMap = getTimeZoneConversionFields(target);
+            Map<String, Boolean> timezoneConversionPropertyMap = getTimeZoneConversionFields(target);
             List<String> sourceObjectProperties = getObjectProperties(source);
             List<String> targetObjectProperties = getObjectProperties(target);
             List<String> mergedPropertiesToSkip = propertiesToSkip == null ? new ArrayList<>() : getMergedArrayList(
