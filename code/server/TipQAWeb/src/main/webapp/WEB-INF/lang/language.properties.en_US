@@ -11180,3 +11180,4 @@ EVENT_SEGMENT_CAPTURE = Event Segment Capture
 INTERVAL_ITEM_CONTROL = Interval Item Control
 INTERVAL_ITEM_HOURS = Interval Item Hours
 INCREMENT_INTERVAL_ITEM_USE = Increment Interval Item Use
+ASSEMBLY_DETAILS = Assembly Details
