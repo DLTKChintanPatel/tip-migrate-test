@@ -1,4 +1,4 @@
-// LINT_TAG CB4233C408A27AD3DBBD986BD4C3C1E49CFB3F8FB250CCEDA39B73F2DDF6D617
+// LINT_TAG 13409800BC0BF4647987B9F2641F2F56EA8024BE200D57EE60E2C986A706306A
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -187,6 +187,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.autoScanOngoing = false;
             this.manualScanLabel = this.getVariMessage("MANUAL_MODE");
             this.autoScanLabel = this.getVariMessage("AUTO_SCAN");
+            this.mappedHeaderList = [];
         }
 
         this.critInstructionElement = {
@@ -666,6 +667,7 @@ class CharManagementFormViewController extends CharManagementController {
             } else {
                 self.currentBubbleId = bubbleElement.id;
                 let bubble = self.getBubble(bubbleElement.id, self.domain.bubbleList);
+                self.mapHeaderLabel = bubble.bubbleType == "H" ? self.getVariMessage("UNMAP_FROM_HEADER") : self.getVariMessage("MAP_TO_HEADER");
                 self.bubbleRightClicked = !self.isScreenReadOnly && bubble.bubbleState == 'N';
             }
         });
@@ -696,16 +698,32 @@ class CharManagementFormViewController extends CharManagementController {
 
     renderImage(url) {
         let self = this;
-        var image = new Image();
-        image.src = url;
-        let originalContext = originalCanvas.getContext('2d');
+        $("#myLoadPanel").dxLoadPanel("instance").show();
+        let image = new Image();
+        let originalContext = self.originalCanvas.getContext('2d');
         image.onload = function() {
-            self.originalCanvas.height = 768;
-            self.originalCanvas.width = 1024;
+            if (image.height < 750 && image.width < 1150) {
+                self.messageDialogBoxService.show(self.getVariMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.cancelChanges();
+                $("#myLoadPanel").dxLoadPanel("instance").hide();
+                return;
+            }
+
+            self.scale = 3000 / image.width;
+
+            if (self.scale < 2) {
+                self.greyScaleParam = 200;
+                self.whiteSpaceParam = 35;
+            } else {
+                self.scale = 2.5;
+            }
+            self.originalCanvas.height = image.height;
+            self.originalCanvas.width = image.width;
             originalContext.drawImage(image, 0, 0, self.originalCanvas.width, self.originalCanvas.height);
             self.initPanCanvas();
             self.prepareEaselCanvas();
         };
+        image.src = url;
     }
 
     renderPdf(typedarray) {
@@ -1225,6 +1243,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     dataModified() {
+        this.checkHeaderChanged();
         this.domain.recordEdited = true;
     }
 
@@ -1367,7 +1386,7 @@ class CharManagementFormViewController extends CharManagementController {
                                 let typedarray = new Uint8Array(response.data);
                                 self.renderPdf(typedarray);
                             } else {
-                                self.renderImage(window.URL.createObjectURL(response.data));
+                                self.renderImage("data:image/*;base64,{{vm.inspectionImage}}" + response.data);
                             }
                         }
                     }
@@ -1632,6 +1651,9 @@ class CharManagementFormViewController extends CharManagementController {
             this.domain.bubbleList[bubbleIndex].bubbleNo = id + incr;
             if (removed) {
                 this.domain.bubbleList[bubbleIndex].rStatus = "I";
+                if (this.domain.bubbleList[bubbleIndex].bubbleType == "H") {
+                    this.removeIfPreviousHeaderExist(this.domain.bubbleList[bubbleIndex].mappedField);
+                }
             }
             let updatedIndex = this.getBubbleIndex(id, this.domain.updatedBubbleList);
             if (updatedIndex > -1) {
@@ -2022,8 +2044,13 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     mapToHeaderField() {
-        this.headerToMap = "";
-        angular.element("#mapHeaderModal").modal("show");
+        let bubble = this.getBubble(this.currentBubbleId, this.domain.bubbleList);
+        if (bubble && bubble.bubbleType == "H") {
+            this.removeIfPreviousHeaderExist(bubble.mappedField);
+        } else {
+            this.headerToMap = "";
+            angular.element("#mapHeaderModal").modal("show");
+        }
         this.listElement.style.display = "none";
     }
 
@@ -2032,8 +2059,13 @@ class CharManagementFormViewController extends CharManagementController {
         let bubble = self.getBubble(self.currentBubbleId, self.domain.bubbleList);
         let element = self.getBubbleElement(self.currentBubbleId);
         if (bubble) {
-            this.removeIfPreviousExist(this.headerToMap);
+            this.removeIfPreviousHeaderExist(this.headerToMap);
             this.charManagementRecord[this.headerToMap] = bubble.bubbleText.replaceAll("\n", "");
+            this.mappedHeaderList.push({
+                "headerField": this.headerToMap,
+                "headerValue": bubble.bubbleText.replaceAll("\n", ""),
+                "bubbleNo":    self.currentBubbleId
+            });
             bubble.bubbleType = "H";
             bubble.mappedField = this.headerToMap;
             let location = JSON.parse(bubble.bubbleLocation);
@@ -2076,16 +2108,25 @@ class CharManagementFormViewController extends CharManagementController {
         return this.bubbleElements.find(b => b.id == id && b.rStatus == 'A');
     }
 
-    removeIfPreviousExist(headerField) {
+    removeIfPreviousHeaderExist(headerField, keepText) {
         let bubble = this.domain.bubbleList.find(b => b.mappedField == headerField && b.rStatus == 'A');
         if (bubble) {
             bubble.bubbleType = "N";
             bubble.mappedField = null;
             this.bubbleUpdated(bubble.bubbleNo, 0, false);
             let element = this.getBubbleElement(bubble.bubbleNo);
+            if (!keepText) {
+                this.charManagementRecord[headerField] = null;
+            }
+            let index = this.mappedHeaderList.findIndex(rec => rec.headerField == headerField);
+            if (index > -1) {
+                this.mappedHeaderList.splice(index, 1);
+            }
             if (element && element.headerIcon) {
                 this.stage.removeChild(element.headerIcon);
             }
+            this.dataModified();
+            this.stage.update();
         }
     }
 
@@ -2441,6 +2482,21 @@ class CharManagementFormViewController extends CharManagementController {
         });
         this.bubbleElements = [];
         this.stage.update();
+    }
+
+    checkHeaderChanged() {
+        for (let i = 0; i < this.mappedHeaderList.length; i++) {
+            if (this.charManagementRecord[this.mappedHeaderList[i].headerField] != this.mappedHeaderList[i].headerValue) {
+                let message = this.getVariMessage("BUBBLE_UNLINKED_DUE_TO_MANUAL_EDIT").replace("%1%", this.mappedHeaderList[i].bubbleNo);
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.removeIfPreviousHeaderExist(this.mappedHeaderList[i].headerField, true);
+                return;
+            }
+        }
+    }
+
+    globalTolerances() {
+        angular.element('#globalTolerancesModal').modal('show');
     }
 }
 

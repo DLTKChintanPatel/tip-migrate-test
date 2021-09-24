@@ -1,4 +1,4 @@
-// LINT_TAG AEEBE16D74C278D7FB230C067AE4812BD8DB53C66F5644D086E6FD1BDD1C02F7
+// LINT_TAG A44125582666ABD81D932E35C6F8B93C3D3EA1B759CAE1DA3EB13E293EBBFA8B
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -77,6 +77,11 @@ class CharManagementController extends ComponentController {
             this.inputElem.setAttribute("multiple", "true");
             this.inputElem.addEventListener('change', function (evt) {
                 self.domain.fileRef = evt.target.files[0];
+                if (!self.domain.fileRef.name.endsWith("pdf") && !self.domain.fileRef.name.endsWith("png")) {
+                    self.messageDialogBoxService.show(self.getVariMessage("SELECTED_FILE_TYPE_NOT_SUPPORTED_SELECT_PDF_PNG"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    self.cancelChanges();
+                    return;
+                }
                 self.initNewRecord(self, self.domain.fileRef.name);
                 self.inputElem.value = '';
             }, false);
