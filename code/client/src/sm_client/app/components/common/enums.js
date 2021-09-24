@@ -1,4 +1,4 @@
-// LINT_TAG F907CCFF970AE70005F57AB7E0C932FA47266F356E07CCB1B9940603BF93E7F2
+// LINT_TAG 8FED22EA636B622C7F845A4DD4125EF2CEE090F67859A64004B03137BD199054
 'use strict';
 
 class Enums {
@@ -1901,6 +1901,67 @@ class Enums {
         this.EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName";
 
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
+
+        this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
+            "text":    'text',
+            "tcmDate": 'tcmDate',
+            "numeric": 'numeric'
+        };
+
+        this.CONDITIONAL_FORMAT_MODULE_NAMES = {
+            "TCM_INVENTORY_MASTER": "TCM_INVENTORY_MASTER",
+            "TCM_VIEW_TRANSACTION": "TCM_VIEW_TRANSACTION",
+            "TCM_VIEW_ALLOCATION":  "TCM_VIEW_ALLOCATION"
+        };
+
+        this.CONDITIONAL_FORMAT = {
+            "TCM_INVENTORY_MASTER": {
+                "partNumber": {
+                    "operation":   'text',
+                    "columnValue": 'partNumber'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeExpirationDate'
+                }
+            },
+            "TCM_VIEW_TRANSACTION": {
+                "partNumber": {
+                    "operation":   'text',
+                    "columnValue": 'partNumber'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeExpirationDate'
+                },
+                "roomTemperatureExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'roomTemperatureExpirationDate'
+                }
+            },
+            "TCM_VIEW_ALLOCATION": {
+                "partNumber": {
+                    "operation":   'text',
+                    "columnValue": 'partNumber'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeExpirationDate'
+                },
+                "roomTemperatureExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'roomTemperatureExpirationDate'
+                },
+                "remainingCoolerMinutes": {
+                    "operation":   'numeric',
+                    "columnValue": 'remainingCoolerMinutes'
+                },
+                "coolerExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'coolerExpirationDate'
+                }
+            }
+        };
     }
 }
 
