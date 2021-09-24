@@ -1,4 +1,4 @@
-// LINT_TAG FFA50C80B8DC9065CA8AFAE2394132BAD3F13E2CBBD791F6DEFC516773060600
+// LINT_TAG 3B62D13EB0C13EAFDBE70150D4F8E57B0E146279B01B8E0A139EEACB201B14BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SfeMaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepBatchDTO;
 
@@ -22,6 +23,7 @@ public class SFEWorkOrderListResponseDTO extends BaseDTO {
     private List<SFEWorkOrderDTO> list;
     private Map<String, CustomDataFieldDTO> customDataFields;
     private List<WorkOrderOperationStepBatchDTO> workOrderBatchs;
+    private List<SfeMaterialAllocationDTO> sfeMaterialAllocationList;
 
     public List<WorkOrderOperationStepBatchDTO> getWorkOrderBatchs() {
         return workOrderBatchs;
@@ -50,5 +52,12 @@ public class SFEWorkOrderListResponseDTO extends BaseDTO {
     public void setCustomDataFields(Map<String, CustomDataFieldDTO> customDataFields) {
         this.customDataFields = customDataFields;
     }
-    
+
+    public List<SfeMaterialAllocationDTO> getSfeMaterialAllocationList() {
+        return this.sfeMaterialAllocationList;
+    }
+
+    public void setSfeMaterialAllocationList(List<SfeMaterialAllocationDTO> allocationList) {
+        this.sfeMaterialAllocationList = allocationList;
+    }
 }

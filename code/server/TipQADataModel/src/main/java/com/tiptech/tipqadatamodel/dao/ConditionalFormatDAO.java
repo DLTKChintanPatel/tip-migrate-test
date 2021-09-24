@@ -1,4 +1,4 @@
-// LINT_TAG B570E5BB4471C28C772B92C2241D7307A359F9856F41CEF6A1DC5E428727C440
+// LINT_TAG 4DF42F78D44394E890483C0EA9B7FA893DC3D47383C798A645B6E6984D07934A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
@@ -41,6 +41,33 @@ public class ConditionalFormatDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
+    public List<ConditionalFormat> getAllEnabled(String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(ConditionalFormat.class);
+        cr.add(Restrictions.eq("enabled", "T"));
+        cr.add(Restrictions.eq("sendEmail", "T"));
+        cr.add(Restrictions.eq("moduleType", moduleType));
+
+        List<ConditionalFormat> resultList = cr.list();
+        if (resultList == null) {
+            resultList = new ArrayList<>();
+        }
+        return resultList;
+    }
+    
+    public ConditionalFormat getSingle(String ownerId, String formatName, String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(ConditionalFormat.class);
+        cr.add(Restrictions.eq("ownerId", ownerId));
+        cr.add(Restrictions.eq("formatName", formatName));
+        cr.add(Restrictions.eq("moduleType", moduleType));
+        
+        ConditionalFormat resultList = (ConditionalFormat) cr.uniqueResult();
+        return resultList;
+    }
+    
     public List<ConditionalFormat> getList(String userId, String moduleType) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -56,12 +83,12 @@ public class ConditionalFormatDAO extends BaseDAO {
     }
 
     public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientListDTO(
-            String ownerId, String moduleType) {
-        return getEmailRecipientListDTO(ownerId, moduleType, null);
+            String ownerId, String moduleType, String businessUnit) {
+        return getEmailRecipientListDTO(ownerId, moduleType, null, businessUnit);
     }
 
     public List<ConditionalFormatEmailRecipientDTO> getEmailRecipientListDTO(
-            String ownerId, String moduleType, String formatName) {
+            String ownerId, String moduleType, String formatName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(200);
@@ -76,9 +103,12 @@ public class ConditionalFormatDAO extends BaseDAO {
             sql.append(" AND FORMAT_NAME = :formatName");
         }
 
+        sql.append(" AND GD.BUSINESS_UNIT = :businessUnit");
+
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ownerId", ownerId);
         query.setParameter("moduleType", moduleType);
+        query.setParameter("businessUnit", businessUnit);
         if (formatName != null && !formatName.isEmpty()) {
             query.setParameter("formatName", formatName);
         }
