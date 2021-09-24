@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 09/22/2021
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-5821
-       desc: New column REQUIRE_COMPLETE_CM in Table DM_TYPE_EXT
+       desc: New column REQUIRE_COMPLETE_CM in Table DM_TYPE_EXT and DM_TYPE_EXT_HIST
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210922s';
+  filename := 'o210924s';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -30,6 +30,13 @@ BEGIN
 	  
 	  BEGIN
 		Execute Immediate 'ALTER TABLE DM_TYPE_EXT ADD REQUIRE_COMPLETE_CM VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	  BEGIN
+		Execute Immediate 'ALTER TABLE DM_TYPE_EXT_HIST ADD REQUIRE_COMPLETE_CM VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
