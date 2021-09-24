@@ -721,7 +721,6 @@ ASSOCIATION_TYPE=Association Type
 NONCONFORMING_QTY=Nonconforming Qty
 TRACEABLE_ITEMS_ONLY=Traceable Items Only
 PIECES_ACCEPTED=Pieces Accepted
-TURN_OFF_USE_OF_PART_REVISION_INSPECTIONS_FIRST_RECEIPT__ARTICLE_SKIP_LOT_AND_SPECIFIC_CRITERIA=Turn Off Use of Part Revision (Inspections, First Receipt / Article, Skip Lot, and Specific Criteria
 LOW_LEVEL_PART_NUM_DOES_NOT_EXIST=No Lower Level Component Part Number exists on the Traceable Configuration for this Inventory Item Number's Part Number. Unable to Continue
 AM_TYPE=AM Type
 DUPLICATE_SUBSCRIBED_LOGIN_ID=A Duplicate Subscribed Login ID exists for this Record. Please re-enter
@@ -11149,6 +11148,7 @@ PRODUCT_SUBGROUP=Product Sub Group
 ENTER_PRODUCT_SUBGROUP=Please enter a Product Sub Group
 DUPLICATE_PRODUCT_SUBGROUP=A Duplicate Product Sub Group already exists. Please re-enter.
 DUPLICATE_PART_CRITICALITY_CODE= A Duplicate Part Criticality Code already exists. Please re-enter.
+TURN_OFF_USE_OF_PART_REVISION_INSPECTIONS_FIRST_RECEIPT__ARTICLE_SKIP_LOT_AND_SPECIFIC_CRITERIA=Turn Off Use of Part Revision (Inspections, First Receipt / Article, Skip Lot, and Specific Criteria)
 
 CM_TYPE_RELATIONS = CM Type Relations
 DUPLICATE_CM_TYPE_TO_APPR_GROUP_REL = A duplicate CM Type to Approval Group Relationship already exists. Please select a different relationship.
