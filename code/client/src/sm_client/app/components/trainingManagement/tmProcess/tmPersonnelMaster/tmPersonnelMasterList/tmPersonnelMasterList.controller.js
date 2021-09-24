@@ -88,11 +88,13 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.scrolling = {
-            "mode": "standard"
-        };
+        // gridConfig.scrolling = {
+        //     "mode": "standard"
+        // };
+        gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
             superOnContentReady(e);
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'onContentReady', e );
@@ -125,6 +127,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     }
                 }
             }
+            e.component.endUpdate();
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         let superOnRowScroll = gridConfig.onRowScroll;

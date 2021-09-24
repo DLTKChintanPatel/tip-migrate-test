@@ -9708,6 +9708,10 @@ class DataService {
         return this.doPut("securityGroup/rskTypeRel/update", params);
     }
 
+    updateSecGrpToCmTypeRel(params) {
+        return this.doPut("securityGroup/cmTypeRel/update", params);
+    }
+
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
@@ -10309,6 +10313,11 @@ class DataService {
     getSecGrpToRskTypeRelList(params) {
         return this.doPut("securityGroup/rskTypeRel/list", params);
     }
+
+    getSecGrpToCmTypeRelList(params) {
+        return this.doPut("securityGroup/cmTypeRel/list", params);
+    }
+
     //Risk Management -> Rsk Type
     getRskTypeCurrentList(params) {
         return this.doPut('rsk/getRskTypeList', params);
@@ -10738,6 +10747,14 @@ class DataService {
 
     deleteCmTypeToCaType(params) {
         return this.doPut('cm/deleteCmTypeToCaType', params);
+    }
+
+    getCmTaskPlanList(params) {
+        return this.doPut('cm/getCmTaskPlanList', params);
+    }
+
+    saveCmTaskPlans(params) {
+        return this.doPut('cm/saveCmTaskPlans', params);
     }
 
     static factory($q, $http, restService) {
