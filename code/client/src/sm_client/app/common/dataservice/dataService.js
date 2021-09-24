@@ -9708,6 +9708,10 @@ class DataService {
         return this.doPut("securityGroup/rskTypeRel/update", params);
     }
 
+    updateSecGrpToCmTypeRel(params) {
+        return this.doPut("securityGroup/cmTypeRel/update", params);
+    }
+
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
@@ -10309,6 +10313,11 @@ class DataService {
     getSecGrpToRskTypeRelList(params) {
         return this.doPut("securityGroup/rskTypeRel/list", params);
     }
+
+    getSecGrpToCmTypeRelList(params) {
+        return this.doPut("securityGroup/cmTypeRel/list", params);
+    }
+
     //Risk Management -> Rsk Type
     getRskTypeCurrentList(params) {
         return this.doPut('rsk/getRskTypeList', params);
@@ -10680,8 +10689,72 @@ class DataService {
         return this.doPut("cm/delete", params);
     }
 
+    processToNextCMStatus(params) {
+        return this.doPut("cm/processToNextStatus", params);
+    }
+
     getExportImportLogs(params) {
         return this.doPut('importexportbuSettings/getExportImportLogs', params);
+    }
+
+    getCmTypeApprGroupRelList(params) {
+        return this.doPut('cm/getCmTypeApprGroupRelList', params);
+    }
+
+    updateSaveCmApprGroupRelRecord(params) {
+        return this.doPut('cm/updateSaveCmApprGroupRelRecord', params);
+    }
+
+    deleteCmTypeApprGroupRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeApprGroupRelRecord', params);
+    }
+
+    getCmTypeTaskPlanTempRelList(params) {
+        return this.doPut('cm/getCmTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveCmTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('cm/updateSaveCmTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteCmTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeTaskPlanTempRelRecord', params);
+    }
+
+    getCmProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);   // Need to replace this with CM Process Report
+    }
+
+    getCmTypeReportTypeRelList(params) {
+        return this.doPut('cm/getCmTypeReportTypeRelList', params);
+    }
+
+    updateSaveCmReportTypeRelRecord(params) {
+        return this.doPut('cm/updateSaveCmReportTypeRelRecord', params);
+    }
+
+    deleteCmTypeReportTypeRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeReportTypeRelRecord', params);
+    }
+
+    getCmTypeToCaTypeList(params) {
+        return this.doPut('cm/getCmTypeToCaTypeList', params);
+    }
+
+    saveUpdateCmTypeToCaType(params) {
+        return this.doPut('cm/saveUpdateCmTypeToCaType', params);
+    }
+
+    deleteCmTypeToCaType(params) {
+        return this.doPut('cm/deleteCmTypeToCaType', params);
+    }
+
+    getCmTaskPlanList(params) {
+        return this.doPut('cm/getCmTaskPlanList', params);
+    }
+
+    saveCmTaskPlans(params) {
+        return this.doPut('cm/saveCmTaskPlans', params);
     }
 
     static factory($q, $http, restService) {

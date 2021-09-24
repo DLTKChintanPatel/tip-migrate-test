@@ -67,6 +67,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.appliesToAPQ = undefined;
         this.appliesToRSK = undefined;
         this.appliesToFME = undefined;
+        this.appliesToCM = undefined;
         this.appliesToFleetManagement = undefined;
         this.dataCaptureLevel = "";
         this.domain.deleteDisable = true;
@@ -100,6 +101,7 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToAPQ":             this.appliesToAPQ == true ? "T" : (this.appliesToAPQ == false ? 'F' : this.appliesToAPQ),
             "appliesToRSK":             this.appliesToRSK == true ? "T" : (this.appliesToRSK == false ? 'F' : this.appliesToRSK),
             "appliesToFME":             this.appliesToFME == true ? "T" : (this.appliesToFME == false ? 'F' : this.appliesToFME),
+            "appliesToCM":              this.appliesToCM == true ? "T" : (this.appliesToCM == false ? 'F' : this.appliesToCM),
             "appliesToFleetManagement": this.appliesToFleetManagement == true ? "T" : (this.appliesToFleetManagement == false ? 'F' : this.appliesToFleetManagement),
             "dataCaptureLevel":         this.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,

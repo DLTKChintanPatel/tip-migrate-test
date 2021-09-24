@@ -1,10 +1,11 @@
-// LINT_TAG 8126B1DC4390A6748C45AF747105C9DAB09D365D88533FBA84E5171EC6B58DE4
+// LINT_TAG E2D620B4544D692C4EC233F589F9A736E141EAD1B5910F520478297C3C388682
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import uiConfigCmIdentification from './uiConfigCmIdentification/uiConfigCmIdentification';
+import uiConfigCmProcessing from './uiConfigCmProcessing/uiConfigCmProcessing';
 import template from './uiConfig.html!text';
 import controller from '../cmTypeState.controller';
 
@@ -23,6 +24,7 @@ let cmtypeuiconfig = angular.module( 'cmtypeuiconfig', [
     'ui.router',
     'ui.bootstrap',
     uiConfigCmIdentification.name,
+    uiConfigCmProcessing.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

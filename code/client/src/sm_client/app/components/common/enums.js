@@ -1891,7 +1891,7 @@ class Enums {
         // Event Part Number Relation List grid
         this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
         this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
-
+        
         // Event Segment Relation List grid
         this.EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer";
         this.EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName";
@@ -1962,6 +1962,29 @@ class Enums {
                 }
             }
         };
+
+        // CM Type relation approval group
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer";
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "cmTypeRelApprovalGroupListGridName";
+
+        // CM Type relation Task Plan Template
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "cmTypeRelTaskPlanTemplateGridContainer";
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "cmTypeRelTaskPlanTemplateGridName";
+
+        // CM Type Process Report Type grid
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "cmTypeRelProcessReportListGridContainer";
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "cmTypeRelProcessReportListGenericName";
+
+        // Cm Type CA Type Relation grid
+        this.CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer";
+        this.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName";
+        
+        // CM Task Plan Grid
+        this.CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer";
+        this.CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName";
+        this.CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer";
     }
 }
 

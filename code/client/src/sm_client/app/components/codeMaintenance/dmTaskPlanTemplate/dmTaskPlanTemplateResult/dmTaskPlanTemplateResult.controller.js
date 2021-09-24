@@ -1,12 +1,14 @@
-// LINT_TAG 11ECB150E062F8D0B71E5B57FF130F6230929DE0210E60BAB65C208B93785809
+// LINT_TAG AC6621579F0CA57E95DBFD14005482EA08D83E40514EEB17500EF763B899E883
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
+    gridGetSelectedRowsData,
 } from '../../../grid/grid.controller';
 import {
     openDmTaskCodeFindForm
@@ -17,7 +19,7 @@ import {
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 
 class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
-    constructor(dmTaskPlanTemplateResultService, dmTaskPlanTemplateService, dataService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
+    constructor(dmTaskPlanTemplateResultService, dmTaskPlanTemplateService, dataService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService, $filter) {
         super('dmTaskPlanTemplateResult', dmTaskPlanTemplateService, dataService, $state, dmTaskPlanTemplateDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.$state = $state;
@@ -28,6 +30,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.gridContainer = this.enums.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER;
         this.genericName = this.enums.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME;
         this.$compile = $compile;
+        this.filter = $filter;
         this.oldData = {};
         this.allAttachmentBarSettings = [];
         this.targetRow = null;
@@ -35,7 +38,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             "businessUnit": this.userData.businessUnit,
             "appliesToDM":  this.domain.fromModule == 'DM' ? true : false,
             "appliesToAPQ": this.domain.fromModule == 'APQ' ? true : false,
-            "appliesToCm":  this.domain.fromModule == 'CM' ? true : false,
+            "appliesToCM":  this.domain.fromModule == 'CM' ? true : false,
         };
 
         if (this.domain.newRecord) {
@@ -89,6 +92,14 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             );
     }
 
+    isResequenceReadOnly() {
+        return this.domain.screenReadOnly ||
+            this.domain.newRecord ||
+            this.objectIsEmpty(this.domain.currentSelectedRecord) ||
+            this.domain.currentSelectedRecord.rstatus != 'A' ||
+            this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+    }
+
     changeRecordTo(record) {
         this.timeout(() => {
             this.screenIsReadOnlyforBU = this.domain.screenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
@@ -122,7 +133,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 ...this.record,
                 "appliesToDM":  this.record.appliesToDM ? 'T' : 'F',
                 "appliesToAPQ": this.record.appliesToAPQ ? 'T' : 'F',
-                "appliesToCm":  this.record.appliesToCm ? 'T' : 'F',
+                "appliesToCM":  this.record.appliesToCM ? 'T' : 'F',
                 "rstatus":      this.domain.newRecord ? 'A' : this.record.rstatus
             },
             "isNew":        this.domain.newRecord,
@@ -137,7 +148,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 let taskTemplate = angular.copy(data.taskTemplate);
                 taskTemplate.appliesToDM = taskTemplate.appliesToDM == 'T' ? true : false;
                 taskTemplate.appliesToAPQ = taskTemplate.appliesToAPQ == 'T' ? true : false;
-                taskTemplate.appliesToCm = taskTemplate.appliesToCm == 'T' ? true : false;
+                taskTemplate.appliesToCM = taskTemplate.appliesToCM == 'T' ? true : false;
                 if (!params.isNew) {
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
                     if (index != -1) {
@@ -500,12 +511,6 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                     columns.splice(index, 1);
                 }
             });
-
-            let index = columns.findIndex(item => item.dataField == 'assignTo');
-            if (index > -1) {
-                // Making assignTo column the 4th column in the list.
-                columns.splice(3, 0, columns.splice(index, 1)[0]);
-            }
         }
         return columns;
     }
@@ -569,7 +574,6 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.domain.currentSelectedRelation.header = data[0].header;
             this.domain.currentSelectedRelation.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
             this.domain.relationRecordEdited = true;
-            this.taskCodeEditInProgress = false;
             this.loadMemoAndAttachments();
             if (this.templateText == "" || this.templateText == null || this.templateText == undefined) {
                 this.findFormMtsn = data[0].taskPlanMtsn;
@@ -628,7 +632,17 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     dmTaskInsertMultiple(relationList) {
-        let taskSequence = 1;
+        let row = this.getSelectedRow();
+        let lastSequence = 0;
+        let isRelationListUpdated = false;
+        if (row) {
+            lastSequence = row.taskSequence;
+            // updateTrailingRows adds 1 to the trailingSequence
+            let trailingSequence = lastSequence + relationList.length;
+            this.updateTrailingRows(lastSequence, trailingSequence);
+            isRelationListUpdated = true;
+        }
+        let taskSequence = lastSequence + 1;
         relationList = relationList.map(row => {
             row.taskCode = row.taskCode;
             row.templateULSN = this.domain.currentSelectedRecord.templateULSN;
@@ -639,6 +653,10 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         relationList.forEach(row => {
             row.dateModified = null;
         });
+        let newSelectedTaskCode = relationList[0].taskCode;
+        if (isRelationListUpdated) {
+            relationList.push(...this.updatedRelations);
+        }
         let params = {
             "lowerTemplateList": relationList,
             "isNew":             true,
@@ -652,21 +670,50 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             } else {
                 this.checkForWarnings(data);
                 if (data.lowerTemplateList && data.lowerTemplateList.length) {
-                    this.domain.currentSelectedRelation = data.lowerTemplateList[0];
-                    data.lowerTemplateList.forEach(relation => {
-                        this.domain.currentRelationGridResults.push(relation);
-                        this.gridListData.push(relation);
-                    });
+                    this.domain.currentRelationGridResults = data.lowerTemplateList;
+                    this.gridListData = data.lowerTemplateList;
+                    let selectedRelation = data.lowerTemplateList.filter(row => row.taskCode == newSelectedTaskCode);
+                    if (!this.isNullOrEmpty(selectedRelation) && selectedRelation.length > 0) {
+                        this.domain.currentSelectedRelation = selectedRelation[0];
+                    } else {
+                        this.domain.currentSelectedRelation = data.lowerTemplateList[0];
+                    }
                     this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = angular.copy(this.gridListData);
                 }
                 this.mapSource = new DevExpress.data.DataSource({
                     "store":    this.gridListData.slice(),
                     "paginate": false
                 });
+                this.updatedRelations = [];
                 this.clearDomainFlags();
                 this.changeSelectedRow();
             }
         });
+    }
+
+    clickResequence() {
+        this.messageDialogBoxService.show(this.getVariMessage('YOU_ARE_ABOUT_TO_RESEQUENCE_TASK_PLAN_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.resequence();
+            }
+        });
+    }
+
+    resequence() {
+        let unSortedList = angular.copy(this.gridListData);
+        let sortedList = this.filter('orderBy')(unSortedList, 'taskSequence');
+        this.updatedRelations = [];
+        this.isResequencing = true;
+        for (let i = 0; i < sortedList.length; i++) {
+            let isCurrentSelectedRelation = lodash.isEqual(sortedList[i], this.domain.currentSelectedRelation);
+            sortedList[i].taskSequence = i + 1;
+            if (!this.domain.newRecord || !isCurrentSelectedRelation) {
+                sortedList[i].isUpdating = "T";
+                this.updatedRelations.push(sortedList[i]);
+            }
+        }
+        this.gridListData = angular.copy(sortedList);
+        this.saveChanges();
     }
 
     checkForWarnings(data) {
@@ -678,10 +725,19 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     createNewRelation() {
+        let row = this.getSelectedRow();
+        let lastSequence = 0;
+        if (row) {
+            lastSequence = row.taskSequence;
+            // updateTrailingRows adds 1 to the trailingSequence
+            let trailingSequence = lastSequence + 1;
+            this.updateTrailingRows(lastSequence, trailingSequence);
+        }
+
         let newRecord = {
             "templateULSN": this.domain.currentSelectedRecord.templateULSN,
             "businessUnit": this.userData.businessUnit,
-            "taskSequence": 1,
+            "taskSequence": lastSequence + 1,
         };
         this.gridListData.push(newRecord);
         this.domain.currentRelationGridResults.push(newRecord);
@@ -693,6 +749,22 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         this.changeSelectedRow();
         this.domain.relationRecordEdited = true;
         this.domain.newRecord = true;
+    }
+
+    getSelectedRow() {
+        let row = gridGetSelectedRowsData(this.gridContainer);
+        return row;
+    }
+
+    updateTrailingRows(lastSequence, trailingSequence) {
+        this.updatedRelations = [];
+        for (let dataIndex = 0; dataIndex < this.gridListData.length; dataIndex++) {
+            if (this.gridListData[dataIndex].taskSequence > lastSequence) {
+                this.gridListData[dataIndex].taskSequence = ++trailingSequence;
+                this.gridListData[dataIndex].isUpdating = "T";
+                this.updatedRelations.push(this.gridListData[dataIndex]);
+            }
+        }
     }
 
     openDeleteConfirmModal() {
@@ -741,8 +813,16 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         if  (gridInstance) {
             gridInstance.saveEditData().then( () => {
                 saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+                    let relations = [ this.domain.currentSelectedRelation ];
+                    let newSelectedTaskCode = this.domain.currentSelectedRelation.taskCode;
+                    if (this.domain.newRecord) {
+                        relations.push(...this.updatedRelations);
+                    } else if (this.isResequencing) {
+                        relations = this.updatedRelations;
+                    }
+                    this.isResequencing = false;
                     let params = {
-                        "lowerTemplateList": [ this.domain.currentSelectedRelation ],
+                        "lowerTemplateList": relations,
                         "isNew":             this.domain.newRecord ? true : false,
                         "businessUnit":      this.userData.businessUnit,
                         "appliesTo":         this.domain.fromModule
@@ -773,31 +853,20 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             });
                         } else {
                             if (data.lowerTemplateList && data.lowerTemplateList.length) {
-                                this.domain.currentSelectedRelation = data.lowerTemplateList[0];
-                                this.domain.currentRelationGridResults.forEach((row, i) => {
-                                    if (row.taskCode == this.domain.currentSelectedRelation.taskCode) {
-                                        this.domain.currentRelationGridResults[i] = this.domain.currentSelectedRelation;
-                                    }
-                                });
-                                this.gridListData.forEach((row, i) => {
-                                    if (row.taskCode == this.domain.currentSelectedRelation.taskCode) {
-                                        this.gridListData[i] = this.domain.currentSelectedRelation;
-                                    }
-                                });
-
-                                if (params.isNew == true) {
-                                    this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].push(angular.copy(data.lowerTemplateList[0]));
+                                this.domain.currentRelationGridResults = data.lowerTemplateList;
+                                this.gridListData = data.lowerTemplateList;
+                                let selectedRelation = data.lowerTemplateList.filter(row => row.taskCode == newSelectedTaskCode);
+                                if (!this.isNullOrEmpty(selectedRelation) && selectedRelation.length > 0) {
+                                    this.domain.currentSelectedRelation = selectedRelation[0];
                                 } else {
-                                    this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].forEach((row, i) => {
-                                        if (row.templateLLSN == this.domain.currentSelectedRelation.templateLLSN) {
-                                            this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN][i] = angular.copy(data.lowerTemplateList[0]);
-                                        }
-                                    });
+                                    this.domain.currentSelectedRelation = data.lowerTemplateList[0];
                                 }
+                                this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = angular.copy(this.gridListData);
                                 this.mapSource = new DevExpress.data.DataSource({
                                     "store":    this.gridListData.slice(),
                                     "paginate": false
                                 });
+                                this.updatedRelations = [];
                                 this.clearDomainFlags();
                                 this.changeSelectedRow();
                             }
