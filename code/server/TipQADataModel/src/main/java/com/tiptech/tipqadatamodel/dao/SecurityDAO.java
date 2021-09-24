@@ -1,4 +1,4 @@
-// LINT_TAG D00899900B487CC2465411E3AD4EEF5D8D65DECCE6DC6BFB1C816FD057ABA8B
+// LINT_TAG 72D534BBA4981341A2CAD641955EAD7B3B4C18E24BC989474DB449894FB127F8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1401,6 +1401,20 @@ public class SecurityDAO extends BaseDAO {
     public AcIdSecgrpRel getAcIdSecgrpRel(Session session, String businessUnit, String loginid) {
         Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
         cr.add(Restrictions.eq("securityGroup", "SUPERUSER"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("loginid", loginid));
+        AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
+        return acIdSecgrpRel;
+    }
+
+    public AcIdSecgrpRel getAcIdSecgrpRel(String businessUnit, String loginid, String securityGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcIdSecgrpRel(session, businessUnit, loginid, securityGroup);
+    }
+
+    public AcIdSecgrpRel getAcIdSecgrpRel(Session session, String businessUnit, String loginid, String securityGroup) {
+        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.in("loginid", loginid));
         AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
