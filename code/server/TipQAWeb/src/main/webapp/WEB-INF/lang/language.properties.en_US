@@ -11181,3 +11181,5 @@ INTERVAL_ITEM_CONTROL = Interval Item Control
 INTERVAL_ITEM_HOURS = Interval Item Hours
 INCREMENT_INTERVAL_ITEM_USE = Increment Interval Item Use
 ASSEMBLY_DETAILS = Assembly Details
+FIELD_ALSO_APPLIES_TO_CM_TASK_PLANNING_ESCALATION=* \= Field also applies to CM Task Planning Escalation
+SEND_EMAILS_WITH_CM_REASSIGNMENTS = Send Emails with CM Reassignments

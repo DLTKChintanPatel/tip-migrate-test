@@ -1,4 +1,4 @@
-// LINT_TAG D7A9BF8EF7909A2ADD78790B984EFFAB8C5EA87F06A43B6C9420B74EEF9C4895
+// LINT_TAG 858C93410EED1E270ECAD3E01AE47FA3AAFC418208C54A38F772FE881C987C86
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -89,6 +89,9 @@ public class CmTypeService {
     
     @Autowired
     private ApqProcessReportDAO apqProcessReportDAO;  // Need to change this to CmProcessReportDAO
+    
+    @Autowired
+    private MemoService memoService;
 
     public CmTypeListResponseDTO getCmTypeList(BaseRequestDTO request) {
         CmTypeListResponseDTO response = new CmTypeListResponseDTO();
@@ -151,6 +154,11 @@ public class CmTypeService {
         cmType.setWhoModified(userInfo.getLoginId());
         cmType.setTypeRev(cmType.getTypeRev() + 1);
 
+
+        if (request.isIsCommentsUpdated()) {
+            cmType.setCommentsMtsn(memoService.saveMemo("CM", cmType.getBusinessUnit(), request.getComments(), cmType.getCommentsMtsn()));
+            // TODO: Update memo hist ?
+        }
         cmTypeDAO.saveOrUpdateCmType(cmType, request.isNewRecord());
         response.setCmType(cmType);
 

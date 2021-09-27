@@ -1,4 +1,4 @@
-// LINT_TAG 2EF7B0AEC5F7F28C3F4AA76A8F1ED5A6DB1B525BD50181B05151054FE9CF119D
+// LINT_TAG 6C58A6E02C99E0DDC8C515A5AE39546ADF3BFFF08EE043B1967E7AE3D4DAF5CE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CmType;
@@ -8,6 +8,8 @@ public class CmTypeSaveOrUpdateRequestDTO extends BaseRequestDTO {
     private CmType cmType;
     private boolean newRecord;
     private Boolean useHistory;
+    private Boolean isCommentsUpdated;
+    private String comments;
 
     public CmType getCmType() {
         return cmType;
@@ -31,5 +33,21 @@ public class CmTypeSaveOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setUseHistory(Boolean useHistory) {
         this.useHistory = useHistory;
+    }
+
+    public Boolean isIsCommentsUpdated() {
+        return isCommentsUpdated;
+    }
+
+    public void setIsCommentsUpdated(Boolean commentsUpdated) {
+        isCommentsUpdated = commentsUpdated;
+    }
+
+    public String getComments() {
+        return comments;
+    }
+
+    public void setComments(String comments) {
+        this.comments = comments;
     }
 }
