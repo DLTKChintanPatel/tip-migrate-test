@@ -1,13 +1,15 @@
+// LINT_TAG 31AE48D669BCC9F204C647B3668B2E22CB65A2D7134E64FF216540164508394
 package com.tiptech.dbupdaterapplication;
 
+import com.google.inject.internal.util.Objects;
 import com.tiptech.dbupdaterapplication.entities.IgnoreColumnsToCompareWithHibernate;
 import com.tiptech.dbupdaterapplication.entities.LegacyOnlyTables;
+import net.sf.jasperreports.engine.export.oasis.DocumentBuilder;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 import javax.swing.JOptionPane;
-import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.FileDialog;
 import java.awt.event.ActionEvent;
@@ -24,7 +26,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
@@ -489,7 +490,9 @@ public class MainMenuActionListeners implements ActionListener {
                                 }
                                 misMatchList.add("\tData Type Mismatch\n\t\t\tSource Column Type: " + sourceProperty.getColmunType() + "\n\t\t\tTarget Column Type: "+ convertType(properties.getColmunType(), databaseType));
                             }
-                            if(alReadyErrorFound) columnCount++;
+                            if(alReadyErrorFound) {
+                                columnCount++;
+                            }
                             sourceColumnProperty.remove(tableName + ":" + properties.getColumnName());
                         }
                     }
@@ -548,9 +551,9 @@ public class MainMenuActionListeners implements ActionListener {
     }
 
 
-    private HashMap<String, HashMap<String, DatabaseColumnProperties> > getSourceDatabaseProperties () {
+    private Map<String, Map<String, DatabaseColumnProperties>> getSourceDatabaseProperties () {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
-        HashMap<String, HashMap<String,DatabaseColumnProperties> > databaseProperties = new HashMap<>();
+        Map<String, Map<String,DatabaseColumnProperties>> databaseProperties = new HashMap<>();
 
         try {
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
@@ -573,15 +576,15 @@ public class MainMenuActionListeners implements ActionListener {
                 String tableName =  tableResults.getString(3);
                 MainMenu.progressBar.setString("Reading table properties " + tableName);
                 ResultSet columnResultSet = metadata.getColumns(catalogName, schemaName, tableName, null);
-                HashMap<String, DatabaseColumnProperties>  tableProperTies = new HashMap<>();
+                Map<String, DatabaseColumnProperties>  tableProperties = new HashMap<>();
                 while (columnResultSet.next()) {
                     String columnName = columnResultSet.getString("COLUMN_NAME").toUpperCase();
                     String columnType = columnResultSet.getString("TYPE_NAME");
                     int columnSize = columnResultSet.getInt("COLUMN_SIZE");
                     int isNullable = columnResultSet.getInt("NULLABLE");
-                    tableProperTies.put(tableName +":" +columnName, new DatabaseColumnProperties(columnName,columnSize,columnType,  isNullable == 1 ));
+                    tableProperties.put(tableName +":" +columnName, new DatabaseColumnProperties(columnName,columnSize,columnType,  isNullable == 1 ));
                 }
-                databaseProperties.put(tableName, tableProperTies);
+                databaseProperties.put(tableName, tableProperties);
                 columnResultSet.close();
             }
         } catch (Exception e) {

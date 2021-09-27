@@ -1,4 +1,4 @@
-// LINT_TAG F047DD6BD90F4D7A2B93C43E90A5E61341CF0846B3E2D323A8A8A75525A6D423
+// LINT_TAG B2B36EB7ACC7D963ADDAD55D76B36624345DEA8A526158F0C33955E2F5121317
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -2258,7 +2258,7 @@ public class InterfaceSAPToTipQaService extends InterfaceSAPService {
         return response;
     }
 
-    private StgRepairOrder populateRepairOrderFromJSON(JsonNode hostRepairOrder, AgentInfoDTO agentInfo, String interfaceTimneZoneId) {
+    private StgRepairOrder populateRepairOrderFromJSON(JsonNode hostRepairOrder, AgentInfoDTO agentInfo, String interfaceTimneZoneId) { //NOPMD
         StgRepairOrder stgRepairOrder = new StgRepairOrder();
         stgRepairOrder.generateDefaultValues(agentInfo);
         stgRepairOrder.setRepairNumber(hostRepairOrder.get("Aufnr").asText());

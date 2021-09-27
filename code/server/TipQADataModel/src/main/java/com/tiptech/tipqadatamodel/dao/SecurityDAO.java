@@ -1,4 +1,4 @@
-// LINT_TAG EEF72A848AADDEF7EB88780532AFCC18ED2E15E60DC27A4E593DA232008C825E
+// LINT_TAG FEC604102DDBA5D081C7C09F3F84F3514167D5D94B18FAD94A887F9B52139D23
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1447,6 +1447,20 @@ public class SecurityDAO extends BaseDAO {
         return acIdSecgrpRel;
     }
 
+    public AcIdSecgrpRel getAcIdSecgrpRel(String businessUnit, String loginid, String securityGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcIdSecgrpRel(session, businessUnit, loginid, securityGroup);
+    }
+
+    public AcIdSecgrpRel getAcIdSecgrpRel(Session session, String businessUnit, String loginid, String securityGroup) {
+        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("loginid", loginid));
+        AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
+        return acIdSecgrpRel;
+    }
+
     public AcIdSecgrpRel getPrimarySecurityGroup (String businessUnit, String loginid) {
         Session session = sessionFactory.getCurrentSession();
         return getPrimarySecurityGroup(session, businessUnit, loginid);
@@ -1683,7 +1697,7 @@ public class SecurityDAO extends BaseDAO {
 
             return sb;
     }
-    
+
     public List<String> getConditionalFormatAllowedBUList(String loginId, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
@@ -1710,8 +1724,8 @@ public class SecurityDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
         for(Object item : queryResult) {
             response.add(StringHelper.getStringValueFromQueryResult(item));
-        }
+    }
         
         return response;
-    }
+}
 }

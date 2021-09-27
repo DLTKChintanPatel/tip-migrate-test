@@ -1,3 +1,4 @@
+// LINT_TAG 464FC683F892040EF732914C84D5301DCB5FED2B4ED6629D50CBE081E9B30D4C
 package com.tiptech.dbupdaterapplication.entities;
 
 public class TriggerDTO {
