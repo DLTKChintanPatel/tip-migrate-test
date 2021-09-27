@@ -1,4 +1,4 @@
-// LINT_TAG 5B6F6F72F8FBEC93275AD6795FC629E95DEBFBE4F6701E0E972074AFDCEDD671
+// LINT_TAG A214CF733C9EEB6DACD4173238787BDCCBABAC1B1BAF642E7AD59633938B0097
 'use strict';
 
 class CmTypeDomain {
@@ -58,7 +58,10 @@ class CmTypeDomain {
             "resetEscIfReassign",
             "reqTaskActionDueDate",
             "sendTaskEmailAssigned",
-            "sendEmailReassigned"
+            "sendEmailReassigned",
+            "sendTaskEmailApproved",
+            "usingCaTrace",
+            "useEmailForCm"
         ];
     }
 
@@ -80,12 +83,16 @@ class CmTypeDomain {
         this.savedCurrentSelectedRecord = {};
         this.savedCmTypeGridData = [];
         this.savedGridSettings = {};
+        this.isCommentsUpdated = false;
+        this.comments = "";
     }
 
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.isCommentsUpdated = false;
+        this.comments = "";
     }
 
     createMapSource() {
