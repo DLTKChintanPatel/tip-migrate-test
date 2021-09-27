@@ -111,15 +111,16 @@ public class CreateDatabaseActionListeners implements ActionListener {
             if (createNewDatabaseGUI.getPasswordField().getForeground().equals(Color.LIGHT_GRAY)) {
                 password = "";
             }*/
-            if(isNewUser) {
-                if(username.isEmpty() || password.isEmpty()) {
-                    showError("Enter Username and Password");
-                    return;
-                }
+            if(isNewUser && username.isEmpty() || password.isEmpty()) {
+                showError("Enter Username and Password");
+                return;
             }
+
         }
 
-        if(selectedTab >= 2) return;
+        if(selectedTab >= 2) {
+            return;
+        }
         JTabbedPane tab = createNewDatabaseGUI.getTabs();
         tab.setEnabledAt(selectedTab,false);
         tab.setEnabledAt(++selectedTab,true);
@@ -144,7 +145,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
     private void performPreviousButtonClick(ActionEvent e) {
         int selectedTab = createNewDatabaseGUI.getTabs().getSelectedIndex();
-        if(selectedTab == 0 ) return;
+        if(selectedTab == 0 ) {
+            return;
+        }
         JTabbedPane tab = createNewDatabaseGUI.getTabs();
         tab.setEnabledAt(selectedTab,false);
         tab.setEnabledAt(--selectedTab,true);
@@ -223,8 +226,11 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 return;
             }
 
-            if("mssql".equalsIgnoreCase(databaseType)) userSql = userSqlForMsSql(username, password);
-            else if("oracle".equalsIgnoreCase(databaseType)) userSql = userSqlForOracle(username, password);
+            if("mssql".equalsIgnoreCase(databaseType)) {
+                userSql = userSqlForMsSql(username, password);
+            } else if("oracle".equalsIgnoreCase(databaseType)) {
+                userSql = userSqlForOracle(username, password);
+            }
         }
 
         String errorMsg = null;

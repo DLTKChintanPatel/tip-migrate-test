@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -339,7 +340,7 @@ public class MainMenuActionListeners implements ActionListener {
         }
 
         Log.appendLog("Reading database properties.\n");
-        HashMap<String, HashMap<String, DatabaseColumnProperties> >  sourceDatabase =  getSourceDatabaseProperties ();
+        Map<String, HashMap<String, DatabaseColumnProperties> > sourceDatabase =  getSourceDatabaseProperties ();
         List<String> tableMismatch = new ArrayList<>();
 
 
@@ -544,7 +545,9 @@ public class MainMenuActionListeners implements ActionListener {
                                 }
                                 misMatchList.add("\tData Type Mismatch\n\t\t\tSource Column Type: " + sourceProperty.getColmunType() + "\n\t\t\tTarget Column Type: "+ convertType(properties.getColmunType(), databaseType));
                             }
-                            if(alReadyErrorFound) columnCount++;
+                            if(alReadyErrorFound) {
+                                columnCount++;
+                            }
                             sourceColumnProperty.remove(tableName + ":" + properties.getColumnName());
                         }
                     }
@@ -603,7 +606,7 @@ public class MainMenuActionListeners implements ActionListener {
     }
 
 
-    private HashMap<String, HashMap<String, DatabaseColumnProperties> > getSourceDatabaseProperties () {
+    private Map<String, HashMap<String, DatabaseColumnProperties> > getSourceDatabaseProperties () {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         HashMap<String, HashMap<String,DatabaseColumnProperties> > databaseProperties = new HashMap<>();
 
