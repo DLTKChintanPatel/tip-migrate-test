@@ -1,4 +1,4 @@
-// LINT_TAG C9025EC20F19A3F26D3F0DB0118A08BBECA53D849F6C07C93ADF4F66A7BA926
+// LINT_TAG 728B5D8A1DA910A14CFBF4AE6B6AD5F13C05E20C31BB456B3926EB69836DC277
 package com.tiptech.dbupdaterapplication;
 
 import javax.swing.AbstractButton;
@@ -10,10 +10,12 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
+import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.JTextPane;
 import java.awt.Cursor;
+import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.TextArea;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -33,7 +35,7 @@ public class MainMenu extends JFrame {
     private JButton  applyLicenceButton;
     private JButton createNewDatabaseButton;
     private JCheckBox manualInstallCheckBox;
-    private TextArea logs;
+    private JTextPane logs;
     private MainMenuActionListeners actionListeners;
     static JProgressBar progressBar;
 
@@ -47,7 +49,6 @@ public class MainMenu extends JFrame {
         actionListeners = new MainMenuActionListeners(this);
         this.createGui();
         repaint();
-        Log.log = this.logs;
         boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", true);
         if(checkConnection() && hasTipQADirectory) {
             checkVersion(true, false);
@@ -183,16 +184,21 @@ public class MainMenu extends JFrame {
 
         leftPanel.add(directory);
 
-        logs = new TextArea();
-        logs.setBounds(5,120,445,400);
+        logs = Log.getInstance();
         logs.setEditable(false);
+        JScrollPane logScrollPane = new JScrollPane(logs);
+        logScrollPane.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        logScrollPane.setPreferredSize(new Dimension(250, 155));
+        logScrollPane.setMinimumSize(new Dimension(10, 10));
+        logScrollPane.setBounds(5,120,445,400);
         progressBar = new JProgressBar(0, 100);
         progressBar.setValue(0);
         progressBar.setBounds(5, 530, 445, 25);
         progressBar.setStringPainted(true);
         progressBar.setVisible(false);
         leftPanel.add(progressBar);
-        leftPanel.add(logs);
+        leftPanel.add(logScrollPane);
         return leftPanel;
     }
     

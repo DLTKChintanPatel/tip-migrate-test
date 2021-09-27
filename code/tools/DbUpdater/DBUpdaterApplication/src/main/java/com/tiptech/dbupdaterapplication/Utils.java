@@ -1,8 +1,5 @@
 package com.tiptech.dbupdaterapplication;
 
-import com.tiptech.dbupdaterapplication.utils.Enums;
-import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 
 import javax.swing.JFileChooser;
 import java.io.BufferedInputStream;
@@ -16,19 +13,9 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.util.ArrayList;
 import java.util.Enumeration;
-import java.util.List;
-import java.util.Set;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
-import java.util.stream.Collectors;
 
 public class Utils {
     public static void saveDirectory(String directory) {
@@ -160,31 +147,4 @@ public class Utils {
         }
         return true;
     }
-
-    public static String getDBTimeZoneOffset() throws Exception{
-        String timeZoneOffset = null;
-        ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
-        Connection connection = DatabaseConnection.makeConnection(connectionSettings);
-        String sql = null;
-        if(connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.MSSQL.getValue())) {
-            sql = "SELECT  FORMAT(SYSDATETIMEOFFSET(), 'zzz')";
-        } else {
-            sql = "SELECT TO_CHAR(SYSTIMESTAMP, 'TZR') FROM dual";
-        }
-        ResultSet queryResult = DatabaseConnection.runSqlQuery(connection, sql);
-        if(queryResult.next()) {
-            timeZoneOffset = queryResult.getString(1);
-        }
-        connection.close();
-        return timeZoneOffset;
-    }
-
-    public static String getDBTimeZoneID() throws Exception{
-        String dbTimeZoneOffset = getDBTimeZoneOffset();
-        DateUtils dateUtils  = new DateUtils();
-        List<TimeZoneInfo> timeZoneInfoListOfCurrentOffset = dateUtils.getAllTimeZoneList().stream().filter(timeZoneInfo -> timeZoneInfo.getOffset().equals(dbTimeZoneOffset))
-                .collect(Collectors.toList());
-        return timeZoneInfoListOfCurrentOffset.get(0).getZoneId();
-    }
-
 }

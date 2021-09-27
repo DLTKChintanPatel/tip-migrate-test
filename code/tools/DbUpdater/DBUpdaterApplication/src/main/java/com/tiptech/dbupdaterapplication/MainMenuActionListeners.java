@@ -2,6 +2,8 @@ package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.IgnoreColumnsToCompareWithHibernate;
 import com.tiptech.dbupdaterapplication.entities.LegacyOnlyTables;
+import com.tiptech.dbupdaterapplication.entities.TimeZoneSelectModal;
+import com.tiptech.dbupdaterapplication.utils.Enums;
 import org.apache.commons.io.IOUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -716,6 +718,12 @@ public class MainMenuActionListeners implements ActionListener {
     private boolean update(DbUpdaterSwingWorker swingWorker) {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         try {
+            String timeZoneScriptFileName = connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.ORACLE.getValue()) ?
+                    "o210902b" : "m210902b";
+            if(!SQLQueryHelper.isScriptAlreadyExecuted(connectionSettings, timeZoneScriptFileName, "10.0.0.16")) {
+                String severTimeZoneOffset = SQLQueryHelper.getDBTimeZoneOffset(connectionSettings);
+                DatabaseConnection.severTimeZoneId = TimeZoneSelectModal.showModal(severTimeZoneOffset);
+            }
             DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update", swingWorker);
             Log.appendLog("Database update process has been completed.");
             return true;

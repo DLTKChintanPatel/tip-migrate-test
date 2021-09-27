@@ -1,4 +1,4 @@
-// LINT_TAG DA47CE6196FD2D48F53BFD7DE996829ED587D496DFE381F90F3A5DEE278C0EED
+// LINT_TAG 9B205440DEF309170CF62A367BF0A7F9F8C25E93689FD92754F49719DAD47544
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.convertriresult.main.ConvertRiResult;
@@ -32,6 +32,7 @@ public class DatabaseConnection {
     public static final String TYPE_ORACLE = "oracle";
     public static final String TYPE_MSSQL = "mssql";
     public static final String CONVERT_RI_RESULT_JAR = "ConvertRiResult.jar";
+    public static String severTimeZoneId = TimeZone.getDefault().getID();
 
     public static void runSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
@@ -251,7 +252,6 @@ public class DatabaseConnection {
         try {
             if(isMsSQL) {
                 if (file.getName().equals("m210902b.sql")) {
-                    String  severTimeZoneId = Utils.getDBTimeZoneID();
                     sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
                             " -v timeZoneId = \"" + severTimeZoneId + "\" -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
                 } else {
@@ -275,7 +275,6 @@ public class DatabaseConnection {
 
             if(!isMsSQL){
                 if (file.getName().equals("o210902b.sql")) {
-                    String severTimeZoneId = Utils.getDBTimeZoneID();
                     CommandLineParameter commandLineParameter = new CommandLineParameter(
                             "timeZoneId",
                             "varchar2(35)",

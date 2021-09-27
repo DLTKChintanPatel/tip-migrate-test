@@ -1,5 +1,6 @@
 package com.tiptech.dbupdaterapplication;
 
+import com.tiptech.dbupdaterapplication.entities.TimeZoneSelectModal;
 import com.tiptech.tipqadatamodel.domain.DomainBase;
 import org.hibernate.SessionFactory;
 import org.w3c.dom.Document;
@@ -179,7 +180,6 @@ public class CreateDatabaseActionListeners implements ActionListener {
             @Override
             protected void done() {
                 try {
-                    Notifications.showNotification();
                     MainMenu.completeProgressBar();
                     mainMenu.enableDisableCreateDatabaseButton(true);
                 }
@@ -259,6 +259,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
             Log.appendLog("The database " + databaseName + " has been created successfully.\n");
 
+            String severTimeZoneOffset = SQLQueryHelper.getDBTimeZoneOffset(connectionSettings);
+            DatabaseConnection.severTimeZoneId = TimeZoneSelectModal.showModal(severTimeZoneOffset);
+
             MainMenu.progressBar.setString("Creating tables from hibernate file");
             
             currentStep = "creating database table from hibernate";
@@ -332,7 +335,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                     showError(errorMsg);
                 }
             }
-
+            Notifications.showNotification();
             Log.appendLineBreak();
         }
     }
