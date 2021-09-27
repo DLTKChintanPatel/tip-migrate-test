@@ -1,4 +1,4 @@
-// LINT_TAG 9360EC8CEC7D2799F46E7A81518B2C5F71409DBBC7B5DF874E56158864B08180
+// LINT_TAG 39BB15A2ED6D28A92BB59A16AFD1B07B5DFB89070C70551E704E1610E3FE6A89
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -24,6 +24,8 @@ import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductStd;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
+import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
@@ -43,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
@@ -60,6 +63,10 @@ import com.tiptech.tipqadatamodel.dto.RskTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
+import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -3676,6 +3683,84 @@ public class NotificationTemplateService {
         return res;
     }
 
+    public Pair<Boolean,Set<String>> writeEmailRecordForCm(CmRecord cmRecord, String templateDescription, String comments,
+                                                           String toId, String ccLoginId, boolean escalation,
+                                                           boolean isTaskAssignee, CmTaskPlan taskPlanRecord, boolean forApprovals) throws  Exception {
+        Pair<Boolean,Set<String>> res = new Pair<>(false, new HashSet<>());
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            res = writeEmailRecordForCm(session, cmRecord, templateDescription, comments,
+                    toId, ccLoginId, escalation,
+                    isTaskAssignee, taskPlanRecord, forApprovals);
+
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            throw e;
+        } finally {
+            session.close();
+        }
+        return res;
+    }
+
+    public boolean sendCmSubscriptionEmailsWhileProcessing(CmRecord cmRecord,
+                                                            String comments, String changedToStatus,
+                                                            Set<String> ignoreLoginIds) {
+        boolean result;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(cmRecord.getBusinessUnit());
+            String templateDescription = "Default CM Notification Template";
+            GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "CM", businessUnitList);
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, subscriberNotificationTemplate);
+            }
+
+            subscriberNotificationTemplate.setSubject("You have Subscribed to CM Document " + cmRecord.getCmnumber() + " and the Status has Changed to " + changedToStatus);
+            Set<String> subscriberLogins = new HashSet<>();
+            Map<String, String> subscriberEmailByLogin = new HashMap<>();
+            getCmSubscriptions(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), subscriberLogins,
+                    subscriberEmailByLogin);
+            if (ignoreLoginIds != null && !ignoreLoginIds.isEmpty()) {
+                subscriberLogins.removeAll(ignoreLoginIds);
+            }
+            result = sendCmEmail(session, subscriberNotificationTemplate, templateDescription, false, cmRecord,
+                    this.getEmailOptions(session, cmRecord.getBusinessUnit()), "U", comments, subscriberLogins,
+                    new HashSet<>(), subscriberEmailByLogin, null, false);
+            tx.commit();
+        } catch (Exception ex) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            result = false;
+        } finally {
+            session.close();
+        }
+        return result;
+    }
+
+    private void getCmSubscriptions(Session session, long cmsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
+        List<ApqSubscriptionInfoDTO> subscriptions = subscriptionDAO.getApqSubscriptionListByApqsn(session, cmsn, bu, true);
+        for (ApqSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginid();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+        }
+        //TODO: need to do after subscription has been completed
+    }
+
     private TEmailOptions getEmailOptions(Session session, String businessUnit) throws Exception {
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, businessUnit, "CRONS", "EMAIL",
                 "CRONS");
@@ -3870,6 +3955,110 @@ public class NotificationTemplateService {
         }
         session.flush();
         return response;
+    }
+
+
+    public void populateTemplateFieldsForCm(GNotificationTemplate template, CmRecord cmRecord, String comments,
+                                             TEmailOptions emailOptions, String formattedWhoResp, CmTaskPlan taskPlanRecord) {
+
+        template.setContentText(populateFieldsForCm(template.getContentText(), cmRecord, false, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        template.setSubject(populateFieldsForCm(template.getSubject(), cmRecord, true, comments, emailOptions,
+                formattedWhoResp, taskPlanRecord));
+        // to handle default notifications
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
+
+    public String populateFieldsForCm(String text, CmRecord cmRecord, boolean forSubject, String comments,
+                                       TEmailOptions emailOptions, String formattedWhoResp, CmTaskPlan taskPlanRecord) {
+
+        if (text.contains(generateKeyForFields("Record Link"))) {
+            if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
+                String recordLink = " <baseUrl>?state=app.changemanagement" +
+                        ".cmidentification&cmsn=<cmsn>&businessUnit=<businessUnit> ";
+                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<cmsn>", String.valueOf(cmRecord.getCmsn()));
+                recordLink = recordLink.replace("<businessUnit>", cmRecord.getBusinessUnit());
+                text = text.replace(generateKeyForFields("Record Link"), recordLink);
+            } else {
+                text = text.replace(generateKeyForFields("Record Link"), "");
+            }
+        }
+        text = text.replace(generateKeyForFields("CM Number"), cmRecord.getCmnumber());
+        text = text.replace(generateKeyForFields("CM Type"), cmRecord.getCmType());
+        text = text.replace(generateKeyForFields("CM Status"), cmRecord.getCmStatus());
+        text = text.replace(generateKeyForFields("Date Created"),
+                sanitizeString(getDateString(cmRecord.getCmDateCreat())));
+        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(cmRecord.getCmSupplier()));
+        String supplierName = "";
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(cmRecord.getBusinessUnit());
+        GVendor vendor = supplierDAO.getSupplier(cmRecord.getCmSupplier(), cmRecord.getBusinessUnit(),
+                businessUnit.getParentBu());
+        if (vendor != null) {
+            supplierName = vendor.getVName();
+        }
+        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(cmRecord.getCmPn()));
+        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(cmRecord.getCmPo()));
+        text = text.replace(generateKeyForFields("Project"), sanitizeString(cmRecord.getCmProject()));
+        text = text.replace(generateKeyForFields("Owner"), sanitizeString(cmRecord.getOwner()));
+        text = text.replace(generateKeyForFields("Date Due"), getDateString(cmRecord.getDueDate()));
+        text = text.replace(generateKeyForFields("Date Extended"), getDateString(cmRecord.getCmExtension()));
+        text = text.replace(generateKeyForFields("Date Modified"), getDateString(cmRecord.getDateModified()));
+        text = text.replace(generateKeyForFields("Who Modified"), sanitizeString(cmRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("Who Modified Details"), getLoginIdDetailsString(cmRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("CM Who Resp"), sanitizeString(cmRecord.getCmWhoResp()));
+        text = text.replace(generateKeyForFields("CM Who Resp Details"), getLoginIdDetailsString(cmRecord.getCmWhoResp()));
+        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskCode() : null));
+        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskDesc() : null));
+        text = text.replace(generateKeyForFields("Task Due Date"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateActionDue() : null));
+
+        text = text.replace(generateKeyForFields("Business Unit"), sanitizeString(cmRecord.getBusinessUnit()));
+        text = text.replace(generateKeyForFields("CM Summary"), sanitizeString(cmRecord.getCmSummary()));
+        text = text.replace(generateKeyForFields("DATE_MODIFIED"), getDateString(cmRecord.getDateModified()));
+
+
+        if (!forSubject) {
+            // Extra fields to support default Notifications
+            text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
+            if (isNullorEmpty(comments)) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+            } else {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            }
+        }
+        return text;
+    }
+
+    private boolean sendCmEmail(Session session, GNotificationTemplate notificationTemplate, String templateDescription,
+                                 boolean escalation, CmRecord cmRecord, TEmailOptions emailOptions, String rtype,
+                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
+                                 Map<String, String> emailByLogin, CmTaskPlan taskPlanRecord, boolean forApprovals){
+        if (!primaryLogins.isEmpty()) {
+            //Format assigned to
+            String formattedWhoResp = "";
+            Set<String> assignedToLogin = new HashSet<>();
+            Map<String, String> assignedToEmailByLogin = new HashMap<>();
+            Map<String, String> assignedNameByLogin = new HashMap<>();
+            processRecipientIdForEmail(session, cmRecord.getCmWhoResp(), cmRecord.getBusinessUnit(),
+                    assignedToEmailByLogin, assignedToEmailByLogin,
+                    new HashSet<>(), new HashSet<>(),
+                    MODULE_NAME.CM, false, forApprovals);
+            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
+            //Format assigned to ends
+
+            populateTemplateFieldsForCm(notificationTemplate, cmRecord, comments, emailOptions, formattedWhoResp, taskPlanRecord);
+
+            return sendCommonRecordEmail(notificationTemplate, templateDescription,
+                    primaryLogins, ccLogins, emailByLogin,
+                    "Change Management", cmRecord.getCmWhoResp(), rtype, cmRecord.getCmnumber(),
+                    emailOptions, escalation);
+        } else {
+            return true;
+        }
     }
 
     @Transactional
@@ -4823,5 +5012,364 @@ public class NotificationTemplateService {
             }
         }
         return text;
+    }
+
+    public Boolean writeEmailRecordForInventoryMasterConditionalFormat(TCMInventoryRecordDTO inventoryRecordDTO, ConditionalFormat conditionalFormat, String toLoginId) throws Exception {
+        Boolean response = false;
+        AcIds ownerAcId = businessUnitDAO.getAcIds(conditionalFormat.getOwnerId());
+        
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(inventoryRecordDTO.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        }
+        
+        List<String> buList = new ArrayList<>();
+        if (ownerAcId != null) {
+            buList.add(ownerAcId.getDfltBusinessUnit());
+        }
+        GNotificationTemplate notificationTemplate = null;
+
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
+        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Inventory Item Number:<br>Inventory Item Number: <Inventory Item Number><br>Shelf Life Expiration Date: <Shelf Life Expiration Date><br>Shelf Life WIP Expiration Date: <Shelf Life WIP Expiration Date><br>";
+        if (!inventoryRecordDTO.getInventoryItemNumber().trim().isEmpty()) {
+            text = text.replace(generateKeyForFields(true, "Inventory Item Number"), sanitizeString(inventoryRecordDTO.getInventoryItemNumber()));
+        }
+        if (inventoryRecordDTO.getShelfLifeExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), sanitizeString(formatter.format(inventoryRecordDTO.getShelfLifeExpirationDate())));
+        }
+        if (inventoryRecordDTO.getShelfLifeWipExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Shelf Life WIP Expiration Date"), sanitizeString(formatter.format(inventoryRecordDTO.getShelfLifeWipExpirationDate())));
+        }
+
+        if (notificationTemplate == null) {
+            notificationTemplate = new GNotificationTemplate();
+            notificationTemplate.setBusinessUnit(inventoryRecordDTO.getBusinessUnit());
+            notificationTemplate.setContent("");
+            notificationTemplate.setContentText(text);
+            notificationTemplate.setFromEmail("SMTP_USERNAME");
+            notificationTemplate.setModuleType(conditionalFormat.getModuleType());
+            notificationTemplate.setSubject("Conditional Format Warning Notification");
+            notificationTemplate.setDescription(conditionalFormat.getFormatName());
+        }
+        
+        Date today = dateUtils.getCurrentUTCDate();
+        List<String> toEmails = new ArrayList<>();
+        AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
+        if (acIds != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
+            toEmails.add(acIds.getEmail());
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+            emailMsg.setMessageType(conditionalFormat.getModuleType());
+            response = sendEmailAndInsertLogEmail(emailMsg, today,
+                    getEmailErrorTextHeader(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    getEmailSuccessfulMessage(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    emailOptions);
+        }
+        
+        return response;
+    }
+
+    public Boolean writeEmailRecordForViewTransactionConditionalFormat(ViewTransactionDTO viewTransactionDTO, ConditionalFormat conditionalFormat, String toLoginId) throws Exception {
+        Boolean response = false;
+        AcIds ownerAcId = businessUnitDAO.getAcIds(conditionalFormat.getOwnerId());
+
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(viewTransactionDTO.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        }
+
+        List<String> buList = new ArrayList<>();
+        if (ownerAcId != null) {
+            buList.add(ownerAcId.getDfltBusinessUnit());
+        }
+        GNotificationTemplate notificationTemplate = null;
+
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
+        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Inventory Item Number:<br>Inventory Item Number: <Inventory Item Number><br>Shelf Life Expiration Date: <Shelf Life Expiration Date><br>Room Temperature Expiration Date: <Room Temperature Expiration Date><br>";
+        if (!viewTransactionDTO.getInventoryItemNumber().trim().isEmpty()) {
+            text = text.replace(generateKeyForFields(true, "Inventory Item Number"), sanitizeString(viewTransactionDTO.getInventoryItemNumber()));
+        }
+        if (viewTransactionDTO.getShelfLifeExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), sanitizeString(formatter.format(viewTransactionDTO.getShelfLifeExpirationDate())));
+        }
+        if (viewTransactionDTO.getRoomTemperatureExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Room Temperature Expiration Date"), sanitizeString(formatter.format(viewTransactionDTO.getRoomTemperatureExpirationDate())));
+        }
+
+        if (notificationTemplate == null) {
+            notificationTemplate = new GNotificationTemplate();
+            notificationTemplate.setBusinessUnit(viewTransactionDTO.getBusinessUnit());
+            notificationTemplate.setContent("");
+            notificationTemplate.setContentText(text);
+            notificationTemplate.setFromEmail("SMTP_USERNAME");
+            notificationTemplate.setModuleType(conditionalFormat.getModuleType());
+            notificationTemplate.setSubject("Conditional Format Warning Notification");
+            notificationTemplate.setDescription(conditionalFormat.getFormatName());
+        }
+
+        Date today = dateUtils.getCurrentUTCDate();
+        List<String> toEmails = new ArrayList<>();
+        AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
+        if (acIds != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
+            toEmails.add(acIds.getEmail());
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+            emailMsg.setMessageType(conditionalFormat.getModuleType());
+            response = sendEmailAndInsertLogEmail(emailMsg, today,
+                    getEmailErrorTextHeader(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    getEmailSuccessfulMessage(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    emailOptions);
+        }
+        
+        return response;
+    }
+
+    public Boolean writeEmailRecordForViewAllocationConditionalFormat(ViewAllocationDTO viewAllocationDTO, ConditionalFormat conditionalFormat, String toLoginId) throws Exception {
+        Boolean response = false;
+        AcIds ownerAcId = businessUnitDAO.getAcIds(conditionalFormat.getOwnerId());
+
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(viewAllocationDTO.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        }
+
+        List<String> buList = new ArrayList<>();
+        if (ownerAcId != null) {
+            buList.add(ownerAcId.getDfltBusinessUnit());
+        }
+        GNotificationTemplate notificationTemplate = null;
+
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
+        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Work Order:<br>Work Order: <Work Order><br>Inventory Item Number: <Inventory Item Number><br>Shelf Life Expiration Date: <Shelf Life Expiration Date><br>Shelf Life WIP Expiration Date: <Shelf Life WIP Expiration Date><br>Room Temperature Expiration Date: <Room Temperature Expiration Date><br>";
+        if (!viewAllocationDTO.getWorkOrder().trim().isEmpty()) {
+            text = text.replace(generateKeyForFields(true, "Work Order"), sanitizeString(viewAllocationDTO.getWorkOrder()));
+        }
+        if (!viewAllocationDTO.getInventoryItemNumber().trim().isEmpty()) {
+            text = text.replace(generateKeyForFields(true, "Inventory Item Number"), sanitizeString(viewAllocationDTO.getInventoryItemNumber()));
+        }
+        if (viewAllocationDTO.getShelfLifeExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), sanitizeString(formatter.format(viewAllocationDTO.getShelfLifeExpirationDate())));
+        }
+        if(viewAllocationDTO.getShelfLifeWipExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Shelf Life WIP Expiration Date"), sanitizeString(formatter.format(viewAllocationDTO.getShelfLifeWipExpirationDate())));
+        }
+        if (viewAllocationDTO.getRoomTemperatureExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Room Temperature Expiration Date"), sanitizeString(formatter.format(viewAllocationDTO.getRoomTemperatureExpirationDate())));
+        }
+
+        if (notificationTemplate == null) {
+            notificationTemplate = new GNotificationTemplate();
+            notificationTemplate.setBusinessUnit(viewAllocationDTO.getBusinessUnit());
+            notificationTemplate.setContent("");
+            notificationTemplate.setContentText(text);
+            notificationTemplate.setFromEmail("SMTP_USERNAME");
+            notificationTemplate.setModuleType(conditionalFormat.getModuleType());
+            notificationTemplate.setSubject("Conditional Format Warning Notification");
+            notificationTemplate.setDescription(conditionalFormat.getFormatName());
+        }
+
+        Date today = dateUtils.getCurrentUTCDate();
+        List<String> toEmails = new ArrayList<>();
+        AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
+        if (acIds != null && acIds.getEmail() != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
+            toEmails.add(acIds.getEmail());
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+            emailMsg.setMessageType(conditionalFormat.getModuleType());
+            response = sendEmailAndInsertLogEmail(emailMsg, today,
+                    getEmailErrorTextHeader(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    getEmailSuccessfulMessage(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    emailOptions);
+        }
+        
+        return response;
+    }
+
+    public Boolean writeEmailRecordForShopFloorConditionalFormat(SFEWorkOrderDTO sfeWorkOrderDTO, ConditionalFormat conditionalFormat, String toLoginId,
+                                                                 boolean excludeOperation, boolean excludeMaterial) throws Exception {
+        Boolean response = false;
+        AcIds ownerAcId = businessUnitDAO.getAcIds(conditionalFormat.getOwnerId());
+
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(sfeWorkOrderDTO.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        }
+
+        List<String> buList = new ArrayList<>();
+        if (ownerAcId != null) {
+            buList.add(ownerAcId.getDfltBusinessUnit());
+        }
+        GNotificationTemplate notificationTemplate = null;
+
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM yyyy");
+        String text = "The Condition " + conditionalFormat.getFormatName() + " has been met for the following Work Order:<br>Work Order: <Work Order><br>Operation Code: <Operation Code><br>Step Order: <Step Order><br>Inventory Item Number: <Inventory Item Number><br>Shelf Life Expiration Date: <Shelf Life Expiration Date><br>Shelf Life WIP Expiration Date: <Shelf Life WIP Expiration Date><br>Room Temperature Expiration Date: <Room Temperature Expiration Date><br>";
+        if (!sfeWorkOrderDTO.getWorkOrder().trim().isEmpty()) {
+            text = text.replace(generateKeyForFields(true, "Work Order"), sanitizeString(sfeWorkOrderDTO.getWorkOrder()));
+        }
+        if (!sfeWorkOrderDTO.getOperationCode().trim().isEmpty()) {
+            text = text.replace(generateKeyForFields(true, "Operation Code"), excludeOperation ? "" : sanitizeString(sfeWorkOrderDTO.getOperationCode()));
+        }
+        if (sfeWorkOrderDTO.getStepOrder() != 0) {
+            text = text.replace(generateKeyForFields(true, "Step Order"), excludeOperation ? "" : String.valueOf(sfeWorkOrderDTO.getStepOrder()));
+        }
+        if (!sfeWorkOrderDTO.getInventoryItemNumber().trim().isEmpty()) {
+            text = text.replace(generateKeyForFields(true, "Inventory Item Number"), excludeMaterial ? "" : sanitizeString(sfeWorkOrderDTO.getInventoryItemNumber()));
+        }
+        if (sfeWorkOrderDTO.getShelfLifeExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Shelf Life Expiration Date"), excludeMaterial ? "" : sanitizeString(formatter.format(sfeWorkOrderDTO.getShelfLifeExpirationDate())));
+        }
+        if (sfeWorkOrderDTO.getShelfLifeWipExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Shelf Life WIP Expiration Date"), excludeMaterial ? "" : sanitizeString(formatter.format(sfeWorkOrderDTO.getShelfLifeWipExpirationDate())));
+        }
+        if (sfeWorkOrderDTO.getRoomTemperatureExpirationDate() != null) {
+            text = text.replace(generateKeyForFields(true, "Room Temperature Expiration Date"), excludeMaterial ? "" : sanitizeString(formatter.format(sfeWorkOrderDTO.getRoomTemperatureExpirationDate())));
+        }
+
+        if (notificationTemplate == null) {
+            notificationTemplate = new GNotificationTemplate();
+            notificationTemplate.setBusinessUnit(sfeWorkOrderDTO.getBusinessUnit());
+            notificationTemplate.setContent("");
+            notificationTemplate.setContentText(text);
+            notificationTemplate.setFromEmail("SMTP_USERNAME");
+            notificationTemplate.setModuleType(conditionalFormat.getModuleType());
+            notificationTemplate.setSubject("Conditional Format Warning Notification");
+            notificationTemplate.setDescription(conditionalFormat.getFormatName());
+        }
+
+        Date today = dateUtils.getCurrentUTCDate();
+        List<String> toEmails = new ArrayList<>();
+        AcIds acIds = businessUnitDAO.getAcIds(toLoginId);
+        if (acIds != null && acIds.getEmail() != null && !acIds.getEmail().trim().isEmpty()) {
+            toEmails.add(acIds.getEmail());
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+            emailMsg.setMessageType(conditionalFormat.getModuleType());
+            response = sendEmailAndInsertLogEmail(emailMsg, today,
+                    getEmailErrorTextHeader(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    getEmailSuccessfulMessage(conditionalFormat.getModuleType(), "Conditional Format", conditionalFormat.getFormatName(), acIds.getLoginid()),
+                    emailOptions);
+        }
+        
+        return response;
+    }
+
+    public Pair<Boolean,Set<String>> writeEmailRecordForCm(Session session, CmRecord cmRecord, String templateDescription, String comments,
+                                                            String toId, String ccLoginId, boolean escalation,
+                                                            boolean isTaskAssignee, CmTaskPlan taskPlanRecord,  boolean forApprovals) throws Exception {
+        boolean result;
+        String taskAssignedTo = taskPlanRecord != null ? taskPlanRecord.getAssignTo() : null;
+        Pair<Boolean,Set<String>> response = new Pair<>(true, new HashSet<>());
+        if (cmRecord != null) {
+            if (templateDescription == null || templateDescription.isEmpty()) {
+                templateDescription = escalation ? "Default Escalation Template" :
+                        (isTaskAssignee? "Default Task Plan Template" : "Default CM Notification Template");
+            }
+            TEmailOptions emailOptions = this.getEmailOptions(session, cmRecord.getBusinessUnit());
+
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(cmRecord.getBusinessUnit());
+
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session,
+                    templateDescription, "CM", businessUnitList);
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if (notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate = null;
+            }
+
+            Map<String, String> emailByLogin = new HashMap<>();
+            Map<String, String> nameByLogin = new HashMap<>();
+            Set<String> primaryLogins = new HashSet<>();
+            Set<String> ccLogins = new HashSet<>();
+
+            if (StringUtils.isEmpty(toId)) {
+                toId = cmRecord.getCmWhoResp();
+            }
+            String rtype = processRecipientIdForEmail(session, toId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.CM, false, forApprovals);
+            if ("U".equals(rtype) && escalation && !updateCCForEscalation(session, ccLogins, !isTaskAssignee ? cmRecord.getCmWhoResp() : taskAssignedTo,
+                    toId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.CM)) {
+                return response;
+            }
+
+            if (!toId.equals(cmRecord.getCmWhoResp()) && !escalation && !isTaskAssignee) {
+                toId = cmRecord.getCmWhoResp();
+                rtype = processRecipientIdForEmail(session, toId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.CM, false, forApprovals);
+            }
+
+            if (StringUtils.isNotEmpty(ccLoginId)) {
+                processRecipientIdForEmail(session, ccLoginId, cmRecord.getBusinessUnit(), emailByLogin, nameByLogin, primaryLogins, ccLogins, MODULE_NAME.CM, true, forApprovals);
+            }
+
+            ccLogins.removeAll(primaryLogins);
+
+            String userLogin = "";
+            try {
+                userLogin = userInfo.getLoginId();
+            } catch (Exception ex) {
+                // will arrive here if coming from cron job, as there is no userInfo object
+            }
+
+            primaryLogins.remove(userLogin);
+            ccLogins.remove(userLogin);
+
+            if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
+                primaryLogins.add(userLogin);
+            }
+
+            String sep = System.lineSeparator();
+
+            if (isTaskAssignee) {
+                notificationTemplate.setContentText(
+                        notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
+                                "email because one or more tasks have been assigned to you. Please review the document for further details.<b>");
+            }
+
+            result = sendCmEmail(session, notificationTemplate, templateDescription,
+                    escalation, cmRecord, emailOptions, rtype,
+                    comments, primaryLogins, ccLogins, emailByLogin, taskPlanRecord, forApprovals);
+            response = new Pair<>(result, primaryLogins);
+        }
+        session.flush();
+        return response;
+    }
+
+    @Transactional
+    public EmailResponseDTO writeEmailRecordForCmEscalation(CmRecord cmRecord, String templateDescription, String comments,
+                                                             boolean isTaskAssignee, CmTaskPlan taskPlanRecord) throws Exception {
+
+        boolean isEmailSent = false;
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
+        emailResponse.setSentSuccess(false);
+        AcIds acIds = null;
+        String toId = "";
+        String lastEscLoginid = (isTaskAssignee) ? taskPlanRecord.getLastEscLoginid() : cmRecord.getLastEscLoginid();
+
+        if (!isNullorEmpty(lastEscLoginid)) {
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(lastEscLoginid, cmRecord.getBusinessUnit());
+            if (acIdsBums != null) {
+                toId = acIdsBums.getSupervisor();
+            }
+        } else {
+            toId = (isTaskAssignee) ? taskPlanRecord.getAssignTo() : cmRecord.getCmWhoResp();
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        if (!isNullorEmpty(toId)) {
+            isEmailSent = writeEmailRecordForCm(session, cmRecord, templateDescription, comments,
+                    toId, null, true,
+                    isTaskAssignee, taskPlanRecord, false).getLeft();
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+        }
+        if(!isNullorEmpty(toId) && !TipUtils.isApprovalGroup(toId)) {
+            acIds = businessUnitDAO.getAcIds(session, toId);
+        }
+        if (isEmailSent) {
+            emailResponse.setLastSuccessfulSentId(acIds);
+            emailResponse.setSentSuccess(true);
+        }
+
+        return emailResponse;
     }
 }
