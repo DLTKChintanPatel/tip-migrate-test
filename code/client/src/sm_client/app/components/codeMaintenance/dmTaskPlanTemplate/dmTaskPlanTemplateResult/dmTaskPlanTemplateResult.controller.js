@@ -459,24 +459,24 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
+                        $('<div class="col-sm-9">')
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.assignTo,
                                 "inputAttr": {
-                                    'style': "text-transform: uppercase"
+                                    //'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
-                                    this.domain.relationRecordEdited = true;
-                                    this.refreshDataGrid();
+                                    self.domain.relationRecordEdited = true;
+                                    self.refreshDataGrid();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && (!self.objectIsEmpty(self.domain.currentSelectedRelation) && self.domain.currentSelectedRecord.rstatus == 'A' ) && !self.screenIsReadOnlyforBU) {
                             let template = "";
-                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                            template += `<div class="col-sm-2"><i class="fa fa-ellipsis-v pull-right form-control-feedback"
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
-                            template += `</i>`;
+                            template += `</i></div>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
@@ -511,7 +511,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                     columns.splice(index, 1);
                 }
             });
-        }
+            }
         return columns;
     }
 
@@ -676,7 +676,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                     if (!this.isNullOrEmpty(selectedRelation) && selectedRelation.length > 0) {
                         this.domain.currentSelectedRelation = selectedRelation[0];
                     } else {
-                        this.domain.currentSelectedRelation = data.lowerTemplateList[0];
+                    this.domain.currentSelectedRelation = data.lowerTemplateList[0];
                     }
                     this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = angular.copy(this.gridListData);
                 }
@@ -859,8 +859,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                 if (!this.isNullOrEmpty(selectedRelation) && selectedRelation.length > 0) {
                                     this.domain.currentSelectedRelation = selectedRelation[0];
                                 } else {
-                                    this.domain.currentSelectedRelation = data.lowerTemplateList[0];
-                                }
+                                this.domain.currentSelectedRelation = data.lowerTemplateList[0];
+                                    }
                                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = angular.copy(this.gridListData);
                                 this.mapSource = new DevExpress.data.DataSource({
                                     "store":    this.gridListData.slice(),

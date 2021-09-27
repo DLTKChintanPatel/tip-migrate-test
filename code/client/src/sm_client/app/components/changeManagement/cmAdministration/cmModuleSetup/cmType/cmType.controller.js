@@ -1,4 +1,4 @@
-// LINT_TAG FDC09446254A8C7F2110F138C69404C9854D136E099D6D2582B41C5C3F70C93A
+// LINT_TAG A5B34703753F186B49D217D3E3AA4085F2A1E1AC4E2CBA5ED729B3DF15CE0E93
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -353,6 +353,7 @@ class CmTypeController extends ComponentController {
             "sendTaskEmailPrior":       false,
             "sendEmailReassigned":      true,
             "attachmentGrp":            0,
+            "usingCaTrace":             false,
             "businessUnit":             this.userData.businessUnit
         };
     }

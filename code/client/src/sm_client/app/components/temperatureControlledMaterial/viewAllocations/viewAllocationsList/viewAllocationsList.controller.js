@@ -1,10 +1,10 @@
-// LINT_TAG 8CC3E809F3632082AF0783A12E81AEB61201967ED4C5BC77D940E289B576A198
+// LINT_TAG EF8E98663F287186EDB4085EFD9C31FFCE19385BE0BA43DFB8B0E376523CB6A2
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
-import { setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
+import { setupConditionFormat, openConditionFormat, formatGridRows } from "../../../common/conditionFormat/conditionFormat.controller";
 import moment from 'moment';
 
 class ViewAllocationsListController extends ViewAllocationsController {
@@ -28,6 +28,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.materialExpirViewOverrideGridData = [];
         this.currentSelectedViewOverrideRecord = null;
         this.initViewOverrideAttachmentBar();
+        this.conditionalFormatEmailTemplate = "The Condition '%1%' has been met for the following Work Order:\n<Work Order>\n<Operation Code>\n<Step Order>\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
 
         this.queryArg = {
             "queryType":    'IM_VIEW_ALLOC',
@@ -49,7 +50,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
         } );
 
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
-            setupConditionFormat(self, "SN");
+            setupConditionFormat(self, self.enums.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_ALLOCATION);
         });
 
         $scope.$on( 'VIEW_OVERRIDE', function ( ) {
@@ -74,23 +75,15 @@ class ViewAllocationsListController extends ViewAllocationsController {
     }
 
     formatRows(e) {
-        $log.info("formatRows", e);
-        if ( e.rowType == 'data') {
-            for (let i = 0; i < this.formattingConditions.length; i++) {
-                let cf = this.formattingConditions[i];
-                if (cf.enabled == 'T') {
-                    let appliesToRow = this.processFormatGroup(cf.details, e.data);
-                    //If condition conflicts with each other than later condition will override previous condition
-                    if (appliesToRow && cf.fillColor) {
-                        e.rowElement.css('background', cf.fillColor);
-                        e.rowElement.removeClass("dx-row-alt");
-                    }
-                    if (appliesToRow && cf.textColor) {
-                        e.rowElement.css('color', cf.textColor);
-                    }
-                }
-            }
-        }
+        let conditionalFormatMap = this.enums.CONDITIONAL_FORMAT.TCM_VIEW_ALLOCATION;
+        let getterMap = {};
+        getterMap[conditionalFormatMap.partNumber.columnValue] = (data) => data.partNumber;
+        getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
+        getterMap[conditionalFormatMap.roomTemperatureExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.roomTemperatureExpirationDate);
+        getterMap[conditionalFormatMap.remainingCoolerMinutes.columnValue] = (data) => data.remainingCoolerMinutes;
+        getterMap[conditionalFormatMap.coolerExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.coolerExpirationDate);
+
+        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap, this);
     }
 
     processFormatGroup(group, data) {
@@ -252,7 +245,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
                         openConditionFormat();
                     },
                     "onInitialized": function(e) {
-                        self.getPwAdmin(e);
+                        self.getTcmImSetup(e);
                     }
                 }
             };
@@ -495,6 +488,23 @@ class ViewAllocationsListController extends ViewAllocationsController {
                     let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
                     return cellvalue;
                 },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'roomTemperatureExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.ROOM_TEMP_EXPIRATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'coolerExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.COOLER_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingCoolerMinutes',
+                "caption":   lang.REMAINING_COOLER_MINUTES
             }
         ];
         return columns;
