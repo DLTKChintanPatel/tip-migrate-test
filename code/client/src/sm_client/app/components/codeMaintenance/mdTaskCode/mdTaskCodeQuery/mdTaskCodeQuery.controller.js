@@ -42,6 +42,7 @@ class MDTaskCodeQueryController extends MDTaskCodeController {
             "businessUnit":             this.userData.businessUnit,
             "taskPlanCompletion":       this.domain.queryData.exportType,
             "appliesToAPQ":             this.domain.queryData.appliesToAPQ ? this.domain.queryData.appliesToAPQ === true ? "T" : "F" : this.domain.queryData.appliesToAPQ === false ? "F" : null,
+            "appliesToCM":              this.domain.queryData.appliesToCM ? this.domain.queryData.appliesToCM === true ? "T" : "F" : this.domain.queryData.appliesToCM === false ? "F" : null,
             "header":                   this.domain.queryData.header ? this.domain.queryData.header === true ? "T" : "F" : this.domain.queryData.header === false ? "F" : null,
             "riskAssesmentRequired":    this.domain.queryData.riskAssesmentRequired ? this.domain.queryData.riskAssesmentRequired === true ? "T" : "F" : this.domain.queryData.riskAssesmentRequired === false ? "F" : null,
             "alwScheduleStatImpactApq": this.domain.queryData.alwScheduleStatImpactApq ? this.domain.queryData.alwScheduleStatImpactApq === true ? "T" : "F" : this.domain.queryData.alwScheduleStatImpactApq === false ? "F" : null

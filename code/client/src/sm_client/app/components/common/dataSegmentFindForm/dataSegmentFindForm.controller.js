@@ -1,4 +1,4 @@
-// LINT_TAG 968333B7136E1E6C930643140D2798C6690BBA40DA6274CA5A757D8C2A5B06E7
+// LINT_TAG 1790A1A4B5B6F072EDE496FFB03B4E4C82A5A1709783FF8DDB05DB3FC14D9314
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -393,14 +393,12 @@ class DataSegmentFindFormController {
         this.appliesToFME = self.isFromFME ? true : undefined;
         this.appliesToFleetManagement = self.isFromFleetManagement ? true : undefined;
         this.disableAppliesToOperation = self.disableAppliesToOperation;
-        this.forEventType = null;
-        this.forEventBusinessUnit = null;
-        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToFleetManagement) {
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToFleetManagement || this.forEventType) {
             this.appliesToOperation = undefined;
         } else if (self.isFromIM) {
             this.appliesToOperation = false;
         }
-        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToOperation) {
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP || this.appliesToSR || this.appliesToAPQ || this.appliesToRSK || this.appliesToFME || this.appliesToOperation || this.forEventType) {
             this.appliesToFleetManagement = undefined;
         } else if (self.isFromIM) {
             this.appliesToFleetManagement = false;
@@ -412,6 +410,8 @@ class DataSegmentFindFormController {
         this.segmentName = "";
         this.segmentType = "";
         this.appliesToOperation = true;
+        this.forEventType = null;
+        this.forEventBusinessUnit = null;
         this.setDefaultValues();
         if (!this.fromEmbeded) {
             this.dataCaptureLevel = "";

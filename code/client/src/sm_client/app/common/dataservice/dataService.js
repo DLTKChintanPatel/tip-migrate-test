@@ -1,4 +1,4 @@
-// LINT_TAG 11840E5871A13AD6BBBC9E9DE861E4195713AAC5A166FC35D85E4C52F4E7F36C
+// LINT_TAG 792001AE2BA034B7EF82187035FF182756781667538C09D43F8BD022433D139C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5507,6 +5507,10 @@ class DataService {
         return this.doPut('cm/updateSaveFailureMode', params);
     }
 
+    getEvent (params) {
+        return this.doPut('cm/getEvent', params);
+    }
+
     getEventList (params) {
         return this.doPut('cm/getEventList', params);
     }
@@ -9708,6 +9712,10 @@ class DataService {
         return this.doPut("securityGroup/rskTypeRel/update", params);
     }
 
+    updateSecGrpToCmTypeRel(params) {
+        return this.doPut("securityGroup/cmTypeRel/update", params);
+    }
+
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
@@ -10309,6 +10317,11 @@ class DataService {
     getSecGrpToRskTypeRelList(params) {
         return this.doPut("securityGroup/rskTypeRel/list", params);
     }
+
+    getSecGrpToCmTypeRelList(params) {
+        return this.doPut("securityGroup/cmTypeRel/list", params);
+    }
+
     //Risk Management -> Rsk Type
     getRskTypeCurrentList(params) {
         return this.doPut('rsk/getRskTypeList', params);
@@ -10680,8 +10693,72 @@ class DataService {
         return this.doPut("cm/delete", params);
     }
 
+    processToNextCMStatus(params) {
+        return this.doPut("cm/processToNextStatus", params);
+    }
+
     getExportImportLogs(params) {
         return this.doPut('importexportbuSettings/getExportImportLogs', params);
+    }
+
+    getCmTypeApprGroupRelList(params) {
+        return this.doPut('cm/getCmTypeApprGroupRelList', params);
+    }
+
+    updateSaveCmApprGroupRelRecord(params) {
+        return this.doPut('cm/updateSaveCmApprGroupRelRecord', params);
+    }
+
+    deleteCmTypeApprGroupRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeApprGroupRelRecord', params);
+    }
+
+    getCmTypeTaskPlanTempRelList(params) {
+        return this.doPut('cm/getCmTypeTaskPlanTempRelList', params);
+    }
+
+    updateSaveCmTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('cm/updateSaveCmTypeTaskPlanTempRelRecord', params);
+    }
+
+    deleteCmTypeTaskPlanTempRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeTaskPlanTempRelRecord', params);
+    }
+
+    getCmProcessReportList(params) {
+        return this.doPut('apq/getApqProcessReportList', params);   // Need to replace this with CM Process Report
+    }
+
+    getCmTypeReportTypeRelList(params) {
+        return this.doPut('cm/getCmTypeReportTypeRelList', params);
+    }
+
+    updateSaveCmReportTypeRelRecord(params) {
+        return this.doPut('cm/updateSaveCmReportTypeRelRecord', params);
+    }
+
+    deleteCmTypeReportTypeRelRecord(params) {
+        return this.doPut('cm/deleteCmTypeReportTypeRelRecord', params);
+    }
+
+    getCmTypeToCaTypeList(params) {
+        return this.doPut('cm/getCmTypeToCaTypeList', params);
+    }
+
+    saveUpdateCmTypeToCaType(params) {
+        return this.doPut('cm/saveUpdateCmTypeToCaType', params);
+    }
+
+    deleteCmTypeToCaType(params) {
+        return this.doPut('cm/deleteCmTypeToCaType', params);
+    }
+
+    getCmTaskPlanList(params) {
+        return this.doPut('cm/getCmTaskPlanList', params);
+    }
+
+    saveCmTaskPlans(params) {
+        return this.doPut('cm/saveCmTaskPlans', params);
     }
 
     saveCustomElementDataForTraceableConfig(params) {

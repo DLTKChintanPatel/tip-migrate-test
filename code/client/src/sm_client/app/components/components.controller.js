@@ -1,4 +1,4 @@
-// LINT_TAG 795ACB6ED8412B36F5BD25D6F2F678F3D348F5A178D5F9E2E414C69D6897D0B3
+// LINT_TAG 9EB181B36FD706F10185026C9EB31F790860E2A6261E7724A9016402B99D84A7
 /**
  * Base controller class
  */
@@ -2902,6 +2902,26 @@ class ComponentController {
             return true;
         }
         return false;
+    }
+
+    getTcmImSetup(e) {
+        let params = {
+            "securityGroup": this.userData.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    'TCM'
+        };
+        let self = this;
+        this.dataService.getModuleSetupData(params).then(result => {
+            let data = result.data;
+            if (data) {
+                const moduleSetup = data.tcmPwadmin.conditionalFormattingAllowance;
+                self.timeout(()=>{
+                    e.component.option({
+                        "disabled": !data.tcmPwadmin || !moduleSetup
+                    });
+                }, 0);
+            }
+        });
     }
 }
 
