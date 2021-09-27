@@ -1,4 +1,4 @@
-// LINT_TAG 152B17F7B8C5CFA4F140D4D3C1F034343ACD8B66E76AA86CBFF52633E8456D2E
+// LINT_TAG 379AC6C232F10726B58CF1CE272F34AC226BB9423517866C54D3ABA5462A760C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1621,12 +1621,13 @@ public class CommonCodeMaintService {
 
     public WorkOrderTypeUpdateResponseDTO updateSaveWorkOrderType(WorkOrderTypeUpdateRequestDTO request) throws Exception {
         WorkOrderTypeUpdateResponseDTO response = new WorkOrderTypeUpdateResponseDTO();
-        GWorkOrderType workOrderType = workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GWorkOrderType workOrderType = workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits);
         if(workOrderType != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_WORK_ORDER_TYPE");
         } else {
             workOrderDAO.updateSaveWorkOrderType(request.getWorkRecord(), request.isIsNew());
-            response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), request.getBusinessUnit()));
+            response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits));
         }
         return response;
     }
