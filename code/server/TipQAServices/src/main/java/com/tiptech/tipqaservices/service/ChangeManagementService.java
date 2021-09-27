@@ -1,4 +1,4 @@
-// LINT_TAG BC2ABB2012CAE43B77B3D0AD82E17EA41F5C3AAE73C31FEFF9CE82258B783604
+// LINT_TAG F25F0744289DA919724BFBF7CB9F388C4043F4E2E604D6B746AB5940DBF6E20D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -195,13 +195,9 @@ public class ChangeManagementService {
         String cond = projectAccess.createProjectSQL("CM_RECORD.CM_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        // TODO: need to refactor this part after allowDenyMap item is available for CM module
-//        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-//        List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
-//        List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
-        List<String> cmTypesToView = new ArrayList<>();
-        List<String> cmTypesToEdit = new ArrayList<>();
-        cmTypesToView.add("SK"); cmTypesToView.add("CH");
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> cmTypesToView = allowDenyMap.get("CMTypesView");
+        List<String> cmTypesToEdit = allowDenyMap.get("CMTypesEdit");
 
         List<CmListResultDTO> cmRecords = cmRecordDAO.getCmList(userInfo.getSuppliers(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, cmTypesToView, qOptions,

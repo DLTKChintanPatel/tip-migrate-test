@@ -1,4 +1,4 @@
-// LINT_TAG A4607E133641746B6DC2BF8220D357E01F0BC45BEA95C526CFF2EC5381C43714
+// LINT_TAG 21A52174C4DBC4E975952C4FFD90B125836F874F706FFE171F8BB618488CA108
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -303,6 +303,8 @@ import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventRequestDTO;
+import com.tiptech.tipqaservices.dto.EventResponseDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
@@ -891,6 +893,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new EventListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getEvent", method = RequestMethod.PUT)
+    public EventResponseDTO getEvent(@RequestBody EventRequestDTO request) {
+        EventResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEvent(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

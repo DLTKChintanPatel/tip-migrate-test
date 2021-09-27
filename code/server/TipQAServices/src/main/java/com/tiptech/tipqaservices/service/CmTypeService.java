@@ -1,4 +1,4 @@
-// LINT_TAG 2B655B7BC99DFED42D8D7A373B1E7BDD9F2DE3D998F092BB876EBDB53B1DB2FA
+// LINT_TAG D7A9BF8EF7909A2ADD78790B984EFFAB8C5EA87F06A43B6C9420B74EEF9C4895
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -175,7 +175,7 @@ public class CmTypeService {
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<String> cmTypesToCreate = securityDAO.getUserCMypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        List<String> cmTypesToCreate = securityDAO.getUserCMTypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
         //Update the allow deny map in userInfo
         allowDenyMap.put("CMTypesCreate", cmTypesToCreate);
         if(cmTypesToCreate.size() > 0) {

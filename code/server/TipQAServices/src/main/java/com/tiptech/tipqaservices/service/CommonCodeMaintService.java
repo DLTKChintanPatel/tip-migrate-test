@@ -1,4 +1,4 @@
-// LINT_TAG 152B17F7B8C5CFA4F140D4D3C1F034343ACD8B66E76AA86CBFF52633E8456D2E
+// LINT_TAG 1D880CA0ACF9CDBE6A80D5043C53547A4838FCC30945996479EDD3F2F77FBFD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -574,6 +574,8 @@ import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventRequestDTO;
+import com.tiptech.tipqaservices.dto.EventResponseDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FailureModeListRequestDTO;
@@ -1226,6 +1228,14 @@ public class CommonCodeMaintService {
         EventListResponseDTO response = new EventListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setEventList(snEventDAO.getEventList(request.getEventType(), request.getDescription(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
+    public EventResponseDTO getEvent(EventRequestDTO request) throws Exception {
+        EventResponseDTO response = new EventResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        response.setEvent(snEventDAO.getEvent(request.getEventType(), request.getrStatus(), businessUnits));
         return response;
     }
 

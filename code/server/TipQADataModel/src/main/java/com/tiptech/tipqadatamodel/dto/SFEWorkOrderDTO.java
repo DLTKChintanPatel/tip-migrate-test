@@ -1,4 +1,4 @@
-// LINT_TAG 51E0E6C457599D350B10D2AD4B1291A0293D4874579739F2BCF152A38E4971D6
+// LINT_TAG F88BF6104CF7A4174AF0030474F60BF3F1DDA5DEC6EF878F4E2CB57EC8A46E1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,6 @@ import java.util.Date;
  * @author Paul
  */
 public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
-
     private String workOrder;
     private String partNumber;
     private String partRevision;
@@ -112,8 +111,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private long changeEventNum;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
-    
-
     public String getPlanApprovalStatus() {
         return planApprovalStatus;
     }

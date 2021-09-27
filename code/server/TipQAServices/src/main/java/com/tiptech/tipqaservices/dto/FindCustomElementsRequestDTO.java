@@ -31,6 +31,8 @@ public class FindCustomElementsRequestDTO {
     private String appliesToFME;
     private String appliesToCM;
     private String appliesToFleetManagement;
+    private String forEventType;
+    private String forEventBusinessUnit;
     private String dataCaptureLevel;
     private boolean isFromDataSegmentQuery;
     private String machineCapable;
@@ -171,6 +173,22 @@ public class FindCustomElementsRequestDTO {
 
     public void setMachineCapable(String machineCapable) {
         this.machineCapable = machineCapable;
+    }
+
+    public String getForEventType() {
+        return forEventType;
+    }
+
+    public void setForEventType(String forEventType) {
+        this.forEventType = forEventType;
+    }
+
+    public String getForEventBusinessUnit() {
+        return forEventBusinessUnit;
+    }
+
+    public void setForEventBusinessUnit(String forEventBusinessUnit) {
+        this.forEventBusinessUnit = forEventBusinessUnit;
     }
 
     public String getRStatus() {
