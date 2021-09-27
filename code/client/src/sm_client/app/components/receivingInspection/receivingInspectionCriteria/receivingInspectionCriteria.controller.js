@@ -1,4 +1,4 @@
-// LINT_TAG A0231B786C30D288A01E87A6B830001C181D40E8FE053A3F248FB7BC5AF928EE
+// LINT_TAG E988053D610E83F88B79BCACA689A8C4B138167E3BB74C9B770F745ACD4FABAE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1036,6 +1036,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     };
                     this.validationData = selectedRowsData[0];
                     this.checkSkillValidation(params);
+                } else if (this.getInspStatus() != 'W' && this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
+                    // need to set validated flag back to true so user can edit criteria
+                    this.validatedCriteria = true;
                 }
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[currentRow];
                 this.domain.currentRICriteriaIndex = currentRow;
@@ -1073,6 +1076,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                     this.validationData = selectedRowsData[0];
                                     this.checkSkillValidation(params);
                                     // End newly added code
+                                } else if (this.getInspStatus() != 'W' && this.hasValidationPassed(selectedRowsData[0].critCode, selectedRowsData[0].riResultPk)) {
+                                    // need to set validated flag back to true so user can edit criteria
+                                    this.validatedCriteria = true;
                                 }
                                 this.loadInspectionData();
                             });
