@@ -1,4 +1,4 @@
-// LINT_TAG A9185E51C9C54901B8538905B18359A14937CD32E59BA0F93E871ADFFEF2B33F
+// LINT_TAG 958DA37927F7C67F860664AA5A1636FC8E2B3ACBE87D074C94796F247B627749
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -70,6 +70,7 @@ public class CmTypeHist extends DomainBase {
     private String reqlinkedCaClsBefCompCm;
     private String transferTextGenCA;
     private String useCmTypeToCaTypeRel;
+    private String usingCaTrace;
     // Validation
     private String reqCategoryCode;
     private String reqChangeClassification;
@@ -775,5 +776,13 @@ public class CmTypeHist extends DomainBase {
 
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getUsingCaTrace() {
+        return usingCaTrace;
+    }
+
+    public void setUsingCaTrace(String usingCaTrace) {
+        this.usingCaTrace = usingCaTrace;
     }
 }
