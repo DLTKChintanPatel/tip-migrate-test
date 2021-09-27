@@ -1,4 +1,4 @@
-// LINT_TAG F6FEB19C0F3E945777B22EE7A43025C3C20A626B20984F04FB3D7D981E354422
+// LINT_TAG 9FBB45F94B80C01B43EEF01593FBC1A882A2F0E7EE36523FE828183C36F6DA6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2273,5 +2273,35 @@ public class CustomElementDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(isUpperLevel ? ConditionType.EQ : ConditionType.GT, "llsn", 0));
         return queryList(TraceableCustomData.class, conditions);
+    }
+
+    public List<TraceableCustomData> getUpperAndLowerLevelCustomDataByUlsn(List<Long> ulsnList, String businessUnit) {
+        StringBuilder sql = new StringBuilder(6144);
+        sql.append(" SELECT A.* \n");
+        sql.append(" FROM \n");
+        sql.append(" 	TRACEABLE_CUSTOM_DATA A \n");
+        sql.append(" INNER JOIN ( \n");
+        sql.append(" 	SELECT \n");
+        sql.append(" 		ULSN, \n");
+        sql.append(" 		MAX(UL_REV) UL_REV, \n");
+        sql.append(" 		BUSINESS_UNIT \n");
+        sql.append(" 	FROM \n");
+        sql.append(" 		TRACEABLE_CUSTOM_DATA \n");
+        sql.append(" 	GROUP BY \n");
+        sql.append(" 		ULSN, \n");
+        sql.append(" 		BUSINESS_UNIT) B \n");
+        sql.append(" ON \n");
+        sql.append(" 	A.ULSN = B.ULSN \n");
+        sql.append(" 	AND A.UL_REV = B.UL_REV \n");
+        sql.append(" 	AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+        sql.append(" WHERE  \n");
+        sql.append(" 	A.ULSN IN :ulsnList  \n");
+        sql.append(" 	AND A.BUSINESS_UNIT = :businessUnit \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), TraceableCustomData.class);
+        query.setParameterList("ulsnList", ulsnList);
+        query.setParameter("businessUnit", businessUnit);
+        return query.list();
     }
 }
