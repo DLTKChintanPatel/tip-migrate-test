@@ -11181,3 +11181,5 @@ INTERVAL_ITEM_CONTROL = Interval Item Control
 INTERVAL_ITEM_HOURS = Interval Item Hours
 INCREMENT_INTERVAL_ITEM_USE = Increment Interval Item Use
 ASSEMBLY_DETAILS = Assembly Details
+INVALID_RSK_POTENTIAL_AREAS_OF_IMPACT_NAME = Please enter a valid Potential Area of Impact name
+WARN_USER_NOTIFICATION_TEMPLATE = Warn User Notification Template
