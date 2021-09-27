@@ -1,4 +1,4 @@
-// LINT_TAG F907CCFF970AE70005F57AB7E0C932FA47266F356E07CCB1B9940603BF93E7F2
+// LINT_TAG 8FED22EA636B622C7F845A4DD4125EF2CEE090F67859A64004B03137BD199054
 'use strict';
 
 class Enums {
@@ -1891,7 +1891,7 @@ class Enums {
         // Event Part Number Relation List grid
         this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
         this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
-
+        
         // Event Segment Relation List grid
         this.EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer";
         this.EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName";
@@ -1901,6 +1901,90 @@ class Enums {
         this.EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName";
 
         this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
+
+        this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
+            "text":    'text',
+            "tcmDate": 'tcmDate',
+            "numeric": 'numeric'
+        };
+
+        this.CONDITIONAL_FORMAT_MODULE_NAMES = {
+            "TCM_INVENTORY_MASTER": "TCM_INVENTORY_MASTER",
+            "TCM_VIEW_TRANSACTION": "TCM_VIEW_TRANSACTION",
+            "TCM_VIEW_ALLOCATION":  "TCM_VIEW_ALLOCATION"
+        };
+
+        this.CONDITIONAL_FORMAT = {
+            "TCM_INVENTORY_MASTER": {
+                "partNumber": {
+                    "operation":   'text',
+                    "columnValue": 'partNumber'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeExpirationDate'
+                }
+            },
+            "TCM_VIEW_TRANSACTION": {
+                "partNumber": {
+                    "operation":   'text',
+                    "columnValue": 'partNumber'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeExpirationDate'
+                },
+                "roomTemperatureExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'roomTemperatureExpirationDate'
+                }
+            },
+            "TCM_VIEW_ALLOCATION": {
+                "partNumber": {
+                    "operation":   'text',
+                    "columnValue": 'partNumber'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeExpirationDate'
+                },
+                "roomTemperatureExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'roomTemperatureExpirationDate'
+                },
+                "remainingCoolerMinutes": {
+                    "operation":   'numeric',
+                    "columnValue": 'remainingCoolerMinutes'
+                },
+                "coolerExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'coolerExpirationDate'
+                }
+            }
+        };
+
+        // CM Type relation approval group
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer";
+        this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "cmTypeRelApprovalGroupListGridName";
+
+        // CM Type relation Task Plan Template
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER = "cmTypeRelTaskPlanTemplateGridContainer";
+        this.CM_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "cmTypeRelTaskPlanTemplateGridName";
+
+        // CM Type Process Report Type grid
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GRID_CONTAINER = "cmTypeRelProcessReportListGridContainer";
+        this.CM_TYPE_REL_PROCESS_REPORT_LIST_GENERIC_NAME = "cmTypeRelProcessReportListGenericName";
+
+        // Cm Type CA Type Relation grid
+        this.CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer";
+        this.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName";
+        
+        // CM Task Plan Grid
+        this.CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer";
+        this.CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName";
+        this.CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer";
     }
 }
 

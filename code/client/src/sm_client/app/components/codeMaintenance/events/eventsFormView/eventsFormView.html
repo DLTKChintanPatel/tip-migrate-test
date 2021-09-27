@@ -3,8 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EVENT_TYPE}}">{{vm.vari[0].EVENT_TYPE}}</label>
-                <input id="eventType" type="text" maxlength="50" capitalize="true"
-                ng-disabled="vm.recordViewOnly"
+                <input id="eventType" type="text" maxlength="50" capitalize="true" ng-disabled="vm.recordViewOnly"
                 class="form-control" ng-model="vm.record.eventType" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off" >
             </div>
         </div>
@@ -13,8 +12,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input id="events" type="text" maxlength="255"
-                ng-disabled="vm.recordViewOnly"
+                <input id="description" type="text" maxlength="255" ng-disabled="vm.recordViewOnly"
                 class="form-control" ng-model="vm.record.description" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off" >
             </div>
         </div>

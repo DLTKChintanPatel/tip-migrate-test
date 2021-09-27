@@ -191,7 +191,7 @@ class CmListController extends ChangeManagementController {
             if (e.selectedRowsData.length > 0) {
                 self.domain.allSelectedCmListRows = e.selectedRowsData;
                 self.domain.selectedCmListRow = e.selectedRowsData[0];
-                self.domain.currentCmRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.currentCmRecordIndex = self.domain.currentGridResults.findIndex(row => row.cmsn == e.selectedRowsData[0].cmsn && row.businessUnit == e.selectedRowsData[0].businessUnit);
             } else {
                 self.clearGridSelection();
             }

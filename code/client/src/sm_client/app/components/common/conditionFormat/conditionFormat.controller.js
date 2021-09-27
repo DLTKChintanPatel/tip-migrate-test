@@ -1,10 +1,12 @@
-// LINT_TAG D48C002450DE2E404B31223C3D9AE7EFD00E016C11044BF748887265C71A699
+// LINT_TAG E09ED8B37C31FF9BD98954BAF23B73E045056AE907FF986559E182FDC85BE150
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
-
+import Enums from "../enums";
+import moment from 'moment';
+let enums = new Enums();
 var parentScope = {};
 var cfc;
 
@@ -32,7 +34,7 @@ class ConditionFormatController extends ComponentController {
         this.showList = true;
         this.isNew = false;
         this.currChanged = false;
-        this.messageBase = "The Condition '%1%' has been met for the following Work Order:\n<Work Order>\n<Operation Code>\n<Step Order>";
+        this.messageBase = parentScope.conditionalFormatEmailTemplate;
         this.messageTo = this.userData.loginId;
         this.cancelDisable = true;
 
@@ -323,15 +325,16 @@ class ConditionFormatController extends ComponentController {
                 }
 
                 var newq = {
-                    "formatName":     item.formatName,
-                    "enabled":        item.enabled,
-                    "fillColor":      item.fillColor,
-                    "textColor":      item.textColor,
-                    "sendEmail":      item.sendEmail,
-                    "sendSms":        item.sendSms,
-                    "recipients":     item.recipients,
-                    "details":        condDetails,
-                    "conditionValue": conditionValue,
+                    "formatName":          item.formatName,
+                    "enabled":             item.enabled,
+                    "fillColor":           item.fillColor,
+                    "textColor":           item.textColor,
+                    "sendEmail":           item.sendEmail,
+                    "sendSms":             item.sendSms,
+                    "recipients":          item.recipients,
+                    "details":             condDetails,
+                    "conditionValue":      conditionValue,
+                    "conditionalFormatId": item.conditionalFormatId
                 };
 
                 newq.recipientList = rlist && rlist[key] ? rlist[key] : [];
@@ -904,17 +907,18 @@ class ConditionFormatController extends ComponentController {
 
     saveCFData(cf) {
         var params = {
-            "isNew":         this.isNew,
-            "formatName":    cf.formatName,
-            "moduleType":    this.moduleType,
-            "enabled":       cf.enabled,
-            "fillColor":     cf.fillColor,
-            "textColor":     cf.textColor,
-            "sendEmail":     cf.sendEmail,
-            "sendSms":       cf.sendSms,
-            "recipients":    cf.recipients,
-            "conditions":    JSON.stringify(cf.details),
-            "recipientList": this.emailRecipientList
+            "isNew":               this.isNew,
+            "formatName":          cf.formatName,
+            "moduleType":          this.moduleType,
+            "enabled":             cf.enabled,
+            "fillColor":           cf.fillColor,
+            "textColor":           cf.textColor,
+            "sendEmail":           cf.sendEmail,
+            "sendSms":             cf.sendSms,
+            "recipients":          cf.recipients,
+            "conditions":          JSON.stringify(cf.details),
+            "recipientList":       this.emailRecipientList,
+            "conditionalFormatId": cf.conditionalFormatId
         };
 
         var self = this;
@@ -1318,6 +1322,169 @@ export function setupConditionFormat(pageScope, moduleType) {
 export function openConditionFormat() {
     $log.info("openConditionFormat");
     angular.element("#conditionFormatModal").modal("show");
+}
+
+function doesTextCriteriaMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && arr) {
+        for (let i = 0; i < arr.length; i++) {
+            let val = arr[i];
+            switch (crit.operationValue) {
+                case "START":
+                    if (value.startsWith(val)) {
+                        return true;
+                    }
+                    break;
+                case "END":
+                    if (value.endsWith(val)) {
+                        return true;
+                    }
+                    break;
+                case "CONTAIN":
+                    if (value.indexOf(val) > -1) {
+                        return true;
+                    }
+                    break;
+                case "NOTCONTAIN":
+                    if (value.indexOf(val) == -1) {
+                        return value.indexOf(val) == -1;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+    return false;
+}
+
+function doesTcmDateCriteriaMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && crit.criteriaValue) {
+        for (let i = 0; i < arr.length; i++) {
+            let val = arr[i];
+            if (crit.operationValue == "DAYREMAIN") {
+                let updatedDate = moment(parentScope.currentDate);
+                let expDate = parentScope.frmtDateToDate(value);
+                if (updatedDate.add(val, 'days').isSame(expDate, 'day')) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+function doesNumericCriteriaMatch(crit, value) {
+    let arr = crit.criteriaValue;
+    if (value && crit.criteriaValue) {
+        let res = false;
+        for (let i = 0; i < arr.length; i++) {
+            let val = arr[i];
+            switch (crit.operationValue) {
+                case "EQUALS":
+                    if (value == val) {
+                        res = true;
+                    }
+                    break;
+                case "NOTEQ":
+                    if (value != val) {
+                        res = true;
+                    }
+                    break;
+                case "GTEQ":
+                    if (value >= val) {
+                        res = true;
+                    }
+                    break;
+                case "LTEQ":
+                    if (value <= val) {
+                        res = true;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return res;
+    }
+}
+
+export function doesCriteriaMatch(crit, value, operationGroup) {
+    if (value && value instanceof Array) {
+        for (let val of value) {
+            if (doesCriteriaMatch(crit, val, operationGroup)) {
+                return true;
+            }
+        }
+        return false;
+    } else {
+        switch (operationGroup) {
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.text:
+                return doesTextCriteriaMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.tcmDate:
+                return doesTcmDateCriteriaMatch(crit, value);
+            case enums.CONDITIONAL_FORMAT_OPERATION_GROUPS.numeric:
+                return doesNumericCriteriaMatch(crit, value);
+            default:
+                break;
+        }
+    }
+}
+
+export function processFormatCriteria(crit, data, getterMap, conditionalFormatMap) {
+    let getter = getterMap[crit.columnValue];
+    let criteriaDefinition = conditionalFormatMap[crit.columnValue];
+
+    return (getter && criteriaDefinition && criteriaDefinition.operation) ?
+        doesCriteriaMatch(crit, getter(data), criteriaDefinition.operation) :
+        false;
+}
+
+export function processFormatGroup(group, data, getterMap, conditionalFormatMap) {
+    let relation = group.relation;
+    let conditions = group.conditions;
+    for (let i = 0; i < conditions.length; i++) {
+        let obj = conditions[i];
+        let res;
+        if (obj.conditions) {
+            res = processFormatGroup(obj, data, getterMap, conditionalFormatMap);
+        } else {
+            res = processFormatCriteria(obj, data, getterMap, conditionalFormatMap);
+        }
+        if (!res && relation == 'AND') {
+            return false;
+        } else if (res && relation != 'AND') {
+            return true;
+        }
+    }
+    return relation == 'AND';
+}
+
+/**
+ * will paint the row (e) with background and forground color if the row match the conditions of conditional formatting
+ * @param {Object} e row details that passed in GridConfig.onRowPrepared, must contain rowType, data and rowElement attributes
+ * @param {Array} formattingConditions the conditional formats available, usually the conditional formattings directive will save the value in its parent scope with the same name. So in parent scope, this.formattingConditions will contains this list
+ * @param {Map<String, *>} getterMap a map that will contain the getter for each different type of condition/criteria available for that condition format setup
+ * @param {Map<String, {operation: String}>} conditionalFormatMap a map that will contain the information, specially the operation for each different type of condition/criteria available for that condition format setup. General value can be {operation: 'type'}
+ */
+export function formatGridRows(e, formattingConditions, getterMap, conditionalFormatMap, pageScope) {
+    parentScope = pageScope;
+
+    if ( e && e.rowType == 'data' && getterMap && conditionalFormatMap && formattingConditions) {
+        formattingConditions
+            .filter(cf => cf.enabled == 'T' && (cf.fillColor || cf.textColor) && processFormatGroup(cf.details, e.data, getterMap, conditionalFormatMap))
+            .forEach( cf => {
+                //If condition conflicts with each other than later condition will override previous condition
+                if (cf.fillColor) {
+                    e.rowElement.css('background', cf.fillColor);
+                    e.rowElement.removeClass("dx-row-alt");
+                }
+                if (cf.textColor) {
+                    e.rowElement.css('color', cf.textColor);
+                }
+            });
+    }
 }
 
 export default ConditionFormatController;
