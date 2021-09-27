@@ -1,4 +1,4 @@
-// LINT_TAG 615BD1696FE7AE93A24DA30115B89376239F9B58A9D11DFF5D72C0FEFA915119
+// LINT_TAG 5FF04FB9914D9F2BA8552E14DA2E836F82F0D5576904E153F20F5B0E00E59E2D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,7 @@ import changeManagementIdentification from './cmIdentification/cmIdentification'
 import cmList from './cmList/cmList';
 import cmActionHistory from './cmActionHistory/cmActionHistory';
 import cmProcessing from './cmProcessing/cmProcessing';
+import cmApprovals from './cmApprovals/cmApprovals';
 import dmNumberFindForm  from '../common/dmNumberFindForm/dmNumberFindForm';
 import nonconformanceFindFormModule  from '../common/nonconformanceFindForm/nonconformanceFindForm';
 import correctiveActionFindForm from '../common/correctiveActionFindForm/correctiveActionFindForm';
@@ -40,6 +41,7 @@ let changeManagement = angular.module('app.changemanagement', [
     cmList.name,
     cmActionHistory.name,
     cmProcessing.name,
+    cmApprovals.name,
     cmNotificationTemplate.name,
     cmTaskPlan.name,
 ])

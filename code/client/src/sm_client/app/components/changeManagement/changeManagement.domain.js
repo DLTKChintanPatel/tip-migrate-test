@@ -1,4 +1,4 @@
-// LINT_TAG 45E2F20735496E001EBFB516AA822913EA74650FCB09C29545C7592C01CA4D66
+// LINT_TAG C07877C7FC107ADF5897C45AE8E1AA87A6BDB226CF0865A287D82C35EDD3D0D5
 'use strict';
 import $log from 'hlog';
 
@@ -32,9 +32,10 @@ class ChangeManagementDomain {
                 "Header":         "changemanagement",
                 "List":           "cmList",
                 "Identification": "cmIdentification",
+                "Approvals":      "cmApproval"
             },
             "ModuleShortName":         "CM",
-            "CustomDataSegmentModule": "APQ" //TODO: need to change
+            "CustomDataSegmentModule": "CM"
         };
         this.clear ();
     }
