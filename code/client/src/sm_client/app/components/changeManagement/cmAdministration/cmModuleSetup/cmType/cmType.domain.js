@@ -1,4 +1,4 @@
-// LINT_TAG 5B6F6F72F8FBEC93275AD6795FC629E95DEBFBE4F6701E0E972074AFDCEDD671
+// LINT_TAG 479CF4B391A50E6EDC073ACDD89A2760D7681C76E7894D3F80B5AEFD74B2E7E0
 'use strict';
 
 class CmTypeDomain {
@@ -58,7 +58,8 @@ class CmTypeDomain {
             "resetEscIfReassign",
             "reqTaskActionDueDate",
             "sendTaskEmailAssigned",
-            "sendEmailReassigned"
+            "sendEmailReassigned",
+            "usingCaTrace",
         ];
     }
 
