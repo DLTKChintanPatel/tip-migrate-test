@@ -1,4 +1,4 @@
-// LINT_TAG C7FB6273C3057D740AB91362F2E9392E9D5CB19214FE593D8E9865CD3766B61B
+// LINT_TAG 597B09C0CA8001A209969E78802E0696D640567827EFCAE8C7E107C9605991DE
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -18,6 +18,7 @@ public class AcSecurityGroupExt {
     private String allowDenyApqType;
     private String allowDenyRskType;
     private String allowDenyFmeType;
+    private String allowDenyCmType;
     private String denyAppAccess;
     private String viewOnlySecurityGroup;
 
@@ -142,5 +143,13 @@ public class AcSecurityGroupExt {
 
     public void setViewOnlySecurityGroup(String viewOnlySecurityGroup) {
         this.viewOnlySecurityGroup = viewOnlySecurityGroup;
+    }
+
+    public String getAllowDenyCmType() {
+        return allowDenyCmType;
+    }
+
+    public void setAllowDenyCmType(String allowDenyCmType) {
+        this.allowDenyCmType = allowDenyCmType;
     }
 }

@@ -1,4 +1,8 @@
+// LINT_TAG 7E59ADEDA734DC149CC4E39401B9715477E032BDF06687DB438F7B06D6B498E5
 package com.tiptech.dbupdaterapplication;
+
+import net.sf.saxon.exslt.Math;
+import org.apache.commons.io.IOUtils;
 
 import javax.swing.JFileChooser;
 import java.io.BufferedInputStream;
@@ -10,6 +14,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Enumeration;
@@ -95,14 +101,16 @@ public class Utils {
                 return  1;
             }
         }
-        if(dbVersion.length < tipVersion.length) return -1;
-        else if(dbVersion.length > tipVersion.length ) return 1;
+        if(dbVersion.length < tipVersion.length) {
+            return -1;
+        } else if(dbVersion.length > tipVersion.length ) {
+            return 1;
+        }
         return  0;
     }
 
     public static String getAppdataDirectory () {
       //  System.out.println(System.getProperty("user.home"));
-        String os = Settings.os;
         String dbUpdaterFolderPath;
         dbUpdaterFolderPath = Settings.currentDirectory + File.separator + "dbupdater";
         return dbUpdaterFolderPath;
@@ -122,7 +130,7 @@ public class Utils {
                 File newFile = new File(destDir, jarEntry.getName());
                 if (!newFile.exists()) {
                     newFile.getParentFile().mkdirs();
-                    newFile = new java.io.File(destDir, jarEntry.getName());
+                    newFile = new File(destDir, jarEntry.getName());
                 }
                 if (jarEntry.isDirectory()) {
                     continue;
@@ -145,5 +153,74 @@ public class Utils {
             return false;
         }
         return true;
+    }
+
+    public static String copyHbmToDomainXmlFiles () throws Exception{
+        String folderPath =  Settings.directory+ "\\WEB-INF\\lib";
+        if(Settings.os.contains("linux")) {
+            folderPath = folderPath.replaceAll("\\\\","/");
+        }
+        File libFolder = new File(folderPath);
+        if(!libFolder.exists()) {
+            throw new Exception("Directory Not Found: " + folderPath);
+        }
+        File [] listOfFiles = libFolder.listFiles();
+        if(listOfFiles == null) {
+            throw new Exception("No Files in Directory");
+        }
+
+        String xmlFolderPath = null;
+        final String domainPath = "com/tiptech/tipqadatamodel/domain";
+
+        Log.appendLog("Reading hibernate files. It will take few minutes.\n");
+
+        //Log.appendLog("Finding domain jar.\n");
+        MainMenu.progressBar.setString("Finding domain jar");
+        for(File file : listOfFiles) {
+            if(file.getName().toLowerCase().contains("tipqadatamodel")) {
+                Log.appendLog("Domain jar is found. \n");
+                Log.appendLog("Processing Domain jar. \n");
+                xmlFolderPath = Settings.currentDirectory + File.separator + "domainXmlFiles";
+                File xmlFolder = new File(xmlFolderPath);
+                if(!xmlFolder.exists()) {
+                    throw new Exception("Directory Not Found: " + xmlFolder);
+                }
+                final JarFile jar = new JarFile(file);
+                final Enumeration<JarEntry> entries = jar.entries();
+                // Log.appendLog("Reading and copying hibernate files... \n");
+                MainMenu.progressBar.setString("Copying hibernate files");
+                while(entries.hasMoreElements()) {
+                    JarEntry entry = entries.nextElement();
+                    final String name = entry.getName();
+                    final String pathName = name.replaceAll("/", "\\\\");
+                    final String fileName = pathName.substring(pathName.lastIndexOf("\\")+1);
+                    String xmlFilePath = xmlFolderPath + File.separator + fileName;
+                    if(Settings.os.contains("linux")) {
+                        xmlFilePath = xmlFilePath.replaceAll("\\\\","/");
+                    }
+                    if ((name.startsWith(domainPath + "/")) && (name.endsWith("xml"))) { //filter according to the path
+                        System.out.println(name);
+                        try(InputStream inputStream = jar.getInputStream(entry)) {
+                            String fileContent = new String(IOUtils.toByteArray(inputStream), StandardCharsets.UTF_8);
+                            fileContent = fileContent.replaceFirst("<!DOCTYPE[^>]*>", "");
+                            PrintWriter printWriter = new PrintWriter(xmlFilePath);
+                            printWriter.print(fileContent);
+                            printWriter.close();
+                        } catch (IOException ex) {
+                            System.out.println(ex.getMessage());
+                            Log.appendLog("Error : "+ ex.getMessage());
+                            throw new Exception(Settings.os.contains("linux") ? Settings.ErrorMessage.PERMISSION_ERROR_LINUX.getValue() :
+                                    Settings.ErrorMessage.PERMISSION_ERROR_WINDOWS.getValue() );
+
+                        } catch (Exception ex) {
+                            Log.appendLog("Error : "+ ex.getMessage());
+                        }
+                    }
+                }
+                jar.close();
+                break;
+            }
+        }
+        return xmlFolderPath;
     }
 }

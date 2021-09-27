@@ -1,4 +1,4 @@
-// LINT_TAG B34B7833F6E4536589D53A3BE128ADDE37E26522C80FC1BA27AD73325B5C12EF
+// LINT_TAG 972DB7F4FB5B53FD3AAB2BED9DEAC9D995FC03E6ED1BA2C5583FCB5A114A5B3D
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -11,6 +11,7 @@ public class GTaskPLanTemplateListRequestDTO extends BaseRequestDTO {
     private String appliesToAPQ;
     @JsonProperty("RStatus")
     private String RStatus;
+    private String appliesToCM;
 
     public String getTemplateName() {
         return templateName;
@@ -50,5 +51,13 @@ public class GTaskPLanTemplateListRequestDTO extends BaseRequestDTO {
 
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public String getAppliesToCM() {
+        return appliesToCM;
+    }
+
+    public void setAppliesToCM(String appliesToCM) {
+        this.appliesToCM = appliesToCM;
     }
 }

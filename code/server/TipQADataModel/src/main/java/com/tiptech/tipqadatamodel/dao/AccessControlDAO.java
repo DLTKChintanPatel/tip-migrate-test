@@ -1,4 +1,4 @@
-// LINT_TAG B5A9555B8DCEE9A0711800D1DA119017EE00BF812DB5F93588CBD973FA14CBCE
+// LINT_TAG 76D539E1A313DA68CD0DECAC6A2D29F1F717A84441855F8F60A61FBDB3CE1688
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -707,6 +707,32 @@ public class AccessControlDAO extends BaseDAO {
                 transaction.rollback();
             }
 
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+
+    public boolean saveLoginIdSecurityGroupData(AcIdSecgrpRel request) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean response = false;
+        transaction = session.beginTransaction();
+        try {
+            transaction.setTimeout(1000);
+
+            AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+            PropertyHelper.copyProperties(request, audit, PropertyHelper.getNullPropertyNames(request));
+            session.save(request);
+            session.save(audit);
+            response = true;
+            transaction.commit();
+            session.close();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            response = false;
             session.close();
             throw e;
         }

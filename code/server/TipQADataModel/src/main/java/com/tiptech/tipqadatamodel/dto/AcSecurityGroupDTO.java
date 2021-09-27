@@ -1,4 +1,4 @@
-// LINT_TAG DF61926CA17094688967F662FF8EB211843A662616EAFCC6018363B1D3A3FD6
+// LINT_TAG 416AA40E9B3070048948A4ACAA1C877DCF15B9D21E559A89E0776A75639E653F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,7 @@ public class AcSecurityGroupDTO implements Serializable {
     private String denyAppAccess;
     private String viewOnlySecurityGroup;
     private String allowShowSqlForReport;
+    private String allowDenyCmType;
 
     public AcSecurityGroupDTO() {
     }
@@ -370,5 +371,13 @@ public class AcSecurityGroupDTO implements Serializable {
 
     public void setAllowShowSqlForReport(String allowShowSqlForReport) {
         this.allowShowSqlForReport = allowShowSqlForReport;
+    }
+
+    public String getAllowDenyCmType() {
+        return allowDenyCmType;
+    }
+
+    public void setAllowDenyCmType(String allowDenyCmType) {
+        this.allowDenyCmType = allowDenyCmType;
     }
 }

@@ -31,5 +31,27 @@
         </property>
 
     </class>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE "STG_GT_CAL_STD_USED_SEQ" MINVALUE 0 MAXVALUE 9999999999999999999999999999 START WITH 1 INCREMENT BY 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "STG_GT_CAL_STD_USED_TRG"
+            BEFORE INSERT ON STG_GT_CAL_STD_USED
+            FOR EACH ROW
+            WHEN ((NEW.STG_GT_CAL_STD_USED_ID IS NULL) OR (NEW.STG_GT_CAL_STD_USED_ID &lt; 1)) BEGIN
+            :NEW.STG_GT_CAL_STD_USED_ID := STG_GT_CAL_STD_USED_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
 </hibernate-mapping>
 

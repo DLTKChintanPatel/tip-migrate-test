@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 
+       date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-5823
        desc: Add Query Builder items for CM module
@@ -15,7 +15,7 @@ DECLARE
   currQbOrderId NUMBER;
   qOpId NUMBER;
 BEGIN
-  filename := 'o210903x';
+  filename := 'o210924j';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
@@ -28,9 +28,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  currQFieldId := 1252;
+	  currQFieldId := 1261;
       currQbOrderId := 1;
-	  qOpId := 428;
+	  qOpId := 450;
 
         
         BEGIN
@@ -685,78 +685,6 @@ BEGIN
         BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(currQFieldId, 'RISK_ASSESSMENT_COMPLETED', 'CM_INFO_GROUP', 'tfOnly', 'CM_RECORD.RISK_COMPLETED', 'F');
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;
-        
-        
-        BEGIN
-            INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('CM', currQFieldId, currQbOrderId, 'CM_INFO_GROUP', 'tfOnly', NULL, NULL);
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;                 
-
-
-        currQFieldId := currQFieldId + 1;
-        currQbOrderId := currQbOrderId + 1;
-
-        
-	  	BEGIN
-            INSERT INTO Q_FIELD
-            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(currQFieldId, 'RISK_ASSESSMENT_COMPLETED_BY', 'CM_INFO_GROUP', 'text', 'CM_RECORD.RISK_COMPLETED_BY', 'F');
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;
-        
-        
-        BEGIN
-            INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('CM', currQFieldId, currQbOrderId, 'CM_INFO_GROUP', 'textfind', NULL, 'loginIdFindForm');
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;                 
-
-
-        currQFieldId := currQFieldId + 1;
-        currQbOrderId := currQbOrderId + 1;
-
-        
-	  	BEGIN
-            INSERT INTO Q_FIELD
-            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(currQFieldId, 'RISK_ASSESSMENT_LEVEL', 'CM_INFO_GROUP', 'cmRiskLevel', 'CM_RECORD.RISK_ASSESSMENT_LEVEL', 'F');
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;
-        
-        
-        BEGIN
-            INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('CM', currQFieldId, currQbOrderId, 'CM_INFO_GROUP', 'cmRiskLevel', NULL, NULL);
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;                 
-
-        
-        currQFieldId := currQFieldId + 1;
-        currQbOrderId := currQbOrderId + 1;
-
-
-        BEGIN
-            INSERT INTO Q_FIELD
-            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
             VALUES(currQFieldId, 'SALES_ORDER_LINE', 'CM_INFO_GROUP', 'text', 'CM_RECORD.SALES_ORDER_LINE_NUMBER', 'F');
         EXCEPTION
         WHEN DUP_VAL_ON_INDEX THEN
@@ -1016,28 +944,6 @@ BEGIN
         currQbOrderId := currQbOrderId + 1;
 
 
-        BEGIN
-            INSERT INTO Q_FIELD
-            (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(currQFieldId, 'ACTION', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ACTION', 'F');
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;
-
-        BEGIN
-            INSERT INTO Q_TYPE_FIELDS
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('CM', currQFieldId, currQbOrderId, 'CM_TASK_PLAN_GROUP', 'text', NULL, NULL);
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;
-
-        currQFieldId := currQFieldId + 1;
-        currQbOrderId := currQbOrderId + 1;
-
-
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
@@ -1063,7 +969,7 @@ BEGIN
         BEGIN
         INSERT INTO Q_FIELD
         (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-        VALUES(currQFieldId, 'ASSIGNED_TO', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ASSIGNED_TO', 'F');
+        VALUES(currQFieldId, 'ASSIGNED_TO', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ASSIGN_TO', 'F');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1320,7 +1226,7 @@ BEGIN
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(currQFieldId, 'DATE_NEXT_ESCALATION_DUE', 'CM_PROCESSING_GROUP', 'date', 'CM_TASK_PLAN.NEXT_ESC_DATE', 'F');
+            VALUES(currQFieldId, 'DATE_NEXT_ESCALATION_DUE', 'CM_PROCESSING_GROUP', 'date', 'CM_RECORD.NEXT_ESC_DATE', 'F');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1364,7 +1270,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(currQFieldId, 'LAST_ITEM_ESCALATION_DATE', 'CM_PROCESSING_GROUP', 'date', 'CM_TASK_PLAN.LAST_ESC_DATE', 'F');
+            VALUES(currQFieldId, 'LAST_ESC_LOGINID', 'CM_PROCESSING_GROUP', 'text', 'CM_TASK_PLAN.LAST_ESC_LOGINID', 'F');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1373,7 +1279,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('CM', currQFieldId, currQbOrderId, 'CM_PROCESSING_GROUP', 'date', NULL, NULL);
+            VALUES('CM', currQFieldId, currQbOrderId, 'CM_PROCESSING_GROUP', 'text', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1456,6 +1362,27 @@ BEGIN
         currQFieldId := currQFieldId + 1;
 
 
+        BEGIN
+        INSERT INTO Q_FIELD
+        (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+        VALUES(currQFieldId, 'TASK_ASSIGNED_TO', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ASSIGN_TO', 'F');
+        EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+        END;
+
+        BEGIN
+            INSERT INTO Q_TYPE_QUICKFIELD
+            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+            VALUES('CM', currQFieldId, 10, 'textfind', NULL, 'approvalFindForm');
+        EXCEPTION
+		WHEN DUP_VAL_ON_INDEX THEN
+		  NULL;
+        END;
+
+        currQFieldId := currQFieldId + 1;
+
+
 
         BEGIN
             INSERT INTO Q_FIELD
@@ -1469,28 +1396,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('CM', currQFieldId, 10, 'date', NULL, NULL);
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;
-
-        currQFieldId := currQFieldId + 1;
-
-
-        BEGIN
-        INSERT INTO Q_FIELD
-        (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-        VALUES(currQFieldId, 'TASK_ASSIGNED_TO', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ASSIGNED_TO', 'F');
-        EXCEPTION
-		WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-        END;
-
-        BEGIN
-            INSERT INTO Q_TYPE_QUICKFIELD
-            (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-            VALUES('CM', currQFieldId, 11, 'textfind', NULL, 'approvalFindForm');
+            VALUES('CM', currQFieldId, 11, 'date', NULL, NULL);
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1503,7 +1409,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(currQFieldId, 'TASK_ITEM', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.ITEM', 'F');
+            VALUES(currQFieldId, 'TASK_TASK_CODE', 'CM_TASK_PLAN_GROUP', 'text', 'CM_TASK_PLAN.TASK_CODE', 'F');
         EXCEPTION
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
@@ -1619,30 +1525,6 @@ BEGIN
         
         qOpId := qOpId + 1;
 
-        
-        BEGIN
-            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES 
-            (qOpId, 'WHICH_IS_BLANK', 'cmRiskLevel', '(col is null or col = '''')', 'text', 'F');
-        EXCEPTION
-			WHEN DUP_VAL_ON_INDEX THEN
-			  NULL;
-        End;
-
-
-        qOpId := qOpId + 1;
-
-        
-        BEGIN
-            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES 
-            (qOpId, 'TEXT_CONTAINED_IN_LIST', 'cmRiskLevel', 'col in (snip)', 'choicemulti', 'T');
-        EXCEPTION
-			WHEN DUP_VAL_ON_INDEX THEN
-			  NULL;
-        End;
-
-
-        qOpId := qOpId + 1;
-
 
         -- Q_OP_GROUP table insertion --
 
@@ -1660,13 +1542,6 @@ BEGIN
             WHEN DUP_VAL_ON_INDEX THEN
                 NULL;
         End;
-
-        BEGIN
-            INSERT INTO Q_OP_GROUP (NAME, QUERY) VALUES ('cmRiskLevel', 'select RISK_ASSESSMENT_LEVEL as "VAL" from G_RISK_ASSESSMENT_LEVEL where business_unit in ( :buList ) order by DISPLAY_ORDER, RISK_ASSESSMENT_LEVEL');
-        EXCEPTION
-			WHEN DUP_VAL_ON_INDEX THEN
-			  NULL;
-        End; 
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
