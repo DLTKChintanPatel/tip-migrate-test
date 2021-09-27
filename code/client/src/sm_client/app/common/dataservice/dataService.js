@@ -1,4 +1,4 @@
-// LINT_TAG 11840E5871A13AD6BBBC9E9DE861E4195713AAC5A166FC35D85E4C52F4E7F36C
+// LINT_TAG 792001AE2BA034B7EF82187035FF182756781667538C09D43F8BD022433D139C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5505,6 +5505,10 @@ class DataService {
 
     saveUpdateFailureMode(params) {
         return this.doPut('cm/updateSaveFailureMode', params);
+    }
+
+    getEvent (params) {
+        return this.doPut('cm/getEvent', params);
     }
 
     getEventList (params) {
