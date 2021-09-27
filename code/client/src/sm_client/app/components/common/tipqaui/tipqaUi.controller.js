@@ -1,4 +1,4 @@
-// LINT_TAG 2772369C3BB93B88B674CAAEE09E3DE82D3D39593D58C113D2694CEE4461B1D9
+// LINT_TAG 140FAFB28B95CD8BD107A0B60FF23832A43C49D629E22CE84DD08399597C5A88
 'use strict';
 import $log from 'hlog';
 const MYSCOPE = new WeakMap();
@@ -97,6 +97,39 @@ class TipQaUiController {
                 map = null;
                 currentElement = "";      //If this is not here when the user gets focus of something, leaves the page, and comes back, they will not be able to
             });                                                     //create a listiner right off the bat without gaining focus of something else before it.
+        }
+    }
+
+    dateToFrmtDateDetailedCorrectHours(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            let initHours = date.getHours();
+            let adjustedHours = initHours == 0 ? 12 : (initHours > 12 ? initHours - 12 : initHours);
+            str = "" + adjustedHours;
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = initHours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            if (frmtDate.includes("NaN")) {
+                return null;
+            } else {
+                return frmtDate;
+            }
+        } else {
+            return null;
         }
     }
 }
