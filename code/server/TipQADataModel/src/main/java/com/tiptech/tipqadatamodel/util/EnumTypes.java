@@ -1,4 +1,4 @@
-// LINT_TAG DEF76D3EAFAE135987DCF2B071DE1E452B8B79B31E2A5AD720555EC500A395EC
+// LINT_TAG DE89D050FA3CDF941B209FA554D3EFB7647AB81E94A8B99470BE362C795E8F39
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -66,7 +66,7 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME,RSK, SPC
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME, RSK, SPC, CM
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
@@ -176,7 +176,7 @@ public final class EnumTypes {
     };
     
     public static enum SUPPORTED_ATTACHMENT_MODULETYPES {
-        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM, APQ, FME,RSK;
+        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM, APQ, FME, RSK, CM;
         public String toString(SUPPORTED_ATTACHMENT_MODULETYPES moduleType) {
             return moduleType.toString();
         }
@@ -202,6 +202,7 @@ public final class EnumTypes {
                 case "APQ":
                 case "FME":
                 case "RSK":
+                case "CM":
                     isSupported = true;
                 default:
                     break;
@@ -961,6 +962,39 @@ public final class EnumTypes {
         private final String value;
 
         private CM_SCREEN_NAME(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum CONDITIONAL_FORMAT_MODULE_NAMES {
+        TCM_INVENTORY_MASTER ("TCM_INVENTORY_MASTER"),
+        TCM_VIEW_TRANSACTION ("TCM_VIEW_TRANSACTION"),
+        TCM_VIEW_ALLOCATION ("TCM_VIEW_ALLOCATION"),
+        SFE_SHOP_FLOOR_LIST ("SN");
+        private final String value;
+
+        private CONDITIONAL_FORMAT_MODULE_NAMES(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES {
+        TCM_INVENTORY ("TCM_INVENTORY"),
+        TCM_TRANSACTION ("TCM_TRANSACTION"),
+        IM_MATERIAL_ALLOCATION ("IM_MATERIAL_ALLOCATION"),
+        G_WORK_ORDERS ("G_WORK_ORDERS"),
+        G_WORK_ORDER_OPERATION_STEPS ("G_WORK_ORDER_OPERATION_STEPS");
+        private final String value;
+
+        private CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES(String value) {
             this.value = value;
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 68B1C7511DA592CD8617E284998B9B99EFE0213469EB55621E3B2342B807C998
+// LINT_TAG 39DA45D5528D88F15814FDD59E984A14357328EA1B6C61E253BCA3AF3E430318
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -25,7 +25,8 @@ public class ChangeManagementDAO extends BaseDAO {
         sql.append(" CM_TYPE_HIST.CM_STYLE, \n");
         sql.append(" CM_RECORD.CM_PN, \n");
         sql.append(" CM_RECORD.CM_SUPPLIER, \n");
-        sql.append(" CM_RECORD.BUSINESS_UNIT \n");
+        sql.append(" CM_RECORD.BUSINESS_UNIT, \n");
+        sql.append(" CM_RECORD.CM_STATUS \n");
         sql.append("FROM CM_RECORD \n");
         sql.append("    LEFT JOIN CM_TYPE_HIST ON (CM_RECORD.TYPE_REV = CM_TYPE_HIST.TYPE_REV) \n");
         sql.append("    AND (CM_RECORD.CM_TYPE = CM_TYPE_HIST.TYPE) \n");
@@ -105,6 +106,7 @@ public class ChangeManagementDAO extends BaseDAO {
             changeManagement.setPartNumber((String) item[4]);
             changeManagement.setCmSupplier((String) item[5]);
             changeManagement.setBusinessUnit((String) item[6]);
+            changeManagement.setCmStatus((String) item[7]);
             response.add(changeManagement);
         }
         return response;

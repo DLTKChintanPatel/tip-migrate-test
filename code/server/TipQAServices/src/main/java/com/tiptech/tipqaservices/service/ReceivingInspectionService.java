@@ -1,4 +1,4 @@
-// LINT_TAG 5A67D679110B2837714AA43A635873173E9D06BBB72B19D235A1818E967D352
+// LINT_TAG E056F3DAFA27BD6AD0CBA7C9DD99882DD5BE19B4E40D77A91823C1B172BDE6BC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3649,7 +3649,7 @@ public class ReceivingInspectionService {
                             sumSquares = sumSquares.add(inr.getMeasure().subtract(fXBar).multiply(inr.getMeasure().subtract(fXBar)));
                         }
                     }
-                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numMeasurements), 6,  RoundingMode.HALF_UP));
+                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numMeasurements), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
                     BigDecimal sampleMean = sumMeasures.divide(receiverResult.getSampleSize(),6, RoundingMode.HALF_UP);
                     BigDecimal specMin = criteriaDTO.getSpecMin();
                     BigDecimal specMax = criteriaDTO.getSpecMax();
@@ -7501,9 +7501,6 @@ public class ReceivingInspectionService {
         } else {
             //Handle LOT, SERIAL, etc... 
             boolean shouldCorrectPreviousTransaction = !("T".equals(bu.getSendOnlyCompletedReceiver()));
-            if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
-                shouldCorrectPreviousTransaction = true;
-            }
             Map< String, Map<String, BigDecimal> > hostOrderNumberToQtyMap = mergeRiTransactQuantityByHostOrderNumber(transactList, olRiTransactList, riTransToUpdate, shouldCorrectPreviousTransaction);
             for(String hostOrderNumber: hostOrderNumberToQtyMap.keySet()) {
                 Map<String, BigDecimal> dispositionToQtyMap = hostOrderNumberToQtyMap.get(hostOrderNumber);
@@ -7533,7 +7530,8 @@ public class ReceivingInspectionService {
         }
 
         //If we are not inserting record in G_HOST_TRANS then do not need to insert in G_HOST_TRANS_DISP (SendOnlyCompletedReceiver is only applicable for oracle)
-        if (MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+        if ((MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))
+                && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
             return;
         }
 
@@ -7658,7 +7656,7 @@ public class ReceivingInspectionService {
         //}
     }
 
-    private void saveGHostTransGeneric ( RiRecord riRecord, List<RiTransact> transactList, List<RiTransactDTO> olRiTransactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
+    /*private void saveGHostTransGeneric ( RiRecord riRecord, List<RiTransact> transactList, List<RiTransactDTO> olRiTransactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
         GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
         List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
 
@@ -7790,7 +7788,7 @@ public class ReceivingInspectionService {
                 }
             }
         }
-    }
+    }*/
 
     private Map< String, Map<String, BigDecimal>> mergeRiTransactQuantityByHostOrderNumber(List<RiTransact> transactList, List<RiTransactDTO> olRiTransactList, List<Long> riTransToUpdate, boolean shouldCorrectPreviousTransaction) {
         Map<String, Map<String, BigDecimal>> hostOrderNumberToDispositionMap = new HashMap<>();
@@ -7977,7 +7975,8 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         */} else {
-            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver()) && MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType())) {
+            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())
+                    && (MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))) {
                 return;
             } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");

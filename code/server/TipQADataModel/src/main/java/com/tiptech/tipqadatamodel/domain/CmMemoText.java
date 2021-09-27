@@ -1,4 +1,4 @@
-// LINT_TAG 98C8442CEDA01D294968040F8BA6F5D6033561DD81721BCED649BF83FB8A19CE
+// LINT_TAG 3FC0DF348F5F9FA57C166150E0B62E32D96F99A8BCC77E1DDEEA81BBDF0DBA6F
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
@@ -11,6 +11,8 @@ public class CmMemoText extends DomainBase implements MemoTextIntfc {
     private String RStatus;
     private String businessUnit;
     private Clob memoText;
+
+    public CmMemoText() {}
 
     public CmMemoText(long cmMemoTextPk, long mtsn, String RStatus, String businessUnit, Clob memoText) {
         this.cmMemoTextPk = cmMemoTextPk;
