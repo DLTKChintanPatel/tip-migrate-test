@@ -1,4 +1,4 @@
-// LINT_TAG 9FDBD5F3910BA5E5CC44C54CDB237DC3CCDFBCCC0456647258299DFD7CE28E38
+// LINT_TAG 6DE39059AF712736B7593077E073E656D9FFFDFC72FCF76967A8E4CA68146124
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -57,8 +57,7 @@ class TraceableConfigurationController extends ComponentController {
                 }
             } );
         } else {
-            let deferred = this.$q.defer();
-            return deferred.resolve();
+            return Promise.resolve();
         }
     }
 

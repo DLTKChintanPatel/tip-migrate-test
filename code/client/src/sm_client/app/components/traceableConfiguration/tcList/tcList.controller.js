@@ -1,4 +1,4 @@
-// LINT_TAG B0A0CDBA8368C153AF39196C6AD6929F7E5E85B228231C29AC749EE568371BCF
+// LINT_TAG 70AE2411B77A84C76CBA4AA929256EC7B1EBF62A2BDB396F3D3B634499E86108
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -120,7 +120,9 @@ class TcListController extends TraceableConfigurationController {
 
         // this.tcListGridConfig = this.getListGridConfig( self.vari );
         this.activate();
-        this.getSnSetup();
+        this.getSnSetup().then(() => {
+            this.getCustomElementIdsFromUIConfig();
+        });
         this.getSnPwadmin();
         if (this.domain.gridSettings == undefined || this.domain.gridSettings == null) {
             this.domain.gridSettings = {};
@@ -599,6 +601,8 @@ class TcListController extends TraceableConfigurationController {
                 Promise.all(validationPromises).then(() => {
                     let params = {
                         "upperLevelListToComplete": tcToCompleteList,
+                        "customElementIds":         this.customElementIds,
+                        "snSetupSn":                this.domain.snSetup.snsetupSn,
                         "businessUnit":             this.userData.businessUnit
                     };
                     this.tcListService.massCompleteTc(params).then(data => {
@@ -786,6 +790,36 @@ class TcListController extends TraceableConfigurationController {
                 break;
         }
         return doLogout;
+    }
+
+    getCustomElementIdsFromUIConfig() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   "tcDetail",
+            "typeCode":     "SN",
+            "typeRev":      this.domain.snSetup.snsetupSn,
+            "businessUnit": this.userData.businessUnit
+        };
+        return super.loadUILayout(params).then(result => {
+            if (result & result.mesasge) {
+                this.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (result && angular.isString(result.layoutObject)) {
+                this.customElementIds = [];
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if (uiLayoutObj) {
+                    uiLayoutObj.lowerLevelView.forEach(item => {
+                        if (item.isCustomElement) {
+                            this.customElementIds.push(item.id);
+                        }
+                    });
+                    uiLayoutObj.upperLevelView.forEach(item => {
+                        if (item.isCustomElement) {
+                            this.customElementIds.push(item.id);
+                        }
+                    });
+                }
+            }
+        });
     }
 }
 

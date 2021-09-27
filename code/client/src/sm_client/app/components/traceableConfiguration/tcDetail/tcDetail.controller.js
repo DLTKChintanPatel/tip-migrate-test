@@ -1,4 +1,4 @@
-// LINT_TAG 99641E33A325371F5B2DB887749977A0B3CA113FAC66E92EB527E06FD22A84FC
+// LINT_TAG 7D203E681D34DC129ECCED510624C0559A6633F999937D13EC10FF1C1EA29781
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1776,7 +1776,7 @@ class TcDetailController extends TraceableConfigurationController {
             // "ulHeatCode":       this.snUpperLevelFilter.ulHeatCode ? this.snUpperLevelFilter.ulHeatCode : null,
             // "ulDateCode":       this.snUpperLevelFilter.ulDateCode ? this.snUpperLevelFilter.ulDateCode : null,
             "workOrder":               this.snUpperLevel.workOrder ? this.snUpperLevel.workOrder : null,
-            "lowerLevelElementIdList": this.getLowerLevelCustomeElementIds(),
+            "lowerLevelElementIdList": this.domain.lowerLevelCustomElementIds,
             // "ulReceiverNumber": this.snUpperLevelFilter.ulReceiverNumber ? this.snUpperLevelFilter.ulReceiverNumber : null,
             // "ulTraceCode":      this.snUpperLevelFilter.ulTraceCode ? this.snUpperLevelFilter.ulTraceCode : null,
             // "ulPartNumber":     this.snUpperLevelFilter.ulPartNumber ? this.snUpperLevelFilter.ulPartNumber : null
@@ -2819,7 +2819,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.tcModifiedLowerLevelList = [];
                 for (let row of this.tcLowerLevelList) {
                     let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
-                    lowerLevelRow.customElementDataMap = this.getUpdatedCustomElementData(row);
+                    lowerLevelRow.customElementDataMap = this.getUpdatedLowerLevelCustomElementData(row);
                     this.tcModifiedLowerLevelList.push(lowerLevelRow);
                 }
                 let lowerLevelList = angular.copy(this.tcModifiedLowerLevelList);
@@ -2860,7 +2860,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.tcModifiedLowerLevelList = [];
                 for (let row of this.tcLowerLevelList) {
                     let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
-                    lowerLevelRow.customElementDataMap = this.getUpdatedCustomElementData(row);
+                    lowerLevelRow.customElementDataMap = this.getUpdatedLowerLevelCustomElementData(row);
                     this.tcModifiedLowerLevelList.push(lowerLevelRow);
                 }
                 let rows = [];
@@ -5001,6 +5001,7 @@ class TcDetailController extends TraceableConfigurationController {
     //////  UI LAYOUT CODE STARTS FROM HERE
 
     initializeUILayout() {
+        this.defaultFieldsForUILayout();
         this.loadUILayout().then(() => {
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.adminDrawerView);
@@ -5013,6 +5014,8 @@ class TcDetailController extends TraceableConfigurationController {
             } else {
                 this.loadCustomElementsData();
             }
+            this.domain.upperLevelCustomElementIds = this.getElementIdsFromView(this.upperLevelView);
+            this.domain.lowerLevelCustomElementIds = this.getElementIdsFromView(this.lowerLevelView);
             if (this.isTcDetailViewOnly()) {
                 this.setUiConfigScreenViewOnly();
             }
@@ -5020,7 +5023,6 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     loadUILayout() {
-        this.defaultFieldsForUILayout();
         if (this.isFromUIConfig || this.snSetupObj) {
             return this.loadCustomElements().then(() => {
                 let params = {
@@ -5653,7 +5655,7 @@ class TcDetailController extends TraceableConfigurationController {
         let columns = this.tcDetailService.getLowerLevelGridColumns(this.vari[0], true, this.domain);
 
         if (this.lowerLevelView) {
-            let customElementIds = this.getLowerLevelCustomeElementIds();
+            let customElementIds = this.domain.lowerLevelCustomElementIds;
             customElementIds.forEach(key => {
                 let columnObj = null;
                 switch (this.lookUpUIElementById[key].elementType) {
@@ -5747,8 +5749,8 @@ class TcDetailController extends TraceableConfigurationController {
         dataGrid.refresh();
     }
 
-    getLowerLevelCustomeElementIds() {
-        return this.lowerLevelView.map(item => {
+    getElementIdsFromView(view) {
+        return view.map(item => {
             if (item.isCustomElement) {
                 return item.elementId;
             }
@@ -5756,7 +5758,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     addCustomElementDataToLowerLevelRecords() {
-        let elementIds = this.getLowerLevelCustomeElementIds();
+        let elementIds = this.domain.lowerLevelCustomElementIds;
         for (let i = 0; i < this.tcLowerLevelList.length; i++) {
             elementIds.forEach(key => {
                 switch (this.lookUpUIElementById[key].elementType) {
@@ -5778,11 +5780,11 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
-    getUpdatedCustomElementData(lowerLevel) {
+    getUpdatedLowerLevelCustomElementData(lowerLevel) {
         if (!lowerLevel.customElementDataMap) {
             lowerLevel.customElementDataMap = {};
         }
-        let elementIds = this.getLowerLevelCustomeElementIds();
+        let elementIds = this.domain.lowerLevelCustomElementIds;
         elementIds.forEach(key => {
             if (!lowerLevel.customElementDataMap[key]) {
                 lowerLevel.customElementDataMap[key] = {};
@@ -5810,7 +5812,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     setRequiredCustomElementFieldLabelForWarning(value, key) {
-        if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isRequired && this.isNullOrEmptyZeroAsNotNull(value)) {
+        if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isRequired && this.isNullOrEmptyZeroAsNotNull(value) && this.requiredCustomElementWarningMessage != null) {
             let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD").replace("%1%", this.lookUpUIElementById[key].label);
             if (!this.requiredCustomElementWarningMessage.includes(str)) {
                 this.requiredCustomElementWarningMessage += str + '\n';
