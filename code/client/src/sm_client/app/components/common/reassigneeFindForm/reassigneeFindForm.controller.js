@@ -1,4 +1,4 @@
-// LINT_TAG C62E1CEB3C9B6E4CA4EB41557C53CDC54FA952CBB13A00644CC7D42410FD2114
+// LINT_TAG 2C553A1E43D6D938991EFBF94975F6AA58DC363F516C9B732CE35A67BAAE615
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -99,8 +99,7 @@ class ReassigneeFindFormController {
             (fromModuleScreen == "FME_VOID_DOCUMENT") || (fromModuleScreen == "PLANNING_APPROVAL_TYPE") || (fromModuleScreen == "LOGIN_OR_APPROVAL_GROUP") ||
             (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "DM_OWNER") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
             (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "APQ_APPROVAL") ||
-            (fromModuleScreen == "FME_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "FME_APPROVAL") || (fromModuleScreen == "FME_APPROVALS") ||
-            (fromModuleScreen == "RSK_APPROVALS_NO_DEFAULT")) {
+            (fromModuleScreen == "FME_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "FME_APPROVAL") || (fromModuleScreen == "FME_APPROVALS")) {
             angular.element('#reassignModel').modal('hide');
             if (fromModuleScreen == "CA_APPROVALS") {
                 parentScope.createCAApprovalGroup(this.userData.loginId);

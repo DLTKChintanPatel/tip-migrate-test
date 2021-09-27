@@ -1,4 +1,4 @@
-// LINT_TAG 9D33C7201CF793644753644B01137F002C9E5699405758D54497953EF00B5BAB
+// LINT_TAG 2D0F5E686FB649F7A45B13693C69753682344C887681EF521B2D907743A2E9DC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -60,9 +60,9 @@ class PotentialAreasOfImpactFindFormController {
     findPotentialAreasOfImpacts () {
         this.potentialAreasOfImpactListGridData = [];
         let params = {
-            "potAreaOfImpactName": this.findForm.potentialAreasOfImpact,
-            "rStatus":             'A',
-            "businessUnit":        this.userData.businessUnit
+            "potentialAreasOfImpact": this.findForm.potentialAreasOfImpact,
+            "rStatus":                'A',
+            "businessUnit":           this.userData.businessUnit
         };
         this.dataService.getPotentialAreasOfImpactList( params ).then( data =>{
             if ( data.data.message ) {

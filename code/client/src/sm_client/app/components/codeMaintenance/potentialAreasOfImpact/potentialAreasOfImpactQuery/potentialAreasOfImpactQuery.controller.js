@@ -1,4 +1,4 @@
-// LINT_TAG FBB19B002DB191D5C8F8ACE3D0CC1E7054A4803AB991A73CFAA10A48FE673C8C
+// LINT_TAG A60D587C0A196805D4ADDB3EAC24F186A33777ADB58E576A83AD9498DD48ED01
 'use strict';
 import $log from 'hlog';
 import PotentialAreasOfImpactController from '../potentialAreasOfImpact.controller';
@@ -45,9 +45,9 @@ class PotentialAreasOfImpactQueryController extends PotentialAreasOfImpactContro
         this.domain.potentialAreasOfImpactGridData = [];
         $log.info( 'queryData' );
         let params = {
-            "potAreaOfImpactName": this.domain.queryData.potentialAreasOfImpact,
-            "businessUnit":        this.userData.businessUnit,
-            "rStatus":             this.domain.active == true ? "A" : "I",
+            "potentialAreasOfImpact": this.domain.queryData.potentialAreasOfImpact,
+            "businessUnit":           this.userData.businessUnit,
+            "rStatus":                this.domain.active == true ? "A" : "I",
         };
         this.dataService.getPotentialAreasOfImpactList( params )
             .then( data => {

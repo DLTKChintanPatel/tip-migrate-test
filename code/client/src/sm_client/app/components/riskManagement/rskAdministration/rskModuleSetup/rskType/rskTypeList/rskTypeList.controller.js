@@ -1,4 +1,4 @@
-// LINT_TAG E1244E16E561DA6778C3966DECD9C8B378E8B9255DD861FCA040650D2212811B
+// LINT_TAG 7DF760FD5F78BE0595DAAE389D5EC08A631A6D17DBD1A19F0DC8F5E0971EF23
 'use strict';
 import $log from 'hlog';
 import RskTypeController from '../rskType.controller';
@@ -170,7 +170,7 @@ class RskTypeListController extends RskTypeController {
     }
 
     prepareDataForUi(record) {
-        // record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
+        record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
         this.convertDataForUi(record);
         record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
     }
