@@ -1,4 +1,4 @@
-// LINT_TAG ED1E34C23AEB66B27CF13BDD877FB3D56DF4034BB91F17A7C206E4276F41E463
+// LINT_TAG 6E8B1AA8A822CC0465502B48EF2C49B95E80F3446B5A3A54150A0C647AC6F7CF
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
+import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.FmeAging;
@@ -360,6 +361,14 @@ public class TimeZoneConvertService {
         String [] fields = {"prevActionDate", "actionDate"};
         for(FmeAging chAging : fmeAgings) {
             convertTimeZoneForObject(chAging, fields, timeZoneId);
+        }
+    }
+
+    public void convertTimeZoneForChCustomData(List<ChCustomData> chCustomDataList) throws Exception {
+        String [] fields = {"dateValue", "startTime", "endTime", "dateModified"};
+        String timeZoneId = getBusinessUnitTimeZoneID();
+        for(ChCustomData chCustomData : chCustomDataList) {
+            convertTimeZoneForObject(chCustomData, fields, timeZoneId);
         }
     }
 
