@@ -1,6 +1,7 @@
-// LINT_TAG 4EFA3B6A8DA286ED1F25D21EA91FF66117214302D4D498F610F53314E4188E23
+// LINT_TAG 5AD1D30A1DE925896CDFC872E3EC7CDFD60BBF24F11989A02BCD591F8AF9B2B1
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
@@ -399,6 +400,9 @@ class LinkedCaCreationPromptController {
                         case 'CH':
                             modLinkNum = this.parentRecord.chnumber;
                             break;
+                        case 'CM':
+                            modLinkNum = this.parentRecord.cmnumber;
+                            break;
                         default:
                             modLinkNum = "";
                     }
@@ -481,7 +485,8 @@ class LinkedCaCreationPromptController {
                                     this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
                                 });
                                 processPromises.push(promise);
-                            } else if (this.checkNcLine(this.parentLines[index])) {
+                            } else if (this.checkNcLine(this.parentLines[index])
+                                || this.checkDescriptionFromOtherModules(this.parentLines[index])) {
                                 this.attachmentGrp = 0;
                                 let promise = this.setAttachmentDataFromOtherModule(this.parentLines[index], this.parentModule).then(()=>{
                                     this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
@@ -532,11 +537,15 @@ class LinkedCaCreationPromptController {
     }
 
     shouldLoadDefaultDiscrepancyData (lineData) {
-        return !((lineData.discrepMtsn && lineData.discrepMtsn > 0) || (lineData.discrepSourceMtsn && lineData.discrepSourceMtsn > 0) || this.checkNcLine(lineData));
+        return !((lineData.discrepMtsn && lineData.discrepMtsn > 0) || (lineData.discrepSourceMtsn && lineData.discrepSourceMtsn > 0) || this.checkNcLine(lineData) || this.checkDescriptionFromOtherModules(lineData));
     }
 
     checkNcLine (lineData) {
         return lineData.nclineMtsn && lineData.nclineMtsn > 0;
+    }
+
+    checkDescriptionFromOtherModules(lineData) {
+        return lodash.get(lineData, "discrepSourceMtsn", 0) > 0;
     }
 
     handleDefaultDiscrepanyData (caType) {

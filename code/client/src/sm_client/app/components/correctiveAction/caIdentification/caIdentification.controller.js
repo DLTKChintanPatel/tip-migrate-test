@@ -1,4 +1,4 @@
-// LINT_TAG D2F4F1EA9F30BBEE57DF18FBF747E8CE41DA92CD656DE4996E4C9F3A69B75A48
+// LINT_TAG 157655EDE5B858DED183A01A4FB43ADEF7B16250A15D0691AADC02FDBD5A3B72
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4135,16 +4135,16 @@ class CaIdentificationController extends CorrectiveActionController {
                 if (parentLines[j][letterFieldName] == selectedLetters[i][letterFieldName]) {
                     // parentLines[j].canumber = data.caResults.canumber;
                     let calineD = this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit, parentLines[j].processCode, parentLines[j].defectLocation, caType);
-                    if ( parentLines[j].nclineMtsn && parentLines[j].nclineMtsn > 0) {
-                        calineD.discrepSourceMtsn = parentLines[j].nclineMtsn;
-                        calineD.discrepSourceBU = parentLines[j].businessUnit;
-                        calineD.discrepSourceModule = this.stateParams.fromModule;
-                        calineD.attachmentGrp = parentLines[j].defaultAttachmentGrp;
-                    } else if (parentLines[j].loadDefaultDiscrepancyDesc) {
+                    if ( this.checkNcLine(parentLines[j])) {
+                        this.populateCaLineDescriptionDetails(caLineD, parentLines[j].nclineMtsn, parentLines[j].businessUnit,
+                            this.stateParams.fromModule, parentLines[j].defaultAttachmentGrp);
+                    } else if (this.checkDescriptionFromOtherModules(parentLines[j]) || parentLines[j].loadDefaultDiscrepancyDesc) {
                         calineD.discrepSourceMtsn = parentLines[j].discrepSourceMtsn;
                         calineD.discrepSourceBU = parentLines[j].discrepSourceBU;
                         calineD.discrepSourceModule = parentLines[j].discrepSourceModule;
                         calineD.attachmentGrp = parentLines[j].defaultAttachmentGrp;
+                        this.populateCaLineDescriptionDetails(caLineD, parentLines[j].discrepSourceMtsn, parentLines[j].discrepSourceBU,
+                            parentLines[j].discrepSourceModule, parentLines[j].defaultAttachmentGrp);
                     }
                     caLineDList.push(calineD);
                 }
@@ -4171,6 +4171,21 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 });
         });
+    }
+
+    checkNcLine(lineData) {
+        return lodash.get(lineData, "nclineMtsn", 0) > 0;
+    }
+
+    checkDescriptionFromOtherModules(lineData) {
+        return lodash.get(lineData, "discrepSourceMtsn", 0) > 0;
+    }
+
+    populateCaLineDescriptionDetails(calineD, discrepSourceMtsn, discrepSourceBU, discrepSourceModule, attachmentGrp) {
+        calineD.discrepSourceMtsn = discrepSourceMtsn;
+        calineD.discrepSourceBU = discrepSourceBU;
+        calineD.discrepSourceModule = discrepSourceModule;
+        calineD.attachmentGrp = attachmentGrp;
     }
 
     updateDataBasedOnCaType(caType, caLineDList) {
@@ -4284,6 +4299,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 break;
             case "RSK":
                 this.createLinkedCaFromRSKCallback(caRecord, selectedLetters);
+                break;
+            case "CM":
+                this.createLinkedCaFromCMCallback(caRecord, selectedLetters);
                 break;
             default:
                 break;
@@ -4410,6 +4428,15 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.$state.go('app.correctiveaction.cadiscrepancy');
                     }
                 });
+            }
+        });
+    }
+
+    createLinkedCaFromCMCallback(caRecord, selectedLetters) {
+        // TODO: save cmRecord with linked CA Number.
+        return this.getCaRecordInfoAfterDescrpCreation().then(() => {
+            if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                this.$state.go('app.correctiveaction.cadiscrepancy');
             }
         });
     }
