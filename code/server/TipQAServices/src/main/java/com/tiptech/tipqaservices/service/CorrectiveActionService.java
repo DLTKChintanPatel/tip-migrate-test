@@ -1,4 +1,4 @@
-// LINT_TAG 7719A3686675C1BA52D03A0C7D9C7DB8FE16A1255FDF5F0C66216975A2C2904C
+// LINT_TAG A49446B1A1584C9B4C0BAA2BA382E2FDD1EFAE29872C642267AAE9896DA87906
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3472,7 +3472,7 @@ public class CorrectiveActionService extends BaseDAO {
         ZNextId caTaskPlanTemplateUpperNext = null;
         CaTaskPlanTemplateUpper obj = new CaTaskPlanTemplateUpper();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
         if (request.getTemplateUlsn() == 0) {
             //If new
