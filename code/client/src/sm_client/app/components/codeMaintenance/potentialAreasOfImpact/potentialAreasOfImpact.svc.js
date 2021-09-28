@@ -1,4 +1,4 @@
-// LINT_TAG D90E0E64D5374B73B26FEE2E5C16B1694A6D6D21C449FDAC98B88384760057B1
+// LINT_TAG AF3B52BF77538627861DEED7AEB4B613F3806F768AB82CF4599AA70CE21E6A9C
 'use strict';
 
 class PotentialAreasOfImpactService {
@@ -11,7 +11,7 @@ class PotentialAreasOfImpactService {
     }
 
     updateSaveRskPotentialAreasOfImpactRecord(params) {
-        return this.dataService.updateSaveTypePotentialAreasOfImpactRecord(params).then(result => result.data);
+        return this.dataService.updateSaveRskPotentialAreasOfImpactRecord(params).then(result => result.data);
     }
 
     getGridColumns(lang) {

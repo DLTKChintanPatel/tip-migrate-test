@@ -1,4 +1,4 @@
-// LINT_TAG 531D13340A87DF337880F79D685872738E02607DEFE448CEB2DCBBABC8EF4BA9
+// LINT_TAG 956C4A30364D0D1AC2A5EFA5745559F1CCF21C42002D2CBC18DC877FC8A07F62
 'use strict';
 
 import RskTypeController from '../rskType.controller';
@@ -26,8 +26,8 @@ class RskTypeActivationController extends RskTypeController {
     }
 
     validateSpecifiedRatio () {
-        if (!this.domain.currentSelectedRecord.specifiedRatio) {
-            this.domain.currentSelectedRecord.specifiedRatio = 0;
+        if (!this.domain.currentSelectedRecord.riskPrioritySpecRatio) {
+            this.domain.currentSelectedRecord.riskPrioritySpecRatio = 0;
         }
     }
 }
