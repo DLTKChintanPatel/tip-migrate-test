@@ -1,4 +1,4 @@
-// LINT_TAG 6587C9DAE9DE614364D3836EB10A91358F6EFC0D4B3C9E98F698FB57296BB52C
+// LINT_TAG DA7E0DAFFE44218E4A65072E8C69BD3C7BBF33C5A08087C6528091747E08EA94
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -890,6 +890,8 @@ class CmProcessingController extends ChangeManagementController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
+                "externalLinkEvent":       navigateToCorrectiveAction,
+                "showSearch":              false,
                 "helpdoc_key":             "CA_NUMBER"
             },
             {
@@ -1126,6 +1128,15 @@ class CmProcessingController extends ChangeManagementController {
                     }
                 }
             });
+        }
+    }
+
+    navigateToCorrectiveAction() {
+        if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
+            let casn = this.getSnFromNumber(this.ncLineItem.canumber);
+            this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name });
+        } else {
+            this.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 }

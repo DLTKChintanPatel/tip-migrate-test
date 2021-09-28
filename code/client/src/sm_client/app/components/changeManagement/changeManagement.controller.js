@@ -1,4 +1,4 @@
-// LINT_TAG 9D6ABBC2E183E83C71E3D9D8C55E935396B7073275BE3BEB4136BA27D4A4DB1B
+// LINT_TAG 70AE78F4024F6B048D6E39B1F2B1A5176F536A3236D38F273F7DBE6B984BC0C7
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -511,6 +511,7 @@ class ChangeManagementController extends ComponentController {
         }
     }
 
+    // If new date fields are added, please update in CaIdentification controller as well
     getAllDateFieldsOfCmRecord() {
         return [ 'cmDateCreat', 'dateModified', 'dueDate', 'cmExtension',
             'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
@@ -1522,11 +1523,14 @@ class ChangeManagementController extends ComponentController {
             "skipLetterSelection": true,
         };
 
-        this.lockCm(this.domain.getCmRecord().cmsn).then( data => {
+        this.lockCm(this.domain.getCmRecord().cmsn).then(data => {
             this.timeout(() => {
                 if (this.domain.lockedSnInCurrentSession == this.domain.getCmRecord().cmsn && !this.domain.currentRecordLockedByOther) {
                     this.findFormLoaded.linkedCaCreation = true;
-                    openLinkedCaCreationPrompt( this, params);
+                    openLinkedCaCreationPrompt(this, params);
+                    this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                        openLinkedCaCreationPrompt(this, params);
+                    }, 0);
                 } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1536,8 +1540,10 @@ class ChangeManagementController extends ComponentController {
 
     canCreateCa () {
         return !(this.isScreenReadOnly() ||
+                lodash.get(this.domain.getCmType(), "cmStyle", "" ) == "engineeringChangeRequest" ||
+                lodash.get(this.domain.getCmRecord(), "caNum", null) != null ||
                 lodash.get(this.domain.getCmType(), "usingCaTrace", "F" ) != "T" ||
-                lodash.get(this, "domain.cmPwadmin.allowCaDocumentCreation", "F") != "T" ||
+                lodash.get(this.domain, "cmPwadmin.allowCaDocumentCreation", "F") != "T" ||
                 lodash.get(this.domain.getCmRecord(), "cmStatus", "") != "WP");
     }
 
@@ -1550,6 +1556,10 @@ class ChangeManagementController extends ComponentController {
             "cmsn":                 lodash.get(this.domain.getCmRecord(), "cmsn", 0),
         };
         return [ lineItem ];
+    }
+
+    getUserCanViewPage ( thisScope, normalTab ) {
+        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
     }
 
     // allowReverse() {
