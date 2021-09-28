@@ -1,8 +1,10 @@
-// LINT_TAG E702F95DDC014F22E428EFDD2DEACF96B6F6DA59E2E8B5DDA436DA8909E3CC
+// LINT_TAG E237A70720BECDB9D489FA32C63BBF1DAC665B1552C583466C42E4A190FC6C2E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveRequestDTO;
@@ -10,12 +12,12 @@ import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeHistListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeReportTypeRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeReportTypeRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeReportTypeRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.CmTypeHistListResponseDTO;
-import com.tiptech.tipqaservices.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeSaveOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelListResponseDTO;
@@ -28,6 +30,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "CmTypeController")
@@ -286,6 +289,25 @@ public class CmTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeCaRelation", method = RequestMethod.PUT)
+    public @ResponseBody
+    CmTypeCaRelationResponseDTO getFmeTypeCaRelation(@RequestBody CmTypeCaRelationRequestDTO aRequest) {
+        CmTypeCaRelationResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = cmTypeService.getCmTypeCaRelation(aRequest);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmTypeCaRelationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
