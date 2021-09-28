@@ -1,4 +1,4 @@
-// LINT_TAG 792001AE2BA034B7EF82187035FF182756781667538C09D43F8BD022433D139C
+// LINT_TAG D78EE059281C5431892352959DB7B1101152A19703610715DEF6F0DF397BFBBC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10327,8 +10327,16 @@ class DataService {
         return this.doPut('rsk/getRskTypeList', params);
     }
 
+    getRskTypeHistList(params) {
+        return this.doPut('rsk/getRskTypeHistList', params);
+    }
+
     saveOrUpdateRskType(params) {
         return this.doPut('rsk/saveOrUpdateRskType', params);
+    }
+
+    deleteRskType(params) {
+        return this.doPut('rsk/deleteRskType', params);
     }
 
     getRskAuxiliaryData(params) {
