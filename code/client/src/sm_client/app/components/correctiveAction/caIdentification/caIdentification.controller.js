@@ -1,4 +1,4 @@
-// LINT_TAG 157655EDE5B858DED183A01A4FB43ADEF7B16250A15D0691AADC02FDBD5A3B72
+// LINT_TAG 2A95D76C78CA7BA58EA32A0B7EBEFF0B2B07B58A6176660237307D92A40AD40D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3182,27 +3182,15 @@ class CaIdentificationController extends CorrectiveActionController {
         return (this.stateParams && this.stateParams.isCreateFromOtherMod && this.stateParams.fromModule === 'RSK');
     }
 
-    initializeCaLinkedDocModFromNC() {
-        let modLinkSn = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.modLinkSn');
-        let modLinkNum = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.modLinkNum');
-        let businessUnit = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.businessUnit');
-        this.insertAssociateDocRec("NC", modLinkSn, modLinkNum, businessUnit);
-        this.caLinkedDocumentGridDataOrig = angular.copy(this.caLinkedDocumentGridData);
+    isCaCreatingFromCM() {
+        return (this.stateParams && this.stateParams.isCreateFromOtherMod && this.stateParams.fromModule === 'CM');
     }
 
-    initializeCaLinkedDocModFromFME() {
+    initializeCaLinkedDocModForModule(module) {
         let modLinkSn = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.modLinkSn');
         let modLinkNum = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.modLinkNum');
         let businessUnit = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.businessUnit');
-        this.insertAssociateDocRec("FME", modLinkSn, modLinkNum, businessUnit);
-        this.caLinkedDocumentGridDataOrig = angular.copy(this.caLinkedDocumentGridData);
-    }
-
-    initializeCaLinkedDocModFromRSK() {
-        let modLinkSn = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.modLinkSn');
-        let modLinkNum = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.modLinkNum');
-        let businessUnit = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.businessUnit');
-        this.insertAssociateDocRec("RSK", modLinkSn, modLinkNum, businessUnit);
+        this.insertAssociateDocRec(module, modLinkSn, modLinkNum, businessUnit);
         this.caLinkedDocumentGridDataOrig = angular.copy(this.caLinkedDocumentGridData);
     }
 
@@ -3224,34 +3212,33 @@ class CaIdentificationController extends CorrectiveActionController {
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        getGridInstance(this.caLinkedDocumentGridContainer).refresh();
                     } else {
                         this.caLinkedDocumentGridData = data.linkedDocumentList;
                         this.caLinkedDocumentGridDataOrig = angular.copy(data.linkedDocumentList);
-                        if (this.isCaCreatingFromNc()) {
-                            this.initializeCaLinkedDocModFromNC();
-                        } else if (this.isCaCreatingFromFme()) {
-                            this.initializeCaLinkedDocModFromFME();
-                        } else if (this.isCaCreatingFromRsk()) {
-                            this.initializeCaLinkedDocModFromRSK();
-                        }
+                        this.initializeCaLinkedDoc();
                     }
-                    getGridInstance(this.caLinkedDocumentGridContainer).refresh();
                 });
             } else {
                 this.caLinkedDocumentGridData = [];
                 this.caLinkedDocumentGridDataOrig = [];
-                if (this.isCaCreatingFromNc()) {
-                    this.initializeCaLinkedDocModFromNC();
-                } else if (this.isCaCreatingFromFme()) {
-                    this.initializeCaLinkedDocModFromFME();
-                } else if (this.isCaCreatingFromRsk()) {
-                    this.initializeCaLinkedDocModFromRSK();
-                }
-                let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
-                if (dataGrid) {
-                    dataGrid.refresh();
-                }
+                this.initializeCaLinkedDoc();
             }
+        }
+    }
+
+    initializeCaLinkedDoc() {
+        if (this.isCaCreatingFromNc()) {
+            this.initializeCaLinkedDocModForModule("NC");
+        } else if (this.isCaCreatingFromFme()) {
+            this.initializeCaLinkedDocModForModule("FME");
+        } else if (this.isCaCreatingFromRsk()) {
+            this.initializeCaLinkedDocModForModule("RSK");
+        }
+
+        let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
+        if (dataGrid) {
+            dataGrid.refresh();
         }
     }
 
@@ -4136,14 +4123,10 @@ class CaIdentificationController extends CorrectiveActionController {
                     // parentLines[j].canumber = data.caResults.canumber;
                     let calineD = this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit, parentLines[j].processCode, parentLines[j].defectLocation, caType);
                     if ( this.checkNcLine(parentLines[j])) {
-                        this.populateCaLineDescriptionDetails(caLineD, parentLines[j].nclineMtsn, parentLines[j].businessUnit,
+                        this.populateCaLineDescriptionDetails(calineD, parentLines[j].nclineMtsn, parentLines[j].businessUnit,
                             this.stateParams.fromModule, parentLines[j].defaultAttachmentGrp);
                     } else if (this.checkDescriptionFromOtherModules(parentLines[j]) || parentLines[j].loadDefaultDiscrepancyDesc) {
-                        calineD.discrepSourceMtsn = parentLines[j].discrepSourceMtsn;
-                        calineD.discrepSourceBU = parentLines[j].discrepSourceBU;
-                        calineD.discrepSourceModule = parentLines[j].discrepSourceModule;
-                        calineD.attachmentGrp = parentLines[j].defaultAttachmentGrp;
-                        this.populateCaLineDescriptionDetails(caLineD, parentLines[j].discrepSourceMtsn, parentLines[j].discrepSourceBU,
+                        this.populateCaLineDescriptionDetails(calineD, parentLines[j].discrepSourceMtsn, parentLines[j].discrepSourceBU,
                             parentLines[j].discrepSourceModule, parentLines[j].defaultAttachmentGrp);
                     }
                     caLineDList.push(calineD);
