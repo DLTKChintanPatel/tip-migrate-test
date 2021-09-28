@@ -1,4 +1,4 @@
-// LINT_TAG C03E261A76548AD0A889A4588CC5B307E40665E3418F878DB7C29155D9E1B137
+// LINT_TAG 470CDEE35ABDCBD49FF7EF8B0DD9409F9DF3FE0E6D957E92DDEFDD9959B437A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6378,6 +6378,9 @@ public class InterfaceToTipQaDataService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
         businessUnits.add(gBusinessUnit.getParentBu());
+        if(!shouldProcessReceiverRecord(stgReceiver, agentInfo, logId, logs)) {
+            return false;
+        }
         List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits,
                 stgReceiver.getPartNumber());
         Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
@@ -10195,5 +10198,19 @@ stgSpecificCriteria.getSiteCode() : null,
         agentLog.pushAgentLog(logDTO.getLogs(), true);
         agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
         agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
+    }
+
+    private Boolean shouldProcessReceiverRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+            int stgRecordCount = stgReceiverDAO.receiverDatesRowCount(stgReceiver.getReceiverNum(), stgReceiver.getBusinessUnit(),
+                    "A");
+            if(stgRecordCount == 0) {
+                String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
+                throw new Exception(logtrace);
+            }
+        }
+        return true;
     }
 }
