@@ -1,4 +1,4 @@
-// LINT_TAG CC951BE375C0E422660DE12B440ADF09F8877166824A6A85D88EBC5D168201C3
+// LINT_TAG AEF9EC02687F0195C81EFAB09322CD4F1B8CF406537E3F0762AC316C76467547
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1327,6 +1327,7 @@ public class ShopFloorService {
                 GOperation op = operationCodeService.getPlanSpecificOperation(specificInstructionResponse.getOperationCode(), specificInstructionResponse.getPlanNumber(), specificInstructionResponse.getPlanRevision(), businessUnits);
                 if(op != null){
                     specificInstructionResponse.setGoperationPk(op.getGOperationPk());
+                    specificInstructionResponse.setLaunchExternalType(op.getLaunchExternalType());
                 }
                 response.setSnSpecificInstruction(specificInstructionResponse);
             } else {
