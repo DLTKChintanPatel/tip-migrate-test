@@ -1,4 +1,4 @@
-// LINT_TAG 867140F074011CA0A2DD57C3E15F93DCC48B66A83A9B1AC2DC7273B1AF8F7159
+// LINT_TAG B07A1E9F2E8F7F9CA647F04E7F8C099DD9A84E7A7D91B3F78F6EC9E7FC51FCD6
 'use strict';
 
 import $log from 'hlog';
@@ -248,9 +248,10 @@ class RskTypeRelProcessReportController extends RskTypeController {
     addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
+        let initReportSetupType = this.processReportList && this.processReportList.length > 0 ? this.processReportList[0] : '';
         let newRelation = {
             "rskType":         this.domain.currentSelectedRecord.type,
-            "reportSetupType": '',
+            "reportSetupType": initReportSetupType,
             "businessUnit":    this.userData.businessUnit
         };
         this.gridData.push(newRelation);
@@ -280,45 +281,47 @@ class RskTypeRelProcessReportController extends RskTypeController {
     }
 
     saveRelationChanges() {
-        let params = {
-            "rskTypeRptTypeRel": this.selectedRelation,
-            "businessUnit":      this.userData.businessUnit
-        };
-        if (params.rskTypeRptTypeRel.reportSetupType) {
-            this.rskTypeRelProcessReportService.updateSaveRskTypeRelProcessReportRecord(params).then(data => {
-                if (data.message) {
-                    if (data.message != 'DUPLICATE') {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        getGridInstance(this.gridContainer).saveEditData().then(() => {
+            let params = {
+                "rskTypeRptTypeRel": this.selectedRelation,
+                "businessUnit":      this.userData.businessUnit
+            };
+            if (params.rskTypeRptTypeRel.reportSetupType) {
+                this.rskTypeRelProcessReportService.updateSaveRskTypeRelProcessReportRecord(params).then(data => {
+                    if (data.message) {
+                        if (data.message != 'DUPLICATE') {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.timeout(() => {
+                                    let dataGrid = getGridInstance(this.gridContainer);
+                                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "reportSetupType"));
+                                    dataGrid.editCell(this.selectedRelationIndex, 'reportSetupType');
+                                }, 100);
+                            });
+                        }
                     } else {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.timeout(() => {
-                                let dataGrid = getGridInstance(this.gridContainer);
-                                dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "reportSetupType"));
-                                dataGrid.editCell(this.selectedRelationIndex, 'reportSetupType');
-                            }, 100);
-                        });
+                        let index = this.gridData.indexOf(this.selectedRelation);
+                        if (index != -1) {
+                            this.gridData[index] = data.rskTypeProcessReportRelRecord;
+                        } else {
+                            this.gridData.push(data.rskTypeProcessReportRelRecord);
+                        }
+                        this.isCreatingNewRelation = false;
+                        this.domain.relationDataEdited = false;
+                        this.createMapSource();
                     }
-                } else {
-                    let index = this.gridData.indexOf(this.selectedRelation);
-                    if (index != -1) {
-                        this.gridData[index] = data.rskTypeReportTypeRelRecord;
-                    } else {
-                        this.gridData.push(data.rskTypeReportTypeRelRecord);
-                    }
-                    this.isCreatingNewRelation = false;
-                    this.domain.relationDataEdited = false;
-                    this.createMapSource();
-                }
-            });
-        } else {
-            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.timeout(() => {
-                    let dataGrid = getGridInstance(this.gridContainer);
-                    dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "reportSetupType"));
-                    dataGrid.editCell(this.selectedRelationIndex, 'reportSetupType');
-                }, 0);
-            });
-        }
+                });
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.timeout(() => {
+                        let dataGrid = getGridInstance(this.gridContainer);
+                        dataGrid.focus(dataGrid.getCellElement(this.selectedRelationIndex, "reportSetupType"));
+                        dataGrid.editCell(this.selectedRelationIndex, 'reportSetupType');
+                    }, 0);
+                });
+            }
+        });
     }
 
     openDeleteRelationConfirmation() {
