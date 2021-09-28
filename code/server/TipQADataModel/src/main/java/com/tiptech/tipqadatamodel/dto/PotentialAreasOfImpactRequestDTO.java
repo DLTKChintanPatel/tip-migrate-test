@@ -1,12 +1,10 @@
-// LINT_TAG DD7453F1489FC7956B28083C94674766953830E99BE491A39B541F42DE07AFF6
+// LINT_TAG 687A322B6F26E1A6A8DA485F6FA33457CBF79D34A3E56313DE11B8C231A5D3B0
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 
 public class PotentialAreasOfImpactRequestDTO extends BaseRequestDTO {
     private String potAreaOfImpactName;
-    private String businessUnit;
-    private String RStatus;
     private String rskType;
     private List<String> potAreaOfImpactNameList;
 
@@ -27,22 +25,6 @@ public class PotentialAreasOfImpactRequestDTO extends BaseRequestDTO {
 
     public void setPotAreaOfImpactName(String potAreaOfImpactName) {
         this.potAreaOfImpactName = potAreaOfImpactName;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
-    public String getRStatus() {
-        return RStatus;
-    }
-
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
     }
 
     public String getRskType() {

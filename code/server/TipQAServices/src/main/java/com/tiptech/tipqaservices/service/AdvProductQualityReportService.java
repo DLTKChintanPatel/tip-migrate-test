@@ -1,4 +1,4 @@
-// LINT_TAG 2629D4C5208B9A8CF2A2A2448B01CDF1F522ABE76C6BFDFA19D76BE21A9304DB
+// LINT_TAG 8B74A0F6B8E6D94711DC55D1621C8A315D08FF453A8109F929F9CC983F53A085
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -116,8 +116,9 @@ public class AdvProductQualityReportService extends BaseDAO {
 
     public BaseDTO deleteApqProcessReportRecord(ApqProcessReportDeleteRequestDTO request){
         BaseDTO response = new BaseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(request.getApqRptType(),
-                request.getBusinessUnit());
+                businessUnits);
         if (!isNull(apqProcessReport)) {
             apqProcessReportDAO.deleteObject(apqProcessReport);
         } else {
@@ -137,8 +138,9 @@ public class AdvProductQualityReportService extends BaseDAO {
     public ApqProcessReportUpdateSaveResponseDTO updateSaveApqProcessReportRecord(
             ApqProcessReportUpdateSaveRequestDTO request) {
         ApqProcessReportUpdateSaveResponseDTO response = new ApqProcessReportUpdateSaveResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getApqProcessReportRecord().getBusinessUnit());
         ApqProcessReport apqProcessReportRecord = apqProcessReportDAO.getApqProcessReportRecordData(
-                request.getApqProcessReportRecord().getApqRptType(), request.getApqProcessReportRecord().getBusinessUnit());
+                request.getApqProcessReportRecord().getApqRptType(), businessUnits);
         ApqProcessReport newApqProcessReportRecord = new ApqProcessReport();
         if (request.isIsNew()) {
             if (!isNull(apqProcessReportRecord)) {
@@ -171,7 +173,7 @@ public class AdvProductQualityReportService extends BaseDAO {
         }
         apqProcessReportDAO.saveOrUpdate(newApqProcessReportRecord);
         apqProcessReportRecord = apqProcessReportDAO.getApqProcessReportRecordData(
-                request.getApqProcessReportRecord().getApqRptType(), request.getApqProcessReportRecord().getBusinessUnit());
+                request.getApqProcessReportRecord().getApqRptType(), businessUnits);
         response.setApqProcessReportRecord(apqProcessReportRecord);
         return response;
     }
