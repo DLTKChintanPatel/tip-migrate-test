@@ -1,4 +1,4 @@
-// LINT_TAG D0B2BD7C1FE6A1F5F2BC0872DBAA6608C263EF03EF74B9F58C99E1C2E37833A1
+// LINT_TAG 9962453D3D8CF5C348A899555DD028C38DBF6EF9EE3A9FA30750B6C46BAA3CBA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1380,7 +1380,7 @@ class SerialAssignController extends ComponentController {
         } );
     }
 
-    checkIfSerialListDirty(callBackIfNotDirty) {
+    checkIfSerialListDirty(callBackIfNotDirty, callBackIdentity) {
         if (this.workOrderData && !this.isNullOrEmpty(this.workOrderData.workOrder)) {
             let self = this;
             let params = {
@@ -1392,19 +1392,24 @@ class SerialAssignController extends ComponentController {
                     self.warningMessage = self.getVariMessage(data.message);
                     angular.element('#snAssignWarnModel').modal('show');
                 } else if (data.assignedSerialNumberList) {
-                    let isSerialListDirty = false;
-                    data.assignedSerialNumberList.forEach(nItem => {
-                        let found = self.assignGridData.find(oItem => {
-                            return oItem.serialNum == nItem.serialNum;
+                    let isSerialListDirty = data.assignedSerialNumberList.length != self.assignGridData.length;
+                    if (!isSerialListDirty) {
+                        data.assignedSerialNumberList.forEach(nItem => {
+                            let found = self.assignGridData.find(oItem => {
+                                return oItem.serialNum == nItem.serialNum;
+                            });
+                            if (!found) {
+                                isSerialListDirty = true;
+                            }
                         });
-                        if (!found) {
-                            isSerialListDirty = true;
-                        }
-                    });
+                    }
                     if (isSerialListDirty) {
                         self.messageDialogBoxService.show("SERIAL_NUMBERS_ALREADY_EXIST_FOR_THIS_WORK_ORDER_THAT_ARE_NOT_LISTED", self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             self.assignGridData = data.assignedSerialNumberList;
                             self.updateHeaderQtys();
+                            if (callBackIdentity && callBackIdentity == 'RangeAdd') {
+                                self.assignableSerialLotQty = self.getSerialQtyToAssign();
+                            }
                             angular.element('#snAssign').trigger('click');
                             self.enableDisableFields();
                         });
@@ -1763,7 +1768,7 @@ class SerialAssignController extends ComponentController {
     }
 
     serialRangeAdd() {
-        this.checkIfSerialListDirty(() => this.serialRangeAddInit());
+        this.checkIfSerialListDirty(() => this.serialRangeAddInit(), 'RangeAdd');
     }
 
     serialRangeAddInit () {
