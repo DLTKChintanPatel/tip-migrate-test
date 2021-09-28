@@ -1,4 +1,4 @@
-// LINT_TAG D7B03C519D70E8E85CE3F2CB5254CFF8BFA3AFAFEF77FBB393F8BB7F55BB59D2
+// LINT_TAG 5E7445AE2BF6D9372B31204334566377D57C702E553CAEE7073B669DD957CB95
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -4684,12 +4684,8 @@ public class TraceableConfigurationListService {
                     for (Long elementId : request.getCustomElementIds()) {
                         TraceableCustomData customData = customDataMap.get(elementId);
                         GUiRecordsToElements recToElem = recordsToElementsMap.get(customData.getElementId());
-                        if (!isNull(recToElem)
-                                && (isNull(customData) ||
-                                ("T".equals(recToElem.getIsRequired())
-                                    && isNullorEmpty(customData.getTextValue())
-                                    && isNull(customData.getDateValue())
-                                    && isNull(customData.getNumberValue())))) {
+                        if (!isNull(recToElem) && "T".equals(recToElem.getIsRequired()) && (isNull(customData) ||
+                                (isNullorEmpty(customData.getTextValue()) && isNull(customData.getDateValue()) && isNull(customData.getNumberValue())))) {
 
                             validationPassed = false;
                             break;
