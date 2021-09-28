@@ -1,4 +1,4 @@
-// LINT_TAG 89EE29132D02A02A7B12DC9B7192204175E2C7B8BCFB443EBBFBE28CBE5B496F
+// LINT_TAG 9D6ABBC2E183E83C71E3D9D8C55E935396B7073275BE3BEB4136BA27D4A4DB1B
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1543,7 +1543,7 @@ class ChangeManagementController extends ComponentController {
 
     prepareCaLines() {
         let lineItem = {
-            "discrepSourceMtsn":    lodash.get(this.domain.getCmRecord(), "changeDescComment", 0),
+            "discrepSourceMtsn":    lodash.get(this.domain.getCmRecord(), "changeDescMtsn", 0),
             "discrepSourceBU":      lodash.get(this.domain.getCmRecord(), "businessUnit", this.userData.businessUnit),
             "discrepSourceModule":  "CM",
             "defaultAttachmentGrp": lodash.get(this.domain.getCmRecord(), "changeDescAttachGrp", 0),
