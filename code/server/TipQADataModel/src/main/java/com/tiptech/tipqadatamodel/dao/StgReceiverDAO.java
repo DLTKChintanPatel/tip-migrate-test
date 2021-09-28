@@ -1,4 +1,4 @@
-// LINT_TAG A3505E4D4B10F8ED72E4AC5B9905468D0DB80C6C3D9C3C8B7CF758C9F307137E
+// LINT_TAG A420C58D3E7DE02B3A973CE8EE276E82ACA468592584A2B45C9FB39DFA96852E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -26,15 +26,6 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
-import java.io.IOException;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
@@ -42,6 +33,13 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.CriteriaUpdate;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 @Repository(value = "StgReceiverDAO")
 @Transactional
@@ -319,6 +317,23 @@ public class StgReceiverDAO {
         Date currentTime = dateUtils.getCurrentDBDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(receiverDates, logId, agentInfo, currentTime, logs);
         receiverDates.validateAllStringColumns(validationDto);
+    }
+
+    public int receiverDatesRowCount(String receiverNumber, String businessUnit, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
+        Root<StgReceiverDates> root = criteria.from(StgReceiverDates.class);
+
+        List<Predicate> predicates = new ArrayList<>(4);
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNumber));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        if(rStatus != null) {
+            predicates.add(builder.equal(root.get("rStatus"), rStatus));
+        }
+        criteria.select(builder.count(root)).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        Long countQuery = session.createQuery(criteria).getSingleResult();
+        return countQuery.intValue();
     }
 
 }

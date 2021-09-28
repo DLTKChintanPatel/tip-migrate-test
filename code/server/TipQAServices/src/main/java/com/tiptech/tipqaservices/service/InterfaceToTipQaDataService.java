@@ -1,4 +1,4 @@
-// LINT_TAG 5E76406C064F2C1D13D42B5B2842C7E078BCE2141E720A0F0ADBD3DFE8ACAB95
+// LINT_TAG 470CDEE35ABDCBD49FF7EF8B0DD9409F9DF3FE0E6D957E92DDEFDD9959B437A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6312,6 +6312,9 @@ public class InterfaceToTipQaDataService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
         businessUnits.add(gBusinessUnit.getParentBu());
+        if(!shouldProcessReceiverRecord(stgReceiver, agentInfo, logId, logs)) {
+            return false;
+        }
         List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits,
                 stgReceiver.getPartNumber());
         Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
@@ -9866,5 +9869,19 @@ stgSpecificCriteria.getSiteCode() : null,
                 && (stgRouting.getStepOrderDesc() != null && stgRouting.getStepOrderDesc().equals(op.getStepOrderDesc())
                 && stgRouting.getOperationCode() != null && stgRouting.getOperationCode().equals(op.getOperationCode())
                 && stgRouting.getDeptCode() != null && stgRouting.getDeptCode().equals(op.getDeptCode()));
+    }
+
+    private Boolean shouldProcessReceiverRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+            int stgRecordCount = stgReceiverDAO.receiverDatesRowCount(stgReceiver.getReceiverNum(), stgReceiver.getBusinessUnit(),
+                    "A");
+            if(stgRecordCount == 0) {
+                String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
+                throw new Exception(logtrace);
+            }
+        }
+        return true;
     }
 }
