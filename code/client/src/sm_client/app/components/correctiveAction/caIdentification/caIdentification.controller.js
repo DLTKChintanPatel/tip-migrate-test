@@ -1,4 +1,4 @@
-// LINT_TAG 2A95D76C78CA7BA58EA32A0B7EBEFF0B2B07B58A6176660237307D92A40AD40D
+// LINT_TAG 72A95CF67150EE83D3E307DABF942E3E6D5F2DFB8BB00389CB0086CD660274AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -73,7 +73,8 @@ class CaIdentificationController extends CorrectiveActionController {
             { "modLinkFrom": 'CH' },
             { "modLinkFrom": 'NC' },
             { "modLinkFrom": 'FME' },
-            { "modLinkFrom": 'RSK' }
+            { "modLinkFrom": 'RSK' },
+            { "modLinkFrom": 'CM' },
         ];
         this.caLinkedDocumentGridContainer = this.enums.CA_LINKED_DOCUMENT_GRID_CONTAINER;
         this.caLinkedDocumentGridGenericName = this.enums.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
@@ -3234,6 +3235,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.initializeCaLinkedDocModForModule("FME");
         } else if (this.isCaCreatingFromRsk()) {
             this.initializeCaLinkedDocModForModule("RSK");
+        } else if (this.isCaCreatingFromCM()) {
+            this.initializeCaLinkedDocModForModule("CM");
         }
 
         let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
@@ -3464,7 +3467,8 @@ class CaIdentificationController extends CorrectiveActionController {
             (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
             !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
-            if (row && !((row.modLinkFrom == 'FME' || row.modLinkFrom == 'RSK') && row.ismaster == 'T')) {
+            let conditionalModules = [ 'FME', 'RSK', 'CM' ];
+            if (row && !(conditionalModules.includes(row.modLinkFrom) && row.ismaster == 'T')) {
                 return row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn;
             } else {
                 return false;
@@ -4284,7 +4288,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.createLinkedCaFromRSKCallback(caRecord, selectedLetters);
                 break;
             case "CM":
-                this.createLinkedCaFromCMCallback(caRecord, selectedLetters);
+                this.createLinkedCaFromCMCallback(caRecord);
                 break;
             default:
                 break;
@@ -4415,13 +4419,45 @@ class CaIdentificationController extends CorrectiveActionController {
         });
     }
 
-    createLinkedCaFromCMCallback(caRecord, selectedLetters) {
-        // TODO: save cmRecord with linked CA Number.
-        return this.getCaRecordInfoAfterDescrpCreation().then(() => {
-            if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
-                this.$state.go('app.correctiveaction.cadiscrepancy');
+    createLinkedCaFromCMCallback(caRecord) {
+        let cmRecord = this.stateParams.caDataInfo.parentRecord;
+        cmRecord.canum = caRecord.canumber;
+        let request = {
+            "cmRecord":     cmRecord,
+            "isCreating":   false,
+            "isUpdating":   true,
+            "isDeleting":   false,
+            "businessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit
+        };
+        this.formatDatesToString(request.cmRecord);
+
+        this.changeManagementService.saveOrUpdateCmRecord(request).then(data => {
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                    if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                        this.$state.go('app.correctiveaction.cadiscrepancy');
+                    }
+                });
             }
         });
+    }
+
+    getAllDateFieldsOfCmRecord() {
+        return [ 'cmDateCreat', 'dateModified', 'dueDate', 'cmExtension',
+            'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
+    }
+
+    /** formate Date field to save the record */
+    formatDatesToString (record, dateFields) {
+        if (record) {
+            dateFields.forEach(dateField => {
+                record[dateField] = record[dateField] ? this.dateToFrmtDateDetailedWithoutAmPm(record[dateField]) : null;
+            });
+        }
     }
 
     getCaRecordInfoAfterDescrpCreation() {

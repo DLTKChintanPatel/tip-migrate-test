@@ -1,4 +1,4 @@
-// LINT_TAG 5AD1D30A1DE925896CDFC872E3EC7CDFD60BBF24F11989A02BCD591F8AF9B2B1
+// LINT_TAG B9EB986C5989AE4D7584F1831A4A92729B4A09F076A98FC0BB92BBCC911B9C76
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -135,17 +135,24 @@ class LinkedCaCreationPromptController {
         return rows;
     }
 
+    isNcLikeModule(module) {
+        return module == 'NC' || module == 'FME' || module == 'RSK' || module == 'CM';
+    }
+
     initCA() {
         let prom;
-        if (this.parentModule == 'NC' || this.parentModule == 'FME' || this.parentModule == 'RSK') {
+        if (this.isNcLikeModule(this.parentModule)) {
             let promise1;
             if (this.parentModule == 'NC') {
                 promise1 = this.initNc();
             } else if (this.parentModule == 'FME') {
                 promise1 = this.initFme();
-            } else {
+            } else if (this.parentModule == 'RSK') {
                 promise1 = this.initRsk();
+            } else if (this.parentModule == 'CM') {
+                promise1 = this.initCm();
             }
+
             prom = promise1.then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX);
@@ -215,6 +222,15 @@ class LinkedCaCreationPromptController {
             "rskTypeRev":   this.moduleRev
         };
         return this.dataService.getRskTypeCaRelation(params).then(result => result.data);
+    }
+
+    initCm() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "cmType":       this.parentRecord.cmType,
+            "typeRev":      this.moduleRev
+        };
+        return this.dataService.getCmTypeCaRelation(params).then(result => result.data);
     }
 
     nonNC() {

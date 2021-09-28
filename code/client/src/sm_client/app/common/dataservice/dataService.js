@@ -1,4 +1,4 @@
-// LINT_TAG D78EE059281C5431892352959DB7B1101152A19703610715DEF6F0DF397BFBBC
+// LINT_TAG 93025B40FA95795719CAAA4D048D304D99F59B89667682A6CAFCDA851A47A583
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6032,6 +6032,10 @@ class DataService {
 
     getRskTypeCaRelation(params) {
         return this.doPut('rsk/getRskTypeCaRelation', params);
+    }
+
+    getCmTypeCaRelation(params) {
+        return this.doPut('cm/getCmTypeCaRelation', params);
     }
 
     findBinLocList(params) {
