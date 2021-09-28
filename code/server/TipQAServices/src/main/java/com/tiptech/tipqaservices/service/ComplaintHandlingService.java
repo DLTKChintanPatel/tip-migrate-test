@@ -1,4 +1,4 @@
-// LINT_TAG C4F2A6C070446ADE6AA1B4D52218B6CAE66B5A12704BBF8F85690F8188D3170E
+// LINT_TAG 4A1F4120DA428BC360CABEC3358E2992F2AC9D005C2130E35F4B4ABBC71FDB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -814,7 +814,7 @@ public class ComplaintHandlingService {
         if("T".equals(chType.getUseTypeToProdSubgrpRel())) {
             productSubGroups = productGroupDao.getProductSubGroupBasedOnChType(businessUnits, chType.getChType());
         } else {
-            productSubGroups = productGroupDao.getProductSubGroupList(null, null, businessUnits);
+            productSubGroups = productGroupDao.getProductSubGroupList(null, null, businessUnits, "A");
         }
         List<GCaCode> correctiveActionCodes = gCaCodeDAO.getCaCodeForCh(businessUnits);
         List<GCauseCodes> causeCodes = gCauseCodesDAO.getCuaseCodeForCh(businessUnits, chType.getChType(), chType.getUseCauseToTypeRel());

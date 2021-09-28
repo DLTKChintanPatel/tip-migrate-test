@@ -1,4 +1,4 @@
-// LINT_TAG B9F5D4EA9CE6EF0E7F4B6322C9EFEB925D275434A4BF36D8CF31F84FFAFABEC2
+// LINT_TAG 6FE0B5166467AA9E3D4A7017B7412E2DD90A8BD9CFD06C7859A7CF96BA1A592F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -739,7 +739,7 @@ public class LookupService {
     public FindFormProductSubGroupResponseDTO getProductSubGroupList(FindFormProductGroupRequestDTO req) {
         FindFormProductSubGroupResponseDTO response = new FindFormProductSubGroupResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<ChProductSubgroup> productSubGroupList = productGroupDAO.getProductSubGroupList(req.getProductGroup(), req.getDescription(), businessUnits);
+        List<ChProductSubgroup> productSubGroupList = productGroupDAO.getProductSubGroupList(req.getProductGroup(), req.getDescription(), businessUnits, req.getrStatus());
         response.setProductSubGroup(productSubGroupList);
         return response;
     }
