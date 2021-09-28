@@ -1,4 +1,4 @@
-// LINT_TAG 78A890163DE20646B5891DFE29D7E5D1242A2F08D9E9E338C7DF40A6A5D22CAB
+// LINT_TAG AF761ADDDE701F56AF3BE4DD3595DB367F1A4763E576065D82057EBBF71A78F7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -44,7 +44,8 @@ class PartCriticalityFindFormController {
         let params = {
             "partCriticalityCode": this.findForm.partCriticalityCode || null,
             "description":         this.findForm.description || null,
-            "businessUnit":        this.userData.businessUnit
+            "businessUnit":        this.userData.businessUnit,
+            "rStatus":             "A"
         };
 
         this.dataService.findPartCriticality(params).then(data =>{
