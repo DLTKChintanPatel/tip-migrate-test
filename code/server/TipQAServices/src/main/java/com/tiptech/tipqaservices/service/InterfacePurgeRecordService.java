@@ -1,4 +1,4 @@
-// LINT_TAG 88EE8623ED3FFCC3ACF9A5A4334C848F97E326A9DBCAFAE084DDC5D4B170D3A2
+// LINT_TAG AC7CB57732402F9FFC04E4C6266584AC8513D3F1A5BFD925B10EBCF0F7151F9D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -106,6 +106,7 @@ public class InterfacePurgeRecordService {
             case WORK_ORDER:
                 tableList.add("STG_WORK_ORDER");
                 tableList.add("STG_OPERATION");
+                tableList.add("STG_SN_TRANS_TMP");
                 break;
             case DEPARTMENT:
                 tableList.add("STG_DEPARTMENT");
@@ -143,6 +144,9 @@ public class InterfacePurgeRecordService {
                 break;
             case ESCALATION:
                 tableList.add("G_EMAIL_MSG_WEB");
+                break;
+            case SN_ASSIGN:
+                tableList.add("STG_SN_TRANS_TMP");
                 break;
             default:
                 break;
