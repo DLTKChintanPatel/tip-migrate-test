@@ -767,13 +767,13 @@ public class CmType extends DomainBase {
         this.attachmentGrp = attachmentGrp;
     }
 
-    public String getUsingCaTrace() {
+    /*public String getUsingCaTrace() {
         return usingCaTrace;
     }
 
     public void setUsingCaTrace(String usingCaTrace) {
         this.usingCaTrace = usingCaTrace;
-    }
+    }*/
 
     public String getForceChangeDisposition() {
         return forceChangeDisposition;
