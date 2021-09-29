@@ -3,14 +3,16 @@ package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.IgnoreColumnsToCompareWithHibernate;
 import com.tiptech.dbupdaterapplication.entities.LegacyOnlyTables;
+import com.tiptech.dbupdaterapplication.entities.TimeZoneSelectModal;
+import com.tiptech.dbupdaterapplication.utils.Enums;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
-import javax.swing.JOptionPane;
+import javax.swing.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
-import java.awt.FileDialog;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -47,6 +49,7 @@ public class MainMenuActionListeners implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String actionCommand = e.getActionCommand().toLowerCase();
         boolean hasTipQADirectory =  DbUpdaterHelper.checkTipQADirectory(mainMenu, actionCommand, true);
+        Notifications.clearNotifications();
         if (hasTipQADirectory) {
             switch (actionCommand) {
                 case "create":
@@ -667,6 +670,12 @@ public class MainMenuActionListeners implements ActionListener {
     private boolean update(DbUpdaterSwingWorker swingWorker)  throws Exception{
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         try {
+            String timeZoneScriptFileName = connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.ORACLE.getValue()) ?
+                    "o210902b" : "m210902b";
+            if(!SQLQueryHelper.isScriptAlreadyExecuted(connectionSettings, timeZoneScriptFileName, "10.0.0.16")) {
+                String severTimeZoneOffset = SQLQueryHelper.getDBTimeZoneOffset(connectionSettings);
+                DatabaseConnection.severTimeZoneId = TimeZoneSelectModal.showModal(severTimeZoneOffset);
+            }
             MainMenu.initiateIndeterminateProgressBar("Disabling triggers");
             triggerService.disableTriggers();
             DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update", swingWorker);
@@ -686,6 +695,7 @@ public class MainMenuActionListeners implements ActionListener {
         } finally {
             MainMenu.initiateIndeterminateProgressBar("Re Enabling Triggers");
             triggerService.enableTriggers();
+            Notifications.showNotification();
         }
     }
 

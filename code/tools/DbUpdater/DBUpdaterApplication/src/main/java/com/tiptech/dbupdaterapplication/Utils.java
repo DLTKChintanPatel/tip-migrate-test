@@ -110,6 +110,7 @@ public class Utils {
 
     public static String getAppdataDirectory () {
       //  System.out.println(System.getProperty("user.home"));
+        String os = Settings.os;
         String dbUpdaterFolderPath;
         dbUpdaterFolderPath = Settings.currentDirectory + File.separator + "dbupdater";
         return dbUpdaterFolderPath;
