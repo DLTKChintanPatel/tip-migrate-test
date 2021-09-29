@@ -153,10 +153,10 @@ BEGIN
       'Alter TABLE STG_SN_TRANS_TMP Add Constraint STG_SN_TRANS_TMP_PK Primary Key (SN_TRANS_TMP_ID)';
     
     Execute Immediate 
-      'CREATE UNIQUE INDEX STG_SN_TRANS_TMP001 on STG_SN_TRANS_TMP (SERIALNUM, PART_NUMBER, BUSINESS_UNIT)';
+      'CREATE INDEX STG_SN_TRANS_TMP001 on STG_SN_TRANS_TMP (SERIALNUM, PART_NUMBER, BUSINESS_UNIT)';
     
     Execute Immediate 
-      'CREATE UNIQUE INDEX STG_SN_TRANS_TMP002 on STG_SN_TRANS_TMP (OPDATETIME)';
+      'CREATE INDEX STG_SN_TRANS_TMP002 on STG_SN_TRANS_TMP (OPDATETIME)';
     -- ----------------------------------------------------------------------
     -- This EXECUTE MUST be here to prevent this batch from running again
     -- ----------------------------------------------------------------------
