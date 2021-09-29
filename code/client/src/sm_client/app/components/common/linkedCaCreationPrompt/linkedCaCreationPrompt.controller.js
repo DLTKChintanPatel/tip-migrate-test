@@ -1,4 +1,4 @@
-// LINT_TAG B9EB986C5989AE4D7584F1831A4A92729B4A09F076A98FC0BB92BBCC911B9C76
+// LINT_TAG F92B26EF92D06B83F0CD7155E428FF683C6E84D6CFFD43491152F3ED90FB462C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -489,33 +489,29 @@ class LinkedCaCreationPromptController {
 
                     this.attachmentGrp = 0;
                     this.descriptionText = "";
-                    if (caType.caTypeExt.discrepancyDesc) {
-                        let processPromises = [];
-                        for (let index = 0; index < this.parentLines.length; index++) {
-                            if (this.shouldLoadDefaultDiscrepancyData(this.parentLines[index])) {
-                                let promise = this.handleDefaultDiscrepanyData(caType).then(()=>{
-                                    this.parentLines[index].loadDefaultDiscrepancyDesc = true;
-                                    this.parentLines[index].discrepSourceMtsn = this.discrepSourceMtsn;
-                                    this.parentLines[index].discrepSourceBU = this.userData.businessUnit;
-                                    this.parentLines[index].discrepSourceModule = this.discrepSourceModule;
-                                    this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
-                                });
-                                processPromises.push(promise);
-                            } else if (this.checkNcLine(this.parentLines[index])
-                                || this.checkDescriptionFromOtherModules(this.parentLines[index])) {
-                                this.attachmentGrp = 0;
-                                let promise = this.setAttachmentDataFromOtherModule(this.parentLines[index], this.parentModule).then(()=>{
-                                    this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
-                                });
-                                processPromises.push(promise);
-                            }
+                    let processPromises = [];
+                    for (let index = 0; index < this.parentLines.length; index++) {
+                        let loadExistingDiscrepancyData = !this.shouldLoadDefaultDiscrepancyData(this.parentLines[index]);
+                        if (loadExistingDiscrepancyData) {
+                            this.attachmentGrp = 0;
+                            let promise = this.setAttachmentDataFromOtherModule(this.parentLines[index], this.parentModule).then(()=>{
+                                this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
+                            });
+                            processPromises.push(promise);
+                        } else if (caType.caTypeExt.discrepancyDesc) {
+                            let promise = this.handleDefaultDiscrepanyData(caType).then(()=>{
+                                this.parentLines[index].loadDefaultDiscrepancyDesc = true;
+                                this.parentLines[index].discrepSourceMtsn = this.discrepSourceMtsn;
+                                this.parentLines[index].discrepSourceBU = this.userData.businessUnit;
+                                this.parentLines[index].discrepSourceModule = this.discrepSourceModule;
+                                this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
+                            });
+                            processPromises.push(promise);
                         }
-                        Promise.all(processPromises).then(()=>{
-                            this.processCreateCaWithCaType (caType, params);
-                        });
-                    } else {
-                        this.processCreateCaWithCaType (caType, params);
                     }
+                    Promise.all(processPromises).then(()=>{
+                        this.processCreateCaWithCaType (caType, params);
+                    });
                 });
             });
         });

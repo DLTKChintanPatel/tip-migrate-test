@@ -1,4 +1,4 @@
-// LINT_TAG 70AE78F4024F6B048D6E39B1F2B1A5176F536A3236D38F273F7DBE6B984BC0C7
+// LINT_TAG 9EE641A2B93A20C74EB24B09E6A691CCDCFD784716C3E911CFA88602C708BCA
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1552,8 +1552,9 @@ class ChangeManagementController extends ComponentController {
             "discrepSourceMtsn":    lodash.get(this.domain.getCmRecord(), "changeDescMtsn", 0),
             "discrepSourceBU":      lodash.get(this.domain.getCmRecord(), "businessUnit", this.userData.businessUnit),
             "discrepSourceModule":  "CM",
-            "defaultAttachmentGrp": lodash.get(this.domain.getCmRecord(), "changeDescAttachGrp", 0),
             "cmsn":                 lodash.get(this.domain.getCmRecord(), "cmsn", 0),
+            "attachmentGrp":       lodash.get(this.domain.getCmRecord(), "changeDescAttachGrp", 0),
+            "businessUnit":        this.domain.getCmRecord().businessUnit
         };
         return [ lineItem ];
     }
