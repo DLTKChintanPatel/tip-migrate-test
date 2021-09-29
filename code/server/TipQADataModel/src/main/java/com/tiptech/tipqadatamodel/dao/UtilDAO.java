@@ -1,4 +1,4 @@
-// LINT_TAG E972168691845A5A3AD3A35630E58E39FA77063734BE34DB2754ABFF18608F4F
+// LINT_TAG E93523EC003AEF690A38D4E3C641B45805082041977CB550FEF558F3664EC336
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -168,6 +168,25 @@ public class UtilDAO extends BaseDAO {
 
     public Date getCurrentUTCDate() {
         return dateUtils.getCurrentUTCDate();
+    }
+
+    public String getDatabaseTimeZoneOffset() {
+        String offsetString = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            StringBuilder sql = new StringBuilder(1024);
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append("SELECT TO_CHAR(SYSTIMESTAMP, 'TZR') FROM dual");
+            } else {
+                sql.append("SELECT  FORMAT(SYSDATETIMEOFFSET(), 'zzz')");
+            }
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            offsetString = (String) query.uniqueResult();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            logger.error("Error encountered while trying to get the DB Timezone Offset", ex);
+        }
+        return offsetString;
     }
    
 }
