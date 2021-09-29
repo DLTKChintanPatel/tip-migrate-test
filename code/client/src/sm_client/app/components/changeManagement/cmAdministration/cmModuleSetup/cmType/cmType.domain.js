@@ -1,4 +1,4 @@
-// LINT_TAG 5B6F6F72F8FBEC93275AD6795FC629E95DEBFBE4F6701E0E972074AFDCEDD671
+// LINT_TAG A92FC5A222BEB4A715EE5BD7BDB2F8BAC4BF7ACE429F5C93E970E5ED07D40896
 'use strict';
 
 class CmTypeDomain {
@@ -30,6 +30,7 @@ class CmTypeDomain {
             "forceReassignComment",
             "limitReassignToAuthor",
             "forceCmSummary",
+            "forceChangeDisposition",
             "lockSupplierFld",
             "lockPnFld",
             "lockContractFld",

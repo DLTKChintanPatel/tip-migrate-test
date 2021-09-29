@@ -1,4 +1,4 @@
-// LINT_TAG 619A5708655F5443E31F4C453D06FCDB10B1365A644015A846946FEFED1EC78
+// LINT_TAG 1FD43BBF475032D167AB509169651239CE7AD8808FA62113C17C33312E68AB49
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1485,6 +1485,16 @@ class ChangeManagementController extends ComponentController {
             "reasonForChangeComment": 'REASON_FOR_CHANGE',
             "dmNum":                  'DM_NUMBER'
         };
+    }
+
+    isTrueValue(value) {
+        if (value == 'T') {
+            return true;
+        }
+        if (value == 'F') {
+            return false;
+        }
+        return value;
     }
 
     // allowReverse() {
