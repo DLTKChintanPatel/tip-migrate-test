@@ -120,7 +120,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.getApprRejectReasons();
         this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
         this.ApprUserName = this.userData.loginId;
-        if ( this.caRecord ) {
+        if ( this.caRecord && this.caRecord.casn > 0) {
             this.loadCAApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
             this.checkRecordLockStatus(this.caRecord.casn).then( data => {
