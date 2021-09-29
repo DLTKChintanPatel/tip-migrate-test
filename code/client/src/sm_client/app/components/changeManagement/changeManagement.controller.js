@@ -1,4 +1,4 @@
-// LINT_TAG D5B7F21C73A7EF301D565E657EBBE04FC3F56174AA790F152AC151D73AA74243
+// LINT_TAG CEF8056F8A26045C8FFDDA8CA30A944216394754BF4B484CBE8B8604D8198949
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1524,17 +1524,15 @@ class ChangeManagementController extends ComponentController {
         };
 
         this.lockCm(this.domain.getCmRecord().cmsn).then(data => {
-            this.timeout(() => {
-                if (this.domain.lockedSnInCurrentSession == this.domain.getCmRecord().cmsn && !this.domain.currentRecordLockedByOther) {
-                    this.findFormLoaded.linkedCaCreation = true;
+            if (this.domain.lockedSnInCurrentSession == this.domain.getCmRecord().cmsn
+                && !this.domain.currentRecordLockedByOther) {
+                this.findFormLoaded.linkedCaCreation = true;
+                this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     openLinkedCaCreationPrompt(this, params);
-                    this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                        openLinkedCaCreationPrompt(this, params);
-                    }, 0);
-                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                    this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            }, 0);
+                }, 0);
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         });
     }
 
