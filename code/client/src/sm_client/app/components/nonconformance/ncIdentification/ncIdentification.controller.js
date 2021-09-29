@@ -5090,9 +5090,11 @@ class NcIdentificationController extends NonconformanceController {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.ncRecord.ncSupplier
             };
+            let tempSiteCode = this.ncRecord.siteCode;
             this.ncIdentificationService.validateSupplier(params).then(data => {
                 this.ncRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
+                this.ncRecord.siteCode = tempSiteCode;
+                if (this.ncRecord.siteCodeList && tempSiteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
                     this.ncRecord.siteCode = "";
                 }
                 this.ncRecord.siteCodeList.sort();
