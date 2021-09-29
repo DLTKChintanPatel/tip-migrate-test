@@ -1,4 +1,4 @@
-// LINT_TAG 9C5ECCBBEEC552CA38A6E82744268DA50747C553F0872A89E61C8CFEEB4507A9
+// LINT_TAG 7CF5B591DFD742710326699FDD7946FE40A054B620916BD60537069BA84E7A52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -25,6 +30,8 @@ public class GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO{
      private String critDesc;
      private String measurementReq;
      private String alwNumValues;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private BigDecimal specMin;
