@@ -97,6 +97,8 @@ import com.tiptech.tipqaservices.dto.RiToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveRiCommentRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRiCommentResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
 import com.tiptech.tipqaservices.dto.SelectSiRecordRequestDTO;
@@ -1007,6 +1009,25 @@ public class ReceivingInspectionController {
             response = new RiTransactUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/saveRiComment", method = RequestMethod.PUT)
+    public SaveRiCommentResponseDTO saveRiComment(@RequestBody SaveRiCommentRequestDTO req) {
+        SaveRiCommentResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.saveRiComment(req);
+            } else if(req == null) {
+                response = new SaveRiCommentResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveRiCommentResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
