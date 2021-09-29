@@ -13,10 +13,10 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label>{{vm.vari[0].WP_ONLY}}</label>
+                        <label>{{vm.vari[0].WCA_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWp"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WP_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:1')" ></div>
+                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWcaValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].WCA_ONLY, 'Allow_Void_From_Status', '8dfd9847dd26c120ae63c77f3908751d3b1ee8af800c889563d39b472977af5d:1')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">

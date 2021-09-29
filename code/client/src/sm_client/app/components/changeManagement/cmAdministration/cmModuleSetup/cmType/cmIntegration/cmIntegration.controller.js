@@ -1,15 +1,11 @@
-// LINT_TAG 455333BE575E1BC4EAFA14518FA505871FEEAF82B533431B0A0AC1696B24AC64
+// LINT_TAG ADBD558B73B14BA184E09B3321C85EF7EB89F70426DF0013C9655406BA3E085D
 'use strict';
-import $log from 'hlog';
 import CmTypeController from '../cmType.controller';
 
 class CmIntegrationController extends CmTypeController {
     constructor(dataService, cmIntegrationService, cmTypeDomain, cmTypeService, $state, $q, $scope, $timeout, messageDialogBoxService) {
         super("cmIntegration", dataService, cmTypeService, cmTypeDomain,  $state, $q, $scope, $timeout, messageDialogBoxService);
-        this.scope = $scope;
-        this.$state = $state;
         this.cmIntegrationService = cmIntegrationService;
-        this.parentScope = $scope.$parent.$parent;
     }
 }
 

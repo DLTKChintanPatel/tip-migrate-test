@@ -1,4 +1,4 @@
-// LINT_TAG 8CC254928C13D73C36B3F436754771929278C12949A1D4CD9FF87CC2E5B0A208
+// LINT_TAG 3DE0C90163F3665E94A4A5E77A3CFFDF7A74F16DEFA2F90DE4404B69A9FB1227
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -54,7 +54,7 @@ class DMTaskPlanTemplateController extends ComponentController {
         } else if (this.domain.fromModule == 'APQ') {
             this.domain.queryData.appliesToAPQ = true;
         } else if (this.domain.fromModule == 'CM') {
-            this.domain.queryData.appliesToCm = true;
+            this.domain.queryData.appliesToCM = true;
         }
     }
 
@@ -166,7 +166,7 @@ class DMTaskPlanTemplateController extends ComponentController {
                 ...this.domain.currentSelectedRecord,
                 "appliesToDM":  this.domain.currentSelectedRecord.appliesToDM ? 'T' : 'F',
                 "appliesToAPQ": this.domain.currentSelectedRecord.appliesToAPQ ? 'T' : 'F',
-                "appliesToCm":  this.domain.currentSelectedRecord.appliesToCm ? 'T' : 'F',
+                "appliesToCM":  this.domain.currentSelectedRecord.appliesToCM ? 'T' : 'F',
                 "rstatus":      reactivate ? 'A' : 'I',
             },
             "isNew":        false,

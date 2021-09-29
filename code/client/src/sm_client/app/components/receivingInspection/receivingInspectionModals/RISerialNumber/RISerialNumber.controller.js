@@ -1,4 +1,4 @@
-// LINT_TAG EEF906F6A777ED1E93D1C090211402417BD6534E5AFC47E9B85E74948BC4F32D
+// LINT_TAG EFE9B2335750549DE1F607D9B02A8F6F35395F2E9B97DD5CB6524F157CDE17D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -55,6 +55,7 @@ class RISerialNumberController extends ReceivingInspectionController {
             "businessUnit": this.userData.businessUnit
         };
         var self = this;
+        this.serialNumberParams.serialPattern = "";
         return this.dataService.getItemMaster( params ).then( data => {
             if ( data.message ) {
                 self.warningMessage = this.getVariMessage( data.message );
@@ -62,6 +63,7 @@ class RISerialNumberController extends ReceivingInspectionController {
             } else {
                 if ( data.data.itemMaster ) {
                     this.itemMaster = data.data.itemMaster;
+                    this.serialNumberParams.serialPattern = this.itemMaster.patternNumber ? this.itemMaster.patternNumber : null;
                 }
             }
         } );
@@ -73,7 +75,7 @@ class RISerialNumberController extends ReceivingInspectionController {
                 "lotQty":         this.getLotQuantity(),
                 "partNumber":     this.domain.currentSelectedRI.partNumber,
                 "numberOfSn":     this.RISerialData.length,
-                "serialPattern":  '',
+                "serialPattern":  this.itemMaster.patternNumber ? this.itemMaster.patternNumber : '',
                 "startSerialNum": '',
                 "endSerialNum":   ''
             };
@@ -344,6 +346,7 @@ class RISerialNumberController extends ReceivingInspectionController {
 export function openRISerialNumberModal({ parentscope, saveevent, confirmModalYesEvent, confirmModalNoEvent, warningModalOkEvent } = {}) {
     childScope.RISerialData = [];
     childScope.loadSerialGrid(parentscope, saveevent, confirmModalYesEvent, confirmModalNoEvent, warningModalOkEvent);
+    childScope.loadItemMaster();
     angular.element('#riserialnumber').modal('show');
 }
 

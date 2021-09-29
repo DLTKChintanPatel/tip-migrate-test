@@ -1,4 +1,4 @@
-// LINT_TAG D46FAA93EC19580364C3F01A357B36F9BD19FEEA11F46295E9D960EC69A2C05D
+// LINT_TAG 932B3AEDF594A98AA8ACC33E6991A5B9EB549EFBD4932E0F90DF96638FB93C47
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,7 @@ import eventsList from './eventsList/eventsList';
 import eventsFormView from './eventsFormView/eventsFormView';
 import eventsPartNumberRelation from './eventsPartNumberRelation/eventsPartNumberRelation';
 import eventsSegmentRelation from './eventsSegmentRelation/eventsSegmentRelation';
+import eventsUiConfig from './eventsUiConfig/eventsUiConfig';
 import eventsDomain from './events.domain';
 
 import 'angular-ui-sortable';
@@ -27,7 +28,8 @@ let events = angular.module('events', [
     eventsList.name,
     eventsFormView.name,
     eventsPartNumberRelation.name,
-    eventsSegmentRelation.name
+    eventsSegmentRelation.name,
+    eventsUiConfig.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

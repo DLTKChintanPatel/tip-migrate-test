@@ -1,4 +1,4 @@
-// LINT_TAG 195D6B542C832F0019F1E132862BE4BEB9384A9AC0B260EBB98EC843B377E54B
+// LINT_TAG C3D1618B55DCB3A375D2948BAF45BF8A5D478D9E879006EEC5C5790DFB4EB083
 'use strict';
 
 class mdTaskCodeListService {
@@ -26,6 +26,11 @@ class mdTaskCodeListService {
             "alignment": 'center',
             "dataField": 'appliesToAPQ',
             "caption":   lang.APPLIES_TO_APQ
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'appliesToCM',
+            "caption":   lang.APPLIES_TO_CM
         },
         {
             "alignment":    'center',

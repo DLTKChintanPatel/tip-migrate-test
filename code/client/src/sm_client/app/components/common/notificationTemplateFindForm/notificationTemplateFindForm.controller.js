@@ -1,4 +1,4 @@
-// LINT_TAG AB40F0FBF75C4D75172F077C240E7257F71FBDFA0DE997742E4A4ECC826B8750
+// LINT_TAG 1E7C5D8BF352A824FB3F908F9DF1CA0483F4960F34C038757F79C47842F9CD76
 'use strict';
 import {
     cloneDeep,
@@ -602,6 +602,32 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' },
             ];
         }
+
+        if (moduleType == 'CM') {
+            return [
+                { 'displayKey': 'CM Number', 'displayValue': 'CM Number' },
+                { 'displayKey': 'CM Type', 'displayValue': 'CM Type' },
+                { 'displayKey': 'CM Status', 'displayValue': 'CM Status' },
+                { 'displayKey': 'Date Created', 'displayValue': 'Date Created' },
+                { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
+                { 'displayKey': 'Project', 'displayValue': 'Project' },
+                { 'displayKey': 'Owner', 'displayValue': 'Owner' },
+                { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
+                { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Who Modified', 'displayValue': 'Who Modified' },
+                { 'displayKey': 'Who Modified Details', 'displayValue': 'Who Modified Details' },
+                { 'displayKey': 'CM Who Resp', 'displayValue': 'CM Who Resp' },
+                { 'displayKey': 'CM Who Resp Details', 'displayValue': 'CM Who Resp Details' },
+                { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
+            ];
+        }
+
         if (moduleType == 'INTERFACE') {
             return [
                 { 'displayKey': 'INTERFACE_PROFILE', 'displayValue': 'Interface Profile' },
