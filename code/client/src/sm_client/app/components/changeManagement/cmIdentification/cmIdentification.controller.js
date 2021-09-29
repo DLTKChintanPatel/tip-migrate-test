@@ -1,4 +1,4 @@
-// LINT_TAG 3677B2DFB2348C1502EEB54468ED1E710A94C0BF503FE4D4C0A71EC9C1E6BE02
+// LINT_TAG 31AF155C42D9E990961319327931777837028E6FF77164283AF6BEE312DE1E60
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -39,6 +39,17 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.cmRecord = {};
             this.cmTypeDomain = cmTypeDomain;
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+        }
+
+        //if redirected from a ca-link
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("cmsn")) {
+            let cmsn = url.searchParams.get("cmsn");
+            if (cmsn) {
+                this.cmsn = cmsn;
+            }
+        } else {
+            this.cmsn = $stateParams.cmsn;
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -131,7 +142,21 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     getCmRecordForIdentification() {
-        this.cmRecord = angular.copy(this.domain.getCmRecord() ? this.domain.getCmRecord() : {});
+        let promise = Promise.resolve();
+        if (this.cmsn) {
+            let params = {
+                "cmsn":         this.cmsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            promise = this.getCmData(params).then(data => {
+                if (!data.message && data.cmRecord) {
+                    this.cmRecord = angular.copy(data.cmRecord);
+                }
+            });
+        } else {
+            this.cmRecord = angular.copy(this.domain.getCmRecord() ? this.domain.getCmRecord() : {});
+        }
+        return promise;
     }
 
     getCombinedArrayOfAllSection() {
@@ -356,11 +381,12 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     initializeCmIdentificationFields() {
-        this.getCmRecordForIdentification();
-        if (this.domain.isCmCreating) {
-            this.setDefaultValues();
-        }
-        this.initializeUILayout();
+        this.getCmRecordForIdentification().then(()=>{
+            if (this.domain.isCmCreating) {
+                this.setDefaultValues();
+            }
+            this.initializeUILayout();
+        });
     }
 
     setDefaultValues() {
