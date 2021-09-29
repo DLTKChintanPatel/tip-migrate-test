@@ -1,4 +1,4 @@
-// LINT_TAG 58788F70B023739B8E14325150DBFB4E4D8506B88F83A4C7CA9B226CFA2222C4
+// LINT_TAG 4A377CD9E0C765E04B2BA96B2C61F02E8153EA0886DFCBEBC16686F973790111
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.IgnoreColumnsToCompareWithHibernate;
@@ -7,10 +7,10 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
-import javax.swing.*;
+import javax.swing.JOptionPane;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
-import java.awt.*;
+import java.awt.FileDialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
