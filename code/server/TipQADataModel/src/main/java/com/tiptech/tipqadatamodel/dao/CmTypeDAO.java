@@ -1,4 +1,4 @@
-// LINT_TAG 3FC70A571938FC474434E0A0B485D5788BF47DE832115D2748E80DA2406A54A0
+// LINT_TAG 21E51D6D1E2EBD3E0D003B6E68BA719BD0141C0B660503898548E7D4DB08D0E8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -337,7 +337,7 @@ public class CmTypeDAO extends BaseDAO {
                 " ON ca.TYPE = cc.TYPE \n" +
                 " AND ca.TYPE_REV = cc.max_rev \n" +
                 " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
-                " AND ca.TYPE IN ( SELECT CA_TYPE FROM CM_TYPE_CA_TYPE_REL WHERE FME_TYPE = :cmType AND BUSINESS_UNIT in :businessUnitList) \n" );
+                " AND ca.TYPE IN ( SELECT CA_TYPE FROM CM_TYPE_CA_TYPE_REL WHERE CM_TYPE = :cmType AND BUSINESS_UNIT in :businessUnitList) \n" );
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
