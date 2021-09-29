@@ -1,4 +1,4 @@
-// LINT_TAG AC6621579F0CA57E95DBFD14005482EA08D83E40514EEB17500EF763B899E883
+// LINT_TAG 77D0A482BD30A6EB9D41ED6534F6B551030AF99F5F3197E6DAEC855F35C11A91
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -97,12 +97,18 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             this.domain.newRecord ||
             this.objectIsEmpty(this.domain.currentSelectedRecord) ||
             this.domain.currentSelectedRecord.rstatus != 'A' ||
+            lodash.get(this, "gridListData", []).length == 0 ||
             this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+    }
+
+    getScreenIsReadOnlyforBu() {
+        return this.domain.screenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord)
+            || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
     changeRecordTo(record) {
         this.timeout(() => {
-            this.screenIsReadOnlyforBU = this.domain.screenReadOnly || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+            this.screenIsReadOnlyforBU = this.getScreenIsReadOnlyforBu();
             this.record = angular.copy(record);
             if (this.taskCodeAttachSettings) {
                 this.taskCodeAttachSettings.isViewOnly = this.objectIsEmpty(this.domain.currentSelectedRelation) || this.domain.currentSelectedRecord.rstatus != 'A'  || this.domain.recordEdited  || this.screenIsReadOnlyforBU;
@@ -165,6 +171,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                     this.domain.currentUpperGridResults.push(this.record);
                     this.domain.currentRecordIndex = this.domain.currentUpperGridResults.length - 1;
                     this.domain.currentSelectedRecord = this.domain.currentUpperGridResults[this.domain.currentRecordIndex];
+                    this.screenIsReadOnlyforBU = this.getScreenIsReadOnlyforBu();
                 }
                 this.clearDomainFlags();
             }
@@ -521,15 +528,27 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     canInsert() {
-        return !this.screenIsReadOnlyforBU && !this.domain.relationRecordEdited && !this.domain.recordEdited && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit;
+        return this.isRelAddEditDelCommonAllowed()
+            && !this.domain.relationRecordEdited;
     }
 
     canDelete() {
-        return !this.screenIsReadOnlyforBU && !this.domain.relationRecordEdited && !this.domain.recordEdited && this.domain.currentSelectedRelation && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit;
+        return this.isRelAddEditDelCommonAllowed()
+            && !this.domain.relationRecordEdited
+            && !this.objectIsEmpty(this.domain.currentSelectedRelation);
     }
 
     canEditMemo() {
-        return !this.screenIsReadOnlyforBU && !this.domain.recordEdited && this.domain.currentSelectedRelation && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit;
+        return this.isRelAddEditDelCommonAllowed()
+            && !this.objectIsEmpty(this.domain.currentSelectedRelation);
+    }
+
+    isRelAddEditDelCommonAllowed() {
+        return !this.screenIsReadOnlyforBU
+            && !this.domain.recordEdited
+            && !this.objectIsEmpty(this.domain.currentSelectedRecord)
+            && this.domain.currentSelectedRecord.rstatus == 'A'
+            && this.domain.currentSelectedRecord.businessUnit;
     }
 
     updateText() {
@@ -967,7 +986,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
 
     allowNext() {
         let index = this.domain.currentRelationGridResults.indexOf(this.domain.currentSelectedRelation);
-        return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index != this.domain.currentRelationGridResults.length - 1;
+        return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index != this.domain.currentRelationGridResults.length - 1 && index >= 0;
     }
 
     allowPrev() {
