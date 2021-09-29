@@ -1,4 +1,4 @@
-// LINT_TAG 6208D6610EA27107E55D5C8E109EC3D23BD3B39B942865427DA9CF758F3644E8
+// LINT_TAG 345BFA77D15DAAC5C21FA2A386E10D67D82C9CEEC7DD6C6EDB9635587102A93E
 'use strict';
 
 import $log from 'hlog';
@@ -238,7 +238,7 @@ class IpMainSerialController extends IpMainController {
                         this.invalidSerialRangeMessage = data.data.message + " " + data.data.messageText;
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = tthis.getVariMessage(data.data.message) + " " + data.data.messageText;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message) + " " + data.data.messageText;
                         break;
                     default:
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
