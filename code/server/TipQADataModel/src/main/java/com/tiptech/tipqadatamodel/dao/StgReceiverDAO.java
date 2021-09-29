@@ -1,4 +1,4 @@
-// LINT_TAG A420C58D3E7DE02B3A973CE8EE276E82ACA468592584A2B45C9FB39DFA96852E
+// LINT_TAG FA481DD0A3253638CC92EAE4E26B8D4B90610F9B47FD1B7A758AC95495DA5422
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -38,12 +38,13 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @Repository(value = "StgReceiverDAO")
 @Transactional
-public class StgReceiverDAO {
+public class StgReceiverDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgReceiver.class);
     @Autowired
     private SessionFactory sessionFactory;
@@ -319,21 +320,26 @@ public class StgReceiverDAO {
         receiverDates.validateAllStringColumns(validationDto);
     }
 
-    public int receiverDatesRowCount(String receiverNumber, String businessUnit, String rStatus) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
-        Root<StgReceiverDates> root = criteria.from(StgReceiverDates.class);
+    public Map<String, Integer> receiverDatesRecordCount(List<String> receiverNumbers, String businessUnit, String rStatus) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT RECEIVER_NUM, COUNT(STG_RECEIVER_DATES_ID) ");
+        sql.append(" FROM STG_RECEIVER_DATES ");
+        sql.append(" WHERE RECEIVER_NUM in :receiverNum ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND R_STATUS = :rStatus ");
+        sql.append(" GROUP BY RECEIVER_NUM");
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("businessUnit", businessUnit);
+        parameters.put("rStatus", rStatus);
+        List<Object[]> queryResponse = rawQueryList(sql.toString(), parameters, "receiverNum", receiverNumbers);
 
-        List<Predicate> predicates = new ArrayList<>(4);
-        predicates.add(builder.equal(root.get("receiverNum"), receiverNumber));
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        if(rStatus != null) {
-            predicates.add(builder.equal(root.get("rStatus"), rStatus));
+        Map<String, Integer> receiverDatesCount = new HashMap<>();
+        for(Object[] response : queryResponse) {
+            String receiverNum = (String) response[0];
+            Number count = (Number) response[1];
+            receiverDatesCount.put(receiverNum, count == null ? 0 : count.intValue());
         }
-        criteria.select(builder.count(root)).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        Long countQuery = session.createQuery(criteria).getSingleResult();
-        return countQuery.intValue();
+        return receiverDatesCount;
     }
 
 }
