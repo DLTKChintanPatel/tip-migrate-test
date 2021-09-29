@@ -1,4 +1,4 @@
-// LINT_TAG 3B63703B4E50EA1613E71CBDA1B5B660FCA6E9B180CC7056A75A13E29D82777
+// LINT_TAG EEAE562EA795D9E4A431FB5D2C99BBAA7E3188CE62CD3E2F06CAE799B5B258BA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
@@ -549,9 +549,9 @@ public class NonconformanceLineDao extends BaseDAO {
             session.close();
             throw e;
         }
-    }    
+    }
     
-     public NcLineDataDTO getOrderedNCLineDispByLineLetter(long ncsn, String letter, long line, String businessUnit) {
+     public NcLineDataDTO getOrderedNCLineDispByLineLetter(long ncsn, String letter, long line, String businessUnit, List<String> buList) {
 
         if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
             throw new IllegalArgumentException(
@@ -570,7 +570,7 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" AND (ND.NCSN = NONCONFORM.NCSN)");
         queryBuff.append(" AND (ND.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT)");
         queryBuff.append(" AND (ND.DISPOSITION = G_DISP_CODES.DIS_CODE)");
-        queryBuff.append(" AND (ND.BUSINESS_UNIT = G_DISP_CODES.BUSINESS_UNIT)");
+        queryBuff.append(" AND (G_DISP_CODES.BUSINESS_UNIT IN (:buList))");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
@@ -578,6 +578,7 @@ public class NonconformanceLineDao extends BaseDAO {
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
         sqlQuery.setParameter("LINE_NUMBER", line);
         sqlQuery.setParameter("LETTER", letter);
+         sqlQuery.setParameter("buList", buList);
 
         List<Object[]> queryResponseList = sqlQuery.list();
         NcLineDataDTO ncLineData = new NcLineDataDTO();

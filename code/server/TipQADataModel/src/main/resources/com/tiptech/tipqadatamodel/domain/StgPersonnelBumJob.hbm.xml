@@ -7,7 +7,7 @@
         <id name="personnelBumJobId" type="long">
             <column name="PERSONNEL_BUM_JOB_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
-                <param name="sequence">STG_PERSONNEL_BUM_JOB_SEQ_SEQ</param>
+                <param name="sequence">STG_PERSONNEL_BUM_JOB_SEQ</param>
             </generator>
         </id>
         <property name="personnelId" type="string">
@@ -44,7 +44,7 @@
     <database-object>
         <create>
 
-            CREATE OR REPLACE TRIGGER STG_PERSONNEL_BUM_JOB_TRG
+            CREATE OR REPLACE TRIGGER "STG_PERSONNEL_BUM_JOB_TRG"
             BEFORE INSERT ON STG_PERSONNEL_BUM_JOB
             FOR EACH ROW
             WHEN ((NEW.PERSONNEL_BUM_JOB_ID IS NULL) OR (NEW.PERSONNEL_BUM_JOB_ID &lt; 1))

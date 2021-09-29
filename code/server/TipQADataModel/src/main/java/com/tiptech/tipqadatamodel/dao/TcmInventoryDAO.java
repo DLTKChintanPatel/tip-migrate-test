@@ -1,4 +1,4 @@
-// LINT_TAG 938A6DD8BA7FFD6820E4CF6B7BE369F3EB5A6A8EEFE0BB5A560C11A51928BCCC
+// LINT_TAG B6FB6046DE56B434C10ACB6F8B8AB448E5C0EB9505EB135FFC5B28BF1377578D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.SfeMaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
@@ -1044,9 +1045,12 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER_EXT.CURE_TYPE, ");
         sql.append("        TCM_INVENTORY.ROOM_LIFE_MINUTES, ");
         sql.append("        TCM_INVENTORY.REQUALIFICATION_LIMIT, ");
-        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE , ");
-        sql.append("        IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST ");
-        
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
+        sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION");
+
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
             sql.append(s.getDbField());
@@ -1683,5 +1687,206 @@ public class TcmInventoryDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "tcmInventoryPk", inventoryPks));
         return queryList(TcmInventory.class, conditions);
+    }
+
+    @Transactional
+    public List<SfeMaterialAllocationDTO> getSfeMaterialAllocationList(List<String> workOrderList, String businessUnit, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(2056);
+        sql.append("SELECT IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, ");
+        sql.append("       IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, ");
+        sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
+        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION ");
+        sql.append("FROM IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
+        sql.append("LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
+        sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
+        sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
+        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
+        sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' ");
+        sql.append("       AND TCM_TRANSACTION.R_STATUS = 'A' ");
+        sql.append("       AND TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
+        sql.append("       AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT) ");
+        sql.append("WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER IN ( :workOrderList ) AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
+        sql.append("       AND IM_MATERIAL_ALLOCATION.DATE_CURED IS NULL ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameterList("workOrderList", workOrderList);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResponse = query.list();
+
+        List<SfeMaterialAllocationDTO> response = queryResponse.stream()
+                .map(element -> new SfeMaterialAllocationDTO(element))
+                .collect(Collectors.toList());
+
+        return response;
+    }
+
+    @Transactional
+    public List<TCMInventoryRecordDTO> getAllActiveTcmInventory(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DISTINCT TCM_INVENTORY.TCM_INVENTORY_PK, \n");
+        sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, \n");
+        sql.append("        TCM_INVENTORY.INVENTORY_ITEM_NUMBER, \n");
+        sql.append("        TCM_INVENTORY.BUSINESS_UNIT, \n");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE \n");
+        sql.append("FROM TCM_INVENTORY \n");
+        sql.append("WHERE TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        if (historyList.size() > 0) {
+            sql.append("AND TCM_INVENTORY.TCM_INVENTORY_PK NOT IN ( :historyList ) ");
+        }
+        sql.append("AND " + sqlCondition);
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        if (historyList.size() > 0) {
+            query.setParameterList("historyList", historyList);
+        }
+
+        List<Object[]> queryResponse = query.list();
+
+        List<TCMInventoryRecordDTO> results = new ArrayList<>();
+        for(Object item[] : queryResponse) {
+            TCMInventoryRecordDTO inventory = new TCMInventoryRecordDTO();
+            int it = 0;
+            inventory.setTcmInventoryPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            it++;
+            inventory.setPartNumber((item[it] != null) ? (String)item[it] : null);
+            it++;
+            inventory.setShelfLifeExpirationDate((item[it] != null) ? (Date)item[it] : null);
+            it++;
+            inventory.setInventoryItemNumber((item[it] != null) ? (String)item[it] : null);
+            it++;
+            inventory.setBusinessUnit((item[it] != null) ? (String)item[it] : null);
+            it++;
+            inventory.setShelfLifeWipExpirationDate((item[it] != null) ? (Date)item[it] : null);
+            results.add(inventory);
+        }
+
+        return results;
+    }
+
+    @Transactional
+    public List<ViewTransactionDTO> getAllActiveViewTransaction(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT TCM_TRANSACTION.TCM_TRANSACTION_PK, \n");
+        sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
+        sql.append("        TCM_TRANSACTION.SHELF_LIFE_EXPIRATION_DATE, \n");
+        sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, \n");
+        sql.append("        TCM_TRANSACTION.BUSINESS_UNIT, \n");
+        sql.append("        TCM_TRANSACTION.INVENTORY_ITEM_NUMBER \n");
+        sql.append("FROM TCM_TRANSACTION \n");
+        sql.append("LEFT JOIN TCM_INVENTORY \n");
+        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN \n");
+        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
+        sql.append("        AND TCM_INVENTORY.R_STATUS = 'A' \n");
+        sql.append("WHERE TCM_TRANSACTION.R_STATUS = 'A' AND TCM_TRANSACTION.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        if (historyList.size() > 0) {
+            sql.append("AND TCM_TRANSACTION.TCM_TRANSACTION_PK NOT IN ( :historyList ) ");
+        }
+        sql.append("AND " + sqlCondition);
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        if (historyList.size() > 0) {
+            query.setParameterList("historyList", historyList);
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<ViewTransactionDTO> results = new ArrayList();
+
+        for(Object item[] : queryResponse) {
+            ViewTransactionDTO viewTransactionDTO = new ViewTransactionDTO();
+            int it = 0;
+            viewTransactionDTO.setTcmTransactionPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            it++;
+            viewTransactionDTO.setPartNumber((item[it] != null) ? (String)item[it] : null);
+            it++;
+            viewTransactionDTO.setShelfLifeExpirationDate((item[it] != null) ? (Date)item[it] : null);
+            it++;
+            viewTransactionDTO.setRoomTemperatureExpirationDate((item[it] != null) ? (Date)item[it] : null);
+            it++;
+            viewTransactionDTO.setBusinessUnit((item[it] != null) ? (String)item[it] : null);
+            it++;
+            viewTransactionDTO.setInventoryItemNumber((item[it] != null) ? (String)item[it] : null);
+            results.add(viewTransactionDTO);
+        }
+
+        return results;
+    }
+
+    @Transactional
+    public List<ViewAllocationDTO> getAllActiveViewAllocation(String sqlCondition, List<String> businessUnitList, List<Long> historyList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, \n");
+        sql.append("        TCM_INVENTORY.PART_NUMBER, \n");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, \n");
+        sql.append("        IM_MATERIAL_ALLOCATION.COOLER_EXPIRATION_DATE, \n");
+        sql.append("        IM_MATERIAL_ALLOCATION.REMAINING_COOLER_MINUTES, \n");
+        sql.append("        TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, \n");
+        sql.append("        TCM_TRANSACTION.BUSINESS_UNIT, \n");
+        sql.append("        IM_MATERIAL_ALLOCATION.WORK_ORDER, \n");
+        sql.append("        IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, \n");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE \n");
+        sql.append("FROM IM_MATERIAL_ALLOCATION \n");
+        sql.append("LEFT JOIN TCM_INVENTORY \n");
+        sql.append("        ON TCM_INVENTORY.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER \n");
+        sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT = IM_MATERIAL_ALLOCATION.BUSINESS_UNIT \n");
+        sql.append("        AND TCM_INVENTORY.R_STATUS = 'A' \n");
+        sql.append("LEFT JOIN TCM_TRANSACTION \n");
+        sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN \n");
+        sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT \n");
+        sql.append("        AND TCM_TRANSACTION.R_STATUS = 'A' \n");
+        sql.append("WHERE IM_MATERIAL_ALLOCATION.DATE_CURED IS NULL AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        if (historyList.size() > 0) {
+            sql.append("AND IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK NOT IN ( :historyList ) ");
+        }
+        sql.append("AND " + sqlCondition);
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        if (historyList.size() > 0) {
+            query.setParameterList("historyList", historyList);
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        List<ViewAllocationDTO> results = new ArrayList();
+
+        for(Object item[] : queryResponse) {
+            ViewAllocationDTO viewAllocationDTO = new ViewAllocationDTO();
+            int it = 0;
+            viewAllocationDTO.setImMaterialAllocationPk((item[it] != null) ? ((BigDecimal) item[it]).longValue() : 0);
+            it++;
+            viewAllocationDTO.setPartNumber((item[it] != null) ? (String)item[it] : null);
+            it++;
+            viewAllocationDTO.setShelfLifeExpirationDate((item[it] != null) ? (Date)item[it] : null);
+            it++;
+            viewAllocationDTO.setCoolerExpirationDate((item[it] != null) ? (Date)item[it] : null);
+            it++;
+            viewAllocationDTO.setRemainingCoolerMinutes((item[it] != null) ? ((BigDecimal) item[it]).longValue() : null);
+            it++;
+            viewAllocationDTO.setRoomTemperatureExpirationDate((item[it] != null) ? (Date)item[it] : null);
+            it++;
+            viewAllocationDTO.setBusinessUnit((item[it] != null) ? (String)item[it] : null);
+            it++;
+            viewAllocationDTO.setWorkOrder((item[it] != null) ? (String)item[it] : null);
+            it++;
+            viewAllocationDTO.setInventoryItemNumber((item[it] != null) ? (String)item[it] : null);
+            it++;
+            viewAllocationDTO.setShelfLifeWipExpirationDate((item[it] != null) ? (Date)item[it] : null);
+            results.add(viewAllocationDTO);
+        }
+
+        return results;
     }
 }

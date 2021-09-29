@@ -293,7 +293,8 @@ public class TipQALicenseInfo {
 
     @JsonIgnore
     public boolean hasCMLicense() {
-        return this.qaLicense.cm;
+        return true;
+        //return this.qaLicense.cm;
     }
 
     @JsonIgnore

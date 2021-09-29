@@ -1,4 +1,4 @@
-// LINT_TAG 9BFF90E9189DD88FC0F0EEDE50CCE1DE1164FB7B47406B3E3B17DEF45B377193
+// LINT_TAG CE8CA6C826BA6F37FA5D742BBFCF999946BB42C7DB90041D2788F94E5F4A0AEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -162,6 +162,9 @@ public class ReportService {
 
     @Autowired
     CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
 
     /**
      * Convert only one report to pdf stream
@@ -693,7 +696,6 @@ public class ReportService {
     private void buildCustomResults(String busUnit, UiElemRecDTO rec, CustomReportFieldDTO dto, String module) {
         CustomResultsDTO cres = rec.getData();
         SimpleDateFormat dateTime = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
-        SimpleDateFormat dateOnly = new SimpleDateFormat("yyyy-MM-dd");
         String svg = "";
         String html = "";
         String dval;
@@ -710,7 +712,12 @@ public class ReportService {
                 }
                 break;
             case "date":
-                dval = ((cres != null && cres.getDateValue() != null) ? dateOnly.format(cres.getDateValue()) : "");
+                if (cres != null && cres.getDateValue() != null) {
+                    DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+                    dval = df.format(cres.getDateValue());
+                } else {
+                    dval = "";
+                }
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
                         "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
                 dto.setSvg(svg);
@@ -719,7 +726,12 @@ public class ReportService {
                 break;
             case "timeLapseEvent":
             case "datetime":
-                dval = ((cres != null && cres.getDateValue() != null ) ? dateTime.format(cres.getDateValue()) : "");
+                if (cres != null && cres.getDateValue() != null) {
+                    DateFormat df = new SimpleDateFormat("MM/dd/yyyy hh:mm a");
+                    dval = df.format(cres.getDateValue());
+                } else {
+                    dval = "";
+                }
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
                         "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
                 html = "<html><body><p>" + dval  + "</p></body></html>";
@@ -764,7 +776,7 @@ public class ReportService {
         dto.setSvg(svg);
         dto.setHtml(html);
     }
-
+    @Transactional
     public void buildCustFields(String busUnit, List<UiElemRecDTO> custRec, List<CustomReportFieldDTO> customData, AttachmentManager attachMgr, String module, boolean getFat) throws SQLException {
         if (custRec != null && !custRec.isEmpty()) {
             for (UiElemRecDTO rec : custRec) {
@@ -772,7 +784,8 @@ public class ReportService {
                 dto.setLabel(rec.getLabel());
                 if (rec.getData() != null) {
                     if (rec.getData().getAttachmentGrp() > 0) {
-                        List<String> attachments = getAttachmentList(attachMgr,
+                        Session session = sessionFactory.getCurrentSession();
+                        List<String> attachments = getAttachmentList(session,attachMgr,
                                 new AttachmentRequestDTO(module, "A", rec.getData().getAttachmentGrp(), rec.getData().getBusinessUnit()), getFat);
                         dto.setAttachments(attachments);
                     }
@@ -1548,5 +1561,21 @@ public class ReportService {
                 .findFirst().orElse(null);
         setValuesFromAttributesForTimeLepas(timeLapseDto, gridRow, uiElement);
         setValuesForTimeLepasFromOperationTimeLepas(timeLapseDto, operationTimeLapseRecord);
+    }
+
+    public List<UiElemRecDTO> getCustomElementsWithoutDrawerElements( String screenName, String drawerView, String typeCode, long typeRev, String businessUnit, List<UiElemRecDTO> custRec) {
+
+        List<Long> excludeCustom = null;
+        LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, typeCode, typeRev, businessUnit);
+
+        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName(drawerView);
+            excludeCustom = getCustomId(excludeView);
+        }
+
+        List<Long> finalExcludeCustom = excludeCustom;
+        List<UiElemRecDTO> temp = custRec.stream().filter(item -> ((item.getScreenName().equals(screenName)) && (!finalExcludeCustom.contains(item.getElementId())))).collect(
+                Collectors.toList());
+        return temp;
     }
 }

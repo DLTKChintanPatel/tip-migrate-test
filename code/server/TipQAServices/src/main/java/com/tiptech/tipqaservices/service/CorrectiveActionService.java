@@ -1,4 +1,4 @@
-// LINT_TAG 75AA8EBCB4CFC224C98CFC215AF7F45E492209ED3C3B65882DD5B9BE5B44DB36
+// LINT_TAG A49446B1A1584C9B4C0BAA2BA382E2FDD1EFAE29872C642267AAE9896DA87906
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2324,6 +2324,14 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                     response.setCalineCls(calineCls);
                 }
+                if ("T".equals(caTypeObj.getEffectiveness()) && "T".equals(caTypeObj.getUseDateEffectivenessDue())) {
+                    Date currentDate = dateUtils.getCurrentUTCDate();
+                    int dfltEffectivenessDays = caTypeObj.getDfltEffectivenessDays() != null ? caTypeObj.getDfltEffectivenessDays().intValue(): 0;
+                    currentDate.setDate(currentDate.getDate() + dfltEffectivenessDays);
+                    correctObj.setDateEffectivenessDue(currentDate);
+                    correctObj.setNextEscDate(currentDate);
+                    correctObj.setLastEscLoginid(null);
+                }
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
             case "CLS":
@@ -3464,7 +3472,7 @@ public class CorrectiveActionService extends BaseDAO {
         ZNextId caTaskPlanTemplateUpperNext = null;
         CaTaskPlanTemplateUpper obj = new CaTaskPlanTemplateUpper();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
         if (request.getTemplateUlsn() == 0) {
             //If new

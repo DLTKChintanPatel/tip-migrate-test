@@ -1,4 +1,4 @@
-// LINT_TAG FA6C10B818AF6BB3A55B97EA45F99E1920E58BA1540D3023E056C85F0D698162
+// LINT_TAG C71292FEB1242BD337F97A4FED77C45598A3DC07A54BEC0A7BD3EB12C7B83A7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2611,9 +2611,13 @@ public class ReceivingDAO extends BaseDAO {
         return response;
     }
 
-
     @Transactional
     public List<RiTransact> getRiTransactForListActive(Session session, String partNum, List<String> buList, String receiverNum, List<String> serialNums) {
+        return getRiTransactForListActive(session, partNum,  buList, receiverNum, serialNums, "");
+    }
+
+    @Transactional
+    public List<RiTransact> getRiTransactForListActive(Session session, String partNum, List<String> buList, String receiverNum, List<String> serialNums, String inspOrigin) {
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append("SELECT rt.RECEIVER_NUM, rt.PART_NUMBER, rt.BEGINNING_SN, rt.ENDING_SN, rt.ACTION, rt.R_STATUS, \n"
@@ -2623,9 +2627,13 @@ public class ReceivingDAO extends BaseDAO {
                 + "       rt.HOST_TRANS_QTY, rt.REVISION, rt.MOD_LINK_TRANSACT_SN, rt.SITE_CODE, rt.ARD_NUMBER, rt.MANUFACTURER,\n"
                 + "       rt.SYSTEM_LOT, rt.HOST_ORDER_NUMBER, rt.RI_TRANSACT_PK, rt.SHELF_LIFE_EXPIRE, rt.INVENTORY_ITEM_NUMBER,\n"
                 + "       rt.CUSTOM1, rt.CUSTOM2, rt.CUSTOM3  \n"
-                + "       FROM RI_TRANSACT rt \n"
-                + "       LEFT JOIN RI_RECORD rr ON rr.RECEIVER_NUM = rt.RECEIVER_NUM AND rr.BUSINESS_UNIT = rt.BUSINESS_UNIT \n"
-                + "       LEFT JOIN SR_RECEIVER sr ON sr.RECEIVER_NUM = rt.RECEIVER_NUM AND sr.BUSINESS_UNIT = rt.BUSINESS_UNIT \n"
+                + "       FROM RI_TRANSACT rt \n");
+        if(isNullorEmpty(inspOrigin)) {
+            sb.append("       LEFT JOIN RI_RECORD rr ON rr.RECEIVER_NUM = rt.RECEIVER_NUM AND rr.BUSINESS_UNIT = rt.BUSINESS_UNIT \n");
+        } else {
+            sb.append("       JOIN RI_RECORD rr ON rr.RECEIVER_NUM = rt.RECEIVER_NUM AND rr.BUSINESS_UNIT = rt.BUSINESS_UNIT AND rr.INSP_ORIGIN = :inspOrigin\n");
+        }
+        sb.append("       LEFT JOIN SR_RECEIVER sr ON sr.RECEIVER_NUM = rt.RECEIVER_NUM AND sr.BUSINESS_UNIT = rt.BUSINESS_UNIT \n"
                 + "       WHERE rt.R_STATUS <> 'I' AND (rr.R_STATUS != 'I' OR rr.R_STATUS is NUll) AND (sr.R_STATUS  <> 'I' OR sr.R_STATUS is NULL) \n"
                 + "       AND rt.BUSINESS_UNIT IN (:buList) AND rt.PART_NUMBER = :partNumber AND rt.R_STATUS = 'A'\n");
         if (serialNums != null && !serialNums.isEmpty()) {
@@ -2644,6 +2652,9 @@ public class ReceivingDAO extends BaseDAO {
         }
         if (StringUtils.isNotEmpty(receiverNum)) {
             query.setParameter("receiverNum", receiverNum);
+        }
+        if(!isNullorEmpty(inspOrigin)) {
+            query.setParameter("inspOrigin", inspOrigin);
         }
 
 

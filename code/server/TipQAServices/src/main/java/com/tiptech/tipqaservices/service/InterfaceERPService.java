@@ -1,4 +1,4 @@
-// LINT_TAG 79374843136153525302896BB681E0CFFF51470CAF314D446AC5180E77805FC8
+// LINT_TAG 526A8B42C69AF1EF57B68FD0479F6BCD7A8F392FE51BEE00659395091BEB090A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,14 +142,15 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
+        updateConnectionIfNecessary(agentInfo);
+
         Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue()));
+
         if (noNeedToTestConnection) {
             return true;
         }
-
-        updateConnectionIfNecessary(agentInfo);
 
         // 3 time while loop, how to determine connection is not available, and how to reconnect
         int reConnectTry = 0;
@@ -351,12 +352,11 @@ public class InterfaceERPService extends BaseBackgroundService {
             }
 
             // purge record only for Inbound Agents
-            if(agentInfo.getInterfaceType().contains("TOQA")) {
+            if(shouldPurgeRecords(agentInfo)) {
                 logger.log(Level.DEBUG, "ABOUT TO PURGE INTERFACE RECORDS");
                 purgeInterfaceRecords(agentInfo);
                 logger.log(Level.DEBUG, "DONE PURGING INTERFACE RECORDS");
             }
-
 
 
 
@@ -398,8 +398,11 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private void updateConnectionIfNecessary(AgentInfoDTO agentInfo) throws Exception{
+        if (agentInfo.getMrpDateRevised() == null) {
+            // Skipping the process for CRONS and REPORTS
+            return;
+        }
         InterfaceProfileToBuDTO mappedProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
-
         if (mappedProfile == null || agentInfo.getMrpDateRevised().after(mappedProfile.getDateRevised())) {
             //interface profile has been updated since last connection settings
             // needs to create new connection
@@ -723,6 +726,12 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     Boolean processAgentPoClause(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         return true;
+    }
+
+    private Boolean shouldPurgeRecords(AgentInfoDTO agentInfo) {
+        return agentInfo.getInterfaceType().contains("TOQA")
+                || (agentInfo.getInterfaceType().equals("CRONS")
+                && EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType()) == EnumTypes.BACKGROUND_AGENT.ESCALATION);
     }
 
 }

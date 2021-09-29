@@ -1,4 +1,4 @@
-// LINT_TAG C59D5B1F0D1A4FFA1D304D3694C9FAEC64E33939D0E115FEFC292FF7CA519BF
+// LINT_TAG 9F73262B80EC5E8D6AA4499BCC254E2C0CD25BEE8019386BC7CD49473B019BE5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -17,6 +17,8 @@ import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -141,6 +143,37 @@ public class ChangeManagementController {
         try {
             if (req != null && req.validate()) {
                 response = changeManagementService.getCmTaskPlanList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/processToNextStatus", method = RequestMethod.PUT)
+    public CmCreateOrUpdateResponseDTO processToNextStatus(@RequestBody CmProcessStatusRequestDTO req) {
+        CmCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.processToNextStatus(req);
+            }
+        } catch (Exception e) {
+            response = new CmCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/saveCmTaskPlans", method = RequestMethod.PUT)
+    public CmTaskPlanListResponseDTO saveCmTaskPlans(@RequestBody CmTaskPlanSaveRequestDTO req) {
+        CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.saveCmTaskPlans(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

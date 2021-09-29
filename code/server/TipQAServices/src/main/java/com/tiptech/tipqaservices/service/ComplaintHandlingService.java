@@ -1,4 +1,4 @@
-// LINT_TAG CA18AC15E3C2034685419DED6F21473F7E989642A3218213769601CE7249CA3F
+// LINT_TAG 4A1F4120DA428BC360CABEC3358E2992F2AC9D005C2130E35F4B4ABBC71FDB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -641,8 +641,7 @@ public class ComplaintHandlingService {
     public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
 
         if (!isNull(productGroupList) && !productGroupList.isEmpty() && req.isIsNew()) {
@@ -687,9 +686,8 @@ public class ComplaintHandlingService {
     public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductSubgroupUpdateResponseDTO response = new ProductSubgroupUpdateResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
-        List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnitList);
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<ChProductSubgroup> productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnits);
 
         if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty() && req.isIsNew()) {
             if ("A".equals(productSubgroupList.get(0).getRStatus())) {
@@ -712,7 +710,7 @@ public class ComplaintHandlingService {
                 productSubgroup.setRevisedBy(userInfo.getLoginId());
             }
             productGroupDAO.saveUpdateProductSubgroup(session, productSubgroup);
-            productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnitList);
+            productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnits);
             if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty()) {
                 response.setProductSubgroupRecord(productSubgroupList.get(0));
             }
@@ -816,7 +814,7 @@ public class ComplaintHandlingService {
         if("T".equals(chType.getUseTypeToProdSubgrpRel())) {
             productSubGroups = productGroupDao.getProductSubGroupBasedOnChType(businessUnits, chType.getChType());
         } else {
-            productSubGroups = productGroupDao.getProductSubGroupList(null, null, businessUnits);
+            productSubGroups = productGroupDao.getProductSubGroupList(null, null, businessUnits, "A");
         }
         List<GCaCode> correctiveActionCodes = gCaCodeDAO.getCaCodeForCh(businessUnits);
         List<GCauseCodes> causeCodes = gCauseCodesDAO.getCuaseCodeForCh(businessUnits, chType.getChType(), chType.getUseCauseToTypeRel());

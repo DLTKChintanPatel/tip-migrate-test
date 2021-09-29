@@ -1,4 +1,4 @@
-// LINT_TAG 811BA441020056C4152201F40DA6AE03D812E39DCF8D7072CCBD9DBD73E2594
+// LINT_TAG 6FE0B5166467AA9E3D4A7017B7412E2DD90A8BD9CFD06C7859A7CF96BA1A592F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,9 +11,9 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BinLocationDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
+import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
@@ -118,8 +118,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormChangeManagementResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
@@ -518,10 +518,17 @@ public class LookupService {
                     item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
                     item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
                     item.setManufacturingPlanRequired(itemExt.getManufacturingPlanRequired());
+                    item.setIntervalControlledItem(itemExt.getIntervalControlledItem());
+                    item.setAvailableForMtbfReporting(itemExt.getAvailableForMtbfReporting());
                     break;
                 }
             }
             filteredItemMaster.add(item);
+        }
+        if(!isNullorEmpty(request.getIntervalControlledItem())) {
+            filteredItemMaster = filteredItemMaster.stream()
+                    .filter(item -> !isNullorEmpty(item.getIntervalControlledItem()) && request.getIntervalControlledItem().equals(item.getIntervalControlledItem()))
+                    .collect(Collectors.toList());
         }
         logger.debug("findPartNumberList count=" + filteredItemMaster.size());
 
@@ -732,7 +739,7 @@ public class LookupService {
     public FindFormProductSubGroupResponseDTO getProductSubGroupList(FindFormProductGroupRequestDTO req) {
         FindFormProductSubGroupResponseDTO response = new FindFormProductSubGroupResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
-        List<ChProductSubgroup> productSubGroupList = productGroupDAO.getProductSubGroupList(req.getProductGroup(), req.getDescription(), businessUnits);
+        List<ChProductSubgroup> productSubGroupList = productGroupDAO.getProductSubGroupList(req.getProductGroup(), req.getDescription(), businessUnits, req.getrStatus());
         response.setProductSubGroup(productSubGroupList);
         return response;
     }
