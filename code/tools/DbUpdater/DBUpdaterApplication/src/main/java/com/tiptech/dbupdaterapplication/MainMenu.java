@@ -1,4 +1,4 @@
-// LINT_TAG 728B5D8A1DA910A14CFBF4AE6B6AD5F13C05E20C31BB456B3926EB69836DC277
+// LINT_TAG B99AF7FB6050ABB69ACF76B56449FAB39190534CF3D9F0262138F127174D612C
 package com.tiptech.dbupdaterapplication;
 
 import javax.swing.AbstractButton;
@@ -189,6 +189,8 @@ public class MainMenu extends JFrame {
         JScrollPane logScrollPane = new JScrollPane(logs);
         logScrollPane.setVerticalScrollBarPolicy(
                 JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        logScrollPane.setHorizontalScrollBarPolicy(
+                JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         logScrollPane.setPreferredSize(new Dimension(250, 155));
         logScrollPane.setMinimumSize(new Dimension(10, 10));
         logScrollPane.setBounds(5,120,445,400);

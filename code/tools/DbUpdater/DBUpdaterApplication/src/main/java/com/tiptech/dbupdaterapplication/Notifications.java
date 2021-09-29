@@ -1,4 +1,4 @@
-// LINT_TAG 5C9F078201050145AA1E0AFF703FE137F67ABF1BB0D17CCE5A058E30B5F4F081
+// LINT_TAG D4B06021D6C9813D9392796D0C93E94A5B06924377E1EEAF13955BD18E1F0F08
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.utils.Enums;
@@ -24,7 +24,7 @@ public class Notifications {
                     notification,
                     "Warning",
                     JOptionPane.WARNING_MESSAGE);
-            Log.appendLog(notification + "\n", Enums.TEXT_STYLE.BOLD_ITALIC_UNDERLINE);
+            Log.appendLog(notification + "\n", Enums.TEXT_STYLE.BOLD_UNDERLINE);
         }
     }
 }

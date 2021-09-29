@@ -1,14 +1,6 @@
-// LINT_TAG 562BB8AD081DB4BCF4BAE51D0F5CF170F479519FF866AAFC370AD60D0A36E2E2
+// LINT_TAG 7C885CD00861E70FAFA0FBB4BEABC25549ACCCAA5A525BD17A534CAC38436EE4
 package com.tiptech.dbupdaterapplication;
 
-
-import java.awt.Color;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 
 import com.tiptech.dbupdaterapplication.utils.Enums;
 import org.apache.commons.lang3.exception.ExceptionUtils;
@@ -16,21 +8,18 @@ import org.apache.commons.lang3.exception.ExceptionUtils;
 import javax.swing.BorderFactory;
 import javax.swing.JTextPane;
 import javax.swing.UIManager;
-import javax.swing.text.AbstractDocument;
-import javax.swing.text.BoxView;
-import javax.swing.text.ComponentView;
 import javax.swing.text.DefaultCaret;
-import javax.swing.text.Element;
-import javax.swing.text.IconView;
-import javax.swing.text.LabelView;
-import javax.swing.text.ParagraphView;
 import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyleContext;
 import javax.swing.text.StyledDocument;
-import javax.swing.text.StyledEditorKit;
-import javax.swing.text.View;
-import javax.swing.text.ViewFactory;
+import java.awt.Color;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class Log {
     private static SimpleDateFormat dateFormatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -108,7 +97,6 @@ public class Log {
         log = new JTextPane();
         log.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
         log.setBackground(UIManager.getColor ( "Panel.background" ));
-        log.setEditorKit(new WrapEditorKit());
         styledDocument = log.getStyledDocument();
         DefaultCaret caret = (DefaultCaret) log.getCaret();
         caret.setUpdatePolicy(DefaultCaret.ALWAYS_UPDATE);
@@ -146,52 +134,6 @@ public class Log {
 
         style = doc.addStyle(Enums.TEXT_STYLE.UNDERLINE.getValue(), regular);
         StyleConstants.setUnderline(style, true);
-    }
-
-    private static class WrapEditorKit extends StyledEditorKit {
-        ViewFactory defaultFactory=new WrapColumnFactory();
-        public ViewFactory getViewFactory() {
-            return defaultFactory;
-        }
-
-    }
-
-    private static class WrapColumnFactory implements ViewFactory {
-        public View create(Element elem) {
-            String kind = elem.getName();
-            if (kind != null) {
-                if (kind.equals(AbstractDocument.ContentElementName)) {
-                    return new WrapLabelView(elem);
-                } else if (kind.equals(AbstractDocument.ParagraphElementName)) {
-                    return new ParagraphView(elem);
-                } else if (kind.equals(AbstractDocument.SectionElementName)) {
-                    return new BoxView(elem, View.Y_AXIS);
-                } else if (kind.equals(StyleConstants.ComponentElementName)) {
-                    return new ComponentView(elem);
-                } else if (kind.equals(StyleConstants.IconElementName)) {
-                    return new IconView(elem);
-                }
-            }
-
-            return new LabelView(elem);
-        }
-
-        private static class WrapLabelView extends LabelView {
-            public WrapLabelView(Element elem) {
-                super(elem);
-            }
-
-            public float getMinimumSpan(int axis) {
-                switch (axis) {
-                    case View.X_AXIS:
-                        return 0;
-                    case View.Y_AXIS:
-                        return super.getMinimumSpan(axis);
-                    default:
-                        throw new IllegalArgumentException("Invalid axis: " + axis);
-                }
-            }
-        }
     }
 
 }

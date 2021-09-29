@@ -111,7 +111,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             if (createNewDatabaseGUI.getPasswordField().getForeground().equals(Color.LIGHT_GRAY)) {
                 password = "";
             }*/
-            if(isNewUser && username.isEmpty() || password.isEmpty()) {
+            if(isNewUser && (username.isEmpty() || password.isEmpty())) {
                 showError("Enter Username and Password");
                 return;
             }
