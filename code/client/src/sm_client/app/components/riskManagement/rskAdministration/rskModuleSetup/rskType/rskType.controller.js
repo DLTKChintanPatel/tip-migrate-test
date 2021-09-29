@@ -1,4 +1,4 @@
-// LINT_TAG EAF4BE760A8B286C7B6316721C5A2FE2C41A5D7A25164716DEAEAFB3C042C337
+// LINT_TAG AAA78811A0A8EF00C626A4CD85F42E024740EF9786298DB134C307018E4D193
 'use strict';
 
 import $log from 'hlog';
@@ -33,13 +33,7 @@ class RskTypeController extends ComponentController {
     }
 
     setScreenReadOnly() {
-        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E') {
-            this.domain.isScreenReadOnly = this.domain.showHistory;
-            this.domain.savedIsScreenReadOnly = false;
-        } else {
-            this.domain.isScreenReadOnly = true;
-            this.domain.savedIsScreenReadOnly = true;
-        }
+        this.setAccess();
     }
 
     setRecord(record) {
@@ -50,7 +44,7 @@ class RskTypeController extends ComponentController {
     }
 
     setAccess() {
-        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.RSKfrmRskType1124 && this.userData.menuAccessMap.RSKfrmRskType1124.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             if (!this.domain.showHistory) {
                 this.domain.isScreenReadOnly = false;
             } else {
@@ -502,7 +496,7 @@ class RskTypeController extends ComponentController {
             "riskEvalImprobable":          null,
             "riskEvalPossible":            null,
             "riskEvalProbable":            null,
-            "specifiedRatio":              0,
+            "riskPrioritySpecRatio":       0,
             "reqAllLinkedCaCls":           false,
             "alwTaskPlanCompleteWoCa":     'N',
             "reqClsCaForTaskPlanComp":     'N',
@@ -557,7 +551,7 @@ class RskTypeController extends ComponentController {
     checkShouldPreventStateChange() {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
-        let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelTaskPlanTemplate' ];
+        let relationTabList = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
         let rskTypeTabListWithoutListAndUiConfigTab = [ 'rskTypeActivation', 'rskTypeComments', 'rskEscalation', 'rskTypeVoidRevisionReassignment' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
@@ -612,7 +606,7 @@ class RskTypeController extends ComponentController {
     }
 
     prepareDataForUi(record) {
-        record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
+        // record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
         this.convertDataForUi(record);
         record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
     }
