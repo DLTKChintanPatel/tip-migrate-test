@@ -1,4 +1,4 @@
-// LINT_TAG 4FA45CFD70F4542023491DACA19A303A26E0A26E115A2A5280712D879DD7CD8E
+// LINT_TAG 202BD41BD80D493626E6D9FB7BD3CB7247DB73E3EE7E1EF7B4CA26BD279595AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1260,6 +1260,10 @@ class ncClosureController extends NonconformanceController {
         gridConfig.export = {
             "enabled": false
         };
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
+        };
         return gridConfig;
     }
 
@@ -1288,6 +1292,10 @@ class ncClosureController extends NonconformanceController {
             // }
         };
         gridConfig.export = {
+            "enabled": false
+        };
+        gridConfig.columnChooser = {
+            "visible": false,
             "enabled": false
         };
         return gridConfig;

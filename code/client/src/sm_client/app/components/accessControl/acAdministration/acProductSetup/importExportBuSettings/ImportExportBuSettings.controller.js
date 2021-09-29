@@ -1,4 +1,4 @@
-// LINT_TAG 714BB980D612A37E8B75AE0FC45902A4B4B4166F2601DF88DF3CB9CE11A8487C
+// LINT_TAG 9305319B00B8CA4412CE46ECD2A5D6196B957840646CECC82CDA196BB37A455F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -205,7 +205,7 @@ class ImportExportBuSettingsController extends ComponentController {
                 "id":                "rskType",
                 "typeName":          "RSK_TYPES",
                 "elementType":       "dropdownMultiButtons",
-                "isVisible":         false,
+                "isVisible":         true,
                 "isReadOnly":        this.isScreenReadOnly,
                 "dataSource":        this.uiDataSource,
                 "dropdownSelection": "rskTypeList",
