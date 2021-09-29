@@ -1,4 +1,4 @@
-// LINT_TAG 11840E5871A13AD6BBBC9E9DE861E4195713AAC5A166FC35D85E4C52F4E7F36C
+// LINT_TAG 19A1876F8332A123169E168308D404CF8C38411F10FE9E4E5F95C6DAB8435064
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7604,6 +7604,10 @@ class DataService {
 
     updateSaveRiTransact(params) {
         return this.doPut('ri/updateSaveRiTransact', params);
+    }
+
+    saveRiComment(params) {
+        return this.doPut('ri/saveRiComment', params);
     }
 
     saveRiTransactListFromNC(params) {
