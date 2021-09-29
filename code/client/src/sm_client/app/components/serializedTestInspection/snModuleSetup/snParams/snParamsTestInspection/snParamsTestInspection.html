@@ -148,7 +148,7 @@
                                     <label style="float:right" >{{ vm.vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() ; vm.domain.selectedListRow.useRedesigCompFromBom == 'T' ? vm.domain.selectedListRow.forceCompDetailsByDefect = 'F' : vm.domain.selectedListRow.forceCompDetailsByDefect = 'T'" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useRedesigCompFromBom" ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM, 'Validate_Obtain_CompPN', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:16')"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged() ; vm.domain.selectedListRow.useRefdesigCompFromBom == 'T' ? vm.domain.selectedListRow.forceCompDetailsByDefect = 'F' : vm.domain.selectedListRow.forceCompDetailsByDefect = 'T'" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useRefdesigCompFromBom" ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM, 'Validate_Obtain_CompPN', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:16')"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -156,7 +156,7 @@
                                     <label style="float:right">{{ vm.vari[0].FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged();vm.domain.selectedListRow.forceCompDetailsByDefect == 'T' ? vm.domain.selectedListRow.useRedesigCompFromBom = 'F' : vm.domain.selectedListRow.useRedesigCompFromBom = 'T' " ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.forceCompDetailsByDefect"  ng-focus="vm.helpModalListener(vm.vari[0].FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE, 'Force_Component_Details_By_Defect_Code', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:17')"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged();vm.domain.selectedListRow.forceCompDetailsByDefect == 'T' ? vm.domain.selectedListRow.useRefdesigCompFromBom = 'F' : vm.domain.selectedListRow.useRefdesigCompFromBom = 'T' " ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.forceCompDetailsByDefect"  ng-focus="vm.helpModalListener(vm.vari[0].FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE, 'Force_Component_Details_By_Defect_Code', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:17')"/>
                                 </div>
                             </div>
                         </fieldset>

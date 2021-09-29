@@ -1,4 +1,4 @@
-// LINT_TAG 70C87193D412C3C419144E775EDC9A0FEA232573481F43287FBF8E59D13D5AF
+// LINT_TAG 6587C9DAE9DE614364D3836EB10A91358F6EFC0D4B3C9E98F698FB57296BB52C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -84,27 +84,27 @@ class CmProcessingController extends ChangeManagementController {
 
     initializeUILayout() {
         this.loadUILayout().then(()=> {
-            // this.getCmTaskPlanList().then(()=>{ // TODO: will be uncommented after Task Plan is completed
-            this.initAttachmentBars();
-            this.initUISortingOptions();
-            this.assignUILayoutDataSources(this.adminDrawerView);
-            this.assignUILayoutDataSources(this.engineeringSectionView);
-            this.assignUILayoutDataSources(this.standardView);
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
-            this.enableDisableField();
-            if (this.isFromUIConfig) {
-                this.cmRecord = {};
-                this.uiConfigSetup();
-            } else {
-                this.loadCustomElementsData(this.cmRecord);
-                this.loadMemoTextOfProcessingTab();
-                this.getAllAttachments();
-            }
-            if (this.isProcessingViewOnly()) {
-                this.setScreenViewOnly();
-            }
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-            // });
+            this.getCmTaskPlanList().then(()=>{
+                this.initAttachmentBars();
+                this.initUISortingOptions();
+                this.assignUILayoutDataSources(this.adminDrawerView);
+                this.assignUILayoutDataSources(this.engineeringSectionView);
+                this.assignUILayoutDataSources(this.standardView);
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+                this.enableDisableField();
+                if (this.isFromUIConfig) {
+                    this.cmRecord = {};
+                    this.uiConfigSetup();
+                } else {
+                    this.loadCustomElementsData(this.cmRecord);
+                    this.loadMemoTextOfProcessingTab();
+                    this.getAllAttachments();
+                }
+                if (this.isProcessingViewOnly()) {
+                    this.setScreenViewOnly();
+                }
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            });
         });
     }
 
@@ -579,15 +579,16 @@ class CmProcessingController extends ChangeManagementController {
         };
     }
 
-    // getCmTaskPlanList() {
-    //     let params = {
-    //         "cmsn":        this.cmRecord.cmsn,
-    //         "businessUnit": this.cmRecord.businessUnit
-    //     };
-    //     return this.cmProcessingService.getCmTaskPlanList(params).then(data => {
-    //         this.domain.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
-    //     });
-    // }
+    getCmTaskPlanList() {
+        let params = {
+            "cmsn":         this.cmRecord.cmsn,
+            "businessUnit": this.cmRecord.businessUnit
+        };
+
+        return this.cmProcessingService.getCmTaskPlanList(params).then(data => {
+            this.domain.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
+        });
+    }
 
     showNonEngineeringRequestFields() {
         return this.isFromUIConfig || (this.domain.getCmType() && this.domain.getCmType().cmStyle != 'engineeringChangeRequest');
@@ -943,7 +944,7 @@ class CmProcessingController extends ChangeManagementController {
     }
 
     openTaskPlanning() {
-        // this.$state.go('app.changemanagement.cmtaskplan');
+        this.$state.go('app.changemanagement.cmtaskplan');
     }
 
     openPersonApprovalGroupModal() {

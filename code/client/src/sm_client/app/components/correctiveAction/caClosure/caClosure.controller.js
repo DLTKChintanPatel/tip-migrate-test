@@ -1,4 +1,4 @@
-// LINT_TAG 32B8A2D245BCE22A35046A424BDFB828C2887484B7821ABCFA1DD2C8B85F99C3
+// LINT_TAG 75693959EAEB6973AB2015F8F2A7A07D3D148206329A2760197D665921B29AB6
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -252,7 +252,7 @@ class CaClosureController extends CorrectiveActionController {
             },
             {
                 "id":                      "dateEffectivenessDue",
-                "elementType":             "date",
+                "elementType":             "input",
                 "displayLabelID":          "DATE_EFFECTIVENESS_DUE",
                 "isVisible":               true,
                 "isReadOnly":              false,

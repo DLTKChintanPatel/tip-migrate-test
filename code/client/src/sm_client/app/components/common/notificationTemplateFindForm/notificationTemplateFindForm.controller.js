@@ -1,4 +1,4 @@
-// LINT_TAG AA6F511DF0F0E59DE3AA652F5E792A225913FC7AACF002B0AAA2041665764EE3
+// LINT_TAG C4582B4E4ACAB880EA1D535A1B9CECA88F2179C04DCA4BB5CB83ED3DA7F33716
 'use strict';
 import {
     cloneDeep,
@@ -140,8 +140,12 @@ class NotificationTemplateFindFormController {
             this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_NOTIFICATION_DESCRIPTION'));
             response = false;
         } else if (this.isNullOrEmpty(this.currentSelectedTemplate.fromEmail)) {
-            this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_FROM_EMAIL'));
-            response = false;
+            if (this.moduleType == 'INTERFACE') {
+                this.currentSelectedTemplate.fromEmail = this.enums.DEFUALT_FROM_EMAIL;
+            } else {
+                this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_FROM_EMAIL'));
+                response = false;
+            }
         }
         return response;
     }
@@ -598,13 +602,41 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' },
             ];
         }
+
+        if (moduleType == 'CM') {
+            return [
+                { 'displayKey': 'CM Number', 'displayValue': 'CM Number' },
+                { 'displayKey': 'CM Type', 'displayValue': 'CM Type' },
+                { 'displayKey': 'CM Status', 'displayValue': 'CM Status' },
+                { 'displayKey': 'Date Created', 'displayValue': 'Date Created' },
+                { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
+                { 'displayKey': 'Project', 'displayValue': 'Project' },
+                { 'displayKey': 'Owner', 'displayValue': 'Owner' },
+                { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
+                { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Who Modified', 'displayValue': 'Who Modified' },
+                { 'displayKey': 'Who Modified Details', 'displayValue': 'Who Modified Details' },
+                { 'displayKey': 'CM Who Resp', 'displayValue': 'CM Who Resp' },
+                { 'displayKey': 'CM Who Resp Details', 'displayValue': 'CM Who Resp Details' },
+                { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
+            ];
+        }
+
         if (moduleType == 'INTERFACE') {
             return [
                 { 'displayKey': 'INTERFACE_PROFILE', 'displayValue': 'Interface Profile' },
                 { 'displayKey': 'AGENT_NAME', 'displayValue': 'Agent Name' },
                 { 'displayKey': 'AGENT_STATUS', 'displayValue': 'Agent Status' },
                 { 'displayKey': 'ERROR_CODE', 'displayValue': 'Error Code' },
-                { 'displayKey': 'RECORD_STATUS', 'displayValue': 'Record Status' }
+                { 'displayKey': 'RECORD_STATUS', 'displayValue': 'Record Status' },
+                { 'displayKey': 'ERROR_MSG', 'displayValue': 'Error Message' },
+                { 'displayKey': 'TRANS_TYPE', 'displayValue': 'Transaction Type' }
             ];
         }
 

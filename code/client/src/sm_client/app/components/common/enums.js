@@ -1,4 +1,4 @@
-// LINT_TAG 2F3CE406A1A545C2854FC0C3ACF0B01FDA696198C405945A75116E24599B5865
+// LINT_TAG 8FED22EA636B622C7F845A4DD4125EF2CEE090F67859A64004B03137BD199054
 'use strict';
 
 class Enums {
@@ -861,6 +861,18 @@ class Enums {
         // asset category action
         this.ASSET_CATEGORY_LIST_GENERIC_NAME = "assetCategoryListGenericName";
         this.ASSET_CATEGORY_LIST_GRID_CONTAINER = "assetCategoryGridContainer";
+
+        // asset inventory action
+        this.ASSET_INVENTORY_LIST_GENERIC_NAME = "assetInventoryListGenericName";
+        this.ASSET_INVENTORY_LIST_GRID_CONTAINER = "assetInventoryGridContainer";
+
+        // asset repair action
+        this.ASSET_REPAIR_LIST_GENERIC_NAME = "assetRepairListGenericName";
+        this.ASSET_REPAIR_LIST_GRID_CONTAINER = "assetRepairGridContainer";
+
+        // asset repair action
+        this.SAMPLE_ADJUST_GENERIC_NAME = "sampleAdjustListGenericName";
+        this.SAMPLE_ADJUST_LIST_GRID_CONTAINER = "sampleAdjustGridContainer";
 
         // asset classification action
         this.ASSET_CLASSIFICATION_LIST_GENERIC_NAME = "assetClassificationListGenericName";
@@ -1868,6 +1880,89 @@ class Enums {
         this.INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'intervalControlListGridContainer';
         this.INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'intervalControlListGridGenericName';
 
+        // Events List grid
+        this.EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer";
+        this.EVENTS_LIST_GENERIC_NAME = "eventsListGenericName";
+
+        // Events Audit List grid
+        this.EVENTS_AUDIT_LIST_GRID_CONTAINER = "eventsAuditListGridContainer";
+        this.EVENTS_AUDIT_LIST_GENERIC_NAME = "eventsAuditListGenericName";
+
+        // Event Part Number Relation List grid
+        this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
+        this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
+        
+        // Event Segment Relation List grid
+        this.EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer";
+        this.EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName";
+
+        // Event Segment Relation Related Part Number List grid
+        this.EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER = "eventSegmentRelPartsListGridContainer";
+        this.EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName";
+
+        this.DEFUALT_FROM_EMAIL = "donotreply@tipqa.com";
+
+        this.CONDITIONAL_FORMAT_OPERATION_GROUPS = {
+            "text":    'text',
+            "tcmDate": 'tcmDate',
+            "numeric": 'numeric'
+        };
+
+        this.CONDITIONAL_FORMAT_MODULE_NAMES = {
+            "TCM_INVENTORY_MASTER": "TCM_INVENTORY_MASTER",
+            "TCM_VIEW_TRANSACTION": "TCM_VIEW_TRANSACTION",
+            "TCM_VIEW_ALLOCATION":  "TCM_VIEW_ALLOCATION"
+        };
+
+        this.CONDITIONAL_FORMAT = {
+            "TCM_INVENTORY_MASTER": {
+                "partNumber": {
+                    "operation":   'text',
+                    "columnValue": 'partNumber'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeExpirationDate'
+                }
+            },
+            "TCM_VIEW_TRANSACTION": {
+                "partNumber": {
+                    "operation":   'text',
+                    "columnValue": 'partNumber'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeExpirationDate'
+                },
+                "roomTemperatureExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'roomTemperatureExpirationDate'
+                }
+            },
+            "TCM_VIEW_ALLOCATION": {
+                "partNumber": {
+                    "operation":   'text',
+                    "columnValue": 'partNumber'
+                },
+                "shelfLifeExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'shelfLifeExpirationDate'
+                },
+                "roomTemperatureExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'roomTemperatureExpirationDate'
+                },
+                "remainingCoolerMinutes": {
+                    "operation":   'numeric',
+                    "columnValue": 'remainingCoolerMinutes'
+                },
+                "coolerExpirationDate": {
+                    "operation":   'tcmDate',
+                    "columnValue": 'coolerExpirationDate'
+                }
+            }
+        };
+
         // CM Type relation approval group
         this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "cmTypeRelApprovalGroupListGridContainer";
         this.CM_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "cmTypeRelApprovalGroupListGridName";
@@ -1883,6 +1978,13 @@ class Enums {
         // Cm Type CA Type Relation grid
         this.CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer";
         this.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName";
+        
+        // CM Task Plan Grid
+        this.CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer";
+        this.CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName";
+        this.CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer";
+        this.CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer";
     }
 }
 

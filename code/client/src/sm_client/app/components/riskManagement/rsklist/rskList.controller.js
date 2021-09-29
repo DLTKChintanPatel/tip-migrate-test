@@ -1,4 +1,4 @@
-// LINT_TAG 9D3F964E29CF13ED15FACE5D31716C1CC77B33B359089834D29EB5E29ACEC316
+// LINT_TAG C2F3537FD43A80FE2DD418911506999DCE910743A96AB2120762A441004210FA
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -233,7 +233,7 @@ class RskListController extends RiskManagementController {
         this.dataService.queryRskList( params )
             .then( data => {
                 $log.info( 'loadRskList Received: ', data );
-                if ( data.data.message ) {
+                if (data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType, this.messageDialogBoxService)) {
                     this.showWarningMessage(data.data.message);
                 } else {
                     $log.info( "loadRskList.messageType: " + data.data.messageType );

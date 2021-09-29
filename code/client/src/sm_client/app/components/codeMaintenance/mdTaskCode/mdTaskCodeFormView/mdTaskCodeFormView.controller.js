@@ -1,4 +1,4 @@
-// LINT_TAG 545881D77FF71A3E90B6ECE894AC5C0882FF9A7E76476A16013DCCB858354FA8
+// LINT_TAG 630C211AC622ACF6555DF9E62B25DF5BE2A835ED88FFED3A224A2FA614695616
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -16,6 +16,8 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         this.memoText = "";
         this.record = {};
         this.memoTextEdited = false;
+        this.domain.disableNavigation = false;
+        this.domain.disableDelete = false;
 
         let self = this;
         if (this.domain.newRecord) {
@@ -74,6 +76,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
             this.record = angular.copy(record);
             this.record.appliesToDM = this.record.appliesToDM == 'T' ? true : false;
             this.record.appliesToAPQ = this.record.appliesToAPQ == 'T' ? true : false;
+            this.record.appliesToCM = this.record.appliesToCM == 'T' ? true : false;
             this.record.header = this.record.header == 'T' ? true : false;
             this.record.riskAssesmentRequired = this.record.riskAssesmentRequired == 'T' ? true : false;
             this.record.alwScheduleStatImpactApq = this.record.alwScheduleStatImpactApq == 'T' ? true : false;
@@ -107,6 +110,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
                 "rstatus":                  this.domain.newRecord ? 'A' : this.record.rstatus,
                 "appliesToDM":              this.record.appliesToDM == true ? 'T' : 'F',
                 "appliesToAPQ":             this.record.appliesToAPQ == true ? 'T' : 'F',
+                "appliesToCM":              this.record.appliesToCM == true ? 'T' : 'F',
                 "header":                   this.record.header == true ? 'T' : 'F',
                 "riskAssesmentRequired":    this.record.riskAssesmentRequired == true ? 'T' : 'F',
                 "taskPlanCompletion":       this.record.taskPlanCompletion,
@@ -240,6 +244,10 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         this.dataModified();
         this.record.riskAssesmentRequired = this.record.appliesToAPQ ? this.record.riskAssesmentRequired : false;
         this.record.alwScheduleStatImpactApq = this.record.appliesToAPQ ? this.record.alwScheduleStatImpactApq : false;
+    }
+
+    appliesToCMChanged() {
+        this.dataModified();
     }
 
     disableTaskCompletion() {

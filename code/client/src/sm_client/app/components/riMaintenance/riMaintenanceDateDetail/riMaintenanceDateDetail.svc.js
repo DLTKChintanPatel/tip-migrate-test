@@ -1,4 +1,4 @@
-// LINT_TAG 3D1269AE974D48ACF4E008D9AF890833CFBAF24F7DEEC54B478B552F7314FD2D
+// LINT_TAG C93945D085B6B5F9FF39972FB1FB5BCC5B7B5730200658F529AFA91FB673BD6F
 'use strict';
 
 class ReceivingInspectionDateDetailService {
@@ -16,45 +16,6 @@ class ReceivingInspectionDateDetailService {
 
     updateSaveSrReceiver(params) {
         return this.dataService.updateSaveSrReceiver(params).then(result => result.data);
-    }
-
-    getListGridColumns(lang) {
-        let columns = [
-            {
-                "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'lotQty',
-                "dataType":     'number',
-                "caption":      lang.LOT_QUANTITY,
-            },
-            {
-                "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'scheduleDate',
-                "dataType":     'date',
-                "caption":      lang.DATE_SCHEDULED
-            },
-            {
-                "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'dateOrgPromised',
-                "dataType":     'date',
-                "caption":      lang.DATE_ORIGINALLY_PROMISED
-            },
-            {
-                "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'hostOrderNumber',
-                "caption":      lang.HOST_ORDER_NUMBER
-            },
-            {
-                "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'shipmentNum',
-                "caption":      lang.SHIPMENT_NUMBER
-            },
-        ];
-        return columns;
     }
 
     static factory(dataService) {

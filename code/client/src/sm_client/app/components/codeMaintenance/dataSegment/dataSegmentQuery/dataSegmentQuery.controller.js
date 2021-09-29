@@ -1,4 +1,4 @@
-// LINT_TAG 85233872C6563B98D3F747375DDBF05EA9A5CE083B1C954A2D9712EED5FFEE6E
+// LINT_TAG 8A381C27BABD80066CD8047A4E70C2F38FF070C6E8BE4ED15E87FAC186D72DEE
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -18,6 +18,8 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain = datasegmentdomain;
         this.domain.clear();
         this.warningMessage = "";
+        this.domain.disableNavigation = true;
+        this.domain.disableReactivate = true;
 
         if ($stateParams && $stateParams.accessType && $stateParams.accessType) {
             this.domain.viewOnly = $stateParams.accessType != "E";
@@ -44,7 +46,7 @@ class DataSegmentQueryController extends DataSegmentController {
             this.screenIsViewOnly = true;
         }
         this.domain.createNewDisable = false;
-        this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
+        this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
     }
     initializeVariables() {
@@ -65,12 +67,13 @@ class DataSegmentQueryController extends DataSegmentController {
         this.appliesToAPQ = undefined;
         this.appliesToRSK = undefined;
         this.appliesToFME = undefined;
+        this.appliesToCM = undefined;
         this.appliesToFleetManagement = undefined;
         this.dataCaptureLevel = "";
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
-        this.domain.active = true;
+        this.domain.active = this.domain.active == false ? false : true;
     }
 
     performQuery() {
@@ -98,6 +101,7 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToAPQ":             this.appliesToAPQ == true ? "T" : (this.appliesToAPQ == false ? 'F' : this.appliesToAPQ),
             "appliesToRSK":             this.appliesToRSK == true ? "T" : (this.appliesToRSK == false ? 'F' : this.appliesToRSK),
             "appliesToFME":             this.appliesToFME == true ? "T" : (this.appliesToFME == false ? 'F' : this.appliesToFME),
+            "appliesToCM":              this.appliesToCM == true ? "T" : (this.appliesToCM == false ? 'F' : this.appliesToCM),
             "appliesToFleetManagement": this.appliesToFleetManagement == true ? "T" : (this.appliesToFleetManagement == false ? 'F' : this.appliesToFleetManagement),
             "dataCaptureLevel":         this.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,

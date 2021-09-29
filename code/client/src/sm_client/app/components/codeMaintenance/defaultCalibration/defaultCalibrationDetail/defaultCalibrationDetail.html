@@ -48,7 +48,7 @@
             <div class="col-md-4">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
                 <input type="text" validate-number id="" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.critRecord.critCodeOrder" class="form-control"
-                    ng-change="vm.dataChanged()" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"  name="" autocomplete="off"
+                    ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"  name="" autocomplete="off"
                     ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_local_GT', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:6')"/>
             </div>
         </div>
@@ -91,7 +91,7 @@
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.lotByLot" ></div> {{vm.vari[0].STANDARD_LOT}}</label> -->
                                 <label>
-                                    <input type="checkbox" ng-model="vm.critRecord.i" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"
+                                    <input type="checkbox" ng-model="vm.critRecord.calArticle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"
                                     ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_CALIBRATION, 'Criteria_Applies_to_GB', '21cd949d017dfbc2908ecf947b32183b9bde3805717fc5696c8a14a9f5257c66:9')">
                                     {{vm.vari[0].INSPECTION_CALIBRATION}}
                                 </label>

@@ -1,4 +1,4 @@
-// LINT_TAG 53B2ECA0CCC24F5906D0CEB739C29B296541F1B1E1D6BB0B2F6B355A4DADDD66
+// LINT_TAG A1DF34883BD71EAFABE463D30073C9753DA30B0093AFA759858C9906226B57ED
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -558,7 +558,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "bindValue":               "actionDueDate",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
@@ -1094,8 +1094,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
             this.setElementState( "firstPassYield",  this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O",  "F");
             this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O", "F");
+            this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.caTypeExt.forceActionDueDate );
         }
-        this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
         if (this.isFromCaUIConfig) {
             this.lookUpUIElementById["rcaDefined"].isReadOnly = true;
             this.lookUpUIElementById["humanFactorContribution"].isReadOnly = true;
@@ -1570,6 +1570,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 let message = this.vari[0].COST_OF_QUALITY_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
                 this.addWarningMessageToList(message);
             }
+            if ( this.lookUpUIElementById.actionDueDate.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].actionDueDate ) ) {
+                let message = this.vari[0].ACTION_DUE_DATE_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
+                this.addWarningMessageToList(message);
+            }
             if ( this.lookUpUIElementById.subtierSupplier.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].subtierSupplier ) ) {
                 let message = this.vari[0].SUBTIER_SUPPLIER_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
                 this.addWarningMessageToList(message);
@@ -1931,6 +1935,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             self.caType.lockHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.isLocked ? "T" : "F";
             self.caType.validateHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.validationType;
             self.caType.forceCostOfQuality = self.lookUpUIElementById.costOfQuality.forceRequired ? "T" : "F";
+            self.caType.caTypeExt.forceActionDueDate = self.lookUpUIElementById.actionDueDate.forceRequired ? "T" : "F";
             self.caTypeDomain.recordEdited = true;
             self.caTypeDomain.saveDataDisable = false;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG F7AB265584421EC138787192C354973C3C46EDF305068B9337C1A2A6A279E399
+// LINT_TAG DC83A6825AC4B7E5AA3EA88DF93D95226B96BA6A1B89FDD6ECF829FDCD136ACD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2448,7 +2448,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSNInternal5'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSNInternal5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.INTERNAL_CUST_SERIAL_NUM_REL,
                                         "url":        "app.internalcustserialnumrel.internalcustserialnumrelquery",
                                         "parentName": "app.internalcustserialnumrel",
@@ -2462,42 +2462,42 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     },*/
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmGSerialAssignments5'),
+                                        "isVisible":  this.userCanViewPage('SNfrmGSerialAssignments5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
                                         "url":        "app.serialassign",
                                         "parentName": "app.serialassign",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmGSerialAssignments5 ? this.userData.menuAccessMap.SNfrmGSerialAssignments5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnSessionVars5'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnSessionVars5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.SESSION_VARIABLES,
                                         "url":        "app.tcsessionvariables",
                                         "parentName": "app.tcsessionvariables",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnSessionVars5 ? this.userData.menuAccessMap.SNfrmSnSessionVars5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnTestInsp5'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnTestInsp5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.TEST_INSPECTION,
                                         "url":        "app.testinspect.testinspectcreate",
                                         "parentName": "app.testinspection",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTestInsp5 ? this.userData.menuAccessMap.SNfrmSnTestInsp5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnBOM5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.TRACEABLE_BOM,
                                         "url":        "app.traceablebom.traceablebomquery",
                                         "parentName": "app.traceablebom",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnBOM5 ? this.userData.menuAccessMap.SNfrmSnBOM5.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration5'),
+                                        "isVisible":  this.userCanViewPage('SNfrmSnConfiguration5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.TRACEABLE_CONFIGURATION,
                                         "url":        "app.traceableconfiguration.tclist",
                                         "parentName": "app.traceableconfiguration",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SNfrmViewDPMResults5'),
+                                        "isVisible":  this.userCanViewPage('SNfrmViewDPMResults5') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                         "name":       lang.VIEW_DPM_RESULTS,
                                         "url":        "app.viewdpmresults.viewdpmresultsquery",
                                         "parentName": "app.viewdpmresults",
@@ -2549,6 +2549,13 @@ class AppController extends ComponentController {
                                         "url":        "app.traceableelementtransactions.traceableelementtransactionsquery",
                                         "parentName": "app.traceableelementtransactions",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTransHist214 ? this.userData.menuAccessMap.SNfrmSnTransHist214.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnEvents214') && this.userData.licenseInfo.fleetManagement,
+                                        "name":       lang.EVENTS,
+                                        "url":        "app.codemaintenance.events.eventsquery",
+                                        "parentName": "app.codemaintenance.events",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnEvents214 ? this.userData.menuAccessMap.SNfrmSnEvents214.accessType : "N"
                                     }
                                 ]
                             }
@@ -6091,6 +6098,13 @@ class AppController extends ComponentController {
                                     //     "parentName": "app.apqprocessreporttype",
                                     //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
                                     // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmNotificationTemplate1135'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.cmnotificationtemplate",
+                                        "parentName": "app",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmNotificationTemplate1135 ? this.userData.menuAccessMap.CMfrmCmNotificationTemplate1135.accessType : "N"
+                                    },
                                 ]
                             }
                         ]

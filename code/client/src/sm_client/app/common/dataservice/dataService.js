@@ -1,4 +1,4 @@
-// LINT_TAG 95E0FF2B1D6AC49D94FF7EED2288C5AC182FB4D809F07C5A9125A8CA768EC23A
+// LINT_TAG D78EE059281C5431892352959DB7B1101152A19703610715DEF6F0DF397BFBBC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5507,6 +5507,42 @@ class DataService {
         return this.doPut('cm/updateSaveFailureMode', params);
     }
 
+    getEvent (params) {
+        return this.doPut('cm/getEvent', params);
+    }
+
+    getEventList (params) {
+        return this.doPut('cm/getEventList', params);
+    }
+
+    getEventAudit (params) {
+        return this.doPut('cm/getEventAudit', params);
+    }
+
+    saveUpdateEvent (params) {
+        return this.doPut('cm/updateSaveEvent', params);
+    }
+
+    getEventPartNumberRelList (params) {
+        return this.doPut('cm/getEventPartNumberRelList', params);
+    }
+
+    saveUpdateEventPartNumberRel (params) {
+        return this.doPut('cm/saveUpdateEventPartNumberRel', params);
+    }
+
+    getEventSegmentRelList (params) {
+        return this.doPut('cm/getEventSegmentRelList', params);
+    }
+
+    getEventSegmentRelParts (params) {
+        return this.doPut('cm/getEventSegmentRelParts', params);
+    }
+
+    saveUpdateEventSegmentRel (params) {
+        return this.doPut('cm/saveUpdateEventSegmentRel', params);
+    }
+
     getCauseCodeList(params) {
         return this.doPut('cm/getCauseCodeList', params);
     }
@@ -9676,6 +9712,10 @@ class DataService {
         return this.doPut("securityGroup/rskTypeRel/update", params);
     }
 
+    updateSecGrpToCmTypeRel(params) {
+        return this.doPut("securityGroup/cmTypeRel/update", params);
+    }
+
     getApqTypeReportTypeRelList(params) {
         return this.doPut('apq/getApqTypeReportTypeRelList', params);
     }
@@ -10277,13 +10317,26 @@ class DataService {
     getSecGrpToRskTypeRelList(params) {
         return this.doPut("securityGroup/rskTypeRel/list", params);
     }
+
+    getSecGrpToCmTypeRelList(params) {
+        return this.doPut("securityGroup/cmTypeRel/list", params);
+    }
+
     //Risk Management -> Rsk Type
     getRskTypeCurrentList(params) {
         return this.doPut('rsk/getRskTypeList', params);
     }
 
+    getRskTypeHistList(params) {
+        return this.doPut('rsk/getRskTypeHistList', params);
+    }
+
     saveOrUpdateRskType(params) {
         return this.doPut('rsk/saveOrUpdateRskType', params);
+    }
+
+    deleteRskType(params) {
+        return this.doPut('rsk/deleteRskType', params);
     }
 
     getRskAuxiliaryData(params) {
@@ -10648,6 +10701,10 @@ class DataService {
         return this.doPut("cm/delete", params);
     }
 
+    processToNextCMStatus(params) {
+        return this.doPut("cm/processToNextStatus", params);
+    }
+
     getExportImportLogs(params) {
         return this.doPut('importexportbuSettings/getExportImportLogs', params);
     }
@@ -10702,6 +10759,14 @@ class DataService {
 
     deleteCmTypeToCaType(params) {
         return this.doPut('cm/deleteCmTypeToCaType', params);
+    }
+
+    getCmTaskPlanList(params) {
+        return this.doPut('cm/getCmTaskPlanList', params);
+    }
+
+    saveCmTaskPlans(params) {
+        return this.doPut('cm/saveCmTaskPlans', params);
     }
 
     static factory($q, $http, restService) {
