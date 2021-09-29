@@ -1,4 +1,4 @@
-// LINT_TAG EA1681FE61866C8E62BDB12A0D61909B85F68AB5D3616F3C0D35DA12D2B38AC6
+// LINT_TAG 842D898B458383C2C2823F8058BF45784A0FDCBCAE9DE67291908494A20D0E28
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -67,6 +67,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         });
         $scope.$on('CANCEL_RI_MAINTENANCE_CHANGES', (event, arg) => {
             this.initializeUILayout();
+            this.loadRiComment();
         });
         $scope.$on('RI_SETUP_LOADED', () => {
             this.initializeUILayout();

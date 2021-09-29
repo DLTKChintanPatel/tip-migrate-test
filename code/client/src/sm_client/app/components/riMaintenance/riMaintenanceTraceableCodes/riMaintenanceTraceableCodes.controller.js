@@ -1,4 +1,4 @@
-// LINT_TAG 85FCE8E430244872E50327C6E827F58B144E39A4134E11C87EB3BB014BE458C
+// LINT_TAG 410C7BF6E772F4C924395A447DA9BD87B363DE4A5B09D5D5A8FACE8873B65A9F
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -32,6 +32,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         this.currentTraceableCodesIndex = 0;
         this.editedTraceableCode = null;
         this.domain.subrecordIsEdited = false;
+        this.commentsSaved = false;
         this.origTraceableCode = null;
         this.riMaintenanceTraceableCodesListData = [];
         this.riMaintenanceTraceableCodesListGridConfig = {};
@@ -48,6 +49,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         });
         $scope.$on('CANCEL_RI_MAINTENANCE_CHANGES', (event, arg) => {
             this.initializeUILayout();
+            this.loadRiComment();
         });
         $scope.$on('RI_SETUP_LOADED', () => {
             this.initializeUILayout();
@@ -419,6 +421,10 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
 
     deleteTraceableCode() {
         if (this.canDeleteTraceableCode()) {
+            if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!this.commentsSaved || !this.domain.modifiedRiIdentRec.riRecord.riComment)) {
+                angular.element('#deleteCommentsModel').modal('show');
+                return;
+            }
             this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
@@ -441,6 +447,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                                 if (this.currentTraceableCodesIndex > 0) {
                                     this.currentTraceableCodesIndex--;
                                 }
+                                this.commentsSaved = false;
                                 this.createMapSource();
                                 if (this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]) {
                                     this.setTraceableCode(this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]);
@@ -472,6 +479,10 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
 
     saveTraceableCodeChanges() {
         if (this.canSaveTraceableCode()) {
+            if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!this.commentsSaved || !this.domain.modifiedRiIdentRec.riRecord.riComment )) {
+                angular.element( '#saveCommentsModel' ).modal( 'show' );
+                return;
+            }
             let params = {
                 "riTransactRecord": this.convertDatesForServer(this.editedTraceableCode),
                 "isNew":            false,
@@ -492,8 +503,37 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                         this.setTraceableCode(this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]);
                         this.editedTraceableCode = null;
                         this.domain.subrecordIsEdited = false;
+                        this.commentsSaved = false;
                         this.origTraceableCode = null;
                     }, 0);
+                }
+            });
+        }
+    }
+
+    saveComments(eventName) {
+        if (this.domain.modifiedRiIdentRec != null && this.domain.modifiedRiIdentRec.riRecord != null) {
+            let params = {
+                "risn":              this.domain.modifiedRiIdentRec.riRecord.risn,
+                "auditCommentsText": this.domain.modifiedRiIdentRec.riRecord.riComment,
+                "auditCommentsMtsn": this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
+                "businessUnit":      this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            };
+            this.riMaintenanceTraceableCodesService.saveRiComment(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.riCommentOld = this.domain.modifiedRiIdentRec.riRecord.riComment;
+                    this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn = data.auditCommentsMtsn;
+                    this.domain.riIdentRec.riRecord.auditCommentsMtsn =  data.auditCommentsMtsn;
+                    this.commentsSaved = true;
+                    if (eventName == 'save') {
+                        angular.element('#saveCommentsModel').modal('hide');
+                        this.saveTraceableCodeChanges();
+                    } else if (eventName == 'delete') {
+                        angular.element('#deleteCommentsModel').modal('hide');
+                        this.deleteTraceableCode();
+                    }
                 }
             });
         }
