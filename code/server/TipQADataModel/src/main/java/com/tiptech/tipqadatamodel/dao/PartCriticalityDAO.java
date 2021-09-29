@@ -1,4 +1,4 @@
-// LINT_TAG 5FC48FE079034945712A4CE53FEA04CCDCA41FDECBE46B605B55EB89ECEE1D58
+// LINT_TAG 9B39163E8F5DC4BF3CDD94FF2BD67B48B1AC606431D64612D59B08BFAA987B62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,9 @@ public class PartCriticalityDAO extends BaseDAO {
                 }
 
             }
+            if(req.getrStatus() != null) {
+                sql.append("AND PART_CRITICALITY.R_STATUS = :rStatus ");
+            }
                 
             sql.append("ORDER BY PART_CRITICALITY.PART_CRITICALITY_CODE \n");
 
@@ -96,6 +99,9 @@ public class PartCriticalityDAO extends BaseDAO {
             }
             if(req.getDescription() != null) {
                 query.setParameter("description", req.getDescription());
+            }
+            if(req.getrStatus() != null) {
+                query.setParameter("rStatus", req.getrStatus());
             }
             
             List<Object[]> queryResponse = query.list();

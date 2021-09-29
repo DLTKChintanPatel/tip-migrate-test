@@ -1,4 +1,4 @@
-// LINT_TAG FA0089E735C944E91532AFC753BA58F4D7563735B475E6C54A273A46F34794E
+// LINT_TAG 7B95EB96B70D39B23E92A775EED328BF0A133E38C6D61D0A2449AD8F8EC57036
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -213,7 +213,7 @@ public class ProductGroupDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<ChProductSubgroup> getProductSubGroupList(String productGroup, String description, List<String> businessUnits){
+    public List<ChProductSubgroup> getProductSubGroupList(String productGroup, String description, List<String> businessUnits, String rStatus){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChProductSubgroup.class);
         if(!StringHelper.isNullorEmpty(productGroup)){
@@ -229,6 +229,9 @@ public class ProductGroupDAO extends BaseDAO{
             }else{
                 cr.add(Restrictions.eq("productSubgroupDesc", description));
             }
+        }
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            cr.add(Restrictions.eq("RStatus", rStatus));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.addOrder(Order.asc("productSubgroup"));

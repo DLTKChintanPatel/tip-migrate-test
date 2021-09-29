@@ -1,4 +1,4 @@
-// LINT_TAG 63B64522483A0013E8564A12BC22CCF4737ED52DD140AC7FB5C7228DEED99FEA
+// LINT_TAG 1F1B0B7C8DB93A8FF8822F1789AA4CFDC38CDA439B2239FBFBA03C07F0B43DC3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
-import java.util.TimeZone;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -399,9 +398,8 @@ public class UtilService {
         TimeZoneListDTO timeZoneListDTO = new TimeZoneListDTO();
         List<TimeZoneInfo> timeZoneInfos = dateUtils.getAllTimeZoneList();
         timeZoneInfos.sort(TimeZoneInfo.timeZoneInfoComparator);
-
         timeZoneListDTO.setTimeZoneList(timeZoneInfos);
-        timeZoneListDTO.setCurrentServerTimeZone(TimeZone.getDefault().getID());
+        timeZoneListDTO.setCurrentServerTimeZone(dateUtils.getDatabaseServerTimeZoneId());
         return timeZoneListDTO;
     }
 }

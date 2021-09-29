@@ -1,4 +1,4 @@
-// LINT_TAG 50AFEB48DA5530F276BA72B41920A588A763F9F0911999DD4C2309CBD9D41A13
+// LINT_TAG 4D9FAF85068BBBD17CF6FFC6A77CE9F131B80670102E05746684273D9C3C3FF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1301,16 +1301,17 @@ public class AdvProductQualityService extends BaseDAO {
         Date currentDate = dateUtils.getCurrentUTCDate();
         boolean childTaskPlanDateNotCompleted = false;
         int numberOfChildTaskPlans = 0;
+        String previousHeaderTaskPlanStatus = null;
 
         for (ApqTaskPlanDTO taskPlanFromReq : apqTaskPlans) {
             boolean isNew = !"T".equals(taskPlanFromReq.getExistInDb());
             boolean canSave = false;
             boolean taskComplete = false;
             ApqTaskPlan taskPlanToSave = new ApqTaskPlan();
+            previousHeaderTaskPlanStatus = headerTaskPlanStatus.toString();
 
             if (isNew) {
                 canSave = true;
-
                 updateTaskPlan(taskPlanFromReq, taskPlanToSave, apqType, req.getLoginId(), priorTaskPlan, headerTaskPlanStatus);
                 updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
@@ -1330,6 +1331,12 @@ public class AdvProductQualityService extends BaseDAO {
                 canSave = recordModified || ("T".equalsIgnoreCase(taskPlanFromReq.getIsResultTextRevised())) || ("T".equalsIgnoreCase(taskPlanFromReq.getIsTaskPlanTextRevised()));
 
             }
+            // For a Header Task (e.g. H1), headerTaskPlanStatus is populating based on all the H1's child task and the next Header task (e.g. H2).
+            // But H1's schedule status shouldn't be populated based on Header task H2. So, here exculding the H2's schedule status from headerTaskPlanStatus.
+            if ("T".equals(taskPlanFromReq.getIsHeader())) {
+                headerTaskPlanStatus.setLength(0);
+                headerTaskPlanStatus.append(previousHeaderTaskPlanStatus);
+            }
 
             taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
 
@@ -1348,7 +1355,9 @@ public class AdvProductQualityService extends BaseDAO {
                     headerSave |= modifyHeaderTaskPlan(headerTaskPlan, headerTaskPlanDTO, currentDate, childTaskPlanDateNotCompleted);
                 }
                 if(!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
-                    headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
+                    if (numberOfChildTaskPlans > 0) {
+                        headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
+                    }
                     planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
                             apqRecord, apqType));
                 }
@@ -1380,7 +1389,9 @@ public class AdvProductQualityService extends BaseDAO {
             headerSave |= modifyHeaderTaskPlan(headerTaskPlan, headerTaskPlanDTO, currentDate, childTaskPlanDateNotCompleted);
         }
         if(!isNull(headerTaskPlan) && (headerSave || !headerTaskPlanStatus.toString().equals(headerTaskPlan.getScheduleStatus()))) {
-            headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
+            if (numberOfChildTaskPlans > 0) {
+                headerTaskPlan.setScheduleStatus(headerTaskPlanStatus.toString());
+            }
             planListToSave.add(prepareTaskPlanBeforeSaving(headerTaskPlan, req.getLoginId(), currentDate,
                     apqRecord, apqType));
         }
@@ -1470,7 +1481,8 @@ public class AdvProductQualityService extends BaseDAO {
             }
             taskPlanFromReq.setScheduledStartDate(dateToday);
         }
-        evaluateScheduleStatus(taskPlanFromReq, headerTaskPlanStatus, !StringHelper.areEqual(taskPlanFromReq.getScheduleStatus(), taskPlanOrig.getScheduleStatus()));
+        evaluateScheduleStatus(taskPlanFromReq, headerTaskPlanStatus,
+                !StringHelper.areEqual(taskPlanFromReq.getScheduleStatus(), taskPlanOrig.getScheduleStatus()), true);
     }
 
     private void updateTaskPlanMemoText(ApqTaskPlanDTO taskPlan, boolean isNew) {
@@ -1511,11 +1523,14 @@ public class AdvProductQualityService extends BaseDAO {
         return response;
     }
 
-    public void evaluateScheduleStatus(ApqTaskPlanDTO taskPlanFromReq, StringBuilder headerTaskPlanStatus, boolean updateHeaderOnly) {
+    public void evaluateScheduleStatus(ApqTaskPlanDTO taskPlanFromReq, StringBuilder headerTaskPlanStatus, boolean updateHeaderOnly, boolean evaluateAllTaskToPopulateHeaderTaskStatus) {
         if (!updateHeaderOnly) {
             Date endDate = isNull(taskPlanFromReq.getDateExtended()) ? taskPlanFromReq.getDateActionDue() : taskPlanFromReq.getDateExtended();
             Date currentDate = dateUtils.getCurrentUTCDate();
             if (isNull(endDate)) {
+                if (evaluateAllTaskToPopulateHeaderTaskStatus) {
+                    populateStatusForHeaderTaskPlan(taskPlanFromReq, headerTaskPlanStatus);
+                }
                 return;
             } else if (!isNull(taskPlanFromReq.getDateCompleted())) {
                 taskPlanFromReq.setScheduleStatus(endDate.before(taskPlanFromReq.getDateCompleted()) ? "Late" : "");
@@ -1533,14 +1548,7 @@ public class AdvProductQualityService extends BaseDAO {
                 taskPlanFromReq.setScheduleStatus(endDate.before(currentDate) ? "Late" : "");
             }
         }
-
-        if ("Late".equals(taskPlanFromReq.getScheduleStatus()) && !"Late".equals(headerTaskPlanStatus.toString())) {
-            headerTaskPlanStatus.setLength(0);
-            headerTaskPlanStatus.append("Late");
-        } else if ("Pending".equals(taskPlanFromReq.getScheduleStatus()) && isNullorEmpty(headerTaskPlanStatus.toString())) {
-            headerTaskPlanStatus.setLength(0);
-            headerTaskPlanStatus.append("Pending");
-        }
+        populateStatusForHeaderTaskPlan(taskPlanFromReq, headerTaskPlanStatus);
     }
 
     public String getApqProcessingScheduleStatusFromTaskPlans(List<ApqTaskPlanDTO> taskPlanList) {
@@ -1588,5 +1596,15 @@ public class AdvProductQualityService extends BaseDAO {
         apqRecord.setDateModified(currentDate);
         apqRecord.setRevision(apqRecord.getRevision() + 1);
         return apqRecord;
+    }
+
+    private void populateStatusForHeaderTaskPlan(ApqTaskPlanDTO taskPlanFromReq, StringBuilder headerTaskPlanStatus) {
+        if ("Late".equals(taskPlanFromReq.getScheduleStatus()) && !"Late".equals(headerTaskPlanStatus.toString())) {
+            headerTaskPlanStatus.setLength(0);
+            headerTaskPlanStatus.append("Late");
+        } else if ("Pending".equals(taskPlanFromReq.getScheduleStatus()) && isNullorEmpty(headerTaskPlanStatus.toString())) {
+            headerTaskPlanStatus.setLength(0);
+            headerTaskPlanStatus.append("Pending");
+        }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D5CD90D52FDAC44BC4CFBEBB3FBDDF387C6FCD75E6EB153AA28F8840CE1F4EFE
+// LINT_TAG 6705FC950B9E5A3BB322990ABE8550FCAD0FBE87A0E01DBB34797A36301B1B2D
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.TimeZone;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -712,5 +713,13 @@ public class DateUtils {
 
     public Date getCurrentUTCDate() {
         return convertToUTCTimezone(Date.from(Instant.now()), TimeZone.getDefault().getID());
+    }
+
+    public String getDatabaseServerTimeZoneId() {
+        String offset = utilDAO.getDatabaseTimeZoneOffset();
+        List<TimeZoneInfo> allTimeZoneList = getAllTimeZoneList();
+        List<TimeZoneInfo> timeZoneInfoListOfCurrentOffset = allTimeZoneList.stream().filter(timeZoneInfo -> timeZoneInfo.getOffset().equals(offset))
+                .collect(Collectors.toList());
+        return timeZoneInfoListOfCurrentOffset.get(0).getZoneId();
     }
 }

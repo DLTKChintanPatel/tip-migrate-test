@@ -1,4 +1,4 @@
-// LINT_TAG 930839DBF50B5FEB24F773971BCE616D78FE072E2AF6DA625E996C066EDBD5DE
+// LINT_TAG 24BE2726CE29E2815243A4AB7DF2417DD1C673A5B979D7AB0321B725F743D279
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -837,10 +837,17 @@ public class InterfaceDAO {
         }
         return response;
     }
+
+    public void setAgentHostTableDate(GHostTableDates hostDateObj, Date currentDate, Date lastRan) throws SQLException{
+        setAgentHostTableDate(hostDateObj, currentDate, lastRan, null);
+    }
     
-    public void setAgentHostTableDate(GHostTableDates hostDateObj, Date currentDate, Date lastRan) throws SQLException {
+    public void setAgentHostTableDate(GHostTableDates hostDateObj, Date currentDate, Date lastRan, String interfaceTimeZoneId) throws SQLException {
         
         if (!Objects.isNull(currentDate) && !currentDate.before(lastRan)) {
+            if(interfaceTimeZoneId != null) {
+                currentDate = dateUtils.convertToUTCTimezone(currentDate, interfaceTimeZoneId);
+            }
             hostDateObj.setDateModified(currentDate);
             Transaction tx = null;
             Session session = sessionFactory.openSession();

@@ -1,4 +1,4 @@
-// LINT_TAG FD0EE99E935B4B2F86AB9A42310002571F8A7AF4354E1C42087F194887EF6E38
+// LINT_TAG 97CE0CFEC88B11FEC571EF9DEC781E2D0F129BE1EDDC41F8FECCAA828AC6D071
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -241,7 +241,7 @@ public class StgBomDAO {
         return stgBomUpper;
     }
     
-    public StgBomLower getStgWoBomLower(Object[] queryResult, AgentInfoDTO agentInfo, String interfaceTimeZoneId) {
+    public StgBomLower getStgWoBomLower(Object[] queryResult, AgentInfoDTO agentInfo) {
         StgBomLower stgBomLower = new StgBomLower();
         BigDecimal componentConfigId = (BigDecimal) queryResult[15];
         BigDecimal llOrder = BigDecimal.ZERO;
@@ -265,8 +265,8 @@ public class StgBomDAO {
         stgBomLower.setLlQuantity(queryResult[13] == null ? BigDecimal.ZERO: (BigDecimal) queryResult[13]);
         String llComments = (String) queryResult[19];
         stgBomLower.setLlComponentReleaseDate((Date) queryResult[17]);
-        stgBomLower.setLlEffectStartDate(dateUtils.convertTimeZone((Date) queryResult[16], interfaceTimeZoneId, EnumTypes.TIMEZONE_ID.UTC.getValue()));
-        stgBomLower.setLlEffectEndDate(dateUtils.convertTimeZone((Date) queryResult[18], interfaceTimeZoneId, EnumTypes.TIMEZONE_ID.UTC.getValue()));
+        stgBomLower.setLlEffectStartDate((Date) queryResult[16]);
+        stgBomLower.setLlEffectEndDate((Date) queryResult[18]);
         stgBomLower.setLlRefDesignator((String) queryResult[20]);
         stgBomLower.setLlQtyType(queryResult[21] == null ? null: queryResult[21].toString());
         stgBomLower.setLlSupplyType(queryResult[22] == null ? null : queryResult[22].toString());
@@ -303,7 +303,7 @@ public class StgBomDAO {
         return stgBomLower;
     }
     
-    public StgBomLower getStgBomLower(Object[] queryResult, AgentInfoDTO agentInfo, String interfaceTimeZoneId) {
+    public StgBomLower getStgBomLower(Object[] queryResult, AgentInfoDTO agentInfo) {
         StgBomLower stgBomLower = new StgBomLower();
         BigDecimal componentConfigId = (BigDecimal) queryResult[11];
         BigDecimal llOrder = BigDecimal.ZERO;
@@ -327,8 +327,8 @@ public class StgBomDAO {
         stgBomLower.setLlQuantity(queryResult[18] == null ? BigDecimal.ZERO: (BigDecimal) queryResult[18]);
         String llComments = (String) queryResult[19];
         stgBomLower.setLlComponentReleaseDate((Date) queryResult[20]);
-        stgBomLower.setLlEffectStartDate(dateUtils.convertTimeZone((Date) queryResult[21], interfaceTimeZoneId, EnumTypes.TIMEZONE_ID.UTC.getValue()));
-        stgBomLower.setLlEffectEndDate(dateUtils.convertTimeZone((Date) queryResult[22], interfaceTimeZoneId, EnumTypes.TIMEZONE_ID.UTC.getValue()));
+        stgBomLower.setLlEffectStartDate((Date) queryResult[21]);
+        stgBomLower.setLlEffectEndDate((Date) queryResult[22]);
         stgBomLower.setLlRefDesignator((String) queryResult[23]);
         stgBomLower.setLlQtyType(queryResult[24] == null ? null: queryResult[24].toString());
         stgBomLower.setLlSupplyType(queryResult[25] == null ? null : queryResult[25].toString());

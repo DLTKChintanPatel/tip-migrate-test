@@ -1,4 +1,4 @@
-// LINT_TAG 442580B782E43D15A2845945B3B3CC1A7AB97993DFE133807A3B02A8E9DC8DD4
+// LINT_TAG 47A3DA212C09258D8EE244018EC01CF9F38C62374450C74EEF316E88B01FA14C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -150,10 +150,10 @@ public class CpwwsgenericmoduleServiceClient extends BaseSOAPClient {
 
     private String formatTipAslTransTypeForDeltek(String transType) {
         if("A".equals(transType)) {
-            transType = "UPDATE"; // always send UPDATE as per TWJ-3377
+            transType = "INSERT";
         } else if("D".equals(transType)) {
             transType = "DELETE";
-        }else {
+        } else {
             transType = "UPDATE";
         }
 

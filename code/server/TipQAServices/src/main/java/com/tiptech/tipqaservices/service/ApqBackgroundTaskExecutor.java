@@ -1,4 +1,4 @@
-// LINT_TAG 5CAF50170ABCBA6E52D56C679CB3549CB766CA0117F68C0AA3230BADA0E3BE36
+// LINT_TAG A294B2B64F49D64BD180EB39DA2AF175BA830C9D18CC41A106B11AE4AB18A3C6
 package com.tiptech.tipqaservices.service;
 
 import java.util.HashMap;
@@ -104,7 +104,9 @@ public class ApqBackgroundTaskExecutor implements Runnable {
             for (ApqTaskPlan apqTaskPlan : apqTaskPlanList) {
                 ApqTaskPlanDTO apqTaskPlanDTO = new ApqTaskPlanDTO();
                 BeanUtils.copyProperties(apqTaskPlan, apqTaskPlanDTO);
-                advProductQualityService.evaluateScheduleStatus(apqTaskPlanDTO, headerPlanStatus, false);
+                // Created a new ticket TWJ-6097 for fixing Header task's schedule status for background executor. evaluateAllTaskToPopulateHeaderTaskStatus might need to send true under that issue.
+                // sending evaluateAllTaskToPopulateHeaderTaskStatus false under this issue so that current behavior remain same for apq background executor.
+                advProductQualityService.evaluateScheduleStatus(apqTaskPlanDTO, headerPlanStatus, false, false);
                 listToGetProcessingStatus.add(apqTaskPlanDTO);
 
                 if ("T".equals(apqTaskPlan.getIsHeader())) {
