@@ -1,4 +1,4 @@
-// LINT_TAG FBF14AAC892B9018D2C88316817A3B3FEBB8DF36D09F28EF087C061D98C9EF9
+// LINT_TAG 62C7E4137BEA13DF41EB567401BCB1A631164598BE6C51C4D9661EBD82FC6E86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,7 +44,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GTaskPlanTemplateUpper> getTaskPlanTemplate(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ,
+    public List<GTaskPlanTemplateUpper> getTaskPlanTemplate(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String appliesToCM,
                                                             String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         //Used depricated createCriteria because this table hbm has composit key with Business Unit
@@ -64,6 +64,10 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
 
         if(!StringHelper.isNullorEmpty(appliesToAPQ)) {
             cr.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
+        }
+
+        if (!StringHelper.isNullorEmpty(appliesToCM)) {
+            cr.add(Restrictions.eq("appliesToCM", appliesToCM));
         }
 
         if(!StringHelper.isNullorEmpty(RStatus)) {
@@ -196,7 +200,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         return dmTaskCodeRecord;
     }
      
-    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String rStatus, List<String> businessUnitList, String appliesToCm) {
+    public List<GTaskPlanTemplateUpper> getGTaskPlanTemplateUpperList(String templateName, String templateDesc, String appliesToDM, String appliesToAPQ, String rStatus, List<String> businessUnitList, String appliesToCM) {
         
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GTaskPlanTemplateUpper.class);
@@ -223,8 +227,8 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(appliesToAPQ)) {
             ca.add(Restrictions.eq("appliesToAPQ", appliesToAPQ));
         }
-        if (!StringHelper.isNullorEmpty(appliesToCm)) {
-            ca.add(Restrictions.eq("appliesToCm", appliesToCm));
+        if (!StringHelper.isNullorEmpty(appliesToCM)) {
+            ca.add(Restrictions.eq("appliesToCM", appliesToCM));
         }
         List<GTaskPlanTemplateUpper> dmTaskPlanList = ca.list();
         return dmTaskPlanList;
@@ -242,7 +246,7 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
             ca.add(Restrictions.eq("appliesToAPQ", "T"));
         }
         if (!StringHelper.isNullorEmpty(appliesTo) && "CM".equals(appliesTo)) {
-            ca.add(Restrictions.eq("appliesToCm", "T"));
+            ca.add(Restrictions.eq("appliesToCM", "T"));
         }
         ca.add(Restrictions.eq("taskCode", taskCode));
 
@@ -287,6 +291,8 @@ public class GTaskPlanTemplateDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(taskCode)) {
             sql.append("AND ( G_TASK_PLAN_TEMPLATE_LOWER.TASK_CODE = :taskCode)");
         }
+
+        sql.append(" ORDER BY G_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

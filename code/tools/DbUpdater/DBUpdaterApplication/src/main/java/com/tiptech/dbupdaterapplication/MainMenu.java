@@ -1,4 +1,4 @@
-// LINT_TAG B99AF7FB6050ABB69ACF76B56449FAB39190534CF3D9F0262138F127174D612C
+// LINT_TAG 8ECB02FA8F6B3286F342B94D3B717CC93AC168A390D4C1CFC7F8C75774F31540
 package com.tiptech.dbupdaterapplication;
 
 import javax.swing.AbstractButton;
@@ -52,6 +52,11 @@ public class MainMenu extends JFrame {
         boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", true);
         if(checkConnection() && hasTipQADirectory) {
             checkVersion(true, false);
+            try {
+                (new TriggerService()).enableTriggers();
+            } catch (Exception ex) {
+                Log.appendLog("Error occurred while enabling trigger : " + ex.getMessage(), ex);
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 75E86EC2E2A3A227895E1213CDA8F9CEF05DC4161A36ACC5B3FD3DAB7628C02D
+// LINT_TAG F4A91184FBE906D265D85087D48BC5DDEBBE2A84C0BB66039AAE2E1A612575AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2624,7 +2624,7 @@ public class AuditService {
         
         Session session = sessionFactory.getCurrentSession();
         
-        List<String> buList = businessUnitService.getRelatedBusinessUnits(session, req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         
         AmObjComments rec = null;
         boolean isNew = false;

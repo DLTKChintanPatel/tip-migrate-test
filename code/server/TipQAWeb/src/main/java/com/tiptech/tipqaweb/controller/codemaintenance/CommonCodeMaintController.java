@@ -1,4 +1,4 @@
-// LINT_TAG B3A89A466B0F8437990D5208B1B425888C7E6A9F545C82B61F58EB84CC77E7F0
+// LINT_TAG 21A52174C4DBC4E975952C4FFD90B125836F874F706FFE171F8BB618488CA108
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -303,6 +303,8 @@ import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventRequestDTO;
+import com.tiptech.tipqaservices.dto.EventResponseDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
@@ -897,6 +899,22 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @RequestMapping(value = "/cm/getEvent", method = RequestMethod.PUT)
+    public EventResponseDTO getEvent(@RequestBody EventRequestDTO request) {
+        EventResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEvent(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EventResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/cm/getEventAudit", method = RequestMethod.PUT)
     public EventAuditListResponseDTO getEventAudit(@RequestBody EventListRequestDTO request) {
         EventAuditListResponseDTO response = null;
@@ -977,9 +995,9 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @RequestMapping(value = "cm/getEventSegmentRelPartsList", method = RequestMethod.PUT)
+    @RequestMapping(value = "cm/getEventSegmentRelParts", method = RequestMethod.PUT)
     public @ResponseBody
-    GetEventSegmentRelPartsResponseDTO getEventSegmentRelPartsList(@RequestBody GetEventSegmentRelPartsRequestDTO req) {
+    GetEventSegmentRelPartsResponseDTO getEventSegmentRelParts(@RequestBody GetEventSegmentRelPartsRequestDTO req) {
         GetEventSegmentRelPartsResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
