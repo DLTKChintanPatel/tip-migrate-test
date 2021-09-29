@@ -1,4 +1,4 @@
-// LINT_TAG 76D539E1A313DA68CD0DECAC6A2D29F1F717A84441855F8F60A61FBDB3CE1688
+// LINT_TAG 6DF77DBAB2789719995BA16D230C4400A5D94145E38C60864D9CE7F7C68DF781
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1581,9 +1581,9 @@ public class AccessControlDAO extends BaseDAO {
         return acPersonnelTitle;
     }
 
-    public AcPersonnelTitle getPersonnelTitleRecord(String businessUnit, String personnelTitle) {
+    public AcPersonnelTitle getPersonnelTitleRecord(List<String> businessUnits, String personnelTitle) {
         Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcPersonnelTitle.class);
-        criteria.add(Restrictions.eq("businessUnit", businessUnit));
+        criteria.add(Restrictions.in("businessUnit", businessUnits));
         criteria.add(Restrictions.eq("personnelTitle", personnelTitle));
         AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) criteria.uniqueResult();
         return acPersonnelTitle;

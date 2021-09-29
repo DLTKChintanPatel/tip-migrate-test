@@ -1,4 +1,4 @@
-// LINT_TAG 9C0FA562072CAF83F6FD448E7FBD85900C8CEB8393E7311D2B8CE537027EDE61
+// LINT_TAG CC8B452F5CC44BF69C4F827FF2D9BC08E24832745DE68856B19DF0AF4E899C71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -444,8 +444,7 @@ public class RskTypeService {
             return response;
         }
         rskTypeDAO.saveOrUpdate(newRecord);
-        //RskTypePotAreaOfImpactResponseDTO dto = rskTypeDAO.getRskTypePotAreaOfImpactRelList(request.getRskTypePotAreaOfImpactRelRecord().getRskType(),businessUnitList);
-        //response.setRskTypePotAreaOfImpactRelRecord(dto);
+        response.setRskTypePotAreaOfImpactRelRecord(newRecord);
         return response;
     }
 
