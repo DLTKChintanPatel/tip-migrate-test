@@ -1,4 +1,4 @@
-// LINT_TAG AB31C99B0C1D64DA09DE65B637956EFF3191D9166791CCAD1E787A547329D668
+// LINT_TAG 2D0833B318D06DD5274C28DB88F560094BE78304EE8FAAF29C78D59F62EE9700
 'use strict';
 import $log from 'hlog';
 import MaintenanceController from '../codeMaintenance.controller';
@@ -34,14 +34,13 @@ class EventsController extends MaintenanceController {
 
         super.activate();
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
+        $scope.$on('UPDATE_LANG', (event, arg) => {
+            this.vari = this.dataService.returnLanguage();
         });
         $scope.$on('tip:logout', (event) => {
             $log.info("OperationController tip:logout");
             this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
+            let doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
@@ -50,6 +49,9 @@ class EventsController extends MaintenanceController {
             } else {
                 this.springlogout();
             }
+        });
+        $scope.$on('UI_CONFIG_EDITED', (event, arg) => {
+            this.domain.recordIsEdited();
         });
     }
 
@@ -62,7 +64,15 @@ class EventsController extends MaintenanceController {
     }
 
     triggerSave() {
-        this.segmentScope.$broadcast('SAVE_DATA');
+        if (!this.$state.current.name.includes('uiconfig')) {
+            this.segmentScope.$broadcast('SAVE_DATA');
+        } else {
+            this.saveData(this.domain.currentSelectedRecord).then(success => {
+                if (success) {
+                    this.segmentScope.$broadcast('SAVE_CONFIGURATION');
+                }
+            });
+        }
     }
 
     saveData(record) {
@@ -71,8 +81,7 @@ class EventsController extends MaintenanceController {
             "event":        record,
             "businessUnit": this.userData.businessUnit
         };
-
-        this.dataService.saveUpdateEvent( params )
+        return this.dataService.saveUpdateEvent( params )
             .then( data => {
                 $log.info( 'events: ', data );
                 if ( data.data.message ) {
@@ -85,6 +94,7 @@ class EventsController extends MaintenanceController {
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
+                    return false;
                 } else {
                     if (this.domain.newRecord) {
                         this.domain.originalGridData.push(data.data.event);
@@ -102,6 +112,7 @@ class EventsController extends MaintenanceController {
                     this.domain.currentSelectedRecord = data.data.event;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
+                    return true;
                 }
             } );
     }

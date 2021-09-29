@@ -1,4 +1,4 @@
-// LINT_TAG 35CAC7CB81D7C99C6649458A1E7B0E6FC24592B1609770C3F32ECCD05DE541C
+// LINT_TAG DB05753DC4A2BC919ADF2A120CEB423DBB2153EFEEF757CE2554CCB011450A71
 'use strict';
 import $log from 'hlog';
 
@@ -84,7 +84,7 @@ class ncTaskPlanService {
     }
 
     isTaskCompleteEditable(taskPlanType, request) {
-        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wcl') ) {//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
+        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wca' || request.ncStatus.toLowerCase() == 'wcl') ) {//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
             switch (taskPlanType.toLowerCase()) {
                 case 't':
                     return true;
@@ -101,7 +101,7 @@ class ncTaskPlanService {
         }
     }
     isInspectionCompleteEditable(taskPlanType, request) {
-        if ((request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() === 'wcl') ) { //&& request.ncPwadmin.allowMarkInspectionComplete == 'T'){// || request.ncStatus.toLowerCase() === 'wcl') {
+        if ((request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wca' || request.ncStatus.toLowerCase() === 'wcl') ) { //&& request.ncPwadmin.allowMarkInspectionComplete == 'T'){// || request.ncStatus.toLowerCase() === 'wcl') {
             switch (taskPlanType.toLowerCase()) {
                 case 't':
                     return false;
