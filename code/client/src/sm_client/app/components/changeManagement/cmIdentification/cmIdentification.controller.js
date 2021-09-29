@@ -1,4 +1,4 @@
-// LINT_TAG 2E079B0D8BE4F16E4F84C6D141C90961C95794BD94085C3A98C50DB5BBE9E213
+// LINT_TAG BBA10F400F01C0CD65C393D259D8ABEABDE44E7782B8DE568439530B83EA3051
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -154,16 +154,6 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue, forceRequiredValue);
             });
         }
-    }
-
-    isTrueValue(value) {
-        if (value == 'T') {
-            return true;
-        }
-        if (value == 'F') {
-            return false;
-        }
-        return value;
     }
 
     setElementState(element, readOnlyValue, validateValue, isRequired, forceRequired) {
@@ -414,8 +404,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 this.saveCustomElementsData(this.domain.getCmRecord())
                     .then(() => {
                         if (cmRecordParams.isCreating) {
-                            //TODO: Need to uncomment this when processing tab is ready
-                            // this.navigateToProcessing();
+                            this.navigateToProcessing();
                         } else {
                             this.initializeUILayout();
                         }

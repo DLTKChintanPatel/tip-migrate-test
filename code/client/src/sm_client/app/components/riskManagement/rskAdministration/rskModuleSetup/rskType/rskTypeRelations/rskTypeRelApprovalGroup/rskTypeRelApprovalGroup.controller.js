@@ -1,4 +1,4 @@
-// LINT_TAG A6226E04CFF96B63609884F3DD2EE9BBF9DD94B00FB310FE13A4CADE657320A2
+// LINT_TAG ED9B5B70EEEA59CBD60472670984476800CC4BA54A2539D5CB0D8DF9CDA1AB0D
 'use strict';
 
 import $log from 'hlog';
@@ -179,6 +179,15 @@ class RskTypeRelApprovalGroupController extends RskTypeController {
             let index = self.gridData.indexOf(e.data);
             if (self.domain.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
+            }
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            if (e.parentType == 'dataRow' && e.dataField == "asmntOrder") {
+                e.editorOptions.onValueChanged = (args) => {
+                    e.row.data[e.dataField] = args.value;
+                    this.domain.relationDataEdited = true;
+                };
             }
         };
 

@@ -1,4 +1,4 @@
-// LINT_TAG 731B31E1D6EB05219DD82FC71908B44478F853C72153E8C47F46A9308322D185
+// LINT_TAG 6EA57FEE83D717F8B4CB5EF357F497FE7C5CD5ADE552B3B674AC4E7D87AF65AD
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1773,10 +1773,10 @@ class IpInspectInspectController extends IpInspectController {
         $log.info( "Insert row.  Previous row is:", insertCopyRow );
         let rowIndex = this.ipInspectInspectionGridData.indexOf( insertCopyRow );
         var newRow = angular.merge( {}, this.ipInspectInspectionGridData[rowIndex] ); //SHALLOW COPY the row.
-        this.appendMeasurement( newRow, rowIndex );
+        this.appendMeasurement( newRow, rowIndex, false );
         newRow.isNewMeasurement = true;
         this.calculatePassFailQty(newRow);
-        this.saveRow( newRow ).then( ()=> {
+        this.saveRow( newRow, true ).then( ()=> {
             this.recalculateRowOrder();
         } );
     }
@@ -1800,7 +1800,7 @@ class IpInspectInspectController extends IpInspectController {
         var remainingRows = this.inspectionData.ipRec.lotQty - critList.length;
         for ( var i = 0; i < remainingRows; i++ ) {
             newRow = lodash.merge( {}, this.ipInspectInspectionGridData[rowIndex] );
-            this.appendMeasurement( newRow, rowIndex );
+            this.appendMeasurement( newRow, rowIndex, true );
             newRow.isNewMeasurement = true;
             rowList.push( newRow );
         }
@@ -1812,7 +1812,7 @@ class IpInspectInspectController extends IpInspectController {
         }
     }
 
-    appendMeasurement ( newRow, rowIndex ) {
+    appendMeasurement ( newRow, rowIndex, addToGrid ) {
         newRow.numResultSn = 0; // this will be added at the server
         newRow.attribute = "";
         newRow.measure = null;
@@ -1827,8 +1827,10 @@ class IpInspectInspectController extends IpInspectController {
                 newRow.serialNumber = this.serialList[0].serialNum;
             }
         }
-        this.ipInspectInspectionGridData.splice( rowIndex + 1, 0, newRow ); //Insert row into the grid after the selected row.
-        this.recalculateRowOrder();
+        if (addToGrid) {
+            this.ipInspectInspectionGridData.splice( rowIndex + 1, 0, newRow ); //Insert row into the grid after the selected row.
+            this.recalculateRowOrder();
+        }
     }
     deleteMeasurement () {
         //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
@@ -1871,7 +1873,7 @@ class IpInspectInspectController extends IpInspectController {
         }
     }
 
-    saveRow ( rowData ) {
+    saveRow ( rowData, gridAdd ) {
         $log.info( 'saveRow', rowData );
 
         let saveInspectionRowRequestDTO = {
@@ -1932,9 +1934,14 @@ class IpInspectInspectController extends IpInspectController {
                 this.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-                if ( rowData ) {
+                if ( rowData && !gridAdd ) {
                     if ( angular.isArray( result.ipCrit ) ) {
                         this.inspectionData.specificCriteriaDTOList.push(result.ipCrit[0]);
+                        angular.merge( rowData, result.ipCrit[0] );
+                    }
+                } else if (rowData && gridAdd) {
+                    if ( angular.isArray( result.ipCrit ) ) {
+                        this.ipInspectInspectionGridData.push(result.ipCrit[0]);
                         angular.merge( rowData, result.ipCrit[0] );
                     }
                 }

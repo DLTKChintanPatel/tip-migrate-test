@@ -1,4 +1,4 @@
-// LINT_TAG E7B39FD4F8C8C2D9188A5818A4564B6CB1479A7E9FFA115411EF0DE614737F36
+// LINT_TAG 615BD1696FE7AE93A24DA30115B89376239F9B58A9D11DFF5D72C0FEFA915119
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,15 @@ import changeManagementService from './changeManagement.svc';
 import changeManagementIdentification from './cmIdentification/cmIdentification';
 import cmList from './cmList/cmList';
 import cmActionHistory from './cmActionHistory/cmActionHistory';
+import cmProcessing from './cmProcessing/cmProcessing';
+import dmNumberFindForm  from '../common/dmNumberFindForm/dmNumberFindForm';
+import nonconformanceFindFormModule  from '../common/nonconformanceFindForm/nonconformanceFindForm';
+import correctiveActionFindForm from '../common/correctiveActionFindForm/correctiveActionFindForm';
+import complaintFindForm from '../common/complaintFindForm/complaintFindForm';
+import changeManagementFindForm from '../common/changeManagementFindForm/changeManagementFindForm';
+import reassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm';
+import cmNotificationTemplate from './cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate';
+import cmTaskPlan from './cmTaskPlan/cmTaskPlan';
 
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
@@ -21,9 +30,18 @@ let changeManagement = angular.module('app.changemanagement', [
     messageDialogBox.name,
     tipAdminUIDrawer.name,
     tipqaUi.name,
+    dmNumberFindForm.name,
+    nonconformanceFindFormModule.name,
+    correctiveActionFindForm.name,
+    complaintFindForm.name,
+    changeManagementFindForm.name,
+    reassigneeFindForm.name,
     changeManagementIdentification.name,
     cmList.name,
     cmActionHistory.name,
+    cmProcessing.name,
+    cmNotificationTemplate.name,
+    cmTaskPlan.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

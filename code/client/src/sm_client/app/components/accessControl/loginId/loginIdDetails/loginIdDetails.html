@@ -279,6 +279,12 @@
                         ng-focus="vm.helpModalListener('RSK', 'Receive_Document_Assignment_Emails')" ></div>
                         <label ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">RSK</label>
                     </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.loginIdDataChenged()"
+                        ng-model="vm.domain.currentSelectedLoginIdDetail.receiveCmEmailValue"
+                        ng-focus="vm.helpModalListener('CM', 'Receive_Document_Assignment_Emails')" ></div>
+                        <label ng-attr-title="{{vm.vari[0].CHANGE_MANAGEMENT}}">{{vm.vari[0].CM_MODULE}}</label>
+                    </div>
                 </div>
             </div>
         </div>

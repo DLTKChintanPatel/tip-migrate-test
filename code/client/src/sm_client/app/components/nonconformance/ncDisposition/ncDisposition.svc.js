@@ -1,4 +1,4 @@
-// LINT_TAG D0658A8B784F093B54E6A380692DA1AABF8D6BAAD0DC9DF5A6204031C7AF30D8
+// LINT_TAG 7D4F52B07E14ED3D9D5F98D42EA3412EAA84FCC93A8FC002145B03D25C17538A
 'use strict';
 import $log from 'hlog';
 
@@ -732,7 +732,7 @@ class ncDispositionService {
     }
 
     isTaskCompleteEditable(taskPlanType, request) {
-        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wcl') ) {//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
+        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wca' || request.ncStatus.toLowerCase() == 'wcl') ) {//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
             switch (taskPlanType.toLowerCase()) {
                 case 't':
                     return true;
