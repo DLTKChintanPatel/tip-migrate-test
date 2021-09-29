@@ -1,4 +1,4 @@
-// LINT_TAG 5D0F4AF79DDC61AE7F17F8B427E9C936BC4C5187532DC341ECA054826E6936AA
+// LINT_TAG B6858D040AB5EC4356E57DFC93F738EC42D27061183E606EFB9AEB6038FD7A5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -131,26 +131,26 @@ public class StgWorkOrderDAO extends BaseDAO{
         return response;
     }
     
-    public List<IntSnTransTmp> getIntSnTransForWorkOrder(String workOrder, String businessUnit){
+    public List<StgSnTransTmp> getStgSnTransForWorkOrder(String workOrder, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IntSnTransTmp.class);
+        Criteria cr = session.createCriteria(StgSnTransTmp.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("rStatus", "A"));
-        List<IntSnTransTmp> response = (List<IntSnTransTmp>) cr.list();
+        List<StgSnTransTmp> response = (List<StgSnTransTmp>) cr.list();
         return response;
     }
     
-    public List<IntSnTransTmp> getOrderedIntSnTransForWorkOrder(String workOrder, String businessUnit, String rStatus){
+    public List<StgSnTransTmp> getOrderedStgSnTransForWorkOrder(String workOrder, String businessUnit, String rStatus){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IntSnTransTmp.class);
+        Criteria cr = session.createCriteria(StgSnTransTmp.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", rStatus));
         if(workOrder != null) {
             cr.add(Restrictions.eq("workOrder", workOrder));
         }
         cr.addOrder(Order.asc("opdatetime"));
-        List<IntSnTransTmp> response = (List<IntSnTransTmp>) cr.list();
+        List<StgSnTransTmp> response = (List<StgSnTransTmp>) cr.list();
         return response;
     }
     
@@ -326,7 +326,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         return snSetup;
     }
     
-    public Boolean saveIntSnTransTmp(IntSnTransTmp intSnTransTmp, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+    public Boolean saveStgSnTransTmp(StgSnTransTmp stgSnTransTmp, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
         Boolean response = false;
         Transaction tx = null;
         
@@ -336,21 +336,21 @@ public class StgWorkOrderDAO extends BaseDAO{
             tx.setTimeout(1000);
 
             if (isNewRecord) {
-                session.save(intSnTransTmp);
+                session.save(stgSnTransTmp);
             }
             else{
-                session.update(intSnTransTmp);
+                session.update(stgSnTransTmp);
             }
 
             tx.commit();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
-                    "Saved Work Order as LotCode subagent : " + intSnTransTmp.getWorkOrder());
+                    "Saved Work Order as LotCode subagent : " + stgSnTransTmp.getWorkOrder());
             response = true;
         } 
         catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "Saved Work as LotCode subagent: " + intSnTransTmp.getWorkOrder()+ "; Exception: " + e.getMessage(), stackTrace);
+                    "Saved Work as LotCode subagent: " + stgSnTransTmp.getWorkOrder()+ "; Exception: " + e.getMessage(), stackTrace);
             if (tx != null) {
                 tx.rollback();
             }

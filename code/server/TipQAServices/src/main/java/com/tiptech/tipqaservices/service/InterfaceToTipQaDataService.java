@@ -1,4 +1,4 @@
-// LINT_TAG C03E261A76548AD0A889A4588CC5B307E40665E3418F878DB7C29155D9E1B137
+// LINT_TAG 935F297905F5F6D8E72D389AAC5C0AB557058F172C36ACD9B356D5A18EC41818
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,7 +170,7 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
 import com.tiptech.tipqadatamodel.domain.ImCustomData;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -4101,17 +4101,17 @@ public class InterfaceToTipQaDataService {
             }
 
             // process serial/lot assignment;
-            List<IntSnTransTmp> intSnList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(
+            List<StgSnTransTmp> stgSnList = stgWorkOrderDAO.getOrderedStgSnTransForWorkOrder(
                     stgWorkOrder == null ? null : stgWorkOrder.getWorkOrder(), businessUnit, "A");
-            if(intSnList != null) {
-                agentRecordProcessCount = intSnList.size();
+            if(stgSnList != null) {
+                agentRecordProcessCount = stgSnList.size();
             }
-            for (IntSnTransTmp intSn : intSnList) {
+            for (StgSnTransTmp stgSn : stgSnList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Started Serial/Lot assignments: " + intSn.getLoggableString(), logs);
-                SnProcRequestDTO snReqDto = getSnProcRequestDtoFromIntSn(intSn, snSetup);
+                        "Started Serial/Lot assignments: " + stgSn.getLoggableString(), logs);
+                SnProcRequestDTO snReqDto = getSnProcRequestDtoFromStgSn(stgSn, snSetup);
                 Boolean isOutbound = false;
-                GOperation gOperation = gOperationDAO.getOperation(intSn.getOperation(), buList);
+                GOperation gOperation = gOperationDAO.getOperation(stgSn.getOperation(), buList);
                 if ("T".equals(buObject.getActivateOutboundTestInsp()) && gOperation != null && "T".equals(
                         gOperation.getOpControlInspection())) {
                     isOutbound = true;
@@ -4128,7 +4128,7 @@ public class InterfaceToTipQaDataService {
                     logger.error(e);
                 }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Completed Serial/Lot assignments: " + intSn.getLoggableString(), logs);
+                        "Completed Serial/Lot assignments: " + stgSn.getLoggableString(), logs);
             }
 
             // create configuration
@@ -4151,9 +4151,9 @@ public class InterfaceToTipQaDataService {
                 }
             }
             for (String rStatus : rStatusList) {
-                List<IntSnTransTmp> intSnPendingList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(
+                List<StgSnTransTmp> stgSnPendingList = stgWorkOrderDAO.getOrderedStgSnTransForWorkOrder(
                         stgWorkOrder == null ? null : stgWorkOrder.getWorkOrder(), businessUnit, rStatus);
-                for (IntSnTransTmp transTmp : intSnPendingList) {
+                for (StgSnTransTmp transTmp : stgSnPendingList) {
                     lotQty = BigDecimal.ONE;
                     if ("T".equals(transTmp.getCreateConfiguration())) {
                         Boolean hasCreatedTraceableConfig = false;
@@ -4169,7 +4169,7 @@ public class InterfaceToTipQaDataService {
                         if (isNull(woInfo)) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                     String.format("%s Work Order not found", transTmp.getWorkOrder()), logs);
-                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
@@ -4189,7 +4189,7 @@ public class InterfaceToTipQaDataService {
                                                 "This serial number <%s> is already part of either an active or " +
                                                  "inactive Configuration",
                                                 transTmp.getSerialnum()), logs);
-                                response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                                response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                                 continue;
                             }
                         }
@@ -4208,7 +4208,7 @@ public class InterfaceToTipQaDataService {
                                             "No BOM with an exact match was found for this Part Number <%s>, Work " +
                                              "Order <%s> and Part Revision <%s>",
                                             transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev), logs);
-                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
@@ -4226,7 +4226,7 @@ public class InterfaceToTipQaDataService {
                                             "No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> " +
                                              "and Part Revision <%s>",
                                             transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev), logs);
-                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
@@ -4267,13 +4267,13 @@ public class InterfaceToTipQaDataService {
                         }
 
                         if (hasCreatedTraceableConfig) {
-                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, true);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, true);
                         } else {
-                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                            response = changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                         }
                     }
                     if("A".equals(transTmp.getrStatus())) {
-                        changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, true);
+                        changeStgSnTransTmpRStatus(transTmp, logId, agentInfo, true);
                     }
                 }
             }
@@ -4322,7 +4322,7 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    private boolean createTraceableConfigurationFromSubAgentWoProcessSn(IntSnTransTmp transTmp, String partRev, BigDecimal lotQty,
+    private boolean createTraceableConfigurationFromSubAgentWoProcessSn(StgSnTransTmp transTmp, String partRev, BigDecimal lotQty,
                                                                         AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs,
                                                                         TcmInventory inventory) {
         boolean hasCreatedTraceableConfig;
@@ -4330,7 +4330,7 @@ public class InterfaceToTipQaDataService {
             String lotCode = isNull(inventory) ? null : inventory.getLotCode();
             String inventoryItemNumber = isNull(inventory) ? null : inventory.getInventoryItemNumber();
             String workOrder = isNull(inventory) ? null : inventory.getWorkOrder();
-            TcCreateRequestDTO traceableReqDto = getTraceableReqDtoFromIntSn(transTmp, partRev, lotQty, lotCode, inventoryItemNumber, workOrder);
+            TcCreateRequestDTO traceableReqDto = getTraceableReqDtoFromStgSn(transTmp, partRev, lotQty, lotCode, inventoryItemNumber, workOrder);
             traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto);
             hasCreatedTraceableConfig = true;
         } catch (Exception e) {
@@ -4367,29 +4367,29 @@ public class InterfaceToTipQaDataService {
         return newTcmInventory;
     }
 
-    private SnProcRequestDTO getSnProcRequestDtoFromIntSn(IntSnTransTmp intSn, SnSetup snSetup) {
+    private SnProcRequestDTO getSnProcRequestDtoFromStgSn(StgSnTransTmp stgSn, SnSetup snSetup) {
         SnProcRequestDTO snReqDto = new SnProcRequestDTO();
-        copyProperties(intSn, snReqDto, getNullPropertyNames(intSn));
+        copyProperties(stgSn, snReqDto, getNullPropertyNames(stgSn));
         snReqDto.setNcQtyNc(0L);
         snReqDto.setReworkStep("F");
         snReqDto.setOperationCode(snSetup.getDfltLabelOpCode());
         snReqDto.setWhoModified("system");
-        snReqDto.getSerialnum().add(intSn.getSerialnum());
+        snReqDto.getSerialnum().add(stgSn.getSerialnum());
 
         return snReqDto;
     }
 
-    private Boolean changeIntSnTransTmpRStatus(IntSnTransTmp intSnTransTmp, long logId, AgentInfoDTO agentInfo,
+    private Boolean changeStgSnTransTmpRStatus(StgSnTransTmp stgSnTransTmp, long logId, AgentInfoDTO agentInfo,
                                                Boolean isSuccess) throws Exception {
         Boolean response = false;
         try {
-            if (intSnTransTmp != null) {
+            if (stgSnTransTmp != null) {
                 if (!isSuccess) {
-                    intSnTransTmp.setrStatus("E");
+                    stgSnTransTmp.setrStatus("E");
                 } else {
-                    intSnTransTmp.setrStatus("C");
+                    stgSnTransTmp.setrStatus("C");
                 }
-                response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, false, logId, agentInfo);
+                response = stgWorkOrderDAO.saveStgSnTransTmp(stgSnTransTmp, false, logId, agentInfo);
             }
         } catch (Exception e) {
             logger.error(e);
@@ -4398,18 +4398,18 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
-    private TcCreateRequestDTO getTraceableReqDtoFromIntSn(IntSnTransTmp intSn, String partRev, BigDecimal lotQty,
+    private TcCreateRequestDTO getTraceableReqDtoFromStgSn(StgSnTransTmp stgSn, String partRev, BigDecimal lotQty,
                                                            String lotCode, String inventoryItemNumber,
                                                            String workOrder) {
         TcCreateRequestDTO traceableReqDto = new TcCreateRequestDTO();
-        copyProperties(intSn, traceableReqDto, getNullPropertyNames(intSn));
+        copyProperties(stgSn, traceableReqDto, getNullPropertyNames(stgSn));
         traceableReqDto.setPartRevision(partRev);
         traceableReqDto.setQuantity(lotQty);
         traceableReqDto.setLoginId("system");
         traceableReqDto.setUseTraceBom("T");
         traceableReqDto.setSkipSerialPartValidation(false);
-        traceableReqDto.setOperationCode(intSn.getOperation());
-        traceableReqDto.setSerialNumber(intSn.getSerialnum() == null ? "" : intSn.getSerialnum());
+        traceableReqDto.setOperationCode(stgSn.getOperation());
+        traceableReqDto.setSerialNumber(stgSn.getSerialnum() == null ? "" : stgSn.getSerialnum());
         List<String> serialNumListList = new ArrayList();
         serialNumListList.add(traceableReqDto.getSerialNumber());
         traceableReqDto.setSerialNumberList(serialNumListList);
@@ -4417,7 +4417,7 @@ public class InterfaceToTipQaDataService {
             traceableReqDto.setLotCode(lotCode);
         }
         traceableReqDto.setInventoryItemNumber(inventoryItemNumber);
-        traceableReqDto.setIsLotCode("P".equals(intSn.getrStatus()) ? true : false);
+        traceableReqDto.setIsLotCode("P".equals(stgSn.getrStatus()) ? true : false);
         if(!isNullorEmpty(workOrder)) {
             traceableReqDto.setWorkOrder(workOrder);
         }
