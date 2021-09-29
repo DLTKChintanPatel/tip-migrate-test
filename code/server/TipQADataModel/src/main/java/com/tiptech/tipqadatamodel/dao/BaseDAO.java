@@ -1,13 +1,13 @@
-// LINT_TAG 5AE0208697E9EDCCB5963B22B74AE9E24F931766D70FC38DAA45B9E2511F9989
+// LINT_TAG 5E27537D07A50D489CB8F0BFEE74EBF08A8DF624233864FF9AB8F68CC43F9298
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.NextIdGenerator;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
 import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -16,6 +16,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -414,5 +415,37 @@ public class BaseDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    public <T> List<Object[]> rawQueryList(String sql, Map<String, Object> parameters, String inQueryParameterName, List<T> inQueryParameterList) {
+        Session session = sessionFactory.getCurrentSession();
+        return rawQueryList(session, sql, parameters, inQueryParameterName, inQueryParameterList);
+    }
+
+    public <T> List<Object[]> rawQueryList(Session session, String sql, Map<String, Object> parameters, String inQueryParameterName, List<T> inQueryParameterList) {
+        List<Object[]> response = new ArrayList<>();
+        List<Object> currentInQueryParameterList = new ArrayList<>();
+        for(T object : inQueryParameterList) {
+            currentInQueryParameterList.add(object);
+            if(currentInQueryParameterList.size() == 900) {
+                NativeQuery query = createQuery(session, sql, parameters, inQueryParameterName, currentInQueryParameterList);
+                response.addAll(query.list());
+                currentInQueryParameterList.clear();
+            }
+        }
+        if(!currentInQueryParameterList.isEmpty()) {
+            NativeQuery query = createQuery(session, sql, parameters, inQueryParameterName, currentInQueryParameterList);
+            response.addAll(query.list());
+        }
+        return response;
+    }
+
+    private NativeQuery createQuery(Session session, String sql, Map<String, Object> parameters, String inQueryParameterName, List<Object> inQueryParameterList) {
+        NativeQuery query = session.createNativeQuery(sql);
+        for(String key : parameters.keySet()) {
+            query.setParameter(key, parameters.get(key));
+        }
+        query.setParameterList(inQueryParameterName, inQueryParameterList);
+        return query;
     }
 }
