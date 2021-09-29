@@ -1,4 +1,4 @@
-// LINT_TAG 64EA17EFEA52B710DDFB5EDB7351EB978BFD8D123E846B740A89DBE349C5BB49
+// LINT_TAG ABE728CFD09CEA65D572FC304D8313DC9A87AF2D6F9930584660BDB2CF6C5C73
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -246,7 +246,6 @@ public class RskType extends DomainBase {
     private String riskPriorityHighCaReq;
     private String riskPriorityExtrCaReq;
     private String limitTaskPlanComplete;
-    private Long specifiedRpn;
     private String reqAllLinkedCaCls;
     private String alwTaskPlanCompleteWoCa;
     private String reqClsCaForTaskPlanComp;
@@ -2148,14 +2147,6 @@ public class RskType extends DomainBase {
 
     public void setLimitTaskPlanComplete(String limitTaskPlanComplete) {
         this.limitTaskPlanComplete = limitTaskPlanComplete;
-    }
-
-    public Long getSpecifiedRpn() {
-        return specifiedRpn;
-    }
-
-    public void setSpecifiedRpn(Long specifiedRpn) {
-        this.specifiedRpn = specifiedRpn;
     }
 
     public String getReqAllLinkedCaCls() {
