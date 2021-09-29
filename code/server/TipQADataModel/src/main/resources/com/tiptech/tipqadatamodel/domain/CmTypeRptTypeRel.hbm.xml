@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="cmType" type="string">
-            <column name="CM_TYPE" length="2" not-null="true">
+            <column name="CM_TYPE" length="4" not-null="true">
                 <comment>CM Type: A user-defined two position alpha character field defined by the using site to distinguish
                     between different types of actions documented within the CM Module.</comment>
 
