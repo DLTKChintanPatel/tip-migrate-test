@@ -1,4 +1,4 @@
-// LINT_TAG 224640E7A5E21E75731209D06196A2A1B9230578394542FE8394D23088856DE
+// LINT_TAG 16031EDE5BE61C6693DA33FB54C7260BF41DDBE910A632794D22A2AC2E78AF0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2158,10 +2158,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     List<Object[]> hostQualityClause = interfaceDeltekToTipQaDAO.getPoClauseData(viewName, stdTxtTimeStamp, 
                             agentOptions, sessionFactoryDel, agentInfo);
                     
-                    if(isNull(stdTxtTimeStamp)) {
-                        stdTxtTimeStamp = dateUtils.getDateForMissingGHostTableDate();
-                    }
-                    
                     currentStdTxtTimeStamp = stdTxtTimeStamp;
 
                     for (Object[] queryResults : hostQualityClause) {
@@ -3176,9 +3172,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 try {
                     List<Object[]> hostQualityClause = interfaceDeltekToTipQaDAO.getPOLineClauseData(viewName, poLineClauseTimeStamp, 
                             agentOptions, sessionFactoryDel, agentInfo);
-                    if(isNull(poLineClauseTimeStamp)) {
-                        poLineClauseTimeStamp = dateUtils.getDateForMissingGHostTableDate();
-                    }
 
                     currentPoLineClauseTimeStamp = poLineClauseTimeStamp;
 
