@@ -1,5 +1,7 @@
+// LINT_TAG 7E59ADEDA734DC149CC4E39401B9715477E032BDF06687DB438F7B06D6B498E5
 package com.tiptech.dbupdaterapplication;
 
+import net.sf.saxon.exslt.Math;
 import org.apache.commons.io.IOUtils;
 
 import javax.swing.JFileChooser;
@@ -99,14 +101,16 @@ public class Utils {
                 return  1;
             }
         }
-        if(dbVersion.length < tipVersion.length) return -1;
-        else if(dbVersion.length > tipVersion.length ) return 1;
+        if(dbVersion.length < tipVersion.length) {
+            return -1;
+        } else if(dbVersion.length > tipVersion.length ) {
+            return 1;
+        }
         return  0;
     }
 
     public static String getAppdataDirectory () {
       //  System.out.println(System.getProperty("user.home"));
-        String os = Settings.os;
         String dbUpdaterFolderPath;
         dbUpdaterFolderPath = Settings.currentDirectory + File.separator + "dbupdater";
         return dbUpdaterFolderPath;
@@ -126,7 +130,7 @@ public class Utils {
                 File newFile = new File(destDir, jarEntry.getName());
                 if (!newFile.exists()) {
                     newFile.getParentFile().mkdirs();
-                    newFile = new java.io.File(destDir, jarEntry.getName());
+                    newFile = new File(destDir, jarEntry.getName());
                 }
                 if (jarEntry.isDirectory()) {
                     continue;

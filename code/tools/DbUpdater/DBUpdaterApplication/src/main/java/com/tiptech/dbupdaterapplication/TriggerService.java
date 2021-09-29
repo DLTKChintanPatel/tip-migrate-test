@@ -1,3 +1,4 @@
+// LINT_TAG C0AD1F26012BCAFFDEDA256E4FFE58D687BB1917C04B42BB98CB67952AC18F1A
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.TriggerDTO;
@@ -11,9 +12,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -21,7 +20,6 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -110,7 +108,6 @@ public class TriggerService {
                 }
             }
         }
-        Date startTime = new Date();
         hbmFileList.forEach(file -> {
             try {
                 DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
