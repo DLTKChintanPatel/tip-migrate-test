@@ -1,4 +1,4 @@
-// LINT_TAG C2850A1FE8713ECBBF5D0CEA9F3ED3DB559BA111F1247F8713707D5A633F9114
+// LINT_TAG 22961F58F23C438FB4548313D7FD2180AECE97ED456B44EAB2269E63F6794E2F
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -91,11 +91,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
         $scope.$on( 'DELETE_SPECIFIC_INSTRUCTION', function ( event, args ) {
             self1.deleteSpecificInstruction();
         } );
-
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.specificInstructionGridData.slice(),
-            "paginate": false
-        });
     }
 
     canEditSpecificInstruction() {
@@ -118,8 +113,18 @@ class SpecificInstructionListController extends SpecificInstructionController {
             }
         } else if (this.domain.specificInstructionGridData) {
             this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);
+            //needs to be the filtered list
+            this.mapSource = new DevExpress.data.DataSource({
+                "store":    this.specificInstructionGridData.slice(),
+                "paginate": false
+            });
         } else {
             this.specificInstructionGridData = [];
+            //needs to be the filtered list
+            this.mapSource = new DevExpress.data.DataSource({
+                "store":    [],
+                "paginate": false
+            });
         }
         this.specificInstrucionListGridConfig = this.listGetGridConfig(this);
     }
