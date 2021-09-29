@@ -1,4 +1,4 @@
-// LINT_TAG 2652650AB314F1CE1EA64A5C4CB10348847AB5DF4CE9A70C43C532209701C286
+// LINT_TAG 2F0F04025773875528A0B57A6C2ED9ED088C6BBE00CCEF62CFAF593FA50B7091
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -536,7 +536,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                     columns.splice(index, 1);
                 }
             });
-            }
+        }
         return columns;
     }
 
@@ -713,7 +713,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                     if (!this.isNullOrEmpty(selectedRelation) && selectedRelation.length > 0) {
                         this.domain.currentSelectedRelation = selectedRelation[0];
                     } else {
-                    this.domain.currentSelectedRelation = data.lowerTemplateList[0];
+                        this.domain.currentSelectedRelation = data.lowerTemplateList[0];
                     }
                     this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = angular.copy(this.gridListData);
                 }
@@ -896,8 +896,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                 if (!this.isNullOrEmpty(selectedRelation) && selectedRelation.length > 0) {
                                     this.domain.currentSelectedRelation = selectedRelation[0];
                                 } else {
-                                this.domain.currentSelectedRelation = data.lowerTemplateList[0];
-                                    }
+                                    this.domain.currentSelectedRelation = data.lowerTemplateList[0];
+                                }
                                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = angular.copy(this.gridListData);
                                 this.mapSource = new DevExpress.data.DataSource({
                                     "store":    this.gridListData.slice(),
