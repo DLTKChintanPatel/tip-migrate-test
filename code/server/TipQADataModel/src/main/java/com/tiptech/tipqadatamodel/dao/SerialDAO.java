@@ -1,4 +1,4 @@
-// LINT_TAG 525AE6250DE6331E80E176778D7438F3AB327638BA141399980E0E49CBB95FEC
+// LINT_TAG 305076F005C4EACA5A7407CD4106AD785094AF531768AF023949251EBAB4383E
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -281,7 +281,7 @@ public class SerialDAO extends BaseDAO {
         }
 
         sb.append( "SELECT COUNT(1) \n" );
-        sb.append( "FROM INT_SN_TRANS_TMP \n" );
+        sb.append( "FROM STG_SN_TRANS_TMP \n" );
         sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) AND \n" );
 //        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
         sb.append(getInClause("PART_NUMBER", partsWithQuote));
@@ -304,7 +304,7 @@ public class SerialDAO extends BaseDAO {
 
         intSnTransTmpSelect( sb );
 
-        sb.append( "FROM INT_SN_TRANS_TMP \n" );
+        sb.append( "FROM STG_SN_TRANS_TMP \n" );
         sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) \n" );
         sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
         sb.append( "AND SERIALNUM = :serialNum \n" );
