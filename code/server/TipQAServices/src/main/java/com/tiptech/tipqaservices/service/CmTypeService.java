@@ -1,4 +1,4 @@
-// LINT_TAG 858C93410EED1E270ECAD3E01AE47FA3AAFC418208C54A38F772FE881C987C86
+// LINT_TAG B7EAF0C27F0585A1CE3C9F05BDEE6B42558DA79406D1AD89C57AD20BEFB6AE41
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -320,7 +320,7 @@ public class CmTypeService {
             return response;
         }
         // Need to change this to cmType
-        ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(cmTypeRptTypeRel.getCmRptType(), cmTypeRptTypeRel.getBusinessUnit());
+        ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(cmTypeRptTypeRel.getCmRptType(), businessUnitList);
         if (isNull(apqProcessReport)) {
             response.setMessage("PLEASE_ENTER_VALID_PROCESS_REPORT");
             return response;

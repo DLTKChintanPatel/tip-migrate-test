@@ -1,4 +1,4 @@
-// LINT_TAG 9EF512C69B67CE200AFCD6BE3C4C0F53869C2EF0DB8496A9507C65B2B08DD702
+// LINT_TAG 8685737E15B0B01A4A60FB9BE91EE6F16DB9B609C7F58BCEC0D2DC5EC8CC02FF
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -109,8 +109,7 @@ public class CmTypeHist extends DomainBase {
     private String lockSiteCode;
     private String lockBuyerFld;
     private String ownerValidate;
-
-    // TODO: more fields are yet to be added
+    private String forceChangeDisposition;
 
 
     public CmTypeHist() {
@@ -802,5 +801,13 @@ public class CmTypeHist extends DomainBase {
 
     public void setUsingCaTrace(String usingCaTrace) {
         this.usingCaTrace = usingCaTrace;
+    }
+
+    public String getForceChangeDisposition() {
+        return forceChangeDisposition;
+    }
+
+    public void setForceChangeDisposition(String forceChangeDisposition) {
+        this.forceChangeDisposition = forceChangeDisposition;
     }
 }
