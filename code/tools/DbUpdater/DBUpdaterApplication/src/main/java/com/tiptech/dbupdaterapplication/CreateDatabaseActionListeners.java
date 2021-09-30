@@ -1,5 +1,6 @@
 package com.tiptech.dbupdaterapplication;
 
+import com.tiptech.dbupdaterapplication.entities.TimeZoneSelectModal;
 import com.tiptech.tipqadatamodel.domain.DomainBase;
 import org.hibernate.SessionFactory;
 import org.w3c.dom.Document;
@@ -110,15 +111,16 @@ public class CreateDatabaseActionListeners implements ActionListener {
             if (createNewDatabaseGUI.getPasswordField().getForeground().equals(Color.LIGHT_GRAY)) {
                 password = "";
             }*/
-            if(isNewUser) {
-                if(username.isEmpty() || password.isEmpty()) {
-                    showError("Enter Username and Password");
-                    return;
-                }
+            if(isNewUser && (username.isEmpty() || password.isEmpty())) {
+                showError("Enter Username and Password");
+                return;
             }
+
         }
 
-        if(selectedTab >= 2) return;
+        if(selectedTab >= 2) {
+            return;
+        }
         JTabbedPane tab = createNewDatabaseGUI.getTabs();
         tab.setEnabledAt(selectedTab,false);
         tab.setEnabledAt(++selectedTab,true);
@@ -143,7 +145,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
     private void performPreviousButtonClick(ActionEvent e) {
         int selectedTab = createNewDatabaseGUI.getTabs().getSelectedIndex();
-        if(selectedTab == 0 ) return;
+        if(selectedTab == 0 ) {
+            return;
+        }
         JTabbedPane tab = createNewDatabaseGUI.getTabs();
         tab.setEnabledAt(selectedTab,false);
         tab.setEnabledAt(--selectedTab,true);
@@ -222,8 +226,11 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 return;
             }
 
-            if("mssql".equalsIgnoreCase(databaseType)) userSql = userSqlForMsSql(username, password);
-            else if("oracle".equalsIgnoreCase(databaseType)) userSql = userSqlForOracle(username, password);
+            if("mssql".equalsIgnoreCase(databaseType)) {
+                userSql = userSqlForMsSql(username, password);
+            } else if("oracle".equalsIgnoreCase(databaseType)) {
+                userSql = userSqlForOracle(username, password);
+            }
         }
 
         String errorMsg = null;
@@ -257,6 +264,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
             }
 
             Log.appendLog("The database " + databaseName + " has been created successfully.\n");
+
+            String severTimeZoneOffset = SQLQueryHelper.getDBTimeZoneOffset(connectionSettings);
+            DatabaseConnection.severTimeZoneId = TimeZoneSelectModal.showModal(severTimeZoneOffset);
 
             MainMenu.progressBar.setString("Creating tables from hibernate file");
             
@@ -331,7 +341,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                     showError(errorMsg);
                 }
             }
-
+            Notifications.showNotification();
             Log.appendLineBreak();
         }
     }
