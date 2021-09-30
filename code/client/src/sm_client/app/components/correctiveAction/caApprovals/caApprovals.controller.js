@@ -1,4 +1,4 @@
-// LINT_TAG A6C0DA5D81297124011DAEBEC67765EC3DBF2F40CD2382B14EBC4ED285F0EBA4
+// LINT_TAG 63BC812F0F00DE35B8C80C010414EDD54B696DE30F627B0D02423019305F9FBE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -120,7 +120,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.getApprRejectReasons();
         this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
         this.ApprUserName = this.userData.loginId;
-        if ( this.caRecord ) {
+        if ( this.caRecord && this.caRecord.casn > 0) {
             this.loadCAApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
             this.checkRecordLockStatus(this.caRecord.casn).then( data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 7EEB4CBAEBC73E72D18C424BD8FEBA25AAB7E46BEB3A9DDF6C11A4CD26D9571D
+// LINT_TAG 32753456A84CB40B29953A7B5A490DD2179D0B3D07A0FA7B63BFF82D131D408D
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -215,7 +215,8 @@ class BusinessUnitSetupDomain {
             "escLevelLimit":               0,
             "escLimitExcContact":          null,
             "mrpDispositionCode":          'Accept',
-            "purgeDbRecordsOlderThan":     0
+            "purgeDbRecordsOlderThan":     0,
+            "timeZoneInfo":                record.timeZoneInfo
         };
         this.dataModified = true;
         this.newRec = true;
