@@ -215,6 +215,11 @@
         <comment>Receive RSK Email: In order for this user (Login ID) to Messages</comment>
       </column>
     </property>
+    <property name="receiveCmEmail" type="string">
+      <column length="1" name="RECEIVE_CM_EMAIL" default="'F'">
+        <comment>Receive CM Email: In order to allow user receive message from CM module</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG A529A16023BE9402AEFA54FC84148C9D38F25BCA970C38A1057D82EF833280D3
+// LINT_TAG 2B1B5A3ABD1193301C0C6E15260175BD0EFD19AAB558110DBD1B91C03D8BF815
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -574,6 +574,8 @@ import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventRequestDTO;
+import com.tiptech.tipqaservices.dto.EventResponseDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FailureModeListRequestDTO;
@@ -1229,6 +1231,14 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public EventResponseDTO getEvent(EventRequestDTO request) throws Exception {
+        EventResponseDTO response = new EventResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        response.setEvent(snEventDAO.getEvent(request.getEventType(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
     public EventAuditListResponseDTO getEventAudit(EventListRequestDTO request) throws Exception {
         EventAuditListResponseDTO response = new EventAuditListResponseDTO();
         response.setEventAuditList(snEventDAO.getEventAudit(request.getEventType(), request.getBusinessUnit()));
@@ -1621,12 +1631,13 @@ public class CommonCodeMaintService {
 
     public WorkOrderTypeUpdateResponseDTO updateSaveWorkOrderType(WorkOrderTypeUpdateRequestDTO request) throws Exception {
         WorkOrderTypeUpdateResponseDTO response = new WorkOrderTypeUpdateResponseDTO();
-        GWorkOrderType workOrderType = workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GWorkOrderType workOrderType = workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits);
         if(workOrderType != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_WORK_ORDER_TYPE");
         } else {
             workOrderDAO.updateSaveWorkOrderType(request.getWorkRecord(), request.isIsNew());
-            response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), request.getBusinessUnit()));
+            response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits));
         }
         return response;
     }
@@ -2192,9 +2203,10 @@ public class CommonCodeMaintService {
         String personnelTitle = request.getPersonnelTitle();
         String personnelTitleDesc = request.getPersonnelTitleDesc();
         String rStatus = request.getrStatus();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         String businessUnit = userInfo.getBusinessUnit();
         if((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
-            AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnit, personnelTitle);
+            AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnits, personnelTitle);
             if(!isNull(personalTitleRecordFromDb)) {
                 if(personalTitleRecordFromDb.getRStatus().equals("A")) {
                     response.setMessage("ACTIVE_RECORD_EXIST");
@@ -7074,7 +7086,7 @@ public class CommonCodeMaintService {
         snEventDAO.saveOrUpdateObjects(saveUpdateEventPartNumberRelList);
         snEventDAO.deleteObjects(deleteEventPartNumberRelList);
         List<SnEventPartNumberRel> activeEventPartNumberRel =
-                allEventPartNumberRel.stream().filter(rel -> "T".equals(rel.getRStatus())).collect(Collectors.toList());
+                allEventPartNumberRel.stream().filter(rel -> "A".equals(rel.getRStatus())).collect(Collectors.toList());
         List<SnEventSegmentRel> segmentRelList = snEventDAO.getActualEventSegmentRelList(req.getBusinessUnit(), req.getEventType(), "A");
         List<SnEventSegmentRel> newSegmentRelList = new ArrayList<>();
         for (SnEventPartNumberRel eventPartNumberRel : activeEventPartNumberRel) {
@@ -7082,7 +7094,7 @@ public class CommonCodeMaintService {
             for(GItemMasterRelSegment relSegment : relSegmentList) {
                 boolean found = false;
                 for (int i = 0; i < newSegmentRelList.size(); i++) {
-                    SnEventSegmentRel segmentRel = segmentRelList.get(i);
+                    SnEventSegmentRel segmentRel = newSegmentRelList.get(i);
                     if (!isNull(relSegment.getOrigBusinessUnit()) && relSegment.getOrigBusinessUnit().equals(segmentRel.getOrigBusinessUnit()) &&
                             relSegment.getElementId() == segmentRel.getElementId()) {
                         found = true;
@@ -7108,6 +7120,7 @@ public class CommonCodeMaintService {
                     newSegmentRel.setElementId(relSegment.getElementId());
                     newSegmentRel.setOrigBusinessUnit(relSegment.getOrigBusinessUnit());
                     newSegmentRel.setRStatus("A");
+                    newSegmentRel.setAppliesToEvent("T");
                     newSegmentRelList.add(newSegmentRel);
                 }
             }

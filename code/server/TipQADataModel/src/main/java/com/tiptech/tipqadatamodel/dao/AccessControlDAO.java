@@ -1,4 +1,4 @@
-// LINT_TAG B5A9555B8DCEE9A0711800D1DA119017EE00BF812DB5F93588CBD973FA14CBCE
+// LINT_TAG 6DF77DBAB2789719995BA16D230C4400A5D94145E38C60864D9CE7F7C68DF781
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -707,6 +707,32 @@ public class AccessControlDAO extends BaseDAO {
                 transaction.rollback();
             }
 
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+
+    public boolean saveLoginIdSecurityGroupData(AcIdSecgrpRel request) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean response = false;
+        transaction = session.beginTransaction();
+        try {
+            transaction.setTimeout(1000);
+
+            AcIdSecgrpRelAudit audit = new AcIdSecgrpRelAudit();
+            PropertyHelper.copyProperties(request, audit, PropertyHelper.getNullPropertyNames(request));
+            session.save(request);
+            session.save(audit);
+            response = true;
+            transaction.commit();
+            session.close();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            response = false;
             session.close();
             throw e;
         }
@@ -1555,9 +1581,9 @@ public class AccessControlDAO extends BaseDAO {
         return acPersonnelTitle;
     }
 
-    public AcPersonnelTitle getPersonnelTitleRecord(String businessUnit, String personnelTitle) {
+    public AcPersonnelTitle getPersonnelTitleRecord(List<String> businessUnits, String personnelTitle) {
         Criteria criteria = sessionFactory.getCurrentSession().createCriteria(AcPersonnelTitle.class);
-        criteria.add(Restrictions.eq("businessUnit", businessUnit));
+        criteria.add(Restrictions.in("businessUnit", businessUnits));
         criteria.add(Restrictions.eq("personnelTitle", personnelTitle));
         AcPersonnelTitle acPersonnelTitle = (AcPersonnelTitle) criteria.uniqueResult();
         return acPersonnelTitle;

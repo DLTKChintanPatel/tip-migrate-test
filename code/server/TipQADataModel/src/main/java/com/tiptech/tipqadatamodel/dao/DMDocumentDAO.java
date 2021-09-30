@@ -1,4 +1,4 @@
-// LINT_TAG 2FC8305FC49C69A3C0895C88C58F677FA1FD64D89DCB397CF9DDB37BF7F94E5E
+// LINT_TAG 4E894B9EEFCB029FC0CA2B20196DE668D8298C68382C9A33BA95F24998DEDFE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1911,7 +1911,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("                DM_DOCUMENT.DM_REFERENCE_DOC, ");
         sql.append("                DM_DOCUMENT.FACTORY_CODE, ");
         sql.append("                DM_DOCUMENT.LOCATION, ");
-        sql.append("                DM_DOCUMENT.DOC_REV ");
+        sql.append("                DM_DOCUMENT.DOC_REV, ");
+        sql.append("                DM_DOCUMENT.DM_STATUS ");
         sql.append("FROM   DM_DOCUMENT ");
         if (StringUtils.isNotEmpty(request.getKeyword())) {
             sql.append("LEFT JOIN DM_DOCUMENT_TO_KEYWORD ON DM_DOCUMENT.DMSN = DM_DOCUMENT_TO_KEYWORD.DMSN ");

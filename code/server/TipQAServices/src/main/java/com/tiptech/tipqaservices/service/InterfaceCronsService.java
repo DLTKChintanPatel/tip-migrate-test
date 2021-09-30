@@ -1,4 +1,4 @@
-// LINT_TAG 154F905DC3C5CE020DCA2DC880E98A3FBA773D91168502E3C329CDEE63131BC9
+// LINT_TAG DA0C224BEC11EC02B023C2D7E624D9A378BBD43625C417CD80162B1264BCE115
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,9 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
+import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
+import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
+import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
@@ -46,6 +49,9 @@ import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeExt;
+import com.tiptech.tipqadatamodel.domain.CmRecord;
+import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
@@ -218,6 +224,15 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private CmTaskPlanDAO cmTaskPlanDAO;
+
+    @Autowired
+    private CmRecordDAO cmRecordDAO;
+
+    @Autowired
+    private CmTypeDAO cmTypeDAO;
     
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -276,6 +291,8 @@ public class InterfaceCronsService extends InterfaceERPService {
             processAgentEscalationForFme(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForFmeTaskPlanning");
             processAgentEscalationForFmeTaskPlanning(agentInfo, logId, logs);
+            logger.debug("processAgentEscalationForCmTaskPlanning");
+            processAgentEscalationForCmTaskPlanning(agentInfo, logId, logs);
             
             logger.debug("processAgentEscalation Complete");
         
@@ -2737,5 +2754,111 @@ public class InterfaceCronsService extends InterfaceERPService {
             throw ex;
         }
         return supplierLetterDistributionRequestDTO;
+    }
+
+    private void processAgentEscalationForCmTaskPlanning (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent Escalation For Cm Task Planning.",
+                logs);
+
+        List<CmTaskPlan> taskPlanList = cmTaskPlanDAO.getCmTaskPlanListForEscalation(agentInfo.getBusinessUnit());
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        List<String> buList = new ArrayList<>();
+        buList.add(agentInfo.getBusinessUnit());
+
+        if (taskPlanList != null && taskPlanList.size() > 0) {
+            for (CmTaskPlan record : taskPlanList) {
+                CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(record.getCmsn(), record.getBusinessUnit());
+                if ("VD".equals(cmRecord.getCmStatus()) || "CLS".equals(cmRecord.getCmStatus())) {
+                    continue;
+                }
+                CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), buList);
+                if (typeHist == null) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "CM Type not found for Escalation For Cm Task Plan.",
+                            logs);
+                    continue;
+                }
+                processEscaltionEmailForCmTaskPlan(record, cmRecord, typeHist, currentDate, agentInfo, logId, logs);
+            }
+        }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent Escalation For Cm Task Planning.",
+                logs);
+    }
+
+    private void processEscaltionEmailForCmTaskPlan(CmTaskPlan cmTaskPlan, CmRecord cmRecord, CmTypeHist typeHist,
+                                                     Date currentDate, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        try {
+            if (cmTaskPlan != null && cmTaskPlan.getNextEscDate() != null && cmTaskPlan.getNextEscDate().compareTo(currentDate) < 1) {
+                String templateDescription = typeHist.getNotifiTempltTaskCompleted();
+                boolean sendToSupervisor = !StringHelper.isNullorEmpty(cmTaskPlan.getLastEscLoginid());
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for CM Task Planning with CMSN: " + cmTaskPlan.getCmsn()
+                                + " and TPSN: " + cmTaskPlan.getTpsn() + ".",
+                        logs);
+
+                EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForCmEscalation(cmRecord,
+                        templateDescription,
+                        null,
+                        true,
+                        cmTaskPlan);
+
+                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                    Long escOverdue = typeHist.getEscOverdueWp();
+                    if (escOverdue == null
+                            || (sendToSupervisor && emailResponse.isSupervisorNotFound())
+                            || emailResponse.getLastSuccessfulSentId() == null) {
+                        clearEscFieldsForCmTaskPlan(cmTaskPlan);
+                    } else {
+                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
+                                cmTaskPlan.getBusinessUnit());
+                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            clearEscFieldsForCmTaskPlan(cmTaskPlan);
+                        } else {
+                            cmTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(currentDate,
+                                    escOverdue.intValue(),
+                                    cmTaskPlan.getBusinessUnit()));
+                            cmTaskPlan.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
+                    }
+                    cmTaskPlan.setRevision(cmTaskPlan.getRevision() + 1);
+                    cmTaskPlan.setDateModified(currentDate);
+                    cmTaskPlan.setWhoModified("system");
+                    cmTaskPlanDAO.saveOrUpdateCmTaskPlan(cmTaskPlan);
+
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email sent successfully.",
+                            logs);
+                } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+
+                }
+            }
+
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processAgentEscalationForCmTaskPlanning Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+    }
+
+    private void clearEscFieldsForCmTaskPlan(CmTaskPlan cmTaskPlan) {
+        cmTaskPlan.setNextEscDate(null);
+        cmTaskPlan.setLastEscLoginid(null);
     }
 }

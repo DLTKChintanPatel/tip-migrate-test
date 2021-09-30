@@ -1,4 +1,4 @@
-// LINT_TAG CF3D15CD0FD20A7D98328AB8DD1CF6587D68C487F95B076790FC5C41808C0C23
+// LINT_TAG C9BA4F7DC2DB8DDB52AF3EB95118C754BF51E9BB9AB1EE6024C3F57B61C5C50D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RskAging;
@@ -723,7 +723,11 @@ public class RiskManagementDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(!isNullorEmpty(req.getPotAreaOfImpactName())) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", req.getPotAreaOfImpactName()));
+            if(req.getPotAreaOfImpactName().contains("%") || req.getPotAreaOfImpactName().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "potAreaOfImpactName", req.getPotAreaOfImpactName()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "potAreaOfImpactName", req.getPotAreaOfImpactName()));
+            }
         }
         if(!isNullorEmpty(req.getrStatus())) {
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getrStatus()));

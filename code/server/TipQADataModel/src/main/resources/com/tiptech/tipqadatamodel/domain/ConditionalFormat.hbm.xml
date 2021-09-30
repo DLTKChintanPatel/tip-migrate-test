@@ -81,11 +81,21 @@ Contributor(s):
                 <comment>JSON text which defines the query params</comment>
             </column>
         </property>
+        <property name="conditionalFormatId" type="long">
+            <column name="CONDITIONAL_FORMAT_ID" precision="10" scale="0" not-null="true"/>
+        </property>
     </class>
 
   <database-object>
     <create>
       CREATE UNIQUE INDEX "CONDITIONAL_FORMAT_IDX" ON "CONDITIONAL_FORMAT" ("OWNER_ID", "FORMAT_NAME", "MODULE_TYPE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+        CREATE UNIQUE INDEX "CONDITIONAL_FORMAT_ID_01" ON "CONDITIONAL_FORMAT" ("CONDITIONAL_FORMAT_ID")
     </create>
     <drop></drop>
   </database-object>

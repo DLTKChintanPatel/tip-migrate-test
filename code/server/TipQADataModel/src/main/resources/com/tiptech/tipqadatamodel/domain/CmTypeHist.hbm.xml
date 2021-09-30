@@ -107,7 +107,7 @@
             <column name="ESC_NOTIFY_NEW" precision="5" scale="0">
                 <comment>Warn User: For the status of NEW, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
-                    then it goes straight to Escalation.Example: APQ Type AA: Status Warn User NEW = 3; Status NEW = 5, APQ Type AA0000001 is assigned to RJW. Immediately
+                    then it goes straight to Escalation.Example: CM Type AA: Status Warn User NEW = 3; Status NEW = 5, CM Type AA0000001 is assigned to RJW. Immediately
                     the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
                     5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
             </column>
@@ -116,8 +116,8 @@
             <column name="ESC_OVERDUE_NEW" precision="5" scale="0">
                 <comment>Escalation: For the status of NEW, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
-                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: APQ Type AA: Status Warn
-                    User NEW = 3; Status NEW = 5, APQ Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: CM Type AA: Status Warn
+                    User NEW = 3; Status NEW = 5, CM Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
                     record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
                     This continues until it is escalated to a log-in id that has no supervisor</comment>
             </column>
@@ -126,7 +126,7 @@
             <column name="ESC_NOTIFY_WP" precision="5" scale="0">
                 <comment>Warn User: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
-                    then it goes straight to Escalation.Example: APQ Type AA: Status Warn User WP = 3; Status WP = 5, APQ Type AA0000001 is assigned to RJW. Immediately
+                    then it goes straight to Escalation.Example: CM Type AA: Status Warn User WP = 3; Status WP = 5, CM Type AA0000001 is assigned to RJW. Immediately
                     the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
                     5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
             </column>
@@ -135,8 +135,8 @@
             <column name="ESC_OVERDUE_WP" precision="5" scale="0">
                 <comment>Escalation: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
-                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: APQ Type AA: Status Warn
-                    User WP = 3; Status WP = 5, APQ Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: CM Type AA: Status Warn
+                    User WP = 3; Status WP = 5, CM Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
                     record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
                     This continues until it is escalated to a log-in id that has no supervisor</comment>
             </column>
@@ -145,7 +145,7 @@
             <column name="ESC_NOTIFY_WA" precision="5" scale="0">
                 <comment>Warn User: For the status of WA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
-                    then it goes straight to Escalation.Example: APQ Type AA: Status Warn User WA = 3; Status WA = 5, APQ Type AA0000001 is assigned to RJW. Immediately
+                    then it goes straight to Escalation.Example: CM Type AA: Status Warn User WA = 3; Status WA = 5, CM Type AA0000001 is assigned to RJW. Immediately
                     the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
                     5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
             </column>
@@ -154,8 +154,8 @@
             <column name="ESC_OVERDUE_WA" precision="5" scale="0">
                 <comment>Escalation: For the status of WA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
-                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: APQ Type AA: Status Warn
-                    User WA = 3; Status WA = 5, APQ Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: CM Type AA: Status Warn
+                    User WA = 3; Status WA = 5, CM Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
                     record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
                     This continues until it is escalated to a log-in id that has no supervisor</comment>
             </column>
@@ -164,7 +164,7 @@
             <column name="ESC_NOTIFY_WCL" precision="5" scale="0">
                 <comment>Warn User: For the status of WCL, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
-                    then it goes straight to Escalation.Example: APQ Type AA: Status Warn User WCL = 3; Status WCL = 5, APQ Type AA0000001 is assigned to RJW. Immediately
+                    then it goes straight to Escalation.Example: CM Type AA: Status Warn User WCL = 3; Status WCL = 5, CM Type AA0000001 is assigned to RJW. Immediately
                     the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
                     5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
             </column>
@@ -173,15 +173,15 @@
             <column name="ESC_OVERDUE_WCL" precision="5" scale="0">
                 <comment>Escalation: For the status of WCL, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
                     up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
-                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: APQ Type AA: Status Warn
-                    User WCL = 3; Status WCL = 5, APQ Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: CM Type AA: Status Warn
+                    User WCL = 3; Status WCL = 5, CM Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
                     record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
                     This continues until it is escalated to a log-in id that has no supervisor</comment>
             </column>
         </property>
         <property name="forceCmSummary" type="string">
             <column name="FORCE_CM_SUMMARY" length="1" not-null="true">
-                <comment>Force CM Summary: When checked (T) True, the user is required to enter text into the APQ Summary.</comment>
+                <comment>Force CM Summary: When checked (T) True, the user is required to enter text into the CM Summary.</comment>
             </column>
         </property>
         <property name="poNumberValidate" type="string">
@@ -359,6 +359,11 @@
                 <comment>Force Reassignment Comment. When checked (T) True, the user is required to enter text into the comment box when reassigning.</comment>
             </column>
         </property>
+        <property name="forceChangeDisposition" type="string">
+            <column name="FORCE_CHANGE_DISPOSITION" length="1" not-null="true" default="'F'">
+                <comment>Force Change Disposition. When checked (T) True, the user is required to enter change disposition value.</comment>
+            </column>
+        </property>
         <property name="resetEscIfReassign" type="string">
             <column name="RESET_ESC_IF_REASSIGN" length="1" not-null="true" default="'T'">
                 <comment>When reassigning a document (or an audit), reset escalation information: When checked (true), the system will reset escalation information.</comment>
@@ -483,7 +488,7 @@
         </property>
         <property name="sendEmailReassigned" type="string">
             <column name="SEND_EMAIL_REASSIGNED" length="1" not-null="true">
-                <comment>Send Emails with APQ Assignments</comment>
+                <comment>Send Emails with CM Assignments</comment>
             </column>
         </property>
         <property name="commentsMtsn" type="java.lang.Long">
