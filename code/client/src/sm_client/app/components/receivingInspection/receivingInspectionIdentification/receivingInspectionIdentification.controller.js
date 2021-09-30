@@ -1,4 +1,4 @@
-// LINT_TAG DBB8C7D249395B68BC0125290787D53EE31A895E71807D34563F48FE5424BBE8
+// LINT_TAG 591744FDE6A3EEBEB9D90DE2AAA22C0FF6413D48FA8D7B69911B896E062E056
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1480,7 +1480,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isRequired":              this.domain.riSetup.warehouseValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['warehouse'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               8,
                 "bindValue":               "warehouse",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,

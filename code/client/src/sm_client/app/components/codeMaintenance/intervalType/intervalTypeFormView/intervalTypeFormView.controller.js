@@ -1,4 +1,4 @@
-// LINT_TAG D27285472FAD66A4601EC3155E0952F65314F8DA1E6C408FF0015DB3B089FAD0
+// LINT_TAG 7DC88E34C1A1E42130E0BA957A604B2C24EC9FBFE35BC2DE5F90F13106BCF10B
 'use strict';
 import IntervalTypeController from '../intervalType.controller';
 
@@ -82,7 +82,8 @@ class IntervalTypeFormViewController extends IntervalTypeController {
     isScreenDisable() {
         return this.domain.viewOnly || !this.domain.currentSelectedRecord
             || (Object.keys(this.domain.currentSelectedRecord).length  === 0)
-            ||  this.domain.currentSelectedRecord.status == 'I';
+            ||  this.domain.currentSelectedRecord.status == 'I'
+            || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 }
 

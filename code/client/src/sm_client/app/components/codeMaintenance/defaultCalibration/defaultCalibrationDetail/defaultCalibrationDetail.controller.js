@@ -1,4 +1,4 @@
-// LINT_TAG 6E181ACCBD8B41A62F84946BD5418AA17194224B95E7047BB102E647F5C8B48A
+// LINT_TAG 1329E21170336DD296287EB26ADFBA71EE6BF5DF33863E9D43556CA97624BB2E
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -155,7 +155,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
 
         this.instructionAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "IP",
+            "moduleType":          "GT",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -343,7 +343,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
-            "moduleType":   "IP",
+            "moduleType":   "GT",
             "rStatus":      "A",
             "mtsn":         this.critRecord.instMtsn,
             "businessUnit": this.critRecord.businessUnit

@@ -1,4 +1,4 @@
-// LINT_TAG 818A9B6082A5C2A5D8B5BAD217BFA78B3769CA86BA5132F4AF3477D9192ED00D
+// LINT_TAG C5ADADEE14872B19DCAFB72D9F4F9B9F338230CEB474E26905C6AAABA7DA0E49
 'use strict';
 
 class RskTypeService {
@@ -10,8 +10,8 @@ class RskTypeService {
         return this.dataService.getRskTypeHistList(params).then(result => result.data);
     }
 
-    deleteRskTypeRecord(params) {
-        return this.dataService.deleteRskTypeRecord(params).then(result => result.data);
+    deleteRskType(params) {
+        return this.dataService.deleteRskType(params).then(result => result.data);
     }
 
     saveOrUpdateRskType(params) {
