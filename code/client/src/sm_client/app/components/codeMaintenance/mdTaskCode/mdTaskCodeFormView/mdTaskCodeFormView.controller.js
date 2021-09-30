@@ -253,6 +253,11 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
     disableTaskCompletion() {
         return this.domain.isScreenReadOnly || !this.record.appliesToDM;
     }
+
+    headerChanged() {
+        this.dataModified();
+        this.record.riskAssesmentRequired = this.record.header ? false : this.record.riskAssesmentRequired ;
+    }
 }
 
 export default MDTaskCodeFormViewController;
