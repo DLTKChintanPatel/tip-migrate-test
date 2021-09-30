@@ -1,4 +1,4 @@
-// LINT_TAG DE819523A547AC5A4A158E62F3E5E7F66C310601A77D930C3F792B4053767FB1
+// LINT_TAG 67A96F0B56AFF1797041E3447296E50298F2D85F052D326225A468E209F525CE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4013,6 +4013,12 @@ class CaIdentificationController extends CorrectiveActionController {
     auditFindFormGridClickOK(rows) {
         if (rows && rows.length > 0) {
             this.updateModLinkNumForFindForm(rows[0].amsn.toString());
+        }
+    }
+
+    changeManagementFindFormGridClickOK(row) {
+        if (row) {
+            this.updateModLinkNumForFindForm(row.cmnumber);
         }
     }
 
