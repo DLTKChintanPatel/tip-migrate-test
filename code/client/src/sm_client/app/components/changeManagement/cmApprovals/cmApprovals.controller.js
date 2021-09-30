@@ -1,4 +1,4 @@
-// LINT_TAG 28BAF4F3169785DF221301C637238EFF0E146B8C1BE57FC3ABC224221776844
+// LINT_TAG A111CD227E99075B2DF24E4A06C34E36C5486252E96109A4A00DB4E5FA138941
 'use strict';
 
 import $log from 'hlog';
@@ -169,15 +169,8 @@ class CmApprovalsController extends ChangeMangementController {
         this.unlockCm(this.cmRecord.cmsn);
     }
 
-    reorderCmApprovalsGridAfterPrepndingNewRow() {
-        this.cmApprovalsGridData.forEach(item => {
-            item.asmntOrder += 1;
-        });
-    }
-
     createCmApprovalGroup(newApprovalGroupOrLoginId) {
         angular.element('#findAssigneeModel').modal('hide');
-        this.reorderCmApprovalsGridAfterPrepndingNewRow();
         let params = {
             "cmAppr": {
                 "cmApprPk":     0,
@@ -186,8 +179,7 @@ class CmApprovalsController extends ChangeMangementController {
                 "presp":        newApprovalGroupOrLoginId,
                 "asmntOrder":   1,
             },
-            "businessUnit":       this.userData.businessUnit,
-            "existingCmApprList": this.cmApprovalsGridData
+            "businessUnit": this.userData.businessUnit,
         };
         this.cmApprovalsService.createOrUpdateCmApproval(params).then(data => {
             if (data.message) {
