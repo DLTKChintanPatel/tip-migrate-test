@@ -1,4 +1,4 @@
-// LINT_TAG AB5DC0FA4E71A30E5218BEC1EC3997E35D01B7A77BC5E557931A89CEDD060F5A
+// LINT_TAG C4D7F84B6ED1080B287C625E8A8C9FC94C078BEF491F30F4DE4592B7C106B8EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -309,6 +309,8 @@ class BusinessUnitSetupController extends ComponentController {
         // this.addBusinessUnit.inspMbuLevel = false;
         this.addBusinessUnit.parentBu = "";
         this.addBusinessUnit.whoModified = this.userData.loginId;
+        this.addBusinessUnit.timeZoneInfo =  this.domain.allTimeZoneList.find(timezone =>
+            timezone.zoneId === this.domain.currentServerTimeZone);
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         this.addBusinessUnit.dateRevised = currentDate;

@@ -1,4 +1,4 @@
-// LINT_TAG 5B478AA4FD9E9CCB2A8B080BAEF69EF8E6F0CB2EEA8725D678DF1072AADF8F74
+// LINT_TAG F34727F0BC93BB217D9899C927CE9EF38EA070B1243F4922EAA9FD91DCB228A4
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -60,6 +60,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.currentDateDetailIndex = 0;
         this.editedDateDetail = null;
         this.domain.subrecordIsEdited = false;
+        this.commentsSaved = false;
         this.origDateDetail = null;
         this.usedLotQty = null;
         this.isFromRiUIConfig = false;
@@ -81,6 +82,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         });
         $scope.$on('CANCEL_RI_MAINTENANCE_CHANGES', (event, arg) => {
             this.initializeUILayout();
+            this.loadRiComment();
         });
         $scope.$on('RI_SETUP_LOADED', () => {
             this.initializeUILayout();
@@ -526,6 +528,10 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
     deleteDateDetail() {
         if (this.canDeleteDateDetail()) {
+            if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!this.commentsSaved || !this.domain.modifiedRiIdentRec.riRecord.riComment)) {
+                angular.element('#deleteCommentsModel').modal('show');
+                return;
+            }
             this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
@@ -550,6 +556,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                                 if (this.currentDateDetailIndex > 0) {
                                     this.currentDateDetailIndex--;
                                 }
+                                this.commentsSaved = false;
                                 this.createMapSource();
                                 if (this.currentDateDetailGridResults[this.currentDateDetailIndex]) {
                                     this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
@@ -571,6 +578,10 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     saveDateDetailChanges() {
         gridSaveEditData(this.riMaintenanceDateDetailListGridContainer).then(() => {
             if (this.canSaveDateDetail()) {
+                if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!this.commentsSaved || !this.domain.modifiedRiIdentRec.riRecord.riComment )) {
+                    angular.element( '#commentsModel' ).modal( 'show' );
+                    return;
+                }
                 let rowIndex = this.riMaintenanceDateDetailListData.indexOf(this.editedDateDetail);
                 let params = {
                     "srReceiverRecord": angular.copy(this.editedDateDetail),
@@ -605,6 +616,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                                 this.createMapSource();
                                 this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
                                 this.editedDateDetail = null;
+                                this.commentsSaved = false;
                                 this.domain.subrecordIsEdited = false;
                                 this.origDateDetail = null;
                             }, 0);
@@ -613,6 +625,34 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 }
             }
         });
+    }
+    
+    saveComments(eventName) {
+        if (this.domain.modifiedRiIdentRec != null && this.domain.modifiedRiIdentRec.riRecord != null) {
+            let params = {
+                "risn":              this.domain.modifiedRiIdentRec.riRecord.risn,
+                "auditCommentsText": this.domain.modifiedRiIdentRec.riRecord.riComment,
+                "auditCommentsMtsn": this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn,
+                "businessUnit":      this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            };
+            this.riMaintenanceDateDetailService.saveRiComment(params).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.riCommentOld = this.domain.modifiedRiIdentRec.riRecord.riComment;
+                    this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn = data.auditCommentsMtsn;
+                    this.domain.riIdentRec.riRecord.auditCommentsMtsn =  data.auditCommentsMtsn;
+                    this.commentsSaved = true;
+                    if (eventName == 'save') {
+                        angular.element('#saveCommentsModel').modal('hide');
+                        this.saveDateDetailChanges();
+                    } else if (eventName == 'delete') {
+                        angular.element('#deleteCommentsModel').modal('hide');
+                        this.deleteDateDetail();
+                    }
+                }
+            });
+        }
     }
 
     validateLotQty(lotQty) {

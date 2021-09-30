@@ -1,4 +1,4 @@
-// LINT_TAG CD094F9D8D38BC54934F09EF263989D92AD530D88986D2072D4CA634E13EAB38
+// LINT_TAG 53A80ACAE2126F58A89A42D4B8FDD172A295FB4CA2554DDE676285694C34858A
 'use strict';
 import $log from 'hlog';
 
@@ -36,22 +36,20 @@ class SfeDashboardService  {
     }
 
     getOperatorStatusGridColumns(lang, self, $scope, $compile) {
-        var lang = self.vari[0];
         let thisSvc = this;
         let Operator;
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'operator',
-                "caption":   lang.OPERATOR_ID,
+                "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang.OPERATOR_ID,
                 "cellTemplate": (container, options) => {
-                   let operator = options.data.operator;
-                   if(operator === null) {
-                    operator = 'Unassgined'
-                    container.append(`${operator} `);
-                    container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
-                   } else
-                   {
+                    let operator = options.data.operator;
+                    if (operator === null) {
+                        operator = 'Unassgined';
+                        container.append(`${operator} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
+                    } else {
                         container.append(`${options.data.operator} `);
                         container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer" ng-click="vm.loadOperatorGrid(${options.rowIndex}, 'operator')"></i>`)($scope));
                     }
@@ -70,20 +68,20 @@ class SfeDashboardService  {
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang.PART_NUMBER,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
             },
             {
-                "alignment":    'center',
-                "dataField":    'clockOn',
-                "caption":      lang.CLOCK_ON,
+                "alignment": 'center',
+                "dataField": 'clockOn',
+                "caption":   lang.CLOCK_ON,
             },
             {
                 "alignment": 'center',
@@ -104,12 +102,12 @@ class SfeDashboardService  {
             {
                 "alignment": 'center',
                 "dataField": 'standard',
-                "caption":   lang.STANDARD
+                "caption":   lang.STANDARD_IN_MINUTES
             },
             {
-                "alignment": 'center',
-                "dataField": 'timeSpentPercentage',
-                "caption":   lang.PERCENTAGE_CONSUMED,
+                "alignment":    'center',
+                "dataField":    'timeSpentPercentage',
+                "caption":      lang.PERCENTAGE_CONSUMED,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.timeSpentPercentage;
                     if (options.data.timeSpentPercentage > '100') {
@@ -129,7 +127,6 @@ class SfeDashboardService  {
     }
 
     getOperatorRecentActivityGridColumns(lang, self, $scope, $compile) {
-        var lang = self.vari[0];
         let thisSvc = this;
         let columns = [
             {
@@ -144,23 +141,23 @@ class SfeDashboardService  {
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'clockOn',
-                "dataType" :    'Date',
-                "caption":      lang.CLOCK_ON
+                "alignment": 'center',
+                "dataField": 'clockOn',
+                "dataType":  'Date',
+                "caption":   lang.CLOCK_ON
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'clockOff',
-                "dataType" :    'Date',
-                "caption":      lang.CLOCK_OFF,
+                "alignment": 'center',
+                "dataField": 'clockOff',
+                "dataType":  'Date',
+                "caption":   lang.CLOCK_OFF,
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
@@ -173,9 +170,9 @@ class SfeDashboardService  {
                 "caption":   lang.STANDARD
             },
             {
-                "alignment": 'center',
-                "dataField": 'timeSpentPercentage',
-                "caption":   lang.PERCENTAGE_CONSUMED,
+                "alignment":    'center',
+                "dataField":    'timeSpentPercentage',
+                "caption":      lang.PERCENTAGE_CONSUMED,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.timeSpentPercentage;
                     if (options.data.timeSpentPercentage > '100') {
@@ -196,7 +193,6 @@ class SfeDashboardService  {
     }
 
     getOperatorNcActivityGridColumns(lang, self, $scope, $compile) {
-        var lang = self.vari[0];
         let thisSvc = this;
         let Operator;
         let columns = [
@@ -211,19 +207,19 @@ class SfeDashboardService  {
                 "caption":   lang.OPERATION_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang.PART_NUMBER,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
             },
             {
-                "alignment":    'center',
-                "dataField":    'author',
-                "caption":      lang.AUTHOR
+                "alignment": 'center',
+                "dataField": 'author',
+                "caption":   lang.AUTHOR
             },
             {
-                "alignment":    'center',
-                "dataField":    'responsible',
-                "caption":      lang.RESPONSIBLE
+                "alignment": 'center',
+                "dataField": 'responsible',
+                "caption":   lang.RESPONSIBLE
             },
             {
                 "alignment": 'center',
@@ -232,9 +228,9 @@ class SfeDashboardService  {
                 "caption":   lang.DATE_CREATED
             },
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             }
         ];
 
@@ -242,7 +238,6 @@ class SfeDashboardService  {
     }
 
     getOperatorSkillsGridColumns(lang, self, $scope, $compile) {
-        var lang = self.vari[0];
         let thisSvc = this;
         let Operator;
         let columns = [
@@ -258,31 +253,30 @@ class SfeDashboardService  {
                 "caption":   lang.DATE_SKILL_OBTAINED
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateSkillExpires',
-                "dataType":     'date',
-                "caption":      lang.DATE_SKILL_EXPIRES,
+                "alignment": 'center',
+                "dataField": 'dateSkillExpires',
+                "dataType":  'date',
+                "caption":   lang.DATE_SKILL_EXPIRES,
             },
             {
-                "alignment":    'center',
-                "dataField":    'classScheduledDate',
-                "dataType":     'date',
-                "caption":      lang.CLASS_SCHEDULED_DATE
+                "alignment": 'center',
+                "dataField": 'classScheduledDate',
+                "dataType":  'date',
+                "caption":   lang.CLASS_SCHEDULED_DATE
             }
         ];
         return columns;
     }
 
     getWorkAssignmentsGridColumns(lang, self, $scope, $compile) {
-        var lang = self.vari[0];
         let thisSvc = this;
         let Operator;
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'operator',
+                "alignment":    'center',
+                "dataField":    'operator',
                 "allowEditing": true,
-                "caption":   lang.operator,
+                "caption":      lang.operator,
                 "cellTemplate": (container, options) => {
                     if (options.data.operator) {
                         container.append(`${options.data.operator} `);
@@ -300,60 +294,60 @@ class SfeDashboardService  {
                 "caption":   lang.OPERATION_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang.PART_NUMBER,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
             },
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
             {
-                "alignment":    'center',
-                "dataField":    'skillsRequired',
-                "caption":      lang.SKILLS_REQUIRED,
+                "alignment": 'center',
+                "dataField": 'skillsRequired',
+                "caption":   lang.SKILLS_REQUIRED,
             },
             {
-                "alignment":    'center',
-                "dataField":    'workCenter',
-                "caption":      lang.WORK_CENTER
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateCompletionSchedule',
-                "dataType":     'date',
-                "caption":      lang.DATE_COMPLETION_SCHEDULED
+                "alignment": 'center',
+                "dataField": 'dateCompletionSchedule',
+                "dataType":  'date',
+                "caption":   lang.DATE_COMPLETION_SCHEDULED
             },
             {
-                "alignment":    'center',
-                "dataField":    'sfePriroity',
-                "caption":      lang.SFE_PRIORITY
+                "alignment": 'center',
+                "dataField": 'sfePriroity',
+                "caption":   lang.SFE_PRIORITY
             },
             {
-                "alignment":    'center',
-                "dataField":    'orderQty',
-                "caption":      lang.ORDER_QTY
+                "alignment": 'center',
+                "dataField": 'orderQty',
+                "caption":   lang.ORDER_QTY
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderDesc',
-                "caption":      lang.STEP_ORDER_DESC
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang.STEP_ORDER_DESC
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "caption":      lang.STEP_ORDER
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderSub',
-                "caption":      lang.STEP_ORDER_SUB
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.STEP_ORDER_SUB
             },
             {
-                "alignment":    'center',
-                "dataField":    'prioritySequence',
-                "caption":      lang.PRIORITY_SEQUENCE
+                "alignment": 'center',
+                "dataField": 'prioritySequence',
+                "caption":   lang.PRIORITY_SEQUENCE
             }
 
         ];
