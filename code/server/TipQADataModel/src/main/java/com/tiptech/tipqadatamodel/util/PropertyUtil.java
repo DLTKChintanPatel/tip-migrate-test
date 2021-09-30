@@ -1,4 +1,4 @@
-// LINT_TAG 3A66BFC50538361844F04E363C77F46670B58D121CCE2D060D644B2D2F701A24
+// LINT_TAG 366EB9DAE5FC1461B1A2F769580CE48B5FC16B7DBB90389189A0DADBD4AFE83D
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -88,6 +88,7 @@ public final class PropertyUtil {
             JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
             JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
             jrPropertiesUtil.setProperty("net.sf.jasperreports.awt.ignore.missing.font", "true");
+            jrPropertiesUtil.setProperty("net.sf.jasperreports.default.font.name", "Unifont");
             if (systemPropFileToLoad1.isFile() && systemPropFileToLoad1.exists() && systemPropFileToLoad1.canRead()) {
                 fileInput1 = new FileInputStream(systemPropFileToLoad1);
                 systemProperties = new Properties();

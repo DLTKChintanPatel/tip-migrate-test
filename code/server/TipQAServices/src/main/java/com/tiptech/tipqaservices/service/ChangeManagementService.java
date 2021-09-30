@@ -1,4 +1,4 @@
-// LINT_TAG F25F0744289DA919724BFBF7CB9F388C4043F4E2E604D6B746AB5940DBF6E20D
+// LINT_TAG DAE2F88DB25D0FEA176D71FA1F19C1C4DE7C1617B27A2433E0B975AE13C854F0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -393,8 +393,8 @@ public class ChangeManagementService {
                 && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
             fails.put("changeClassification", "V");
         }
-        if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmRecord.getChangeDisposition())
-                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) { // TODO: need to have reqChangeDisposition in CM_TYPE
+        if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmRecord.getChangeDisposition())
+                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
             fails.put("changeDisposition", "V");
         }
         if ("T".equals(cmTypeHist.getReqReasonForChange()) && (cmRecord.getReasonChangeMtsn() == 0)) {
