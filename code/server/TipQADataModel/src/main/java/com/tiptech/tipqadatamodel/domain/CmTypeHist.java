@@ -47,7 +47,9 @@ public class CmTypeHist extends DomainBase {
     private String notifiTempltEscalation;
     private String reqTaskActionDueDate;
     private String sendTaskEmailAssigned;
+    private String sendTaskEmailApproved;
     private String sendTaskEmailPrior;
+    private String useEmailForCm;
     private String notifiTempltTaskCompleted;
     private String notifiTempltReassigned;
     private String sendEmailReassigned;
@@ -729,12 +731,28 @@ public class CmTypeHist extends DomainBase {
         this.sendTaskEmailAssigned = sendTaskEmailAssigned;
     }
 
+    public String getSendTaskEmailApproved() {
+        return sendTaskEmailApproved;
+    }
+
+    public void setSendTaskEmailApproved(String sendTaskEmailApproved) {
+        this.sendTaskEmailApproved = sendTaskEmailApproved;
+    }
+
     public String getSendTaskEmailPrior() {
         return sendTaskEmailPrior;
     }
 
     public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
         this.sendTaskEmailPrior = sendTaskEmailPrior;
+    }
+
+    public String getUseEmailForCm() {
+        return useEmailForCm;
+    }
+
+    public void setUseEmailForCm(String useEmailForCm) {
+        this.useEmailForCm = useEmailForCm;
     }
 
     public String getNotifiTempltTaskCompleted() {
