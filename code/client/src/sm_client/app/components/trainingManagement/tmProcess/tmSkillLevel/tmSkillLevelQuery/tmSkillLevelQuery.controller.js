@@ -1,4 +1,4 @@
-// LINT_TAG DA2C7CAB7883E621E5FC199F3CE0F8BBCA4FF5A93F2EC60C244ABE55491C37B2
+// LINT_TAG 1E7BAAACCC3319558044103C320578FB58DEA852581BB5B57A0B3A4363656D82
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -39,8 +39,6 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
         if (!this.$state.previousState.name.includes('tmskilllevel')) {
             this.initializeVariables();
         }
-
-        this.domain.setCurrentGridResults(this.domain.tmSkillLevelGridData);
     }
 
     initializeVariables() {

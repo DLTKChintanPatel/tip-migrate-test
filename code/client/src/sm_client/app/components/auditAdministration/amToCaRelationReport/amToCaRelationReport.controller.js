@@ -1,4 +1,4 @@
-// LINT_TAG BC9EABC317A9C45BC890F443D7635AAC791547FC76383B9774CF25F43DFBC3B9
+// LINT_TAG 7E7FC0B221F5F5ECCD54EF08BF9606C3C6A4B150F475524D14E40A11E11E1AB3
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -6,11 +6,11 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
-import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { downloadFileFromServer } from '../../common/downloadFile/downloadFile.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import moment from 'moment';
 class amToCaRelationReportController extends auditAdministrationController {
     constructor(amToCaRelationReportService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -220,23 +220,20 @@ class amToCaRelationReportController extends auditAdministrationController {
 
     openAssignedToFindForm() {
         this.loginIdFind = "assignedTo";
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
-    }
-
-    loginIdFindFormGridClickOK(data) {
-        angular.element('#loginIdQuery').modal('hide');
-        if (this.loginIdFind == "assignedTo") {
-            this.record.assignedTo = data[0].loginId;
-        } else {
-            this.record.toBeAudited = data[0].loginId;
-        }
+        openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
     }
 
     openToBeAuditedFindForm() {
         this.loginIdFind = "toBe";
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+        openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
+    }
+
+    setValueFromAssigneeFindForm(newValue) {
+        if (this.loginIdFind == "assignedTo") {
+            this.record.assignedTo = newValue;
+        } else if (this.loginIdFind == "toBe") {
+            this.record.toBeAudited = newValue;
+        }
     }
 
     openPartNumberFindForm () {

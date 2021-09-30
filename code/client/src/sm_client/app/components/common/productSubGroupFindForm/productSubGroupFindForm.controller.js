@@ -1,4 +1,4 @@
-// LINT_TAG 5D9811AEAC2BBC93C11BB6CD208B37228262D6FB20D99201B57DE955ECB316BE
+// LINT_TAG 358A333774B6DEDAD23DDC7B33DE995FA6AB7AFF7D9AD59B2DFCED204823634B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,7 +47,8 @@ class ProductSubGroupFindFormController {
         let params = {
             "productGroup": this.findForm.productSubGroup,
             "description":  this.findForm.description,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "rStatus":      'A'
         };
         this.dataService.getProductSubGroupList(params).then(data =>{
             if (data.data.message) {

@@ -1,4 +1,4 @@
-// LINT_TAG B2B20A5130B3A44A447BB4A561BF1245CB022D00ECBC225B28483CA57DA53701
+// LINT_TAG 28175CC2CF4F34BC5D37F6C2B4A24F569AE38C3D7F17423C56A080808AC1F82F
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -139,7 +139,7 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
         let moduleColumns = [
             'appliesToDM',
             'appliesToAPQ',
-            'appliesToCm',
+            'appliesToCM',
         ];
 
         if (this.domain.fromModule == "DM") {
@@ -147,7 +147,7 @@ class dmTaskPlanTemplateListController extends dmTaskPlanTemplateController {
         } else if (this.domain.fromModule == "APQ") {
             activeModuleColumn = 'appliesToAPQ';
         } else if (this.domain.fromModule == "CM") {
-            activeModuleColumn = 'appliesToCm';
+            activeModuleColumn = 'appliesToCM';
         }
 
         moduleColumns.forEach(column => {

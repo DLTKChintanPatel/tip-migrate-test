@@ -1,4 +1,4 @@
-// LINT_TAG B80EDF0D889B2952BCD880D63B7B327748977F3CB55052CCE0FD17BF19F5D0A2
+// LINT_TAG 2556C0798BDCD37417B472362F70C20300F6C86EB7EBFF77EC9F4757D983DA19
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../assetInventory.controller';
@@ -59,11 +59,10 @@ class AssetInventoryQueryController extends AssetInventoryController {
                 let message = data.data.message;
                 if (message && data.data.messageType != "INFO") {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningMessAssetInventory').modal('show');
+                    angular.element('#warningMesslistAssetInventoryQuery').modal('show');
                 } else {
                     if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        angular.element('#warningMessAssetInventory').modal('show');
+                        this.showInfoTypeWarningMessage(message);
                     }
                     this.domain.originalGridData = data.data.inventoryList;
                     for (let item of this.domain.originalGridData) {

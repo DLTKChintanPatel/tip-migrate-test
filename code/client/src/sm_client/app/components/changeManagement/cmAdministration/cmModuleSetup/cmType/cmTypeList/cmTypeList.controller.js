@@ -1,4 +1,4 @@
-// LINT_TAG B1692BFA63607A36CD76BC9750B8A2AF3F03B5CDFFC694433ABCBA33E53F2D40
+// LINT_TAG 5EF26BE4224A5B7E7096AC087407A6033910A2E8D598A58A7CC73A018349ABF7
 'use strict';
 
 import $log from 'hlog';
@@ -53,11 +53,11 @@ class CmTypeListController extends CmTypeController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.cmTypeList) {
-                        let dateModifiedData = data.cmTypeList.map(row => {
+                        let modifiedData = data.cmTypeList.map(row => {
                             this.prepareDataForUI(row);
                             return row;
                         });
-                        this.domain.cmTypeGridData = angular.copy(dateModifiedData);
+                        this.domain.cmTypeGridData = angular.copy(modifiedData);
                     } else {
                         this.domain.cmTypeGridData = [];
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG 471190EDC657566C4D58EFB8C7C7A446D2AC12666DA5DE16FDB463166017CE4C
+// LINT_TAG 4E5886D029576E4B2331DF1312B378894B59BC91E2EDA9FB1774E0D6880C13E6
 'use strict';
 import $log from 'hlog';
 import MDTaskCodeController from '../mdTaskCode.controller';
@@ -76,6 +76,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
             this.record = angular.copy(record);
             this.record.appliesToDM = this.record.appliesToDM == 'T' ? true : false;
             this.record.appliesToAPQ = this.record.appliesToAPQ == 'T' ? true : false;
+            this.record.appliesToCM = this.record.appliesToCM == 'T' ? true : false;
             this.record.header = this.record.header == 'T' ? true : false;
             this.record.riskAssesmentRequired = this.record.riskAssesmentRequired == 'T' ? true : false;
             this.record.alwScheduleStatImpactApq = this.record.alwScheduleStatImpactApq == 'T' ? true : false;
@@ -109,6 +110,7 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
                 "rstatus":                  this.domain.newRecord ? 'A' : this.record.rstatus,
                 "appliesToDM":              this.record.appliesToDM == true ? 'T' : 'F',
                 "appliesToAPQ":             this.record.appliesToAPQ == true ? 'T' : 'F',
+                "appliesToCM":              this.record.appliesToCM == true ? 'T' : 'F',
                 "header":                   this.record.header == true ? 'T' : 'F',
                 "riskAssesmentRequired":    this.record.riskAssesmentRequired == true ? 'T' : 'F',
                 "taskPlanCompletion":       this.record.taskPlanCompletion,
@@ -242,6 +244,10 @@ class MDTaskCodeFormViewController extends MDTaskCodeController {
         this.dataModified();
         this.record.riskAssesmentRequired = this.record.appliesToAPQ ? this.record.riskAssesmentRequired : false;
         this.record.alwScheduleStatImpactApq = this.record.appliesToAPQ ? this.record.alwScheduleStatImpactApq : false;
+    }
+
+    appliesToCMChanged() {
+        this.dataModified();
     }
 
     disableTaskCompletion() {

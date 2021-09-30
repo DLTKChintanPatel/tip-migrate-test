@@ -1,8 +1,8 @@
-// LINT_TAG 35447655C94AC1C4FD3A36BE0E9220079A6E59D63593E35DF7FF5147483A9D9B
+// LINT_TAG DD692E837E3930647E687542A0BB2658B043ACCE5F8675B61DB2DBE3BCE263AF
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, getAllSortOptions } from '../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, getAllSortOptions, gridDoubleClick } from '../../grid/grid.controller';
 import $log from 'hlog';
 
 class WorkInstructionListController extends WorkInstructionController {

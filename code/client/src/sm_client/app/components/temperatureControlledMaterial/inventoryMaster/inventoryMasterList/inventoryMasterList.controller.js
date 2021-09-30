@@ -1,4 +1,4 @@
-// LINT_TAG E7AC839183783F8AE181F145C3E2A8159B5FDA78F8E7ADF89655AAA62AD4E3EB
+// LINT_TAG 9711A5331B3FCB24EDC9F71103F58C26CFB57ED13A4C14EBA0E7FFA0B6F2FC1E
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -10,7 +10,7 @@ import {
     gridGetSelectedRowsDataAll
 } from './../../../grid/grid.controller';
 
-import { setupConditionFormat, openConditionFormat } from './../../../common/conditionFormat/conditionFormat.controller';
+import { setupConditionFormat, openConditionFormat, formatGridRows } from './../../../common/conditionFormat/conditionFormat.controller';
 
 class InventoryMasterListController extends InventoryMasterController {
     constructor(inventoryMasterListService, dataService, $state, inventoryMasterDomain, inventoryMasterService, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
@@ -33,6 +33,7 @@ class InventoryMasterListController extends InventoryMasterController {
         this.massAttachmentGrp = 0;
         this.firstLoad = true;
         this.doDeselection = false;
+        this.conditionalFormatEmailTemplate = "The Condition '%1%' has been met for the following Inventory Item Number:\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
@@ -59,8 +60,8 @@ class InventoryMasterListController extends InventoryMasterController {
             $scope.$broadcast('PREP_QUERYBUILDER', self.queryArg);
         });
 
-        $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
-            setupConditionFormat(self, "SN");
+        $scope.$on('CONDITIONFORMAT_READY', (event, val) => {
+            setupConditionFormat(self, this.enums.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_INVENTORY_MASTER);
         });
 
         this.loadAttachmentSettings();
@@ -266,7 +267,7 @@ class InventoryMasterListController extends InventoryMasterController {
                         openConditionFormat();
                     },
                     "onInitialized": function (e) {
-                        self.getPwAdmin(e);
+                        self.getTcmImSetup(e);
                     },
                 }
             };
@@ -283,6 +284,7 @@ class InventoryMasterListController extends InventoryMasterController {
                 }
             }
         };
+        gridConfig.onRowPrepared = (e) => this.formatRows(e);
 
         return gridConfig;
     }
@@ -536,6 +538,20 @@ class InventoryMasterListController extends InventoryMasterController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    refreshGrid() {
+        let dataGrid = getGridInstance(this.inventoryMasterListGridContainer);
+        dataGrid.repaint();
+    }
+
+    formatRows(e) {
+        let conditionalFormatMap = this.enums.CONDITIONAL_FORMAT.TCM_INVENTORY_MASTER;
+        let getterMap = {};
+        getterMap[conditionalFormatMap.partNumber.columnValue] = (data) => data.partNumber;
+        getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
+
+        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap, this);
     }
 }
 

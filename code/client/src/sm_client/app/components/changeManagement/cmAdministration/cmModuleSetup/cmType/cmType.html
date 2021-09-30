@@ -10,7 +10,7 @@
                         <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.type" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CM_TYPE, 'CM_Type')" />
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CM_TYPE, 'CM_Type')" />
+                        <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CM_TYPE_DESC, 'CM_Type_Desc')" />
                     </div>
                     <div class="col-sm-2">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
@@ -96,6 +96,12 @@
                 <a id="nav_tab_cm_type_uiConfiguration" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-label" 
                     ui-sref="app.cmtype.cmtypeuiconfig.cmidentification" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].UI_CONFIG}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="{'active': 'app.cmtype.cmtyperelations.**'}">
+                <a id="nav_tab_cm_type_relations" ng-attr-title="{{vm.vari[0].CM_TYPE_RELATIONS}}" class="inner_tab wrap-label" 
+                    ui-sref="app.cmtype.cmtyperelations.cmtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CM_TYPE_RELATIONS}}
                 </a>
             </li>
         </ul>

@@ -1,4 +1,4 @@
-// LINT_TAG 6A2E79D55A217F702B82BA901A8D20CA825F0852EAB03A3CDF16A6E416C0E737
+// LINT_TAG D5EA7B791177E88B553C75378413CCE4D3EB9466BDFD96F37B9A985C72F7A439
 'use strict';
 
 class APQVoidListService {
@@ -57,8 +57,7 @@ class APQVoidListService {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT,
-                "dataType":  'date'
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
 

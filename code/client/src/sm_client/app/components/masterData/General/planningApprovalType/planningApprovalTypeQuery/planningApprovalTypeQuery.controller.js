@@ -1,4 +1,4 @@
-// LINT_TAG 58C297D708E27E3140C6D479015B84C7991BE0FAAE9FB60D34794882918D02E
+// LINT_TAG 2B81D552E6450002957EE777B5FA7E193FF9526ED797EFB0144810905E84AF18
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from '../planningApprovalType.controller';
@@ -26,11 +26,12 @@ class PlanningApprovalTypeQueryController extends PlanningApprovalTypeController
 
     queryData() {
         let params = {
-            "approvalType":  this.domain.queryModel.approvalType,
-            "description":   this.domain.queryModel.approvalDesc,
-            "approvalGroup": this.domain.queryModel.approvalGroup,
-            "active":        this.domain.queryModel.active,
-            "businessUnit":  this.userData.businessUnit,
+            "approvalType":      this.domain.queryModel.approvalType,
+            "description":       this.domain.queryModel.approvalDesc,
+            "approvalGroup":     this.domain.queryModel.approvalGroup,
+            "requireCompleteCm": (this.domain.queryModel.requireCompleteCm != null && this.domain.queryModel.requireCompleteCm != undefined) ? (this.domain.queryModel.requireCompleteCm == true ? "T" : "F") : null,
+            "active":            this.domain.queryModel.active,
+            "businessUnit":      this.userData.businessUnit,
         };
 
         this.domain.isActiveQuery = this.domain.queryModel.active;

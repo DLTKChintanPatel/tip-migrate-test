@@ -1,4 +1,4 @@
-// LINT_TAG 71B4AE536047AE9184147C771D8BA8A05DE016010BFDF48A366A41646165A641
+// LINT_TAG 2F3105B3E3DBA466E1350900172CD4866F815B11EB631B8B6270A9612F6D42D0
 'use strict';
 
 class genericNotificationTemplateService {
@@ -205,6 +205,30 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'Who Modified Details', 'displayValue': 'Who Modified Details' },
                 { 'displayKey': 'APQ Who Resp', 'displayValue': 'APQ Who Resp' },
                 { 'displayKey': 'APQ Who Resp Details', 'displayValue': 'APQ Who Resp Details' },
+                { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
+                { 'displayKey': 'Task Due Date', 'displayValue': 'Task Due Date' }
+            ];
+        }
+        if (moduleType == 'CM') {
+            return [
+                { 'displayKey': 'CM Number', 'displayValue': 'CM Number' },
+                { 'displayKey': 'CM Type', 'displayValue': 'CM Type' },
+                { 'displayKey': 'CM Status', 'displayValue': 'CM Status' },
+                { 'displayKey': 'Date Created', 'displayValue': 'Date Created' },
+                { 'displayKey': 'Supplier Number', 'displayValue': 'Supplier Number' },
+                { 'displayKey': 'Part Number', 'displayValue': 'Part Number' },
+                { 'displayKey': 'PO Number', 'displayValue': 'PO Number' },
+                { 'displayKey': 'Project', 'displayValue': 'Project' },
+                { 'displayKey': 'Owner', 'displayValue': 'Owner' },
+                { 'displayKey': 'Date Due', 'displayValue': 'Date Due' },
+                { 'displayKey': 'Date Extended', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'Date Modified', 'displayValue': 'Date Modified' },
+                { 'displayKey': 'Who Modified', 'displayValue': 'Who Modified' },
+                { 'displayKey': 'Who Modified Details', 'displayValue': 'Who Modified Details' },
+                { 'displayKey': 'CM Who Resp', 'displayValue': 'CM Who Resp' },
+                { 'displayKey': 'CM Who Resp Details', 'displayValue': 'CM Who Resp Details' },
                 { 'displayKey': 'Record Link', 'displayValue': 'Record Link' },
                 { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
                 { 'displayKey': 'Task Description', 'displayValue': 'Task Description' },
