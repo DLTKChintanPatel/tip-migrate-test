@@ -1,4 +1,4 @@
-// LINT_TAG B7EAF0C27F0585A1CE3C9F05BDEE6B42558DA79406D1AD89C57AD20BEFB6AE41
+// LINT_TAG 492C3FBC5EB766686F7D64EA9E8108812F5FF92624C9A14C3661E35EEABE1D80
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -157,7 +157,6 @@ public class CmTypeService {
 
         if (request.isIsCommentsUpdated()) {
             cmType.setCommentsMtsn(memoService.saveMemo("CM", cmType.getBusinessUnit(), request.getComments(), cmType.getCommentsMtsn()));
-            // TODO: Update memo hist ?
         }
         cmTypeDAO.saveOrUpdateCmType(cmType, request.isNewRecord());
         response.setCmType(cmType);
