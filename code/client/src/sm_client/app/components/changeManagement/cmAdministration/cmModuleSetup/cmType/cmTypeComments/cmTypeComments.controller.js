@@ -1,4 +1,4 @@
-// LINT_TAG 66A19315C33B7DCCFC5DF0CE6C684E21F7A7B02F5A2DD82D6355F8BBE97866C9
+// LINT_TAG 5FDA145B2CBEFA1811D4678C3D50A957BA29EDF6D5253404C543098C9510B10
 'use strict';
 
 import CmTypeController from '../cmType.controller';
@@ -8,7 +8,6 @@ class CmTypeCommentsController extends CmTypeController {
     constructor(cmTypeCommentsService, dataService, $state, cmTypeDomain, $q, $scope, $timeout, cmTypeService, messageDialogBoxService) {
         super("cmTypeComments", dataService, cmTypeService, cmTypeDomain, $state, $q, $scope, $timeout, messageDialogBoxService);
         this.cmTypeCommentsService = cmTypeCommentsService;
-        this.loading = false;
         this.initializeAttachmentBar();
         this.loadCmTypeComments();
 
@@ -56,12 +55,8 @@ class CmTypeCommentsController extends CmTypeController {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.loading = true;
                         this.domain.isCommentsUpdated = false;
                         this.domain.comments = data.memoHtml;
-                        setTimeout(() => {
-                            this.loading = false;
-                        }, 300);
                     }
                 });
             } else {
@@ -78,7 +73,6 @@ class CmTypeCommentsController extends CmTypeController {
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            //TODO: Check
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.domain.isCommentsUpdated = true;
