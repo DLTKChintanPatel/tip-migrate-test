@@ -1,4 +1,4 @@
-// LINT_TAG A2FF44F7AD1BE8DCF2A03FC744111B88352F92F2D69FDE87FE0681C4AC365C9F
+// LINT_TAG 23A9AB0BDB183C2C86F380A5A2241EF97B5684E3D4772A5C8116FAD8119B1954
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -50,10 +50,13 @@ import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmAdditionalInfoDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalCommentsAttachRequestDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalCommentsAttachResponseDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
@@ -1194,41 +1197,70 @@ public class ChangeManagementService {
         return response;
     }
 
-    public CmApprovalsCreateOrUpdateResponseDTO createOrUpdateCmApproval(CmApprovalsCreateOrUpdateRequestDTO request) {
+    public CmApprovalsCreateOrUpdateResponseDTO createOrUpdateCmApproval(CmApprovalsCreateOrUpdateRequestDTO request) throws Exception {
         CmApprovalsCreateOrUpdateResponseDTO response = new CmApprovalsCreateOrUpdateResponseDTO();
-//        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(request.getCmAppr().getCmsn(), request.getBusinessUnit());
-//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        CmAppr cmAppr = request.getCmAppr();
-//        if (request.getCmAppr().getCmApprPk() == 0) {
-//            List<CmAppr> existingRecord = cmRecordDAO.getCmApprovalsByPresp(cmAppr.getCmsn(), cmAppr.getPresp(), cmAppr.getBusinessUnit());
-//            if (existingRecord.stream().filter(row -> isNullorEmpty(row.getApprovalStatus())).count() >= 1) {
-//                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
-//                return response;
-//            }
-//            cmAppr.setRevision(cmRecord.getCmRev());
-//            cmRecordDAO.saveOrUpdate(cmAppr);
-//        } else {
-//            if ("REJ".equals(cmAppr.getApprovalStatus())) {
-//                String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "cmApprPk"};
-//                CmAppr cmApprNew = new CmAppr();
-//                BeanUtils.copyProperties(cmAppr, cmApprNew, exclude);
-//                cmApprNew.setRevision(cmRecord.getCmRev());
-//                cmRecordDAO.saveOrUpdate(cmApprNew);
-//            }
-//            Date now = dateUtils.getCurrentUTCDate();
-//            cmAppr.setDatetimeAppr(now);
-//            cmAppr.setApprovedby(userInfo.getLoginId());
-//            cmRecordDAO.saveOrUpdate(cmAppr);
-//            if (!cmAppr.getApprovalStatus().equals("REJ")) {
-//                CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
-//                if (!isNullorEmpty(request.getReassignTo())) {
-////                    populateReassignFieldsAndSendEmail(cmRecord, typeHist, request.getReassignTo(), null, null, true, false, advProductQualityDAO.getApqApprovalsList(cmRecord.getApqsn()));
-//                    cmRecordDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
-//                }
-//                response.setCmRecord(cmRecord);
-//            }
-//        }
-//        response.setCmApprList(cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn()));
+        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(request.getCmAppr().getCmsn(), request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        CmAppr cmAppr = request.getCmAppr();
+        if (request.getCmAppr().getCmApprPk() == 0) {
+            List<CmAppr> existingRecord = cmRecordDAO.getCmApprovalsByPresp(cmAppr.getCmsn(), cmAppr.getPresp(), cmAppr.getBusinessUnit());
+            if (existingRecord.stream().filter(row -> isNullorEmpty(row.getApprovalStatus())).count() >= 1) {
+                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                return response;
+            }
+            cmAppr.setRevision(cmRecord.getCmRev());
+            List<CmAppr> approvalsNeedToBeSaved = new ArrayList<>();
+            approvalsNeedToBeSaved.add(cmAppr);
+            if(request.getExistingCmApprList() != null && request.getExistingCmApprList().size() > 0) {
+                //as we are prepending the new approval row, the orders of all previous rows will be increased by one and those needs to be saved
+                approvalsNeedToBeSaved.addAll(request.getExistingCmApprList());
+            }
+            cmRecordDAO.saveOrUpdateObjects(approvalsNeedToBeSaved);
+        } else {
+            if ("REJ".equals(cmAppr.getApprovalStatus())) {
+                String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "cmApprPk"};
+                CmAppr cmApprNew = new CmAppr();
+                BeanUtils.copyProperties(cmAppr, cmApprNew, exclude);
+                cmApprNew.setRevision(cmRecord.getCmRev());
+                cmRecordDAO.saveOrUpdate(cmApprNew);
+            }
+            Date now = dateUtils.getCurrentUTCDate();
+            cmAppr.setDatetimeAppr(now);
+            cmAppr.setApprovedby(userInfo.getLoginId());
+            cmRecordDAO.saveOrUpdate(cmAppr);
+            if (!cmAppr.getApprovalStatus().equals("REJ")) {
+                CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
+                if (!isNullorEmpty(request.getReassignTo())) {
+                    List<CmAppr> cmApprList = cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn());
+                    populateReassignFieldsAndSendEmail(cmRecord, typeHist, request.getReassignTo(), null, null, true, false, cmApprList);
+                    cmRecordDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
+                }
+                response.setCmRecord(cmRecord);
+            }
+        }
+        response.setCmApprList(cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn()));
+        return response;
+    }
+
+    public CmApprovalsListResponseDTO saveCmApprovalList(CmApprovalsListSaveRequestDTO request) {
+        CmApprovalsListResponseDTO response = new CmApprovalsListResponseDTO();
+        cmRecordDAO.saveOrUpdateObjects(request.getCmApprList());
+        response.setCmApprList(cmRecordDAO.getCmApprovalsList(request.getCmsn()));
+        return response;
+    }
+
+    public CmApprovalCommentsAttachResponseDTO updateCmApprovalCommentsAndAttach(CmApprovalCommentsAttachRequestDTO request) {
+        CmApprovalCommentsAttachResponseDTO response = new CmApprovalCommentsAttachResponseDTO();
+        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(request.getCmsn(), request.getBusinessUnit());
+        if (request.getCommentsText() != null) {
+            cmRecord.setApprovalMtsn(memoService.saveMemo("CM", request.getBusinessUnit(), request.getCommentsText(), request.getCommentsMtsn()));
+            cmRecord.setIsApprovalTextRevised("T");
+        }
+        if (request.getAttachGrp() != null) {
+            cmRecord.setAttachGrpAppr(request.getAttachGrp());
+        }
+        cmRecordDAO.saveOrUpdateCmRecord(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), dateUtils.getCurrentUTCDate()));
+        response.setCmRecord(cmRecord);
         return response;
     }
 

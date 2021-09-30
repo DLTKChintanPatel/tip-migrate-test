@@ -1,4 +1,4 @@
-// LINT_TAG F52CEFA72B78493B980312ADC52ABCC67F0EE24F9B8180611A27C158873BE657
+// LINT_TAG 88C5F4CBC0D07EEBF7E581D2C0E23E1358CE3C9ACD489D51AE16E3B8C670C790
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -38,6 +38,11 @@ public class CmRecordDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(session, CmRecord.class, conditions);
+    }
+
+    public Boolean saveOrUpdateCmRecord(CmRecord cmRecord) {
+        Session session = sessionFactory.getCurrentSession();
+        return saveOrUpdateCmRecord(session, cmRecord);
     }
 
     public Boolean saveOrUpdateCmRecord(Session session, CmRecord cmRecord) {
