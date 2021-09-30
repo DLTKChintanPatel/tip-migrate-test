@@ -1,4 +1,4 @@
-// LINT_TAG FA481DD0A3253638CC92EAE4E26B8D4B90610F9B47FD1B7A758AC95495DA5422
+// LINT_TAG C1FBAE5941ED6F1636E01A9D8B55A971425C1E781697D666C8A608D4B229888F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -143,26 +143,6 @@ public class StgReceiverDAO extends BaseDAO {
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(receiver, logId, agentInfo, currentTime, logs);
         receiver.validateAllStringColumns(validationDto);
-    }
-    
-    public Boolean updateOrSaveObject(Object object) {
-        Boolean isSuccess = false;
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            session.saveOrUpdate(object);
-            tx.commit();
-            isSuccess = true;
-        }catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
     }
 
     public RiRecord getCombineRecord(StgReceiver stgReceiver, boolean prefixReceiver, Map<String, String> defaultReceiverData) {
