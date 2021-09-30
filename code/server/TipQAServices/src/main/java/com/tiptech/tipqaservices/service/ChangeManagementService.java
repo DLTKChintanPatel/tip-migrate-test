@@ -1,4 +1,4 @@
-// LINT_TAG 23A9AB0BDB183C2C86F380A5A2241EF97B5684E3D4772A5C8116FAD8119B1954
+// LINT_TAG 784428844E683CBEC16D4B6C496323892604B8873FBF5347E172E3D2B12465AA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1203,19 +1203,20 @@ public class ChangeManagementService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CmAppr cmAppr = request.getCmAppr();
         if (request.getCmAppr().getCmApprPk() == 0) {
+            //new approval row
             List<CmAppr> existingRecord = cmRecordDAO.getCmApprovalsByPresp(cmAppr.getCmsn(), cmAppr.getPresp(), cmAppr.getBusinessUnit());
             if (existingRecord.stream().filter(row -> isNullorEmpty(row.getApprovalStatus())).count() >= 1) {
                 response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                 return response;
             }
-            cmAppr.setRevision(cmRecord.getCmRev());
-            List<CmAppr> approvalsNeedToBeSaved = new ArrayList<>();
-            approvalsNeedToBeSaved.add(cmAppr);
-            if(request.getExistingCmApprList() != null && request.getExistingCmApprList().size() > 0) {
-                //as we are prepending the new approval row, the orders of all previous rows will be increased by one and those needs to be saved
-                approvalsNeedToBeSaved.addAll(request.getExistingCmApprList());
+            List<CmAppr> existingApprovalsRows = cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn());
+            for(CmAppr approvalRow : existingApprovalsRows) {
+                //As new row will be prepended, all the other rows need to be updated to have incremented order
+                approvalRow.setAsmntOrder(approvalRow.getAsmntOrder() + 1);
             }
-            cmRecordDAO.saveOrUpdateObjects(approvalsNeedToBeSaved);
+            cmAppr.setRevision(cmRecord.getCmRev());
+            existingApprovalsRows.add(cmAppr);
+            cmRecordDAO.saveOrUpdateObjects(existingApprovalsRows);
         } else {
             if ("REJ".equals(cmAppr.getApprovalStatus())) {
                 String[] exclude = {"approvedby", "approvalStatus", "datetimeAppr", "revision", "cmApprPk"};
