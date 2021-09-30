@@ -228,6 +228,16 @@
           <comment>Is Complete: A flag that denotes if the record is completed or not.</comment>
       </column>
     </property>
+      <property name="decimalTol" type="big_decimal">
+          <column name="DECIMAL_TOL" precision="13" scale="6">
+              <comment>Global Tol: Stores global tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="decimalTolX" type="big_decimal">
+          <column name="DECIMAL_TOL_X" precision="13" scale="6">
+              <comment>Global Tol X: Stores global .X tolerance for the drawing.</comment>
+          </column>
+      </property>
       <property name="decimalTolXX" type="big_decimal">
           <column name="DECIMAL_TOL_XX" precision="13" scale="6">
               <comment>Global Tol XX: Stores global .XX tolerance for the drawing.</comment>
@@ -241,6 +251,11 @@
       <property name="angleTol" type="big_decimal">
           <column name="ANGLE_TOL" precision="13" scale="6">
               <comment>Angle Tol: Stores global Angle tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="angleTolX" type="big_decimal">
+          <column name="ANGLE_TOL_X" precision="13" scale="6">
+              <comment>Angle Tol X: Stores global .X Angle tolerance for the drawing.</comment>
           </column>
       </property>
       <property name="xAxisSegmentStart" type="string">

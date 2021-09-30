@@ -28,6 +28,32 @@ Else
         -- ----------------------------------------------------------------------
         --			Put all SQL statements here
         -- ----------------------------------------------------------------------
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'DECIMAL_TOL');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT ADD DECIMAL_TOL NUMERIC(13, 6) NULL;
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_HIST', 'DECIMAL_TOL');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD DECIMAL_TOL NUMERIC(13, 6) NULL;
+        end;
+
+        
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'DECIMAL_TOL_X');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT ADD DECIMAL_TOL_X NUMERIC(13, 6) NULL;
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_HIST', 'DECIMAL_TOL_X');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD DECIMAL_TOL_X NUMERIC(13, 6) NULL;
+        end;    
+
+
         set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'DECIMAL_TOL_XX');
             if @ex < 1
         begin
@@ -65,6 +91,19 @@ Else
         begin
                 ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD ANGLE_TOL NUMERIC(13, 6) NULL;
         end;  
+
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'ANGLE_TOL_X');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT ADD ANGLE_TOL_X NUMERIC(13, 6) NULL;
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_HIST', 'ANGLE_TOL_X');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD ANGLE_TOL_X NUMERIC(13, 6) NULL;
+        end; 
 
 
         set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'X_AXIS_SEGMENT_START');

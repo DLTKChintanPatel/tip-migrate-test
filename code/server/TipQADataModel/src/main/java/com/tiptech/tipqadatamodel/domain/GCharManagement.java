@@ -1,4 +1,4 @@
-// LINT_TAG 13E323EFE285671F1B58B8C2F14C39779B5F4BA70BCE6FC502A21190FC8E573C
+// LINT_TAG 1AECE520E02D33A78E0E33C312800FF393EEC3BF5D86C3CEE80AC5B1BFEDD87C
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -60,9 +60,12 @@ public class GCharManagement  extends DomainBase {
     private long revision;
     private String fileName;
     private String isComplete;
+    private BigDecimal decimalTol;
+    private BigDecimal decimalTolX;
     private BigDecimal decimalTolXX;
     private BigDecimal decimalTolXXX;
     private BigDecimal angleTol;
+    private BigDecimal angleTolX;
     private String xAxisSegmentStart;
     private String xAxisSegmentEnd;
     private String yAxisSegmentStart;
@@ -458,6 +461,30 @@ public class GCharManagement  extends DomainBase {
 
     public void setyAxisSegmentEnd(String yAxisSegmentEnd) {
         this.yAxisSegmentEnd = yAxisSegmentEnd;
+    }
+
+    public BigDecimal getDecimalTol() {
+        return decimalTol;
+    }
+
+    public void setDecimalTol(BigDecimal decimalTol) {
+        this.decimalTol = decimalTol;
+    }
+
+    public BigDecimal getDecimalTolX() {
+        return decimalTolX;
+    }
+
+    public void setDecimalTolX(BigDecimal decimalTolX) {
+        this.decimalTolX = decimalTolX;
+    }
+
+    public BigDecimal getAngleTolX() {
+        return angleTolX;
+    }
+
+    public void setAngleTolX(BigDecimal angleTolX) {
+        this.angleTolX = angleTolX;
     }
 }
 

@@ -32,6 +32,36 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD DECIMAL_TOL NUMBER(13, 6) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD DECIMAL_TOL NUMBER(13, 6) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD DECIMAL_TOL_X NUMBER(13, 6) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD DECIMAL_TOL_X NUMBER(13, 6) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+
+	  BEGIN
 		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD DECIMAL_TOL_XX NUMBER(13, 6) NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
@@ -70,6 +100,21 @@ BEGIN
 	  
 	   BEGIN
 		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD ANGLE_TOL NUMBER(13, 6) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD ANGLE_TOL_X NUMBER(13, 6) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD ANGLE_TOL_X NUMBER(13, 6) NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
