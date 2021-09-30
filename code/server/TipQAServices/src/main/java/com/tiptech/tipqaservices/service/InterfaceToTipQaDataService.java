@@ -1,4 +1,4 @@
-// LINT_TAG 8956FEA2960FF886683EE86D8A5AAAAB651FDAF366CE5809964F37EC4C5091C6
+// LINT_TAG 3042ACE5C0DED7F5E6185425EAC4C83C1F15A8409A050685A84CDA82BEE1C548
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5941,8 +5941,7 @@ public class InterfaceToTipQaDataService {
                     } else  if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
-                        Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId,
-                                logs, receiversToAutomate);
+                        Boolean response = processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO, receiverDatesCountMap);
                         if (response) {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
@@ -6368,8 +6367,8 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, String businessUnit, AgentInfoDTO agentInfo,
-                                                  long logId, List<AgentLogDTO> logs, List<RiRecord> receiversToautomate) throws Exception {
+    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, List<RiRecord> receiversToautomate,
+                                                  String uniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO, Map<String, Integer> receiverDatesCountMap) throws Exception {
         Boolean response = false;
         Boolean newRecord = false;
         boolean isCombined = false;
@@ -10213,4 +10212,62 @@ stgSpecificCriteria.getSiteCode() : null,
         agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
         agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
     }
+
+    public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
+        if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            return interfaceProfile.getTimeZoneId();
+        } else {
+            return businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
+        }
+    }
+
+    private Map<String, Boolean> getTimeZoneConversionFields(Object object) {
+        Class className = object.getClass();
+        if(timezoneConversionFieldMap.containsKey(className)) {
+            return timezoneConversionFieldMap.get(className);
+        }
+        String[] properties = new String[0];
+        Map<String, Boolean> propertiesMap = new HashMap<>();
+        if(className.equals(GRepairOrders.class)) {
+            properties = new String[] {"dateCreated", "dateClosed"};
+        } else if(className.equals(RiRecord.class)) {
+            properties = new String[] {"dateRec", "dateCompleted"};
+        } else if (className.equals(SnBomLower.class)) {
+            properties = new String[] {"llEffectStartDate", "llEffectEndDate", "llComponentReleaseDate"};
+        } else if(className.equals(GWorkOrders.class)) {
+            properties = new String[]{"jobDate", "schCompletDate", "configEffDate"};
+        } else if(className.equals(RiPoLineItem.class)) {
+            properties = new String[]{"processDate"};
+        } else if(className.equals(Nonconform.class)) {
+            properties = new String[] {"ncDateCreat"};
+        }
+        for(String property : properties) {
+            propertiesMap.put(property, true);
+        }
+        timezoneConversionFieldMap.put(className, propertiesMap);
+        return propertiesMap;
+    }
+
+    private Boolean shouldProcessReceiverRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs,
+                                                Map<String, Integer> receiverDatesCountMap) throws Exception {
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) &&
+                (!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0)) {
+            String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
+            throw new Exception(logtrace);
+
+        }
+        return true;
+    }
+
+    private Map<String, Integer> getReceiverDatesRecordCount(List<StgReceiver> stgReceivers, AgentInfoDTO agentInfo) {
+        List<String> distinctReceiverList = stgReceivers.stream()
+                .map(stgReceiver-> stgReceiver.getReceiverNum())
+                .distinct()
+                .collect(Collectors.toList());
+        return stgReceiverDAO.receiverDatesRecordCount(distinctReceiverList, agentInfo.getBusinessUnit(), "A");
+    }
+
 }
