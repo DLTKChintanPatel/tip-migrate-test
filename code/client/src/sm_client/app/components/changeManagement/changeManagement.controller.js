@@ -1489,6 +1489,16 @@ class ChangeManagementController extends ComponentController {
         };
     }
 
+    isTrueValue(value) {
+        if (value == 'T') {
+            return true;
+        }
+        if (value == 'F') {
+            return false;
+        }
+        return value;
+    }
+
     createCa() {
         let propertyMap = {
             "modLinkSn":     "cmsn",

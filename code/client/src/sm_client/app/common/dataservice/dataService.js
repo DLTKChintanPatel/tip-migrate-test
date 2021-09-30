@@ -7614,6 +7614,10 @@ class DataService {
         return this.doPut('ri/updateSaveRiTransact', params);
     }
 
+    saveRiComment(params) {
+        return this.doPut('ri/saveRiComment', params);
+    }
+
     saveRiTransactListFromNC(params) {
         return this.doPut('ri/saveRiTransactListFromNC', params);
     }

@@ -181,16 +181,6 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
         }
     }
 
-    isTrueValue(value) {
-        if (value == 'T') {
-            return true;
-        }
-        if (value == 'F') {
-            return false;
-        }
-        return value;
-    }
-
     setElementState(element, readOnlyValue, validateValue, isRequired, forceRequired) {
         let uiElement = this.lookUpUIElementById[element];
         if (!uiElement) {

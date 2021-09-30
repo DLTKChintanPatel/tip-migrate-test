@@ -1,4 +1,4 @@
-// LINT_TAG C93945D085B6B5F9FF39972FB1FB5BCC5B7B5730200658F529AFA91FB673BD6F
+// LINT_TAG 3EB8C99C6C65E74BFFBC73E232286371EB39C5E7013D2D269E65ABED0EA46E0D
 'use strict';
 
 class ReceivingInspectionDateDetailService {
@@ -16,6 +16,10 @@ class ReceivingInspectionDateDetailService {
 
     updateSaveSrReceiver(params) {
         return this.dataService.updateSaveSrReceiver(params).then(result => result.data);
+    }
+
+    saveRiComment(params) {
+        return this.dataService.saveRiComment(params).then(result => result.data);
     }
 
     static factory(dataService) {
