@@ -1,4 +1,4 @@
-// LINT_TAG A67DAC8A7B0A741B5D6F7560CCD664B8EB743A0D0D1EE756ADC5D4549292E81D
+// LINT_TAG 3AAA4810150CDF38126843E68B00D29ABB8F36ABF1FADA273454C11DAD15EB76
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -146,6 +146,7 @@ class CharManagementFormViewController extends CharManagementController {
             }
         });
         this.scale = 2.5;
+        this.namePlateScale = 2.5;
         this.attachmentSize = 300;
         this.fileName = "";
         this.currentBubbleId = -1;
@@ -177,6 +178,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.bubbleTextColor =  "#FFFFFF";
         this.charDimStage = new createjs.Stage("charDim");
         this.originalCanvas = document.getElementById("original");
+        this.namePlateCanvas = document.getElementById("namePlate");
 
         if (!this.pageChanging) {
             this.bubbleElements = [];
@@ -417,6 +419,14 @@ class CharManagementFormViewController extends CharManagementController {
                 "name": this.getVariMessage("MANUFACTURER")
             },
             {
+                "id":   "decimalTo",
+                "name": this.getVariMessage("DECIMAL_TOL")
+            },
+            {
+                "id":   "decimalTolXX",
+                "name": this.getVariMessage("DECIMAL_TOL_X")
+            },
+            {
                 "id":   "decimalTolXX",
                 "name": this.getVariMessage("DECIMAL_TOL_XX")
             },
@@ -427,6 +437,10 @@ class CharManagementFormViewController extends CharManagementController {
             {
                 "id":   "angleTol",
                 "name": this.getVariMessage("ANGLE_TOL")
+            },
+            {
+                "id":   "angleTolX",
+                "name": this.getVariMessage("ANGLE_TOL_X")
             }
         ];
     }
@@ -500,8 +514,9 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     cropAndDetect(x, y, height, width, rectangle, selectCommand) {
+        let scan = {};
         if (!x && this.autoScans.length > 0) {
-            let scan = this.autoScans.shift();
+            scan = this.autoScans.shift();
             x = scan.x;
             y = scan.y;
             height = scan.height;
@@ -521,17 +536,23 @@ class CharManagementFormViewController extends CharManagementController {
         y = height >= 0 ? y : y + height;
         width = Math.abs(width);
         height = Math.abs(height);
-        bufferContext.drawImage(this.originalCanvas, x - 1, y - 1,
+
+        if (scan.fromNamePlate) {
+            console.log("here");
+        }
+
+        bufferContext.drawImage(scan.fromNamePlate ? this.namePlateCanvas : this.originalCanvas, x - 1, y - 1,
             width + 1, height + 1, 0, 0, (width + 1), (height + 1));
 
         this.detectionParams = {
-            "x":             x,
-            "y":             y,
-            "height":        height,
-            "width":         width,
+            "x":             scan.fromNamePlate ? (x / this.namePlateScale) + scan.namePlateX : x,
+            "y":             scan.fromNamePlate ? (y / this.namePlateScale) + scan.namePlateY : y,
+            "height":        scan.fromNamePlate ? height / this.namePlateScale : height,
+            "width":         scan.fromNamePlate ? width / this.namePlateScale : width,
             "rectangle":     rectangle,
             "selectCommand": selectCommand,
-            "bubbleState":   "N"
+            "bubbleState":   "N",
+            "fromNamePlate": scan.fromNamePlate
         };
 
         this.detect();
@@ -560,6 +581,7 @@ class CharManagementFormViewController extends CharManagementController {
     postDetection(text, loading) {
         if (!loading && !this.combineMode) {
             this.initNewBubble(text);
+            this.checkToleranceText(text);
         } else {
             this.combineMode = false;
         }
@@ -806,12 +828,9 @@ class CharManagementFormViewController extends CharManagementController {
             }
         }
         this.imageToAutoScan.load(self.originalCanvas.toDataURL('image/png'), function() {
-            if (self.cropped) {
-                self.drawSegments(self.imageToAutoScanLoaded(20, 20, 20, 100));
-            } else {
-                self.drawSegments(self.imageToAutoScanLoaded(this.whiteSpaceParam, this.maxFontLineWidthParam,
-                    this.minTextWidthParam, this.greyScaleParam));
-            }
+            let segments = self.imageToAutoScanLoaded(this.whiteSpaceParam, this.maxFontLineWidthParam,
+                this.minTextWidthParam, this.greyScaleParam);
+            self.cropAndScanNamePlate(segments);
         });
     }
 
@@ -820,7 +839,7 @@ class CharManagementFormViewController extends CharManagementController {
             minTextWidthParam, greyScaleParam);
     }
 
-    drawSegments(segments) {
+    prepareSegments(segments) {
         if (this.autoScans.length > 0) {
             return;
         }
@@ -830,19 +849,23 @@ class CharManagementFormViewController extends CharManagementController {
             // if (seg.x1 > 2900) {
             //     continue;
             // }
-            if (seg.height >= 12 && seg.height < 400) {
+            if (seg.height >= 12) {
                 let newSeg = {
                     "x":             seg.x1 - 3,
-                    "y":             seg.y1 - 2,
+                    "y":             seg.y1 - 3,
                     "height":        seg.height + 5,
-                    "width":         seg.width - 12,
+                    "width":         seg.width - 3,
                     "rectangle":     null,
-                    "selectCommand": null
+                    "selectCommand": null,
+                    "fromNamePlate": seg.fromNamePlate ? true : false,
+                    "namePlateX":    seg.namePlateX,
+                    "namePlateY":    seg.namePlateY
                 };
                 let merged = false;
                 for (let j in this.autoScans) {
                     let existingSeg = this.autoScans[j];
-                    if (this.checkIfOverlap(existingSeg, newSeg) || this.checkIfOverlap(newSeg, existingSeg)) {
+                    if ((existingSeg.fromNamePlate == newSeg.fromNamePlate) &&
+                        (this.checkIfOverlap(existingSeg, newSeg) || this.checkIfOverlap(newSeg, existingSeg))) {
                         let newx = Math.min(existingSeg.x, newSeg.x);
                         let newy = Math.min(existingSeg.y, newSeg.y);
                         existingSeg.width =  Math.max(existingSeg.x + existingSeg.width, newSeg.x + newSeg.width) - newx;
@@ -1768,7 +1791,7 @@ class CharManagementFormViewController extends CharManagementController {
             bubbleRecord = bubbleRecord ? bubbleRecord : self.currentBubbleRecord;
             self.charDimEdited = false;
             if (charDimensionList && bubbleRecord) {
-                bubbleRecord.charDimProperties = JSON.stringify(self.charDimensionList);
+                bubbleRecord.charDimProperties = JSON.stringify(charDimensionList);
             } else {
                 self.charDimensionsList[self.currentBubbleRowIndex] = self.currentBubbleRow;
                 self.currentBubbleRecord.charDimProperties = JSON.stringify(self.charDimensionsList);
@@ -2582,6 +2605,9 @@ class CharManagementFormViewController extends CharManagementController {
             self.determineHighestSeg(self.segX, true);
             self.determineHighestSeg(self.segY, false);
             return;
+        } else {
+            self.stopAutoScan(false);
+            self.scope.$apply();
         }
     }
 
@@ -2658,61 +2684,97 @@ class CharManagementFormViewController extends CharManagementController {
         this.scope.$apply();
     }
 
-    cropNamePlate() {
+    cropAndScanNamePlate(segments) {
+        let self = this;
         if (this.xAxisSegCnt && this.yAxisSegCnt) {
             this.cropped = true;
             let xAxisSegArea = this.originalCanvas.width / this.xAxisSegCnt;
             let yAxisSegArea = this.originalCanvas.height / this.yAxisSegCnt;
-            let bufferCanvas = document.getElementById('cropped');
-            let bufferContext = bufferCanvas.getContext('2d');
-            bufferContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
-            bufferCanvas.width = this.originalCanvas.width;
-            bufferCanvas.height = this.originalCanvas.height;
-            bufferContext.drawImage(this.originalCanvas, 0, 0);
-            let originalContext = this.originalCanvas.getContext('2d');
-            originalContext.clearRect(0, 0, bufferCanvas.width, bufferCanvas.height);
-            let x = bufferCanvas.width - xAxisSegArea * (this.xAxisSegCnt / 2 + .5);
-            let y = bufferCanvas.height - yAxisSegArea;
-            let width = bufferCanvas.width - x;
-            let height = bufferCanvas.height - y;
-            this.originalCanvas.width = width * 2.5;
-            this.originalCanvas.height = height * 2.5;
-            originalContext.drawImage(bufferCanvas, x, y,
-                width, height, 0, 0, this.originalCanvas.width, this.originalCanvas.height);
-            this.prepareEaselCanvas();
+            let namePlateContext = this.namePlateCanvas.getContext('2d');
+            // namePlateContext.clearRect(0, 0, this.namePlateCanvas.width, this.namePlateCanvas.height);
+            // this.namePlateCanvas.width = this.originalCanvas.width;
+            // this.namePlateCanvas.height = this.originalCanvas.height;
+            // namePlateContext.drawImage(this.originalCanvas, 0, 0);
+            // let originalContext = this.originalCanvas.getContext('2d');
+            // originalContext.clearRect(0, 0, this.namePlateCanvas.width, this.namePlateCanvas.height);
+            let x = this.originalCanvas.width - xAxisSegArea * (this.xAxisSegCnt / 2 + .5);
+            let y = this.originalCanvas.height - yAxisSegArea;
+            let width = this.originalCanvas.width - x;
+            let height = this.originalCanvas.height - y;
+            this.namePlateCanvas.width = width * 2.5;
+            this.namePlateCanvas.height = height * 2.5;
+            namePlateContext.drawImage(this.originalCanvas, x, y,
+                width, height, 0, 0, this.namePlateCanvas.width, this.namePlateCanvas.height);
+            this.imageToAutoScan.load(this.namePlateCanvas.toDataURL('image/png'), function() {
+                let namePlateSegments = self.imageToAutoScanLoaded(20, 20, 20, 100);
+                self.prepareSegments(self.mergeSegments(segments, namePlateSegments, x, y));
+            });
+        } else {
+            this.prepareSegments(segments);
         }
-        // this.imageToAutoScan.load(self.bufferCanvas.toDataURL('image/png'), function() {
-        //     // self.drawSegments(self.imageToAutoScanLoaded(this.whiteSpaceParam, this.maxFontLineWidthParam,
-        //     //     this.minTextWidthParam, this.greyScaleParam));
-        //     self.drawSegments(self.imageToAutoScanLoaded(this.whiteSpaceParam, this.maxFontLineWidthParam,
-        //              this.minTextWidthParam, this.greyScaleParam));
-        // });
     }
 
     applyGlobalTolerances() {
         this.domain.bubbleList.forEach(bubble => {
             if (bubble.bubbleType != "H" && bubble.bubbleState == "N") {
-                this.charDimensionsList = JSON.parse(bubble.charDimProperties);
-                this.charDimensionsList.forEach(critRow => {
-                    if (!critRow.bilateralTolerance && critRow.target) {
-                        if (critRow.rowText.includes("°")) {
-                            critRow.bilateralTolerance = this.charManagementRecord.angleTol;
-                        } else if (cr) {
+                let charDimensionsList = JSON.parse(bubble.charDimProperties);
+                if (charDimensionsList && charDimensionsList.length > 0) {
+                    let needUpdate = false;
+                    charDimensionsList.forEach(critRow => {
+                        if (!critRow.bilateralTolerance && critRow.target) {
                             let decPlace = critRow.target.toString().indexOf(".");
-                            if (decPlace > -1) {
-                                let decCnt = critRow.target.toString().length - decPlace - 1;
-                                if (decCnt == 2) {
-                                    critRow.bilateralTolerance = this.charManagementRecord.decimalTolXX;
-                                } else if (decCnt == 3) {
-                                    critRow.bilateralTolerance = this.charManagementRecord.decimalTolXXX;
+                            if (critRow.rowText.includes("°")) {
+                                critRow.bilateralTolerance = decPlace == -1 ?
+                                    this.charManagementRecord.angleTol : this.charManagementRecord.angleTolX;
+                            } else {
+                                if (decPlace > -1) {
+                                    let decCnt = critRow.target.toString().length - decPlace - 1;
+                                    if (decCnt == 1) {
+                                        critRow.bilateralTolerance = this.charManagementRecord.decimalTolX;
+                                    } else if (decCnt == 2) {
+                                        critRow.bilateralTolerance = this.charManagementRecord.decimalTolXX;
+                                    } else if (decCnt == 3) {
+                                        critRow.bilateralTolerance = this.charManagementRecord.decimalTolXXX;
+                                    }
+                                } else {
+                                    critRow.bilateralTolerance = this.charManagementRecord.decimalTol;
                                 }
                             }
+                            if (critRow.bilateralTolerance) {
+                                needUpdate = true;
+                            }
                         }
+                    });
+                    if (needUpdate) {
+                        this.charDimModified();
+                        this.updateCharDimProperties(this, charDimensionsList, bubble);
                     }
-                });
-                this.updateCharDimProperties(this, charDimensionsList, bubble);
+                }
             }
         });
+    }
+
+    mergeSegments(segments, namePlateSegments, x, y) {
+        segments = segments.filter(seg => seg.x1 < x || seg.y1 < y);
+        namePlateSegments.forEach(seg => {
+            seg.fromNamePlate = true;
+            seg.namePlateX = x;
+            seg.namePlateY = y;
+            segments.push(seg);
+        });
+        return segments;
+    }
+
+    checkToleranceText(text) {
+        if (this.detectionParams.fromNamePlate) {
+            if (text.includes("°")) {
+                this.charManagementRecord.angleTolX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
+            } else if (text.includes("XXX")) {
+                this.charManagementRecord.decimalTolXXX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
+            } else if (text.includes("XX")) {
+                this.charManagementRecord.decimalTolXX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
+            }
+        }
     }
 }
 
