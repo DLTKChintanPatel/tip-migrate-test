@@ -1,4 +1,4 @@
-// LINT_TAG 52D9BF86F90A7500FB2EAB3A57FD43AF5AFCC0278784FF406605BB29B9DAC1D0
+// LINT_TAG 67845D2385B1765CCF91A716524B282A6508200EEE8553B98124D75BF25E0E70
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -105,7 +105,7 @@ class NcTaskPlanController extends NonconformanceController {
         // this.ncPwadmin.allowTaskEditOutOfSeq = 'F'
         //TEST DATA
         this.ncRecord = this.ncDomainData.ncRecord;
-        if ( !this.gridCanEdit || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "F" ) {
+        if ( !this.gridCanEdit || this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "F" ) {
             this.addDeleteDisable = true;
         }
         if ( this.ncPwadmin.allowTaskPlanSequence == "F" || this.recordIsViewOnly) {
@@ -445,7 +445,7 @@ class NcTaskPlanController extends NonconformanceController {
             }
 
             if ( editAccess ) {
-                if ( ( this.ncRecord.ncStatus == 'WPD' || this.ncRecord.ncStatus == 'WD' || this.ncRecord.ncStatus == 'WCL' ) && !this.recordIsViewOnly && isEditable ) {
+                if ( ( this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WPD' || this.ncRecord.ncStatus == 'WD' || this.ncRecord.ncStatus == 'WCL' ) && !this.recordIsViewOnly && isEditable ) {
                     if ( e.column.dataField === 'inspectComplete' && e.data.inspectCompleteIsEditable ) {
                         $log.info( ' Before inspectComplete', e.data.inspectComplete );
                         if ( this.ncPwadmin.allowMarkInspectComplete == 'F' && this.ncPwadmin.allowRemoveTaskComplete == 'F' ) {

@@ -177,6 +177,17 @@
                         <input type="checkbox" ng-disabled="vm.addBusinessUnit.buType != 'MASTER'" ng-model="vm.addBusinessUnit.inspMbuLevel"/>
                     </div>
                 </div> -->
+                <div class="row" style="padding:2px">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3" style="text-align:center">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TIMEZONE}}">{{vm.vari[0].TIMEZONE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <select class="form-control" ng-model="vm.addBusinessUnit.timeZoneInfo"
+                                ng-options="x.label for x in vm.domain.allTimeZoneList">
+                        </select>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
