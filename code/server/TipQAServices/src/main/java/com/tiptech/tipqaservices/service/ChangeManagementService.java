@@ -1,4 +1,4 @@
-// LINT_TAG DAE2F88DB25D0FEA176D71FA1F19C1C4DE7C1617B27A2433E0B975AE13C854F0
+// LINT_TAG A2FF44F7AD1BE8DCF2A03FC744111B88352F92F2D69FDE87FE0681C4AC365C9F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -760,7 +760,8 @@ public class ChangeManagementService {
         List<CmTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
         List<CmTaskPlan> cmTaskPlanList = cmTaskPlanDAO.getCmTaskPlanListByCmsn(session, req.getBusinessUnit(), req.getCmsn());
         if(!isTaskPlansComplete(cmTaskPlanList) && "WP".equals(cmRecord.getCmStatus())) {
-            validationFailMessage = "RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED";
+            response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
+            return response;
         }
         if ("WA".equals(nextStatus)) {
             approvalsList = cmTypeDAO.getCmTypeApprGroupRelList(typeHist.getType(), buList);
@@ -937,12 +938,10 @@ public class ChangeManagementService {
             cmApprList.add(addNewRequirementInApqApprovals(session, cmRecord, relation.getGroupId(), order));
             order = order + 1;
         }
-        if (!cmApprList.isEmpty()) {
-            reassignGroupId = cmApprList.get(0).getPresp();
-        }
-        if ("T".equals(typeHist.getAutoAssignAuthorWa())) {
-            reassignGroupId = cmRecord.getCmInspector();
-        }
+
+        reassignGroupId = "T".equals(typeHist.getAutoAssignAuthorWa()) ? cmRecord.getCmInspector()
+                : !cmApprList.isEmpty() ? cmApprList.get(0).getPresp() : reassignGroupId;
+
         req.setCmApprList(cmApprList);
         return reassignGroupId;
     }
