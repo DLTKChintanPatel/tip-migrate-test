@@ -5917,10 +5917,12 @@ public class InterfaceToTipQaDataService {
         String uniqueIdentifier = "";
         int agentRecordProcessCount = 0;
         List<RiRecord> receiversToAutomate = new ArrayList<>();
-
         try {
+            Map<String, Integer> receiverDatesCountMap = new HashMap<>();
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
-
+            if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+                receiverDatesCountMap = getReceiverDatesRecordCount(stgReceivers, agentInfo);
+            }
             if(stgReceivers != null) {
                 agentRecordProcessCount = stgReceivers.size();
             }
@@ -5939,7 +5941,8 @@ public class InterfaceToTipQaDataService {
                     } else  if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
-                        Boolean response = processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO);
+                        Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId,
+                                logs, receiversToAutomate);
                         if (response) {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
@@ -6365,7 +6368,8 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, List<RiRecord> receiversToautomate, String uniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, String businessUnit, AgentInfoDTO agentInfo,
+                                                  long logId, List<AgentLogDTO> logs, List<RiRecord> receiversToautomate) throws Exception {
         Boolean response = false;
         Boolean newRecord = false;
         boolean isCombined = false;
@@ -6380,6 +6384,9 @@ public class InterfaceToTipQaDataService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
         businessUnits.add(gBusinessUnit.getParentBu());
+        if(!shouldProcessReceiverRecord(stgReceiver, agentInfo, logId, logs, receiverDatesCountMap)) {
+            return false;
+        }
         List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits,
                 stgReceiver.getPartNumber());
         Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
@@ -10206,41 +10213,4 @@ stgSpecificCriteria.getSiteCode() : null,
         agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentName);
         agentLog.pushAgentLogDetail(logDTO.getLogId(), logDTO.getAgentInfo(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentName + " Agent");
     }
-
-    public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
-        if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
-            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
-            return interfaceProfile.getTimeZoneId();
-        } else {
-            return businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
-        }
-    }
-
-    private Map<String, Boolean> getTimeZoneConversionFields(Object object) {
-        Class className = object.getClass();
-        if(timezoneConversionFieldMap.containsKey(className)) {
-            return timezoneConversionFieldMap.get(className);
-        }
-        String[] properties = new String[0];
-        Map<String, Boolean> propertiesMap = new HashMap<>();
-        if(className.equals(GRepairOrders.class)) {
-            properties = new String[] {"dateCreated", "dateClosed"};
-        } else if(className.equals(RiRecord.class)) {
-            properties = new String[] {"dateRec", "dateCompleted"};
-        } else if (className.equals(SnBomLower.class)) {
-            properties = new String[] {"llEffectStartDate", "llEffectEndDate", "llComponentReleaseDate"};
-        } else if(className.equals(GWorkOrders.class)) {
-            properties = new String[]{"jobDate", "schCompletDate", "configEffDate"};
-        } else if(className.equals(RiPoLineItem.class)) {
-            properties = new String[]{"processDate"};
-        } else if(className.equals(Nonconform.class)) {
-            properties = new String[] {"ncDateCreat"};
-        }
-        for(String property : properties) {
-            propertiesMap.put(property, true);
-        }
-        timezoneConversionFieldMap.put(className, propertiesMap);
-        return propertiesMap;
-    }
-
 }
