@@ -1,4 +1,4 @@
-// LINT_TAG DB8817D6E9B5C98E2103FF8845B784F65FB143CD4627AC0E425086B8A3003BA3
+// LINT_TAG A7310C9DE9512A91FB5E80CA4237DC036291FE76F591CD892443C9CEC8F097E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -392,6 +392,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case CM:
+                    if ( "T".equals( acidsRec.getReceiveCmEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
@@ -436,6 +441,7 @@ public class ApprovalGroupService {
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RI.toString(), new HashSet<>() );
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.FME.toString(), new HashSet<>() );;
         approvalGrpByModule.put( EnumTypes.MODULE_NAME.RSK.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.CM.toString(), new HashSet<>() );
     }
 
     public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
@@ -500,18 +506,9 @@ public class ApprovalGroupService {
             PropertyHelper.copyProperties(req, group);
             isNew = true;
         } else {
-            if(req.getBeingUpdatedFromAgent()) {
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("Duplicate Approval Group Already Exists.");
-                return response;
-            }
-            group.setGroupName(req.getGroupName());
-            if(req.getForceLoginidUse() != null) {
-                group.setForceLoginidUse(req.getForceLoginidUse());
-            }
-            if(req.getSendReminderEmail() != null) {
-                group.setSendReminderEmail(req.getSendReminderEmail());
-            }
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("Duplicate Approval Group Already Exists.");
+            return response;
         }
         if(req.getRStatus() == null || isNew) {
             group.setRStatus("A");
@@ -591,6 +588,10 @@ public class ApprovalGroupService {
                 break;
             case "FME":
                 result = loginIdObj.getReceiveFmeEmail();
+                break;
+            case "CM":
+                result = "T";   // todo: Need to remove this line and un-comment the line below.
+                //result = loginIdObj.getReceiveCmEmail();
                 break;
             default:
                 break;

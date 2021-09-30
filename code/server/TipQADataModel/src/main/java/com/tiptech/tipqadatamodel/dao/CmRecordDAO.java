@@ -1,7 +1,8 @@
-// LINT_TAG 566B745F74143A869E307FF1082C189706E1B7611AF77CBA1088DE24A4754112
+// LINT_TAG 8E21BDAF60E028A5E225720555FA506F3E384DE78E614306B4D00DBD56680089
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
+import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmRecordHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -39,7 +40,7 @@ public class CmRecordDAO extends BaseDAO{
         return querySingle(session, CmRecord.class, conditions);
     }
 
-    public Boolean saveOrUpdate(Session session, CmRecord cmRecord) {
+    public Boolean saveOrUpdateCmRecord(Session session, CmRecord cmRecord) {
         ZNextId zNextIdCm;
         if(cmRecord.getCmsn() == 0){
             zNextIdCm = getNext("CM_RECORD", cmRecord.getBusinessUnit(), "CMSN");
@@ -312,5 +313,23 @@ public class CmRecordDAO extends BaseDAO{
         query.setParameter("cmsn", cmsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
+    }
+
+    public List<CmAppr> getApprovalsForCmRecord(Session session, long cmsn, String businessUnit, boolean onlyOpen) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<QueryCondition> queryConditionList = new ArrayList<>();
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        queryConditionList.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if(onlyOpen) {
+            queryConditionList.add(new QueryCondition(ConditionType.NULL, "approvalStatus", null));
+            queryConditionList.add(new QueryCondition(ConditionType.NULL, "datetimeAppr", null));
+        }
+        return queryList(CmAppr.class, queryConditionList, session);
+    }
+
+    public void saveObject(Session session, Object object) {
+        session.save(object);
     }
 }

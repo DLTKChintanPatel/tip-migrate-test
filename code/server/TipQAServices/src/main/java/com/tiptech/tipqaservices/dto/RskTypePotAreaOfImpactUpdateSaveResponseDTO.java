@@ -1,17 +1,17 @@
-// LINT_TAG 442B257F94996CD64A86452117A53C38ECEA26F53B0A8A483B2F3B81E33719B0
+// LINT_TAG 61FE20F5568F4A4F252386715582FE2ADB267A2A07DFD568CE2CED27EF7E66EF
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.RskTypePotAreaOfImpact;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.RskTypePotAreaOfImpactRelDTO;
 
 public class RskTypePotAreaOfImpactUpdateSaveResponseDTO extends BaseDTO {
-    private RskTypePotAreaOfImpactRelDTO rskTypePotAreaOfImpactRelRecord;
+    private RskTypePotAreaOfImpact rskTypePotAreaOfImpactRelRecord;
 
-    public RskTypePotAreaOfImpactRelDTO getRskTypePotAreaOfImpactRelRecord() {
+    public RskTypePotAreaOfImpact getRskTypePotAreaOfImpactRelRecord() {
         return rskTypePotAreaOfImpactRelRecord;
     }
 
-    public void setRskTypePotAreaOfImpactRelRecord(RskTypePotAreaOfImpactRelDTO rskTypePotAreaOfImpactRelRecord) {
+    public void setRskTypePotAreaOfImpactRelRecord(RskTypePotAreaOfImpact rskTypePotAreaOfImpactRelRecord) {
         this.rskTypePotAreaOfImpactRelRecord = rskTypePotAreaOfImpactRelRecord;
     }
 }

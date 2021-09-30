@@ -1,4 +1,4 @@
-// LINT_TAG AFD8F8868E5193A00C5B0D8D1CA4B18469C5C47210E97C1187CB6708BDCAB4C
+// LINT_TAG 8454F2CE4E5C0BD7679C937742FDC0FFAAF3F24984BCDA6EE004538AAE693C8C
 package com.tiptech.dbupdaterapplication.utils;
 
 public final class Enums {
@@ -37,4 +37,24 @@ public final class Enums {
             return value;
         }
     }
+
+    public enum TEXT_STYLE {
+        REGULAR("REGULAR"),
+        ITALIC("ITALIC"),
+        BOLD("BOLD"),
+        UNDERLINE("UNDERLINE"),
+        BOLD_ITALIC("BOLD_ITALIC"),
+        BOLD_UNDERLINE("BOLD_UNDERLINE"),
+        ITALIC_UNDERLINE("ITALIC_UNDERLINE"),
+        BOLD_ITALIC_UNDERLINE("BOLD_ITALIC_UNDERLINE");
+
+        private final String value;
+        TEXT_STYLE(String value) { this.value = value; }
+
+        public String getValue() {
+            return value;
+        }
+
+    }
+
 }

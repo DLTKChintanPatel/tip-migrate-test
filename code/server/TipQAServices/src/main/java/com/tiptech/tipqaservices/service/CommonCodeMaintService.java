@@ -1,4 +1,4 @@
-// LINT_TAG 152B17F7B8C5CFA4F140D4D3C1F034343ACD8B66E76AA86CBFF52633E8456D2E
+// LINT_TAG 2B1B5A3ABD1193301C0C6E15260175BD0EFD19AAB558110DBD1B91C03D8BF815
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -574,6 +574,8 @@ import com.tiptech.tipqaservices.dto.EventLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EventRequestDTO;
+import com.tiptech.tipqaservices.dto.EventResponseDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FailureModeListRequestDTO;
@@ -1229,6 +1231,14 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public EventResponseDTO getEvent(EventRequestDTO request) throws Exception {
+        EventResponseDTO response = new EventResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        response.setEvent(snEventDAO.getEvent(request.getEventType(), request.getrStatus(), businessUnits));
+        return response;
+    }
+
     public EventAuditListResponseDTO getEventAudit(EventListRequestDTO request) throws Exception {
         EventAuditListResponseDTO response = new EventAuditListResponseDTO();
         response.setEventAuditList(snEventDAO.getEventAudit(request.getEventType(), request.getBusinessUnit()));
@@ -1621,12 +1631,13 @@ public class CommonCodeMaintService {
 
     public WorkOrderTypeUpdateResponseDTO updateSaveWorkOrderType(WorkOrderTypeUpdateRequestDTO request) throws Exception {
         WorkOrderTypeUpdateResponseDTO response = new WorkOrderTypeUpdateResponseDTO();
-        GWorkOrderType workOrderType = workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GWorkOrderType workOrderType = workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits);
         if(workOrderType != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_WORK_ORDER_TYPE");
         } else {
             workOrderDAO.updateSaveWorkOrderType(request.getWorkRecord(), request.isIsNew());
-            response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), request.getBusinessUnit()));
+            response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits));
         }
         return response;
     }
@@ -2192,9 +2203,10 @@ public class CommonCodeMaintService {
         String personnelTitle = request.getPersonnelTitle();
         String personnelTitleDesc = request.getPersonnelTitleDesc();
         String rStatus = request.getrStatus();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         String businessUnit = userInfo.getBusinessUnit();
         if((!("I").equals(rStatus)) && !request.getReactivate() && acPersonnelTitlePk == 0) {
-            AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnit, personnelTitle);
+            AcPersonnelTitle personalTitleRecordFromDb = accessControlDAO.getPersonnelTitleRecord(businessUnits, personnelTitle);
             if(!isNull(personalTitleRecordFromDb)) {
                 if(personalTitleRecordFromDb.getRStatus().equals("A")) {
                     response.setMessage("ACTIVE_RECORD_EXIST");

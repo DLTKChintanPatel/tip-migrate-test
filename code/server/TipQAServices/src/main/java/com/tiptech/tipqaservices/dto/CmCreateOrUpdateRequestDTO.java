@@ -1,4 +1,4 @@
-// LINT_TAG 67E158E130C68891E9835C403463AB503865658E89787D58E5B4776199E77A1
+// LINT_TAG DA490F7B478CE54403B84B3C5807FFA4484216C2512B6D0E36EC0C085A66DA9C
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CmRecord;
@@ -13,9 +13,9 @@ public class CmCreateOrUpdateRequestDTO extends BaseRequestDTO {
     private String conditions;
     private String screenName;
     // memo text fields
-//    private String processingCommentText;
-//    private String riskAssessmentCommentText;
-//    private String closureCommentText;
+    private String processingCommentText;
+    private String changeDescCommentText;
+    private String reasonForChangeCommentText;
 
     public CmRecord getCmRecord() {
         return cmRecord;
@@ -71,5 +71,29 @@ public class CmCreateOrUpdateRequestDTO extends BaseRequestDTO {
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
+    }
+
+    public String getProcessingCommentText() {
+        return processingCommentText;
+    }
+
+    public void setProcessingCommentText(String processingCommentText) {
+        this.processingCommentText = processingCommentText;
+    }
+
+    public String getChangeDescCommentText() {
+        return changeDescCommentText;
+    }
+
+    public void setChangeDescCommentText(String changeDescCommentText) {
+        this.changeDescCommentText = changeDescCommentText;
+    }
+
+    public String getReasonForChangeCommentText() {
+        return reasonForChangeCommentText;
+    }
+
+    public void setReasonForChangeCommentText(String reasonForChangeCommentText) {
+        this.reasonForChangeCommentText = reasonForChangeCommentText;
     }
 }

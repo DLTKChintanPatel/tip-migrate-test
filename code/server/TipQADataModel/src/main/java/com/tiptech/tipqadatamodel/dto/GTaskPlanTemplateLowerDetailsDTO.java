@@ -1,4 +1,4 @@
-// LINT_TAG 614B4A724A1F65227876EB247ED44C0DD7393B2AC1C0759969646A14DAD1913C
+// LINT_TAG 612895C04366A6AAFCD086870500BBA233FF75404600E85A21FC63ADFA5B633C
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -18,6 +18,7 @@ public class GTaskPlanTemplateLowerDetailsDTO {
      private String taskCompletion;
      private String header;
      private String riskAssessmentReq;
+     private String isUpdating;
 
     public GTaskPlanTemplateLowerDetailsDTO() {
     }
@@ -149,5 +150,13 @@ public class GTaskPlanTemplateLowerDetailsDTO {
 
     public void setHeader(String header) {
         this.header = header;
+    }
+
+    public String getIsUpdating() {
+        return isUpdating;
+    }
+
+    public void setIsUpdating(String isUpdating) {
+        this.isUpdating = isUpdating;
     }
 }
