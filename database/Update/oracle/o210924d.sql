@@ -11,8 +11,8 @@
 DECLARE 
 	filename VARCHAR(10);
 	res NUMBER;
-	ex NUMBER;
-
+	already_not_null EXCEPTION;
+	PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
   filename := 'o210924d';
   res := update_begin_step(filename, '10.0.0.16');
@@ -27,13 +27,12 @@ BEGIN
 		-- ----------------------------------------------------------------------
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
-		Select count(*) into ex
-			from user_tab_cols
-			where upper(column_name) = 'CONDITIONAL_FORMAT_ID' and upper(table_name) = 'CONDITIONAL_FORMAT';
-			
-		if (ex = 0) then
+		BEGIN
 			execute immediate 'ALTER TABLE CONDITIONAL_FORMAT MODIFY CONDITIONAL_FORMAT_ID NOT NULL';
-		end if;
+		EXCEPTION
+		  WHEN already_not_null THEN
+			NULL;
+		END;
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------
