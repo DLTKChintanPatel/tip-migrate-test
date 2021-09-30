@@ -104,6 +104,18 @@
                     {{vm.vari[0].CM_TYPE_RELATIONS}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="{'active': 'app.cmtype.cmtypenotifications.**'}">
+                <a id="nav_tab_cm_type_notifications" ng-attr-title="{{vm.vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" 
+                    ui-sref="app.cmtype.cmtypenotifications.cmnotification" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].NOTIFICATIONS}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_cm_type_relations" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-label" 
+                    ui-sref="app.cmtype.cmtypecomments" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].COMMENTS}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
