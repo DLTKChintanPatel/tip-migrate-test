@@ -359,6 +359,11 @@
                 <comment>Force Reassignment Comment. When checked (T) True, the user is required to enter text into the comment box when reassigning.</comment>
             </column>
         </property>
+        <property name="forceChangeDisposition" type="string">
+            <column name="FORCE_CHANGE_DISPOSITION" length="1" not-null="true" default="'F'">
+                <comment>Force Change Disposition. When checked (T) True, the user is required to enter change disposition value.</comment>
+            </column>
+        </property>
         <property name="resetEscIfReassign" type="string">
             <column name="RESET_ESC_IF_REASSIGN" length="1" not-null="true" default="'T'">
                 <comment>When reassigning a document (or an audit), reset escalation information: When checked (true), the system will reset escalation information.</comment>
