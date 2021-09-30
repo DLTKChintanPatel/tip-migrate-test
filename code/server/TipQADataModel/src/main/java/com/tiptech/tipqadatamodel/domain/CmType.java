@@ -1,4 +1,4 @@
-// LINT_TAG 7AE9A4401C192AAF31519EE0E717B871B4E8E30E78C709EB8A7B90E582A8E491
+// LINT_TAG 285A962519E9E20E4DD364359B06C1F1B060B19578BC91A8021729E273EB6973
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -766,14 +766,6 @@ public class CmType extends DomainBase {
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
-
-    /*public String getUsingCaTrace() {
-        return usingCaTrace;
-    }
-
-    public void setUsingCaTrace(String usingCaTrace) {
-        this.usingCaTrace = usingCaTrace;
-    }*/
 
     public String getForceChangeDisposition() {
         return forceChangeDisposition;
