@@ -1,4 +1,4 @@
-// LINT_TAG A78C643CC71FAD5BACFA3CA4EAF7285E23EB8DB69009310A54EC5D11F16429BA
+// LINT_TAG A9784932AA8678C942CC4B3CEBAD3763035E130AC1D1DAFB7C4D3C205C222BE4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -155,7 +155,7 @@ class SourceCreateController extends ComponentController {
             return;
         }
         this.siPartTraceBySerialNumber = itemMasterRecord.traceBySerialNumber;
-        this.isLotControlled = (itemMasterRecord.traceByHeatCode == 'T' || itemMasterRecord.traceByLotCode
+        this.isLotControlled = (itemMasterRecord.traceByHeatCode == 'T' || itemMasterRecord.traceByLotCode == 'T'
                 || itemMasterRecord.traceByDateCode == 'T') ? 'T' : 'F';
     }
 
