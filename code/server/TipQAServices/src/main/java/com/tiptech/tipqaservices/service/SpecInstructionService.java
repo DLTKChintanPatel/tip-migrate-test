@@ -1,4 +1,4 @@
-// LINT_TAG 90574529D7FD29332330CD4E4E447C6899810B98270A1912E53660CEC9F802D9
+// LINT_TAG 4C60BC98A6333C7926043AB33D11E1E4F7490F09569B5EC94F2DF0C44E31FE66
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -176,6 +176,11 @@ public class SpecInstructionService {
             }
 
             copyInstructionAttachmentsSns(instruction, attachmentSns, attachmentSnsViewableOnly);
+
+            // Don't need to go through instruction logic if instruction is blank.
+            if(instruction.getSpecInstMtsn() == null) {
+                continue;
+            }
 
             MemoRequestDTO memoRequestDTO = new MemoRequestDTO("SN", instruction.getRStatus(), instruction.getSpecInstMtsn(), instruction.getBusinessUnit());
             MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, instruction.getBusinessUnit());
