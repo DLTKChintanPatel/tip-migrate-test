@@ -1,4 +1,4 @@
-// LINT_TAG C03E261A76548AD0A889A4588CC5B307E40665E3418F878DB7C29155D9E1B137
+// LINT_TAG 8956FEA2960FF886683EE86D8A5AAAAB651FDAF366CE5809964F37EC4C5091C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5939,15 +5939,13 @@ public class InterfaceToTipQaDataService {
                     } else  if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
-                        Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId,
-                                logs, receiversToAutomate);
+                        Boolean response = processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO);
                         if (response) {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
                                 EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
-                                processSubAgentReceiverDates(businessUnit, agentInfo, logId, stgReceiver, logs);
-                                interfaceAgentNotificationService.handleAgentNotifications(stgReceiver, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                                processSubAgentReceiverDates(businessUnit, stgReceiver, uniqueIdentifier, interfaceAgentLogDTO);
                             }
                         }
                     }
@@ -5967,8 +5965,11 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private void processSubAgentReceiverDates(String businessUnit, AgentInfoDTO agentInfo, long logId,
-                                              StgReceiver receiver, List<AgentLogDTO> logs) throws Exception {
+    private void processSubAgentReceiverDates(String businessUnit, StgReceiver receiver, String recieverUniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+
         if (!matchLotQtyWithReceiverDates(receiver.getReceiverNum(), receiver.getLotQty(), businessUnit)) {
             String errorMessage = "Receiver Number: " + receiver.getReceiverNum() + " Either there is no " +
              "corresponding LOT_QTY " + "or the sum of the LOT_QTY in STG_RECEIVER_DATES doesn't match with the " +
@@ -5976,6 +5977,7 @@ public class InterfaceToTipQaDataService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage,
                     logs);
             stgReceiverDAO.updateReceiverDateError(receiver.getReceiverNum(), errorMessage, businessUnit);
+            interfaceAgentNotificationService.handleAgentNotifications(errorMessage, recieverUniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             return;
         }
 
@@ -5985,8 +5987,8 @@ public class InterfaceToTipQaDataService {
             stgReceiverDAO.deleteExistingReceiverDatesRecord(receiver.getReceiverNum(), businessUnit);
         }
         for (StgReceiverDates receiverDate : stgReceiverDates) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "Receiver Dates Record: Receiver Num " + receiver.getReceiverNum(), logs);
+            String uniqueIdentifier = "Receiver Dates Record -  Receiver Num: " + receiver.getReceiverNum();
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
             SrReceiver srReceiver = getDefaultSrReceiver();
             copyProperties(receiver, srReceiver);
             copyProperties(receiverDate, srReceiver);
@@ -6003,6 +6005,7 @@ public class InterfaceToTipQaDataService {
             ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, receiverDate);
             receiverDate.setrStatus(saveResult ? "C" : "E");
             stgReceiverDAO.saveReceiverDates(receiverDate, false, logId, agentInfo, logs);
+            interfaceAgentNotificationService.handleAgentNotifications(receiverDate, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
         }
     }
 
@@ -6362,14 +6365,17 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, String businessUnit, AgentInfoDTO agentInfo,
-                                                  long logId, List<AgentLogDTO> logs, List<RiRecord> receiversToautomate) throws Exception {
+    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, List<RiRecord> receiversToautomate, String uniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
         Boolean response = false;
         Boolean newRecord = false;
         boolean isCombined = false;
         boolean prefixReceiver = false;
         boolean previouslyCombined = false;
         boolean isFromOracle = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
@@ -6668,6 +6674,7 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage(), logs,
                             stackTrace);
+                    logExceptionForAgent(e,"InterfaceToTipQaDataService.processTransactionTypeReceive", uniqueIdentifier, interfaceAgentLogDTO);
                     throw e;
                 }
 
@@ -6682,10 +6689,10 @@ public class InterfaceToTipQaDataService {
                                 "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process because it has already been processed with another Combined Receiver.",
                         logs);
             } else {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
-                                "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process since the receiving inspection has already been started.",
-                        logs);
+                String errorMsg = "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
+                        "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process since the receiving inspection has already been started.";
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
+                interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             }
             response = false;
         }
