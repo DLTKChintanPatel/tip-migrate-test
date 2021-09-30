@@ -1,4 +1,4 @@
-// LINT_TAG 13C27FF161CD8E1E6B466AEB7102AFEEB5A0E289CB75CA6C6B200F7FAB7BFC0C
+// LINT_TAG FE89DA775CBBC3FBACD33C7DB759914D07BFC450A129F8B1D4158F8FB55F301A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7237,7 +7237,7 @@ public class InterfaceToTipQaDataService {
                     loginIdLowercase = stgPersonnel.getLoginid().toLowerCase();
                 }
                 if (!isNullorEmpty(loginAliasLowercase)) {
-                    loginAliasLowercase = loginIdLowercase.toLowerCase();
+                    loginAliasLowercase = loginAliasLowercase.toLowerCase();
                 }
                 uniqueIdentifier = "Personnel record - Personnel Id: " + stgPersonnel.getPersonnelId();
 
