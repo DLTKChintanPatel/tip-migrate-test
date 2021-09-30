@@ -1,4 +1,4 @@
-// LINT_TAG B4D71115F51522DA5BD9724BC00B68A5A50AD6E8472805E589AC32EF61DF7CE7
+// LINT_TAG A81A03D1214D99C1162AAE8137828631B9216D07F474DA1DD2FF7D0FD84147EA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1972,7 +1972,7 @@ public class ReceivingInspectionService {
                     }
                 }
             }
-            if (shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial | traceability)) {
+            if (shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getBeginningSn())) {
