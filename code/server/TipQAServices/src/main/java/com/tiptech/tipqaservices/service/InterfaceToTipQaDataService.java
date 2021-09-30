@@ -1,4 +1,4 @@
-// LINT_TAG 8956FEA2960FF886683EE86D8A5AAAAB651FDAF366CE5809964F37EC4C5091C6
+// LINT_TAG 3042ACE5C0DED7F5E6185425EAC4C83C1F15A8409A050685A84CDA82BEE1C548
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5917,10 +5917,12 @@ public class InterfaceToTipQaDataService {
         String uniqueIdentifier = "";
         int agentRecordProcessCount = 0;
         List<RiRecord> receiversToAutomate = new ArrayList<>();
-
         try {
+            Map<String, Integer> receiverDatesCountMap = new HashMap<>();
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
-
+            if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+                receiverDatesCountMap = getReceiverDatesRecordCount(stgReceivers, agentInfo);
+            }
             if(stgReceivers != null) {
                 agentRecordProcessCount = stgReceivers.size();
             }
@@ -5939,7 +5941,7 @@ public class InterfaceToTipQaDataService {
                     } else  if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
-                        Boolean response = processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO);
+                        Boolean response = processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO, receiverDatesCountMap);
                         if (response) {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
@@ -6365,7 +6367,8 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, List<RiRecord> receiversToautomate, String uniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, List<RiRecord> receiversToautomate,
+                                                  String uniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO, Map<String, Integer> receiverDatesCountMap) throws Exception {
         Boolean response = false;
         Boolean newRecord = false;
         boolean isCombined = false;
@@ -6380,6 +6383,9 @@ public class InterfaceToTipQaDataService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
         businessUnits.add(gBusinessUnit.getParentBu());
+        if(!shouldProcessReceiverRecord(stgReceiver, agentInfo, logId, logs, receiverDatesCountMap)) {
+            return false;
+        }
         List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits,
                 stgReceiver.getPartNumber());
         Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
@@ -10241,6 +10247,27 @@ stgSpecificCriteria.getSiteCode() : null,
         }
         timezoneConversionFieldMap.put(className, propertiesMap);
         return propertiesMap;
+    }
+
+    private Boolean shouldProcessReceiverRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs,
+                                                Map<String, Integer> receiverDatesCountMap) throws Exception {
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) &&
+                (!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0)) {
+            String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
+            throw new Exception(logtrace);
+
+        }
+        return true;
+    }
+
+    private Map<String, Integer> getReceiverDatesRecordCount(List<StgReceiver> stgReceivers, AgentInfoDTO agentInfo) {
+        List<String> distinctReceiverList = stgReceivers.stream()
+                .map(stgReceiver-> stgReceiver.getReceiverNum())
+                .distinct()
+                .collect(Collectors.toList());
+        return stgReceiverDAO.receiverDatesRecordCount(distinctReceiverList, agentInfo.getBusinessUnit(), "A");
     }
 
 }

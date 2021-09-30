@@ -5,7 +5,7 @@
        date: 09/24/2021
    versions: 10.0.0.16
       issue: TWJ-4547
-       desc: Alter the colums CONDITIONAL_FORMAT_ID in CONDITIONAL_FORMAT table as null
+       desc: Alter the colums CONDITIONAL_FORMAT_ID in CONDITIONAL_FORMAT table as not null
 */
 
 DECLARE @filename varchar(10)
