@@ -1,4 +1,4 @@
-// LINT_TAG DCBC7D774CF0500F63BAAC66E0EA98744A39CEEAE561BF2CE021B39EC48B2225
+// LINT_TAG 945364AD1F1500C2283E8389DCD52C8A7CE7961E6C37B695A15D8744C594969C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1606,6 +1606,7 @@ public class SupplierMasterService {
         //create new record in G_HOST_VENDOR_PART_STATUS if doesn't exist
         //If record already exist than updateRelation TRANSTAT = 'R'
         GVendor vendor = gVendorDAO.getGVendor(partStatus.getSupplierNumber(), partStatus.getBusinessUnit());
+        boolean isNewRecord = false;
         GHostVendorPartStatus gHostVendorPartStatus = srPartNumberStatusDAO.getGHostVendorPartStatus( partStatus.getSupplierNumber(), partStatus.getPartNumber(), partStatus.getBusinessUnit(), partStatus.getSiteCode(), partStatus.getHostOrganization() );
         if ( gHostVendorPartStatus == null ) {
             gHostVendorPartStatus = new GHostVendorPartStatus();
@@ -1614,6 +1615,7 @@ public class SupplierMasterService {
             if (!isNull(part)) {
                 gHostVendorPartStatus.setHostMrpType(part.getHostMrpType());
             }
+            isNewRecord = true;
         }
         BeanUtils.copyProperties( partStatus, gHostVendorPartStatus );
         gHostVendorPartStatus.setHostOrganizationAsl( partStatus.getHostOrganization() );
@@ -1622,7 +1624,7 @@ public class SupplierMasterService {
         if ( isDeleting ) {
             gHostVendorPartStatus.setTransType( "D" );
         } else {
-            gHostVendorPartStatus.setTransType( "A" );
+            gHostVendorPartStatus.setTransType( isNewRecord ? "A" : "U" );
         }
         gHostVendorPartStatus.setTranstat( "R" );
         srPartNumberStatusDAO.updateGHostVendorPartStatus( gHostVendorPartStatus );
