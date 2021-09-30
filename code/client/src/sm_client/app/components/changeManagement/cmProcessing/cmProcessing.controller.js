@@ -1,4 +1,4 @@
-// LINT_TAG 6587C9DAE9DE614364D3836EB10A91358F6EFC0D4B3C9E98F698FB57296BB52C
+// LINT_TAG F36977FE57CFD33FF146A260575529A7B4F2A8A64D740C4B9DFEC7011BCE0095
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -186,18 +186,25 @@ class CmProcessingController extends ChangeManagementController {
     /** Disable and enable field based on CM type */
     enableDisableField() {
         if (this.domain.getCmType()) {
-            this.setElementState("owner", "F", this.domain.getCmType().ownerValidate);
+            this.setElementState("owner", "F", this.domain.getCmType().ownerValidate, null);
+            this.setElementState("changeDisposition", this.isViewOnlyForNewStatus() ? "T" : "F", null, this.domain.getCmType().forceChangeDisposition);
         }
     }
 
-    setElementState(element, readOnlyValue, validateValue) {
+    setElementState(element, readOnlyValue, validateValue, forceRequired) {
         let uiElement = this.lookUpUIElementById[element];
         if (!uiElement) {
             return;
         }
         uiElement.isReadOnly = (readOnlyValue == 'T');
         uiElement.validationType = validateValue;
-        uiElement.isRequired = validateValue == 'V';
+        uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(forceRequired));
+        uiElement.forceRequired = this.isTrueValue(forceRequired);
+
+        if (!this.isFromUIConfig && element == 'changeDisposition') {
+            uiElement.isRequired = uiElement.isRequired && this.isCmStatusWp();
+            uiElement.forceRequired = uiElement.forceRequired && this.isCmStatusWp();
+        }
     }
 
     uiConfigSetup() {
@@ -221,6 +228,7 @@ class CmProcessingController extends ChangeManagementController {
             self.cmTypeDomain.recordEdited = true;
             self.cmTypeDomain.saveDataDisable = false;
             self.domain.getCmType().ownerValidate = self.lookUpUIElementById.owner.validationType;
+            self.domain.getCmType().forceChangeDisposition = self.lookUpUIElementById.changeDisposition.forceRequired;
         }
     }
 
@@ -798,14 +806,14 @@ class CmProcessingController extends ChangeManagementController {
                 "elementType":             "dropdownExtended",
                 "displayLabelID":          "CHANGE_DISPOSITION",
                 "isVisible":               this.showNonEngineeringRequestFields(),
-                "isRequired":              this.isCmStatusWp() && this.domain.getCmType() && this.domain.getCmType().reqChangeDisposition == 'T', // TODO: no such field in CM_TYPE
-                "isReadOnly":              this.isViewOnlyForNewStatus(),
+                "isRequired":              false,
+                "isReadOnly":              false,
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "changeDisposition",
                 "dropdownselection":       "changeDispositionList",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,

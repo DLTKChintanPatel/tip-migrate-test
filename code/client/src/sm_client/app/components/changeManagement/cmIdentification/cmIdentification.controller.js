@@ -1,4 +1,4 @@
-// LINT_TAG 3677B2DFB2348C1502EEB54468ED1E710A94C0BF503FE4D4C0A71EC9C1E6BE02
+// LINT_TAG B5B569AB2C326464841E0CDBF7327B2C7A385516EC79220F629A11E4A8E22E69
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -154,16 +154,6 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 this.setElementState(elementId, lockFieldValue, validateFieldValue, requiredFieldValue, forceRequiredValue);
             });
         }
-    }
-
-    isTrueValue(value) {
-        if (value == 'T') {
-            return true;
-        }
-        if (value == 'F') {
-            return false;
-        }
-        return value;
     }
 
     setElementState(element, readOnlyValue, validateValue, isRequired, forceRequired) {

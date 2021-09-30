@@ -1,4 +1,4 @@
-// LINT_TAG FDC09446254A8C7F2110F138C69404C9854D136E099D6D2582B41C5C3F70C93A
+// LINT_TAG 7C97D38E9D800831D31CA9552F58C62E6BCEC5E459CB9FF697CB3E6F739F8352
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -115,17 +115,17 @@ class CmTypeController extends ComponentController {
             "relation":   "AND",
             "conditions": [
                 {
-                    "columnValue":    1256, // TODO: need to change according to the order
-                    "operationValue": "430", // TODO: need to change according to the order
+                    "columnValue":    1265,
+                    "operationValue": "452",
                     "criteriaValue":  [ this.domain.currentSelectedRecord.type ]
                 },
                 {
-                    "columnValue":    1255, // TODO: need to change according to the order
+                    "columnValue":    1264,
                     "operationValue": "20",
                     "criteriaValue":  [ "VD" ]
                 },
                 {
-                    "columnValue":    1255, // TODO: need to change according to the order
+                    "columnValue":    1264,
                     "operationValue": "20",
                     "criteriaValue":  [ "CLS" ]
                 }
