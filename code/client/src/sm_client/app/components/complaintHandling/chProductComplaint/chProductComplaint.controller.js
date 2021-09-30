@@ -1,4 +1,4 @@
-// LINT_TAG 9270624CDF18BF727896462ED0D8C25C1B60329F5BF1C4B2F8938A49566E180C
+// LINT_TAG 4EA58830EBFD12FCBE9416746D4280F11CD5F2B6CD21D59C0F528F219E973887
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2909,6 +2909,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
         };
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
+        };
 
         gridConfig.showBorders = true;
 
@@ -2937,6 +2941,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
+        };
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
         };
 
         gridConfig.showBorders = true;

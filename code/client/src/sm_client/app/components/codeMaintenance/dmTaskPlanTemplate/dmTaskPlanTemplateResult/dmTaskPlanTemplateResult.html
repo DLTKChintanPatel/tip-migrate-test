@@ -39,7 +39,7 @@
             </div>
             <div ng-if="vm.domain.fromModule =='CM'" 
                 dx-check-box='{bindingOptions: {disabled: "vm.isFieldReadOnly()"}, text: vm.vari[0].APPLIES_TO_CM}'
-                ng-model="vm.record.appliesToCm" ng-change="vm.valueChanged()" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}" >
+                ng-model="vm.record.appliesToCM" ng-change="vm.valueChanged()" class="dx-check-box-font-fix" ng-attr-title="{{vm.vari[0].APPLIES_TO_CHANGE_MANAGEMENT}}" >
             </div>
         </div>
     </div>
@@ -91,6 +91,12 @@
             </div>
         </div>
     </fieldset>
+    <div class="fixed-footer-button page-content-full-width apq-task-plan-footer text-right">
+        <div class="div-display-inline">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isResequenceReadOnly()"
+                ng-click="vm.clickResequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
+        </div>
+    </div>
 </div>
 
 <!-- Find Form -->

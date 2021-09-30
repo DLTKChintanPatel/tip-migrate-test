@@ -17,8 +17,8 @@ class AssetRepairListController extends AssetRepairController {
         this.assetRepairService = assetrepairservice;
         this.domain = assetrepairdomain;
 
-        this.gridListContainer = this.enums.ASSET_CLASSIFICATION_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_CLASSIFICATION_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.ASSET_REPAIR_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.ASSET_REPAIR_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;

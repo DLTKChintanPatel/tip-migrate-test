@@ -1,4 +1,4 @@
-// LINT_TAG C4C6951E5CBB96953EF735DA336B1C46009D916C980069195F5994BA3EE7485E
+// LINT_TAG 7EB954AAB04FABCF551896AA1D4474C024F005454DB22BBEB5C6F56C8D55957E
 'use strict';
 
 class dataSegmentListService {
@@ -185,6 +185,16 @@ class dataSegmentListService {
                 "dataType":           'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToFME == 'T' || data.appliesToFME == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToCM',
+                "caption":            lang.APPLIES_TO_CM,
+                "dataType":           'boolean',
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.appliesToCM == 'T' || data.appliesToCM == true) ? true : false;
                     return cellvalue;
                 }
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 8A381C27BABD80066CD8047A4E70C2F38FF070C6E8BE4ED15E87FAC186D72DEE
+// LINT_TAG 1678A8B10E7FFCD9BDC0E8C2B71AACCC8E9BB5924701C871942C37689C1241A9
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -67,6 +67,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.appliesToAPQ = undefined;
         this.appliesToRSK = undefined;
         this.appliesToFME = undefined;
+        this.appliesToCM = undefined;
         this.appliesToFleetManagement = undefined;
         this.dataCaptureLevel = "";
         this.domain.deleteDisable = true;
@@ -100,6 +101,7 @@ class DataSegmentQueryController extends DataSegmentController {
             "appliesToAPQ":             this.appliesToAPQ == true ? "T" : (this.appliesToAPQ == false ? 'F' : this.appliesToAPQ),
             "appliesToRSK":             this.appliesToRSK == true ? "T" : (this.appliesToRSK == false ? 'F' : this.appliesToRSK),
             "appliesToFME":             this.appliesToFME == true ? "T" : (this.appliesToFME == false ? 'F' : this.appliesToFME),
+            "appliesToCM":              this.appliesToCM == true ? "T" : (this.appliesToCM == false ? 'F' : this.appliesToCM),
             "appliesToFleetManagement": this.appliesToFleetManagement == true ? "T" : (this.appliesToFleetManagement == false ? 'F' : this.appliesToFleetManagement),
             "dataCaptureLevel":         this.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,

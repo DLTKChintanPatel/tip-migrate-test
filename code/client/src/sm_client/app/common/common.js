@@ -1,4 +1,4 @@
-// LINT_TAG C2B4A3F36B89719F023BE5B4D03FFEDDA917221C838065729DC966E031D4BACD
+// LINT_TAG D85D3C891EA811E80CEE46BCDA9B3321A465ED941604A4A3ABF7D4D5D5492CF4
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -177,5 +177,29 @@ export default angular.module('app.common', [
                 });
             }
         };
-    });
+    })
+    .factory('sizeWatcher', [ '$interval', function ($interval) {
+        return function (element, rate) {
+            (this.update = () => {
+                this.dimensions = [ element.offsetWidth, element.offsetHeight ];
+            })();
+            this.monitor = $interval(this.update, rate, 0, false);
+            this.group = [ () => this.dimensions[0], () => this.dimensions[1] ];
+            this.cancel = () => $interval.cancel(this.monitor);
+        };
+    } ])
+    .directive('onResize', [ 'sizeWatcher', function (sizeWatcher) {
+        return {
+            "restrict": 'A',
+            "scope":    { "onResize": '&' },
+            "link":     function ($scope, $element, $attrs) {
+                let container = $element[0];
+                let watcher = new sizeWatcher(container, 200);
+                $scope.$watchGroup(watcher.group, values => {
+                    $scope.onResize(container.offsetWidth, container.offsetHeight);
+                });
+                $scope.$on('$destroy', watcher.cancel);
+            }
+        };
+    } ]);
 
