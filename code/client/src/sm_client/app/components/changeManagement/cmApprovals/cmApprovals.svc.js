@@ -1,4 +1,4 @@
-// LINT_TAG 88E9FC5F06948C91C1468EC03E6C3DA3991C5B207C397D532B38BCA1095826FE
+// LINT_TAG AA29D69FDF0063C7FE506FC3A49CF4F1D19B0EB63E7C41FBADA399821879B260
 'use strict';
 
 class CmApprovalsService {
@@ -22,12 +22,12 @@ class CmApprovalsService {
         return this.dataService.createOrUpdateCmApproval(param).then(result => result.data);
     }
 
-    updateApqApprovalCommentsAndAttach(params) {
-        return this.dataService.updateApqApprovalCommentsAndAttach(params).then(result => result.data);
+    saveCmApprovalList(params) {
+        return this.dataService.saveCmApprovalList(params).then(result => result.data);
     }
 
-    saveApprovalList(params) {
-        return this.dataService.saveApprovalList(params).then(result => result.data);
+    updateCmApprovalCommentsAndAttach(params) {
+        return this.dataService.updateCmApprovalCommentsAndAttach(params).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang, $scope, $compile) {
