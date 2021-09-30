@@ -1,17 +1,18 @@
-// LINT_TAG 31AE48D669BCC9F204C647B3668B2E22CB65A2D7134E64FF216540164508394
+// LINT_TAG 4A377CD9E0C765E04B2BA96B2C61F02E8153EA0886DFCBEBC16686F973790111
 package com.tiptech.dbupdaterapplication;
 
-import com.google.inject.internal.util.Objects;
 import com.tiptech.dbupdaterapplication.entities.IgnoreColumnsToCompareWithHibernate;
 import com.tiptech.dbupdaterapplication.entities.LegacyOnlyTables;
-import net.sf.jasperreports.engine.export.oasis.DocumentBuilder;
+import com.tiptech.dbupdaterapplication.entities.TimeZoneSelectModal;
+import com.tiptech.dbupdaterapplication.utils.Enums;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
-import javax.swing.JOptionPane;
+import javax.swing.*;
+import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
-import java.awt.FileDialog;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -26,6 +27,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
@@ -46,6 +49,7 @@ public class MainMenuActionListeners implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String actionCommand = e.getActionCommand().toLowerCase();
         boolean hasTipQADirectory =  DbUpdaterHelper.checkTipQADirectory(mainMenu, actionCommand, true);
+        Notifications.clearNotifications();
         if (hasTipQADirectory) {
             switch (actionCommand) {
                 case "create":
@@ -285,7 +289,7 @@ public class MainMenuActionListeners implements ActionListener {
         }
 
         Log.appendLog("Reading database properties.\n");
-        HashMap<String, HashMap<String, DatabaseColumnProperties> >  sourceDatabase =  getSourceDatabaseProperties ();
+        Map<String, Map<String, DatabaseColumnProperties> > sourceDatabase = getSourceDatabaseProperties ();
         List<String> tableMismatch = new ArrayList<>();
 
 
@@ -391,7 +395,7 @@ public class MainMenuActionListeners implements ActionListener {
 
                 List<String> misMatchList  = new ArrayList<>();
                 //Log.appendLog("Comparing table: " + tableName + "\n");
-                HashMap<String, DatabaseColumnProperties> sourceColumnProperty =  sourceDatabase.get(tableName);
+                Map<String, DatabaseColumnProperties> sourceColumnProperty =  sourceDatabase.get(tableName);
                 if(sourceColumnProperty == null) {
                     tableMismatch.add(tableName);
                     return;
@@ -666,6 +670,12 @@ public class MainMenuActionListeners implements ActionListener {
     private boolean update(DbUpdaterSwingWorker swingWorker)  throws Exception{
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         try {
+            String timeZoneScriptFileName = connectionSettings.getDatabaseType().equals(Enums.DATABASE_TYPE.ORACLE.getValue()) ?
+                    "o210902b" : "m210902b";
+            if(!SQLQueryHelper.isScriptAlreadyExecuted(connectionSettings, timeZoneScriptFileName, "10.0.0.16")) {
+                String severTimeZoneOffset = SQLQueryHelper.getDBTimeZoneOffset(connectionSettings);
+                DatabaseConnection.severTimeZoneId = TimeZoneSelectModal.showModal(severTimeZoneOffset);
+            }
             MainMenu.initiateIndeterminateProgressBar("Disabling triggers");
             triggerService.disableTriggers();
             DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update", swingWorker);
@@ -685,6 +695,7 @@ public class MainMenuActionListeners implements ActionListener {
         } finally {
             MainMenu.initiateIndeterminateProgressBar("Re Enabling Triggers");
             triggerService.enableTriggers();
+            Notifications.showNotification();
         }
     }
 

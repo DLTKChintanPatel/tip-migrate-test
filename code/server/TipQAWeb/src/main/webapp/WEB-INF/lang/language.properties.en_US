@@ -10316,7 +10316,7 @@ NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE=No Changes have been applie
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 PIVOT_GRID = Pivot Grid
-STANDARD = Standard (in Minutes)
+STANDARD_IN_MINUTES = Standard (in Minutes)
 PERCENTAGE_CONSUMED = % Consumed
 RECENT_ACTIVITY = Recent Activity
 OPERATORS_STATUS = Operators Status
