@@ -279,6 +279,8 @@ import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveRiCommentRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRiCommentResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
 import com.tiptech.tipqaservices.dto.SelectSiRecordRequestDTO;
@@ -10474,6 +10476,17 @@ public class ReceivingInspectionService {
         if (letter != null) {
             response = inspectionDAO.getStandardDeviation(letter, inspectLevel, businessUnit);
 }
+        return response;
+    }
+
+    public SaveRiCommentResponseDTO saveRiComment(SaveRiCommentRequestDTO request) throws Exception {
+        SaveRiCommentResponseDTO response = new SaveRiCommentResponseDTO();
+        RiRecord oldRiRecord = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+        RiRecord newRecord = new RiRecord();
+        copyProperties(oldRiRecord, newRecord);
+        newRecord.setAuditCommentsMtsn(memoService.saveMemoHtml("RI", request.getBusinessUnit(), request.getAuditCommentsText(), request.getAuditCommentsMtsn()));
+        receivingDAO.saveRiRecord(newRecord);
+        response.setAuditCommentsMtsn(newRecord.getAuditCommentsMtsn());
         return response;
     }
 }
