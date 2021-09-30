@@ -1,4 +1,4 @@
-// LINT_TAG 8C2F3360C981FA9A8D3F4E81FFD3661563BAC2CA9E695148CB71C4DF3624BEEF
+// LINT_TAG D4183AF51223332411F22C8A8C5D11797A81ED8EBB24A21CEFD257D4D4BC65ED
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3681,6 +3681,11 @@ public class CorrectiveActionService extends BaseDAO {
                 if (!isNull(cmRecord) && !isNullorEmpty(cmRecord.getCaNum()) && cmRecord.getCaNum().equals(ca.getCanumber())) {
                     cmRecord.setCaNum(null);
                     cmRecordDAO.saveOrUpdateCmRecord(cmRecord);
+                }
+
+                List<CaLinkedDocuments> results = correctiveActionDAO.getCaLinkedDocumentList(ca.getCasn(), ca.getModLinkFrom(), null, businessUnitList);
+                for(CaLinkedDocuments result : results) {
+                    correctiveActionDAO.deleteCaLinkedDocument(result);
                 }
             }
 
