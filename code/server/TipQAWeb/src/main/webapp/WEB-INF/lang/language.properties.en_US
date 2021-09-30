@@ -11190,3 +11190,4 @@ GLOBAL_TOLERANCES=Global Tolerances
 DECIMAL_TOL_XX=Decimal Tol .XX +/-
 DECIMAL_TOL_XXX=Decimal Tol .XXX +/-
 ANGLE_TOL=Angle Tol
+DRAWING_SEGMENTS=Drawing Segments

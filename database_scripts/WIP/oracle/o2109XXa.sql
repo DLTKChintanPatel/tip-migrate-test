@@ -75,6 +75,66 @@ BEGIN
 		  NULL;
 	  END;
 
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD X_AXIS_SEGMENT_START VARCHAR2(2 CHAR) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD X_AXIS_SEGMENT_START VARCHAR2(2 CHAR) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD X_AXIS_SEGMENT_END VARCHAR2(2 CHAR) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD X_AXIS_SEGMENT_END VARCHAR2(2 CHAR) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD Y_AXIS_SEGMENT_START VARCHAR2(2 CHAR) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD Y_AXIS_SEGMENT_START VARCHAR2(2 CHAR) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT ADD Y_AXIS_SEGMENT_END VARCHAR2(2 CHAR) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD Y_AXIS_SEGMENT_END VARCHAR2(2 CHAR) NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

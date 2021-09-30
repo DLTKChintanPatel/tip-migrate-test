@@ -66,6 +66,58 @@ Else
                 ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD ANGLE_TOL NUMERIC(13, 6) NULL;
         end;  
 
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'X_AXIS_SEGMENT_START');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT ADD X_AXIS_SEGMENT_START NVARCHAR(2) NULL;
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_HIST', 'X_AXIS_SEGMENT_START');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD X_AXIS_SEGMENT_START NVARCHAR(2) NULL;
+        end;  
+
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'X_AXIS_SEGMENT_END');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT ADD X_AXIS_SEGMENT_END NVARCHAR(2) NULL;
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_HIST', 'X_AXIS_SEGMENT_END');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD X_AXIS_SEGMENT_END NVARCHAR(2) NULL;
+        end; 
+
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'Y_AXIS_SEGMENT_START');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT ADD Y_AXIS_SEGMENT_START NVARCHAR(2) NULL;
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_HIST', 'Y_AXIS_SEGMENT_START');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD Y_AXIS_SEGMENT_START NVARCHAR(2) NULL;
+        end;  
+
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT', 'Y_AXIS_SEGMENT_END');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT ADD Y_AXIS_SEGMENT_END NVARCHAR(2) NULL;
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_HIST', 'Y_AXIS_SEGMENT_END');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD Y_AXIS_SEGMENT_END NVARCHAR(2) NULL;
+        end; 
+
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again
         -- ----------------------------------------------------------------------

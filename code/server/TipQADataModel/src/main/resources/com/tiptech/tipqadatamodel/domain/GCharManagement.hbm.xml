@@ -240,6 +240,26 @@
               <comment>Angle Tol: Stores global Angle tolerance for the drawing.</comment>
           </column>
       </property>
+      <property name="xAxisSegmentStart" type="string">
+          <column length="2" name="X_AXIS_SEGMENT_START">
+              <comment>X Axis Segment Start: Stores starting segment value through x axis.</comment>
+          </column>
+      </property>
+      <property name="xAxisSegmentEnd" type="string">
+          <column length="2" name="X_AXIS_SEGMENT_END">
+              <comment>X Axis Segment End: Stores ending segment value through x axis.</comment>
+          </column>
+      </property>
+      <property name="yAxisSegmentStart" type="string">
+          <column length="2" name="Y_AXIS_SEGMENT_START">
+              <comment>Y Axis Segment Start: Stores starting segment value through y axis.</comment>
+          </column>
+      </property>
+      <property name="yAxisSegmentEnd" type="string">
+          <column length="2" name="Y_AXIS_SEGMENT_END">
+              <comment>Y Axis Segment End: Stores ending segment value through y axis.</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>

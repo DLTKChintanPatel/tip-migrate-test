@@ -1,4 +1,4 @@
-// LINT_TAG 6E43A57B9FC1BC8E2C0F73EBBD50ECDAE283C94DF5D866DF85768ED6E9E2F96C
+// LINT_TAG 13E323EFE285671F1B58B8C2F14C39779B5F4BA70BCE6FC502A21190FC8E573C
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -63,6 +63,10 @@ public class GCharManagement  extends DomainBase {
     private BigDecimal decimalTolXX;
     private BigDecimal decimalTolXXX;
     private BigDecimal angleTol;
+    private String xAxisSegmentStart;
+    private String xAxisSegmentEnd;
+    private String yAxisSegmentStart;
+    private String yAxisSegmentEnd;
 
     public long getgCharManagementPk() {
         return gCharManagementPk;
@@ -422,6 +426,38 @@ public class GCharManagement  extends DomainBase {
 
     public void setAngleTol(BigDecimal angleTol) {
         this.angleTol = angleTol;
+    }
+
+    public String getxAxisSegmentStart() {
+        return xAxisSegmentStart;
+    }
+
+    public void setxAxisSegmentStart(String xAxisSegmentStart) {
+        this.xAxisSegmentStart = xAxisSegmentStart;
+    }
+
+    public String getxAxisSegmentEnd() {
+        return xAxisSegmentEnd;
+    }
+
+    public void setxAxisSegmentEnd(String xAxisSegmentEnd) {
+        this.xAxisSegmentEnd = xAxisSegmentEnd;
+    }
+
+    public String getyAxisSegmentStart() {
+        return yAxisSegmentStart;
+    }
+
+    public void setyAxisSegmentStart(String yAxisSegmentStart) {
+        this.yAxisSegmentStart = yAxisSegmentStart;
+    }
+
+    public String getyAxisSegmentEnd() {
+        return yAxisSegmentEnd;
+    }
+
+    public void setyAxisSegmentEnd(String yAxisSegmentEnd) {
+        this.yAxisSegmentEnd = yAxisSegmentEnd;
     }
 }
 
