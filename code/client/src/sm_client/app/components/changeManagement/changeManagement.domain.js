@@ -32,9 +32,10 @@ class ChangeManagementDomain {
                 "Header":         "changemanagement",
                 "List":           "cmList",
                 "Identification": "cmIdentification",
+                "Approvals":      "cmApproval"
             },
             "ModuleShortName":         "CM",
-            "CustomDataSegmentModule": "APQ" //TODO: need to change
+            "CustomDataSegmentModule": "CM"
         };
         this.clear ();
     }
