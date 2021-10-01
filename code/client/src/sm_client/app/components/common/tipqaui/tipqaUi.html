@@ -611,7 +611,7 @@
 			<span ng-click="vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
 				<i class="fa fa-ellipsis-v"></i>
 			</span>
-			<span ng-hide="!vm.element.externalLinkEventName || !vm.element.dataSource[vm.element.bindValue]"  ng-click="vm.element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px);" class="form-control-feedback">
+			<span ng-hide="vm.element.isDrilldown || !vm.element.externalLinkEventName || !vm.element.dataSource[vm.element.bindValue]"  ng-click="vm.element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px);" class="form-control-feedback">
 				<i class="fa fa-external-link"></i>
 			</span>
 			<span style="width:0px;"></span>
