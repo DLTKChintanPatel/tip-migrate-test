@@ -1,4 +1,4 @@
-// LINT_TAG E3420328B87D859392AF7A3D69885092A652587A36CDB4DECB1CCBD2D89E47FB
+// LINT_TAG 2C276F54215D59E5CDCBE9BB9E695BD0FD334C4BF3F2CA280DA011258295333A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -703,11 +703,11 @@ public class SubscriptionDAO extends BaseDAO {
             sql.append(" AND CM_SUBSCRIPTION_RELATION.CMSN = :cmsn");
         }
 
-//        if(canSendEmailOnly){
-//            sql.append(" AND AC_IDS.RECEIVE_CM_EMAIL = 'T' ");
-//        }
+        if(canSendEmailOnly){
+            sql.append(" AND AC_IDS.RECEIVE_CM_EMAIL = 'T' ");
+        }
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
 

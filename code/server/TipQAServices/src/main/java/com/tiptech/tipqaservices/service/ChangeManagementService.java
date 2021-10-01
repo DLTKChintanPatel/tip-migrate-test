@@ -1,4 +1,4 @@
-// LINT_TAG EC8C4ADAC257E5735F38FC9739A06946752A48FE638D1C14B9B030208551E998
+// LINT_TAG C9DF73B177D90089900D3ED87D756CA890E39DCB290292991E7B62932517C0D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -808,8 +808,7 @@ public class ChangeManagementService {
                 updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), nextStatus,
                         currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                 session.flush();
-                //TODO: uncomment or remove based on requirement while implementing subscription function
-//                notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, "", nextStatus, emailSentToLogins);
+                notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, "", nextStatus, emailSentToLogins);
                 if (populateResponse) {
                     response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
                     response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));
