@@ -1,4 +1,4 @@
-// LINT_TAG A02AE360C53ADA9FB8BA9038C6EAAE2DAFBEDF06E83AD0DCDA5D3C8F313E8740
+// LINT_TAG 4BD86408B25F99EA33CB58F7E3F5E0DD09A3A23E7404497B143E1CEF2428665E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -121,6 +121,9 @@ class DMTypeController extends ComponentController {
                         } else {
                             this.domain.dmTypeListGridData.push(data.data.dmType);
                             this.domain.currentRecordIndex = this.domain.dmTypeListGridData.length - 1;
+                            if (data.data.dmTypesToEdit) {
+                                this.userData.allowDenyMap.DMTypesEdit = data.data.dmTypesToEdit;
+                            }
                         }
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
