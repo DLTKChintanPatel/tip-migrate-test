@@ -1,4 +1,4 @@
-// LINT_TAG 65854A3F0E74948D5A1499E75A914F0DED2A04CEF5F0BCF702C566153DC991AC
+// LINT_TAG AD0D584A24B622AD71A427BB03096CBEA31F4391E83153B3D61FE15A61805DDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -844,6 +844,11 @@ public class DMDocumentService {
             response.setMessage(success);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
+        }
+        if(req.getDmTypePk() == 0) {
+            Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnits, userInfo.getSecurityGroups());
+            userInfo.setAllowDenyMap(allowDenyMap);
+            dmType1.setDmTypesToEdit(allowDenyMap.get("DMTypesEdit"));
         }
         dmType1.getDmType().getDmTypeExt().setDmType(null);
         return dmType1;
