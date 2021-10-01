@@ -1,3 +1,4 @@
+// LINT_TAG 60B5B0F1DBAD915AB7F54E85BDCC07C76E034DEA133570BE5C6CCB8390EE5183
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,12 +34,12 @@ public class GetLanguagePreferanceRequestDTO {
     }
     
     public boolean validate() throws Exception {
-        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getLoginId() == null) {
+        boolean result = true; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        /*if (this.getLoginId() == null) {
             String message = " request expects a value for the following : \nReceived the values :\nLogin ID : " + getLoginId();
             throw new IllegalArgumentException(message);
         } 
-        result = true;
+        result = true;*/
         
         return result;
     }

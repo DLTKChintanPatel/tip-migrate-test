@@ -1,4 +1,4 @@
-// LINT_TAG 4E894B9EEFCB029FC0CA2B20196DE668D8298C68382C9A33BA95F24998DEDFE3
+// LINT_TAG 13A9DBCD6BDBD0F131BA92617C3BF1D3474A4E1676B3914DAD717AF3CB8286C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -379,7 +379,11 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " dd.dm_status as latest_dm_status \n");
         sql.append( "FROM DM_DOCUMENT_HIST d \n");
         sql.append( "inner join dm_document dd on dd.business_unit = d.business_unit and dd.dmsn = d.dmsn \n");
-        sql.append( "inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
+        if(req.isAuthenticated()) {
+            sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit OR t.BUSINESS_UNIT IN ( :businessUnitList )) \n");
+        } else {
+            sql.append("inner join dm_type t on t.dm_type_code = d.dm_type_code and (t.business_unit = d.business_unit ) \n");
+        }
         if ( StringUtils.isNotEmpty(req.getKeyword())) {
             sql.append( "inner join dm_document_to_keyword k on k.dmsn = d.dmsn and k.business_unit = d.business_unit \n");
         }
@@ -393,15 +397,17 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "     WHERE     ((r.doc_rev IS NOT NULL AND x.doc_rev = r.doc_rev) OR (r.doc_rev IS NULL AND x.doc_rev = dd.doc_rev)) \n" );
         sql.append( "     AND x.dmsn = d.dmsn \n" );
         sql.append( "     AND x.business_unit = d.business_unit) \n" );
-        sql.append( " AND d.dm_type_code NOT IN \n" );
-        sql.append( " (SELECT dm_type_code \n" );
-        sql.append( " FROM g_sec_to_dm_type \n" );
-        sql.append( " WHERE     security_group IN \n" );
-        sql.append( " (SELECT security_group \n" );
-        sql.append( " FROM ac_id_secgrp_rel \n" );
-        sql.append( " WHERE loginid = :loginid \n" );
-        sql.append( " AND business_unit = d.business_unit) \n" );
-        sql.append( " AND deny_view_edit = 'T') \n" );
+        if(req.isAuthenticated()) {
+            sql.append(" AND d.dm_type_code NOT IN \n");
+            sql.append(" (SELECT dm_type_code \n");
+            sql.append(" FROM g_sec_to_dm_type \n");
+            sql.append(" WHERE     security_group IN \n");
+            sql.append(" (SELECT security_group \n");
+            sql.append(" FROM ac_id_secgrp_rel \n");
+            sql.append(" WHERE loginid = :loginid \n");
+            sql.append(" AND business_unit = d.business_unit) \n");
+            sql.append(" AND deny_view_edit = 'T') \n");
+        }
 
         // Superseded
         if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
@@ -429,15 +435,18 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append( " WHERE ");
         }
-        if ("T".equals(req.getIsForAttachmentBar()) || ("T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
+        if ("T".equals(req.getIsForAttachmentBar()) || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
             sql.append(" (business_unit = d.business_unit)) \n");
         } else {
             sql.append(" (business_unit = d.business_unit) AND (revision = d.revision)) \n");
         }
 
         // match bus unit
-        sql.append( " AND (D.BUSINESS_UNIT = :businessUnit) \n" );
-
+        if(req.isAuthenticated()) {
+            sql.append(" AND (D.BUSINESS_UNIT = :businessUnit) \n");
+        } else {
+            sql.append(" AND (D.BUSINESS_UNIT IN ( :businessUnitList) ) \n ");
+        }
         if ( StringUtils.isNotEmpty( req.getIsParentDocument() ) ) {
             sql.append( " AND (d.Parent_Document = :isParentDocument) \n" );
         }
@@ -571,16 +580,17 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(equalOrLike("D.PROJECT", req.getProject()));
             sql.append(" \n" );
         }
-         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-            sql.append( " AND ( (   SUBSTR (d.project, 1, 10) NOT IN \n" );
-         } else {
-             sql.append( " AND ( (   SUBSTRING(d.project, 1, 10) NOT IN \n" );//SQL Server database
-         }
-        sql.append( " (SELECT project \n" );
-        sql.append( " FROM G_PROJECT_ID_REL \n" );
-        sql.append( " WHERE (loginid = :loginid) AND (business_unit = :businessUnit)) \n" );
-        sql.append( " OR (d.project IS NULL))) \n" );
-
+        if(req.isAuthenticated()) {
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append(" AND ( (   SUBSTR (d.project, 1, 10) NOT IN \n");
+            } else {
+                sql.append(" AND ( (   SUBSTRING(d.project, 1, 10) NOT IN \n");//SQL Server database
+            }
+            sql.append(" (SELECT project \n");
+            sql.append(" FROM G_PROJECT_ID_REL \n");
+            sql.append(" WHERE (loginid = :loginid) AND (business_unit = :businessUnit)) \n");
+            sql.append(" OR (d.project IS NULL))) \n");
+        }
         if ( StringUtils.isNotEmpty( req.getPartNumber() ) ) {
             sql.append( " AND d.dmsn IN \n" );
             sql.append( " (SELECT dmsn \n" );
@@ -610,7 +620,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
         if ( allowedTypes != null && !allowedTypes.isEmpty() ) {
             sql.append( " AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) \n" );
-        } else {
+        } else if(req.isAuthenticated()){
             sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
         }
         if ( StringUtils.isNotEmpty( req.getSupplier() ) ) {
@@ -640,8 +650,10 @@ public class DMDocumentDAO extends BaseDAO {
         
         //Add parameters in:
         query.setParameterList( "businessUnitList", businessUnits );
-        query.setParameter( "businessUnit", req.getBusinessUnit() );
-        query.setParameter( "loginid", req.getLoginId() );
+        if(req.isAuthenticated()) {
+            query.setParameter("businessUnit", req.getBusinessUnit());
+            query.setParameter("loginid", req.getLoginId());
+        }
         if ( StringUtils.isNotEmpty( req.getIsParentDocument() ) ) {
             query.setParameter( "isParentDocument", req.getIsParentDocument() );
         }
