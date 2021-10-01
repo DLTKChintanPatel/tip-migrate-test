@@ -1,4 +1,4 @@
-// LINT_TAG 1542F7433FE047478AF67DF90031A0733E6AC2673FF362BF79834813D14F4418
+// LINT_TAG 1BFA9FE8A3268DB29BC85C97124E5B6947A723F9318167D4835F5A6F77CC91B4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -231,6 +231,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.riSelectSIModalHasClosed = false;
                 this.findFormLoaded.riinitiationmodal = true;
                 this.domain.initiationRecordsSavedLocally = true;
+                this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
                 this.timeout(() => {
                     openRIInitiationModal(this);
                 }, 0);
