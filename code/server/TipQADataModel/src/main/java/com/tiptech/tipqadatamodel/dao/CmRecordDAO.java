@@ -1,4 +1,4 @@
-// LINT_TAG C3C24C4DA2857516808103C2388F8EA1973D18551D0063D6F5083DC4A30BA8AA
+// LINT_TAG 88C5F4CBC0D07EEBF7E581D2C0E23E1358CE3C9ACD489D51AE16E3B8C670C790
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -336,5 +336,22 @@ public class CmRecordDAO extends BaseDAO{
 
     public void saveObject(Session session, Object object) {
         session.save(object);
+    }
+
+    public List<CmAppr> getCmApprovalsList(long cmsn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
+        return queryList(CmAppr.class, conditions, orderConditions);
+    }
+
+    public List<CmAppr> getCmApprovalsByPresp(long cmsn, String presp, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "presp", presp));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(CmAppr.class, conditions);
     }
 }

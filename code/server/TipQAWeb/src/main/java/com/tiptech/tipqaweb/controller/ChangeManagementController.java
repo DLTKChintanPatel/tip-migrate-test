@@ -1,4 +1,4 @@
-// LINT_TAG 9F73262B80EC5E8D6AA4499BCC254E2C0CD25BEE8019386BC7CD49473B019BE5
+// LINT_TAG 6A8993236F877CC02152566DC7110A005DAD87D45CDDD02B1BF5748609E1696E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -10,6 +10,13 @@ import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmActionHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalCommentsAttachRequestDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalCommentsAttachResponseDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsCreateOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsCreateOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmApprovalsListSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
@@ -177,6 +184,70 @@ public class ChangeManagementController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmApprovalsList", method = RequestMethod.PUT)
+    public CmApprovalsListResponseDTO getCmApprovalsList(@RequestBody CmApprovalsListRequestDTO request) {
+        CmApprovalsListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.getCmApprovalsList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmApprovalsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/createOrUpdateCmApproval", method = RequestMethod.PUT)
+    public CmApprovalsCreateOrUpdateResponseDTO createOrUpdateCmApproval(@RequestBody CmApprovalsCreateOrUpdateRequestDTO request) {
+        CmApprovalsCreateOrUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.createOrUpdateCmApproval(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmApprovalsCreateOrUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/saveCmApprovalList", method = RequestMethod.PUT)
+    public CmApprovalsListResponseDTO saveCmApprovalList(@RequestBody CmApprovalsListSaveRequestDTO request) {
+        CmApprovalsListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.saveCmApprovalList(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmApprovalsListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/updateCmApprovalCommentsAndAttach", method = RequestMethod.PUT)
+    public CmApprovalCommentsAttachResponseDTO updateApqApprovalCommentsAndAttach(@RequestBody CmApprovalCommentsAttachRequestDTO request) {
+        CmApprovalCommentsAttachResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = changeManagementService.updateCmApprovalCommentsAndAttach(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmApprovalCommentsAttachResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
