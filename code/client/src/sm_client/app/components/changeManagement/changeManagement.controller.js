@@ -5,7 +5,7 @@ import ComponentController from '../components.controller';
 import lodash from 'lodash';
 
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-// import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openPersonApprovalGroupModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 // import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
@@ -97,8 +97,8 @@ class ChangeManagementController extends ComponentController {
             !this.isScreenReadOnly() &&
             (
                 (this.domain.currentTab == "cmProcessing" && this.canProcessCmRecordOnProcessingTab())
+                || (this.domain.currentTab == "cmApproval" && this.getCmRecordToRead().cmStatus == "WA")
                 // ||
-                // (this.domain.currentTab == "cmApproval" && this.getCmRecordToRead().cmStatus == "WA") ||
                 // (this.domain.currentTab == "cmClosure" && this.canProcessCmRecordOnClosureTab())
             );
     }
@@ -142,9 +142,7 @@ class ChangeManagementController extends ComponentController {
         this.cmTypeListGridContainer = this.enums.SELECT_CM_TYPE_LIST_GRID_CONTAINER;
         this.cmTypeListConfigGenericName = this.enums.SELECT_CM_TYPE_LIST_GRID_GENERIC_NAME;
         this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
-        //TODO: This is dummy service method, actual service method to use
-        //is getCmTypesToCreate after TWJ-5820 is completed
-        this.changeManagementService.getCmTypeList().then( data => {
+        this.changeManagementService.getCmTypesToCreate().then( data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -320,9 +318,9 @@ class ChangeManagementController extends ComponentController {
         this.$state.go('app.changemanagement.cmprocessing');
     }
 
-    // navigateToApproval() {
-    //     this.$state.go('app.changemanagement.cmapprovals');
-    // }
+    navigateToApproval() {
+        this.$state.go('app.changemanagement.cmapprovals');
+    }
 
     // navigateToClosure() {
     //     this.$state.go('app.changemanagement.cmclosure');
@@ -1264,24 +1262,27 @@ class ChangeManagementController extends ComponentController {
         let cmRecord = this.domain.getCmRecord();
         let cmType = angular.copy(this.domain.cmData.cmType);
         let reassignInfo = {
-            "reassignCmRecord": false
+            "reassignCmRecord": true
         };
-        if (cmType.sendEmailReassigned) {
-            switch (cmRecord.cmStatus) {
-                case "NEW":
-                    //Target status WP
-                    if (!this.isNullOrEmpty(cmType.loginApprWpAssignee)) {
-                        reassignInfo = {
-                            ...reassignInfo,
-                            "reassignCmRecord":    true,
-                            "reassignTo":          cmType.loginApprWpAssignee,
-                            "reassignToCcLoginId": cmType.loginApprWpCcEmail
-                        };
-                    }
-                    break;
-                default:
-                    break;
-            }
+        switch (cmRecord.cmStatus) {
+            case "NEW":
+                //Target status WP
+                if (!this.isNullOrEmpty(cmType.loginApprWpAssignee)) {
+                    reassignInfo = {
+                        ...reassignInfo,
+                        "reassignCmRecord":    true,
+                        "reassignTo":          cmType.loginApprWpAssignee,
+                        "reassignToCcLoginId": cmType.loginApprWpCcEmail
+                    };
+                } else {
+                    reassignInfo = {
+                        ...reassignInfo,
+                        "reassignCmRecord": false
+                    };
+                }
+                break;
+            default:
+                break;
         }
         return reassignInfo;
     }
@@ -1317,16 +1318,16 @@ class ChangeManagementController extends ComponentController {
         });
     }
 
-    // approvalGroupFindFormGridClickOK(approvalOrLoginId) {
-    //     if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
-    //         this.processToNextStatus(approvalOrLoginId);
-    //         this.nextTaskAfterApprovalGroupFindFormClickOk = "";
-    //     }
-    // }
+    approvalGroupFindFormGridClickOK(approvalOrLoginId) {
+        if (this.nextTaskAfterApprovalGroupFindFormClickOk == "PROCESS") {
+            this.processToNextStatus(approvalOrLoginId);
+            this.nextTaskAfterApprovalGroupFindFormClickOk = "";
+        }
+    }
 
     navigateToTabBasedOnStatus() {
         if (this.getCmRecordToRead().cmStatus == "WA") {
-            // this.navigateToApproval();
+            this.navigateToApproval();
         } else if (this.getCmRecordToRead().cmStatus == "WCL") {
             // this.navigateToClosure();
         }

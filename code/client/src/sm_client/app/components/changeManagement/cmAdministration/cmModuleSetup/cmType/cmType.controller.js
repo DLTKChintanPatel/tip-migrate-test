@@ -1,4 +1,4 @@
-// LINT_TAG 7C97D38E9D800831D31CA9552F58C62E6BCEC5E459CB9FF697CB3E6F739F8352
+// LINT_TAG 64DBC88B800D12874EC77A6130CD0A397320792334B81A1C680D990D678A318D
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -190,9 +190,11 @@ class CmTypeController extends ComponentController {
 
     saveChanges() {
         let params = {
-            "cmType":     angular.copy(this.domain.currentSelectedRecord),
-            "newRecord":  this.domain.newRecord,
-            "useHistory": this.useHistory
+            "cmType":            angular.copy(this.domain.currentSelectedRecord),
+            "newRecord":         this.domain.newRecord,
+            "useHistory":        this.useHistory,
+            "isCommentsUpdated": this.domain.isCommentsUpdated,
+            "comments":          this.domain.comments
         };
         this.prepareDataForServer(params.cmType);
 
@@ -288,73 +290,80 @@ class CmTypeController extends ComponentController {
 
     getNewCmType() {
         return {
-            "type":                     "",
-            "typeRev":                  0,
-            "typeDesc":                 null,
-            "typeOrder":                null,
-            "cmStyle":                  "standardChangeRequest",
-            "autoAssignAuthorWa":       false,
-            "autoAssignAuthorWcl":      false,
-            "restrictTaskCompletion":   false,
-            "editTaskPlanDateComplete": false,
-            "activateParallelEmails":   false,
-            "defaultDateDue":           20,
-            "loginApprWpAssignee":      null,
-            "loginApprWpCcEmail":       null,
-            "loginApprWpPriInterCont":  false,
-            "loginApprWclAssignee":     null,
-            "loginApprWclCcEmail":      null,
-            "loginApprWclPriInterCont": false,
-            "reqlinkedCaClsBefCompCm":  false,
-            "transferTextGenCA":        true,
-            "useCmTypeToCaTypeRel":     false,
-            "reqCategoryCode":          true,
-            "reqChangeClassification":  true,
-            "reqChangeDesc":            true,
-            "reqChangeEffectivity":     true,
-            "reqChangePriority":        true,
-            "reqDmNumber":              true,
-            "reqReasonForChange":       true,
-            "alwVdFromNew":             true,
-            "alwVdFromWp":              true,
-            "alwVdFromWa":              true,
-            "alwVdFromWcl":             true,
-            "alwVdFromCls":             true,
-            "restrictCls":              false,
-            "alwRvrsFromCls":           false,
-            "rvrsCmntPrmpt":            false,
-            "forceReverseComment":      false,
-            "reasCmntPrmpt":            false,
-            "forceReassignComment":     false,
-            "resetEscIfReassign":       true,
-            "limitReassignToAuthor":    false,
-            "forceCmSummary":           false,
-            "snValidate":               "O",
-            "pnValidate":               "O",
-            "contractValidate":         "O",
-            "projectValidate":          "O",
-            "poNumberValidate":         "O",
-            "programValidate":          "O",
-            "customerNumberValidate":   "O",
-            "lockSupplierFld":          false,
-            "lockPnFld":                false,
-            "lockContractFld":          false,
-            "lockProjectFld":           false,
-            "lockPoFld":                false,
-            "lockPlannerFld":           false,
-            "lockProgramFld":           false,
-            "lockCustomerNumber":       false,
-            "lockPoLineFld":            false,
-            "lockSiteCode":             false,
-            "lockBuyerFld":             false,
-            "ownerValidate":            "O",
-            "reqTaskActionDueDate":     true,
-            "sendTaskEmailAssigned":    true,
-            "sendTaskEmailPrior":       false,
-            "sendEmailReassigned":      true,
-            "attachmentGrp":            0,
-            "usingCaTrace":             false,
-            "businessUnit":             this.userData.businessUnit
+            "type":                      "",
+            "typeRev":                   0,
+            "typeDesc":                  null,
+            "typeOrder":                 null,
+            "cmStyle":                   "standardChangeRequest",
+            "autoAssignAuthorWa":        false,
+            "autoAssignAuthorWcl":       false,
+            "restrictTaskCompletion":    false,
+            "editTaskPlanDateComplete":  false,
+            "activateParallelEmails":    false,
+            "defaultDateDue":            20,
+            "loginApprWpAssignee":       null,
+            "loginApprWpCcEmail":        null,
+            "loginApprWpPriInterCont":   false,
+            "loginApprWclAssignee":      null,
+            "loginApprWclCcEmail":       null,
+            "loginApprWclPriInterCont":  false,
+            "reqlinkedCaClsBefCompCm":   false,
+            "transferTextGenCA":         true,
+            "useCmTypeToCaTypeRel":      false,
+            "reqCategoryCode":           true,
+            "reqChangeClassification":   true,
+            "reqChangeDesc":             true,
+            "reqChangeEffectivity":      true,
+            "reqChangePriority":         true,
+            "reqDmNumber":               true,
+            "reqReasonForChange":        true,
+            "alwVdFromNew":              true,
+            "alwVdFromWp":               true,
+            "alwVdFromWa":               true,
+            "alwVdFromWcl":              true,
+            "alwVdFromCls":              true,
+            "restrictCls":               false,
+            "alwRvrsFromCls":            false,
+            "rvrsCmntPrmpt":             false,
+            "forceReverseComment":       false,
+            "reasCmntPrmpt":             false,
+            "forceReassignComment":      false,
+            "resetEscIfReassign":        true,
+            "limitReassignToAuthor":     false,
+            "forceCmSummary":            false,
+            "snValidate":                "O",
+            "pnValidate":                "O",
+            "contractValidate":          "O",
+            "projectValidate":           "O",
+            "poNumberValidate":          "O",
+            "programValidate":           "O",
+            "customerNumberValidate":    "O",
+            "lockSupplierFld":           false,
+            "lockPnFld":                 false,
+            "lockContractFld":           false,
+            "lockProjectFld":            false,
+            "lockPoFld":                 false,
+            "lockPlannerFld":            false,
+            "lockProgramFld":            false,
+            "lockCustomerNumber":        false,
+            "lockPoLineFld":             false,
+            "lockSiteCode":              false,
+            "lockBuyerFld":              false,
+            "ownerValidate":             "O",
+            "reqTaskActionDueDate":      true,
+            "sendTaskEmailAssigned":     true,
+            "sendTaskEmailApproved":     true,
+            "sendTaskEmailPrior":        true,
+            "sendEmailReassigned":       true,
+            "attachmentGrp":             0,
+            "usingCaTrace":              false,
+            "commentsMtsn":              0,
+            "businessUnit":              this.userData.businessUnit,
+            "useEmailForCm":             true,
+            "notifiTempltReassigned":    'Default Reassignment Template',
+            "notifiTempltWarnUser":      'Default Warn User Template',
+            "notifiTempltEscalation":    'Default Escalation Template',
+            "notifiTempltTaskCompleted": 'Default Task Plan Template',
         };
     }
 
@@ -396,12 +405,15 @@ class CmTypeController extends ComponentController {
     checkShouldPreventStateChange() {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
+        let notificationTabList = [ 'cmNotification', 'cmEscalation' ];
         let relationTabList = [ 'cmTypeRelApprovalGroup', 'cmTypeRelCaType', 'cmTypeRelProcessReport', 'cmTypeRelTaskPlanTemplate' ];
-        let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation', 'cmIntegration', 'cmValidation', 'cmVoidRevisionReassignment' ];
-        if (relationTabList.indexOf(this.name) != -1) {
+        let cmTypeTabListWithoutListAndUiConfigTab = [ 'cmTypeActivation', 'cmIntegration', 'cmValidation', 'cmVoidRevisionReassignment', 'cmTypeComments' ];
+        if (notificationTabList.indexOf(this.name) != -1) {
+            shouldPreventStateChange = this.domain.recordEdited;
+        } else if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (cmTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmintegration.cmintegrationintegration', 'app.cmtype.cmintegration.cmmoduleintegration', 'app.cmtype.cmvalidation', 'app.cmtype.cmvoidrevisionreassignment' ];
+            let allowedState = [ 'app.cmtype.cmtypeactivation', 'app.cmtype.cmintegration.cmintegrationintegration', 'app.cmtype.cmintegration.cmmoduleintegration', 'app.cmtype.cmvalidation', 'app.cmtype.cmvoidrevisionreassignment', 'app.cmtype.cmtypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;

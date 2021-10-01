@@ -1,4 +1,4 @@
-// LINT_TAG 93025B40FA95795719CAAA4D048D304D99F59B89667682A6CAFCDA851A47A583
+// LINT_TAG CFDD066FE8394B61C720F71246F92D3127AF4B010B33A1AB45F6DECF8A4BCC52
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10682,7 +10682,7 @@ class DataService {
     }
 
     getSavedCustomElementData(params) {
-        return this.doPut('generic/dataCapture/getSavedDataa', params);
+        return this.doPut('generic/dataCapture/getSavedData', params);
     }
 
     saveCustomElementDataForCm(params) {
@@ -10775,6 +10775,22 @@ class DataService {
 
     saveCmTaskPlans(params) {
         return this.doPut('cm/saveCmTaskPlans', params);
+    }
+
+    getCmApprovalsList(params) {
+        return this.doPut("cm/getCmApprovalsList", params);
+    }
+
+    createOrUpdateCmApproval(params) {
+        return this.doPut("cm/createOrUpdateCmApproval", params);
+    }
+
+    saveCmApprovalList(params) {
+        return this.doPut("cm/saveCmApprovalList", params);
+    }
+
+    updateCmApprovalCommentsAndAttach(params) {
+        return this.doPut('cm/updateCmApprovalCommentsAndAttach', params);
     }
 
     static factory($q, $http, restService) {
