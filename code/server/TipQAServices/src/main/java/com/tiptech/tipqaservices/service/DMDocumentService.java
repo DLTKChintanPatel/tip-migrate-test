@@ -1,4 +1,4 @@
-// LINT_TAG AD0D584A24B622AD71A427BB03096CBEA31F4391E83153B3D61FE15A61805DDF
+// LINT_TAG 15EB92C777959011308FF0A053D4D890891DEF9C5E9FABF801BDD07FC9C5CA22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3154,7 +3154,8 @@ public class DMDocumentService {
     public ReportResponseDTO fillDmHeaderReport(String compiledReportFilePath,
                                                 DmReportHeaderPrintRequestDTO request) throws Exception {
         DmDocumentResultDTO dmDocument = dmDocumentDAO.getDmDocument(request.getDmsn(), request.getBusinessUnit());
-        DmProcessReport dmProcessReport = dmProcessReportDAO.getDmProcessReport(request.getBusinessUnit(),
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        DmProcessReport dmProcessReport = dmProcessReportDAO.getDmProcessReport(businessUnits,
                 request.getPageHeader());
         
         String buTimeZoneId = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit()).getgBusinessUnitExt().getTimeZoneId();
