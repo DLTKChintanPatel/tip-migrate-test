@@ -1,4 +1,4 @@
-// LINT_TAG E237A70720BECDB9D489FA32C63BBF1DAC665B1552C583466C42E4A190FC6C2E
+// LINT_TAG 8364196EA35E7875367689048536854E2D2B3D2FD428CA202783C88E8DACA3DA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -110,10 +110,10 @@ public class CmTypeController {
             if (request != null && request.validate()) {
                 response = cmTypeService.getCmTypesToCreate(request);
             }
-        } catch(Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
             response = new CmTypeListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -297,7 +297,7 @@ public class CmTypeController {
 
     @RequestMapping(value = "cm/getCmTypeCaRelation", method = RequestMethod.PUT)
     public @ResponseBody
-    CmTypeCaRelationResponseDTO getFmeTypeCaRelation(@RequestBody CmTypeCaRelationRequestDTO aRequest) {
+    CmTypeCaRelationResponseDTO getCmTypeCaRelation(@RequestBody CmTypeCaRelationRequestDTO aRequest) {
         CmTypeCaRelationResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
@@ -305,10 +305,10 @@ public class CmTypeController {
             }
 
 
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch (Exception ex) {
+            logger.error(ex.getMessage(), ex);
             response = new CmTypeCaRelationResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage(ex.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
