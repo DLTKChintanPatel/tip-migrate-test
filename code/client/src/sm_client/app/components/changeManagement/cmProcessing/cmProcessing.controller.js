@@ -1,4 +1,4 @@
-// LINT_TAG F36977FE57CFD33FF146A260575529A7B4F2A8A64D740C4B9DFEC7011BCE0095
+// LINT_TAG 6575D93F77A26417136C23145F73B30A71DF5661A48B3B82C540506DB788BD42
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -460,7 +460,7 @@ class CmProcessingController extends ChangeManagementController {
     }
 
     saveData(userAcceptedAllWarnings) {
-        if (!this.validateCommentFields() || !this.validateRequiredCustomFields()) {
+        if (!this.validateRequiredCustomFields()) {
             return;
         }
 
