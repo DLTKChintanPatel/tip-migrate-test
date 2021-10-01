@@ -1,4 +1,4 @@
-// LINT_TAG C0AD1F26012BCAFFDEDA256E4FFE58D687BB1917C04B42BB98CB67952AC18F1A
+// LINT_TAG 4A559DDAAE706346DAA9D1D0270A786F004C649F1D3DB063398EDA41AA837CEB
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.TriggerDTO;
@@ -20,6 +20,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -66,12 +67,17 @@ public class TriggerService {
             sql = triggerStatus + " TRIGGER " + trigger.getTriggerName() + " ON " + trigger.getTableName();
         }
         DatabaseConnection.runSql(connection, sql);
+    }
 
+    private List<String> getIgnoredTriggerList() {
+        // this following trigger names will be renamed in x210929c.sql script. So we can not disable them at the start of update process
+        return Arrays.asList("AC_ID_ASSOCIATION_SEQ_TR", "AC_ID_ASSOCIATION_AUDIT_SEQ_TR", "Q_SAVED_QUERY_SEC_GRP_REL_TR");
     }
 
     private List<TriggerDTO> getTriggerListToDisable(ConnectionSettings connectionSettings, Connection connection) throws Exception {
         List<TriggerDTO> databaseTriggers = getDatabaseActiveTriggers(connectionSettings, connection);
         if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
+            List<String> ignoredTriggerList = getIgnoredTriggerList();
             List<String> tipqaTriggers = getTipqaTriggers();
             HashMap<String, Boolean> tipqaTriggerMap = new HashMap<>();
             List<TriggerDTO> triggerToDisable = new ArrayList<>();
@@ -79,7 +85,7 @@ public class TriggerService {
                 tipqaTriggerMap.put(triggerName, true);
             });
             databaseTriggers.forEach(trigger -> {
-                if(!tipqaTriggerMap.containsKey(trigger.getTriggerName())) {
+                if(!tipqaTriggerMap.containsKey(trigger.getTriggerName()) && !ignoredTriggerList.contains(trigger.getTriggerName())) {
                     triggerToDisable.add(trigger);
                 }
             });
