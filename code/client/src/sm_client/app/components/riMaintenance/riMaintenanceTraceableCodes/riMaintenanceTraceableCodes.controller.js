@@ -1,4 +1,4 @@
-// LINT_TAG 410C7BF6E772F4C924395A447DA9BD87B363DE4A5B09D5D5A8FACE8873B65A9F
+// LINT_TAG 61029751BEAB17074DE5F91FE4D12530B5EF3758341A3A48FD7D77A56539F5D6
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -479,34 +479,37 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
 
     saveTraceableCodeChanges() {
         if (this.canSaveTraceableCode()) {
-            if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!this.commentsSaved || !this.domain.modifiedRiIdentRec.riRecord.riComment )) {
-                angular.element( '#saveCommentsModel' ).modal( 'show' );
-                return;
-            }
-            let params = {
-                "riTransactRecord": this.convertDatesForServer(this.editedTraceableCode),
-                "isNew":            false,
-                "businessUnit":     this.userData.businessUnit
-            };
-            delete params.riTransactRecord.manufacturerDesc;
-            this.riMaintenanceTraceableCodesService.updateSaveRiTransact(params).then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    for (let i = 0; i < this.riMaintenanceTraceableCodesListData.length; i++) {
-                        if (this.riMaintenanceTraceableCodesListData[i].riTransactSn == data.riTransactRecord.riTransactSn) {
-                            this.riMaintenanceTraceableCodesListData.splice(i, 1, data.riTransactRecord);
-                        }
-                    }
-                    setTimeout(() => {
-                        this.createMapSource();
-                        this.setTraceableCode(this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]);
-                        this.editedTraceableCode = null;
-                        this.domain.subrecordIsEdited = false;
-                        this.commentsSaved = false;
-                        this.origTraceableCode = null;
-                    }, 0);
+            let dataGrid = getGridInstance(this.riMaintenanceTraceableCodesListGridContainer);
+            dataGrid.saveEditData().then(() => {
+                if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!this.commentsSaved || !this.domain.modifiedRiIdentRec.riRecord.riComment)) {
+                    angular.element('#saveCommentsModel').modal('show');
+                    return;
                 }
+                let params = {
+                    "riTransactRecord": this.convertDatesForServer(this.editedTraceableCode),
+                    "isNew":            false,
+                    "businessUnit":     this.userData.businessUnit
+                };
+                delete params.riTransactRecord.manufacturerDesc;
+                this.riMaintenanceTraceableCodesService.updateSaveRiTransact(params).then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        for (let i = 0; i < this.riMaintenanceTraceableCodesListData.length; i++) {
+                            if (this.riMaintenanceTraceableCodesListData[i].riTransactSn == data.riTransactRecord.riTransactSn) {
+                                this.riMaintenanceTraceableCodesListData.splice(i, 1, data.riTransactRecord);
+                            }
+                        }
+                        setTimeout(() => {
+                            this.createMapSource();
+                            this.setTraceableCode(this.currentTraceableCodesGridResults[this.currentTraceableCodesIndex]);
+                            this.editedTraceableCode = null;
+                            this.domain.subrecordIsEdited = false;
+                            this.commentsSaved = false;
+                            this.origTraceableCode = null;
+                        }, 0);
+                    }
+                });
             });
         }
     }
