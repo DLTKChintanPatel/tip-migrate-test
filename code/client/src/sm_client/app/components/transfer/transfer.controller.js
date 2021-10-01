@@ -187,8 +187,13 @@ class TransferController extends ComponentController {
         }
         //}
 
+        let originalUrl = window.location.href;
         //This is for redirecting to nonconformance identification from other app
-        let url = new URL(window.location.href);
+        if (this.userData.userParameters && this.userData.userParameters.urlParams) {
+			//if logged in using saml, need to get url parameters from relayState
+            originalUrl = originalUrl.replace("index.spa.html#", "index.spa.html"+this.userData.userParameters.urlParams+"#");
+        }
+        let url = new URL(originalUrl);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
@@ -254,7 +259,7 @@ class TransferController extends ComponentController {
                 }
             }
 
-            if (this.userData.menuAccessMap.IPfrmIpInspect4 && !this.objectIsEmpty(this.userData.userParameters)) {
+            if (this.userData.menuAccessMap.IPfrmIpInspect4 && !this.objectIsEmpty(this.userData.userParameters) && !this.userData.userParameters.urlParams) {
                 this.$state.go("app.ipinspect.ipinspectlist", {}, { "inherit": false });
                 return;
             }
