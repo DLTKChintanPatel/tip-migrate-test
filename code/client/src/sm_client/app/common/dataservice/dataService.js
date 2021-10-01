@@ -6034,6 +6034,10 @@ class DataService {
         return this.doPut('rsk/getRskTypeCaRelation', params);
     }
 
+    getCmTypeCaRelation(params) {
+        return this.doPut('cm/getCmTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
