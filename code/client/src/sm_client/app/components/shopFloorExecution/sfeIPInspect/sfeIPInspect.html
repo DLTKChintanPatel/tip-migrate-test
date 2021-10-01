@@ -5,7 +5,7 @@
         </div>
         <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}} : &nbsp; {{vm.domain.ipSelectRow.ipsn}}</div>
         
-        <div class="pull-right">
+        <div class="pull-right" style="white-space: normal !important;">
             <button class="btn btn-md btn-primary" type="button" ng-click="vm.showModifyKeyData()" 
                     ng-disabled="!vm.canEditIP() || vm.domain.flagChange || !vm.domain.inspectDetails.serialList || vm.domain.inspectDetails.serialList.length == 0 || vm.domain.ipPwadmin.allowEditKeyData != 'T' || vm.domain.lockedByOther || vm.domain.inspectDetails.ipRec.serializedFrmHst == 'T'"
                     ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}">
