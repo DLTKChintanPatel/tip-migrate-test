@@ -60,7 +60,9 @@ class CmTypeDomain {
             "reqTaskActionDueDate",
             "sendTaskEmailAssigned",
             "sendEmailReassigned",
+            "sendTaskEmailApproved",
             "usingCaTrace",
+            "useEmailForCm"
         ];
     }
 
@@ -82,12 +84,16 @@ class CmTypeDomain {
         this.savedCurrentSelectedRecord = {};
         this.savedCmTypeGridData = [];
         this.savedGridSettings = {};
+        this.isCommentsUpdated = false;
+        this.comments = "";
     }
 
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.isCommentsUpdated = false;
+        this.comments = "";
     }
 
     createMapSource() {
