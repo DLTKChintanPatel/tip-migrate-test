@@ -1,4 +1,4 @@
-// LINT_TAG 363D78001E62BD9D5231D81A82D903DE39193B1B258224681EC2B26A0928FE1F
+// LINT_TAG BF592577240A28CCD5621F35AD346A6975A0678BB09DB605542F9B993B10EFEF
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -14,6 +14,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 import { openMfgPlanFindForm } from '../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
 
 class ChangeManagementController extends ComponentController {
     constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -488,15 +489,15 @@ class ChangeManagementController extends ComponentController {
     }
 
     openSubscriptionPromp() {
-        // this.findFormLoaded.subscriptionPrompt = true;
-        // let params = {
-        //     "cmsn":                  this.domain.getCmRecord().cmsn,
-        //     "allowSubscribeOwnLogin": this.domain.cmPwadmin.allowSubscribeOwnLogin,
-        //     "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin
-        // };
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     openCmSubscriptionPrompt(params);
-        // }, 0);
+        this.findFormLoaded.subscriptionPrompt = true;
+        let params = {
+            "cmsn":                   this.domain.getCmRecord().cmsn,
+            "allowSubscribeOwnLogin": this.domain.cmPwadmin.allowSubscribeOwnLogin,
+            "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin
+        };
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openCmSubscriptionPrompt(params);
+        }, 0);
     }
 
     getCmRecordToRead() {
