@@ -1,4 +1,4 @@
-// LINT_TAG 81F6E98C199231B5F756AF94273C6CEFFF8424544E4013E8760B5725840FF38E
+// LINT_TAG 95752E23AB114C3DC19D0EBFFE453EB3DBEFD8DA264C7D63031D5D096A2CE9FF
 /**
  * Base controller class
  */
@@ -176,9 +176,10 @@ class ComponentController {
     initLanguage($timeout) {
         $log.info("$timeout component", $timeout);
         if (!this.dataService.returnLanguage()) {
-            let hasLangObj = this.dataService.getUser().getUserData().hasLangObj;
-            if (!hasLangObj) {
-                let loginIdObj = { "loginId": this.dataService.getUser().getUserData().loginId };
+            let hasLangObj = this.dataService.getUser() ?  this.dataService.getUser().getUserData().hasLangObj : false;
+            if (!hasLangObj || (!this.dataService.getUser() && this.hasLanguageLoadedForUnAuthenticated)) {
+                let loginId = this.dataService.getUser() ? this.dataService.getUser().getUserData().loginId : null;
+                let loginIdObj = { "loginId": loginId };
                 this.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
                     let tempLData = null;
                     let availablelanguages = result.data.langList;
@@ -199,7 +200,11 @@ class ComponentController {
                     this.dataService.getLanguage(langObj).then(resultLang => {
                         this.language = resultLang.data;
                         this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
-                        this.dataService.getUser().getUserData().hasLangObj = true;
+                        if (this.dataService.getUser()) {
+                            this.dataService.getUser().getUserData().hasLangObj = true;
+                        } else {
+                            this.hasLanguageLoadedForUnAuthenticated = true;
+                        }
                         this.setLanguage();
                         this.waitForLanguage($timeout, 1);
                     });

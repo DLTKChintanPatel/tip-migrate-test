@@ -1,4 +1,4 @@
-// LINT_TAG 665BAAB8C86B8CE2BAE9C9FF551D9511E6A26ED81465F7C5B07CFA1687E8914C
+// LINT_TAG 38B576841664EB6902D962A4D8FE724B681F48DC0EAEAEBA4BBFB495C8043D57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9,7 +9,6 @@ class TipDateFieldController {
     constructor($scope, dataService, $timeout, messageDialogBoxService) {
         this.scope = $scope;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.$timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;

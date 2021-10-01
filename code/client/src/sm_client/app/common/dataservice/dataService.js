@@ -1,4 +1,4 @@
-// LINT_TAG A16B67127457B2BE9443A6BC26F4A1080A0D0D46E951CAF23372A63812AB6EF8
+// LINT_TAG 2A81DEA5563EE365125EA4AB2139B5F01D363A66D87036C74C5ABDA9B9BD26C5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1566,7 +1566,7 @@ class DataService {
         let state = {};
         if (gridName) {
             const params = {
-                "loginId":    user.getLoginId(),
+                "loginId":    user ? user.getLoginId() : null,
                 "moduleId":   'WEB',
                 "screenName": gridName,
                 "configName": configName
@@ -1656,7 +1656,7 @@ class DataService {
     getGridLayoutConfigList(user, gridName, whereFrom) {
         let d = $.Deferred();
         const params = {
-            "loginId":      user.getLoginId(),
+            "loginId":      user ? user.getLoginId() : null,
             "moduleId":     'WEB',
             "screenName":   gridName,
             "businessUnit": user.getUserData().businessUnit,

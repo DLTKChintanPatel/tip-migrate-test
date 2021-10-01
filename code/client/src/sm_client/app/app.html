@@ -82,7 +82,7 @@
             }">
         </div>
     </div>
-    <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;">
+    <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;" ng-if = "vm.userData">
         <!-- BEGIN HEADER INNER -->
         <div class="page-header-inner ng-scope">
             <!-- BEGIN LOGO -->
@@ -199,8 +199,8 @@
     <!-- BEGIN CONTAINER -->
     <div class="page-container">
         <!-- BEGIN SIDEBAR -->
-        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed; z-index: 1000;" id="stickySidebar">
-            <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;  background-color: var(--mega-color);" id="leftnavbar" ng-if="vm.userData">
+        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed; z-index: 1000;" id="stickySidebar" ng-if="vm.userData">
+            <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;  background-color: var(--mega-color);" id="leftnavbar" >
                 <!-- BEGIN SIDEBAR MENU -->
                 <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
                 <!-- DOC: Apply "page-sidebar-menu-hover-submenu" class right after "page-sidebar-menu" to enable hoverable(hover vs accordion) sub menu mode -->
@@ -530,7 +530,7 @@
         <!-- BEGIN CONTENT -->
         <div class="inner-scroll target-scroll">
             <div class="page-break page-content-wrapper">
-                <div id="pageContent" class="page-content gray">
+                <div id="pageContent" ng-class="{'page-content gray': vm.userData}">
                     <!-- Added in attempt to fix chrome autofill -->
                     <input type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
                     <!-- BEGIN ACTUAL CONTENT -->

@@ -1,4 +1,4 @@
-// LINT_TAG AFDD99BE6EC3E0943680C905677051C71806DAA496CF1DAAE974AD7991490E26
+// LINT_TAG 917ED6DD0BEA932D2B146FB4B3710BA8C1007CD0192A04DB74FE4223C22BA9D3
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -57,6 +57,9 @@ let appModule = angular.module( 'app', [
                         "use strict";
 
                         let url = new URL(window.location.href);
+                        if (url.href.includes("app/documentviewer")) {
+                            return null;
+                        }
                         console.log( "url: ", url.href );
                         let userLoginReq = {};
                         if (url.search !== "") {

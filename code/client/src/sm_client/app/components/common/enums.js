@@ -1,4 +1,4 @@
-// LINT_TAG 14FD04FB06DA87B3CB2178DEB1063FC20E25916ECE279E973130ECE6C0DE462E
+// LINT_TAG 6D30A41BCC07F0CEF84BC946A7CB03E612CF1C3AAE8E4998DFBFA9241864FEE0
 'use strict';
 
 class Enums {
@@ -231,6 +231,9 @@ class Enums {
         this.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName";
         this.GAGE_R_R_LIST_GRID_CONTAINER = "gageRRListGridContainer";
         this.GAGE_R_R_LIST_GENERIC_NAME = "gageRRListGenericName";
+
+        this.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer";
+
         // MRU
         this.MRUWORKORDER = "workorder";
         this.MRUPARTNUMBER = "partnumber";
@@ -1891,7 +1894,7 @@ class Enums {
         // Event Part Number Relation List grid
         this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
         this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
-        
+
         // Event Segment Relation List grid
         this.EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer";
         this.EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName";
@@ -1978,7 +1981,7 @@ class Enums {
         // Cm Type CA Type Relation grid
         this.CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer";
         this.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName";
-        
+
         // CM Task Plan Grid
         this.CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer";
         this.CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName";
