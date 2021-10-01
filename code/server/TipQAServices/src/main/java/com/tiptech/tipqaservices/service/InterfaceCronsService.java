@@ -1,4 +1,4 @@
-// LINT_TAG 74A1B5A339A4CF50D7EAE138ABF81FC5CAF99AF972BE2DA87AF8F2D66F87936F
+// LINT_TAG 54538416983C3F14C98A8989886819DC10FF33A91495F7610F2FE5AD4D200623
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2865,10 +2865,8 @@ public class InterfaceCronsService extends InterfaceERPService {
     }
 
     private void processAgentEscalationForCm(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
-        agentLog.addAgentLogDetails(agentInfo, logId,
-                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                "Started Agent Escalation For Cm.",
-                logs);
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent Escalation For Cm.", logs);
 
         List<CmRecord> cmRecordList = cmRecordDAO.getCmRecordListForEscalation(agentInfo.getBusinessUnit());
         Date currentDate = dateUtils.getCurrentUTCDate();
@@ -2883,10 +2881,8 @@ public class InterfaceCronsService extends InterfaceERPService {
             }
         }
 
-        agentLog.addAgentLogDetails(agentInfo, logId,
-                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                "Completed Agent Escalation For Cm.",
-                logs);
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent Escalation For Cm.", logs);
     }
 
     private void processEscalationEmailForCmRecord(CmRecord recordEsc, CmTypeHist typeHist, Date currentDate,
