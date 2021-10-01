@@ -8,14 +8,12 @@
        desc: Delete Default Criteria for Master Business Unit.
 */
 
-DECLARE @filename varchar(10)
-DECLARE @res int
-DECLARE @cnt int
-DECLARE @nextIdFromZnext int;
+DECLARE @filename varchar(10);
+DECLARE @res int;
 DECLARE @buCursor CURSOR;
 DECLARE @businessUnit NVARCHAR(12);
 
-select @filename = 'm211001x'
+select @filename = 'm211001a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -39,7 +37,7 @@ Begin
 			
 			WHILE @@FETCH_STATUS = 0
 			BEGIN
-				DELETE FROM GT_CAL_CRITERIA WHERE BUSINESS_UNIT = @businessUnit AND CRIT_CODE = 'DFLT'
+				DELETE FROM GT_CAL_CRITERIA WHERE BUSINESS_UNIT = @businessUnit AND CRIT_CODE = 'DFLT';
 				FETCH NEXT FROM @buCursor 
 					INTO @businessUnit
 			END

@@ -11,9 +11,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  snSetupPk NUMBER;
   BusinessUnit varchar2(3 char);
-  zNextId NUMBER;
    
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BU.BUSINESS_UNIT FROM G_BUSINESS_UNIT BU JOIN GT_CAL_CRITERIA GT ON BU.BUSINESS_UNIT = GT.BUSINESS_UNIT AND GT.CRIT_CODE = 'DFLT' AND BU.BU_IS_MASTER_BU = 'T';
