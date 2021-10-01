@@ -1,4 +1,4 @@
-// LINT_TAG C9BA1B94A3A1644698477FDC953A260A3324AFA1FF41BFA63BA656A3C68C9F91
+// LINT_TAG C9C32FDD3AA053186B3DEEDD325582F3C1DD9993AD96772A47ED5E952796D883
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -9,23 +9,9 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
+import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.sql.Blob;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import static java.util.Objects.isNull;
-import java.util.Set;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.codec.binary.Base64;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -43,6 +29,22 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.sql.Blob;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Repository(value = "BusinessUnitDAO")
 public class BusinessUnitDAO extends BaseDAO {
@@ -573,6 +575,7 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setRskAccess("T");
         acIdsBum.setFmeAccess("T");
         acIdsBum.setCmAccess("T");
+        acIdsBum.setDmViewerOnly("T");
     }
      
     @Transactional

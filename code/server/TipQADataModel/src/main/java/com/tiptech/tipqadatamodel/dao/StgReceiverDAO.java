@@ -1,4 +1,4 @@
-// LINT_TAG A3505E4D4B10F8ED72E4AC5B9905468D0DB80C6C3D9C3C8B7CF758C9F307137E
+// LINT_TAG C1FBAE5941ED6F1636E01A9D8B55A971425C1E781697D666C8A608D4B229888F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -26,15 +26,6 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
-import java.io.IOException;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
@@ -42,10 +33,18 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.CriteriaUpdate;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Repository(value = "StgReceiverDAO")
 @Transactional
-public class StgReceiverDAO {
+public class StgReceiverDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgReceiver.class);
     @Autowired
     private SessionFactory sessionFactory;
@@ -144,26 +143,6 @@ public class StgReceiverDAO {
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(receiver, logId, agentInfo, currentTime, logs);
         receiver.validateAllStringColumns(validationDto);
-    }
-    
-    public Boolean updateOrSaveObject(Object object) {
-        Boolean isSuccess = false;
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            session.saveOrUpdate(object);
-            tx.commit();
-            isSuccess = true;
-        }catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
     }
 
     public RiRecord getCombineRecord(StgReceiver stgReceiver, boolean prefixReceiver, Map<String, String> defaultReceiverData) {
@@ -319,6 +298,28 @@ public class StgReceiverDAO {
         Date currentTime = dateUtils.getCurrentUTCDate();
         ClassValidationDTO validationDto = new ClassValidationDTO(receiverDates, logId, agentInfo, currentTime, logs);
         receiverDates.validateAllStringColumns(validationDto);
+    }
+
+    public Map<String, Integer> receiverDatesRecordCount(List<String> receiverNumbers, String businessUnit, String rStatus) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT RECEIVER_NUM, COUNT(STG_RECEIVER_DATES_ID) ");
+        sql.append(" FROM STG_RECEIVER_DATES ");
+        sql.append(" WHERE RECEIVER_NUM in :receiverNum ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND R_STATUS = :rStatus ");
+        sql.append(" GROUP BY RECEIVER_NUM");
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("businessUnit", businessUnit);
+        parameters.put("rStatus", rStatus);
+        List<Object[]> queryResponse = rawQueryList(sql.toString(), parameters, "receiverNum", receiverNumbers);
+
+        Map<String, Integer> receiverDatesCount = new HashMap<>();
+        for(Object[] response : queryResponse) {
+            String receiverNum = (String) response[0];
+            Number count = (Number) response[1];
+            receiverDatesCount.put(receiverNum, count == null ? 0 : count.intValue());
+        }
+        return receiverDatesCount;
     }
 
 }
