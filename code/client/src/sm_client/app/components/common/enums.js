@@ -1,4 +1,4 @@
-// LINT_TAG 4F50B87B76CD932E8499B99661D665B4ACC5059B9FA19B9DD4266D05738E2314
+// LINT_TAG 14FD04FB06DA87B3CB2178DEB1063FC20E25916ECE279E973130ECE6C0DE462E
 'use strict';
 
 class Enums {
@@ -1986,7 +1986,11 @@ class Enums {
         this.CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer";
         this.CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer";
 
-        //CM Subscription Grid
+        // CM Approvals
+        this.CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer";
+        this.CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName";
+        
+	//CM Subscription Grid
         this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
         this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
     }
