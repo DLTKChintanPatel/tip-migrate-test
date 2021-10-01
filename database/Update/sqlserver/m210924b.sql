@@ -27,9 +27,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	SET @ex = dbo.columnExists('CONDITIONAL_FORMAT', 'CONDITIONAL_FORMAT_ID');
-	IF @ex = 0
-	BEGIN			
-		PRINT @ex;
+	IF @ex < 1
+	BEGIN
 		ALTER TABLE CONDITIONAL_FORMAT ADD CONDITIONAL_FORMAT_ID NUMERIC(10, 0) NULL;
 	END;
 	-- ----------------------------------------------------------------------

@@ -1,4 +1,4 @@
-// LINT_TAG DE89D050FA3CDF941B209FA554D3EFB7647AB81E94A8B99470BE362C795E8F39
+// LINT_TAG 459545A7AA676BF00A473843E0543FDC52BC5952FC7EF1034F2B003D8BE08EDA
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -1002,4 +1002,30 @@ public final class EnumTypes {
             return value;
         }
     }
+
+    public static enum CM_TYPE_STYLE {
+        ENGINEERING_CHANGE_REQUEST ("engineeringChangeRequest"),
+        DOCUMENT_MANAGEMENT_CHANGE_REQUEST ("documentManagementChangeRequest"),
+        MANUFACTUING_OR_QUALITY_CHANGE_REQUEST ("manufacturingOrQualityChangeRequest"),
+        MANUFACTURING_PLAN_CHANGE_REQUEST ("manufacturingPlanChangeRequest"),
+        STANDARD_CHANGE_REQUEST ("standardChangeRequest"),
+        SUPPLIER_CHANGE_REQUEST ("supplierChangeRequest");
+
+        private final String value;
+        private CM_TYPE_STYLE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static CM_TYPE_STYLE from(String value) {
+            return Arrays.stream(CM_TYPE_STYLE.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
+
+    };
 }

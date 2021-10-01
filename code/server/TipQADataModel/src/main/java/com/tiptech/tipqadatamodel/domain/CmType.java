@@ -1,4 +1,4 @@
-// LINT_TAG 7AE9A4401C192AAF31519EE0E717B871B4E8E30E78C709EB8A7B90E582A8E491
+// LINT_TAG 285A962519E9E20E4DD364359B06C1F1B060B19578BC91A8021729E273EB6973
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -46,7 +46,9 @@ public class CmType extends DomainBase {
     private String notifiTempltEscalation;
     private String reqTaskActionDueDate;
     private String sendTaskEmailAssigned;
+    private String sendTaskEmailApproved;
     private String sendTaskEmailPrior;
+    private String useEmailForCm;
     private String notifiTempltTaskCompleted;
     private String notifiTempltReassigned;
     private String sendEmailReassigned;
@@ -720,12 +722,28 @@ public class CmType extends DomainBase {
         this.sendTaskEmailAssigned = sendTaskEmailAssigned;
     }
 
+    public String getSendTaskEmailApproved() {
+        return sendTaskEmailApproved;
+    }
+
+    public void setSendTaskEmailApproved(String sendTaskEmailApproved) {
+        this.sendTaskEmailApproved = sendTaskEmailApproved;
+    }
+
     public String getSendTaskEmailPrior() {
         return sendTaskEmailPrior;
     }
 
     public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
         this.sendTaskEmailPrior = sendTaskEmailPrior;
+    }
+
+    public String getUseEmailForCm() {
+        return useEmailForCm;
+    }
+
+    public void setUseEmailForCm(String useEmailForCm) {
+        this.useEmailForCm = useEmailForCm;
     }
 
     public String getNotifiTempltTaskCompleted() {
