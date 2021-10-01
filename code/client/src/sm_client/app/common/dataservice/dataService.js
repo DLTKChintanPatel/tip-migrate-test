@@ -10678,7 +10678,7 @@ class DataService {
     }
 
     getSavedCustomElementData(params) {
-        return this.doPut('generic/dataCapture/getSavedDataa', params);
+        return this.doPut('generic/dataCapture/getSavedData', params);
     }
 
     saveCustomElementDataForCm(params) {
