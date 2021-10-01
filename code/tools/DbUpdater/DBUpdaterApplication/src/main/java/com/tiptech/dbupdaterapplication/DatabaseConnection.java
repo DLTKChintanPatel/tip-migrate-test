@@ -294,8 +294,9 @@ public class DatabaseConnection {
                     Log.appendLog(file.getName() + "-" +s +": Error");
                     throw new Exception("SQL Error at " + file.getName() + "-" +s);
                 } else if(s.toLowerCase().contains("execute")) {
-                    if (file.getName().contains("210902b.sql")) {
-                        Notifications.addNotification(NotificationMessages.TIME_ZONE_NOTIFICATION_TEXT);
+                    String message = NotificationMessages.getMessageByFileName(file.getName());
+                    if (!message.trim().isEmpty()) {
+                        Notifications.addNotification(message);
                     }
                     Log.appendLog(file.getName() + ": Executing");
                 }
