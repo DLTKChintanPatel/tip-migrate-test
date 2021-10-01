@@ -1,4 +1,4 @@
-// LINT_TAG 311D29566F288BEC87EEFEF8A8669D28BAD35CE7F4968930A05C2F0574BEEC3A
+// LINT_TAG 883F31FEF716CD2A31C63FFB0EE24A0DFA2DA6481024B6B88E65BDD6F8E01776
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -447,6 +447,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgPersonnel.setReceiveGtEmail("F");
         stgPersonnel.setReceiveFmeEmail("F");
         stgPersonnel.setReceiveRskEmail("F");
+        stgPersonnel.setReceiveCmEmail("F");
 
         stgPersonnel.setTmAcRecord(Objects.toString(queryResult[3], null));
         stgPersonnel.setValidDl("F");
@@ -1225,43 +1226,29 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         }
          return poLineItemData;
     }
-    String appendLastRunForPoLineClause(Date poLineClauseTimeStamp, Date stdTxtTimeStamp){
-        String sqlString = " ";
-        Boolean add = false;
-        if(!isNull(poLineClauseTimeStamp)) {
-            sqlString += " PO_LN_CLAUSE_TIME_STAMP > :poLineClauseTimeStamp OR ";
-            add = true;
-        }
-        if(!isNull(stdTxtTimeStamp)) {
-            sqlString += " STD_TEXT_TIME_STAMP > :stdTxtTimeStamp OR ";
-            add = true;
-        }
-        if(add) {
-            sqlString = " AND ( " + sqlString;
-            sqlString += " 1=0 ) ";
-        } else {
-            sqlString = " ";
-        }
-
-        return sqlString;
-    }
     String getColumnListForPoLineClause() {
         String columns = "";
         columns += " PO_LN_CLAUSE_TIME_STAMP, ";
-        columns += " STD_TEXT_TIME_STAMP, ";
         columns += " PO_NUMBER, ";
         columns += " PO_LINE, ";
+        columns += " RELEASE_NUM, ";
         columns += " CLAUSE_CODE, ";
-        columns += " CLAUSE_DESC, ";
-        columns += " CLAUSE_TEXT, ";
-        columns += " PO_LINE_TYPE, ";
-        columns += " HOST_ORGANIZATION, ";
-        columns += " WHSE_ID, ";
-        columns += " RELEASE_NUM ";
+        columns += " HOST_ORGANIZATION ";
 
         return columns;
     }
-    public List<Object[]> getPOLineClauseData(String viewName, Date poLineClauseTimeStamp,Date stdTxtTimeStamp, DeltekToQAOptions agentOptions,
+    String getColumnListForPoClause() {
+        String columns = "";
+        columns += " CLAUSE_CODE, ";
+        columns += " CLAUSE_DESC, ";
+        columns += " CLAUSE_TEXT, ";
+        columns += " R_STATUS, ";
+        columns += " HOST_ORGANIZATION, ";
+        columns += " HOST_LAST_MODIFIED_DATE ";
+
+        return columns;
+    }
+    public List<Object[]> getPOLineClauseData(String viewName, Date poLineClauseTimeStamp, DeltekToQAOptions agentOptions,
                                               SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) {
         List<Object[]> poLineClauseData = new ArrayList();
         Session session = null;
@@ -1274,13 +1261,11 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             sql.add(viewName);
             sql.add(" where PO_LINE_TYPE in :poLineTypes ");
             
-           
             addWareHouseFilter(agentOptions, sql);
             addHostOrganizationFilter(agentOptions, sql, "");
-            sql.add(appendLastRunForPoLineClause(poLineClauseTimeStamp,stdTxtTimeStamp));
+            sql.add(" AND PO_LN_CLAUSE_TIME_STAMP > :poLineClauseTimeStamp ");
             
             session = sessionFactoryDeltek.openSession();
-            
             SQLQuery query = session.createSQLQuery(sql.toString());
 
             String[] poLineTypes = agentOptions.pOLineTypes.split(";");
@@ -1289,12 +1274,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             setWareHouseFilterParameter(agentOptions, query);
             query.setParameterList("poLineTypes", poLineTypes);
             Map<String, Object> queryParams = new HashMap<>();
-            if (!isNull(poLineClauseTimeStamp)) {
-                queryParams.put("poLineClauseTimeStamp", poLineClauseTimeStamp);
-            }
-            if (!isNull(stdTxtTimeStamp)) {
-                queryParams.put("stdTxtTimeStamp", stdTxtTimeStamp);
-            }
+            queryParams.put("poLineClauseTimeStamp", poLineClauseTimeStamp);
             poLineClauseData = getQueryResultFromERP(query, queryParams, agentInfo);
             
         } finally {
@@ -1304,6 +1284,40 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         }
          return poLineClauseData;
     }
+
+    public List<Object[]> getPoClauseData(String viewName, Date stdTextTimeStamp, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDeltek, AgentInfoDTO agentInfo) {
+        List<Object[]> clauseData = new ArrayList();
+        Session session = null;
+
+        try{
+            StringJoiner sql = new StringJoiner(" ");
+            sql.add(" select ");
+            sql.add(getColumnListForPoClause());
+            sql.add(" from ");
+            sql.add(viewName);
+            sql.add(" where 1=1 ");
+
+            addHostOrganizationFilter(agentOptions, sql, "");
+            sql.add(" AND HOST_LAST_MODIFIED_DATE > :stdTextTimeStamp ");
+
+            session = sessionFactoryDeltek.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
+            addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
+            Map<String, Object> queryParams = new HashMap<>();
+            queryParams.put("stdTextTimeStamp", stdTextTimeStamp);
+            
+            clauseData = getQueryResultFromERP(query, queryParams, agentInfo);
+
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return clauseData;
+    }
+    
     private void addWareHouseFilter(DeltekToQAOptions agentOptions, StringJoiner str) {
         if (!agentOptions.warehouses.isEmpty()) {
             str.add(" AND WHSE_ID IN :warehouseFilter ");

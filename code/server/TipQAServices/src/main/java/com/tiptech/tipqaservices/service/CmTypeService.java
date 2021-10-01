@@ -1,4 +1,4 @@
-// LINT_TAG 2B655B7BC99DFED42D8D7A373B1E7BDD9F2DE3D998F092BB876EBDB53B1DB2FA
+// LINT_TAG 492C3FBC5EB766686F7D64EA9E8108812F5FF92624C9A14C3661E35EEABE1D80
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -89,6 +89,9 @@ public class CmTypeService {
     
     @Autowired
     private ApqProcessReportDAO apqProcessReportDAO;  // Need to change this to CmProcessReportDAO
+    
+    @Autowired
+    private MemoService memoService;
 
     public CmTypeListResponseDTO getCmTypeList(BaseRequestDTO request) {
         CmTypeListResponseDTO response = new CmTypeListResponseDTO();
@@ -151,6 +154,10 @@ public class CmTypeService {
         cmType.setWhoModified(userInfo.getLoginId());
         cmType.setTypeRev(cmType.getTypeRev() + 1);
 
+
+        if (request.isIsCommentsUpdated()) {
+            cmType.setCommentsMtsn(memoService.saveMemo("CM", cmType.getBusinessUnit(), request.getComments(), cmType.getCommentsMtsn()));
+        }
         cmTypeDAO.saveOrUpdateCmType(cmType, request.isNewRecord());
         response.setCmType(cmType);
 
@@ -175,7 +182,7 @@ public class CmTypeService {
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<String> cmTypesToCreate = securityDAO.getUserCMypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        List<String> cmTypesToCreate = securityDAO.getUserCMTypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
         //Update the allow deny map in userInfo
         allowDenyMap.put("CMTypesCreate", cmTypesToCreate);
         if(cmTypesToCreate.size() > 0) {
@@ -312,7 +319,7 @@ public class CmTypeService {
             return response;
         }
         // Need to change this to cmType
-        ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(cmTypeRptTypeRel.getCmRptType(), cmTypeRptTypeRel.getBusinessUnit());
+        ApqProcessReport apqProcessReport = apqProcessReportDAO.getApqProcessReportRecordData(cmTypeRptTypeRel.getCmRptType(), businessUnitList);
         if (isNull(apqProcessReport)) {
             response.setMessage("PLEASE_ENTER_VALID_PROCESS_REPORT");
             return response;

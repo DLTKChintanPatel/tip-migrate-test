@@ -1,4 +1,4 @@
-// LINT_TAG D357B98B84DF5B4A79D5B5EB04298C2674A761F052BACAEF41E063B79CF12A65
+// LINT_TAG A81A03D1214D99C1162AAE8137828631B9216D07F474DA1DD2FF7D0FD84147EA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -279,6 +279,8 @@ import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveRiCommentRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRiCommentResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
 import com.tiptech.tipqaservices.dto.SelectSiRecordRequestDTO;
@@ -1950,6 +1952,14 @@ public class ReceivingInspectionService {
     }
 
     private String validateByPartTrace(List<RiTransact> tList, GItemMaster part, BigDecimal receiverQty) {
+        return validateByPartTrace(tList, part, receiverQty, false, false, false);
+    }
+
+    private boolean shouldExistTraceableElement(boolean sourceInspRec, String statusInPartNumber, boolean statusInSourceInspFlag) {
+        return (sourceInspRec && statusInSourceInspFlag) || (!sourceInspRec && "T".equals(statusInPartNumber));
+    }
+
+    private String validateByPartTrace(List<RiTransact> tList, GItemMaster part, BigDecimal receiverQty, boolean sourceInspRec, boolean traceBySerial, boolean traceability) {
         StringBuilder fkey = new StringBuilder(256);
         boolean found = true;
         tList = !isNull(tList) ? tList : new ArrayList<>();
@@ -1962,7 +1972,7 @@ public class ReceivingInspectionService {
                     }
                 }
             }
-            if("T".equals(part.getTraceBySerialNumber())) {
+            if (shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getBeginningSn())) {
@@ -1979,7 +1989,7 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SERIAL_NUMBER");
                 }
             }
-            if("T".equals(part.getTraceByLotCode())) {
+            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByLotCode(), traceability)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getLotCode())) {
@@ -1996,7 +2006,7 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
                 }
             }
-            if("T".equals(part.getTraceByDateCode())) {
+            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByDateCode(), traceability)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getDateCode())) {
@@ -2013,7 +2023,7 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("DATE_CODE");
                 }
             }
-            if("T".equals(part.getTraceByHeatCode())) {
+            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByHeatCode(), traceability)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getHeatCode())) {
@@ -2219,13 +2229,14 @@ public class ReceivingInspectionService {
 
         // validate trace by if needed
         if(!"O".equals(riRecord.getIitype())
-                && !"S".equals(riRecord.getInspOrigin())
                 && !"N".equals(riSetup.getInvokeTraceControl())
                 && !isNull(itemMaster)) { //Do not check traceability for Source Inspection
 
             String fkey = validateByPartTrace(
                     req.getSerialList(),
-                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), itemMaster), riRecord.getLotQty());
+                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(),
+                            itemMaster), riRecord.getLotQty(), "S".equals(riRecord.getInspOrigin()),
+                                    "T".equals(riRecord.getIsSerialized()), "T".equals(riRecord.getIsLotControlled()));
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -2585,7 +2596,7 @@ public class ReceivingInspectionService {
                 if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
                     List<String> serialNumbers = getSerialList(req.getSerialList());
                     if (serialNumbers != null && !serialNumbers.isEmpty()) {
-                        List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                        List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers, riRecord.getInspOrigin());
 
                         if (!curList.isEmpty()) {
                             if ("M".equals(riSetup.getCheckDupPnSn())) {
@@ -3649,7 +3660,7 @@ public class ReceivingInspectionService {
                             sumSquares = sumSquares.add(inr.getMeasure().subtract(fXBar).multiply(inr.getMeasure().subtract(fXBar)));
                         }
                     }
-                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numMeasurements), 6,  RoundingMode.HALF_UP));
+                    BigDecimal stdDev = SpcService.bigSqrt(sumSquares.divide(new BigDecimal(numMeasurements), 6,  RoundingMode.HALF_UP)).setScale(6, RoundingMode.HALF_UP);
                     BigDecimal sampleMean = sumMeasures.divide(receiverResult.getSampleSize(),6, RoundingMode.HALF_UP);
                     BigDecimal specMin = criteriaDTO.getSpecMin();
                     BigDecimal specMax = criteriaDTO.getSpecMax();
@@ -5050,7 +5061,9 @@ public class ReceivingInspectionService {
 
             GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
-            String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), part), riRecord.getLotQty());
+            String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(),
+                            riRecord.getWarehouse(), riRecord.getPartNumber(), part), riRecord.getLotQty(), "S".equals(riRecord.getInspOrigin()),
+                                "T".equals(riRecord.getIsSerialized()), "T".equals(riRecord.getIsLotControlled()));
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -5072,7 +5085,7 @@ public class ReceivingInspectionService {
                 (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
             List<String> serialNumbers = getSerialList(req.getTransactList());
             if(serialNumbers != null && !serialNumbers.isEmpty()) {
-                List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                List<RiTransact> curList = receivingDAO.getRiTransactForListActive(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers, riRecord.getInspOrigin());
                 if (!curList.isEmpty()) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
@@ -6188,8 +6201,6 @@ public class ReceivingInspectionService {
 
         if (MRP_TYPE.DELTEK.getValue().equals(req.getRiRecord().getHostMrpType())) {
             saveGHostTransDeltek(req.getRiRecord(), req.getTransactList(), existRecord);
-        } else if (MRP_TYPE.TIPQA.getValue().equals(req.getRiRecord().getHostMrpType())) {
-            saveGHostTransGeneric(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
         } else {
             saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
         }
@@ -6520,9 +6531,6 @@ public class ReceivingInspectionService {
             receivingDAO.saveRiRecord(session, riRecord);
             if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType())) {
                 saveGHostTransDeltek(riRecord, riTransactList, origRiRecord);
-            } else if (MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType())) {
-                List<RiTransactDTO> oldRiTransactList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
-                saveGHostTransGeneric(riRecord, riTransactList, oldRiTransactList, origRiRecord);
             } else {
                 List<RiTransactDTO> oldRiTransactList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
                 saveGHostTrans(riRecord, riTransactList, oldRiTransactList, origRiRecord);
@@ -7535,7 +7543,8 @@ public class ReceivingInspectionService {
         }
 
         //If we are not inserting record in G_HOST_TRANS then do not need to insert in G_HOST_TRANS_DISP (SendOnlyCompletedReceiver is only applicable for oracle)
-        if (MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+        if ((MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))
+                && !"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
             return;
         }
 
@@ -7660,7 +7669,7 @@ public class ReceivingInspectionService {
         //}
     }
 
-    private void saveGHostTransGeneric ( RiRecord riRecord, List<RiTransact> transactList, List<RiTransactDTO> olRiTransactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
+    /*private void saveGHostTransGeneric ( RiRecord riRecord, List<RiTransact> transactList, List<RiTransactDTO> olRiTransactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
         GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
         List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
 
@@ -7792,7 +7801,7 @@ public class ReceivingInspectionService {
                 }
             }
         }
-    }
+    }*/
 
     private Map< String, Map<String, BigDecimal>> mergeRiTransactQuantityByHostOrderNumber(List<RiTransact> transactList, List<RiTransactDTO> olRiTransactList, List<Long> riTransToUpdate, boolean shouldCorrectPreviousTransaction) {
         Map<String, Map<String, BigDecimal>> hostOrderNumberToDispositionMap = new HashMap<>();
@@ -7979,7 +7988,8 @@ public class ReceivingInspectionService {
             logger.log( Level.DEBUG, "save gHostTrans data" );
             gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
         */} else {
-            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver()) && MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType())) {
+            if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())
+                    && (MRP_TYPE.ORACLE.getValue().equals(riRecord.getHostMrpType()) || MRP_TYPE.TIPQA.getValue().equals(riRecord.getHostMrpType()))) {
                 return;
             } else {
                 logger.log(Level.DEBUG, "save gHostTrans data");
@@ -10477,6 +10487,17 @@ public class ReceivingInspectionService {
         if (letter != null) {
             response = inspectionDAO.getStandardDeviation(letter, inspectLevel, businessUnit);
 }
+        return response;
+    }
+
+    public SaveRiCommentResponseDTO saveRiComment(SaveRiCommentRequestDTO request) throws Exception {
+        SaveRiCommentResponseDTO response = new SaveRiCommentResponseDTO();
+        RiRecord oldRiRecord = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+        RiRecord newRecord = new RiRecord();
+        copyProperties(oldRiRecord, newRecord);
+        newRecord.setAuditCommentsMtsn(memoService.saveMemoHtml("RI", request.getBusinessUnit(), request.getAuditCommentsText(), request.getAuditCommentsMtsn()));
+        receivingDAO.saveRiRecord(newRecord);
+        response.setAuditCommentsMtsn(newRecord.getAuditCommentsMtsn());
         return response;
     }
 }

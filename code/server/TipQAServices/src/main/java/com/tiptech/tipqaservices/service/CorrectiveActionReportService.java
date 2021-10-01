@@ -1,4 +1,4 @@
-// LINT_TAG 1DAC6A32029176CCCF6E2C031D5009386E1763F87451BB5DDDE3E236D1923EF9
+// LINT_TAG 280196AE4409DCEAA0804E6A756739BBE826C0C42A5CD3F9E613E52FC96206A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -591,8 +591,12 @@ public class CorrectiveActionReportService {
 
         List<Long> elementIdList= custRec.stream().map(rec -> rec.getgUiElementsPk()).collect(Collectors.toList());
         // get actual data provided, if any
-        List<CaCustomData> custData = customElementDAO.getCaCustomElementsData( caRecord.getCasn(),elementIdList,
-                caRecord.getBusinessUnit());
+        List<CaCustomData> custData = new ArrayList<>();
+        if(elementIdList.size() > 0) {
+            custData = customElementDAO.getCaCustomElementsData( caRecord.getCasn(),elementIdList,
+                    caRecord.getBusinessUnit());
+        }
+
 
         //CA Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
@@ -1503,7 +1507,7 @@ public class CorrectiveActionReportService {
             CaProcessReportUpdateSaveRequestDTO request) {
         CaProcessReportUpdateSaveResponseDTO response = new CaProcessReportUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getCaProcessReportRecord().getBusinessUnit());
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         CaProcessReportFullDTO caProcessReportRecord = correctiveActionDAO.getCaProcessReport(
                 request.getCaProcessReportRecord().getCaRptType(), businessUnits);
         CaProcessReport newCaProcessReportRecord = new CaProcessReport();
@@ -1578,7 +1582,7 @@ public class CorrectiveActionReportService {
     public CaLetterUpdateSaveResponseDTO updateSaveCaLetterRecord(CaLetterUpdateSaveRequestDTO request) {
         CaLetterUpdateSaveResponseDTO response = new CaLetterUpdateSaveResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getCaLetterRecord().getBusinessUnit());
+        businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getCaLetterRecord().getBusinessUnit());
         CaLetterDTO caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(),
                 businessUnits);
         CaLetter newCaLetterRecord = new CaLetter();

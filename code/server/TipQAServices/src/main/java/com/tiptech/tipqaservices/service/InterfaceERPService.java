@@ -1,4 +1,4 @@
-// LINT_TAG B0B9AA8034C19DB3D2B7A4FD9E82CC322CE30CF5171CB124DB1DFCAF4F923789
+// LINT_TAG 526A8B42C69AF1EF57B68FD0479F6BCD7A8F392FE51BEE00659395091BEB090A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,14 +142,15 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
+        updateConnectionIfNecessary(agentInfo);
+
         Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue()));
+
         if (noNeedToTestConnection) {
             return true;
         }
-
-        updateConnectionIfNecessary(agentInfo);
 
         // 3 time while loop, how to determine connection is not available, and how to reconnect
         int reConnectTry = 0;
@@ -397,8 +398,11 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private void updateConnectionIfNecessary(AgentInfoDTO agentInfo) throws Exception{
+        if (agentInfo.getMrpDateRevised() == null) {
+            // Skipping the process for CRONS and REPORTS
+            return;
+        }
         InterfaceProfileToBuDTO mappedProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
-
         if (mappedProfile == null || agentInfo.getMrpDateRevised().after(mappedProfile.getDateRevised())) {
             //interface profile has been updated since last connection settings
             // needs to create new connection

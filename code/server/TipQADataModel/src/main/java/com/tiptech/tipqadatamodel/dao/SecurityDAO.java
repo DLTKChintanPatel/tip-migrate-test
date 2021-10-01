@@ -1,4 +1,4 @@
-// LINT_TAG D00899900B487CC2465411E3AD4EEF5D8D65DECCE6DC6BFB1C816FD057ABA8B
+// LINT_TAG FEC604102DDBA5D081C7C09F3F84F3514167D5D94B18FAD94A887F9B52139D23
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1143,6 +1143,46 @@ public class SecurityDAO extends BaseDAO {
         return userAPQTypesCloseList;
     }
 
+    //TODO
+
+
+
+
+    public List getUserCMTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_VIEW", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_VIEW", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userAPQTypesViewList);
+        userAPQTypesViewList.addAll(temp);
+        return userAPQTypesViewList;
+    }
+
+    public List getUserCMTypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_CREATE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userAPQTypesCreateList);
+        userAPQTypesCreateList.addAll(temp);
+        return userAPQTypesCreateList;
+    }
+
+    public List getUserCMTypesEdit(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_EDIT", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_EDIT", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userAPQTypesEditList);
+        userAPQTypesEditList.addAll(temp);
+        return userAPQTypesEditList;
+    }
+
+    public List getUserCMTypesClose(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
+        List<String> userAPQTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_CLOSE", true);
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_CM_TYPE", true);
+        temp.removeAll(userAPQTypesCloseList);
+        userAPQTypesCloseList.addAll(temp);
+        return userAPQTypesCloseList;
+    }
+
+
+//    TODO
+
     public List getUserRSKTypesView(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
         List<String> userRSKTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_DENY_RSK_TYPE", "ALLOW_VIEW", true);
         List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "RSK_TYPE_HIST", "RSK_TYPE", "G_SEC_TO_RSK_TYPE", "ALLOW_VIEW", "ALLOW_DENY_RSK_TYPE", true);
@@ -1407,6 +1447,20 @@ public class SecurityDAO extends BaseDAO {
         return acIdSecgrpRel;
     }
 
+    public AcIdSecgrpRel getAcIdSecgrpRel(String businessUnit, String loginid, String securityGroup) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAcIdSecgrpRel(session, businessUnit, loginid, securityGroup);
+    }
+
+    public AcIdSecgrpRel getAcIdSecgrpRel(Session session, String businessUnit, String loginid, String securityGroup) {
+        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("loginid", loginid));
+        AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
+        return acIdSecgrpRel;
+    }
+
     public AcIdSecgrpRel getPrimarySecurityGroup (String businessUnit, String loginid) {
         Session session = sessionFactory.getCurrentSession();
         return getPrimarySecurityGroup(session, businessUnit, loginid);
@@ -1644,12 +1698,34 @@ public class SecurityDAO extends BaseDAO {
             return sb;
     }
 
-    public List getUserCMypesCreate(String businessUnit, List<String> businessUnitList, List<String> securityGroupList) {
-        //TODO: G_SEC_TO_CM_TYPE table is yet to be created under TWJ-5820
-        List<String> userCMTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_DENY_CM_TYPE", "ALLOW_CREATE", true);
-        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "TYPE", "CM_TYPE_HIST", "CM_TYPE", "G_SEC_TO_CM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_CM_TYPE", true);
-        temp.removeAll(userCMTypesCreateList);
-        userCMTypesCreateList.addAll(temp);
-        return userCMTypesCreateList;
+    public List<String> getConditionalFormatAllowedBUList(String loginId, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT TCM_PWADMIN.BUSINESS_UNIT FROM TCM_PWADMIN \n");
+        sql.append("INNER JOIN (SELECT AC_SECURITY_GROUP.SECURITY_GROUP, AC_SECURITY_GROUP.BUSINESS_UNIT \n");
+        sql.append("            FROM AC_ID_SECGRP_REL \n");
+        sql.append("            LEFT JOIN AC_SECURITY_GROUP \n");
+        sql.append("                ON AC_ID_SECGRP_REL.SECURITY_GROUP = AC_SECURITY_GROUP.SECURITY_GROUP \n");
+        sql.append("                AND AC_ID_SECGRP_REL.BUSINESS_UNIT = AC_SECURITY_GROUP.BUSINESS_UNIT \n");
+        sql.append("            WHERE AC_ID_SECGRP_REL.LOGINID = :loginId \n");
+        sql.append("            AND AC_SECURITY_GROUP.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sql.append("            AND AC_SECURITY_GROUP.R_STATUS = 'A') AS SECURITY_GRP \n");
+        sql.append("    ON TCM_PWADMIN.SECURITY_GROUP = SECURITY_GRP.SECURITY_GROUP \n");
+        sql.append("    AND TCM_PWADMIN.BUSINESS_UNIT = SECURITY_GRP.BUSINESS_UNIT \n");
+        sql.append("WHERE TCM_PWADMIN.CONDITIONAL_FORMATTING_ALW != 0 \n");
+        sql.append("AND TCM_PWADMIN.BUSINESS_UNIT IN (:businessUnitList) \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameter("businessUnitList", businessUnitList);
+
+        List<String> response = new ArrayList<>();
+        List<Object[]> queryResult = query.list();
+        for(Object item : queryResult) {
+            response.add(StringHelper.getStringValueFromQueryResult(item));
     }
+        
+        return response;
+}
 }

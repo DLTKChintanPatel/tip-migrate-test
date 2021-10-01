@@ -1,4 +1,4 @@
-// LINT_TAG E551BA59D5D8DD00DE06197A08AB195131BF930DCDB1B1611CD6581813D58B8
+// LINT_TAG 459545A7AA676BF00A473843E0543FDC52BC5952FC7EF1034F2B003D8BE08EDA
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -66,7 +66,7 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME,RSK, SPC
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE, FAI, RI_FAI, GT_MASTER, GT, TCM, SN, CA_SUPREC, APQ, FME, RSK, SPC, CM
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
@@ -176,7 +176,7 @@ public final class EnumTypes {
     };
     
     public static enum SUPPORTED_ATTACHMENT_MODULETYPES {
-        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM, APQ, FME,RSK;
+        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM, TCM, APQ, FME, RSK, CM;
         public String toString(SUPPORTED_ATTACHMENT_MODULETYPES moduleType) {
             return moduleType.toString();
         }
@@ -969,4 +969,63 @@ public final class EnumTypes {
             return value;
         }
     }
+
+    public static enum CONDITIONAL_FORMAT_MODULE_NAMES {
+        TCM_INVENTORY_MASTER ("TCM_INVENTORY_MASTER"),
+        TCM_VIEW_TRANSACTION ("TCM_VIEW_TRANSACTION"),
+        TCM_VIEW_ALLOCATION ("TCM_VIEW_ALLOCATION"),
+        SFE_SHOP_FLOOR_LIST ("SN");
+        private final String value;
+
+        private CONDITIONAL_FORMAT_MODULE_NAMES(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES {
+        TCM_INVENTORY ("TCM_INVENTORY"),
+        TCM_TRANSACTION ("TCM_TRANSACTION"),
+        IM_MATERIAL_ALLOCATION ("IM_MATERIAL_ALLOCATION"),
+        G_WORK_ORDERS ("G_WORK_ORDERS"),
+        G_WORK_ORDER_OPERATION_STEPS ("G_WORK_ORDER_OPERATION_STEPS");
+        private final String value;
+
+        private CONDITIONAL_FORMAT_EMAIL_HIST_REF_TABLE_NAMES(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum CM_TYPE_STYLE {
+        ENGINEERING_CHANGE_REQUEST ("engineeringChangeRequest"),
+        DOCUMENT_MANAGEMENT_CHANGE_REQUEST ("documentManagementChangeRequest"),
+        MANUFACTUING_OR_QUALITY_CHANGE_REQUEST ("manufacturingOrQualityChangeRequest"),
+        MANUFACTURING_PLAN_CHANGE_REQUEST ("manufacturingPlanChangeRequest"),
+        STANDARD_CHANGE_REQUEST ("standardChangeRequest"),
+        SUPPLIER_CHANGE_REQUEST ("supplierChangeRequest");
+
+        private final String value;
+        private CM_TYPE_STYLE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public static CM_TYPE_STYLE from(String value) {
+            return Arrays.stream(CM_TYPE_STYLE.values())
+                    .filter(r -> r.getValue().equals(value))
+                    .findFirst()
+                    .orElse(null);
+        }
+
+    };
 }

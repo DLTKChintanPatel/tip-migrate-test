@@ -1,4 +1,4 @@
-// LINT_TAG E0D4843FA21F7C40A9105536208D1E953BEEDAC0A2445CED28049FEE7A8B6AAA
+// LINT_TAG F2CCEDBA2DBED36540AF9C2D57502990DBBEE2A3708F9788C472381C0BF87A36
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -270,6 +270,9 @@ public class RiskManagementService extends BaseDAO {
             //Remove the Duplicates
             HashSet<Pair<Long, String>> seen = new HashSet<>();
             rskRecords.removeIf(e -> !seen.add(new ImmutablePair<>(e.getRsksn(), e.getBusinessUnit())));
+        }
+        if (max > 0 && rskRecords.size() > max) {
+            rskRecords.subList(max, rskRecords.size()).clear();
         }
 
         response.setRskResultDTOList(rskRecords);
@@ -1533,7 +1536,7 @@ public class RiskManagementService extends BaseDAO {
 
     public PotentialAreasOfImpactResponseDTO getPotentialAreasOfImpactList(PotentialAreasOfImpactRequestDTO req) {
         PotentialAreasOfImpactResponseDTO response = new PotentialAreasOfImpactResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         if(!isNullorEmpty(req.getRskType())) {
             List<RskTypePotAreaOfImpactRelDTO> rskTypePotAreaOfImpactRelList = rskTypeDAO.getRskTypePotAreaOfImpactRelList(req.getRskType(), businessUnits);
             if(rskTypePotAreaOfImpactRelList != null && rskTypePotAreaOfImpactRelList.size() > 0) {
@@ -1551,17 +1554,25 @@ public class RiskManagementService extends BaseDAO {
     public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskPotentialAreasOfImpactRecord(PotentialAreasOfImpactSaveUpdateRequestDTO request) {
         PotentialAreasOfImpactSaveUpdateResponseDTO response = new PotentialAreasOfImpactSaveUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        RskPotAreaOfImpact rskPotAreaOfImpact = null;
+        RskPotAreaOfImpact rskPotAreaOfImpact = riskManagementDAO.getPotentialAreasOfImpact(request.getRskPotAreaOfImpact().getPotAreaOfImpactName(), businessUnitList);
         if (request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk() == 0) {
-            rskPotAreaOfImpact = riskManagementDAO.getPotentialAreasOfImpact(request.getRskPotAreaOfImpact().getPotAreaOfImpactName(), businessUnitList);
-            if (rskPotAreaOfImpact != null) {
+            if (!isNull(rskPotAreaOfImpact)) {
                 response.setMessage("DUPLICATE");
                 return response;
             } else {
                 rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
             }
         } else {
-            rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
+            if (!isNull(rskPotAreaOfImpact)) {
+                if (rskPotAreaOfImpact.getRskPotAreaOfImpactPk() != request.getRskPotAreaOfImpact().getRskPotAreaOfImpactPk()) {
+                    response.setMessage("DUPLICATE");
+                    return response;
+                } else {
+                    copyProperties(request.getRskPotAreaOfImpact(), rskPotAreaOfImpact, new String[]{ "rskPotAreaOfImpactPk" });
+                }
+            } else {
+                rskPotAreaOfImpact = request.getRskPotAreaOfImpact();
+            }
         }
         rskPotAreaOfImpact.setDateRevised(dateUtils.getCurrentUTCDate());
         rskPotAreaOfImpact.setRevisedBy(userInfo.getLoginId());

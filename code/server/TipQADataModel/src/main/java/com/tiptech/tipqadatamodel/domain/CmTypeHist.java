@@ -1,4 +1,4 @@
-// LINT_TAG A9185E51C9C54901B8538905B18359A14937CD32E59BA0F93E871ADFFEF2B33F
+// LINT_TAG 35BC29E84CD3E54198D2DC2CF2C868D00D478148113299BEAFE56B9AFA1F8A60
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -47,7 +47,9 @@ public class CmTypeHist extends DomainBase {
     private String notifiTempltEscalation;
     private String reqTaskActionDueDate;
     private String sendTaskEmailAssigned;
+    private String sendTaskEmailApproved;
     private String sendTaskEmailPrior;
+    private String useEmailForCm;
     private String notifiTempltTaskCompleted;
     private String notifiTempltReassigned;
     private String sendEmailReassigned;
@@ -70,6 +72,7 @@ public class CmTypeHist extends DomainBase {
     private String reqlinkedCaClsBefCompCm;
     private String transferTextGenCA;
     private String useCmTypeToCaTypeRel;
+    private String usingCaTrace;
     // Validation
     private String reqCategoryCode;
     private String reqChangeClassification;
@@ -106,8 +109,7 @@ public class CmTypeHist extends DomainBase {
     private String lockSiteCode;
     private String lockBuyerFld;
     private String ownerValidate;
-
-    // TODO: more fields are yet to be added
+    private String forceChangeDisposition;
 
 
     public CmTypeHist() {
@@ -729,12 +731,28 @@ public class CmTypeHist extends DomainBase {
         this.sendTaskEmailAssigned = sendTaskEmailAssigned;
     }
 
+    public String getSendTaskEmailApproved() {
+        return sendTaskEmailApproved;
+    }
+
+    public void setSendTaskEmailApproved(String sendTaskEmailApproved) {
+        this.sendTaskEmailApproved = sendTaskEmailApproved;
+    }
+
     public String getSendTaskEmailPrior() {
         return sendTaskEmailPrior;
     }
 
     public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
         this.sendTaskEmailPrior = sendTaskEmailPrior;
+    }
+
+    public String getUseEmailForCm() {
+        return useEmailForCm;
+    }
+
+    public void setUseEmailForCm(String useEmailForCm) {
+        this.useEmailForCm = useEmailForCm;
     }
 
     public String getNotifiTempltTaskCompleted() {
@@ -775,5 +793,21 @@ public class CmTypeHist extends DomainBase {
 
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getUsingCaTrace() {
+        return usingCaTrace;
+    }
+
+    public void setUsingCaTrace(String usingCaTrace) {
+        this.usingCaTrace = usingCaTrace;
+    }
+
+    public String getForceChangeDisposition() {
+        return forceChangeDisposition;
+    }
+
+    public void setForceChangeDisposition(String forceChangeDisposition) {
+        this.forceChangeDisposition = forceChangeDisposition;
     }
 }

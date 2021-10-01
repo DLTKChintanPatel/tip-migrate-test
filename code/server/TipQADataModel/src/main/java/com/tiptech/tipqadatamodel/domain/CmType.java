@@ -1,4 +1,4 @@
-// LINT_TAG A27D86763120E45F11EB5A91126BFE69B881907557243320A6AE885EFFCC761B
+// LINT_TAG 285A962519E9E20E4DD364359B06C1F1B060B19578BC91A8021729E273EB6973
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -46,7 +46,9 @@ public class CmType extends DomainBase {
     private String notifiTempltEscalation;
     private String reqTaskActionDueDate;
     private String sendTaskEmailAssigned;
+    private String sendTaskEmailApproved;
     private String sendTaskEmailPrior;
+    private String useEmailForCm;
     private String notifiTempltTaskCompleted;
     private String notifiTempltReassigned;
     private String sendEmailReassigned;
@@ -69,6 +71,7 @@ public class CmType extends DomainBase {
     private String reqlinkedCaClsBefCompCm;
     private String transferTextGenCA;
     private String useCmTypeToCaTypeRel;
+    private String usingCaTrace;
     // Validation
     private String reqCategoryCode;
     private String reqChangeClassification;
@@ -105,6 +108,7 @@ public class CmType extends DomainBase {
     private String lockSiteCode;
     private String lockBuyerFld;
     private String ownerValidate;
+    private String forceChangeDisposition;
 
 
     public CmType() {
@@ -718,12 +722,28 @@ public class CmType extends DomainBase {
         this.sendTaskEmailAssigned = sendTaskEmailAssigned;
     }
 
+    public String getSendTaskEmailApproved() {
+        return sendTaskEmailApproved;
+    }
+
+    public void setSendTaskEmailApproved(String sendTaskEmailApproved) {
+        this.sendTaskEmailApproved = sendTaskEmailApproved;
+    }
+
     public String getSendTaskEmailPrior() {
         return sendTaskEmailPrior;
     }
 
     public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
         this.sendTaskEmailPrior = sendTaskEmailPrior;
+    }
+
+    public String getUseEmailForCm() {
+        return useEmailForCm;
+    }
+
+    public void setUseEmailForCm(String useEmailForCm) {
+        this.useEmailForCm = useEmailForCm;
     }
 
     public String getNotifiTempltTaskCompleted() {
@@ -764,5 +784,21 @@ public class CmType extends DomainBase {
 
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getUsingCaTrace() {
+        return usingCaTrace;
+    }
+
+    public void setUsingCaTrace(String usingCaTrace) {
+        this.usingCaTrace = usingCaTrace;
+    }
+
+    public String getForceChangeDisposition() {
+        return forceChangeDisposition;
+    }
+
+    public void setForceChangeDisposition(String forceChangeDisposition) {
+        this.forceChangeDisposition = forceChangeDisposition;
     }
 }

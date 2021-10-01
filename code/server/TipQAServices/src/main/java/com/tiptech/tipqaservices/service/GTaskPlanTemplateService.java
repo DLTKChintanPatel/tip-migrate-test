@@ -1,4 +1,4 @@
-// LINT_TAG 68422FCE1AE993A8E2FDBF4685F7D58D926AA61113BCD162A86A0970579C24C4
+// LINT_TAG 445C57FAC98461DF234D41A409F480DC8D0E18F7E38B18C11DE3E40DED639179
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -73,7 +73,7 @@ public class GTaskPlanTemplateService {
         GTaskPlanTemplatesResponseDTO response = new GTaskPlanTemplatesResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GTaskPlanTemplateUpper> gTaskPlanTemplateUpperList = gTaskPlanTemplateDAO.getTaskPlanTemplate(request.getTemplateName(),
-                request.getTemplateDesc(), request.getAppliesToDM(), request.getAppliesToAPQ(), request.getRStatus(), businessUnitList);
+                request.getTemplateDesc(), request.getAppliesToDM(), request.getAppliesToAPQ(), request.getAppliesToCM(), request.getRStatus(), businessUnitList);
 
         List<GTaskPlanTemplateDTO> taskPlanTemplateDtoList = new ArrayList();
         if (!gTaskPlanTemplateUpperList.isEmpty()) {

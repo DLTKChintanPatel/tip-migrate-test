@@ -16,6 +16,9 @@
     <property name="planningApprovalDesc" type="string">
       <column name="PLANNING_APPROVAL_DESC" length="240"/>
     </property>
+    <property name="requireCompleteCm" type="string">
+      <column name="REQUIRE_COMPLETE_CM" length="1" not-null="true"/>
+    </property>
     <property name="rStatus" type="string">
       <column name="R_STATUS" length="1" not-null="true"/>
     </property>
