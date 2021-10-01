@@ -1,4 +1,4 @@
-// LINT_TAG CEF8056F8A26045C8FFDDA8CA30A944216394754BF4B484CBE8B8604D8198949
+// LINT_TAG B2983CB1A351579110CE7592CAABF58C0556669F28F05BBE4F7B30E60A95BD60
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1568,8 +1568,8 @@ class ChangeManagementController extends ComponentController {
         return [ lineItem ];
     }
 
-    getUserCanViewPage ( thisScope, normalTab ) {
-        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+    getUserCanViewPage ( thisScope, screen ) {
+        return ( !thisScope.objectIsEmpty( screen ) && screen.accessType != 'N' );
     }
 
     // allowReverse() {

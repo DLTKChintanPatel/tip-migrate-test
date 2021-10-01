@@ -1,4 +1,4 @@
-// LINT_TAG F92B26EF92D06B83F0CD7155E428FF683C6E84D6CFFD43491152F3ED90FB462C
+// LINT_TAG 8EA21C97C4361A7A4154C1C2F6249C0585A192D524E6945FB9E42AB239E3A7B5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,6 +25,12 @@ class LinkedCaCreationPromptController {
             '#caTypeModal',
             '#warningMessLinedCaCreate',
             '#letterSelectForCa'
+        ];
+        this.ncLikeModules = [
+            "NC",
+            "FME",
+            "RSK",
+            "CM",
         ];
         for (let id of ids) {
             $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
@@ -136,7 +142,7 @@ class LinkedCaCreationPromptController {
     }
 
     isNcLikeModule(module) {
-        return module == 'NC' || module == 'FME' || module == 'RSK' || module == 'CM';
+        return this.ncLikeModules.includes(module);
     }
 
     initCA() {
