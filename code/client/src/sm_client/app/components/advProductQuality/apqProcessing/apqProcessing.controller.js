@@ -1,4 +1,4 @@
-// LINT_TAG 4D0AA9E16325FFB45952C9063C117951D9F34586435F064F5C699449D13AB810
+// LINT_TAG B1891D4889DB118C395F249BC4462E33E738AE9B13C3B846C4C2CB5E3664C10E
 'use strict';
 import $log from 'hlog';
 import AdvProductQualityController from '../advProductQuality.controller';
@@ -590,7 +590,7 @@ class ApqProcessingController extends AdvProductQualityController {
             errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_ONE_OR_MORE_TASK_PLAN_NOT_COMPLETE') + '\n';
             this.focusId = 'riskCompleted';
         }
-        if (!this.isNonHeaderTaskExist(this.domain.apqTaskPlanGridData)) {
+        if (!this.isTaskExist(this.domain.apqTaskPlanGridData)) {
             errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
             this.focusId = 'riskCompleted';
         }
@@ -603,11 +603,11 @@ class ApqProcessingController extends AdvProductQualityController {
     }
 
     isNotCompletedTaskPlanExist(apqTaskPlanList) {
-        return apqTaskPlanList.filter(item => item.taskComplete != 'T' && item.isHeader != 'T').length > 0;
+        return apqTaskPlanList.filter(item => item.taskComplete != 'T').length > 0;
     }
 
-    isNonHeaderTaskExist(apqTaskPlanList) {
-        return apqTaskPlanList.filter(item => item.isHeader != 'T').length > 0;
+    isTaskExist(apqTaskPlanList) {
+        return apqTaskPlanList.length > 0;
     }
 
     defaultUiFields() {

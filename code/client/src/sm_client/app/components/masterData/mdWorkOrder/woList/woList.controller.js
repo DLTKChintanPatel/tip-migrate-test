@@ -1,4 +1,4 @@
-// LINT_TAG C37F430D0D603A8458E156CBE3EBF737D94CD1E1FE639679AD81099780312635
+// LINT_TAG 4C7E1F2CD845CF6F7C5A97397067E81F1654BBB66ACA09FF2EF88134C71955D0
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -87,9 +87,6 @@ class WOListController extends MasterDataController {
         };
         gridConfig.paging = {
             "enabled": false
-        };
-        gridConfig.scrolling = {
-            "mode": "standard"
         };
 
         if (this.domain.fromSfeWoPriorty) {
