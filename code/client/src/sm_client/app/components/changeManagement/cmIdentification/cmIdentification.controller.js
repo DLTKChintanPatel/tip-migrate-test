@@ -1,4 +1,4 @@
-// LINT_TAG 31AF155C42D9E990961319327931777837028E6FF77164283AF6BEE312DE1E60
+// LINT_TAG 89CF35E306CAD6287AF4CC3602C9F0050BAD4D74E32AEB63C9F8FE36763E9E2E
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -149,7 +149,10 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 "businessUnit": this.userData.businessUnit
             };
             promise = this.getCmData(params).then(data => {
-                if (!data.message && data.cmRecord) {
+                if (data.message) {
+                    let msg = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.cmRecord) {
                     this.cmRecord = angular.copy(data.cmRecord);
                 }
             });
