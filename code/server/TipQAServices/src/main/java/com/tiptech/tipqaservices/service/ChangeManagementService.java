@@ -1,4 +1,4 @@
-// LINT_TAG 784428844E683CBEC16D4B6C496323892604B8873FBF5347E172E3D2B12465AA
+// LINT_TAG DF2D7C625F8F58D0C75DD973C6A83AF44C5E0D0AF6E40E3E7FC6E10269D2140
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -339,7 +339,7 @@ public class ChangeManagementService {
     }
 
     private String validateCmRecord(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist,
-                                    boolean userAcceptAllWarning, boolean fromIdentification) throws JsonProcessingException {
+                                    boolean userAcceptAllWarning, boolean fromIdentification, boolean fromProcessing) throws JsonProcessingException {
         Map<String, String> fails = new HashMap<>();
         String businessUnit = cmRecord.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -358,8 +358,8 @@ public class ChangeManagementService {
 
         this.validateCmRecordIdentification(session, cmRecord, cmTypeHist, userAcceptAllWarning || !fromIdentification, fails, businessUnitList);
         if(!fromIdentification) { // While creating there will be no owner field in identification
-            this.validateCmRecordAtNew(session, cmRecord, cmTypeHist, userAcceptAllWarning, fails);
-            if ("WP".equals(cmRecord.getCmStatus())) {
+            this.validateCmRecordAtNew(session, cmRecord, cmTypeHist, userAcceptAllWarning, fails, fromProcessing);
+            if ("WP".equals(cmRecord.getCmStatus()) && fromProcessing) {
                 this.validateCmRecordAtWp(cmRecord, cmTypeHist, fails);
             }
         }
@@ -372,7 +372,7 @@ public class ChangeManagementService {
         return tempMessage.trim();
     }
 
-    private void validateCmRecordAtNew(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning, Map<String, String> fails) {
+    private void validateCmRecordAtNew(Session session, CmRecord cmRecord, CmTypeHist cmTypeHist, boolean userAcceptAllWarning, Map<String, String> fails, boolean fromProcessing) {
         ResultAndMessage resultPair;
         ValidationType validation;
         validation = ValidationType.fromString(cmTypeHist.getOwnerValidate());
@@ -380,29 +380,34 @@ public class ChangeManagementService {
         if (addThisFailure(resultPair, validation, userAcceptAllWarning)) {
             fails.put("owner", validation.getText());
         }
-        if (cmRecord.getDueDate() == null) {
-            fails.put("dueDate", "V");
-        }
-        if ("T".equals(cmTypeHist.getReqChangePriority()) && isNullorEmpty(cmRecord.getChangePriority())) {
-            fails.put("changePriority", "V");
-        }
-        if("T".equals(cmTypeHist.getReqChangeDesc()) && (cmRecord.getChangeDescMtsn() == 0)) {
-            fails.put("changeDescComment", "V");
+        if(fromProcessing) {
+            if (cmRecord.getDueDate() == null) {
+                fails.put("dueDate", "V");
+            }
+            if ("T".equals(cmTypeHist.getReqChangePriority()) && isNullorEmpty(cmRecord.getChangePriority())) {
+                fails.put("changePriority", "V");
+            }
+            if("T".equals(cmTypeHist.getReqChangeDesc()) && (cmRecord.getChangeDescMtsn() == 0)) {
+                fails.put("changeDescComment", "V");
+            }
         }
     }
 
     private void validateCmRecordAtWp(CmRecord cmRecord, CmTypeHist cmTypeHist, Map<String, String> fails) {
-        if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmRecord.getCategory())
-                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
-            fails.put("category", "V");
-        }
-        if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmRecord.getChangeClassification())
-                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
-            fails.put("changeClassification", "V");
-        }
-        if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmRecord.getChangeDisposition())
-                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
-            fails.put("changeDisposition", "V");
+        EnumTypes.CM_TYPE_STYLE cmStyle = EnumTypes.CM_TYPE_STYLE.from(cmTypeHist.getCmStyle());
+        if(cmStyle != EnumTypes.CM_TYPE_STYLE.ENGINEERING_CHANGE_REQUEST) {
+            if ("T".equals(cmTypeHist.getReqCategoryCode()) && isNullorEmpty(cmRecord.getCategory())) {
+                fails.put("category", "V");
+            }
+            if ("T".equals(cmTypeHist.getReqChangeClassification()) && isNullorEmpty(cmRecord.getChangeClassification())) {
+                fails.put("changeClassification", "V");
+            }
+            if ("T".equals(cmTypeHist.getForceChangeDisposition()) && isNullorEmpty(cmRecord.getChangeDisposition())) {
+                fails.put("changeDisposition", "V");
+            }
+            if ("T".equals(cmTypeHist.getReqDmNumber()) && cmRecord.getDmNum() == null) {
+                fails.put("dmNum", "V");
+            }
         }
         if ("T".equals(cmTypeHist.getReqReasonForChange()) && (cmRecord.getReasonChangeMtsn() == 0)) {
             fails.put("reasonForChangeComment", "V");
@@ -411,10 +416,6 @@ public class ChangeManagementService {
 //        if ("T".equals(cmTypeHist.getReqChangeEffectivity()) && isNullorEmpty(cmRecord.getChangeEffectivity())) {
 //            fails.put("reasonForChangeComment", "V");
 //        }
-        if ("T".equals(cmTypeHist.getReqDmNumber()) && cmRecord.getDmNum() == null
-                && !"engineeringChangeRequest".equals(cmTypeHist.getCmStyle())) {
-            fails.put("dmNum", "V");
-        }
 
     }
 
@@ -508,7 +509,7 @@ public class ChangeManagementService {
                 this.updateMemoTextsForCmRecord(session, req, cmRecordToSave);
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isCmRecordModified(originalCmRecordInDB, cmRecordToSave));
                 boolean fromIdentification = !isNullorEmpty(req.getScreenName()) && EnumTypes.CM_SCREEN_NAME.CM_IDENTIFICATION.getValue().equals(req.getScreenName());
-                String errorMsg = this.validateCmRecord(session, cmRecordToSave, cmTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification);
+                String errorMsg = this.validateCmRecord(session, cmRecordToSave, cmTypeHist, req.isUserAcceptedAllWarnings(), fromIdentification, false);
                 if (!isNullorEmpty(errorMsg)) {
                     response.setMessage(errorMsg);
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -773,7 +774,7 @@ public class ChangeManagementService {
             if(!isNullorEmpty(validationFailMessage)) {
                 response.setValidationFailed(true);
             } else {
-                validationFailMessage = this.validateCmRecord(session, cmRecord, typeHist, true, false);
+                validationFailMessage = this.validateCmRecord(session, cmRecord, typeHist, true, false, true);
             }
 
             if (!isNullorEmpty(validationFailMessage)) {

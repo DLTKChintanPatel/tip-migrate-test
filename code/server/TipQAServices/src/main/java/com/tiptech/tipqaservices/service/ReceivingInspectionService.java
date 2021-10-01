@@ -1,4 +1,4 @@
-// LINT_TAG E056F3DAFA27BD6AD0CBA7C9DD99882DD5BE19B4E40D77A91823C1B172BDE6BC
+// LINT_TAG A81A03D1214D99C1162AAE8137828631B9216D07F474DA1DD2FF7D0FD84147EA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1952,6 +1952,14 @@ public class ReceivingInspectionService {
     }
 
     private String validateByPartTrace(List<RiTransact> tList, GItemMaster part, BigDecimal receiverQty) {
+        return validateByPartTrace(tList, part, receiverQty, false, false, false);
+    }
+
+    private boolean shouldExistTraceableElement(boolean sourceInspRec, String statusInPartNumber, boolean statusInSourceInspFlag) {
+        return (sourceInspRec && statusInSourceInspFlag) || (!sourceInspRec && "T".equals(statusInPartNumber));
+    }
+
+    private String validateByPartTrace(List<RiTransact> tList, GItemMaster part, BigDecimal receiverQty, boolean sourceInspRec, boolean traceBySerial, boolean traceability) {
         StringBuilder fkey = new StringBuilder(256);
         boolean found = true;
         tList = !isNull(tList) ? tList : new ArrayList<>();
@@ -1964,7 +1972,7 @@ public class ReceivingInspectionService {
                     }
                 }
             }
-            if("T".equals(part.getTraceBySerialNumber())) {
+            if (shouldExistTraceableElement(sourceInspRec, part.getTraceBySerialNumber(), traceBySerial)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getBeginningSn())) {
@@ -1981,7 +1989,7 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SERIAL_NUMBER");
                 }
             }
-            if("T".equals(part.getTraceByLotCode())) {
+            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByLotCode(), traceability)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getLotCode())) {
@@ -1998,7 +2006,7 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
                 }
             }
-            if("T".equals(part.getTraceByDateCode())) {
+            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByDateCode(), traceability)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getDateCode())) {
@@ -2015,7 +2023,7 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("DATE_CODE");
                 }
             }
-            if("T".equals(part.getTraceByHeatCode())) {
+            if(shouldExistTraceableElement(sourceInspRec, part.getTraceByHeatCode(), traceability)) {
                 found = true;
                 for(RiTransact rt : tList) {
                     if(StringUtils.isEmpty(rt.getHeatCode())) {
@@ -2221,13 +2229,14 @@ public class ReceivingInspectionService {
 
         // validate trace by if needed
         if(!"O".equals(riRecord.getIitype())
-                && !"S".equals(riRecord.getInspOrigin())
                 && !"N".equals(riSetup.getInvokeTraceControl())
                 && !isNull(itemMaster)) { //Do not check traceability for Source Inspection
 
             String fkey = validateByPartTrace(
                     req.getSerialList(),
-                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), itemMaster), riRecord.getLotQty());
+                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(),
+                            itemMaster), riRecord.getLotQty(), "S".equals(riRecord.getInspOrigin()),
+                                    "T".equals(riRecord.getIsSerialized()), "T".equals(riRecord.getIsLotControlled()));
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -5052,7 +5061,9 @@ public class ReceivingInspectionService {
 
             GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
-            String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), part), riRecord.getLotQty());
+            String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(),
+                            riRecord.getWarehouse(), riRecord.getPartNumber(), part), riRecord.getLotQty(), "S".equals(riRecord.getInspOrigin()),
+                                "T".equals(riRecord.getIsSerialized()), "T".equals(riRecord.getIsLotControlled()));
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
