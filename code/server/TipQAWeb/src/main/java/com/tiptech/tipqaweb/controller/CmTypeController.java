@@ -1,4 +1,4 @@
-// LINT_TAG 8364196EA35E7875367689048536854E2D2B3D2FD428CA202783C88E8DACA3DA
+// LINT_TAG 296A65E48B430E0172923597711D069E13E946EAC2350D2C3E04A6A19B0CDC06
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -136,7 +136,7 @@ public class CmTypeController {
     }
 
     @RequestMapping(value = "cm/updateSaveCmApprGroupRelRecord", method = RequestMethod.PUT)
-    public CmTypeApprGroupRelUpdateSaveResponseDTO updateSaveCmApprGroupRelRecord(@RequestBody CmTypeApprGroupRelUpdateSaveRequestDTO request){
+    public CmTypeApprGroupRelUpdateSaveResponseDTO updateSaveCmApprGroupRelRecord(@RequestBody CmTypeApprGroupRelUpdateSaveRequestDTO request) {
         CmTypeApprGroupRelUpdateSaveResponseDTO response = null;
         try {
             response = cmTypeService.updateSaveCmApprGroupRelRecord(request);
@@ -150,7 +150,7 @@ public class CmTypeController {
     }
 
     @RequestMapping(value = "cm/deleteCmTypeApprGroupRelRecord", method = RequestMethod.PUT)
-    public BaseDTO deleteCmTypeApprGroupRelRecord(@RequestBody CmTypeApprGroupRelUpdateSaveRequestDTO request){
+    public BaseDTO deleteCmTypeApprGroupRelRecord(@RequestBody CmTypeApprGroupRelUpdateSaveRequestDTO request) {
         BaseDTO response = null;
         try {
             response = cmTypeService.deleteCmTypeApprGroupRelRecord(request);
@@ -180,7 +180,7 @@ public class CmTypeController {
     }
 
     @RequestMapping(value = "cm/updateSaveCmTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
-    public CmTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveCmTaskPlanTempRelRecord(@RequestBody CmTypeTaskPlanTempRelUpdateSaveRequestDTO request){
+    public CmTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveCmTaskPlanTempRelRecord(@RequestBody CmTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
         CmTypeTaskPlanTempRelUpdateSaveResponseDTO response = null;
         try {
             response = cmTypeService.updateSaveCmTaskPlanTempRelRecord(request);
@@ -194,7 +194,7 @@ public class CmTypeController {
     }
 
     @RequestMapping(value = "cm/deleteCmTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
-    public BaseDTO deleteCmTypeTaskPlanTempRelRecord(@RequestBody CmTypeTaskPlanTempRelUpdateSaveRequestDTO request){
+    public BaseDTO deleteCmTypeTaskPlanTempRelRecord(@RequestBody CmTypeTaskPlanTempRelUpdateSaveRequestDTO request) {
         BaseDTO response = null;
         try {
             response = cmTypeService.deleteCmTypeTaskPlanTempRelRecord(request);
@@ -224,7 +224,7 @@ public class CmTypeController {
     }
 
     @RequestMapping(value = "cm/updateSaveCmReportTypeRelRecord", method = RequestMethod.PUT)
-    public CmTypeReportTypeRelUpdateSaveResponseDTO updateSaveCmReportTypeRelRecord(@RequestBody CmTypeReportTypeRelUpdateSaveRequestDTO request){
+    public CmTypeReportTypeRelUpdateSaveResponseDTO updateSaveCmReportTypeRelRecord(@RequestBody CmTypeReportTypeRelUpdateSaveRequestDTO request) {
         CmTypeReportTypeRelUpdateSaveResponseDTO response = null;
         try {
             response = cmTypeService.updateSaveCmReportTypeRelRecord(request);
@@ -238,7 +238,7 @@ public class CmTypeController {
     }
 
     @RequestMapping(value = "cm/deleteCmTypeReportTypeRelRecord", method = RequestMethod.PUT)
-    public BaseDTO deleteCmTypeReportTypeRelRecord(@RequestBody CmTypeReportTypeRelUpdateSaveRequestDTO request){
+    public BaseDTO deleteCmTypeReportTypeRelRecord(@RequestBody CmTypeReportTypeRelUpdateSaveRequestDTO request) {
         BaseDTO response = null;
         try {
             response = cmTypeService.deleteCmTypeReportTypeRelRecord(request);
@@ -268,7 +268,7 @@ public class CmTypeController {
     }
 
     @RequestMapping(value = "cm/saveUpdateCmTypeToCaType", method = RequestMethod.PUT)
-    public CmTypeCaTypeRelUpdateSaveResponseDTO updateSaveCmTypeToCaTypeRelRecord(@RequestBody CmTypeCaTypeRelUpdateSaveRequestDTO request){
+    public CmTypeCaTypeRelUpdateSaveResponseDTO updateSaveCmTypeToCaTypeRelRecord(@RequestBody CmTypeCaTypeRelUpdateSaveRequestDTO request) {
         CmTypeCaTypeRelUpdateSaveResponseDTO response = null;
         try {
             response = cmTypeService.updateSaveCmTypeCaTypeRelRecord(request);
@@ -282,7 +282,7 @@ public class CmTypeController {
     }
 
     @RequestMapping(value = "cm/deleteCmTypeToCaType", method = RequestMethod.PUT)
-    public BaseDTO deleteCmTypeToCaTypeRelRecord(@RequestBody CmTypeCaTypeRelUpdateSaveRequestDTO request){
+    public BaseDTO deleteCmTypeToCaTypeRelRecord(@RequestBody CmTypeCaTypeRelUpdateSaveRequestDTO request) {
         BaseDTO response = null;
         try {
             response = cmTypeService.deleteCmTypeCaTypeRelRecord(request);

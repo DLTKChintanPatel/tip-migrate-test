@@ -1,4 +1,4 @@
-// LINT_TAG 492C3FBC5EB766686F7D64EA9E8108812F5FF92624C9A14C3661E35EEABE1D80
+// LINT_TAG 430152AFB4D63FD544663D6BA433A312D28A6B1CE6F032E6699689E9CF66C374
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -189,7 +189,7 @@ public class CmTypeService {
         List<String> cmTypesToCreate = securityDAO.getUserCMTypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
         //Update the allow deny map in userInfo
         allowDenyMap.put("CMTypesCreate", cmTypesToCreate);
-        if(cmTypesToCreate.size() > 0) {
+        if (cmTypesToCreate.size() > 0) {
             List<CmType> cmTypes = cmTypeDAO.getCmTypeList(cmTypesToCreate, request.getBusinessUnit());
             response.setCmTypeList(cmTypes);
         }
@@ -403,12 +403,12 @@ public class CmTypeService {
         return response;
     }
 
-    public CmTypeCaRelationResponseDTO getCmTypeCaRelation(CmTypeCaRelationRequestDTO request) throws Exception{
+    public CmTypeCaRelationResponseDTO getCmTypeCaRelation(CmTypeCaRelationRequestDTO request) throws Exception {
         CmTypeCaRelationResponseDTO response = new CmTypeCaRelationResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(request.getCmType(), request.getTypeRev(), buList);
 
-        if("T".equals(cmType.getUseCmTypeToCaTypeRel())) {
+        if ("T".equals(cmType.getUseCmTypeToCaTypeRel())) {
             response.setCaRelation(cmTypeDAO.getCmTypeCaRelation(buList, request.getCmType()));
         } else {
             response.setCaRelation(new ArrayList<>());
