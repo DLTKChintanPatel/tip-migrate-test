@@ -38,7 +38,7 @@
                     //window.location.replace("login.html");
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'TRUE'){
                     if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL){
-                        if(user.search) {
+                        if(url.search) {
                             window.location.replace(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL + url.search);
                         } else {
                             window.location.replace(propertyInfo[0].THIRD_PARTY_AUTHENTICATION_URL);    
@@ -47,7 +47,7 @@
                        alert("Contact your administrator to set third partly authentication URL."); 
                     }
                 }else if(propertyInfo[0].SAML_AUTHENTICATION == 'TRUE'){
-                    let urlParamsEscaped = user.search.replace("&", "%26");
+                    let urlParamsEscaped = url.search.replaceAll("&", "%26");
                     let pathToReplace = urlParamsEscaped ? "../saml/login?relayState="+urlParamsEscaped : "../saml/login";
                     window.location.replace(pathToReplace);
                 }else if(propertyInfo[0].THIRD_PARTY_AUTHENTICATION == 'FALSE' && propertyInfo[0].TIP_AUTHENTICATION == 'FALSE' && propertyInfo[0].SAML_AUTHENTICATION == 'FALSE'){
