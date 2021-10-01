@@ -1,4 +1,4 @@
-// LINT_TAG 1F111AB7D8139B64B51CFCC1036A90479ECDA691EC1D63A2D458D2704111F8A
+// LINT_TAG 164D55520655F57020032455E633F208311AA549D5517457EB45B98CFBF61107
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -6,7 +6,7 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 import JsBarcode from 'jsbarcode';
 //import 'html2pdf';
-import { setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
+import { setupConditionFormat, openConditionFormat, formatGridRows } from "../../../common/conditionFormat/conditionFormat.controller";
 import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 import moment from 'moment';
 class ViewTransactionsListController extends ViewTransactionsController {
@@ -41,6 +41,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.materialExpirViewOverrideGridData = [];
         this.currentSelectedViewOverrideRecord = null;
         this.initViewOverrideAttachmentBar();
+        this.conditionalFormatEmailTemplate = "The Condition '%1%' has been met for the following Inventory Item Number:\n<Inventory Item Number>\n<Shelf Life Expiration Date>\n<Shelf Life WIP Expiration Date>\n<Room Temperature Expiration Date>\n";
 
         $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");
@@ -55,7 +56,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         } );
 
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
-            setupConditionFormat(self, "SN");
+            setupConditionFormat(self, self.enums.CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_TRANSACTION);
         });
 
         $scope.$on( 'VIEW_OVERRIDE', function ( ) {
@@ -96,126 +97,15 @@ class ViewTransactionsListController extends ViewTransactionsController {
     }
 
     formatRows(e) {
-        $log.info("formatRows", e);
-        if (e.rowType == 'data') {
-            for (let i = 0; i < this.formattingConditions.length; i++) {
-                let cf = this.formattingConditions[i];
-                if (cf.enabled == 'T') {
-                    let appliesToRow = this.processFormatGroup(cf.details, e.data);
-                    //If condition conflicts with each other than later condition will override previous condition
-                    if (appliesToRow && cf.fillColor) {
-                        e.rowElement.css('background', cf.fillColor);
-                        e.rowElement.removeClass("dx-row-alt");
-                    }
-                    if (appliesToRow && cf.textColor) {
-                        e.rowElement.css('color', cf.textColor);
-                    }
-                }
-            }
-        }
+        let conditionalFormatMap = this.enums.CONDITIONAL_FORMAT.TCM_VIEW_TRANSACTION;
+        let getterMap = {};
+        getterMap[conditionalFormatMap.partNumber.columnValue] = (data) => data.partNumber;
+        getterMap[conditionalFormatMap.shelfLifeExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.shelfLifeExpirationDate);
+        getterMap[conditionalFormatMap.roomTemperatureExpirationDate.columnValue] = (data) => this.frmtDateToDate(data.roomTemperatureExpirationDate);
+
+        formatGridRows(e, this.formattingConditions, getterMap, conditionalFormatMap, this);
     }
 
-    processFormatGroup(group, data) {
-        $log.info("processFormatGroup", group);
-        let relation = group.relation;
-        let conditions = group.conditions;
-        if (relation == 'AND') {
-            for (let i = 0; i < conditions.length; i++) {
-                let obj = conditions[i];
-                let res;
-                if (obj.conditions) {
-                    res = this.processFormatGroup(obj, data);
-                } else {
-                    res = this.processFormatCriteria(obj, data);
-                }
-                if (!res) {
-                    return false;
-                }
-            }
-            return true;
-        } else {
-            for (let i = 0; i < conditions.length; i++) {
-                let obj = conditions[i];
-                let res;
-                if (obj.conditions) {
-                    res = this.processFormatGroup(obj, data);
-                } else {
-                    res = this.processFormatCriteria(obj, data);
-                }
-                if (res) {
-                    return true;
-                }
-            }
-            return false;
-        }
-    }
-
-    processFormatCriteria(crit, data) {
-        $log.info("processFormatCriteria: ", crit, data);
-        let arr = crit.criteriaValue;
-        switch (crit.columnValue) {
-            case "shelfLifeExpirationDate":
-                if (data.shelfLifeExpirationDate) {
-                    for (let i = 0; i < arr.length; i++) {
-                        let val = arr[i];
-                        if (crit.operationValue == "DAYREMAIN") {
-                            let updatedDate = moment(this.currentDate);
-                            let shelfLifeExpirationDate = this.frmtDateToDate(data.shelfLifeExpirationDate);
-                            if (updatedDate.add(val, 'days').isSame(shelfLifeExpirationDate, 'day')) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-                return false;
-            case "roomTemperatureExpirationDate":
-                if (data.roomTemperatureExpirationDate) {
-                    for (let i = 0; i < arr.length; i++) {
-                        let val = arr[i];
-                        if (crit.operationValue == "DAYREMAIN") {
-                            let updatedDate = moment(this.currentDate);
-                            if (updatedDate.add(val, 'days').isSame(data.roomTemperatureExpirationDate, 'day')) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-                return false;
-            case "partNumber":
-                if (data.partNumber) {
-                    for (let i = 0; i < arr.length; i++) {
-                        let val = arr[i];
-                        switch (crit.operationValue) {
-                            case "START":
-                                if (data.partNumber.startsWith(val)) {
-                                    return true;
-                                }
-                                break;
-                            case "END":
-                                if (data.partNumber.endsWith(val)) {
-                                    return true;
-                                }
-                                break;
-                            case "CONTAIN":
-                                if (data.partNumber.indexOf(val) > -1) {
-                                    return true;
-                                }
-                                break;
-                            case "NOTCONTAIN":
-                                if (data.partNumber.indexOf(val) == -1) {
-                                    return true;
-                                }
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return false;
-        }
-    }
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
@@ -273,8 +163,8 @@ class ViewTransactionsListController extends ViewTransactionsController {
                         openConditionFormat();
                     },
                     "onInitialized": function (e) {
-                        self.getPwAdmin(e);
-                    },
+                        self.getTcmImSetup(e);
+                    }
                 }
             };
             e.toolbarOptions.items.unshift(settings);
@@ -285,28 +175,6 @@ class ViewTransactionsListController extends ViewTransactionsController {
         };
 
         return gridConfig;
-    }
-
-    getPwAdmin(e) {
-        const self = this;
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "moduleType":   'TCM'
-        };
-
-        this.dataService.getModuleSetupData(params)
-            .then(data => {
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    self.domain.pwAdmin = data.data.tcmPwadmin;
-                    self.timeout(() => {
-                        e.component.option({
-                            "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance
-                        });
-                    }, 0);
-                }
-            });
     }
 
     queryData(params, qsource) {

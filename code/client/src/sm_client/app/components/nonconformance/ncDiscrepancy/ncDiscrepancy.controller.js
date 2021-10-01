@@ -1,4 +1,4 @@
-// LINT_TAG C55D410E3AAD863F81B0681A054F40CDF156358BC7CFCDE3EE613674D7F66E61
+// LINT_TAG 682159043E35972A0A242D8BDDCA63A949BFBCA10F456A6D05569B018B08C2C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3090,6 +3090,10 @@ class ncDiscrepancyController extends NonconformanceController {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
         };
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
+        };
 
         gridConfig.showBorders = true;
 
@@ -3116,6 +3120,10 @@ class ncDiscrepancyController extends NonconformanceController {
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
+        };
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
         };
 
         gridConfig.showBorders = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 43448C8D4C1056B7608625F09A4B2884DAEDEC24114C95964A1B2C968CA068AD
+// LINT_TAG D73E848B49670576F1069AD63BDB409DA48F5CCA100DD9E0972BD94A0D36CD74
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -41,7 +41,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             "planningApprovalType": '',
             "planningApprovalDesc": '',
             "businessUnit":         '',
-            "appliesToDmViewer":    false
+            "appliesToDmViewer":    false,
+            "requireCompleteCm":    false
         };
 
         this.disabledState = {
@@ -97,6 +98,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     setFormBrowseMode() {
         let record = this.domain.currentSelectedRecord;
+        record.requireCompleteCm = (record.requireCompleteCm == "T" || record.requireCompleteCm == true) ? true : false;
 
         if (record == null) record = {};
         //TODO
@@ -143,6 +145,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.record = {
                 "planningApprovalType": '',
                 "planningApprovalDesc": '',
+                "requireCompleteCm":    false,
                 "rStatus":              'A',
                 "businessUnit":         this.userData.businessUnit
             };
@@ -171,6 +174,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             && !this.validateNewRecord()) {
             return;
         }
+
+        saveParam.approvalType.requireCompleteCm = saveParam.approvalType.requireCompleteCm == true ? "T" : "F";
 
         this.planningApprovalTypeFormViewService.saveUpdatePlanningApprovalType(saveParam)
             .then(data => {
@@ -490,6 +495,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     delete() {
         let record = this.currentSelectedRecord;
+        record.requireCompleteCm = record.requireCompleteCm == true ? "T" : "F";
         record.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.currentSelectedRecord.dateModified);
         this.planningApprovalTypeFormViewService
             .deleteApprovalGroup(record).then(response => {
@@ -720,7 +726,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             };
         } else {
             this.disableBtn = {
-                "New": this.isReadOnly() || this.currentSelectedRecord.rStatus == "I",
+                "New": this.isReadOnly(this.currentSelectedRecord) || (this.currentSelectedRecord && this.currentSelectedRecord.rStatus == "I"),
 
                 "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)

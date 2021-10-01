@@ -3,9 +3,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">{{vm.vari[0].SET_INSPECTION_PARAMETERS}}</h4>
-                <h5 class="{{ vm.inspectionParams.iitype == 'L' ? 'text-center' : 'red-color text-center'}}">**{{vm.modalHeader}}**</h5>
+                <h5 ng-if="!vm.isSourceInspRecord()" class="{{ vm.inspectionParams.iitype == 'L' ? 'text-center' : 'red-color text-center'}}">**{{vm.modalHeader}}**</h5>
             </div>
-            <div id="RIInitiationParentId" class="modal-body">
+            <div ng-if="!vm.isSourceInspRecord()" id="RIInitiationParentId" class="modal-body">
                 <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                     <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}" ng-repeat="element in vm.criticalView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -13,10 +13,32 @@
                     <div style="clear: both;"></div>
                 </div>
             </div>
+            <div ng-if="vm.isSourceInspRecord()" class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h5><b>{{vm.vari[0].SOURCE_INSP_TRACEABILITY}}</b></h5></br>
+                        <label>{{vm.vari[0].THIS_SOURCE_INSPECTION_REQ_THE_FOLLOWING_TRACEABILITY}}</label>
+                    </div>
+                </div>
+                <div class = "row">
+                    <div class="col-sm-12">
+                        <input type="checkbox" ng-model="vm.domain.currentSelectedRI.isSerialized" ng-disabled="true"
+                            ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
+                        <label>{{vm.vari[0].SERIALIZED_SOURCE_INSP}}</label>
+                    </div>
+                </div>
+                <div class = "row">          
+                    <div class="col-sm-12">
+                        <input type="checkbox" ng-model="vm.domain.currentSelectedRI.isLotControlled" ng-disabled="true"
+                            ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
+                        <label>{{vm.vari[0].TRACEABLE_SOURCE_INSP}}</label>
+                    </div>
+                </div>
+            </div>
             <div class="modal-footer">
                 <div class="row">
                     <div class = "col-sm-12 col-md-2">
-                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="false"
+                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.isSourceInspAndNotSerialize()"
                             ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADD_SERIALS}}</button>
                     </div>
                     <div class = "col-sm-12 col-md-2">

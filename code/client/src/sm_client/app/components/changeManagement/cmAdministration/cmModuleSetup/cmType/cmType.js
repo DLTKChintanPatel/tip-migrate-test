@@ -1,4 +1,4 @@
-// LINT_TAG 75DC3A9FD5F105FE406B17F9F2DDD9DD3071E17384AB98B78D37D4EF511F3D9A
+// LINT_TAG 2C46754FA5BDA55B4DBBDC856F9F66F5DC3771C89F8310FDB992EA0CAB0BA84E
 'use strict';
 
 import angular from 'angular';
@@ -16,6 +16,8 @@ import cmValidation from './cmValidation/cmValidation';
 import cmVoidRevisionReassignment from './cmVoidRevisionReassignment/cmVoidRevisionReassignment';
 import cmTypeUiConfig from './uiConfig/uiConfig';
 import cmTypeRelations from './cmTypeRelations/cmTypeRelations';
+import cmTypeNotifications from './cmTypeNotifications/cmTypeNotifications';
+import cmTypeComments from './cmTypeComments/cmTypeComments';
 
 let cmType = angular.module('app.cmType', [
     'ui.router',
@@ -26,7 +28,9 @@ let cmType = angular.module('app.cmType', [
     cmValidation.name,
     cmVoidRevisionReassignment.name,
     cmTypeUiConfig.name,
-    cmTypeRelations.name
+    cmTypeRelations.name,
+    cmTypeNotifications.name,
+    cmTypeComments.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

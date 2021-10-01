@@ -1,4 +1,4 @@
-// LINT_TAG 70C87193D412C3C419144E775EDC9A0FEA232573481F43287FBF8E59D13D5AF
+// LINT_TAG 6575D93F77A26417136C23145F73B30A71DF5661A48B3B82C540506DB788BD42
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -84,27 +84,27 @@ class CmProcessingController extends ChangeManagementController {
 
     initializeUILayout() {
         this.loadUILayout().then(()=> {
-            // this.getCmTaskPlanList().then(()=>{ // TODO: will be uncommented after Task Plan is completed
-            this.initAttachmentBars();
-            this.initUISortingOptions();
-            this.assignUILayoutDataSources(this.adminDrawerView);
-            this.assignUILayoutDataSources(this.engineeringSectionView);
-            this.assignUILayoutDataSources(this.standardView);
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
-            this.enableDisableField();
-            if (this.isFromUIConfig) {
-                this.cmRecord = {};
-                this.uiConfigSetup();
-            } else {
-                this.loadCustomElementsData(this.cmRecord);
-                this.loadMemoTextOfProcessingTab();
-                this.getAllAttachments();
-            }
-            if (this.isProcessingViewOnly()) {
-                this.setScreenViewOnly();
-            }
-            this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-            // });
+            this.getCmTaskPlanList().then(()=>{
+                this.initAttachmentBars();
+                this.initUISortingOptions();
+                this.assignUILayoutDataSources(this.adminDrawerView);
+                this.assignUILayoutDataSources(this.engineeringSectionView);
+                this.assignUILayoutDataSources(this.standardView);
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
+                this.enableDisableField();
+                if (this.isFromUIConfig) {
+                    this.cmRecord = {};
+                    this.uiConfigSetup();
+                } else {
+                    this.loadCustomElementsData(this.cmRecord);
+                    this.loadMemoTextOfProcessingTab();
+                    this.getAllAttachments();
+                }
+                if (this.isProcessingViewOnly()) {
+                    this.setScreenViewOnly();
+                }
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            });
         });
     }
 
@@ -186,18 +186,25 @@ class CmProcessingController extends ChangeManagementController {
     /** Disable and enable field based on CM type */
     enableDisableField() {
         if (this.domain.getCmType()) {
-            this.setElementState("owner", "F", this.domain.getCmType().ownerValidate);
+            this.setElementState("owner", "F", this.domain.getCmType().ownerValidate, null);
+            this.setElementState("changeDisposition", this.isViewOnlyForNewStatus() ? "T" : "F", null, this.domain.getCmType().forceChangeDisposition);
         }
     }
 
-    setElementState(element, readOnlyValue, validateValue) {
+    setElementState(element, readOnlyValue, validateValue, forceRequired) {
         let uiElement = this.lookUpUIElementById[element];
         if (!uiElement) {
             return;
         }
         uiElement.isReadOnly = (readOnlyValue == 'T');
         uiElement.validationType = validateValue;
-        uiElement.isRequired = validateValue == 'V';
+        uiElement.isRequired = (validateValue == 'V' || this.isTrueValue(forceRequired));
+        uiElement.forceRequired = this.isTrueValue(forceRequired);
+
+        if (!this.isFromUIConfig && element == 'changeDisposition') {
+            uiElement.isRequired = uiElement.isRequired && this.isCmStatusWp();
+            uiElement.forceRequired = uiElement.forceRequired && this.isCmStatusWp();
+        }
     }
 
     uiConfigSetup() {
@@ -221,6 +228,7 @@ class CmProcessingController extends ChangeManagementController {
             self.cmTypeDomain.recordEdited = true;
             self.cmTypeDomain.saveDataDisable = false;
             self.domain.getCmType().ownerValidate = self.lookUpUIElementById.owner.validationType;
+            self.domain.getCmType().forceChangeDisposition = self.lookUpUIElementById.changeDisposition.forceRequired;
         }
     }
 
@@ -452,7 +460,7 @@ class CmProcessingController extends ChangeManagementController {
     }
 
     saveData(userAcceptedAllWarnings) {
-        if (!this.validateCommentFields() || !this.validateRequiredCustomFields()) {
+        if (!this.validateRequiredCustomFields()) {
             return;
         }
 
@@ -579,15 +587,16 @@ class CmProcessingController extends ChangeManagementController {
         };
     }
 
-    // getCmTaskPlanList() {
-    //     let params = {
-    //         "cmsn":        this.cmRecord.cmsn,
-    //         "businessUnit": this.cmRecord.businessUnit
-    //     };
-    //     return this.cmProcessingService.getCmTaskPlanList(params).then(data => {
-    //         this.domain.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
-    //     });
-    // }
+    getCmTaskPlanList() {
+        let params = {
+            "cmsn":         this.cmRecord.cmsn,
+            "businessUnit": this.cmRecord.businessUnit
+        };
+
+        return this.cmProcessingService.getCmTaskPlanList(params).then(data => {
+            this.domain.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
+        });
+    }
 
     showNonEngineeringRequestFields() {
         return this.isFromUIConfig || (this.domain.getCmType() && this.domain.getCmType().cmStyle != 'engineeringChangeRequest');
@@ -797,14 +806,14 @@ class CmProcessingController extends ChangeManagementController {
                 "elementType":             "dropdownExtended",
                 "displayLabelID":          "CHANGE_DISPOSITION",
                 "isVisible":               this.showNonEngineeringRequestFields(),
-                "isRequired":              this.isCmStatusWp() && this.domain.getCmType() && this.domain.getCmType().reqChangeDisposition == 'T', // TODO: no such field in CM_TYPE
-                "isReadOnly":              this.isViewOnlyForNewStatus(),
+                "isRequired":              false,
+                "isReadOnly":              false,
                 "dataSourceName":          "cmRecord",
                 "bindValue":               "changeDisposition",
                 "dropdownselection":       "changeDispositionList",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
@@ -943,7 +952,7 @@ class CmProcessingController extends ChangeManagementController {
     }
 
     openTaskPlanning() {
-        // this.$state.go('app.changemanagement.cmtaskplan');
+        this.$state.go('app.changemanagement.cmtaskplan');
     }
 
     openPersonApprovalGroupModal() {

@@ -1,4 +1,4 @@
-// LINT_TAG 93D130150D779B3E7F292E5F1FBF697E89CB8E1BE583C9C3E430B04C2BE0C3EE
+// LINT_TAG 50C511F7B8D91AFA2996E2601DC19113631107117877D4177A601A79C40A8F42
 'use strict';
 import $log from 'hlog';
 
@@ -139,7 +139,8 @@ class PlanningApprovalTypeDomain {
             "active":               true,
             "planningApprovalType": '',
             "planningApprovalDesc": '',
-            "approvalGroup":        ''
+            "approvalGroup":        '',
+            "requireCompleteCm":    undefined
         };
     }
 

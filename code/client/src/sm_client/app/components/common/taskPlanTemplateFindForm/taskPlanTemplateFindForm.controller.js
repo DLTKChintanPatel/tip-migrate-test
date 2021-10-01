@@ -1,4 +1,4 @@
-// LINT_TAG 4B76B769C65AD5F041650A2784F564D417A29BA5111D914CAF8F13231E3694A2
+// LINT_TAG E685B6065E8CEAA9FF78A66CA13811F1D23A391E7BE62CEBE1A27250723986CC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -76,7 +76,8 @@ class TaskPlanTemplateFindFormController {
             "businessUnit": this.userData.businessUnit,
             "RStatus":      'A',
             "appliesToDM":  this.findForm.appliesToDm != null ? (this.findForm.appliesToDm ? "T" : "F") : this.findForm.appliesToDm,
-            "appliesToAPQ": this.findForm.appliesToApq != null ? (this.findForm.appliesToApq ? "T" : "F") : this.findForm.appliesToApq
+            "appliesToAPQ": this.findForm.appliesToApq != null ? (this.findForm.appliesToApq ? "T" : "F") : this.findForm.appliesToApq,
+            "appliesToCM":  this.findForm.appliesToCm != null ? (this.findForm.appliesToCm ? "T" : "F") : this.findForm.appliesToCm
         };
 
         this.dataService.getGTaskPlanTemplates(params).then(data =>{
@@ -236,6 +237,7 @@ class TaskPlanTemplateFindFormController {
         this.findForm = {};
         self.findForm.appliesToDm = undefined;
         self.findForm.appliesToApq = undefined;
+        self.findForm.appliesToCm = undefined;
         switch (self.appliesTo) {
             case "DM":
                 self.findForm.appliesToDm = true;
@@ -244,6 +246,10 @@ class TaskPlanTemplateFindFormController {
             case "APQ":
                 self.findForm.appliesToApq = true;
                 self.disableAppliesToApq = true;
+                break;
+            case "CM":
+                self.findForm.appliesToCm = true;
+                self.disableAppliesToCm = true;
                 break;
         }
         this.taskPlanTemplateListGridData = [];

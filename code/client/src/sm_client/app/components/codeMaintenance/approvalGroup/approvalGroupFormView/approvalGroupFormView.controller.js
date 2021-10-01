@@ -1,4 +1,4 @@
-// LINT_TAG B5ED4AB068878A1396F07B79866ED60CADA53C359978D819069688950B4B81DD
+// LINT_TAG A815D513B19EBA6CEBB1141048EE9D775A5C069DD672B779D393F0B42B8312B8
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -86,6 +86,7 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
     initNew () {
         $log.info("initNew");
         this.currentSelectedRecordBackup = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.currentSelectedRecord = {};
         this.segmentRecord = {};
         this.segmentRecord.approvalGroup = "";
         this.segmentRecord.groupName = "";
