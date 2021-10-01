@@ -11,6 +11,7 @@
 DECLARE @filename varchar(10)
 select @filename = 'm210928a'
 DECLARE @res int
+DECLARE @ex int
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
@@ -24,7 +25,9 @@ Begin
   -- ----------------------------------------------------------------------
   --      Put all SQL statements here
   -- ----------------------------------------------------------------------
-  IF NOT EXISTS (SELECT * FROM sysobjects WHERE name = 'STG_SN_TRANS_TMP')
+  SET @ex = dbo.tableExists('STG_SN_TRANS_TMP');
+  IF @ex < 1
+  BEGIN
     CREATE TABLE STG_SN_TRANS_TMP (
       SN_TRANS_TMP_ID NUMERIC(10,0) IDENTITY (1,1) NOT NULL,
       SERIALNUM NVARCHAR(40) NULL,
@@ -141,17 +144,22 @@ Begin
       R_STATUS NVARCHAR(1) DEFAULT 'A' NOT NULL,
       PROJECT NVARCHAR(50) NULL,
       CREATE_CONFIGURATION NVARCHAR(1) NULL,
-      OPCODE_REVISION NUMERIC(10,0) NULL
+      OPCODE_REVISION NUMERIC(10,0) NULL,
+	  CONSTRAINT STG_SN_TRANS_TMP_PK PRIMARY KEY (SN_TRANS_TMP_ID)
     );
+  END;
   
-  IF NOT EXISTS (SELECT * FROM information_schema.table_constraints WHERE constraint_type = 'PRIMARY KEY' and table_name = 'STG_SN_TRANS_TMP')
-    ALTER TABLE STG_SN_TRANS_TMP ADD CONSTRAINT STG_SN_TRANS_TMP_PK PRIMARY KEY (SN_TRANS_TMP_ID);
+  SET @ex = dbo.indexExists('STG_SN_TRANS_TMP', 'STG_SN_TRANS_TMP001');
+  IF @ex < 1
+  BEGIN
+	CREATE INDEX STG_SN_TRANS_TMP001 ON STG_SN_TRANS_TMP (SERIALNUM, PART_NUMBER, BUSINESS_UNIT);
+  END;
   
-  IF NOT EXISTS (SELECT * FROM sysindexes WHERE name = 'STG_SN_TRANS_TMP001')
-    CREATE INDEX STG_SN_TRANS_TMP001 ON STG_SN_TRANS_TMP (SERIALNUM, PART_NUMBER, BUSINESS_UNIT);
-  
-  IF NOT EXISTS (SELECT * FROM sysindexes WHERE name = 'STG_SN_TRANS_TMP002')
-    CREATE INDEX STG_SN_TRANS_TMP002 ON STG_SN_TRANS_TMP (OPDATETIME);
+  SET @ex = dbo.indexExists('STG_SN_TRANS_TMP', 'STG_SN_TRANS_TMP002');
+  IF @ex < 1
+  BEGIN
+	CREATE INDEX STG_SN_TRANS_TMP002 ON STG_SN_TRANS_TMP (OPDATETIME);
+  END;
   -- ----------------------------------------------------------------------
   -- This EXECUTE MUST be here to prevent this batch from running again
   -- ----------------------------------------------------------------------
