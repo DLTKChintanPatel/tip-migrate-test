@@ -1,4 +1,4 @@
-// LINT_TAG 32D44EC7C194C62DEF688828A758E4289EBD19DB9E5F33F3DA1A1A6F8D728801
+// LINT_TAG E3420328B87D859392AF7A3D69885092A652587A36CDB4DECB1CCBD2D89E47FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ApqSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.CaSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.ChSubscriptionRelation;
+import com.tiptech.tipqadatamodel.domain.CmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.FmeSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.GSubscriptionIdent;
 import com.tiptech.tipqadatamodel.domain.NcSubscriptionRelation;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.ChSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.FmeSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
@@ -662,6 +664,71 @@ public class SubscriptionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
         conditions.add(new QueryCondition(ConditionType.EQ, "apqsn", apqsn));
         return querySingle(ApqSubscriptionRelation.class, conditions);
+    }
+
+    public List<CmSubscriptionInfoDTO> getCmSubscriptionListByCmsn(Session session, long cmsn, String businessUnit,
+                                                                   boolean canSendEmailOnly){
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<CmSubscriptionInfoDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT " +
+                "   CM_SUBSCRIPTION_RELATION.CMSN, \n"+
+                "   CM_SUBSCRIPTION_RELATION.SUBSCRIPTION_IDENT, \n"+
+                "   CM_SUBSCRIPTION_RELATION.loginid, \n"+
+                "   AC_IDS.firstname, \n"+
+                "   AC_IDS.lastname, \n"+
+                "   AC_IDS_BUM.DEPT_NUM, \n"+
+                "   G_DEPARTMENTS.DEPT_NAME, \n"+
+                "   AC_IDS_BUM.PERSONNEL_TITLE, \n"+
+                "   AC_IDS.phone, \n"+
+                "   AC_IDS.PHONE_EXTENSION, \n"+
+                "   AC_IDS.email, \n"+
+                "   CM_SUBSCRIPTION_RELATION.DATE_MODIFIED, \n"+
+                "   CM_SUBSCRIPTION_RELATION.WHO_MODIFIED, \n"+
+                "   CM_SUBSCRIPTION_RELATION.BUSINESS_UNIT, \n"+
+                "   CM_SUBSCRIPTION_RELATION.CM_SUBSCRIPTION_RELATION_PK \n"+
+                " FROM CM_SUBSCRIPTION_RELATION CM_SUBSCRIPTION_RELATION \n" +
+                "   LEFT JOIN AC_IDS AC_IDS ON CM_SUBSCRIPTION_RELATION.LOGINID = AC_IDS.LOGINID \n"+
+                "   LEFT JOIN AC_IDS_BUM AC_IDS_BUM \n" +
+                "       ON AC_IDS_BUM.LOGINID = AC_IDS.LOGINID \n" +
+                "           AND AC_IDS_BUM.BUSINESS_UNIT = CM_SUBSCRIPTION_RELATION.BUSINESS_UNIT \n" +
+                "   LEFT JOIN G_DEPARTMENTS G_DEPARTMENTS ON AC_IDS_BUM.DEPT_NUM = G_DEPARTMENTS.DEPT_NUMBER \n"+
+                " WHERE (CM_SUBSCRIPTION_RELATION.BUSINESS_UNIT = :businessUnit) \n"+
+                "       AND AC_IDS.R_STATUS = 'A' \n"+
+                "       AND AC_IDS_BUM.ALLOW_BU_ACCESS = 'T' \n");
+
+        if(cmsn > 0L){
+            sql.append(" AND CM_SUBSCRIPTION_RELATION.CMSN = :cmsn");
+        }
+
+//        if(canSendEmailOnly){
+//            sql.append(" AND AC_IDS.RECEIVE_CM_EMAIL = 'T' ");
+//        }
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+
+        if(cmsn > 0L){
+            query.setParameter("cmsn", cmsn);
+        }
+
+        List<Object[]> queryResult = query.list();
+        for(Object[] element : queryResult){
+            response.add(new CmSubscriptionInfoDTO(element));
+        }
+
+        return response;
+    }
+
+    public CmSubscriptionRelation getCmSubscriptionRelationByCmSnLoginId (String loginId, long cmsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        return querySingle(CmSubscriptionRelation.class, conditions);
     }
 
 	public ChSubscriptionRelation getChSubscriptionRelationByChSnLoginId(String loginId, long chsn, String businessUnit) {

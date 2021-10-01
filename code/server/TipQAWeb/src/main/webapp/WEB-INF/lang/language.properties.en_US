@@ -11185,3 +11185,6 @@ INVALID_RSK_POTENTIAL_AREAS_OF_IMPACT_NAME = Please enter a valid Potential Area
 WARN_USER_NOTIFICATION_TEMPLATE = Warn User Notification Template
 FIELD_ALSO_APPLIES_TO_CM_TASK_PLANNING_ESCALATION=* \= Field also applies to CM Task Planning Escalation
 SEND_EMAILS_WITH_CM_REASSIGNMENTS = Send Emails with CM Reassignments
+CM_SUBSCRIPTIONS = CM Subscriptions
+CMSN = CMSN
+CM_SUBSCRIPTION_RELATION_NOT_FOUND = The CM Subscription Relation Record was not found.
