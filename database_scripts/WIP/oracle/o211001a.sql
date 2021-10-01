@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: ENOSIS
-       date: 09/16/2021
+       date: 10/01/2021
    versions: 10.0.0.16
       issue: TWJ-5932
        desc: Delete Default Criteria for Master Business Unit.
