@@ -909,7 +909,7 @@ public class NotificationTemplateService {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.nonconformance" +
                  ".ncidentification&ncsn=<ncsn>&businessUnit=<businessUnit> ";
-                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<ncsn>", String.valueOf(ncRecord.getNcsn()));
                 recordLink = recordLink.replace("<businessUnit>", ncRecord.getBusinessUnit());
                 text = text.replace(generateKeyForFields("Record Link"), recordLink);
@@ -1022,6 +1022,27 @@ public class NotificationTemplateService {
 
     private String sanitizeString(String str) {
         return str == null ? "" : str;
+    }
+
+    private String sanitizeRecordLink(String url) {
+        if(StringHelper.isNullorEmpty(url)) {
+            return "";
+        }
+        StringBuilder urlSb = new StringBuilder();
+
+        //Append everything which is before TipQAWeb
+        if(url.indexOf("TipQAWeb") > -1) {
+            urlSb.append(url, 0, url.indexOf("TipQAWeb"));
+        }
+
+        //if last character is not / then append /
+        if(urlSb.charAt(urlSb.length()-1) != '/') {
+            urlSb.append("/");
+        }
+
+        urlSb.append("TipQAWeb/views/home.html");
+
+        return urlSb.toString();
     }
 
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
@@ -1678,7 +1699,7 @@ public class NotificationTemplateService {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.correctiveaction" +
                  ".caidentification&casn=<casn>&businessUnit=<businessUnit> ";
-                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<casn>", String.valueOf(caRecord.getCasn()));
                 recordLink = recordLink.replace("<businessUnit>", caRecord.getBusinessUnit());
                 text = text.replace(generateKeyForFields("Record Link"), recordLink);
@@ -1835,7 +1856,7 @@ public class NotificationTemplateService {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.complainthandling" +
                  ".chidentification&chsn=<chsn>&businessUnit=<businessUnit> ";
-                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<chsn>", String.valueOf(chRecord.getChsn()));
                 recordLink = recordLink.replace("<businessUnit>", chRecord.getBusinessUnit());
                 text = text.replace(generateKeyForFields("Record Link"), recordLink);
@@ -1979,7 +2000,7 @@ public class NotificationTemplateService {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.documentmanagement.dmprocess" +
                  ".dmlist&dmsn=<dmsn>&businessUnit=<businessUnit> ";
-                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<dmsn>", String.valueOf(dmRecord.getDmsn()));
                 recordLink = recordLink.replace("<businessUnit>", dmRecord.getBusinessUnit());
                 text = text.replace(generateKeyForFields("Record Link"), recordLink);
@@ -2914,7 +2935,7 @@ public class NotificationTemplateService {
                 String recordLink = " <baseUrl>?state=app.auditprocess" +
                  ".auditidentification&amsn=<amsn>&businessUnit=<businessUnit> ";
 
-                recordLink = recordLink.replace("<baseUrl>", emailOptions.smtpHttpEmailOverrideServer);
+                recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<amsn>", String.valueOf(amRecord.getAmsn()));
                 recordLink = recordLink.replace("<businessUnit>", amRecord.getBusinessUnit());
                 text = text.replace(generateKeyForFields("Record Link"), recordLink);
