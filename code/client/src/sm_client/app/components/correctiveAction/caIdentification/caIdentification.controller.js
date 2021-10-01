@@ -1,4 +1,4 @@
-// LINT_TAG 67A96F0B56AFF1797041E3447296E50298F2D85F052D326225A468E209F525CE
+// LINT_TAG FF9B92E6E8AC5BE128CDB9FD90438182EECC89B87BCD7E7FDDF07D3D26D8D3FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3986,8 +3986,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 let amsn = row.modLinkSn;
                 this.$state.go('app.auditprocess.auditidentification', { "amsn": amsn, "stateToReturn": this.$state.current.name });
             } else if (row.modLinkFrom == 'CM') {
-                let ncsn = row.modLinkSn;
-                this.$state.go('app.changemanagement.cmidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
+                let cmsn = row.modLinkSn;
+                this.$state.go('app.changemanagement.cmidentification', { "cmsn": cmsn, "stateToReturn": this.$state.current.name });
             }
         }
     }
