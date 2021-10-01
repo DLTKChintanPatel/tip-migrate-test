@@ -1,4 +1,4 @@
-// LINT_TAG 3132B8B670D5F6B8920580B7262323BA5CDEA13798AF5B61EDB359B4023C825
+// LINT_TAG 74A1B5A339A4CF50D7EAE138ABF81FC5CAF99AF972BE2DA87AF8F2D66F87936F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2797,7 +2797,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                                      Date currentDate, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         try {
             if (cmTaskPlan != null && cmTaskPlan.getNextEscDate() != null && cmTaskPlan.getNextEscDate().compareTo(currentDate) < 1) {
-                String templateDescription = typeHist.getNotifiTempltEscalation();
+                String templateDescription = typeHist.getNotifiTempltTaskCompleted();
                 boolean sendToSupervisor = !StringHelper.isNullorEmpty(cmTaskPlan.getLastEscLoginid());
                 agentLog.addAgentLogDetails(agentInfo, logId,
                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -2893,7 +2893,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                                                     AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         try {
             if (recordEsc != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
-                String templateDescription = typeHist.getNotifiTempltWarnUser();
+                String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
+                        typeHist.getNotifiTempltWarnUser() : typeHist.getNotifiTempltEscalation();
                 boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
                 agentLog.addAgentLogDetails(agentInfo, logId,
                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
