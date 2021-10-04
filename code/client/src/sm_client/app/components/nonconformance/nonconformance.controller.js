@@ -3532,7 +3532,7 @@ class NonconformanceController extends ComponentController {
         let link = window.location.href;
         let split = link.split("/", 3);
         //let clipboardLink = split[0] + "//" + split[2];
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/login.html?state=app.nonconformance.ncidentification&ncsn=%ncsn%&businessUnit=%bu%";
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.nonconformance.ncidentification&ncsn=%ncsn%&businessUnit=%bu%";
         clipboardLink = clipboardLink.replace("%http%", split[0]);
         clipboardLink = clipboardLink.replace("%url%", split[2]);
         clipboardLink = clipboardLink.replace("%ncsn%", this.domain.ncData.ncsn);
