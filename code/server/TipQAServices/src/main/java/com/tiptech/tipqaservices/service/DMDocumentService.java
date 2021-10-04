@@ -845,6 +845,11 @@ public class DMDocumentService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
+        if(req.getDmTypePk() == 0) {
+            Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnits, userInfo.getSecurityGroups());
+            userInfo.setAllowDenyMap(allowDenyMap);
+            dmType1.setDmTypesToEdit(allowDenyMap.get("DMTypesEdit"));
+        }
         dmType1.getDmType().getDmTypeExt().setDmType(null);
         return dmType1;
     }
