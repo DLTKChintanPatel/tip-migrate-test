@@ -1,4 +1,4 @@
-// LINT_TAG 16F348623AA0B1AA65E8A5009936682F22249F794D42219DC4AF9222563FE600
+// LINT_TAG F2A9690A6EE7849DE79704E8DB0CACE231E53FA4C56AAC22457A56B3BF5E865E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -420,7 +420,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         ZNextId ncTaskPlanTemplateUpperNext = null;
         NcTaskPlanTemplateUpper obj = new NcTaskPlanTemplateUpper();
         List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
         if(request.getTemplateUlsn() == 0) {
             //If new
