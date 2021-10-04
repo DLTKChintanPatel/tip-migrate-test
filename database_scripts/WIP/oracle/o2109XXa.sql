@@ -180,6 +180,21 @@ BEGIN
 		  NULL;
 	  END;
 
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MNGMNT_BUBBLES ADD CRIT_RECORD_LIST CLOB NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
+	   BEGIN
+		Execute Immediate 'ALTER TABLE G_CHAR_MNGMNT_BUBBLES_HIST ADD CRIT_RECORD_LIST CLOB NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

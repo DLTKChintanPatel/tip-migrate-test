@@ -1,4 +1,4 @@
-// LINT_TAG CF8C2EFF8E036E783078DC05CA3565232A7626F9374B15ECF4883E0F608642B1
+// LINT_TAG FE5D50559DFD3096406D4982FDC39C4FB9FB06164F95FE79E8D09E9871511BEB
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -34,6 +34,7 @@ public class GCharMngmntBubbles extends DomainBase {
     private String bubbleLocation;
     private String bubbleText;
     private String charDimProperties;
+    private String critRecordList;
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
@@ -49,6 +50,11 @@ public class GCharMngmntBubbles extends DomainBase {
     @Basic(fetch = FetchType.EAGER)
     @Column(name = "BUBBLE_LOCATION", columnDefinition = "CLOB", nullable = true)
     private Clob bubbleLocationClob;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CRIT_RECORD_LIST", columnDefinition = "CLOB", nullable = true)
+    private Clob critRecordListClob;
 
     public long getgCharMngmntBubblesPk() {
         return gCharMngmntBubblesPk;
@@ -198,5 +204,23 @@ public class GCharMngmntBubbles extends DomainBase {
     public void setBubbleLocationClob(Clob bubbleLocationClob) throws Exception {
         this.bubbleLocationClob = bubbleLocationClob;
         this.bubbleLocation = StringHelper.clobToString(bubbleLocationClob);
+    }
+
+    public String getCritRecordList() {
+        return critRecordList;
+    }
+
+    public void setCritRecordList(String critRecordList) throws Exception {
+        this.critRecordList = critRecordList;
+        this.critRecordListClob = StringHelper.stringToClob(critRecordList);
+    }
+
+    public Clob getCritRecordListClob() {
+        return critRecordListClob;
+    }
+
+    public void setCritRecordListClob(Clob critRecordListClob) throws Exception {
+        this.critRecordListClob = critRecordListClob;
+        this.critRecordList = StringHelper.clobToString(critRecordListClob);
     }
 }

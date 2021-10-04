@@ -11194,3 +11194,4 @@ DECIMAL_TOL_XXX=Decimal Tol X.XXX +/-
 ANGLE_TOL=Angle Tol X +/-
 ANGLE_TOL_X=Angle Tol X.X +/-
 DRAWING_SEGMENTS=Drawing Segments
+OPEN_CRITERIA=Open Criteria

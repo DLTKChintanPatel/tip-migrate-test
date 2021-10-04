@@ -157,6 +157,19 @@ Else
                 ALTER TABLE G_CHAR_MANAGEMENT_HIST ADD Y_AXIS_SEGMENT_END NVARCHAR(2) NULL;
         end; 
 
+
+        set @ex = dbo.columnExists('G_CHAR_MNGMNT_BUBBLES', 'CRIT_RECORD_LIST');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MNGMNT_BUBBLES ADD CRIT_RECORD_LIST NVARCHAR(MAX) NULL;
+        end;
+
+        set @ex = dbo.columnExists('G_CHAR_MNGMNT_BUBBLES_HIST', 'CRIT_RECORD_LIST');
+            if @ex < 1
+        begin
+                ALTER TABLE G_CHAR_MNGMNT_BUBBLES_HIST ADD CRIT_RECORD_LIST NVARCHAR(MAX) NULL;
+        end; 
+
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again
         -- ----------------------------------------------------------------------

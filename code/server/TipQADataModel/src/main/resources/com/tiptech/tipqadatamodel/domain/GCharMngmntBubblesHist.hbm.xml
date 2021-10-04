@@ -80,6 +80,11 @@
         <comment>Page No: The page number of the pdf where the bubble is located.</comment>
       </column>
     </property>
+    <property name="critRecordListClob" type="clob">
+      <column name="CRIT_RECORD_LIST">
+        <comment>Crit Record List: stores the criteria record list to be created from the bubble. </comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
