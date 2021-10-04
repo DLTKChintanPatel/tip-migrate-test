@@ -1,4 +1,4 @@
-// LINT_TAG 84876437C54ACDA8306E5D1CC7B9BFFDD8929E061BC51DD247E136CE523ED228
+// LINT_TAG A8E956AFA0EAE7DD64B6AC9AC889D2DB464D6C893F716B0DC0724E35EFEEC9F7
 'use strict';
 
 let lastGeneratedValue = 1;
@@ -22,21 +22,36 @@ class AutoGrowableTextBoxController {
         this.parentSizeWatcher = null;
     }
 
-    getWidthOfParentController(scope) {
+    getWidthOfParentElement(scope) {
         if (scope.input) {
-            if (scope.parentSelector) {
-                return scope.input.closest(scope.parentSelector).width();
-            } else {
-                return scope.input.parent().width();
-            }
+            return scope.getParentElement(scope).width();
         }
         return 0;
     }
 
+    getParentElement(scope) {
+        if (scope.parentSelector) {
+            return scope.input.closest(scope.parentSelector);
+        }
+        return scope.input.parent();
+    }
+
     watchParentSize() {
         this.parentSizeWatcher = this.$scope.$watch((scope) => {
-            return this.getWidthOfParentController(scope.vm);
-        }, () => this.check());
+            return this.getWidthOfParentElement(scope.vm);
+        }, () => {
+            this.inputMaxWidth = this.getInputMaxWidth();
+            this.inputMinWidth = this.getInputMinWidth();
+            this.check();
+        });
+    }
+
+    getInputMaxWidth() {
+        return this.calculateWidth(this.maxWidth, this.widthInUnit, this.getWidthOfParentElement(this)) - this.getSiblingSelectorWidth() - this.getExtraSpace();
+    }
+
+    getInputMinWidth() {
+        return this.calculateWidth(this.minWidth, this.widthInUnit, 10);
     }
 
     initialize() {
@@ -44,8 +59,8 @@ class AutoGrowableTextBoxController {
         this.id = this.elementId ? this.elementId : ("tip-auto-growable-text-box-" + generateUniqueId());
         this.$timeout(() => {
             this.input = angular.element("#" + this.id);
-            this.inputMaxWidth = this.calculateWidth(this.maxWidth, this.widthInUnit, this.getWidthOfParentController(this));
-            this.inputMinWidth = this.calculateWidth(this.minWidth, this.widthInUnit, 10);
+            this.inputMaxWidth = this.getInputMaxWidth();
+            this.inputMinWidth = this.getInputMinWidth();
             this.testSubject = $('<tester/>').css({
                 "position":      'absolute',
                 "display":       'none',
@@ -67,12 +82,34 @@ class AutoGrowableTextBoxController {
         }, 100);
     }
 
+    getSiblingSelectorWidth() {
+        const parentElement = this.getParentElement(this);
+        if (this.siblingSelectorToNegate && parentElement) {
+            let sibling = parentElement.find(this.siblingSelectorToNegate);
+            if (sibling.length > 0) {
+                return sibling.outerWidth(true);
+            }
+        }
+        return 0;
+    }
+
+    getExtraSpace() {
+        let value = 0;
+        if (this.extraSpace) {
+            value = Number.parseInt(this.extraSpace);
+            if (Number.isNaN(value)) {
+                value = 0;
+            }
+        }
+        return value;
+    }
+
     calculateWidth(width, unit, defaultValue) {
         let calculatedWidth = defaultValue;
         if (width) {
             let value = Number.parseInt(width);
             if (unit == '%') {
-                calculatedWidth = (this.getWidthOfParentController(this) * value) / 100;
+                calculatedWidth = (this.getWidthOfParentElement(this) * value) / 100;
             } else {
                 calculatedWidth = width;
             }
@@ -119,7 +156,7 @@ class AutoGrowableTextBoxController {
         // Animate width
         if (isValidWidthChange) {
             input.width(newWidth);
-        } else if (newTotalWidth > inputMaxWidth) {
+        } else if (newTotalWidth >= inputMaxWidth) {
             input.width(inputMaxWidth - existingPadding);
         }
 

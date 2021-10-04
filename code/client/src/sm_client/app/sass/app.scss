@@ -5144,3 +5144,12 @@ a.title, a > span.title {
   resize: none;
   font-weight: bold;
 }
+
+.tipui-checkbox-label {
+  vertical-align: top;
+  max-width: calc(100% - 33px - 4px); /* 33px is for checkbox and 4px is for spaces*/
+}
+
+.tipui-label {
+  word-wrap: break-word;
+}

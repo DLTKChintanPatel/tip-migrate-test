@@ -1,4 +1,4 @@
-// LINT_TAG E9E76628A1079A2AA70C0CDE5F470226B0BFAE2912FD7CCBD7BBA13F0BB90A95
+// LINT_TAG C54A6136070A9AFD9113877C23EB4A5F026E4FEEB1B6A875F7CD52E24B4C8A7F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,16 +16,18 @@ let autoGrowableTextBoxComponent = function () {
         "restrict":     'E',
         "controllerAs": 'vm',
         "scope":        {
-            'elementId':      "@",
-            'maxWidth':       "@", // number
-            'minWidth':       "@", // number
-            'widthInUnit':    "@", // % or px
-            'parentSelector': '<',
-            "className":      "@",
-            "blurOnEnter":    '<',
-            'ngModel':        "=?",
-            "onValueChanged": '&ngChange', // ng-change: regular ng-change
-            "onFocusOut":     '&ngBlur', // ng-blur: regular ng-blur
+            'elementId':               "@",
+            'maxWidth':                "@", // number
+            'minWidth':                "@", // number
+            'widthInUnit':             "@", // % or px
+            'parentSelector':          '<',
+            "className":               "@",
+            "blurOnEnter":             '<',
+            'ngModel':                 "=?",
+            "onValueChanged":          '&ngChange', // ng-change: regular ng-change
+            "onFocusOut":              '&ngBlur', // ng-blur: regular ng-blur
+            "siblingSelectorToNegate": "@",
+            "extraSpace":              "@"
         },
         "bindToController": true
     };

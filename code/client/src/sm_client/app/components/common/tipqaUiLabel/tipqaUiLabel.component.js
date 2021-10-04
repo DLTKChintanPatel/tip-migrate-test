@@ -1,4 +1,4 @@
-// LINT_TAG A3B1CF493B1409BD8AD3EB525285D84ECB1C641EFC0FFFBACBE236E2D6681806
+// LINT_TAG D5A76FCBF1E6641C33B269BD9BD07557C650A957B4CA1DE18C082BDF237A4B3C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,9 +16,11 @@ let tipqaUiLabelComponent = function () {
         "restrict":     'E',
         "controllerAs": 'vm',
         "scope":        {
-            "element":        "=",
-            "lang":           "=",
-            "parentSelector": "@",
+            "element":                 "=",
+            "lang":                    "=",
+            "parentSelector":          "@",
+            "siblingSelectorToNegate": "@",
+            "extraSpace":              "@"
         },
         "bindToController": true
     };
