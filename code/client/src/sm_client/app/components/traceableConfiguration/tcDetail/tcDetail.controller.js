@@ -1,4 +1,4 @@
-// LINT_TAG 7D203E681D34DC129ECCED510624C0559A6633F999937D13EC10FF1C1EA29781
+// LINT_TAG 8D97D765CDFA25D8F07DEEFF404B5CBE469800280709030B85B2DF6153C64C5F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -171,7 +171,8 @@ class TcDetailController extends TraceableConfigurationController {
         } );
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.isTcDetailFromChange || getGridInstance(self.tcLowerLevelGridContainer).hasEditData() || self.haveChangesBeenMade) {
+            let dataGrid = getGridInstance(self.tcLowerLevelGridContainer);
+            if (self.isTcDetailFromChange || (dataGrid && dataGrid.hasEditData()) || self.haveChangesBeenMade) {
                 event.preventDefault();
                 let warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2136,12 +2137,17 @@ class TcDetailController extends TraceableConfigurationController {
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                if ( getGridInstance(this.tcLowerLevelGridContainer).hasEditData() && !this.continueWithoutSaving ) {
+                if ((getGridInstance(this.tcLowerLevelGridContainer) && getGridInstance(this.tcLowerLevelGridContainer).hasEditData() && !this.continueWithoutSaving)
+                        || (this.isFromUIConfig && this.snParamsDomain.dataChanged)) {
                     this.goingToStateWithoutSaving = super.getGoingToState();
                     event.preventDefault();
                     doLogout = false;
-                    this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                    angular.element( '#warnOnUnSavedData' ).modal( 'show' );
+                    if (this.isFromUIConfig) {
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element( '#warnOnUnSavedData' ).modal( 'show' );
+                    }
                 }
                 if (this.snUpperLevel && this.snUpperLevel.ulsn) {
                     this.unlockRecord(this.snUpperLevel.ulsn);
