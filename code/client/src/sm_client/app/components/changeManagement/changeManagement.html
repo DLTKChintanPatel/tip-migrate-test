@@ -50,6 +50,7 @@
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-primary" type="button" name="button" ng-click="vm.reassignCmPrompt()" ng-disabled="!vm.canReassign()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseClicked()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
+            <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].CREATE_CA}}" ng-disabled="!vm.canCreateCa()" ng-click="vm.createCa()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
             <button class="btn btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.subscriptionEnabled() || !vm.domain.selectedCmListRow || vm.domain.getCmRecord().cmStatus == 'VD'" ng-click="vm.openSubscriptionPromp()">{{vm.vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-primary" type="button" name="button" ng-click="vm.processToNextStatus()" ng-disabled="!vm.canProcessCmRecord()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
         </div>
@@ -307,3 +308,4 @@
 <tipcorrectiveactionfindform lang="vm.vari[0]" pagescope="vm"></tipcorrectiveactionfindform>
 <tipcomplaintfindform lang="vm.vari[0]" pagescope="vm"></tipcomplaintfindform>
 <tipchangemanagementfindform lang="vm.vari[0]" pagescope="vm"></tipchangemanagementfindform>
+<tiplinkedcacreationprompt lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.linkedCaCreation"></tiplinkedcacreationprompt>

@@ -1,4 +1,4 @@
-// LINT_TAG B5B569AB2C326464841E0CDBF7327B2C7A385516EC79220F629A11E4A8E22E69
+// LINT_TAG 89CF35E306CAD6287AF4CC3602C9F0050BAD4D74E32AEB63C9F8FE36763E9E2E
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -39,6 +39,17 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
             this.cmRecord = {};
             this.cmTypeDomain = cmTypeDomain;
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
+        }
+
+        //if redirected from a ca-link
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("cmsn")) {
+            let cmsn = url.searchParams.get("cmsn");
+            if (cmsn) {
+                this.cmsn = cmsn;
+            }
+        } else {
+            this.cmsn = $stateParams.cmsn;
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -131,7 +142,24 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     getCmRecordForIdentification() {
-        this.cmRecord = angular.copy(this.domain.getCmRecord() ? this.domain.getCmRecord() : {});
+        let promise = Promise.resolve();
+        if (this.cmsn) {
+            let params = {
+                "cmsn":         this.cmsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            promise = this.getCmData(params).then(data => {
+                if (data.message) {
+                    let msg = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.cmRecord) {
+                    this.cmRecord = angular.copy(data.cmRecord);
+                }
+            });
+        } else {
+            this.cmRecord = angular.copy(this.domain.getCmRecord() ? this.domain.getCmRecord() : {});
+        }
+        return promise;
     }
 
     getCombinedArrayOfAllSection() {
@@ -346,11 +374,12 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
     }
 
     initializeCmIdentificationFields() {
-        this.getCmRecordForIdentification();
-        if (this.domain.isCmCreating) {
-            this.setDefaultValues();
-        }
-        this.initializeUILayout();
+        this.getCmRecordForIdentification().then(()=>{
+            if (this.domain.isCmCreating) {
+                this.setDefaultValues();
+            }
+            this.initializeUILayout();
+        });
     }
 
     setDefaultValues() {
