@@ -1,4 +1,4 @@
-// LINT_TAG 7901209AC9752641B15719606332235B563FB2AFCC8060D7A9C2D46B34EFB9F0
+// LINT_TAG 62051A14E1A3B4E7BA3F937E86888BD2BA28D356B8D501F599EC0FB566AC1498
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -390,6 +390,7 @@ public class NotificationService {
 
         Properties props = new Properties();
         props.put("mail.smtp.host", smtpHost); //SMTP Host
+        props.put("mail.smtp.ssl.trust", smtpHost);
         props.put("mail.smtp.port", smtpPort); //SMTP Port
 
         if (userAuth) {
