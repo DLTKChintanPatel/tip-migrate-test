@@ -7246,6 +7246,14 @@ public class InterfaceToTipQaDataService {
                 agentRecordProcessCount = stgPersonnelList.size();
             }
             for (StgPersonnel stgPersonnel : stgPersonnelList) {
+                String loginIdLowercase = "";
+                String loginAliasLowercase = stgPersonnel.getLoginidAlias();
+                if (!isNullorEmpty(stgPersonnel.getLoginid())) {
+                    loginIdLowercase = stgPersonnel.getLoginid().toLowerCase();
+                }
+                if (!isNullorEmpty(loginAliasLowercase)) {
+                    loginAliasLowercase = loginAliasLowercase.toLowerCase();
+                }
                 uniqueIdentifier = "Personnel record - Personnel Id: " + stgPersonnel.getPersonnelId();
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
@@ -7261,7 +7269,7 @@ public class InterfaceToTipQaDataService {
                     if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
                         tmPersonnel = stgPersonnelDAO.getTmPersonnelByPersonnelIdAndMrpType(agentInfo.getMrpType(), stgPersonnel.getPersonnelId());
                     } else {
-                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
+                        tmPersonnel = stgPersonnelDAO.getTmPersonnel(loginIdLowercase,
                                 stgPersonnel.getPersonnelId());
                     }
 
@@ -7277,7 +7285,7 @@ public class InterfaceToTipQaDataService {
                     if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
                         tmPersonnel.setLoginid(getLoginIdForSAP(stgPersonnel.getStgPersonnelId()));
                     } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
-                        tmPersonnel.setLoginid(stgPersonnel.getLoginid());
+                        tmPersonnel.setLoginid(loginIdLowercase);
                     }
                     tmPersonnel.setRStatus("A");
                     if ("D".equals(stgPersonnel.getTransType())) {
@@ -7361,8 +7369,8 @@ public class InterfaceToTipQaDataService {
 
                 if (!("T".equals(stgPersonnel.getTmAcRecord()))) {
                     //Should be A or B - Update ACIDS
-                    String acIdsIdentifier = isNullorEmpty(stgPersonnel.getLoginid()) ? " Personnel Id " + stgPersonnel.getPersonnelId() :
-                            "login Id "+ stgPersonnel.getLoginid();
+                    String acIdsIdentifier = isNullorEmpty(loginIdLowercase) ? " Personnel Id " + stgPersonnel.getPersonnelId() :
+                            "login Id "+ loginIdLowercase;
                     GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
                     if (businessUnitObject == null || isNullorEmpty(businessUnitObject.getSecurityGroupDefault())) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -7374,9 +7382,9 @@ public class InterfaceToTipQaDataService {
                     } else {
                         //ACIDS UPDATE BEGINS
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Updating Login Record : " + getLoginIdRecordLog(stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias(), stgPersonnel.getPersonnelId()), logs);
+                                "Updating Login Record : " + getLoginIdRecordLog(loginIdLowercase, loginAliasLowercase, stgPersonnel.getPersonnelId()), logs);
                         AcIds acIds = acIdsDAO.getAcIds(stgPersonnel.getPersonnelId(), agentInfo, logId, logs,
-                                stgPersonnel.getLoginid(), stgPersonnel.getLoginidAlias());
+                                loginIdLowercase, loginAliasLowercase);
                         Boolean newRecord = Boolean.FALSE;
                         if (acIds == null) {
                             acIds = new AcIds();
@@ -7389,7 +7397,7 @@ public class InterfaceToTipQaDataService {
                         if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue()) && newRecord) {
                             acIds.setLoginid(getLoginIdForSAP(stgPersonnel.getStgPersonnelId()));
                         } else if(!agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())){
-                            acIds.setLoginid(stgPersonnel.getLoginid());
+                            acIds.setLoginid(loginIdLowercase);
                         }
                         acIds.setFirstInitial(stgPersonnel.getMiddleInitial());
                         acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
@@ -7420,7 +7428,7 @@ public class InterfaceToTipQaDataService {
 
                         } catch (Exception ex) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error saving Ac Ids record. Login Id " + stgPersonnel.getLoginid()
+                                    "Error saving Ac Ids record. Login Id " + loginIdLowercase
                                             , logs);
                             savePersonnelOrAcids = false;
                             errorMessage = ex.getMessage();
@@ -7476,10 +7484,10 @@ public class InterfaceToTipQaDataService {
                                 }
                                 if ("D".equals(stgPersonnel.getTransType())) {
                                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Removing Approval group to Login Relation for : " + stgPersonnel.getLoginid(), logs);
+                                            "Removing Approval group to Login Relation for : " + loginIdLowercase, logs);
                                     List<String> businessUnitList = new ArrayList<>();
                                     businessUnitList.add(businessUnit);
-                                    gApprGroupsToLoginRelDAO.deleteGApprGroupsToLoginRelByLoginId(stgPersonnel.getLoginid(),
+                                    gApprGroupsToLoginRelDAO.deleteGApprGroupsToLoginRelByLoginId(loginIdLowercase,
                                             businessUnitList, agentInfo, logId, logs);
                                 }
                             }

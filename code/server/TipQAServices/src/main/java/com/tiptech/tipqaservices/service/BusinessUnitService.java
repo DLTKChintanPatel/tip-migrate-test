@@ -1,4 +1,4 @@
-// LINT_TAG FE3536A0AAE99D60CED292F14184C3B8CECF1923D28EE197A54EA556C65C2BF9
+// LINT_TAG CCA307FD870745C8F61E9C2BE4371628EB8E0FF1FD3A582E508715B35C5CD0F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -574,9 +574,9 @@ public class BusinessUnitService {
         addBusinessUnitExtension(request.getBusinessUnitObj(), businessUnit);
 
 
-        if ("T".equals(businessUnit.getBuIsMasterBu())) {
+        if (isNullorEmpty(businessUnit.getParentBu())) {
             businessUnit.setParentBu(businessUnit.getBusinessUnit());
-        } else if (!isNullorEmpty(businessUnit.getParentBu())) {
+        } else  {
             GBusinessUnit parentBu = businessUnitDao.getGBusinessUnit(businessUnit.getParentBu());
             businessUnit.setControlInspectionsAtMbu(parentBu.getControlInspectionsAtMbu());
         }

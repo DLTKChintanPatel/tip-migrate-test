@@ -54,6 +54,7 @@ public class GUiElements  extends DomainBase {
     private String appliesToRSK;
      private String appliesToFME;
      private String appliesToCM;
+     private String appliesToSN;
      private String dataCaptureLevel;
      private String carryForwardData;
      private String machineCapable;
@@ -407,5 +408,13 @@ public class GUiElements  extends DomainBase {
 
     public void setToleranceValidation(String toleranceValidation) {
         this.toleranceValidation = toleranceValidation;
+    }
+
+    public String getAppliesToSN() {
+        return appliesToSN;
+    }
+
+    public void setAppliesToSN(String appliesToSN) {
+        this.appliesToSN = appliesToSN;
     }
 }
