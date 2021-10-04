@@ -1,4 +1,4 @@
-// LINT_TAG A16B67127457B2BE9443A6BC26F4A1080A0D0D46E951CAF23372A63812AB6EF8
+// LINT_TAG AAA9BB0161C3D9EE9E0A04AAE69759B87DCCF9A910335068F03BDE864EFA42CF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -299,6 +299,17 @@ class DataService {
 
     returnLanguage() {
         return this.languageObject;
+    }
+
+    updateLanguage(changes) {
+        let langProperties = this.languageObject[0];
+        if (changes && langProperties) {
+            changes.forEach(({ key, label }) => {
+                if (key && label) {
+                    langProperties[key] = label;
+                }
+            });
+        }
     }
 
     testConversion(params) {
@@ -10771,6 +10782,14 @@ class DataService {
 
     saveCmTaskPlans(params) {
         return this.doPut('cm/saveCmTaskPlans', params);
+    }
+
+    getLanguagePropertiesOnly(params) {
+        return this.doPut('getLanguagePropertiesOnly', params);
+    }
+
+    saveCustomLanguageProperties(params) {
+        return this.doPut('saveCustomLanguageProperties', params);
     }
 
     static factory($q, $http, restService) {

@@ -5123,3 +5123,24 @@ a.title, a > span.title {
   overflow-y: auto;
   overflow-x: hidden;
 }
+
+.tipui-has-feedback {
+    .form-control-feedback {
+        top: unset;
+        transform: translateY(-35px)
+    }
+}
+
+.tipui-editable-label {
+  height: 20px;
+  padding-top:0;
+  padding-bottom: 0;
+  padding-left: 10px;
+  padding-right: 10px; }
+
+.tip-auto-growable-textbox {
+  display: inline-block;
+  overflow:hidden;
+  resize: none;
+  font-weight: bold;
+}
