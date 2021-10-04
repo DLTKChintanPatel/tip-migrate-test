@@ -337,6 +337,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 }
 
                 if (isSuccess) {
+                    Notifications.clearNotifications();
                     errorMsg = "The database creation has failed and the schema was dropped for the following reason:\n" + errorMsg;
                     showError(errorMsg);
                 }

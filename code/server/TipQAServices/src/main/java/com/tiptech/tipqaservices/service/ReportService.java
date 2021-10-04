@@ -1,4 +1,4 @@
-// LINT_TAG CE8CA6C826BA6F37FA5D742BBFCF999946BB42C7DB90041D2788F94E5F4A0AEC
+// LINT_TAG 612E1461DC50112F53E526B29634606914FCD64B3FE10E8CA3A8274B8EE35706
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -929,7 +929,7 @@ public class ReportService {
         return dataSegmentFieldsList;
     }
 
-    private String formatDateToString(Date date) {
+    public static String formatDateToString(Date date) {
         if(date == null) {
             return "";
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 5D400A0CBDEEEB485B93D7F8737BB4010F54BB4B50FDFABABCC177A7ADBD628C
+// LINT_TAG 41C6E4BDCA91033D426535EA645A5D4EAA8C81A57C6B8A548547C7D9806FE687
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -36,6 +37,8 @@ import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -53,10 +56,12 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ConfigHistReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
@@ -93,10 +98,13 @@ import com.tiptech.tipqadatamodel.dto.UpperLevelConfigListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetUpperLevelForUpdateFromNcRequestDTO;
@@ -104,6 +112,7 @@ import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
@@ -377,6 +386,12 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private CustomElementDAO customElementDAO;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
 
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(TraceableConfigurationLotCodeRequestDTO req) throws Exception {
         TraceableConfigurationLotCodeResponseDTO response = new TraceableConfigurationLotCodeResponseDTO();
@@ -1256,6 +1271,7 @@ public class TraceableConfigurationListService {
                 LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
                 lowerConfigurationDTO.setUlRev(UlRev);
                 lowerConfigurationDTO.setIsModified(true);
+                SnLowerLevel newSnLowerLevel = new SnLowerLevel();
 
                 if(isNull(lowerConfigurationDTO.isIsDeleted()) || isNull(lowerConfigurationDTO.isIsInserted()) || isNull(lowerConfigurationDTO.isIsModified())) {
                     throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
@@ -1277,7 +1293,7 @@ public class TraceableConfigurationListService {
                     memosDAO.deleteMemo("SN", requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn());
                 }
                 else if(lowerConfigurationDTO.isIsInserted()) {
-                    SnLowerLevel newSnLowerLevel = new SnLowerLevel();
+                    newSnLowerLevel = new SnLowerLevel();
                     newSnLowerLevel.setLlOrder(1);
                     newSnLowerLevel.setAttachmentGrp(0);
                     newSnLowerLevel.setTraceByDateCode("F");
@@ -1341,7 +1357,7 @@ public class TraceableConfigurationListService {
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
-                    SnLowerLevel newSnLowerLevel = new SnLowerLevel();
+                    newSnLowerLevel = new SnLowerLevel();
                     BeanUtils.copyProperties(newSnLowerLevel, oldSnLowerLevel);
                     BeanUtils.copyProperties(newSnLowerLevel, lowerConfigurationDTO);
                     if(isNull(lowerConfigurationDTO.isIsTextRevised())) {
@@ -1384,10 +1400,38 @@ public class TraceableConfigurationListService {
                     }
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(oldSnLowerLevel);
                 }
+
+                // Updataing Lower Level Custom data
+                for (Map.Entry<Long, TraceableCustomData> entry : lowerConfigurationDTO.getCustomElementDataMap().entrySet()) {
+                    TraceableCustomData customData = entry.getValue();
+                    customData.setTraceableCustomDataPk(0);
+                    customData.setUlRev(newSnLowerLevel.getUlRev());
+                    customData.setLlsn(newSnLowerLevel.getLlsn());
+                    customData.setUlsn(newSnLowerLevel.getLlUlsn());
+                    customData.setWhoModified(userInfo.getLoginId());
+                    customData.setDateModified(dateUtils.getCurrentUTCDate());
+                    customData.setBusinessUnit(userInfo.getBusinessUnit());
+                    customElementDAO.saveOrUpdate(customData);
+                }
             }
+
+            // Updataing Upper Level Custom data
+            List<TraceableCustomData> upperLevelCustomData = customElementDAO.getTraceableConfigCustomData(
+                    newSnUpperLevel.getUlsn(),
+                    requestDTO.getUlRev(), // Old UlRev
+                    newSnUpperLevel.getBusinessUnit(),
+                    null,
+                    true
+            );
+            for (TraceableCustomData customData : upperLevelCustomData) {
+                customData.setTraceableCustomDataPk(0);
+                customData.setUlRev(newSnUpperLevel.getUlRev());
+                customElementDAO.saveOrUpdate(customData);
+            }
+
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
             response.setSuccess("T");
-            response.setUlRev(UlRev);
+            response.setSnUpperLevel(newSnUpperLevel);
             response.setLowerConfigurationList(responseConfigList);
             if(snSetup.getEnableLowerTraceConfEmail().equals("T") && (addedLowerLevelConfigurations.size() > 0 || deletedLowerLevelConfigurations.size() > 0)) {
                 try{
@@ -2356,6 +2400,17 @@ public class TraceableConfigurationListService {
             }
             TcFilterItemResponseDTO item = new TcFilterItemResponseDTO();
             item.setSnUpperLevel(snUpperLevelDto);
+
+            if (requestDTO.getLowerLevelElementIdList() != null) {
+                customDataCaptureService.setCustomElementDataInLowerLevelList(
+                        snUpperLevelDto.getUlsn(),
+                        snUpperLevelDto.getUlRev(),
+                        snUpperLevelDto.getBusinessUnit(),
+                        requestDTO.getLowerLevelElementIdList(),
+                        lowerLevelConfiguration
+                );
+            }
+
             item.setLowerConfigurationList(lowerLevelConfiguration);
             itemList.add(item);
         }
@@ -3414,7 +3469,7 @@ public class TraceableConfigurationListService {
         return response;
     }
     
-    public ReportResponseDTO generateTraceableConfigurationReport(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request, List<Pair<TraceableIndenturedTreeView, String>> printableList) throws JRException {
+    public ReportResponseDTO generateTraceableConfigurationReport(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request, List<Pair<TraceableIndenturedTreeView, String>> printableList) throws JRException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
 //        GBusinessUnit bu = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
@@ -3428,9 +3483,11 @@ public class TraceableConfigurationListService {
     }
     
     public ReportResponseDTO fillTraceableConfigurationReport(String topLevelFolderPath, String compiledReportFilePath, TraceableConfigurationReportRequestDTO request,
-            List<Pair<TraceableIndenturedTreeView, String>> printableList) throws JRException {
+            List<Pair<TraceableIndenturedTreeView, String>> printableList) throws JRException, SQLException {
         ReportResponseDTO reportResponse = new ReportResponseDTO();
         Map parameters = new HashMap();
+        List<DataSegmentForReportDTO> upperLevelDataSegmentList = getUpperLevelCustomElementDataForReport(request.getUpperLevelRecord(), request.getUpperLevelCustomElementIds());
+        parameters.put("upperLevelDataSegmentList", upperLevelDataSegmentList);
         parameters.put("reportHeader","Traceable Configuration Report");
         parameters.put("serialNumberLeft", request.getUpperLevelRecord().getUlSerialNumber());
         parameters.put("partNumber", request.getUpperLevelRecord().getUlPartNumber());
@@ -3518,6 +3575,12 @@ public class TraceableConfigurationListService {
             while (textMapIterator.hasNext()) {
                 Map.Entry mapElement = (Map.Entry)textMapIterator.next();
                 headers.add(new CSVField(mapElement.getKey().toString(), mapElement.getValue().toString()));
+            }
+        }
+        if (!ListUtils.isListNullOrEmpty(request.getLowerLevelCustomElementIds())) {
+            List<GUiElements> customElements = customElementDAO.getLatestElementsByIds(new HashSet<>(request.getLowerLevelCustomElementIds()));
+            for (GUiElements customElement : customElements) {
+                headers.add(new CSVField(String.valueOf(customElement.getElementId()), customElement.getLabel()));
             }
         }
         return headers;
@@ -3632,6 +3695,16 @@ public class TraceableConfigurationListService {
     public List<Map<String, String>> populateTraceableConfigurationCSVfields(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
                                                                              List<Pair <TraceableIndenturedTreeView, String>> printableList) {
         List<Map<String, String>> entries = new ArrayList();
+
+        List<TraceableCustomData> customDataList = customElementDAO.getTraceableConfigCustomData(
+                request.getUpperLevelRecord().getUlsn(),
+                request.getUpperLevelRecord().getUlRev(),
+                request.getUpperLevelRecord().getBusinessUnit(),
+                request.getLowerLevelCustomElementIds(),
+                false
+        );
+        Map<Long, List<TraceableCustomData>> llsnToCustomData = ListUtils.groupList(customDataList, TraceableCustomData::getLlsn);
+
         for(Pair <TraceableIndenturedTreeView, String> printableItem: printableList) {
             Map<String, String> entry = new HashMap();
             if(printableItem.getLeft().getPartNumber() != null) {
@@ -3875,6 +3948,13 @@ public class TraceableConfigurationListService {
                     folderPath = folderPath.replace(topLevelFolderPath + File.separator, "");
                 }
                 entry.put("folderLocation", folderPath);
+            }
+            if (!isNull(llsnToCustomData.get(printableItem.getLeft().getLlsn()))) {
+                List<TraceableCustomData> lowerLevelCustomData = llsnToCustomData.get(printableItem.getLeft().getLlsn());
+                for (TraceableCustomData customData : lowerLevelCustomData) {
+                    Long elementId = customData.getElementId();
+                    entry.put(elementId.toString(), getStringFromTraceableCustomData(customData));
+                }
             }
             entries.add(entry);
         }
@@ -4497,7 +4577,7 @@ public class TraceableConfigurationListService {
         }else if(requestDTO.getInventoryItemNumber() != null && requestDTO.getWorkOrder() != null && requestDTO.getLotCode() != null){
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(),requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits);
         }else if(requestDTO.getUlsn() != 0) {
-            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits);
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), busUnit, businessUnits);
         }
 
         if(snUpperLevelDto == null) {
@@ -4578,12 +4658,37 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public TcMassApproveCompleteResponseDTO massCompleteTc(TcMassCompleteRequestDTO request){
+    public TcMassApproveCompleteResponseDTO massCompleteTc(TcMassCompleteRequestDTO request) throws SQLException {
         TcMassApproveCompleteResponseDTO response = new TcMassApproveCompleteResponseDTO();
         List<TcApprovePassFailResponseDTO> tcApproveList = new ArrayList<>();
-        if (!isNull(request.getUpperLevelListToComplete()) && !request.getUpperLevelListToComplete().isEmpty()) {
+        if (!ListUtils.isListNullOrEmpty(request.getUpperLevelListToComplete())) {
+            List<Long> ulsnList = request.getUpperLevelListToComplete().stream().map(SnUpperLevel::getUlsn).collect(Collectors.toList());
+            List<TraceableCustomData> customDataList = customElementDAO.getUpperAndLowerLevelCustomDataByUlsn(ulsnList, request.getBusinessUnit());
+            Map<Long, List<TraceableCustomData>> ulsnToCustomData = ListUtils.groupList(customDataList, TraceableCustomData::getUlsn);
+            CustomElementGetRequestDTO customElementGetReq = new  CustomElementGetRequestDTO(1, request.getSnSetupSn(), "SN", "tcDetail", 0, request.getBusinessUnit());
+            CustomElementGetResponseDTO customElementGetResp = customDataCaptureService.getElementsByCustomRecord(customElementGetReq);
+            Map<Long, GUiRecordsToElements> recordsToElementsMap = ListUtils.listToMap(customElementGetResp.getgUiRecordsToElements(), GUiRecordsToElements::getGUiElementsPk);
+
             for (SnUpperLevel upperLevel : request.getUpperLevelListToComplete()) {
                 try {
+                    // Validate Required Custom Element Data
+                    boolean validationPassed = true;
+                    List<TraceableCustomData> upperLevelCustomData = ulsnToCustomData.getOrDefault(upperLevel.getUlsn(), new ArrayList<>());
+                    Map<Long, TraceableCustomData> customDataMap = ListUtils.listToMap(upperLevelCustomData, TraceableCustomData::getElementId);
+                    for (Long elementId : request.getCustomElementIds()) {
+                        TraceableCustomData customData = customDataMap.get(elementId);
+                        GUiRecordsToElements recToElem = recordsToElementsMap.get(customData.getElementId());
+                        if (!isNull(recToElem) && "T".equals(recToElem.getIsRequired()) && (isNull(customData) ||
+                                (isNullorEmpty(customData.getTextValue()) && isNull(customData.getDateValue()) && isNull(customData.getNumberValue())))) {
+
+                            validationPassed = false;
+                            break;
+                        }
+                    }
+                    if (!validationPassed) {
+                        tcApproveList.add(new TcApprovePassFailResponseDTO(upperLevel.getUlsn(), false));
+                        continue;
+                    }
                     traceableConfigurationCompleteRequestDTO completeRequest = new traceableConfigurationCompleteRequestDTO();
                     completeRequest.setBusinessUnit(request.getBusinessUnit());
                     completeRequest.setSnUpperLevel(upperLevel);
@@ -4961,6 +5066,47 @@ public class TraceableConfigurationListService {
             lowerLevelConfig.setTraceByUid(itemMaster.getTraceByUid());
             lowerLevelConfig.setTraceByInventoryItemNumber(itemMaster.getTraceByInventoryItemNumber());
         }
+    }
+
+    private List<DataSegmentForReportDTO> getUpperLevelCustomElementDataForReport(SnUpperLevelDTO upperLevel, List<Long> elementIds) throws SQLException {
+        List<DataSegmentForReportDTO> upperLevelDataSegmentList = new ArrayList<>();
+        List<GUiElements> customElements = customElementDAO.getLatestElementsByIds(new HashSet<>(elementIds));
+        Map<Long, GUiElements> elementIdMap = ListUtils.listToMap(customElements, GUiElements::getElementId);
+        List<TraceableCustomData> upperLevelCustomData = customElementDAO.getTraceableConfigCustomData(
+                upperLevel.getUlsn(),
+                upperLevel.getUlRev(),
+                upperLevel.getBusinessUnit(),
+                elementIds,
+                true
+        );
+        for (TraceableCustomData customData : upperLevelCustomData) {
+            DataSegmentForReportDTO dataSegmentForReport = new DataSegmentForReportDTO();
+            dataSegmentForReport.setFieldLabel(elementIdMap.get(customData.getElementId()).getLabel());
+            dataSegmentForReport.setAttachmentType(false);
+            dataSegmentForReport.setFieldValue(getStringFromTraceableCustomData(customData));
+            if (customData.getAttachmentGrp() > 0) {
+                dataSegmentForReport.setAttachmentNames(reportService.getAttachmentFileNameList(customData.getAttachmentGrp(), customData.getBusinessUnit(), "A", "SN"));
+                dataSegmentForReport.setAttachmentType(true);
+            }
+            upperLevelDataSegmentList.add(dataSegmentForReport);
+        }
+        return upperLevelDataSegmentList;
+    }
+
+    private String getStringFromTraceableCustomData(TraceableCustomData customData) {
+        String data = "";
+        if (!isNullorEmpty(customData.getTextValue())) {
+            data = customData.getTextValue();
+        } else if (!isNull(customData.getNumberValue())) {
+            data = customData.getNumberValue().toString();
+        } else if (!isNull(customData.getDateValue())) {
+            data = ReportService.formatDateToString(customData.getDateValue());
+        } else if (customData.getTextMtsn() > 0) {
+            data = memoService.getMemoText(new MemoRequestDTO("SN", "A", customData.getTextMtsn(), customData.getBusinessUnit()), customData.getBusinessUnit()).getText();
+        } else {
+            data = "";
+        }
+        return data;
     }
 }
 
