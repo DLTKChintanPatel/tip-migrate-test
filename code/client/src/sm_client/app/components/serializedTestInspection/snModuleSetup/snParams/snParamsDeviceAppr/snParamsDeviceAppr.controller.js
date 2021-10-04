@@ -1,4 +1,4 @@
-// LINT_TAG 80FA07BBDC1CDD08FEB59BB6F8737351EF1A27F976872F09417AE7B07B18CBE4
+// LINT_TAG 73008D3055666BBA9D8470DC9DC748C76D45010634001E639CA21E61FFB6DEEA
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -70,7 +70,7 @@ class SnParamsDeviceApprController extends SnParamsController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
+                    if (this.domain.dataChanged && (!super.getGoingToState().includes("snparams") || super.getGoingToState().includes("snparamsuiconfig"))) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snParamsDeviceApprWarningModal' ).modal( 'show' );

@@ -1,4 +1,4 @@
-// LINT_TAG FF95557D0F472E9C838F407057DBC95400C61E2E6569182F0C3E3B87439A7FE3
+// LINT_TAG 47DEC4C9833848214A9E3EDE75D3D3968A0B31D4ECF519F75318385CFEFADE11
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -299,7 +299,9 @@ class TcManageIndentureController extends TraceableConfigurationController {
             "businessUnit":                this.userData.businessUnit,
             "includeBatchData":            this.includeBatchData,
             "includeInstructions":         this.includeInstructions,
-            "includeTimeCharges":          this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false
+            "includeTimeCharges":          this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false,
+            "lowerLevelCustomElementIds":  this.domain.lowerLevelCustomElementIds,
+            "upperLevelCustomElementIds":  this.domain.upperLevelCustomElementIds
         };
         downloadFileFromServer('PUT', 'tc/traceableConfigurationPrintFunction', params, null, true);
     }

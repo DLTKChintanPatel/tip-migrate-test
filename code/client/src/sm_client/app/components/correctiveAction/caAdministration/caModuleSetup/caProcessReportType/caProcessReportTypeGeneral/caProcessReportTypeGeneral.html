@@ -1,4 +1,5 @@
 <div id="reporting" class="white-bk">
+    <fieldset ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit">
     <div class="row">
         <div class="col-sm-9">
             <div class="row equal-margin">
@@ -96,9 +97,9 @@
                         <div class="row equal-margin">
                             <div class="col-sm-8 col-sm-offset-2">
                                 <label>{{vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                                ng-model="vm.domain.currentSelectedRecord.caEnableSupEmailDestValue"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:8')" ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentSelectedRecord.caEnableSupEmailDest"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION, 'Email_Mass_NCs_CAs_to_Sup', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:8')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -161,4 +162,5 @@
             </fieldset>
         </div>
     </div>
+</fieldset> 
 </div>
