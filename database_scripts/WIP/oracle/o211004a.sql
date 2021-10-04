@@ -12,12 +12,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  snSetupPk NUMBER;
-  BusinessUnit varchar2(3 char);
-  zNextId NUMBER;
-   
-  CURSOR business_unit_cursor is 
-    SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT WHERE PARENT_BU IS NULL OR PARENT_BU = '';
+
 BEGIN
   filename := 'o211004a';
   res := update_begin_step(filename, '10.0.0.16');
@@ -32,22 +27,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  OPEN business_unit_cursor; 
-	   LOOP 
-	   FETCH business_unit_cursor into BusinessUnit; 
-		  EXIT WHEN business_unit_cursor%notfound;    
-		 
-		
-		BEGIN
-        	UPDATE G_BUSINESS_UNIT
-            SET
-            PARENT_BU = BusinessUnit
-            WHERE
-            BUSINESS_UNIT = BusinessUnit;
-		END;
-		
-	   END LOOP; 
-	   CLOSE business_unit_cursor; 
+    UPDATE
+      G_BUSINESS_UNIT
+    SET
+      PARENT_BU = BUSINESS_UNIT
+    WHERE
+      PARENT_BU IS NULL
+      OR PARENT_BU = '';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

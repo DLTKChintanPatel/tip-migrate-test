@@ -10,10 +10,6 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-DECLARE @cnt int
-DECLARE @nextIdFromZnext int;
-DECLARE @buCursor CURSOR;
-DECLARE @businessUnit NVARCHAR(12);
 
 select @filename = 'm211004a'
 
@@ -30,27 +26,13 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 		  
-	BEGIN
-		SET @buCursor = CURSOR FOR
-			select DISTINCT BUSINESS_UNIT FROM  G_BUSINESS_UNIT  WHERE PARENT_BU IS NULL OR PARENT_BU = ''
-		OPEN @buCursor 
-			FETCH NEXT FROM @buCursor 
-			INTO @businessUnit
-			
-			WHILE @@FETCH_STATUS = 0
-			BEGIN
-				
-				UPDATE G_BUSINESS_UNIT
-                SET
-                PARENT_BU = @businessUnit
-                WHERE
-                BUSINESS_UNIT = @businessUnit
-				FETCH NEXT FROM @buCursor 
-					INTO @businessUnit
-			END
-		CLOSE @buCursor ;
-		DEALLOCATE @buCursor;
-	END
+	UPDATE
+		G_BUSINESS_UNIT
+	SET
+		PARENT_BU = BUSINESS_UNIT
+	WHERE
+		PARENT_BU IS NULL
+		OR PARENT_BU = '';
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
