@@ -1,4 +1,4 @@
-// LINT_TAG 81D7B41DC97374B5B4759B176D7C36B33BF2EF1226D6234D66A2BA8D52F65102
+// LINT_TAG AA319B5D120DEA4CEE356752C79242D306CFD6DC6BA4DFA343453D00DC9977F6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -46,7 +46,7 @@ class CmSubscriptionController extends ComponentController {
 
     loadCmSubscriptionList() {
         let params = {
-            "cmsn":        selfScope.parentInfo.cmsn,
+            "cmsn":         selfScope.parentInfo.cmsn,
             "businessUnit": this.userData.businessUnit
         };
         this.cmSubscriptionService.getCmSubscriptionList(params).then(data => {
@@ -71,7 +71,7 @@ class CmSubscriptionController extends ComponentController {
     }
 
     updateGridRow() {
-        if(!isNull(this.currentSelectedRecord) && this.currentSelectedRecordIndex > -1){
+        if (!isNull(this.currentSelectedRecord) && this.currentSelectedRecordIndex > -1) {
             let dataGrid = getGridInstance( this.cmSubscriptionGridContainer );
             dataGrid.selectRows(this.currentSelectedRecord, false ).then(() => {
                 setTimeout(()=> {
@@ -240,7 +240,7 @@ class CmSubscriptionController extends ComponentController {
             }
             if (selfScope.parentInfo.allowSubscribeAllLogin != "T" && selfScope.parentInfo.allowSubscribeOwnLogin == "T" &&
              selfScope.userData.loginId != selfScope.currentSelectedRecord.loginid) {
-                if(!isNull(e.data)) {
+                if (!isNull(e.data)) {
                     self.currentSelectedRecord = e.data;
                     self.currentSelectedRecordIndex = self.currentGridResults.indexOf(e.data);
                     self.updateGridRow();
@@ -262,10 +262,9 @@ class CmSubscriptionController extends ComponentController {
 
         gridConfig.onCellClick = ( e ) => {
             $log.info( 'onCellClick', e );
-            if (self.cmSubscriptionModified === false) {
+            if (self.cmSubscriptionModified === false && e.data) {
                 self.currentSelectedRecord = e.data;
                 self.currentSelectedRecordIndex = self.currentGridResults.indexOf(e.data);
-                //self.updateGridRow();
             } else {
                 e.cancel = true;
             }
@@ -409,7 +408,6 @@ class CmSubscriptionController extends ComponentController {
         this.updateGridRow();
     }
 
-
     canCreateCmSubscription() {
         if (!this.cmSubscriptionModified) {
             if (selfScope.parentInfo && selfScope.parentInfo.allowSubscribeAllLogin != 'T') {
@@ -452,20 +450,20 @@ class CmSubscriptionController extends ComponentController {
         let dataGrid = getGridInstance(this.cmSubscriptionGridContainer);
         let cmSubscription = {
             "cmsn":                     selfScope.parentInfo.cmsn,
-            "subscriptionIdent":         '',
-            "loginid":                   selfScope.parentInfo.allowSubscribeAllLogin != 'T' ? this.userData.loginId : '',
-            "firstName":                 '',
-            "lastName":                  '',
-            "deptNum":                   '',
-            "deptName":                  '',
-            "personnelTitle":            '',
-            "phone":                     '',
-            "phoneExtension":            '',
-            "email":                     '',
-            "dateModified":              null,
-            "whoModified":               '',
+            "subscriptionIdent":        '',
+            "loginid":                  selfScope.parentInfo.allowSubscribeAllLogin != 'T' ? this.userData.loginId : '',
+            "firstName":                '',
+            "lastName":                 '',
+            "deptNum":                  '',
+            "deptName":                 '',
+            "personnelTitle":           '',
+            "phone":                    '',
+            "phoneExtension":           '',
+            "email":                    '',
+            "dateModified":             null,
+            "whoModified":              '',
             "cmSubscriptionRelationPk": 0,
-            "businessUnit":              this.userData.businessUnit
+            "businessUnit":             this.userData.businessUnit
         };
         this.originalGridData.push(cmSubscription);
         this.currentGridResults.push(cmSubscription);
@@ -487,8 +485,8 @@ class CmSubscriptionController extends ComponentController {
     saveCmSubscription() {
         let params = {
             "cmSubscriptionRelation": this.cmSubscriptionModifiedRow,
-            "isNew":                   this.isNewRecord,
-            "businessUnit":            this.userData.businessUnit
+            "isNew":                  this.isNewRecord,
+            "businessUnit":           this.userData.businessUnit
         };
         return this.cmSubscriptionService.updateSaveCmSubscriptionRelation(params).then(data => {
             if (data.message) {
@@ -519,7 +517,7 @@ class CmSubscriptionController extends ComponentController {
             let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
             let row = this.currentGridResults[rowIndex];
             let params = {
-                "cmsn":        row.cmsn,
+                "cmsn":         row.cmsn,
                 "loginId":      row.loginid,
                 "businessUnit": row.businessUnit
             };
@@ -532,10 +530,10 @@ class CmSubscriptionController extends ComponentController {
                         this.originalGridData.splice(index, 1);
                     }
                     this.currentGridResults.splice(rowIndex, 1);
-                    if(this.currentSelectedRecordIndex > 0) {
+                    if (this.currentSelectedRecordIndex > 0) {
                         this.currentSelectedRecordIndex--;
                         this.currentSelectedRecord = this.currentGridResults[this.currentSelectedRecordIndex];
-                    } else if(this.currentGridResults.length > 0 && this.currentSelectedRecordIndex == 0) {
+                    } else if (this.currentGridResults.length > 0 && this.currentSelectedRecordIndex == 0) {
                         this.currentSelectedRecord = this.currentGridResults[this.currentSelectedRecordIndex];
                     } else {
                         this.currentSelectedRecordIndex = -1;

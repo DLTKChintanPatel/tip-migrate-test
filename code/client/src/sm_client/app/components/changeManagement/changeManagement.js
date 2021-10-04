@@ -1,4 +1,4 @@
-// LINT_TAG 6410542620315E951107BBC46E10981163242507FE0EF8071FAEB1EB17C2D65A
+// LINT_TAG 525F20FC64A9AA65F27A2E3216CD513C99C309852931281406006F0AF83C7926
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -29,7 +29,7 @@ import cmSubscription from './cmSubscription/cmSubscription';
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
     'ui.bootstrap',
-    'cmsubscription',
+    cmSubscription.name,
     messageDialogBox.name,
     tipAdminUIDrawer.name,
     tipqaUi.name,
