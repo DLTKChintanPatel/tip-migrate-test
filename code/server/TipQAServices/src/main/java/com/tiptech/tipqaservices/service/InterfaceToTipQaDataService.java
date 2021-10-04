@@ -1,4 +1,4 @@
-// LINT_TAG C03E261A76548AD0A889A4588CC5B307E40665E3418F878DB7C29155D9E1B137
+// LINT_TAG 5950709E101A13D5AB0ED64E2090E595164703E032E05CC38C4B986640761992
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2157,10 +2157,6 @@ public class InterfaceToTipQaDataService {
             List<String> targetObjectProperties = getObjectProperties(target);
             List<String> mergedPropertiesToSkip = propertiesToSkip == null ? new ArrayList<>() : getMergedArrayList(
                     propertiesToSkip);
-
-            mergedPropertiesToSkip.add("rStatus");
-            mergedPropertiesToSkip.add("RStatus");
-
             List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
                     agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
 
@@ -2176,7 +2172,22 @@ public class InterfaceToTipQaDataService {
 
             Long ALLOW = 0L;
             Long ALLOW_EXCEPT_NULL = 1L;
-            Long DO_NOT_ALLOW = 2L;
+
+            //copying RStatus for new record
+            if(newRecord) {
+                String[] rStatusPropertyNames = {"RStatus", "rStatus" };
+                for(String property : rStatusPropertyNames) {
+                    if(mapSourcePropToGetterMethod.containsKey(property)
+                                && mapTargetPropToSetterMethod.containsKey(property)
+                                && !mergedPropertiesToSkip.contains(property) ) {
+                        Object sourcePropertyValue = mapSourcePropToGetterMethod.get(property).invoke(source);
+                        mapTargetPropToSetterMethod.get(property).invoke(target, sourcePropertyValue);
+                    }
+                }
+            }
+
+            mergedPropertiesToSkip.add("rStatus");
+            mergedPropertiesToSkip.add("RStatus");
 
             for (GAgentOverwriteSettings settings : overwriteSettings) {
 
@@ -2205,7 +2216,7 @@ public class InterfaceToTipQaDataService {
             }
 
             /*missMatchProperties: Stg properties to base properties map*/
-            if (missMatchProperties.isEmpty() == false) {
+            if (!missMatchProperties.isEmpty()) {
                 Map<String, String> mapTargetPropToDbCol = new HashMap<>();
                 for (String key : mapDbColToClassProp.keySet()) {
                     /*recheck this code*/
@@ -2215,9 +2226,7 @@ public class InterfaceToTipQaDataService {
                     String basePropName = missMatchProperties.get(stgPropName);
                     Long allowType = getAllowType(overwriteSettings, mapTargetPropToDbCol.get(basePropName));
                     mergedPropertiesToSkip.add(stgPropName);
-                    if (allowType == DO_NOT_ALLOW) {
-                        continue;
-                    } else if (allowType == ALLOW) {
+                    if (allowType == ALLOW || newRecord) {
                         if (mapSourcePropToGetterMethod.get(stgPropName).invoke(source) == null) {
                             mapTargetPropToSetterMethod.get(basePropName).invoke(target, (Object) null);
                         } else {
@@ -5917,10 +5926,12 @@ public class InterfaceToTipQaDataService {
         String uniqueIdentifier = "";
         int agentRecordProcessCount = 0;
         List<RiRecord> receiversToAutomate = new ArrayList<>();
-
         try {
+            Map<String, Integer> receiverDatesCountMap = new HashMap<>();
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
-
+            if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())) {
+                receiverDatesCountMap = getReceiverDatesRecordCount(stgReceivers, agentInfo);
+            }
             if(stgReceivers != null) {
                 agentRecordProcessCount = stgReceivers.size();
             }
@@ -5939,15 +5950,13 @@ public class InterfaceToTipQaDataService {
                     } else  if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
-                        Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId,
-                                logs, receiversToAutomate);
+                        Boolean response = processTransactionTypeReceive(stgReceiver, receiversToAutomate, uniqueIdentifier, interfaceAgentLogDTO, receiverDatesCountMap);
                         if (response) {
                             updateTraceableTransactions(stgReceiver, interfaceAgentLogDTO);
                             processSubAgentPoDistribution(stgReceiver, interfaceAgentLogDTO);
                             if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) ||
                                 EnumTypes.MRP_TYPE.SAP.getValue().equals(agentInfo.getMrpType())) {
-                                processSubAgentReceiverDates(businessUnit, agentInfo, logId, stgReceiver, logs);
-                                interfaceAgentNotificationService.handleAgentNotifications(stgReceiver, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                                processSubAgentReceiverDates(businessUnit, stgReceiver, uniqueIdentifier, interfaceAgentLogDTO);
                             }
                         }
                     }
@@ -5967,8 +5976,11 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private void processSubAgentReceiverDates(String businessUnit, AgentInfoDTO agentInfo, long logId,
-                                              StgReceiver receiver, List<AgentLogDTO> logs) throws Exception {
+    private void processSubAgentReceiverDates(String businessUnit, StgReceiver receiver, String recieverUniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+
         if (!matchLotQtyWithReceiverDates(receiver.getReceiverNum(), receiver.getLotQty(), businessUnit)) {
             String errorMessage = "Receiver Number: " + receiver.getReceiverNum() + " Either there is no " +
              "corresponding LOT_QTY " + "or the sum of the LOT_QTY in STG_RECEIVER_DATES doesn't match with the " +
@@ -5976,6 +5988,7 @@ public class InterfaceToTipQaDataService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMessage,
                     logs);
             stgReceiverDAO.updateReceiverDateError(receiver.getReceiverNum(), errorMessage, businessUnit);
+            interfaceAgentNotificationService.handleAgentNotifications(errorMessage, recieverUniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             return;
         }
 
@@ -5985,8 +5998,8 @@ public class InterfaceToTipQaDataService {
             stgReceiverDAO.deleteExistingReceiverDatesRecord(receiver.getReceiverNum(), businessUnit);
         }
         for (StgReceiverDates receiverDate : stgReceiverDates) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "Receiver Dates Record: Receiver Num " + receiver.getReceiverNum(), logs);
+            String uniqueIdentifier = "Receiver Dates Record -  Receiver Num: " + receiver.getReceiverNum();
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, uniqueIdentifier, logs);
             SrReceiver srReceiver = getDefaultSrReceiver();
             copyProperties(receiver, srReceiver);
             copyProperties(receiverDate, srReceiver);
@@ -6003,6 +6016,7 @@ public class InterfaceToTipQaDataService {
             ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, receiverDate);
             receiverDate.setrStatus(saveResult ? "C" : "E");
             stgReceiverDAO.saveReceiverDates(receiverDate, false, logId, agentInfo, logs);
+            interfaceAgentNotificationService.handleAgentNotifications(receiverDate, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
         }
     }
 
@@ -6362,18 +6376,25 @@ public class InterfaceToTipQaDataService {
         }
     }
 
-    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, String businessUnit, AgentInfoDTO agentInfo,
-                                                  long logId, List<AgentLogDTO> logs, List<RiRecord> receiversToautomate) throws Exception {
+    private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, List<RiRecord> receiversToautomate,
+                                                  String uniqueIdentifier, InterfaceAgentLogDTO interfaceAgentLogDTO, Map<String, Integer> receiverDatesCountMap) throws Exception {
         Boolean response = false;
         Boolean newRecord = false;
         boolean isCombined = false;
         boolean prefixReceiver = false;
         boolean previouslyCombined = false;
         boolean isFromOracle = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String businessUnit = agentInfo.getBusinessUnit();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(businessUnit);
         businessUnits.add(gBusinessUnit.getParentBu());
+        if(!shouldProcessReceiverRecord(stgReceiver, agentInfo, logId, logs, receiverDatesCountMap)) {
+            return false;
+        }
         List<GItemMaster> itemMasterList = stgItemMasterDAO.getItemMasterListFromAllCBUByPn(businessUnits,
                 stgReceiver.getPartNumber());
         Map<String, String> defaultReceiverValues = getDefaultReceiverFields(businessUnit, itemMasterList.isEmpty() ? null : itemMasterList.get(0));
@@ -6668,6 +6689,7 @@ public class InterfaceToTipQaDataService {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage(), logs,
                             stackTrace);
+                    logExceptionForAgent(e,"InterfaceToTipQaDataService.processTransactionTypeReceive", uniqueIdentifier, interfaceAgentLogDTO);
                     throw e;
                 }
 
@@ -6682,10 +6704,10 @@ public class InterfaceToTipQaDataService {
                                 "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process because it has already been processed with another Combined Receiver.",
                         logs);
             } else {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
-                                "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process since the receiving inspection has already been started.",
-                        logs);
+                String errorMsg = "Receipt sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
+                        "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ". Unable to process since the receiving inspection has already been started.";
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, errorMsg, logs);
+                interfaceAgentNotificationService.handleAgentNotifications(errorMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
             }
             response = false;
         }
@@ -10223,7 +10245,7 @@ stgSpecificCriteria.getSiteCode() : null,
         } else if (className.equals(SnBomLower.class)) {
             properties = new String[] {"llEffectStartDate", "llEffectEndDate", "llComponentReleaseDate"};
         } else if(className.equals(GWorkOrders.class)) {
-            properties = new String[]{"jobDate", "schCompletDate", "configEffDate"};
+            properties = new String[]{"jobDate", "schCompleteDate", "configEffDate"};
         } else if(className.equals(RiPoLineItem.class)) {
             properties = new String[]{"processDate"};
         } else if(className.equals(Nonconform.class)) {
@@ -10234,6 +10256,27 @@ stgSpecificCriteria.getSiteCode() : null,
         }
         timezoneConversionFieldMap.put(className, propertiesMap);
         return propertiesMap;
+    }
+
+    private Boolean shouldProcessReceiverRecord(StgReceiver stgReceiver, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs,
+                                                Map<String, Integer> receiverDatesCountMap) throws Exception {
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) &&
+                (!receiverDatesCountMap.containsKey(stgReceiver.getReceiverNum())  || receiverDatesCountMap.get(stgReceiver.getReceiverNum()) == 0)) {
+            String logtrace = "could not be processed due to missing child records in STG_RECEIVER_DATES";
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Receiver " + stgReceiver.getReceiverNum() + " " + logtrace , logs);
+            throw new Exception(logtrace);
+
+        }
+        return true;
+    }
+
+    private Map<String, Integer> getReceiverDatesRecordCount(List<StgReceiver> stgReceivers, AgentInfoDTO agentInfo) {
+        List<String> distinctReceiverList = stgReceivers.stream()
+                .map(stgReceiver-> stgReceiver.getReceiverNum())
+                .distinct()
+                .collect(Collectors.toList());
+        return stgReceiverDAO.receiverDatesRecordCount(distinctReceiverList, agentInfo.getBusinessUnit(), "A");
     }
 
 }

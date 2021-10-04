@@ -1,4 +1,4 @@
-// LINT_TAG 4A1F4120DA428BC360CABEC3358E2992F2AC9D005C2130E35F4B4ABBC71FDB0
+// LINT_TAG A5F946F981E7503FF62032CD9B872D792FDFA539AAC6812F25346FF58907CC42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1375,8 +1375,12 @@ public class ComplaintHandlingService {
         }
         chComplaint.setPopupComplete("F");
         chComplaint.setIsPopupRevised("F");
-        chComplaint.setIsTextRevised("F");
-        chComplaint.setIsAttachmentRevised("F");
+        if(isNullorEmpty(chComplaint.getIsTextRevised())) {
+            chComplaint.setIsTextRevised("F");
+        }
+        if(isNullorEmpty(chComplaint.getIsAttachmentRevised())) {
+            chComplaint.setIsAttachmentRevised("F");
+        }
         chComplaint.setIsLetterDeleted("F");
     }
             
