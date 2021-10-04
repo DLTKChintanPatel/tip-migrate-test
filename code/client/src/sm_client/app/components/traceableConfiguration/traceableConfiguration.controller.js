@@ -1,8 +1,10 @@
-// LINT_TAG 6C699034283114E79028ED7B8304BDF0F35A8130F9D8603179F143DB7AE6EFA7
+// LINT_TAG 6DE39059AF712736B7593077E073E656D9FFFDFC72FCF76967A8E4CA68146124
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { showFirstPane } from '../splitter/splitter';
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 
 class TraceableConfigurationController extends ComponentController {
     constructor ( name, dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -28,6 +30,11 @@ class TraceableConfigurationController extends ComponentController {
 
         this.domain.isShopFloorTc = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.imSetup = null;
+
+        this.domain.reportTypeList = [];
+        this.findFormLoaded = {};
+        this.getReportTypeList();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
     }
 
     getSnSetup () {
@@ -50,8 +57,7 @@ class TraceableConfigurationController extends ComponentController {
                 }
             } );
         } else {
-            let deferred = this.$q.defer();
-            return deferred.resolve();
+            return Promise.resolve();
         }
     }
 
@@ -579,6 +585,117 @@ class TraceableConfigurationController extends ComponentController {
             deferred.resolve(inventoryPkList);
         }
         return deferred.promise;
+    }
+
+    getReportTypeList() {
+        this.dataService.getSnProcReportTypeList().then(data => {
+            this.domain.test = data.data.reportTypeList;
+            if (!data.message) {
+                for (let i = 0; data.data.reportTypeList && i < data.data.reportTypeList.length; i++) {
+                    this.domain.reportTypeList.push(data.data.reportTypeList[i].snRptType);
+                }
+            }
+        });
+    }
+
+    allowPrintReport() {
+        return this.domain.tcSelectedRow ? true : false;
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportType':             'configManagement',
+            'includeNcs':             false,
+            'generateLabelFiles':     false,
+            'includeComments':        false,
+            'includeCustomSerialNum': false,
+            'includePartDesc':        true,
+            'includeImageHeader':     true,
+            'reportOptionConfig':     'byChain',
+            'reportOptionDevice':     'byHistory',
+            'levelLimit':             10,
+            'limitNoOfLvls':          false
+        };
+        this.disableLimitInput = true;
+        this.reportTypeChanged();
+        if (this.domain.tcSelectedRow) {
+            this.initializeUpperLvlValuesForReport();
+        }
+        angular.element('#processReport').modal('show');
+    }
+
+    reportTypeChanged() {
+        if (this.processReport.reportType != 'configManagement') {
+            this.disableDeviceHistoryReportOpt = false;
+            this.disableConfigManagementReportOpt = true;
+        } else {
+            this.disableDeviceHistoryReportOpt = true;
+            this.disableConfigManagementReportOpt = false;
+        }
+    }
+
+    initializeUpperLvlValuesForReport() {
+        this.processReport.serialNumber = this.domain.tcSelectedRow.ulSerialNumber ? this.domain.tcSelectedRow.ulSerialNumber : "";
+        this.processReport.partNumber = this.domain.tcSelectedRow.ulPartNumber ? this.domain.tcSelectedRow.ulPartNumber : "";
+        this.processReport.lotCode = this.domain.tcSelectedRow.ulLotCode ? this.domain.tcSelectedRow.ulLotCode : "";
+        this.processReport.heatCode = this.domain.tcSelectedRow.ulHeatCode ? this.domain.tcSelectedRow.ulHeatCode : "";
+        this.processReport.dateCode = this.domain.tcSelectedRow.ulDateCode ? this.domain.tcSelectedRow.ulDateCode : "";
+        this.processReport.traceCode = this.domain.tcSelectedRow.ulTraceCode ? this.domain.tcSelectedRow.ulTraceCode : "";
+        this.processReport.workOrder = this.domain.tcSelectedRow.workOrder ? this.domain.tcSelectedRow.workOrder : "";
+    }
+
+    downloadReport() {
+        let params = this.prepParamsForReport();
+        this.traceableConfigurationService.getValidationResultForUpplorLevel(params).then( data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessageTcReport').modal('show');
+            } else {
+                if (this.validateReportRequestData()) {
+                    downloadFileFromServer('POST', 'tc/getConfigurationOrHistoryReport', this.prepParamsForReport());
+                }
+            }
+        });
+        return;
+    }
+
+    validateReportRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            $log.info("Select Nonconformance before continue.");
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        return params;
+    }
+
+    triggerLimitInput() {
+        if (this.processReport.limitNoOfLvls) {
+            this.disableLimitInput = !(this.processReport.limitNoOfLvls == true);
+        } else {
+            this.disableLimitInput = true;
+        }
+    }
+
+    openPartNumberFindForm() {
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK(row) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (row && row[0].partNumber) {
+            this.processReport.partNumber = row[0].partNumber;
+        }
     }
 }
 

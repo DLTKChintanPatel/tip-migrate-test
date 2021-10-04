@@ -1,0 +1,15 @@
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
+        <li id="tcDetailTab" role="presentation" ui-sref-active="active" >
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" 
+                class="inner_tab wrap-lablel" 
+                ui-sref="app.snparams.snparamsuiconfig.tcdetail"
+                aria-controls="" role="tab">
+                {{vm.vari[0].TRACEABLE_CONFIGURATION}}
+            </a>
+        </li>
+    </ul>
+</div>
+<ui-view></ui-view>
+
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
