@@ -1,4 +1,4 @@
-// LINT_TAG 5E7445AE2BF6D9372B31204334566377D57C702E553CAEE7073B669DD957CB95
+// LINT_TAG 41C6E4BDCA91033D426535EA645A5D4EAA8C81A57C6B8A548547C7D9806FE687
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1404,6 +1404,7 @@ public class TraceableConfigurationListService {
                 // Updataing Lower Level Custom data
                 for (Map.Entry<Long, TraceableCustomData> entry : lowerConfigurationDTO.getCustomElementDataMap().entrySet()) {
                     TraceableCustomData customData = entry.getValue();
+                    customData.setTraceableCustomDataPk(0);
                     customData.setUlRev(newSnLowerLevel.getUlRev());
                     customData.setLlsn(newSnLowerLevel.getLlsn());
                     customData.setUlsn(newSnLowerLevel.getLlUlsn());
@@ -1423,6 +1424,7 @@ public class TraceableConfigurationListService {
                     true
             );
             for (TraceableCustomData customData : upperLevelCustomData) {
+                customData.setTraceableCustomDataPk(0);
                 customData.setUlRev(newSnUpperLevel.getUlRev());
                 customElementDAO.saveOrUpdate(customData);
             }
@@ -3951,15 +3953,7 @@ public class TraceableConfigurationListService {
                 List<TraceableCustomData> lowerLevelCustomData = llsnToCustomData.get(printableItem.getLeft().getLlsn());
                 for (TraceableCustomData customData : lowerLevelCustomData) {
                     Long elementId = customData.getElementId();
-                    if (!isNullorEmpty(customData.getTextValue())) {
-                        entry.put(elementId.toString(), customData.getTextValue().toString());
-                    } else if (!isNull(customData.getNumberValue())) {
-                        entry.put(elementId.toString(), customData.getNumberValue().toString());
-                    } else if (!isNull(customData.getDateValue())) {
-                        entry.put(elementId.toString(), customData.getDateValue().toString());
-                    } else {
-                        entry.put(elementId.toString(), "");
-                    }
+                    entry.put(elementId.toString(), getStringFromTraceableCustomData(customData));
                 }
             }
             entries.add(entry);
@@ -5089,17 +5083,7 @@ public class TraceableConfigurationListService {
             DataSegmentForReportDTO dataSegmentForReport = new DataSegmentForReportDTO();
             dataSegmentForReport.setFieldLabel(elementIdMap.get(customData.getElementId()).getLabel());
             dataSegmentForReport.setAttachmentType(false);
-            if (!isNullorEmpty(customData.getTextValue())) {
-                dataSegmentForReport.setFieldValue(customData.getTextValue());
-            } else if (!isNull(customData.getNumberValue())) {
-                dataSegmentForReport.setFieldValue(customData.getNumberValue().toString());
-            } else if (!isNull(customData.getDateValue())) {
-                dataSegmentForReport.setFieldValue(customData.getDateValue().toString());
-            } else if (customData.getTextMtsn() > 0) {
-                dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO("SN", "A", customData.getTextMtsn(), customData.getBusinessUnit()), customData.getBusinessUnit()).getText());
-            } else {
-                dataSegmentForReport.setFieldLabel("");
-            }
+            dataSegmentForReport.setFieldValue(getStringFromTraceableCustomData(customData));
             if (customData.getAttachmentGrp() > 0) {
                 dataSegmentForReport.setAttachmentNames(reportService.getAttachmentFileNameList(customData.getAttachmentGrp(), customData.getBusinessUnit(), "A", "SN"));
                 dataSegmentForReport.setAttachmentType(true);
@@ -5107,6 +5091,22 @@ public class TraceableConfigurationListService {
             upperLevelDataSegmentList.add(dataSegmentForReport);
         }
         return upperLevelDataSegmentList;
+    }
+
+    private String getStringFromTraceableCustomData(TraceableCustomData customData) {
+        String data = "";
+        if (!isNullorEmpty(customData.getTextValue())) {
+            data = customData.getTextValue();
+        } else if (!isNull(customData.getNumberValue())) {
+            data = customData.getNumberValue().toString();
+        } else if (!isNull(customData.getDateValue())) {
+            data = ReportService.formatDateToString(customData.getDateValue());
+        } else if (customData.getTextMtsn() > 0) {
+            data = memoService.getMemoText(new MemoRequestDTO("SN", "A", customData.getTextMtsn(), customData.getBusinessUnit()), customData.getBusinessUnit()).getText();
+        } else {
+            data = "";
+        }
+        return data;
     }
 }
 

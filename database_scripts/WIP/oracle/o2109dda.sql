@@ -4,7 +4,7 @@
     mods by: Enosis
        date: 09/xx/2021
    versions: 10.0.0.16
-      issue: TWJ-5634
+      issue: TWJ-2345
        desc: Added new column 'APPLIES_TO_SN' in 'G_UI_ELEMENTS' table.
 */
 

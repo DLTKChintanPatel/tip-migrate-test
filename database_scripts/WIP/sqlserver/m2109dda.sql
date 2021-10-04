@@ -4,7 +4,7 @@
     mods by: Enosis
        date: 09/xx/2021
    versions: 10.0.0.16
-      issue: TWJ-5634
+      issue: TWJ-2345
        desc: Added new column 'APPLIES_TO_SN' in 'G_UI_ELEMENTS' table.
 */
 
@@ -29,7 +29,7 @@ Begin
 	set @ex = dbo.columnExists('G_UI_ELEMENTS', 'APPLIES_TO_SN');
 	if @ex < 1
 	begin
-		ALTER TABLE G_UI_ELEMENTS ADD APPLIES_TO_SN NVARCHAR(1) NOT NULL DEFAULT ('F') WITH VALUES;
+		ALTER TABLE G_UI_ELEMENTS ADD APPLIES_TO_SN NVARCHAR(1) NOT NULL DEFAULT ('F');
 	end;
     
 	-- ----------------------------------------------------------------------
