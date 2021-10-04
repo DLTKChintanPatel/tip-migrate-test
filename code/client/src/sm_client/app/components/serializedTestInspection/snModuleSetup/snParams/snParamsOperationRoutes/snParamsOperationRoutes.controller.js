@@ -1,4 +1,4 @@
-// LINT_TAG 98E5EF088EC92EB3F4AE119D9E0F3E505A3F07B5151AA74EE88BA083130A3D25
+// LINT_TAG D794DF9CBA917DC70E81DD33724423B34869EB55CBC1F1929CD7F747918FBCBB
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -86,7 +86,7 @@ class SnParamsOperationRoutesController extends SnParamsController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
+                    if (this.domain.dataChanged && (!super.getGoingToState().includes("snparams") || super.getGoingToState().includes("snparamsuiconfig"))) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#ipTypeParamsOpCodeWarningModal' ).modal( 'show' );
