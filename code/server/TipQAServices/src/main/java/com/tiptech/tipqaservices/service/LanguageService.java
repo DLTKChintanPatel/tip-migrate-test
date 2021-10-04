@@ -1,4 +1,4 @@
-// LINT_TAG 22F63BC62A1E8773935102AADCB2C2A3DFB375B479E6C1A3FADDBC16F63BF986
+// LINT_TAG CEDAE57CC5BC3251B89EB05BA046EA95837304796BD0DC74B078676B1070A13A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,24 +12,28 @@ import com.fasterxml.jackson.databind.type.TypeFactory;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.LanguageListDTO;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceResponseDTO;
 import com.tiptech.tipqaservices.dto.LanguageResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceRequestDTO;
-import java.util.Collections;
-import java.io.IOException;
-import java.sql.Clob;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
+import com.tiptech.tipqaservices.dto.UpdateLanguagePropertiesRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.io.IOException;
+import java.sql.Clob;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Properties;
 
 /**
  *
@@ -235,5 +239,26 @@ public class LanguageService {
             }
         }
         return false;
+    }
+
+    public static Object getLanguagePropertiesOnly(String contextPath, String extensionOfLanguageToUpload) {
+        Object propertyObjectAsJSON = "ERROR";
+        if (contextPath == null || contextPath.trim().length() <= 0) {
+            throw new IllegalArgumentException("Context Path cannot be NULL or Empty.");
+        }
+
+        try {
+            Properties languageProperties = PropertyUtil.getLanguageProperties(contextPath, extensionOfLanguageToUpload);
+            propertyObjectAsJSON = PropertyUtil.buildAndReturnPropertyObjectAsJSON(languageProperties);
+        } catch (Exception ex) {
+            logger.error("Exception occurred while loading property files.", ex);
+        }
+        return propertyObjectAsJSON;
+    }
+
+    public void saveCustomLanguageProperties(String contextPath, UpdateLanguagePropertiesRequestDTO req) throws Exception {
+        if(req.getChanges() != null && !req.getChanges().isEmpty()) {
+            PropertyUtil.saveCustomLanguageProperties(contextPath, req.getLanguage(), req.getChanges());
+        }
     }
 }
