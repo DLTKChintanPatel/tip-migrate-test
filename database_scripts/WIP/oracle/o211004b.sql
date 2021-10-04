@@ -4,16 +4,15 @@
     mods by: Enosis
        date: 10/04/2021
    versions: 10.0.0.16
-      issue: TWJ-5924
-       desc: Convert LOGINID to LOWERCASE for the following tables
-             AC_IDS,AC_IDS_BUM,AC_IDS_AUDIT,AC_IDS_BUM_AUDIT,TM_PERSONNEL,TM_PERSONNEL_AUDIT
-             Convert LOGINID_ALIAS to LOWERCASE for the following tables 
-             AC_IDS,AC_IDS_AUDIT
+      issue: TWJ-2345
+       desc: Added new column 'APPLIES_TO_SN' in 'G_UI_ELEMENTS' table.
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o211004b';
   res := update_begin_step(filename, '10.0.0.16');
@@ -28,31 +27,22 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		
-    UPDATE TM_PERSONNEL SET LOGINID = LOWER(LOGINID) WHERE LOGINID IS NOT NULL;
 
-    UPDATE TM_PERSONNEL_AUDIT SET LOGINID = LOWER(LOGINID) WHERE LOGINID IS NOT NULL;
-
-    UPDATE AC_IDS SET LOGINID = LOWER(LOGINID) WHERE LOGINID IS NOT NULL;
-
-    UPDATE AC_IDS_BUM SET LOGINID = LOWER(LOGINID) WHERE LOGINID IS NOT NULL;
-
-    UPDATE AC_IDS_BUM_AUDIT SET LOGINID = LOWER(LOGINID) WHERE LOGINID IS NOT NULL;
-
-    UPDATE AC_IDS_AUDIT SET LOGINID = LOWER(LOGINID) WHERE LOGINID IS NOT NULL;
-
-    UPDATE AC_IDS SET LOGINID_ALIAS = LOWER(LOGINID_ALIAS) WHERE LOGINID_ALIAS IS NOT NULL;
-
-    UPDATE AC_IDS_AUDIT SET LOGINID_ALIAS = LOWER(LOGINID_ALIAS) WHERE LOGINID_ALIAS IS NOT NULL;
-	  	  
+        BEGIN
+            Execute Immediate 'ALTER TABLE G_UI_ELEMENTS ADD APPLIES_TO_SN VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+        EXCEPTION
+            WHEN column_exists THEN
+            NULL;
+        END;
+  		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
 	  commit;
-	  
+	
     end;
-  End If;	 
+  End If;
 END;
 /
-Exit;
+EXIT;
