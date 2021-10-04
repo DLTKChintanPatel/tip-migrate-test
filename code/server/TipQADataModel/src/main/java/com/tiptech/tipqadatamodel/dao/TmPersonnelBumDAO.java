@@ -1,4 +1,4 @@
-// LINT_TAG 557301D78DBFEC6C71C7920B2DBDC126896E96DF307240A7E51F4C1713B188D
+// LINT_TAG F8457A65791735E2C1055F8329B14EABEB8485DC7D80BDBCB8A892618B206BFA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
@@ -97,6 +97,22 @@ public class TmPersonnelBumDAO extends BaseDAO {
         try {
             List<QueryCondition> conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+            stgPersonnelBums = queryList(StgPersonnelBum.class, conditions);
+
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs, stackTrace);
+        }
+        return stgPersonnelBums;
+    }
+
+    @Transactional
+    public List<StgPersonnelBum> getStgPersonnelBumByLoginId(AgentInfoDTO agentInfo, String loginid,long logId, List<AgentLogDTO> logs) {
+        List<StgPersonnelBum> stgPersonnelBums = null;
+        try {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             stgPersonnelBums = queryList(StgPersonnelBum.class, conditions);
 

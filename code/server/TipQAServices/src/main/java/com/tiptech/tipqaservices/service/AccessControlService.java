@@ -1,4 +1,4 @@
-// LINT_TAG 8F50816C28B944F729204C80AA25B0921ABB257A4D0723082CBBF794921D3765
+// LINT_TAG 3F9E8562506FA375689767DB7E58CBEC13AAFDF08769526C1B462E252A51B6D8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -133,6 +133,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -349,7 +350,14 @@ public class AccessControlService {
 
     public LoginIdSecurityGroupListResponseDTO getLoginIdSecurityGroupListData(LoginIdSecurityGroupListRequestDTO request) {
         LoginIdSecurityGroupListResponseDTO response = new LoginIdSecurityGroupListResponseDTO();
-        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), userInfo.getBusinessUnit()));
+        String businessUnit = "";
+        try {
+            businessUnit = userInfo.getBusinessUnit();
+        } catch (BeanCreationException ex) {
+            businessUnit = request.getBusinessUnit();
+        }
+
+        response.setSecurityGroupList(accessControlDAO.getLoginIdSecurityGroupListData(request.getLoginId(), businessUnit));
         return response;
     }
 
@@ -359,19 +367,31 @@ public class AccessControlService {
         List<AcIdSecgrpRel> deletedSecurityGroups = request.getDeletedSecurityGroups();
         for (AcIdSecgrpRel group : deletedSecurityGroups) {
             group.setDateModified(dateUtils.getCurrentUTCDate());
-            group.setWhoModified(userInfo.getLoginId());
+            try {
+                group.setWhoModified(userInfo.getLoginId());
+            } catch (BeanCreationException ex) {
+                group.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+            }
         }
 
         List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
         for (AcIdSecgrpRel group : insertedSecurityGroups) {
             group.setDateModified(dateUtils.getCurrentUTCDate());
-            group.setWhoModified(userInfo.getLoginId());
+            try {
+                group.setWhoModified(userInfo.getLoginId());
+            } catch (BeanCreationException ex) {
+                group.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+            }
         }
 
         List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
         for (AcIdSecgrpRel group : updatedSecurityGroups) {
             group.setDateModified(dateUtils.getCurrentUTCDate());
-            group.setWhoModified(userInfo.getLoginId());
+            try {
+                group.setWhoModified(userInfo.getLoginId());
+            } catch (BeanCreationException ex) {
+                group.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+            }
         }
 
         response = accessControlDAO.saveLoginIdSecurityGroupListData(request);

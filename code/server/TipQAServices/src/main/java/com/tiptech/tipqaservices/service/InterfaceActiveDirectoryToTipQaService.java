@@ -1,4 +1,4 @@
-// LINT_TAG 70DFB9F3D2A1D1B672E9513A7D1B2B83C101828BDF9FCACD40FBBD245CCFABF3
+// LINT_TAG 6D164F14A9E87796C64F24C92A99399CB596DC3544798E8EAB5D697186E4F94F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -188,6 +188,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         for (Attributes userInfo : userInfoFromActiveDirectory) {
             StgPersonnel stgPersonnel = populateStgPersonnelFromActiveDir(userInfo, activeDirToStgTableMap, agentInfo, securityGrpNameAndDnMap);
             StgPersonnelBum stgPersonnelBum = populateStgPersonnelBumFromActiveDir(userInfo, activeDirToStgTableMap, agentInfo);
+            stgPersonnelBum.setLoginid(stgPersonnel.getLoginid());
             stgPersonnel.setHostLastImportDate(hostLastImportDate);
             relationalBumRec.put(stgPersonnel.getLoginid(), stgPersonnelBum);
             stgPersonnelList.add(stgPersonnel);
@@ -248,7 +249,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         return personnelBum;
     }
 
-        StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo, Map<String, String> securityGrpNameAndDnMap) throws Exception {
+    StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo, Map<String, String> securityGrpNameAndDnMap) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
         personnel.setPersonnelId(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_ID")));
         personnel.setLoginid(stgPersonnelDAO.generateLoginId(agentInfo.getBusinessUnit(), 7));
@@ -271,7 +272,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         personnel.setDateAssessed(stringToDateForGmtFormat(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_ASSESSED"))));
         personnel.setNextAssessmentDate(stringToDateForGmtFormat(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("NEXT_ASSESSMENT_DATE"))));
         personnel.setReceiveFmeEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_FME_EMAIL")));
-        personnel.setTmAcRecord(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("TM_AC_RECORD")));
+        personnel.setTmAcRecord(populateDefaultTmAcRecord(activeDirToStgTableMap.get("PERSONNEL_ID"), activeDirToStgTableMap.get("LOGINID")));
         personnel.setValidDl(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("VALID_DL")));
         personnel.setDevPlanCreated(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DEV_PLAN_CREATED")));
         personnel.setShowStatus(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("SHOW_STATUS")));
@@ -292,6 +293,13 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         populateDefaultValuesForPersonnel(personnel, agentInfo);
         populateSecurityGroup(userInfo, personnel, securityGrpNameAndDnMap);
         return personnel;
+    }
+
+    private String populateDefaultTmAcRecord(String mappingForPersonnel, String mappingForLoginId) {
+        if(!isNullorEmpty(mappingForPersonnel) && !isNullorEmpty(mappingForLoginId)) {
+            return "B";
+        }
+        return isNullorEmpty(mappingForPersonnel) ? "A" : "T";
     }
 
 
