@@ -1,4 +1,4 @@
-// LINT_TAG A16B67127457B2BE9443A6BC26F4A1080A0D0D46E951CAF23372A63812AB6EF8
+// LINT_TAG BD6EE9F4BFC75D6D00317830A25A513873CA4A273D369D2F72F9AED4A8D2227A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9401,11 +9401,11 @@ class DataService {
         return this.uploadFileMultipart('dm/uploadDmDocument', file, { documentStoredAs });
     }
 
-    updateAttachmentWithMultipart(file, additionalAttributes) {
+    updateAttachmentWithMultipart(file, additionalAttributes, hideLoadPanel) {
         if (!additionalAttributes.attachmentGrp) {
             additionalAttributes.attachmentGrp = 0;
         }
-        return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
+        return this.uploadFileMultipart('updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile", hideLoadPanel ? hideLoadPanel : false);
     }
 
     copyStepsToWorkOrder(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG A44125582666ABD81D932E35C6F8B93C3D3EA1B759CAE1DA3EB13E293EBBFA8B
+// LINT_TAG 74549FEB046234D718B3B9162BEDD2FC53674BFDF8DEB982D80778685DDDB4EC
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -28,6 +28,8 @@ class CharManagementController extends ComponentController {
             this.domain.userHasEditAccess = this.userData.menuAccessMap.IPfrmIpCharacteristicManagement4.accessType == 'E';
             this.validateUnAuthorizedAccess("IPfrmIpCharacteristicManagement4");
         }
+
+        this.getRiSetup();
 
         let self = this;
         this.scope.$on('UPDATE_LANG', function (event, arg) {
@@ -93,18 +95,23 @@ class CharManagementController extends ComponentController {
         self.charManagementRecord = {
             "drawingNo":        "",
             "drawingRev":       "",
-            "firstarticle":     "F",
-            "lotByLot":         "T",
-            "engineering":      "F",
-            "periodicInsp":     "F",
+            "firstarticle":     this.domain.riSetup.inspTypeDflt == "F" ? "T" : "F",
+            "lotByLot":         this.domain.riSetup.inspTypeDflt == "F" ? "T" : "F",
+            "engineering":      this.domain.riSetup.inspTypeDflt == "E" ? "T" : "F",
+            "periodicInsp":     this.domain.riSetup.inspTypeDflt == "P" ? "T" : "F",
             "appliesToCertify": "F",
             "sourceInsp":       "F",
+            "planCode":         this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "",
+            "classification":   this.domain.riSetup.dfltClassification ? this.domain.riSetup.dfltClassification : "",
+            "aql":              this.domain.riSetup.aqlDflt ? this.domain.riSetup.aqlDflt : "",
+            "inspectionLevel":  this.domain.riSetup.inspLevelDflt ? this.domain.riSetup.inspLevelDflt : "",
             "isComplete":       "F",
             "periodType":       "N",
             "rStatus":          "A",
             "fileName":         fileName,
             "businessUnit":     self.userData.businessUnit
         };
+
         self.setOriginalSelectedRecord(self.domain.currentSelectedRecord);
         self.domain.currentSelectedRecord = angular.copy(self.charManagementRecord);
         self.domain.newRecord = true;
@@ -368,6 +375,20 @@ class CharManagementController extends ComponentController {
             }
         }
         return true;
+    }
+
+    getRiSetup() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getRiSetup(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = this.getVariMessage(data.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.riSetup = data.data.riSetup;
+            }
+        });
     }
 }
 

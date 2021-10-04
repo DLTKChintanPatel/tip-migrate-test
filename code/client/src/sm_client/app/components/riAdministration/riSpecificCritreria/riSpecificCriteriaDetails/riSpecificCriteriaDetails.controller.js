@@ -1,4 +1,4 @@
-// LINT_TAG DB07FB659C2123120CCF0B8B1B8872647362B8FEEDFDA42EF20CCE397342FD21
+// LINT_TAG DBC469EA723A9D81557D740F6F2C639A43991556A17E6D5E94CECA50C7404BAC
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -12,6 +12,7 @@ import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/ass
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
+var thisScope;
 class SpecificCriteriaDetailController extends SpecificCriteriaController {
     constructor ( riSpecificCriteriaDetailService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService, $compile) {
         super( 'riSpecificCriteriaDetail', dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
@@ -44,6 +45,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "save":   true,
             "cancel": true
         };
+        thisScope = this;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "riSpecificCriteriaDetail tip:logout" );
@@ -221,11 +223,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.scope.$emit('SET_ATTACHMENT_BARS_TO_SAVE', [ this.dmTemplateAttachmentSettings, this.visibleAttachmentSettings, this.instructionAttachSettings ]);
     }
 
-    loadDataOnScreen () {
+    loadDataOnScreen (fromExternal) {
         let self = this;
         this.dataLoading = true;
         this.isToleranceTypeCustom = false;
-        this.critRecord = this.rispecificcriteriadomain.modifiedCritRecord ? angular.copy( this.rispecificcriteriadomain.modifiedCritRecord ) : angular.copy( this.rispecificcriteriadomain.selectedListRow );
+        if (!fromExternal) {
+            this.critRecord = this.rispecificcriteriadomain.modifiedCritRecord ? angular.copy( this.rispecificcriteriadomain.modifiedCritRecord ) : angular.copy( this.rispecificcriteriadomain.selectedListRow );
+        }
         if ( this.critRecord ) {
             this.oldMethod = this.critRecord.planCode;
             this.oldClassification = this.critRecord.classification;
@@ -272,7 +276,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.pepareCharDimProperties();
         }
         if (!this.rispecificcriteriadomain.recordCreationInProcess) {
-            this.manageScreenAccess();
+            this.manageScreenAccess(fromExternal);
             setTimeout( function () {
                 self.dataLoading = false;
             }, 300 );
@@ -286,7 +290,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.recordCreationInProcess ? false : true;
-        if ( !this.critRecord || this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( !this.critRecord || (!this.externalScope && this.rispecificcriteriadomain.accessType != "E")
+            || (this.externalScope && !this.externalScope.domain.userHasEditAccess)
+            || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             this.isToolNumberDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
@@ -369,7 +375,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     enableDisableMeasurmentReq () {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
-        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementType;
+        this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
         this.defaultPreloadDataCaptureInfo();
         this.dataChanged();
     }
@@ -837,6 +843,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.rispecificcriteriadomain.saveDataDisable = false;
             this.rispecificcriteriadomain.createNewDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
+            if (this.externalScope) {
+                this.externalScope.critRecordEdited = true;
+            }
         }
         this.critRecord.dateExpires = this.dateExpires;
     }
@@ -1941,6 +1950,17 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.domain.charDimPropertiesChanged = true;
         this.dataChanged();
     }
+}
+
+export function openCriteriaFromExternal (pageScope, critRecord) {
+    thisScope.externalScope = pageScope;
+    thisScope.critRecord = critRecord;
+    thisScope.isDataModified = false;
+    thisScope.requiredToolChanged = false;
+    thisScope.domain.customDataEdited = false;
+    thisScope.initializeCustomDataVariables();
+    thisScope.emptyDescriptionFields();
+    thisScope.loadDataOnScreen(true);
 }
 
 export default SpecificCriteriaDetailController;

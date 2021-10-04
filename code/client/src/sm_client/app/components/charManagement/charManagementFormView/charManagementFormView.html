@@ -292,10 +292,14 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-6">
+                    <button class="btn btn-sm btn-primary" ng-disabled="" type="button" name="button" ng-click="vm.openCriteria()">
+                        {{vm.vari[0].OPEN_CRITERIA}}</button>
+                </div>
+                <div class="col-sm-3">
                     <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.deleteBubble()">
                         {{vm.vari[0].DELETE}}</button>
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-3">
                     <button class="btn btn-sm btn-primary pull-right" ng-disabled="" type="button" name="button" ng-click="vm.bubbleAcceptEdit()">
                         {{vm.acceptEditLabel}}</button>
                 </div>
@@ -581,7 +585,7 @@
 
 <!-- Global Tolerances modal -->
 <div class="modal" id="globalTolerancesModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog" role="document" style="width: 40%;">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -657,7 +661,7 @@
 
 <!-- Drawing Segment modal -->
 <div class="modal" id="drawingSegmentsModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="width: 40%;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -699,6 +703,29 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].ACCEPT}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Open Criteria modal -->
+<div class="modal" id="openCriteriaModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].SPECIFIC_CRITERIA}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class='row margin-btn-rows'>
+                    <div class="pull-right">
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK}}" 
+                            ng-disabled="!vm.critRecordEdited" ng-click="vm.criteriaClickOk()">{{vm.vari[0].OK}}</button>
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.CANCEL}}" 
+                            ng-click="vm.criteriaClickCancel()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+                    </div>
+                </div>
+                <rispecificcriteriadetail></rispecificcriteriadetail>
             </div>
         </div>
     </div>
