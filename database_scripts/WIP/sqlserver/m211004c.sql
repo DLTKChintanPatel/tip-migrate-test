@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/xx/2021
+       date: 10/04/2021
    versions: 10.0.0.16
       issue: TWJ-2345
        desc: Added new column 'APPLIES_TO_SN' in 'G_UI_ELEMENTS' table.
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm2109xxx'
+select @filename = 'm211004c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
 if @res = 1
