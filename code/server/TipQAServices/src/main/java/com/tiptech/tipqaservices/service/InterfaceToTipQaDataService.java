@@ -1,4 +1,4 @@
-// LINT_TAG 9815394BBD125377EFBA309BD92132BAF6A366FF81BD166DECE1DAD4A87E5C12
+// LINT_TAG B5E8A7B2502D49DAC1B2F5D7A0448C13FCC3A9830F62D31E852821A4F48BA276
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7511,7 +7511,7 @@ public class InterfaceToTipQaDataService {
                     }
                 }
                 /*Updating rstatus of stgPersonnel*/
-                stgPersonnel.setrStatus((savePersonnelOrAcids || !personnelIdSkipped) ? "C" : "E");
+                stgPersonnel.setrStatus((savePersonnelOrAcids && !personnelIdSkipped) ? "C" : "E");
                 stgPersonnel.setErrorMsg(errorMessage);
                 interfaceAgentNotificationService.handleAgentNotifications(stgPersonnel, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
                 stgPersonnelDAO.saveOrUpdatePersonnel(stgPersonnel, false, logId, agentInfo, logs);
