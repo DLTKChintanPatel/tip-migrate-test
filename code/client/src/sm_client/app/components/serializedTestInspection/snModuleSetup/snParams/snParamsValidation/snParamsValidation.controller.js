@@ -1,4 +1,4 @@
-// LINT_TAG D07B8D7F8F75E0A8B5AD5EAB9B815DA78874A70C96C8167E2109AB64704E27C
+// LINT_TAG A69ACAB9CBA901B24761713A8B8D88FC96E581F936765E582195EF1507CE1BEE
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -64,7 +64,7 @@ class SnParamsValidationController extends SnParamsController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
+                    if (this.domain.dataChanged && (!super.getGoingToState().includes("snparams") || super.getGoingToState().includes("snparamsuiconfig"))) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snParamsValidationWarningModal' ).modal( 'show' );

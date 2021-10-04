@@ -10773,6 +10773,14 @@ class DataService {
         return this.doPut('cm/saveCmTaskPlans', params);
     }
 
+    saveCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/getSavedData', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

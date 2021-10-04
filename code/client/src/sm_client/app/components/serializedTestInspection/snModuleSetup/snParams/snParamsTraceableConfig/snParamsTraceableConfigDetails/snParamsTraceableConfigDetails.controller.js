@@ -1,4 +1,4 @@
-// LINT_TAG 4AEA34EE4DE19E352108C613BFDEBEF0E3D82812146FD4ABD9E14B6828CE931A
+// LINT_TAG 2559C2D13855671F065E510F6800FE7C1F87D135A05F732FD53D26B69E8C6698
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../../snParams.controller';
@@ -91,7 +91,7 @@ class SnParamsTraceableConfigDetailsController extends SnParamsController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
+                    if (this.domain.dataChanged && (!super.getGoingToState().includes("snparams") || super.getGoingToState().includes("snparamsuiconfig"))) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snParamsTcWarningModal' ).modal( 'show' );

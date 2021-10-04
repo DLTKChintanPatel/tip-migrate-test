@@ -1,10 +1,14 @@
-// LINT_TAG 7636A2516BC76DABFB24BACFEBDFEFDDEAAA2DDB00CDB7D907F51174967CA0DF
+// LINT_TAG F280780A0EDF8A418346EAF4805F3FE2DC7834FA6624C6C98FE6D63B638319F2
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class TraceableConfigurationDomain {
     constructor () {
+        this.clear();
+    }
+
+    clear () {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
@@ -25,10 +29,6 @@ class TraceableConfigurationDomain {
         this.tcListLoadedFromSFE = false;
         this.listRefreshForDetail = false;
         this.allAttachmentBarSettings = [];
-    }
-
-    clear () {
-        AP.set( this, {} );
     }
 
     dumpToLog () {
