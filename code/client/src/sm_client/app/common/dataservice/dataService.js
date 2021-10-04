@@ -1,4 +1,4 @@
-// LINT_TAG CFDD066FE8394B61C720F71246F92D3127AF4B010B33A1AB45F6DECF8A4BCC52
+// LINT_TAG 8F4876C50048C4891319440B5D02E84DB1A86CD5E96FA36C4BDD6AFAE6E5DF19
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10791,6 +10791,14 @@ class DataService {
 
     updateCmApprovalCommentsAndAttach(params) {
         return this.doPut('cm/updateCmApprovalCommentsAndAttach', params);
+    }
+
+    getCmVoidList(params) {
+        return this.doPut('cm/getCmVoidList', params);
+    }
+
+    voidCm(params) {
+        return this.doPut('cm/voidCmDocument', params);
     }
 
     static factory($q, $http, restService) {

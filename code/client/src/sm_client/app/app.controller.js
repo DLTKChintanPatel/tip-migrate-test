@@ -1,4 +1,4 @@
-// LINT_TAG 3107D8BF0AB5EBE35B464A1DD4F5D35B456A4119BC51A842698D6F6C2FE30176
+// LINT_TAG D2A657BF242117923B16AA72D1F4543523A7C3541C78BB2FDA5F23A7FED4221A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6071,13 +6071,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134 ? this.userData.menuAccessMap.CMfrmCmTaskPlanTemplate1134.accessType : "N",
                                         "module":     "CM"
                                     },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
-                                    //     "name":       lang.VOID_CM,
-                                    //     "url":        "app.apqvoid.apqvoidquery",
-                                    //     "parentName": "app.apqvoid",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmVoidCm1134'),
+                                        "name":       lang.VOID_CM,
+                                        "url":        "app.cmvoid.cmvoidquery",
+                                        "parentName": "app.cmvoid",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
+                                    },
 
                                 ]
                             },
