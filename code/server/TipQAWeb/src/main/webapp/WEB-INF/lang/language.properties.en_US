@@ -11185,3 +11185,4 @@ WARN_USER_NOTIFICATION_TEMPLATE = Warn User Notification Template
 FIELD_ALSO_APPLIES_TO_CM_TASK_PLANNING_ESCALATION=* \= Field also applies to CM Task Planning Escalation
 SEND_EMAILS_WITH_CM_REASSIGNMENTS = Send Emails with CM Reassignments
 LOCK_THE_RELEASE_THE_SECONDARY_DOCUMENT_INSTEAD_OF_THEPRIMARY_IF_IT_EXISTS_CHECK_BOX=Lock the "Release the secondary document instead of the primary if it exists" Check box
+CM_TYPE_VOID_STATUS_WARN = This CM Type does not allow you to void a record when the status = '%1%'

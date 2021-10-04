@@ -1,9 +1,12 @@
-// LINT_TAG 6A8993236F877CC02152566DC7110A005DAD87D45CDDD02B1BF5748609E1696E
+// LINT_TAG 1E8DE515DBE2659DE24CDCF597D76403F74F145701D27B28FD8EB28E8F03AFC5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmVoidRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
@@ -22,10 +25,11 @@ import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -250,6 +254,37 @@ public class ChangeManagementController {
             response = new CmApprovalCommentsAttachResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmVoidList", method = RequestMethod.PUT)
+    public CmVoidListResponseDTO getCmVoidData(@RequestBody CmVoidListRequestDTO req) {
+        CmVoidListResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = changeManagementService.getCmVoidList(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new CmVoidListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/voidCmDocument", method = RequestMethod.PUT)
+    public ResultDTO voidCmDocument(@RequestBody CmVoidRequestDTO req) {
+        ResultDTO response = null;
+        try {
+            response = changeManagementService.voidCmDocument(req);
+        } catch (Exception ex) {
+            response = new ResultDTO();
+            response.setSuccess(false);
+            logger.error(ex.getMessage(), ex);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(ex.getMessage());
         }
         return response;
     }
