@@ -3952,9 +3952,10 @@ public class ComplaintHandlingService {
         List<ChType> chTypeListToSave = new ArrayList<>();
         ChType chType = request.getChType();
         String businessUnit = request.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         if (request.isHistReactivate()) {
-            ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "I");
+            ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "I");
             if(request.isUseDefaultForReactivate()) {
                 chType.setTypeRev(chTypeFromHistory.getTypeRev());
                 chType.setChTypeKey(chTypeFromHistory.getChTypeKey());
@@ -3964,14 +3965,14 @@ public class ComplaintHandlingService {
             chType.setRStatus("A");
         } else {
             if(chType.getChTypePk() != 0) {
-                ChType oldChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+                ChType oldChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "A");
                 oldChType.setRStatus("I");
                 chType.setChTypeKey(oldChType.getChTypeKey());
                 chType.setWhoModified(userInfo.getLoginId());
                 chType.setDateRevised(dateUtils.getCurrentUTCDate());
                 chTypeListToSave.add(oldChType);
             } else {
-                ChType histCheck = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+                ChType histCheck = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "A");
                 if(histCheck != null) {
                     response.setMessage("DUPLICATE_CH_TYPE_EXISTS");
                     return response;
@@ -4009,7 +4010,7 @@ public class ComplaintHandlingService {
         }
         chTypeListToSave.add(chType);
         complaintHandlingDAO.saveOrUpdateObjects(chTypeListToSave);
-        ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+        ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "A");
         updatedChType.getChTypeExt().setChType(null);
         response.setChType(updatedChType);
         return response;
@@ -4034,7 +4035,8 @@ public class ComplaintHandlingService {
     public BaseDTO deleteChType(ChTypeSaveUpdateRequestDTO request) throws SQLException {
         BaseDTO response = new BaseDTO();
         String businessUnit = request.getBusinessUnit();
-        ChType chType = complaintHandlingDAO.getChType(null, request.getChType().getChType(), businessUnit, "A");
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        ChType chType = complaintHandlingDAO.getChType(null, request.getChType().getChType(), businessUnitList, "A");
         if(chType != null) {
             chType.setWhoModified(userInfo.getLoginId());
             chType.setDateRevised(dateUtils.getCurrentUTCDate());
@@ -4048,7 +4050,8 @@ public class ComplaintHandlingService {
     }
 
     private void validateChTypeAndAssignee(ChType chType, String businessUnit) throws Exception {
-        if (chType.getChTypePk() == 0 && complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "I") != null) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        if (chType.getChTypePk() == 0 && complaintHandlingDAO.getChType(null, chType.getChType(), businessUnitList, "I") != null) {
             throw new Exception("CH_HISTORY_RECORD_ACTIVATION_CONFIRMATION");
         }
 
