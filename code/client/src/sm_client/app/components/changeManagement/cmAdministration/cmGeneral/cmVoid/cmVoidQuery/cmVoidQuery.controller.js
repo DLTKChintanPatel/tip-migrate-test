@@ -1,4 +1,4 @@
-// LINT_TAG 7B7E193945AAEF15B9C42B81F31A5E22D4DA4CC09020A7F0B36B8F77D54493A3
+// LINT_TAG CE81C810B7BFD987D1708971DB33F7418DA3452A8DA941078F189A1617802CF4
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -30,8 +30,8 @@ class CmVoidQueryController extends CmVoidController {
     buildStatusList() {
         let list = [
             { "id": "NEW", "name": this.getVariMessage('NEW') },
-            { "id": "WA", "name": this.getVariMessage('WA') },
             { "id": "WP", "name": this.getVariMessage('WP') },
+            { "id": "WA", "name": this.getVariMessage('WA') },
             { "id": "WCL", "name": this.getVariMessage('WCL') },
             { "id": "CLS", "name": this.getVariMessage('CLS') }
         ];
@@ -50,7 +50,7 @@ class CmVoidQueryController extends CmVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
-                "bindValue":      "cmNumber",
+                "bindValue":      "cmnumber",
                 "maxlength":      12,
                 "helpdoc_key":    "CM_Number"
             },
@@ -102,7 +102,10 @@ class CmVoidQueryController extends CmVoidController {
     }
 
     runQuery() {
-        let params = Object.assign({}, this.query, { "statusList": undefined });
+        let params = Object.assign({}, this.query, {
+            "statusList":   undefined,
+            "businessUnit": this.userData.businessUnit
+        });
         if (this.query.cmStatus.length <= 0) {
             let warningMessage = this.vari[0].MUST_SELECT_STATUS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -116,8 +119,8 @@ class CmVoidQueryController extends CmVoidController {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.voidGridData = data.list;
-                if ( data.list.length > 0 ) {
+                self.domain.voidGridData = data.cmList;
+                if ( self.domain.voidGridData.length > 0 ) {
                     self.domain.currentVoidIndex = 0;
                     self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
                 } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 44444EF8ECD5CA9A0617978A6B646EC8226D264D937D621BB79282BB711F9157
+// LINT_TAG 9B36A6C585B9E583052559C5542FB1C18B0664BF6EAA4E2F93AF76C0719DD75B
 'use strict';
 
 class CmVoidListService {
@@ -10,37 +10,37 @@ class CmVoidListService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'Cmnumber',
+                "dataField": 'cmnumber',
                 "caption":   lang.CM_NUMBER
             },
             {
                 "alignment": 'center',
-                "dataField": 'CmType',
+                "dataField": 'cmType',
                 "caption":   lang.CM_TYPE
             },
             {
                 "alignment": 'center',
-                "dataField": 'CmStatus',
+                "dataField": 'cmStatus',
                 "caption":   lang.CM_STATUS
             },
             {
                 "alignment": 'center',
-                "dataField": 'CmPn',
+                "dataField": 'cmPn',
                 "caption":   lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
-                "dataField": 'CmPo',
+                "dataField": 'cmPo',
                 "caption":   lang.PO_NUMBER
             },
             {
                 "alignment": 'center',
-                "dataField": 'CmSummary',
+                "dataField": 'cmSummary',
                 "caption":   lang.SUMMARY
             },
             {
                 "alignment": 'center',
-                "dataField": 'CmWhoResp',
+                "dataField": 'cmWhoResp',
                 "caption":   lang.ASSIGNED_TO
             },
             {
