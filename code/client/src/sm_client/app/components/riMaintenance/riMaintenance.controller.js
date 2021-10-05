@@ -1,4 +1,4 @@
-// LINT_TAG 30FDA4240BEB717387ED490CCED20C9CFE6B6757FE7CD9A9E7A58229C5A8BFE9
+// LINT_TAG 48123E688A7E92103213CE590A080281387E7EC48F1A3A4019AB72F46BCEE9F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -64,7 +64,7 @@ class RiMaintenanceController extends ComponentController {
         this.domain.allAttachmentBarSettings = [];
 
         super.activate();
-        this.validateUnAuthorizedAccess("RIfrmRiRecord70");
+        this.validateUnAuthorizedMBUAccess("RIfrmRiRecord70");
     }
 
     riSetupData() {
