@@ -1,4 +1,5 @@
 <div id="reporting" class="white-bk">
+    <fieldset ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit">
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
@@ -19,7 +20,7 @@
                                 {{vm.vari[0].SHOW_DISCREPANCY}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showDiscrepancyValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DISCREPANCY, 'Show_Discrepancy', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:0')"  ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showDiscrepancy" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DISCREPANCY, 'Show_Discrepancy', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:0')"  />
                             </div>
                             <div class="col-sm-4 text-center">
                             </div>
@@ -29,10 +30,10 @@
                                 {{vm.vari[0].SHOW_APPROVALS}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showApprovalsValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:1')" ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showApprovals" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:1')" />
                             </div>
                             <div class="col-sm-4 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankWaValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:2')" ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankWa" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_APPROVALS, 'Show_App', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:2')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -40,10 +41,10 @@
                                 {{vm.vari[0].SHOW_CLOSURE}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showClosureValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:3')" ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showClosure" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:3')" />
                             </div>
                             <div class="col-sm-4 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankWclValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:4')" ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankWcl" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSURE, 'Show_Closure', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:4')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -51,10 +52,10 @@
                                 {{vm.vari[0].SHOW_CAUSE_CA}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showCauseCaValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CAUSE_CA, 'Show_Cause', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:5')" ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showCauseCa" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CAUSE_CA, 'Show_Cause', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:5')" />
                             </div>
                             <div class="col-sm-4 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankWcaValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CAUSE_CA, 'Show_Cause', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:6')" ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showBlankWca" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CAUSE_CA, 'Show_Cause', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:6')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -62,7 +63,7 @@
                                 {{vm.vari[0].SHOW_FOLLOW_UP}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showFollowupValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOLLOW_UP, 'Show_FollowUp', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:7')" ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showFollowup" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOLLOW_UP, 'Show_FollowUp', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:7')" />
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -70,15 +71,15 @@
                                 {{vm.vari[0].SHOW_ACTION_HISTORY}}
                             </div>
                             <div class="col-sm-3 text-center">
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showActionHistValue" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ACTION_HISTORY, 'Show_Act_Hist', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:8')" ></div>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showActionHist" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ACTION_HISTORY, 'Show_Act_Hist', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:8')" />
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-4 text-center" style="margin-top: 100px !important;">
                         <label>{{vm.vari[0].SHOW_PART_COST}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.showPartCostValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:9')" ></div>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showPartCost"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:9')" />
                     </div>
                 </div>
             </fieldset>
@@ -93,9 +94,9 @@
                         <label>{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.showAuthorValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHOR_APP, 'Show_Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:10')" ></div>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showAuthor"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHOR_APP, 'Show_Author', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:10')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -113,9 +114,9 @@
                         <label>{{vm.vari[0].SHOW_TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.showAuthTileValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_TITLE, 'Show_Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:12')" ></div>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showAuthTile"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_TITLE, 'Show_Title', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:12')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -138,9 +139,9 @@
                 <div class="row">
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SHOW_CLOSING}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.showCloseMtsnValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSING, 'Show_Closing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:14')" ></div>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showCloseMtsn"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSING, 'Show_Closing', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:14')" />
                     </div>
                     <div class="col-sm-9">
                         <div id="closeMemoContainer" dx-html-editor="vm.getEditorConfigForClose()"></div>
@@ -159,9 +160,9 @@
                 <div class="row">
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SHOW_FOOTER}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
-                        ng-model="vm.domain.currentSelectedRecord.addPageFooterValue"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:15')" ></div>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.addPageFooter"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', 'd82630f612254fed1a99a78479121d0aa3a29d6e866189dc50fedbaf11d30c4b:15')" />
                     </div>
                     <div class="col-sm-9">
                         <div id="pageFooterMemoContainer" dx-html-editor="vm.getEditorConfigForFooter()"></div>
@@ -173,5 +174,6 @@
             </fieldset>
         </div>
     </div>
+</fieldset>
 </div>
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
