@@ -1,4 +1,4 @@
-// LINT_TAG A71316245AC1BF4797C45256531A307B4328C10AD6CFAFA8D0573413F3BFFA42
+// LINT_TAG F5A9ADB5818466E1766052B3B30620D59276C3A25C2A0AA8E15C38D8CDDBF5E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.CmCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -50,6 +49,7 @@ import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
 import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementTraceableConfigReqDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
@@ -90,6 +90,8 @@ import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigCustomDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigCustomDataResponseDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -920,6 +922,37 @@ public class CustomDataCaptureController {
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForTraceableConfig(@RequestBody CustomElementTraceableConfigReqDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = customDataCaptureService.saveCustomElementDataForTraceableConfig(request);
+
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "tc/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody TraceableConfigCustomDataResponseDTO getSavedCustomElementDataForTraceableConfig(@RequestBody TraceableConfigCustomDataRequestDTO request) {
+        TraceableConfigCustomDataResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = customDataCaptureService.getSavedCustomElementDataForTraceableConfig(request);
+            }
+        } catch (Exception e) {
+            response = new TraceableConfigCustomDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

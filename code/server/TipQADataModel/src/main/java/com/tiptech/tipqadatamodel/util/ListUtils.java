@@ -1,4 +1,4 @@
-// LINT_TAG 545AA1A02086F8436AE1632EDAB198FC7B93F25F3AED23BC64F2F56098E48ECC
+// LINT_TAG BBC40241D713077AD760F100B40E31A2511F115552C83F5D96A242D23A83159F
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -44,5 +44,9 @@ public class ListUtils {
             map.put(key, record);
         }
         return map;
+    }
+
+    public static <V> boolean isListNullOrEmpty(List<V> list) {
+        return list == null || list.isEmpty();
     }
 }
