@@ -15,6 +15,7 @@ import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentF
 import { openMfgPlanFindForm } from '../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
+import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
 
 class ChangeManagementController extends ComponentController {
     constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -487,15 +488,15 @@ class ChangeManagementController extends ComponentController {
     }
 
     openSubscriptionPromp() {
-        // this.findFormLoaded.subscriptionPrompt = true;
-        // let params = {
-        //     "cmsn":                  this.domain.getCmRecord().cmsn,
-        //     "allowSubscribeOwnLogin": this.domain.cmPwadmin.allowSubscribeOwnLogin,
-        //     "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin
-        // };
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     openCmSubscriptionPrompt(params);
-        // }, 0);
+        this.findFormLoaded.subscriptionPrompt = true;
+        let params = {
+            "cmsn":                   this.domain.getCmRecord().cmsn,
+            "allowSubscribeOwnLogin": this.domain.cmPwadmin.allowSubscribeOwnLogin,
+            "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin
+        };
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openCmSubscriptionPrompt(params);
+        }, 0);
     }
 
     getCmRecordToRead() {
