@@ -1,11 +1,13 @@
-// LINT_TAG 2C0F3B7A2C2F4B9EECED34F7186990BEE01F5DEE28C2571D1BBE8D18ACFEE640
+// LINT_TAG 5837442C3B5A0F966AA129FCAD3429EF66DFE8A44B9E960CA4AFBE9D4D1D5B39
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
-import GridController, { getGridInstance,
+import GridController, {
+    getGridInstance,
     getToolBarConfig,
     initGridStateStoring,
-    gridDoubleClick } from '../../../grid/grid.controller';
+    gridDoubleClick
+} from '../../../../../grid/grid.controller';
 
 class CmVoidListController extends CmVoidController {
     constructor(cmVoidListService, dataService, $state, cmVoidDomain, cmVoidService, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {

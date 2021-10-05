@@ -1,4 +1,4 @@
-// LINT_TAG EEF5258A4E24357D04E62CEB9728EBABE13A978B771A5D3258F46B7F6AB8868B
+// LINT_TAG F0E567E817552DA22911720640D6F1812F178ACA38CED6423FE9415D496F37ED
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import CmVoidQueryComponent from './cmVoidQuery.component';
 import CmVoidQueryService from './cmVoidQuery.svc';
 
-let cmvoidquery = angular.module( 'cmvoidquery', [
+let cmVoidQuery = angular.module( 'cmvoidquery', [
     'ui.router', 'ui.bootstrap', 'ngSanitize', 'app.common'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
@@ -23,4 +23,4 @@ let cmvoidquery = angular.module( 'cmvoidquery', [
     } )
     .directive( 'cmvoidquery', CmVoidQueryComponent )
     .factory( 'cmVoidQueryService', CmVoidQueryService.factory );
-export default cmvoidquery;
+export default cmVoidQuery;

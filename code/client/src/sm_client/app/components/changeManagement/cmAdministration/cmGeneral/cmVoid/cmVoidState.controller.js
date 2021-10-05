@@ -1,11 +1,11 @@
-// LINT_TAG 706F492AEE1A860887A088DE6CEB236A25F8EA77A810A415CD7C3E1A7633A5D3
+// LINT_TAG 8868167FFA078579017C9FABB2FD6F2FB594878EBA355E67D7D14D08030EB511
 'use strict';
 import $log from 'hlog';
 import CmVoidController from './cmVoid.controller';
 
 class CmVoidStateController extends CmVoidController {
-    constructor(dataService, cmvoiddomain, cmvoidservice, $state, $stateParams, $q, $scope, $timeout) {
-        super('cmVoid', dataService, cmvoiddomain, cmvoidservice, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout) {
+        super('cmVoid', dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout);
         this.activate();
     }
 

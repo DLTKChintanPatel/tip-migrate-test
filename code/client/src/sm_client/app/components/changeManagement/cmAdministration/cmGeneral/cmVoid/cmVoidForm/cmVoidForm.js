@@ -1,4 +1,4 @@
-// LINT_TAG 5A0BADA70F92798FA18862AB6EF190E0922E0D96D16BB277D2D5E074903B30D3
+// LINT_TAG D41D55EAE32CBFAF418B69A6D32E31BEDC77A1938A90CD3CC6A31E153A649FA4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import CmVoidFormComponent from './cmVoidForm.component';
 import CmVoidFormService from './cmVoidForm.svc';
 
-let cmvoidform = angular.module( 'cmvoidform', [
+let cmVoidForm = angular.module( 'cmvoidform', [
     'ui.router', 'ui.bootstrap', 'ngSanitize', 'app.common'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
@@ -23,4 +23,4 @@ let cmvoidform = angular.module( 'cmvoidform', [
     } )
     .directive( 'cmvoidform', CmVoidFormComponent )
     .factory( 'cmVoidFormService', CmVoidFormService.factory );
-export default cmvoidform;
+export default cmVoidForm;

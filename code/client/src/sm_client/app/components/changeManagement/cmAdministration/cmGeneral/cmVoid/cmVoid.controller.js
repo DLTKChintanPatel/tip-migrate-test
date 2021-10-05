@@ -1,7 +1,7 @@
-// LINT_TAG D28F0F5403B56BDAD21B92C13D1D5EB6DE7564710C2EFF99BA3BDAAC59EA188C
+// LINT_TAG 46D765FB2E64939B80BEE0F1FA4F29EBFD2361EAF987900FE7AD0EFAC3FBE6B5
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import ComponentController from '../../../../components.controller';
 
 class CmVoidController extends ComponentController {
     constructor(name, dataService, cmVoidDomain, cmVoidService, $state, $stateParams, $q, $scope, $timeout) {
