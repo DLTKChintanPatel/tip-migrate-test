@@ -11189,3 +11189,5 @@ LOWER_LEVEL_DATA_SEGMENTS = Lower Level Data Segments
 CM_SUBSCRIPTIONS = CM Subscriptions
 CMSN = CMSN
 CM_SUBSCRIPTION_RELATION_NOT_FOUND = The CM Subscription Relation Record was not found.
+CM_PROCESS_REPORT_NOT_FOUND = The CM Process Report Type Record was not found.
+DUPLICATE_CM_PROCESS_REPORT = A duplicate CM Process Report Type already exists. Please re-enter.
