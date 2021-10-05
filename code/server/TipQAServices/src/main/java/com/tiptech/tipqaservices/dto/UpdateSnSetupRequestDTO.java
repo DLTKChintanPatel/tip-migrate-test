@@ -1,4 +1,4 @@
-// LINT_TAG D13E7D07B88D91435ACB41A15F61649DB7ADAFC82D0646979F9A5DA140390D4F
+// LINT_TAG 340B47182C75A3DF1FA7CF98DCEA8A58F277A70EE79ADC651D3EA7391B1CA527
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
  */
 public class UpdateSnSetupRequestDTO extends BaseRequestDTO{
     private SnSetupDTO snSetupRecord;
+    private String uiConfigChanges;
 
     public SnSetupDTO getSnSetupRecord() {
         return snSetupRecord;
@@ -23,6 +24,12 @@ public class UpdateSnSetupRequestDTO extends BaseRequestDTO{
     public void setSnSetupRecord(SnSetupDTO snSetupRecord) {
         this.snSetupRecord = snSetupRecord;
     }
-    
-    
+
+    public String getUiConfigChanges() {
+        return uiConfigChanges;
+    }
+
+    public void setUiConfigChanges(String uiConfigChanges) {
+        this.uiConfigChanges = uiConfigChanges;
+    }
 }

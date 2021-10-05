@@ -11183,3 +11183,4 @@ ASSEMBLY_DETAILS = Assembly Details
 INVALID_RSK_POTENTIAL_AREAS_OF_IMPACT_NAME = Please enter a valid Potential Area of Impact name
 WARN_USER_NOTIFICATION_TEMPLATE = Warn User Notification Template
 LOCK_THE_RELEASE_THE_SECONDARY_DOCUMENT_INSTEAD_OF_THEPRIMARY_IF_IT_EXISTS_CHECK_BOX=Lock the "Release the secondary document instead of the primary if it exists" Check box
+LOWER_LEVEL_DATA_SEGMENTS = Lower Level Data Segments
