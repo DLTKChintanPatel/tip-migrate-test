@@ -1,8 +1,9 @@
-// LINT_TAG B4BEBFA27A1E06094F67DE19A6FD366600E12174555F109A92C46A8F7E48A007
+// LINT_TAG 782F3025BD30C42E3EDD19A598A60FD3474A260A4FDE789C04493869885C8C88
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -11,6 +12,7 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 public class LowerLevelResponseDTO extends BaseDTO {
 
@@ -145,6 +147,9 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     //From WO Operation Step
     private boolean alterOperation;
+
+    // Custom Element Data
+    private Map<Long, TraceableCustomData> customElementDataMap;
 
     public LowerLevelResponseDTO ( Object[] queryResult ) {
         this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
@@ -1052,5 +1057,13 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     public void setTreatInventoryAsSingleItem(String treatInventoryAsSingleItem) {
         this.treatInventoryAsSingleItem = treatInventoryAsSingleItem;
+    }
+
+    public Map<Long, TraceableCustomData> getCustomElementDataMap() {
+        return customElementDataMap;
+    }
+
+    public void setCustomElementDataMap(Map<Long, TraceableCustomData> customElementDataMap) {
+        this.customElementDataMap = customElementDataMap;
     }
 }

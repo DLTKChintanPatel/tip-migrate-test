@@ -1,4 +1,4 @@
-// LINT_TAG 8F50816C28B944F729204C80AA25B0921ABB257A4D0723082CBBF794921D3765
+// LINT_TAG 3D8EE4C6B53FD83984303BF8DA2DA5DB5C5C20AA2F8D6B103D15C5161181DE9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1158,7 +1158,8 @@ public class AccessControlService {
         if(!isNullorEmpty(newAssignedTo)){
             chRecord.setChWhoResp(newAssignedTo);
             docRecord.setAssigned(newAssignedTo);
-            ChType chType = complaintHandlingDAO.getChType(session, chRecord.getChType(), chRecord.getBusinessUnit(), "A");
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(chRecord.getBusinessUnit());
+            ChType chType = complaintHandlingDAO.getChType(session, chRecord.getChType(), businessUnitList, "A");
             this.setEscalationDate(session, chType, chRecord, chRecord.getBusinessUnit());
         }
         else if(!isNullorEmpty(newAuthor)){

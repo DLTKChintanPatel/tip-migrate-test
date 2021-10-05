@@ -1,4 +1,4 @@
-// LINT_TAG 585EE23C8D655628A2615341BBC4C921412B5B46F7E1B631F1703110FFA17A1B
+// LINT_TAG EBD30BE109A346C56A00B7B02CEA7F1906FDD535D4F54FC1EC1A755B55C261F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2109,7 +2109,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return chTypeObjects.get(0);
     }
 
-    public ChType getChType(Session session, String chType, String businessUnit, String rStatus) {
+    public ChType getChType(Session session, String chType, List<String> businessUnitList, String rStatus) {
         if (session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -2118,7 +2118,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Root<ChType> root = criteria.from(ChType.class);
         List<Predicate> predicates = new ArrayList<>(2);
 
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(root.get("chType"), chType));
 
         if (!isNullorEmpty(rStatus)) {
