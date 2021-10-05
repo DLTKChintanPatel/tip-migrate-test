@@ -1,4 +1,4 @@
-// LINT_TAG 5837442C3B5A0F966AA129FCAD3429EF66DFE8A44B9E960CA4AFBE9D4D1D5B39
+// LINT_TAG 263F8EB86284862B8F2E1D04788B71139E9BE42E2E5F713E49634710BFE15EA
 'use strict';
 import $log from 'hlog';
 import CmVoidController from '../cmVoid.controller';
@@ -15,7 +15,7 @@ class CmVoidListController extends CmVoidController {
         this.cmVoidListService = cmVoidListService;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        this.cmVoidGridContainer = "cmVoidGridContainer";
+        this.cmVoidGridContainer = this.enums.CM_VOID_LIST_GRID_CONTAINER;
         this.cmVoidListGenericName = this.enums.CM_VOID_LIST_GENERIC_NAME;
         this.cmVoidGridConfig = this.getCmVoidGridConfig(this);
 
@@ -47,7 +47,7 @@ class CmVoidListController extends CmVoidController {
             "pageSize": 8
         };
         gridConfig.scrolling = {
-            "mode": "standard"
+            "mode": "virtual"
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -102,11 +102,6 @@ class CmVoidListController extends CmVoidController {
                 }
             }
         };
-        let superOnRowScroll = gridConfig.onRowScroll;
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            superOnRowScroll(e);
-        };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.cmVoidGridContainer, self.cmVoidListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
@@ -119,8 +114,9 @@ class CmVoidListController extends CmVoidController {
     changeSelectedRow() {
         $log.info("changeSelectedRow: ", this.domain.currentVoidIndex);
         let dataGrid = getGridInstance(this.cmVoidGridContainer);
-        dataGrid.selectRows([ this.domain.currentVoidRecord ]);
-        dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
+        dataGrid.selectRows(this.domain.currentVoidRecord, false).then(() => {
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentVoidIndex);
+        });
     }
 
     navToFormViewTab() {

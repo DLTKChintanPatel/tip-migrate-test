@@ -1,4 +1,4 @@
-// LINT_TAG 46D765FB2E64939B80BEE0F1FA4F29EBFD2361EAF987900FE7AD0EFAC3FBE6B5
+// LINT_TAG 3E68658E76EB2A1C1714B59A5583D7084BA6AF2C80DF85715477660B1CF91BA9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -72,25 +72,25 @@ class CmVoidController extends ComponentController {
     firstRecord() {
         this.domain.currentVoidIndex = 0;
         this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
-        this.scope.$broadcast('Cm_VOID_CHANGED');
+        this.scope.$broadcast('CM_VOID_CHANGED');
     }
 
     prevRecord() {
         this.domain.currentVoidIndex--;
         this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
-        this.scope.$broadcast('Cm_VOID_CHANGED');
+        this.scope.$broadcast('CM_VOID_CHANGED');
     }
 
     nextRecord() {
         this.domain.currentVoidIndex++;
         this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
-        this.scope.$broadcast('Cm_VOID_CHANGED');
+        this.scope.$broadcast('CM_VOID_CHANGED');
     }
 
     lastRecord() {
         this.domain.currentVoidIndex = this.domain.currentGridResults.length - 1;
         this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
-        this.scope.$broadcast('Cm_VOID_CHANGED');
+        this.scope.$broadcast('CM_VOID_CHANGED');
     }
 }
 export default CmVoidController;

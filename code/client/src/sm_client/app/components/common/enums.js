@@ -1,4 +1,4 @@
-// LINT_TAG 9AEB9A20B76B7416E65D10B9177870B9E00F3A2B57211E70877BEC8E6AFBA2A0
+// LINT_TAG 790E3E94EC1F593ACBF8E77F2F705A034336C028E95F2C7E11A752E9AD903631
 'use strict';
 
 class Enums {
@@ -1840,6 +1840,7 @@ class Enums {
         this.CM_TYPE_LIST_GRID_GENERIC_NAME = 'cmTypeListGridGenericName';
 
         // CM Void Grid
+        this.CM_VOID_LIST_GRID_CONTAINER = 'cmVoidGridContainer';
         this.CM_VOID_LIST_GENERIC_NAME =  "cmVoidListGenericName";
 
         //RSK LIST
