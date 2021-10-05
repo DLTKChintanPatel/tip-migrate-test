@@ -1,4 +1,4 @@
-// LINT_TAG FD7214CC9A2EDF661AB260432A019409EBC1D95C184FC36B094522483EC5B754
+// LINT_TAG 3B44BD5C30402E68BC1E8FF307A710E6E015BF0D7964AAAC20A1B4B80172F671
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,7 @@ public class CmVoidDTO {
         this.cmsn = ((BigDecimal) item[i++]).longValue();
         this.cmnumber = (String) item[i++];
         this.cmType = (String) item[i++];
-        this.typeRev = (Long) item[i++];
+        this.typeRev = item[i] != null? ((BigDecimal) item[i++]).longValue(): 0L;
         this.cmStatus = (String) item[i++];
         this.cmPn = (String) item[i++];
         this.cmPo = (String) item[i++];

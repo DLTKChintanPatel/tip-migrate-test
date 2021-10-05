@@ -1,4 +1,4 @@
-// LINT_TAG 37480235BEDF0B6D769A3CF87D07734D088FD3DAD9C566F6C8922CF755AB178D
+// LINT_TAG 1D2BA9496EB0CE93C3EFEC2E6DDCA30CB5249FEA76D73BBB77133DF189890CFD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -376,12 +376,29 @@ public class CmRecordDAO extends BaseDAO{
         sql.append("    cmr.DATE_MODIFIED \n");
         sql.append(" FROM \n");
         sql.append(" 	CM_RECORD cmr \n");
+        sql.append("    WHERE cmr.BUSINESS_UNIT = :businessUnit ");
+        sql.append("        AND cmr.CM_STATUS IN ( :statusList) ");
 
         if (!StringHelper.isNullorEmpty(req.getCmnumber())) {
-            sql.append(" 	AND cmr.CMNUMBER LIKE :cmNumber \n");
+            if (req.getCmnumber().contains("%") || req.getCmnumber().contains("_")) {
+                sql.append("AND cmr.CMNUMBER LIKE :cmNumber \n");
+            } else {
+                sql.append("AND cmr.CMNUMBER = :cmNumber \n");
+            }
         }
         if (!StringHelper.isNullorEmpty(req.getCmPo())) {
-            sql.append(" 	AND cmr.CM_PO = :cmPo \n");
+            if (req.getCmPo().contains("%") || req.getCmPo().contains("_")) {
+                sql.append("AND cmr.CM_PO LIKE :cmPo \n");
+            } else {
+                sql.append("AND cmr.CM_PO = :cmPo \n");
+            }
+        }
+        if (!StringHelper.isNullorEmpty(req.getCmPn())) {
+            if (req.getCmPn().contains("%") || req.getCmPn().contains("_")) {
+                sql.append("AND cmr.CM_PN LIKE :cmPn \n");
+            } else {
+                sql.append("AND cmr.CM_PN = :cmPn \n");
+            }
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -395,6 +412,9 @@ public class CmRecordDAO extends BaseDAO{
         }
         if (!StringHelper.isNullorEmpty(req.getCmPo())) {
             query.setParameter("cmPo", req.getCmPo());
+        }
+        if (!StringHelper.isNullorEmpty(req.getCmPn())) {
+            query.setParameter("cmPn", req.getCmPn());
         }
 
         List<Object[]> cmDataList = query.list();
