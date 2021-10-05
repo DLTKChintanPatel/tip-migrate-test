@@ -1,4 +1,4 @@
-// LINT_TAG 76A9E27FE16EBA19E9088C6B084B9349993B8FC107275D764EEC86384F04FE8A
+// LINT_TAG 2C87A6D00E5D054819B0F7BD1AF3E16E6B77D44B5A4F4B674B144171DC961B7A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1311,7 +1311,6 @@ public class ChangeManagementService {
         CmAging last = actionList.get(0);
         long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
         try {
-            Session session = sessionFactory.getCurrentSession();
             CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(req.getCmsn(), req.getBusinessUnit());
             cmRecord.setCmStatus("VD");
             cmRecord.setWhoModified(userInfo.getLoginId());
@@ -1325,7 +1324,7 @@ public class ChangeManagementService {
 
             agingDAO.saveAgingInfo("CM", req.getCmsn(), last.getAfterStat(), "VD", last.getAfterResp(),
                     last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp(), session);
+                    now, last.getActionDate(), mtsn, delay, req.getVoidAttachmentGrp());
 
             response.setSuccess(true);
         } catch (Throwable e) {

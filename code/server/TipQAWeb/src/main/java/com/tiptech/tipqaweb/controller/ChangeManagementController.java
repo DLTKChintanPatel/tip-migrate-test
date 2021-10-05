@@ -1,4 +1,4 @@
-// LINT_TAG 1E8DE515DBE2659DE24CDCF597D76403F74F145701D27B28FD8EB28E8F03AFC5
+// LINT_TAG CDFC2A58FB7A73013878443EBE8702D0ED7029299E7D0DAAECEE2E3A274A34B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -262,7 +262,7 @@ public class ChangeManagementController {
     public CmVoidListResponseDTO getCmVoidData(@RequestBody CmVoidListRequestDTO req) {
         CmVoidListResponseDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = changeManagementService.getCmVoidList(req);
             }
         } catch (Throwable e) {
