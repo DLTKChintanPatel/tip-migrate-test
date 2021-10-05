@@ -10793,6 +10793,14 @@ class DataService {
         return this.doPut('cm/updateCmApprovalCommentsAndAttach', params);
     }
 
+    saveCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/getSavedData', params);
+    }
+
     getCmSubscriptionList(params) {
         return this.doPut('subscription/getCmSubscriptionList', params);
     }
