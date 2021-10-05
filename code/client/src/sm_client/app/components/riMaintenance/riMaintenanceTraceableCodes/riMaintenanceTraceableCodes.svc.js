@@ -1,4 +1,4 @@
-// LINT_TAG 92F120BFE92F1C5E9946311058190F742102159D96ABAF970DA8F950A90FA6DE
+// LINT_TAG 83B242FFFF8E56234A1C519A4861715F19314B1CA81C7C1C861B1E48E33718B7
 'use strict';
 class ReceivingInspectionTraceableCodesService {
     constructor(dataService) {
@@ -17,6 +17,10 @@ class ReceivingInspectionTraceableCodesService {
         return this.dataService.updateSaveRiTransact(params).then(result => result.data);
     }
 
+    saveRiComment(params) {
+        return this.dataService.saveRiComment(params).then(result => result.data);
+    }
+    
     static factory(dataService) {
         return new ReceivingInspectionTraceableCodesService(dataService);
     }

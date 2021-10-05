@@ -1,4 +1,4 @@
-// LINT_TAG 2430329751927CC85BE54A5F491F99BF7F41E6AE395190D94F5151BFEE2512CB
+// LINT_TAG E362B586B9C1E3AA9D420B01D1594D34030FB71D46BAF9B3EB1AD64589A676BF
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -187,7 +187,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 this.specificCalibrationQueryWarningMessage = this.vari[0][data.message] || data.message;
                 angular.element('#specificCalibrationQueryWarningMess').modal('show');
             } else {
-                this.critRecord = data.gtCalCriteriaList[0];
+                this.critRecord = this.getCurrentBURelatedCriteria(data.gtCalCriteriaList);
 
                 this.dataLoading = true;this.preloadQtyType = true;this.toleranceControlDisable = true;
                 this.measurementReqDisable = true;this.measurementShowDisable = false;
@@ -228,6 +228,13 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 }, 300 );
             }
         });
+    }
+
+    getCurrentBURelatedCriteria(criteriaList) {
+        if (!criteriaList || criteriaList.length == 0) {
+            return;
+        }
+        return criteriaList.find((element) => (element.businessUnit == this.userData.businessUnit && element.critCode == "DFLT"));
     }
 
     manageScreenAccess () {

@@ -1,4 +1,4 @@
-// LINT_TAG 7F3CC1A3A6FD1DCB64C6F8FA5693A698F4D753980314AF6A0CF67DB15FD2C963
+// LINT_TAG 9604E5680A56EC4B81BDB49DD5BC3DB3C21F7513E39AC78BCA51908F242D9EB8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5090,9 +5090,11 @@ class NcIdentificationController extends NonconformanceController {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.ncRecord.ncSupplier
             };
+            let tempSiteCode = this.ncRecord.siteCode;
             this.ncIdentificationService.validateSupplier(params).then(data => {
                 this.ncRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
+                this.ncRecord.siteCode = tempSiteCode;
+                if (this.ncRecord.siteCodeList && tempSiteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
                     this.ncRecord.siteCode = "";
                 }
                 this.ncRecord.siteCodeList.sort();
