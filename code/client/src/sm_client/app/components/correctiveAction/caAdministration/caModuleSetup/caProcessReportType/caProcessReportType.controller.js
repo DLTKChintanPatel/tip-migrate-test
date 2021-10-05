@@ -1,4 +1,4 @@
-// LINT_TAG 2042DEB2114E4100D8DADB921983A4A0A2ACB3821F96F2DF61BFCA9154263E73
+// LINT_TAG D76652A43ECBEF61DB3701052FBAE8370FBC1EE6478A5CE2B37DF753DA5C90A4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -49,7 +49,7 @@ class CaProcessReportTypeController extends ComponentController {
     }
 
     setIsReadOnlyValue() {
-        if (this.userData.menuAccessMap.CAfrmCaProcessReport416 && this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CAfrmCaProcessReport416 && this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType == 'E') {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -204,7 +204,7 @@ class CaProcessReportTypeController extends ComponentController {
     }
 
     saveChanges() {
-        this.domain.convertDataForServer(this.domain.currentSelectedRecord);
+        // this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
             "caProcessReportRecord": this.domain.currentSelectedRecord,
             "businessUnit":          this.domain.currentSelectedRecord.businessUnit,
@@ -221,7 +221,7 @@ class CaProcessReportTypeController extends ComponentController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentSelectedRecordOriginalData = data.caProcessReportRecord;
-                    this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                    // this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     this.domain.updateCaProcessReportTypeGridData();
                     this.domain.clearFlags();

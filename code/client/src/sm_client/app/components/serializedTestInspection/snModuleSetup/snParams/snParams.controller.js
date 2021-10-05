@@ -1,4 +1,4 @@
-// LINT_TAG AF4CCE923B39CD27195D2CF11CB03F06B764D563E84C1DDB41E2D4B19BBC1E25
+// LINT_TAG AB5B040EB8A3521B05F51937922844DCFD298678BBB9E8127A547596E32641E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -290,8 +290,9 @@ class SnParamsController extends ComponentController {
             if (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit) {
                 this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
                 let params = {
-                    "snSetupRecord": this.domain.selectedListRow,
-                    "businessUnit":  this.domain.selectedListRow.businessUnit
+                    "snSetupRecord":   this.domain.selectedListRow,
+                    "uiConfigChanges": this.domain.isFromUIConfig ? "T" : "F",
+                    "businessUnit":    this.domain.selectedListRow.businessUnit
                 };
                 this.dataService.updateSnSetup(params).then(data =>{
                     if (data.data.message) {
@@ -320,6 +321,7 @@ class SnParamsController extends ComponentController {
                         data.data.snSetupRecord.isActive = "T";
                         this.domain.currentSnParamsRecordIndex = 0;
                         this.domain.selectedListRow = data.data.snSetupRecord;
+                        this.snParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', true);
                         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
                         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);

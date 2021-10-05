@@ -197,6 +197,16 @@ class dataSegmentListService {
                     let cellvalue = (data.appliesToCM == 'T' || data.appliesToCM == true) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToSN',
+                "caption":            lang.APPLIES_TO_SN,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSN == 'T' || data.appliesToSN == true) ? true : false;
+                    return cellvalue;
+                }
             }
         ];
         if (!self.userData.licenseInfo.fleetManagement) {

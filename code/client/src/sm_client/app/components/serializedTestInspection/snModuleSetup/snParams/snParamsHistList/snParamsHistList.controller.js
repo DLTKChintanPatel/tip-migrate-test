@@ -1,4 +1,4 @@
-// LINT_TAG B288459892B828902830DD0E358C5E3EB971822AAE7945740B9D7113475D3038
+// LINT_TAG 42EE95498C58A252FA6BA8F627CD1AAA632BF6155B4096E933362BA13F6AD59D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -248,7 +248,7 @@ class SnParamsHistListController extends SnParamsController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
+                    if (this.domain.dataChanged && (!super.getGoingToState().includes("snparams") || super.getGoingToState().includes("snparamsuiconfig"))) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snParamsHistListWarningModal' ).modal( 'show' );
