@@ -1,4 +1,4 @@
-// LINT_TAG 90CE2F4AA63922727F6CC15C004047C8FAF3E901FA1E366C24632B74E525EB5A
+// LINT_TAG EC3FE135AA9827DECAB40A84B220F6E1E0B4A6AB0838AAF364BE12D1BAA79A5C
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -638,7 +638,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.apqTaskPlanService.getApqTaskCodeGridColumns(this.vari[0]);
         gridConfig.selection = {
-            "mode":     "multiple",
+            "mode": "multiple",
+        };
+        gridConfig.paging = {
             "pageSize": 5
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -986,9 +988,9 @@ class ApqTaskPlanController extends AdvProductQualityController {
                     });
                     self.apqTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
                     self.apqTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
-                    let targetRow = self.apqTaskPlanGridData[targetIndex];
-                    self.apqTaskPlanGridData[targetIndex] = self.apqTaskPlanGridData[draggingIndex];
-                    self.apqTaskPlanGridData[draggingIndex] = targetRow;
+                    let draggingRow = self.apqTaskPlanGridData[draggingIndex];
+                    self.apqTaskPlanGridData.splice(draggingIndex, 1);
+                    self.apqTaskPlanGridData.splice(targetIndex, 0, draggingRow);
                     $gridElement.dxDataGrid( "instance" ).refresh();
                     $gridElement.dxDataGrid( "instance" ).repaint();
                 }
