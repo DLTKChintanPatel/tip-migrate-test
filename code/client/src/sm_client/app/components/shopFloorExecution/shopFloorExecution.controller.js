@@ -1,4 +1,4 @@
-// LINT_TAG 8BDD055920A105D090E86DFFA7AFAE9E947C35766E56D05BC96C8F6259DAC29B
+// LINT_TAG B79D2FB2A25C19C672E838D86C7F62DA1473EB2EB3877C74BFCE09723407F54A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8927,8 +8927,9 @@ class ShopFloorExecutionController extends ComponentController {
         let self = this;
         let deferred = this.$q.defer();
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit":            this.userData.businessUnit,
+            "workOrder":               this.domain.selectedWorkOrderData.workOrder,
+            "lowerLevelElementIdList": this.lowerLevelCustomElementIds
         };
         this.tcDetailService.filterTraceableConfiguration(params).then(data => {
             $log.info("getTcLowerLevelList: ", data);
@@ -8942,6 +8943,9 @@ class ShopFloorExecutionController extends ComponentController {
                 this.mapSource = {};
                 this.newData = {};
                 this.tcDetailService.updateTcDetailData(data.itemList, this);
+                this.addCustomElementDataToLowerLevelRecords();
+                this.addCustomElementColumnsToLowerLevelGrid();
+
                 for (let item of data.itemList) {
                     this.snUpperLevelMap.set(item.snUpperLevel.ulsn, item.snUpperLevel.ulRev);
                 }
@@ -9558,7 +9562,9 @@ class ShopFloorExecutionController extends ComponentController {
                             this.tcOldLowerLevelList = this.tcLowerLevelList.slice(0);
                             this.tcModifiedLowerLevelList = [];
                             for (let row of this.tcLowerLevelList) {
-                                this.tcModifiedLowerLevelList.push(this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted));
+                                let lowerLevelRow = this.tcDetailService.convertRow(row, row.isDeleted, row.isModified, row.isInserted);
+                                lowerLevelRow.customElementDataMap = this.getUpdatedCustomElementData(row);
+                                this.tcModifiedLowerLevelList.push(lowerLevelRow);
                             }
                         }
                         this.updateRows(fromTransactMaterial);
@@ -13289,6 +13295,9 @@ class ShopFloorExecutionController extends ComponentController {
         //         return;
         //     }
         // }
+        if (this.domain.snSetup.validateConfigAfterChange == 'T' && this.validateCustomElementRequiredFields()) {
+            return;
+        }
         saveAttachmentBars([ this.lowerLevelAttachSettings ]).then(() => {
             this.timeout(() => {
                 getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
@@ -14498,7 +14507,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcWorkOrderMap.set(this.domain.selectedWorkOrderData.workOrder, this.domain.selectedWorkOrderData);
         this.snUpperLevelMap = new Map();
         this.issuedQuantityMap.clear();
-        this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         this.traceabilityEdited = false;
@@ -14517,6 +14525,9 @@ class ShopFloorExecutionController extends ComponentController {
             }
             dataGrid.endUpdate();
         }
+        this.getUILayoutForLowerLevel().then(() => {
+            this.getTcLowerLevelListForMassDataEntry();
+        });
         angular.element("#recordTraceabilityModal").modal("show");
         this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
     }
@@ -18041,6 +18052,8 @@ class ShopFloorExecutionController extends ComponentController {
                 const hasTc = data.itemList.filter(item => item && item.lowerConfigurationList && item.lowerConfigurationList.length).length;
                 if (hasTc) {
                     this.tcDetailService.updateTcDetailData(data.itemList, this, workOrder, true);
+                    this.addCustomElementDataToLowerLevelRecords();
+                    this.addCustomElementColumnsToLowerLevelGrid();
                     oneOrMoreWorkOrderHasOpenTc = true;
                 }
             }
@@ -18815,6 +18828,233 @@ class ShopFloorExecutionController extends ComponentController {
                 self.cancelCustomElementsData();
             }
         }, 300);
+    }
+
+    getUILayoutForLowerLevel() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   "tcDetail",
+            "typeCode":     "SN",
+            "typeRev":      this.snSetupObj.snsetupSn,
+            "businessUnit": this.userData.businessUnit
+        };
+        return super.loadUILayout(params).then(result => {
+            if (result & result.mesasge) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (result && angular.isString(result.layoutObject)) {
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if (uiLayoutObj) {
+                    this.lowerLevelView = uiLayoutObj.lowerLevelView;
+                    return this.getCustomElementsForLowerLevel();
+                }
+            }
+        });
+    }
+
+    getCustomElementsForLowerLevel() {
+        this.lowerLevelCustomElementIds = this.lowerLevelView.map(item => item.id);
+        let params = {
+            "moduleFk":     1,
+            "moduleRev":    this.snSetupObj.snsetupSn,
+            "moduleSn":     this.snSetupObj.snsetupSn,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName":   "SN",
+            "screenName":   "tcDetail"
+        };
+        return this.tcDetailService.getAllCustomElements(params).then(data => {
+            if (data.message) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.lowerLevelIdToElementMap = {};
+                data.elements.forEach(item => {
+                    if (this.lowerLevelCustomElementIds.includes(item.elementId)) {
+                        item.isRequired = (item && item.isRequired === "T") ? true : false;
+                        if (item.attributes) {
+                            let lData = JSON.parse(item.attributes);
+                            for (let key in lData) {
+                                item[key] = lData[key];
+                            }
+                        }
+                        this.lowerLevelIdToElementMap[item.elementId] = item;
+                    }
+                });
+                console.log(this.lowerLevelIdToElementMap);
+            }
+        });
+    }
+
+    addCustomElementDataToLowerLevelRecords() {
+        for (let i = 0; i < this.tcLowerLevelList.length; i++) {
+            this.lowerLevelCustomElementIds.forEach(key => {
+                switch (this.lowerLevelIdToElementMap[key].elementType) {
+                    case 'input':
+                    case 'checkbox':
+                    case 'dropdown':
+                        this.tcLowerLevelList[i][key] = this.tcLowerLevelList[i].customElementDataMap[key].textValue;
+                        break;
+                    case 'number':
+                        this.tcLowerLevelList[i][key] = this.tcLowerLevelList[i].customElementDataMap[key].numberValue;
+                        break;
+                    case 'date':
+                        this.tcLowerLevelList[i][key] = this.tcLowerLevelList[i].customElementDataMap[key].dateValue;
+                        break;
+                    default:
+                        break;
+                }
+            });
+        }
+    }
+
+    addCustomElementColumnsToLowerLevelGrid() {
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        let columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
+
+        if (this.lowerLevelCustomElementIds) {
+            this.lowerLevelCustomElementIds.forEach(key => {
+                let columnObj = null;
+                switch (this.lowerLevelIdToElementMap[key].elementType) {
+                    case 'input':
+                        columnObj = {
+                            "alignment":    'center',
+                            "dataField":    this.lowerLevelIdToElementMap[key].elementId.toString(),
+                            "caption":      this.lowerLevelIdToElementMap[key].label,
+                            "allowEditing": !this.recordIsViewOnly,
+                            "visible":      true
+                        };
+                        break;
+                    case 'number':
+                        columnObj = {
+                            "alignment":    'center',
+                            "dataType":     'number',
+                            "dataField":    this.lowerLevelIdToElementMap[key].elementId.toString(),
+                            "caption":      this.lowerLevelIdToElementMap[key].label,
+                            "allowEditing": !this.recordIsViewOnly,
+                            "visible":      true
+                        };
+                        break;
+                    case 'date':
+                        columnObj = {
+                            "alignment":    'center',
+                            "dataType":     'date',
+                            "dataField":    this.lowerLevelIdToElementMap[key].elementId.toString(),
+                            "caption":      this.lowerLevelIdToElementMap[key].label,
+                            "allowEditing": !this.recordIsViewOnly,
+                            "visible":      true
+                        };
+                        break;
+                    case 'dropdown':
+                        columnObj = {
+                            "alignment":    'center',
+                            "dataField":    this.lowerLevelIdToElementMap[key].elementId.toString(),
+                            "caption":      this.lowerLevelIdToElementMap[key].label,
+                            "allowEditing": !this.recordIsViewOnly,
+                            "visible":      true,
+                            "lookup":       {
+                                "dataSource": this.lowerLevelIdToElementMap[key].dropdownselection
+                            }
+                        };
+                        break;
+                    case 'checkbox':
+                        columnObj = {
+                            "alignment":          'center',
+                            "dataType":           'boolean',
+                            "dataField":          this.lowerLevelIdToElementMap[key].elementId.toString(),
+                            "caption":            this.lowerLevelIdToElementMap[key].label,
+                            "allowEditing":       !this.recordIsViewOnly,
+                            "visible":            true,
+                            "calculateCellValue": function (data) {
+                                let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;
+                                return cellvalue;
+                            },
+                            "setCellValue": function (rowData, value) {
+                                var newValue = (value == true ? 'T' : 'F');
+                                this.defaultSetCellValue(rowData, newValue);
+                            }
+                        };
+                        break;
+                    default:
+                        break;
+                }
+                let editorOptions = {};
+                if (!this.isNullOrUndefined(this.lowerLevelIdToElementMap[key].maxlength)) {
+                    editorOptions.maxLength = this.lowerLevelIdToElementMap[key].maxlength;
+                }
+                if (!this.isNullOrUndefined(this.lowerLevelIdToElementMap[key].numMinValue)) {
+                    editorOptions.min = Number(this.lowerLevelIdToElementMap[key].numMinValue);
+                }
+                if (!this.isNullOrUndefined(this.lowerLevelIdToElementMap[key].numMaxValue)) {
+                    editorOptions.max = Number(this.lowerLevelIdToElementMap[key].numMaxValue);
+                }
+                if (columnObj) {
+                    if (!this.objectIsEmpty(editorOptions)) {
+                        columnObj = {
+                            ...columnObj,
+                            "editorOptions": editorOptions
+                        };
+                    }
+                    columns.push(columnObj);
+                }
+            });
+        }
+
+        let state = dataGrid.state();
+        dataGrid.option("columns", columns);
+        dataGrid.state(state);
+        dataGrid.refresh();
+    }
+
+    validateCustomElementRequiredFields() {
+        this.requiredCustomElementWarningMessage = "";
+        for (let id in this.tcLowerLevelList) {
+            for (let key in this.tcLowerLevelList[id]) {
+                this.setRequiredCustomElementFieldLabelForWarning(this.tcLowerLevelList[id][key], key);
+            }
+        }
+        if (this.isNullOrEmptyString(this.requiredCustomElementWarningMessage)) {
+            return false;
+        } else {
+            this.domain.messageDialogBoxService.show(this.requiredCustomElementWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return true;
+        }
+    }
+
+    setRequiredCustomElementFieldLabelForWarning(value, key) {
+        if (this.lowerLevelIdToElementMap[key] && this.lowerLevelIdToElementMap[key].isRequired && this.isNullOrEmptyZeroAsNotNull(value)) {
+            let str = this.getVariMessage("ENTER_VALUE_FOR_REQUIRED_CUSTOM_DATA_FIELD").replace("%1%", this.lowerLevelIdToElementMap[key].label);
+            if (!this.requiredCustomElementWarningMessage.includes(str)) {
+                this.requiredCustomElementWarningMessage += str + '\n';
+            }
+        }
+    }
+
+    getUpdatedCustomElementData(lowerLevel) {
+        if (!lowerLevel.customElementDataMap) {
+            lowerLevel.customElementDataMap = {};
+        }
+        this.lowerLevelCustomElementIds.forEach(key => {
+            if (!lowerLevel.customElementDataMap[key]) {
+                lowerLevel.customElementDataMap[key] = {};
+            }
+            switch (this.lowerLevelIdToElementMap[key].elementType) {
+                case 'input':
+                case 'checkbox':
+                case 'dropdown':
+                    lowerLevel.customElementDataMap[key].textValue = lowerLevel[key];
+                    break;
+                case 'number':
+                    lowerLevel.customElementDataMap[key].numberValue = lowerLevel[key];
+                    break;
+                case 'date':
+                    lowerLevel.customElementDataMap[key].dateValue = this.frmtDateDetailedToDate(lowerLevel[key], true);
+                    break;
+                default:
+                    break;
+            }
+            lowerLevel.customElementDataMap[key].screenName = this.name;
+            lowerLevel.customElementDataMap[key].elementId = this.lowerLevelIdToElementMap[key].elementId;
+            lowerLevel.customElementDataMap[key].guiElementsFk = this.lowerLevelIdToElementMap[key].guiElementsPk;
+        });
+        return lowerLevel.customElementDataMap;
     }
 }
 

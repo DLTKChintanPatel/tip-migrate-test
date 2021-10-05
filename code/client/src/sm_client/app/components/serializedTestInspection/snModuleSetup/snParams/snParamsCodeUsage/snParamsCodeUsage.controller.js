@@ -1,4 +1,4 @@
-// LINT_TAG 821BED69309F0852AB6FC91BA7BEA066DB4EBC9D8AA474900C8A764B63436730
+// LINT_TAG 6B5F479A0060FB06D07919CD75203734FA57D2C334F059D64C79F9F6E0322ED0
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -45,7 +45,7 @@ class SnParamsCodeUsageController extends SnParamsController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
+                    if (this.domain.dataChanged && (!super.getGoingToState().includes("snparams") || super.getGoingToState().includes("snparamsuiconfig"))) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snTypeParamsCodeUsageWarningModal' ).modal( 'show' );
