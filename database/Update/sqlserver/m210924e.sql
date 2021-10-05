@@ -26,20 +26,24 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	IF NOT EXISTS (SELECT * FROM sysobjects WHERE name = 'CONDTNL_FRMT_EMAIL_HIST')
+	SET @ex = dbo.tableExists('CONDTNL_FRMT_EMAIL_HIST');
+	IF @ex < 1
+	BEGIN
 		CREATE TABLE CONDTNL_FRMT_EMAIL_HIST (
 		  CONDTNL_FRMT_EMAIL_HIST_PK NUMERIC(10,0) IDENTITY (1,1) NOT NULL,
 		  CONDITIONAL_FORMAT_ID NUMERIC(10,0) NOT NULL, 
 		  REF_TABLE_NAME NVARCHAR(30) NOT NULL,
 		  REF_TABLE_NAME_PK NUMERIC(10,0) NOT NULL,
-		  PROCESSED_DATE DATETIME NOT NULL
+		  PROCESSED_DATE DATETIME NOT NULL,
+		  CONSTRAINT CONDTNL_FRMT_EMAIL_HIST_PK PRIMARY KEY (CONDTNL_FRMT_EMAIL_HIST_PK)
 		);
+	END;
 	
-	IF NOT EXISTS (SELECT * FROM information_schema.table_constraints WHERE constraint_type = 'PRIMARY KEY' and table_name = 'CONDTNL_FRMT_EMAIL_HIST')
-		ALTER TABLE CONDTNL_FRMT_EMAIL_HIST ADD CONSTRAINT CONDTNL_FRMT_EMAIL_HIST_PK PRIMARY KEY (CONDTNL_FRMT_EMAIL_HIST_PK);
-	
-	IF NOT EXISTS (SELECT * FROM sysindexes WHERE name = 'CONDTNL_FRMT_EMAIL_HIST001')
+	SET @ex = dbo.indexExists('CONDTNL_FRMT_EMAIL_HIST', 'CONDTNL_FRMT_EMAIL_HIST001');
+	IF @ex < 1
+	BEGIN
 		CREATE UNIQUE INDEX CONDTNL_FRMT_EMAIL_HIST001 ON CONDTNL_FRMT_EMAIL_HIST (CONDITIONAL_FORMAT_ID, REF_TABLE_NAME, REF_TABLE_NAME_PK);
+	END;	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

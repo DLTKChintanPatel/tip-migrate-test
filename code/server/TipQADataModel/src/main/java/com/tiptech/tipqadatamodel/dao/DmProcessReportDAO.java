@@ -1,4 +1,4 @@
-// LINT_TAG 8B268DF4A40CE3BD73092FFD1084AE61614B20CA8C3D6437CA8230C692C9F9F3
+// LINT_TAG 8EBF546A3CAFBF64BBDC8D1217FCE8681F158F658315C901EBEDFE8BD1262730
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,10 +43,10 @@ public class DmProcessReportDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public DmProcessReport getDmProcessReport(String businessUnit, String pageheader) {
+    public DmProcessReport getDmProcessReport(List<String> buList, String pageheader) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(DmProcessReport.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", buList));
         cr.add(Restrictions.eq("rptHeader", pageheader));
         DmProcessReport dmSubscriptionRelation = (DmProcessReport) cr.uniqueResult();
 

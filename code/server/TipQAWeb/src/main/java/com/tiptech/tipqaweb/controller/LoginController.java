@@ -344,16 +344,21 @@ public class LoginController {
             System.out.println("userParams: " + userParams);
             Map<String, String> userParamsResp = new HashMap<>();
             if(!isNullorEmpty(userParams)) {
-                String[] userParamTokens = userParams.split("\\?");
-                for (String token : userParamTokens) {
-                    if(token.contains("=")) {
-                        String[] keyValue = token.split("=");
-                        if (keyValue.length > 1) {
-                            userParamsResp.put(keyValue[0], keyValue[1]);
+                if(userParams.startsWith("?")) {
+                    //Handle url parameters for record link via saml
+                    userParamsResp.put("urlParams", userParams);
+                } else {
+                    //IP creation using SAML login
+                    String[] userParamTokens = userParams.split("\\?");
+                    for (String token : userParamTokens) {
+                        if(token.contains("=")) {
+                            String[] keyValue = token.split("=");
+                            if (keyValue.length > 1) {
+                                userParamsResp.put(keyValue[0], keyValue[1]);
+                            }
                         }
                     }
                 }
-                response.setUserParameters(userParamsResp);
             }
 
             if(!isNullorEmpty(userParamsResp.get("businessUnit"))) {
@@ -372,7 +377,7 @@ public class LoginController {
             }
 
             System.out.println("userParams: " + userParams);
-            if(!isNullorEmpty(userParams)) {
+            if(!userParamsResp.isEmpty()) {
                 response.setUserParameters(userParamsResp);
             }
 
