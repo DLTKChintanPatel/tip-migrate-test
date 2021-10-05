@@ -1,4 +1,4 @@
-// LINT_TAG 3107D8BF0AB5EBE35B464A1DD4F5D35B456A4119BC51A842698D6F6C2FE30176
+// LINT_TAG ABDEABAFB335AEED404AF6510A1BBBDECC48572F6924CB0A8E18C11E71134425
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6091,13 +6091,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.cmtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmType1135 ? this.userData.menuAccessMap.CMfrmCmType1135.accessType : "N"
                                     },
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
-                                    //     "name":       lang.CM_PROCESS_REPORT_TYPE,
-                                    //     "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
-                                    //     "parentName": "app.apqprocessreporttype",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmProcessReportType1135'),
+                                        "name":       lang.CM_PROCESS_REPORT_TYPE,
+                                        "url":        "app.cmprocessreporttype.cmprocessreporttypelist",
+                                        "parentName": "app.cmprocessreporttype",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmProcessReportType1135 ? this.userData.menuAccessMap.CMfrmCmProcessReportType1135.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmNotificationTemplate1135'),
                                         "name":       lang.NOTIFICATION_TEMPLATE,

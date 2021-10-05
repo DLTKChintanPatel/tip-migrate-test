@@ -1,4 +1,4 @@
-// LINT_TAG CFDD066FE8394B61C720F71246F92D3127AF4B010B33A1AB45F6DECF8A4BCC52
+// LINT_TAG A45CD9443563FBB9DD35C847931D2DFBBE73C00F2FA29E39F402382C7FB0B025
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10741,10 +10741,6 @@ class DataService {
         return this.doPut('cm/deleteCmTypeTaskPlanTempRelRecord', params);
     }
 
-    getCmProcessReportList(params) {
-        return this.doPut('apq/getApqProcessReportList', params);   // Need to replace this with CM Process Report
-    }
-
     getCmTypeReportTypeRelList(params) {
         return this.doPut('cm/getCmTypeReportTypeRelList', params);
     }
@@ -10811,6 +10807,18 @@ class DataService {
 
     deleteCmSubscriptionRelation(params) {
         return this.doPut('subscription/deleteCmSubscriptionRelation', params);
+    }
+
+    getCmProcessReportList(params) {
+        return this.doPut('cm/getCmProcessReportList', params);
+    }
+
+    updateSaveCmProcessReportRecord(params) {
+        return this.doPut('cm/updateSaveCmProcessReportRecord', params);
+    }
+
+    deleteCmProcessReportRecord(params) {
+        return this.doPut('cm/deleteCmProcessReportRecord', params);
     }
 
     static factory($q, $http, restService) {

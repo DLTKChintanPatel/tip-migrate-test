@@ -1,4 +1,4 @@
-// LINT_TAG 525F20FC64A9AA65F27A2E3216CD513C99C309852931281406006F0AF83C7926
+// LINT_TAG 1EE6CB17E4A82C7B23517966A6E6E8348E80C931DC58B9B7EBFB0B118E95F965
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,6 +25,7 @@ import reassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm
 import cmNotificationTemplate from './cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate';
 import cmTaskPlan from './cmTaskPlan/cmTaskPlan';
 import cmSubscription from './cmSubscription/cmSubscription';
+import cmProcessReportType from './cmAdministration/cmModuleSetup/cmProcessReportType/cmProcessReportType';
 
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
@@ -45,7 +46,8 @@ let changeManagement = angular.module('app.changemanagement', [
     cmProcessing.name,
     cmApprovals.name,
     cmNotificationTemplate.name,
-    cmTaskPlan.name
+    cmTaskPlan.name,
+    cmProcessReportType.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
