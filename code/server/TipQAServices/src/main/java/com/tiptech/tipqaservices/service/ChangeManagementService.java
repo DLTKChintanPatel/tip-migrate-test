@@ -821,8 +821,7 @@ public class ChangeManagementService {
                 updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), nextStatus,
                         currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                 session.flush();
-                //TODO: uncomment or remove based on requirement while implementing subscription function
-//                notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, "", nextStatus, emailSentToLogins);
+                notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, "", nextStatus, emailSentToLogins);
                 if (populateResponse) {
                     response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
                     response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));

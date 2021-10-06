@@ -1,4 +1,4 @@
-// LINT_TAG CABD2459D237F2C25DE9498C4BAF21A7540391B9BDF6D06A3B8ABF8E3FA2F392
+// LINT_TAG E0825E38881750758517A8F5B78DF5014D9B222DFB6C25473EFA35D9F5B95D27
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,8 +26,8 @@ public class Nonconform  extends DomainBase {
      private String ncType;
      private Long ncTypeRev;
      private String ncSupplier;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date ncDateDis;
      private String ncnumber;
      private Long modLinkSn;
@@ -38,8 +38,8 @@ public class Nonconform  extends DomainBase {
      private BigDecimal ncQtyNc;
      private BigDecimal ncLotQty;
      private BigDecimal ncQtyInsp;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date ncDateCreat;
      private String ncPo;
      private Long ncLn;
@@ -90,8 +90,8 @@ public class Nonconform  extends DomainBase {
      @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date dueDate;
      private String popupComplete;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)     
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private String planner;

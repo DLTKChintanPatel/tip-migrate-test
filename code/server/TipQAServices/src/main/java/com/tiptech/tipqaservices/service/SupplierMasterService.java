@@ -1,4 +1,4 @@
-// LINT_TAG 945364AD1F1500C2283E8389DCD52C8A7CE7961E6C37B695A15D8744C594969C
+// LINT_TAG 3703E103EA957F0B6AD559B19F42DD103FD5CBE7CF7BEF9641A8871EBD2D9EB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -667,7 +667,8 @@ public class SupplierMasterService {
 //                }
 //            }
         } else if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
-            smRecord = gVendorDAO.getGVendor( request.getVNumber(), request.getBusinessUnit() );
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            smRecord = gVendorDAO.getGVendor( request.getVNumber(), businessUnits );
             if ( smRecord != null ) {
                 response.setMessage( "VENDOR_ALREADY_EXIST" );
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );

@@ -1,4 +1,4 @@
-// LINT_TAG 39BB15A2ED6D28A92BB59A16AFD1B07B5DFB89070C70551E704E1610E3FE6A89
+// LINT_TAG 729570CD4878DDDA6A75F010008C37A0C61B127599EE0406BBA20873DC76E8C6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FmeSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
@@ -3773,13 +3774,12 @@ public class NotificationTemplateService {
     }
 
     private void getCmSubscriptions(Session session, long cmsn, String bu, Set<String> subLogins, Map<String, String> emailByLogin) {
-        List<ApqSubscriptionInfoDTO> subscriptions = subscriptionDAO.getApqSubscriptionListByApqsn(session, cmsn, bu, true);
-        for (ApqSubscriptionInfoDTO dto : subscriptions) {
+        List<CmSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCmSubscriptionListByCmsn(session, cmsn, bu, true);
+        for (CmSubscriptionInfoDTO dto : subscriptions) {
             String login = dto.getLoginid();
             subLogins.add(login);
             emailByLogin.put(login, dto.getEmail());
         }
-        //TODO: need to do after subscription has been completed
     }
 
     private TEmailOptions getEmailOptions(Session session, String businessUnit) throws Exception {
