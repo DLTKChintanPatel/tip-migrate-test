@@ -7,6 +7,7 @@ import 'angular-sanitize';
 import uiConfigDmParentDocument from './dmTypeUiConfigDmParentDocument/dmTypeUiConfigDmParentDocument';
 import template from './dmTypeUiConfig.html!text';
 import controller from '../dmTypeState.controller';
+import languageOptions from "../../../common/languageOptions/languageOptions";
 
 let dmTypeUiConfigComponent = function(){
     return {
@@ -23,6 +24,7 @@ let dmtypeuiconfig = angular.module( 'dmtypeuiconfig', [
     'ui.router',
     'ui.bootstrap',
     uiConfigDmParentDocument.name,
+    languageOptions.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

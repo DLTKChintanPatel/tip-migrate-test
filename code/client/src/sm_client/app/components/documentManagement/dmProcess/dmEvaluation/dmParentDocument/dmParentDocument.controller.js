@@ -1,4 +1,4 @@
-// LINT_TAG 79048A5922704A5AFD8488C0926B466AE8D4EF4EB1E15A36F5CB0767B352C2C6
+// LINT_TAG AE78D2AE66C8ED54605F9CE4C28E25911FA18BB987445E7C74C5344AF0009500
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -3283,6 +3283,21 @@ class DmParentDocumentController extends dmEvaluationController {
                 "helpdoc_key":             "DATE_CLOSED"
             },
         ];
+
+        if (this.isFromUIConfiguration && this.dmtypedomain) {
+            [ ...this.criticalView,
+                ...this.projectView,
+                ...this.classificationView,
+                ...this.linkView,
+                ...this.nonconfomView
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "dmtypedomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
+        }
     }
 
     relinkClick() {

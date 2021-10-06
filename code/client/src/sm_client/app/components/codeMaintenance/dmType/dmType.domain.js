@@ -1,5 +1,5 @@
 
-// LINT_TAG B32DB794FF747FC93E31EFCE86E19E748F7CAE9ABEA9D6974EB88AFC4C85E4FA
+// LINT_TAG 42B1B94A25AEC355B8CFFCA1EC74E647575F5105F05CEEB2BE3D8F865184671C
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -10,6 +10,7 @@ class dmTypeDomain {
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.saveDataDisable = true;
+        this.localizationService = {};
         this.dmType = {};
         this.editedDMType = {};
         this.dmTypeHist = {};
@@ -25,6 +26,7 @@ class dmTypeDomain {
         this.dmTypeListGridData = [];
         this.validNotificationTemplate = true;
         this.allAttachmentBarSettings = [];
+        this.saveDataWarningModalActive = false;
     }
 
     /**Call on new DM Type creation */
