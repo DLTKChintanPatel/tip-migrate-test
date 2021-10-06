@@ -1,4 +1,4 @@
-// LINT_TAG EEC01D1E1A35973B2F7E09BD1AB6C9D421A49BE2F3FB783D5B3C703C714998AB
+// LINT_TAG D6527159FA7FB81ED030151037E907887F91244750D42ADE5A406D3A282D83C0
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -336,9 +336,15 @@ public final class PropertyUtil {
         if(extensionOfLanguageToUpload == null || extensionOfLanguageToUpload.trim().length()<=0) {
             extensionOfLanguageToUpload = DEFAULT_LANGUAGE_EXTENSION;
         }
+        File langDirectory = new File(languageFilesUserDir);
         File userLanguageFileToLoad = new File(languageFilesUserDir + "language.properties."+extensionOfLanguageToUpload);
 
-        if((userLanguageFileToLoad.exists() && userLanguageFileToLoad.isFile()) || userLanguageFileToLoad.createNewFile()) {
+        boolean folderAndFileExists = false;
+        if(langDirectory.exists() || langDirectory.mkdirs()) {
+            folderAndFileExists = (userLanguageFileToLoad.exists() && userLanguageFileToLoad.isFile()) || userLanguageFileToLoad.createNewFile();
+        }
+
+        if(folderAndFileExists) {
             loadPropertiesFromLanguageFile(properties, userLanguageFileToLoad, "user");
             for(KeyLabelDTO label: changes) {
                 properties.setProperty(label.getKey(), label.getLabel());
