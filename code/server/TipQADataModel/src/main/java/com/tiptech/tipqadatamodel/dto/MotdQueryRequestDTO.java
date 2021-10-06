@@ -1,4 +1,4 @@
-// LINT_TAG C64A68CDADDC6E719F53566A10F86B45DD69C142F17A354923AF9AC356EBFE50
+// LINT_TAG F0961C3B252EA0EF5B5FDFE471F1E896A5316C82A48C8A5D1FEDD60BE8A2F8CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,7 @@ public class MotdQueryRequestDTO extends BaseRequestDTO {
     private String appliesToSfe;
     private String appliesToApq;
     private String appliesToFme;
+    private String appliesToCm;
 
     public long getGMotdPk() {
         return GMotdPk;
@@ -276,5 +277,13 @@ public class MotdQueryRequestDTO extends BaseRequestDTO {
 
     public void setAppliesToFme(String appliesToFme) {
         this.appliesToFme = appliesToFme;
+    }
+
+    public String getAppliesToCm() {
+        return appliesToCm;
+    }
+
+    public void setAppliesToCm(String appliesToCm) {
+        this.appliesToCm = appliesToCm;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 49CF1B8CAEA1BA938CFF10FB27DC2377E0609CC503C203111EDA5A5C85D0AE05
+// LINT_TAG C9EBFFD9098FC2D2AD5A0F2EE9184AAE9A54AC605051F05E1284F884E142276F
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -14,6 +14,7 @@ public class GMotdExt extends DomainBase {
     // private String appliesToRsk;
     private String appliesToFme;
     private String appliesToGtStockRooms;
+    private String appliesToCm;
 
      @JsonIgnore
      GMotd gMotd;
@@ -85,6 +86,13 @@ public class GMotdExt extends DomainBase {
         this.appliesToGtStockRooms = appliesToGtStockRooms;
     }
 
+    public String getAppliesToCm() {
+        return appliesToCm;
+    }
+
+    public void setAppliesToCm(String appliesToCm) {
+        this.appliesToCm = appliesToCm;
+    }
 }
 
 

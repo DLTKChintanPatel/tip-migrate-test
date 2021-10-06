@@ -1,4 +1,4 @@
-// LINT_TAG 6DF77DBAB2789719995BA16D230C4400A5D94145E38C60864D9CE7F7C68DF781
+// LINT_TAG 462A0BBE4E53E81A6B20BE3340CDA2F126FAE98244B55EC6FF1A12728CE5815C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1879,7 +1879,8 @@ public class AccessControlDAO extends BaseDAO {
             String appliesToSfe,
             String dmvUnrestricted,
             String appliesToApq,
-            String appliesToFme
+            String appliesToFme,
+            String appliesToCm
             ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GMotd.class, "GMotd");
@@ -1976,6 +1977,10 @@ public class AccessControlDAO extends BaseDAO {
 
         if (!isNullorEmpty(appliesToFme)) {
             cr.add(Restrictions.eq("gMotdExt.appliesToFme", appliesToFme));
+        }
+
+        if (!isNullorEmpty(appliesToCm)) {
+            cr.add(Restrictions.eq("gMotdExt.appliesToCm", appliesToCm));
         }
 
         List<GMotd> response = cr.list();

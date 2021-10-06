@@ -1,4 +1,4 @@
-// LINT_TAG 3D8EE4C6B53FD83984303BF8DA2DA5DB5C5C20AA2F8D6B103D15C5161181DE9
+// LINT_TAG 7226B4C8D365349FF5C7D26DF07F20C4F6EAE04F3701B9D1269A984BB4E62872
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1260,7 +1260,8 @@ public class AccessControlService {
                 request.getAppliesToSfe(),
                 request.getDmvUnrestricted(),
                 request.getAppliesToApq(),
-                request.getAppliesToFme()
+                request.getAppliesToFme(),
+                request.getAppliesToCm()
                 ));
         return response;
     }
