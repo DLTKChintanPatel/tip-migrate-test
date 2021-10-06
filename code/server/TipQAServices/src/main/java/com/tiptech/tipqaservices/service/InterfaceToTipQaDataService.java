@@ -1,4 +1,4 @@
-// LINT_TAG B5E8A7B2502D49DAC1B2F5D7A0448C13FCC3A9830F62D31E852821A4F48BA276
+// LINT_TAG B68B9CD746A141F475FE189FFD0365948CCB51ABCBD7CB27107C1DAAE74F40CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7313,7 +7313,7 @@ public class InterfaceToTipQaDataService {
                             updatedSecAndApprGrps = true;
                         }
                         TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
-                        copyProperties(tmPersonnel, tmPersonnelAudit, getNullPropertyNames(tmPersonnel));
+                        copyProperties(tmPersonnel, tmPersonnelAudit);
                         tmPersonnelAuditDAO.saveOrUpdatePersonnel(tmPersonnelAudit, true, agentInfo, logId, logs);
                     } catch (Exception ex) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error saving TM " + uniqueIdentifier, logs);
@@ -7376,8 +7376,8 @@ public class InterfaceToTipQaDataService {
                     }
                     //BUM ENDS
                 } else if (!("A".equals(stgPersonnel.getTmAcRecord())) && isNullorEmpty(stgPersonnel.getPersonnelId())) {
-                    errorMessage = "Not Creating Personnel Record,because Personnel Id is null.";
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    errorMessage = "Personnel Record Creation failed due to personnel Id being null.";
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage,
                             logs);
                     personnelIdSkipped = true;
@@ -7450,8 +7450,8 @@ public class InterfaceToTipQaDataService {
                             errorMessage = ex.getMessage();
                         }
                         //ACIDS UPDATE ENDS
-                        stgPersonnelBums = tmPersonnelBumDAO.getStgPersonnelBumByLoginId(agentInfo,
-                                stgPersonnel.getLoginid(), logId, logs);
+                        stgPersonnelBums = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelIdOrLoginId(agentInfo,
+                                stgPersonnel.getLoginid(), logId, logs, stgPersonnel.getPersonnelId());
                         if (stgPersonnelBums == null || stgPersonnelBums.isEmpty()) {
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                     "Personnel record: " + stgPersonnel.getPersonnelId() + " No Login BUM Record found",
@@ -7697,18 +7697,19 @@ public class InterfaceToTipQaDataService {
                         "Security group: " + securityGrp + " creation failed due to " + readErrorMessageFromLanguageFile(response.getMessage()), logs);
             } else if("INACTIVE_SECURITY_GROUP_EXIST".equals(response.getMessage()) || "ACTIVE_SECURITY_GROUP_EXIST".equals(response.getMessage())) {
                 AcSecurityGroupDTO securityGrpDetails = getSecurityGrp(securityGrp, stgPersonnel.getDfltBusinessUnit());
-                if(!securityGrpsRelWithLoginid.contains(securityGrp)) {
-                    addLoginIdSecurityGroupRelation(securityGrpDetails, stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
-                    securityGrpsRelWithLoginid.add(securityGrp);
-                }
+                populateSecurityGroupRelation(securityGrpsRelWithLoginid,securityGrpDetails, stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
             } else {
-                if(!securityGrpsRelWithLoginid.contains(securityGrp)) {
-                    addLoginIdSecurityGroupRelation(request.getSecurityGroup(), stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
-                    securityGrpsRelWithLoginid.add(securityGrp);
-                }
+                populateSecurityGroupRelation(securityGrpsRelWithLoginid, request.getSecurityGroup(), stgPersonnel.getLoginid(), stgPersonnel.getDfltBusinessUnit());
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Created Security group: " + securityGrp, logs);
             }
+        }
+    }
+
+    private void populateSecurityGroupRelation(List<String> securityGrpsRelWithLoginid, AcSecurityGroupDTO securityGroupDTO, String loginid, String businessUnit) throws Exception{
+        if(!securityGrpsRelWithLoginid.contains(securityGroupDTO.getSecurityGroup())) {
+            addLoginIdSecurityGroupRelation(securityGroupDTO, loginid, businessUnit);
+            securityGrpsRelWithLoginid.add(securityGroupDTO.getSecurityGroup());
         }
     }
 

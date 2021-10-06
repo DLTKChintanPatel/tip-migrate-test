@@ -1,4 +1,4 @@
-// LINT_TAG F8457A65791735E2C1055F8329B14EABEB8485DC7D80BDBCB8A892618B206BFA
+// LINT_TAG E7AC7C044AD009B39F18C8AFFB645E13EE851B60DD801528CF3A812BF3B76C92
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -108,11 +110,22 @@ public class TmPersonnelBumDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<StgPersonnelBum> getStgPersonnelBumByLoginId(AgentInfoDTO agentInfo, String loginid,long logId, List<AgentLogDTO> logs) {
+    public List<StgPersonnelBum> getStgPersonnelBumByPersonnelIdOrLoginId(AgentInfoDTO agentInfo, String loginid, long logId, List<AgentLogDTO> logs, String personnelId) {
+        if(StringHelper.isNullorEmpty(personnelId) && StringHelper.isNullorEmpty(loginid)) {
+            return null;
+        }
         List<StgPersonnelBum> stgPersonnelBums = null;
+
         try {
             List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+            if(personnelId != null) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.NULL, "personnelId", null));
+            }
+            if(StringHelper.isNullorEmpty(personnelId)) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+            }
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             stgPersonnelBums = queryList(StgPersonnelBum.class, conditions);
 

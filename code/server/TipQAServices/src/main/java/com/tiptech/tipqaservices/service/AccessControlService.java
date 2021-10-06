@@ -1,4 +1,4 @@
-// LINT_TAG 3F9E8562506FA375689767DB7E58CBEC13AAFDF08769526C1B462E252A51B6D8
+// LINT_TAG 80A80C83295EA51C7CD4388896880B26EF7EBD5A5316104176C3B74C27F14C94
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -367,35 +367,33 @@ public class AccessControlService {
         List<AcIdSecgrpRel> deletedSecurityGroups = request.getDeletedSecurityGroups();
         for (AcIdSecgrpRel group : deletedSecurityGroups) {
             group.setDateModified(dateUtils.getCurrentUTCDate());
-            try {
-                group.setWhoModified(userInfo.getLoginId());
-            } catch (BeanCreationException ex) {
-                group.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-            }
+            group.setWhoModified(getWhoModifiedInfo());
         }
 
         List<AcIdSecgrpRel> insertedSecurityGroups = request.getInsertedSecurityGroups();
         for (AcIdSecgrpRel group : insertedSecurityGroups) {
             group.setDateModified(dateUtils.getCurrentUTCDate());
-            try {
-                group.setWhoModified(userInfo.getLoginId());
-            } catch (BeanCreationException ex) {
-                group.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-            }
+            group.setWhoModified(getWhoModifiedInfo());
         }
 
         List<AcIdSecgrpRel> updatedSecurityGroups = request.getUpdatedSecurityGroups();
         for (AcIdSecgrpRel group : updatedSecurityGroups) {
             group.setDateModified(dateUtils.getCurrentUTCDate());
-            try {
-                group.setWhoModified(userInfo.getLoginId());
-            } catch (BeanCreationException ex) {
-                group.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-            }
+            group.setWhoModified(getWhoModifiedInfo());
         }
 
         response = accessControlDAO.saveLoginIdSecurityGroupListData(request);
         return response;
+    }
+
+    String getWhoModifiedInfo() {
+        String whoModifiedInfo = "";
+        try {
+            whoModifiedInfo = userInfo.getLoginId();
+        } catch (BeanCreationException ex) {
+            whoModifiedInfo = EnumTypes.LOG_MESSAGE.SYSTEM.getValue();
+        }
+        return  whoModifiedInfo;
     }
 
     public LoginIdExportLicenseResponseDTO getLoginIdExportLicenseList(BaseLoginIdRequestDTO request) {

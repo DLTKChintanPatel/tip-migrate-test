@@ -1,4 +1,4 @@
-// LINT_TAG 6D164F14A9E87796C64F24C92A99399CB596DC3544798E8EAB5D697186E4F94F
+// LINT_TAG 744EEA0C5B703F862CFE08E4180F02470CF0D170A1F9D73E6ADBDACDFCD5B81
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -86,12 +86,6 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
                 return;
             }
             Map<String, String> activeDirToStgTableMap = getActiveDirToStgTableMap(hostToQAOptions.activeDirDatabaseFieldMapForPersonnel);
-            String unMappedColumns = listOfFieldsNeedsToBeMapped(activeDirToStgTableMap);
-            if (!isNullorEmpty(unMappedColumns)) {
-                agentLog.addAgentLogDetails(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        "Unable to continue Integration Active Directory. Please add proper Active Directory mapping for " + unMappedColumns + ".");
-                return;
-            }
             try {
                 currentDate = populateStgPersonnel(activeDirectoryContext, activeDirToStgTableMap, agentInfo, logId, hostLastImportDate, logDTO, lastRan);
             } finally {
@@ -121,24 +115,6 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         }
 
         return emptyActiveDirConnectionFields.size() > 0 ? emptyActiveDirConnectionFields.stream().collect(Collectors.joining(",")) : "";
-    }
-
-    private String listOfFieldsNeedsToBeMapped(Map<String, String> activeDirToStgTableMap) {
-        List<String> columnsMustHaveActiveDirAttr = getListOfPriorityFieldsThatNeedsToHaveADAttr();
-        List<String> columnsDoesNotHaveActiveDirAttr = new ArrayList<>();
-        for (String column : columnsMustHaveActiveDirAttr) {
-            if (!activeDirToStgTableMap.containsKey(column) || activeDirToStgTableMap.get(column) == null) {
-                columnsDoesNotHaveActiveDirAttr.add(column);
-            }
-        }
-        return columnsDoesNotHaveActiveDirAttr.size() > 0 ? columnsDoesNotHaveActiveDirAttr.stream().collect(Collectors.joining(",")) : "";
-    }
-
-    private List<String> getListOfPriorityFieldsThatNeedsToHaveADAttr() {
-        List<String> listOfColumnsName = new ArrayList<>();
-        listOfColumnsName.add("PERSONNEL_ID");
-        listOfColumnsName.add("LOGINID");
-        return listOfColumnsName;
     }
 
     private LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration, InterfaceAgentLogDTO logDTO) throws Exception {
@@ -299,7 +275,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         if(!isNullorEmpty(mappingForPersonnel) && !isNullorEmpty(mappingForLoginId)) {
             return "B";
         }
-        return isNullorEmpty(mappingForPersonnel) ? "A" : "T";
+        return isNullorEmpty(mappingForLoginId) ? "T" : "A";
     }
 
 
