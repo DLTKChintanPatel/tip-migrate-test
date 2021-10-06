@@ -1,4 +1,4 @@
-// LINT_TAG 97CCB84E0D3337DB8F3E6D4CE9CC7868BEBEF2C26BFD2C7A5E9CE43ABCD934F5
+// LINT_TAG 9CE21FD9AED8BF90489D5A6CBFBAFB4D778AAA94C8659BC5C2DE0CE4E8F801D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -38,7 +38,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         context = this;
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK" ];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM" ];
         this.selectedModule = this.module[0];
         this.getFavoriteTreeView = function (selectedModule) {
             console.log("selectedModule", selectedModule);
@@ -96,6 +96,9 @@ class AppController extends ComponentController {
                     break;
                 case 'TCM':
                     self.dmTreeGridList = self.favorite.tcmMenu;
+                    break;
+                case 'CM':
+                    self.dmTreeGridList = self.favorite.cmMenu;
                     break;
                 default:
                     self.dmTreeGridList = [];
@@ -1794,7 +1797,7 @@ class AppController extends ComponentController {
     getDefaultFavoriteMenu() {
         this.favorite.acMenu = this.favorite.amMenu = this.favorite.caMenu = this.favorite.chMenu = this.favorite.dmMenu = this.favorite.fmeMenu = this.favorite.gtMenu =
             this.favorite.ipMenu = this.favorite.ncMenu = this.favorite.riMenu = this.favorite.rskMenu = this.favorite.smMenu = this.favorite.snMenu =
-            this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = this.favorite.apqMenu = [];
+            this.favorite.spcMenu = this.favorite.tmMenu = this.favorite.tcmMenu = this.favorite.mdMenu = this.favorite.apqMenu = this.favorite.cmMenu = [];
         if (this.vari) {
             this.favorite.acMenu = this.getACMenu();
             this.favorite.amMenu = this.getAMMenu();
@@ -1814,6 +1817,7 @@ class AppController extends ComponentController {
             this.favorite.mdMenu = this.getMDMenu();
             this.favorite.apqMenu = this.getAPQMenu();
             this.favorite.tcmMenu = this.getTCMMenu();
+            this.favorite.cmMenu = this.getCMMenu();
         }
     }
 
@@ -6467,6 +6471,13 @@ class AppController extends ComponentController {
             if ((this.openedModules.filter(row => row === "TM")).length == 0) {
                 modList = modList.filter(row => row.appliesToTm === "T");
                 this.openedModules.push("TM");
+            } else {
+                modList = [];
+            }
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getChangeManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            if ((this.openedModules.filter(row => row === "CM")).length == 0) {
+                modList = modList.filter(row => row.appliesToCm === "T");
+                this.openedModules.push("CM");
             } else {
                 modList = [];
             }
