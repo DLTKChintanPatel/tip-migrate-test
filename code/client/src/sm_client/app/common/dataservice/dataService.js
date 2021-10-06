@@ -10801,6 +10801,18 @@ class DataService {
         return this.doPut('tc/dataCapture/getSavedData', params);
     }
 
+    getCmSubscriptionList(params) {
+        return this.doPut('subscription/getCmSubscriptionList', params);
+    }
+
+    updateSaveCmSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveCmSubscriptionRelation', params);
+    }
+
+    deleteCmSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteCmSubscriptionRelation', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

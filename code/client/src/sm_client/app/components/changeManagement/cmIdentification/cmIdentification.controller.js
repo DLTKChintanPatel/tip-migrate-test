@@ -1,4 +1,4 @@
-// LINT_TAG 89CF35E306CAD6287AF4CC3602C9F0050BAD4D74E32AEB63C9F8FE36763E9E2E
+// LINT_TAG C7F3D4F9270796C8A7FC10ADC41849D43DBA8B303AD0F78608F4259EBCBDF516
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -467,7 +467,7 @@ class ChangeManagementIdentificationController extends ChangeManagementControlle
                 this.cmRecord.supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.cmRecord.supplierList.length == 1 && !this.cmRecord.caSupplier) {
+                    if (this.cmRecord.supplierList.length == 1 && !this.cmRecord.cmSupplier) {
                         this.cmRecord.cmSupplier = this.cmRecord.supplierList[0];
                         this.lookUpUIElementById.cmSupplier.isReadOnly = true;
                     } else if (this.cmRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
