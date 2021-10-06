@@ -119,7 +119,7 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STEP_ORDER}}</label>
-                                <input type="number" class="form-control" ng-model="vm.dataObject.stepOrder" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="text" validate-number class="form-control" ng-model="vm.dataObject.stepOrder" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off" min="-9999999999" max="9999999999">
                             </div>
                             <div ng-if="vm.dataObject.isSerialOnly">
                                 <label>{{vm.vari[0].ENDING_SN}}</label>
@@ -134,7 +134,7 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
-                                <input type="number" class="form-control" ng-model="vm.dataObject.stepOrderSub" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="text" validate-number class="form-control" ng-model="vm.dataObject.stepOrderSub" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off" min="-9999999999" max="9999999999">
                             </div>
                             <div class="has-feedback">
                                 <label>{{vm.vari[0].PART_NUMBER}}</label> <span class="required"> *</span>

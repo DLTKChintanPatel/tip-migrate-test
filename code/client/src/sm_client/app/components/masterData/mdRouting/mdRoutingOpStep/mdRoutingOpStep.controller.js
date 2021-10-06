@@ -1,4 +1,4 @@
-// LINT_TAG 5715D2851B08EDADC78AE0E9F701ED0F6541E8689F48254EF43920034C42022E
+// LINT_TAG 69FDAD3D25CC0A4E0432F781AB6607A67A78D169A3EE228BE7D413BB8B6AEEAA
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -852,10 +852,14 @@ class mdRoutingOpStepController extends mdRoutingController {
     getListGridColumns(lang) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "caption":      lang.STEP_ORDER,
-                "allowEditing": !this.domain.isRouteReadOnly
+                "alignment":     'center',
+                "dataField":     'stepOrder',
+                "caption":       lang.STEP_ORDER,
+                "allowEditing":  !this.domain.isRouteReadOnly,
+                "editorOptions": {
+                    "max": 9999999999,
+                    "min": -9999999999
+                }
             },
             {
                 "alignment":    'center',
@@ -864,10 +868,14 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "allowEditing": !this.domain.isRouteReadOnly
             },
             {
-                "alignment":    'center',
-                "dataField":    'stepOrderSub',
-                "caption":      lang.SUB_STEP_ORDER,
-                "allowEditing": !this.domain.isRouteReadOnly
+                "alignment":     'center',
+                "dataField":     'stepOrderSub',
+                "caption":       lang.SUB_STEP_ORDER,
+                "allowEditing":  !this.domain.isRouteReadOnly,
+                "editorOptions": {
+                    "max": 9999999999,
+                    "min": -9999999999
+                }
             },
             {
                 "alignment":    'center',
