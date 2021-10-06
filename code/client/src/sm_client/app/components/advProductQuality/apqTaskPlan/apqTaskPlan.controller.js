@@ -1,4 +1,4 @@
-// LINT_TAG EC3FE135AA9827DECAB40A84B220F6E1E0B4A6AB0838AAF364BE12D1BAA79A5C
+// LINT_TAG ABFAD95C52B118216661F3ADE29FD5DAD447BBC55141FA5F116566F278BD288A
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -617,20 +617,10 @@ class ApqTaskPlanController extends AdvProductQualityController {
         angular.element('#ApqTaskCodeModal').modal('show');
         if (this.apqTaskCodeGridData && this.apqTaskCodeGridData.length > 0) {
             dataGrid.selectRows(this.apqTaskCodeGridData[0], false ).then(() => {
-                setTimeout(()=> {
+                this.timeout(()=> {
                     this.scrollToSelectedListRow(dataGrid, 0);
-                    dataGrid.refresh();
-                    dataGrid.repaint();
                 }, 300);
             });
-        }
-    }
-
-    scrollToSelectedListRow(dataGrid, rowIndex) {
-        if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            dataGrid.pageIndex(pageIndex);
         }
     }
 

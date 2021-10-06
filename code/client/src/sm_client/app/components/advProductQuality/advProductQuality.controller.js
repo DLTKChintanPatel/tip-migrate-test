@@ -1,4 +1,4 @@
-// LINT_TAG 2FD890D5D0B8346CEC86F7F0632D010B1E6A66CC5E316DB0CAE5B4E41687F471
+// LINT_TAG BD77F6BB15045FC7B6FAA9C55333477C6523B247F10AA2675AE9B36515275D26
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1747,6 +1747,14 @@ class AdvProductQualityController extends ComponentController {
         }
 
         return deferred.promise;
+    }
+
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            dataGrid.pageIndex(pageIndex);
+        }
     }
 }
 
