@@ -1,4 +1,4 @@
-// LINT_TAG B1363E127A542459F01F74CFE828647237F16DDCF348C36793486A45ED63FCCF
+// LINT_TAG 6334CDC55E511AB439A668DAD3404F46C33017FF0703CFAB098ACD37D02488B6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -684,7 +684,7 @@ public class TestInspectService {
             String[] excludedProperties = {"isCommentRevised", "commentsText", "isActive", "snSetupPk", "snsetupSn"};
 
             isUpdated = (PropertyHelper.isModified(snSetupFromDb, reqSnSetup, false, excludedProperties)
-                || ("T".equalsIgnoreCase(reqSnSetup.getIsCommentRevised())));
+                || ("T".equalsIgnoreCase(reqSnSetup.getIsCommentRevised())) || "T".equals(request.getUiConfigChanges()));
             snsetupSn = snSetupFromDb.getSnsetupSn();
         }
         if(isUpdated) {
