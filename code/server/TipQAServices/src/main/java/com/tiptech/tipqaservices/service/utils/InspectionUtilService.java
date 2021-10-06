@@ -1,4 +1,4 @@
-// LINT_TAG 1E11F5B1679832D68C03435B94BED4702FD3F6531FCD2B3C9B0C64499B7BCFF1
+// LINT_TAG D33C83851EF2B1022E9842777F4D21D64248BFD53CB9FA0CE91EA1B692C8515
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,8 +67,8 @@ public class InspectionUtilService {
             String businessUnit,
             String masterBusinessUnit,
             String operationCode,
-            int stepOrder,
-            int subStepOrder,
+            long stepOrder,
+            long subStepOrder,
             boolean updateQty,
             BigDecimal inspectionQty, BigDecimal scrapQty, String whoModified, Date modifiedDate) throws Exception {
         return updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode, stepOrder, subStepOrder,
@@ -79,8 +79,8 @@ public class InspectionUtilService {
             String businessUnit,
             String masterBusinessUnit,
             String operationCode,
-            int stepOrder,
-            int subStepOrder,
+            long stepOrder,
+            long subStepOrder,
             boolean updateQty,
             BigDecimal inspectionQty,
             BigDecimal scrapQty,
@@ -101,7 +101,7 @@ public class InspectionUtilService {
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
         if(gWorkOrders != null){
-            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Integer.toString(stepOrder), Integer.toString(subStepOrder),businessUnit, "");
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Long.toString(stepOrder), Long.toString(subStepOrder),businessUnit, "");
             if(gWorkOrderOperationSteps != null){
                 if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                     gWorkOrders.setWorkOrderStatus("WIP");
@@ -221,8 +221,8 @@ public class InspectionUtilService {
             String workOrder,
             String businessUnit,
             String operationCode,
-            int stepOrder,
-            int subStepOrder,
+            long stepOrder,
+            long subStepOrder,
             BigDecimal inspectionQty, BigDecimal rejectQuantity, BigDecimal ncrQuantity, String whoModified, Date modifiedDate) throws Exception {
 
         if (StringHelper.isNullorEmpty(workOrder)
@@ -236,7 +236,7 @@ public class InspectionUtilService {
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
         if(gWorkOrders != null){
-            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Integer.toString(stepOrder), Integer.toString(subStepOrder),businessUnit, "");
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Long.toString(stepOrder), Long.toString(subStepOrder),businessUnit, "");
             if(gWorkOrderOperationSteps != null){
                 if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                     gWorkOrders.setWorkOrderStatus("WIP");

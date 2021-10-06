@@ -1,17 +1,16 @@
-// LINT_TAG E85E05FB1E71E43702B2B6056C421C86A29DBFDDFA33DDE6B08C65C5612CC329
+// LINT_TAG 894E60C0989437F2393007D0DCED187765B7C5F973F8298E278E86E14583B13D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
-import com.tiptech.tipqadatamodel.dao.TipqaNotificationsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -29,13 +28,13 @@ import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NCLetterDTO;
 import com.tiptech.tipqadatamodel.dto.NCTypeDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.dto.NonconformCloseRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformCloseResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformCloseSaveRequestDTO;
@@ -47,21 +46,21 @@ import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.util.ArrayList;
-import java.util.Date;
-
-import java.util.List;
-
-import static java.util.Objects.isNull;
-import static java.util.Objects.nonNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
 
 @Service(value = "NonconformanceClosureService")
 @Scope("singleton")
@@ -87,9 +86,6 @@ public class NonconformanceClosureService {
 
     @Autowired
     private MemosDAO memosDAO;
-
-    @Autowired
-    private TipqaNotificationsDAO tipquaNotificationsDAO;
 
     @Autowired
     private UserDAO userDAO;
@@ -261,7 +257,6 @@ public class NonconformanceClosureService {
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String loginId = request.getLoginId();
-        String notifyAuthorWhenCls = request.getNotifyAuthorWhenCls();
         String ncWhoResp = request.getNcWhoResp();
         boolean canCloseIP = false;
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
@@ -542,8 +537,8 @@ public class NonconformanceClosureService {
                 ipInspection.getWorkOrder(),
                 businessUnit,
                 ipInspection.getOperationCode(),
-                ((ipInspection.getStepOrder() != null) ? Math.toIntExact(ipInspection.getStepOrder()): 0),
-                ((ipInspection.getStepOrderSub() != null) ? Math.toIntExact(ipInspection.getStepOrderSub()): 0),
+                ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder().longValue(): 0L),
+                ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub().longValue(): 0L),
                 acceptQty,
                 rejectQty,
                 BigDecimal.ZERO,
