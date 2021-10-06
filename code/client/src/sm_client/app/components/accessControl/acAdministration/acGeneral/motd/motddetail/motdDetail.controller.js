@@ -1,4 +1,4 @@
-// LINT_TAG D68965E8C34DE8D7F56BBF0071FBEEBF822559B44CDAF60CE8A18FC0D320683D
+// LINT_TAG 6839556372E36ACCFC72A3A235BD6AD91DBD3603D140AEE1EB2AB3279749A415
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -167,6 +167,10 @@ class MotdDetailController extends MotdController {
             },
             "FME": {
                 "propertyName": "gMotdExt.appliesToFme",
+                "enabled":      true,
+            },
+            "CM": {
+                "propertyName": "gMotdExt.appliesToCm",
                 "enabled":      true,
             },
         };
