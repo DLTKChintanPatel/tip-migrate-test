@@ -1,4 +1,4 @@
-// LINT_TAG DEC5D8495A6021BEAADD71328E9ADBA9A70D2F11CDAE18C17371277548DD485B
+// LINT_TAG FAD1DAAB811E0BB112C10A5DB4AB138C8A403755BCA46CD0FCE5445050704266
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
@@ -1121,6 +1121,25 @@ public class RiCriteriaDAO extends BaseDAO{
             riSpecCriteria.setCritSn(zNextIdRiCrit.getNextId());
         }
         session.saveOrUpdate(riSpecCriteria);
+    }
+
+    public List<RiCriteria> getRiSpecificCritByCritSnList(Session session, List<Long> critSnList, String businessUnit){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * \n");
+        sql.append(" FROM RI_CRITERIA ric \n" );
+        sql.append("   WHERE CRIT_SN in :critSnList \n" );
+        sql.append("    AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM RI_CRITERIA ric2\n");
+        sql.append("                    WHERE ric.CRIT_SN = ric2.CRIT_SN)\n");
+        sql.append( "   AND BUSINESS_UNIT = :businessUnit \n" );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("critSnList", critSnList);
+        query.addEntity(RiCriteria.class);
+
+        List<RiCriteria> riCriteriaList =  query.list();
+
+        return riCriteriaList;
     }
     
 }

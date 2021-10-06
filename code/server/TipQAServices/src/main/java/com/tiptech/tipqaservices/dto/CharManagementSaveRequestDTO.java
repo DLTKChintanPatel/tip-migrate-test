@@ -1,15 +1,15 @@
-// LINT_TAG 34806A851B89FB63BBB5AA2BBE9481F05E9216B77186AB1429E0FE23824D6609
+// LINT_TAG 1E0A39CA0DEA565FE9EC4C61268CAA81D92FBBAFA9E66D98D6C6C98C08265563
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GCharManagement;
+import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GCharMngmntBubbleResultDTO;
 
 import java.util.List;
 
 public class CharManagementSaveRequestDTO extends BaseRequestDTO {
     private GCharManagement charManagement;
-    private List<GCharMngmntBubbleResultDTO> bubbles;
+    private List<GCharMngmntBubbles> bubbles;
     private Boolean newRecord;
     private String moduleType;
 
@@ -29,11 +29,11 @@ public class CharManagementSaveRequestDTO extends BaseRequestDTO {
         this.newRecord = newRecord;
     }
 
-    public List<GCharMngmntBubbleResultDTO> getBubbles() {
+    public List<GCharMngmntBubbles> getBubbles() {
         return bubbles;
     }
 
-    public void setBubbles(List<GCharMngmntBubbleResultDTO> bubbles) {
+    public void setBubbles(List<GCharMngmntBubbles> bubbles) {
         this.bubbles = bubbles;
     }
 
