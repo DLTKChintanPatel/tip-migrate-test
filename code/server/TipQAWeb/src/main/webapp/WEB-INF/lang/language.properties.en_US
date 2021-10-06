@@ -11185,3 +11185,7 @@ WARN_USER_NOTIFICATION_TEMPLATE = Warn User Notification Template
 FIELD_ALSO_APPLIES_TO_CM_TASK_PLANNING_ESCALATION=* \= Field also applies to CM Task Planning Escalation
 SEND_EMAILS_WITH_CM_REASSIGNMENTS = Send Emails with CM Reassignments
 LOCK_THE_RELEASE_THE_SECONDARY_DOCUMENT_INSTEAD_OF_THEPRIMARY_IF_IT_EXISTS_CHECK_BOX=Lock the "Release the secondary document instead of the primary if it exists" Check box
+LOWER_LEVEL_DATA_SEGMENTS = Lower Level Data Segments
+CM_SUBSCRIPTIONS = CM Subscriptions
+CMSN = CMSN
+CM_SUBSCRIPTION_RELATION_NOT_FOUND = The CM Subscription Relation Record was not found.

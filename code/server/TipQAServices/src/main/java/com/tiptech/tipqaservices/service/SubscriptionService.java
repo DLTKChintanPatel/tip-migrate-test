@@ -1,10 +1,11 @@
-// LINT_TAG 3F87AA7ABBC38317B397CEFC6C45A739FB6DE66279E4C6743ADCEBD3E2ED6C01
+// LINT_TAG A81C049C73DE462C89AE2B4CEC4A38612D994F4B5F73AEFC7884E7E8DD11D434
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.ApqSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.ChSubscriptionRelation;
+import com.tiptech.tipqadatamodel.domain.CmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.FmeSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.RskSubscriptionRelation;
 import com.tiptech.tipqadatamodel.dto.ApqSubscriptionInfoDTO;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.CaSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.FmeSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
@@ -31,6 +33,11 @@ import com.tiptech.tipqaservices.dto.CaSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeSubscriptionListRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeSubscriptionListResponseDTO;
@@ -227,6 +234,56 @@ public class SubscriptionService {
             response.setMessage("APQ_SUBSCRIPTION_RELATION_NOT_FOUND");
         } else {
             subscriptionDAO.deleteObject(apqSubscriptionRelationToDelete);
+        }
+        return response ;
+    }
+
+    public CmSubscriptionListResponseDTO getCmSubscriptionList(CmSubscriptionListRequestDTO request){
+        CmSubscriptionListResponseDTO response = new CmSubscriptionListResponseDTO();
+        response.setSubscriptions(subscriptionDAO.getCmSubscriptionListByCmsn(null, request.getCmsn(),
+                request.getBusinessUnit(), false));
+        return response;
+    }
+
+    public CmSubscriptionSaveUpdateResponseDTO updateSaveCmSubscriptionRelation(CmSubscriptionSaveUpdateRequestDTO request) throws Exception {
+        CmSubscriptionSaveUpdateResponseDTO response = new CmSubscriptionSaveUpdateResponseDTO();
+        CmSubscriptionInfoDTO cmSubscriptionRelation = request.getCmSubscriptionRelation();
+        CmSubscriptionRelation newCmSubscriptionRelation = subscriptionDAO.getCmSubscriptionRelationByCmSnLoginId(cmSubscriptionRelation.getLoginid(),
+                cmSubscriptionRelation.getCmsn(), cmSubscriptionRelation.getBusinessUnit());
+        if (request.isIsNew() && !Objects.isNull(newCmSubscriptionRelation)) {
+            response.setMessage("A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER");
+            return response;
+        } else {
+            newCmSubscriptionRelation = new CmSubscriptionRelation();
+        }
+
+        validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(cmSubscriptionRelation.getLoginid());
+
+        if(isNullorEmpty(validationResp.getMessage())){
+            cmSubscriptionRelation.setWhoModified(userInfo.getLoginId());
+            cmSubscriptionRelation.setDateModified(utilDAO.getCurrentUTCDate());
+            BeanUtils.copyProperties(cmSubscriptionRelation, newCmSubscriptionRelation);
+            subscriptionDAO.saveOrUpdate(newCmSubscriptionRelation);
+            newCmSubscriptionRelation = subscriptionDAO.getCmSubscriptionRelationByCmSnLoginId(cmSubscriptionRelation.getLoginid(),
+                    cmSubscriptionRelation.getCmsn(), cmSubscriptionRelation.getBusinessUnit());
+            cmSubscriptionRelation.setCmSubscriptionRelationPk(newCmSubscriptionRelation.getCmSubscriptionRelationPk());
+            response.setCmSubscriptionRelation(cmSubscriptionRelation);
+        } else {
+            response.setMessage(validationResp.getMessage());
+        }
+
+        return response ;
+    }
+
+    public BaseDTO deleteCmSubscriptionRelation(CmSubscriptionDeleteRequestDTO request) {
+        BaseDTO response = new CmSubscriptionSaveUpdateResponseDTO();
+        CmSubscriptionRelation cmSubscriptionRelationToDelete = subscriptionDAO.getCmSubscriptionRelationByCmSnLoginId(request.getLoginId(),
+                request.getCmsn(), request.getBusinessUnit());
+
+        if (Objects.isNull(cmSubscriptionRelationToDelete)) {
+            response.setMessage("CM_SUBSCRIPTION_RELATION_NOT_FOUND");
+        } else {
+            subscriptionDAO.deleteObject(cmSubscriptionRelationToDelete);
         }
         return response ;
     }

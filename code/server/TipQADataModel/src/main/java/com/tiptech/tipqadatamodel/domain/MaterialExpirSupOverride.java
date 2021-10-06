@@ -1,6 +1,11 @@
-// LINT_TAG C0900A159D3C3CBD13365C9C9812A123E697B1BF4F61EAA2EFB952A2647CE28C
+// LINT_TAG E1D50F81157B974994031E93710B5AE98C196D3AA634A92CB054473FA398D420
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -14,6 +19,8 @@ public class MaterialExpirSupOverride extends DomainBase{
     private Long overrideAttachmentGrp;
     private String whoApproved;
     private String overriddenFor;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateApproved;
     private String businessUnit;
     
