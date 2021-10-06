@@ -9,10 +9,10 @@
                 <div style="margin-top:5px; margin-bottom:5px;">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
+                            <tipqa-ui-label element="vm.inspectionRemarksLabelElement" lang="vm.vari[0]" parent-selector=".col-sm-12" class="tipui-label tipui-checkbox-label" sibling-selector-to-negate="#lotResultContainerZoom"></tipqa-ui-label>
                             <!-- <textarea id="lotResult" name="" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText"
                                 class="form-control" style="height:150px" ng-change="vm.valueChanged()" ng-disabled="vm.fieldReadOnly"></textarea> -->
-                            <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
+                            <label id="lotResultContainerZoom" ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
                             <div id="lotResultContainer" dx-html-editor="vm.getEditorConfigForLotRes()"
                             ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:0')" ></div>
                         </div>
@@ -39,23 +39,23 @@
                                     </div>
                                     <div class="col-md-7">
                                         <div class="equal-margin has-feedback">
-                                            <input type="checkbox" ng-disabled="true" ng-readonly="true"
+                                            <input id="riApproved" type="checkbox" ng-disabled="true" ng-readonly="true"
                                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.riApproved"/>
-                                            {{vm.vari[0].INSPECTION_APPROVED}}</label>
+                                            <tipqa-ui-label element="vm.inspectionApprovedLabelElement" lang="vm.vari[0]" parent-selector=".equal-margin" class="tipui-checkbox-label tipui-label" sibling-selector-to-negate="#riApproved"></tipqa-ui-label>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <div class="equal-margin has-feedback">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVED_BY}}">{{vm.vari[0].APPROVED_BY}}</label>
+                                        <div class="equal-margin has-feedback tipui-has-feedback">
+                                            <tipqa-ui-label element="vm.approvedByLabelElement" lang="vm.vari[0]" parent-selector=".equal-margin" class="tipui-label"></tipqa-ui-label>
                                             <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
                                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.drilldownApprovedBy()"><i class="glyphicon glyphicon-info-sign"></i></span>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="equal-margin has-feedback">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_APPROVED}}">{{vm.vari[0].DATE_APPROVED}}</label>
+                                            <tipqa-ui-label element="vm.dateApprovedLabelElement" lang="vm.vari[0]" parent-selector=".equal-margin" class="tipui-label"></tipqa-ui-label>
                                             <input type="text" class="form-control" ng-model="vm.domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
                                         </div>
                                     </div>

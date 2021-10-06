@@ -9,13 +9,15 @@ import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownFo
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 import riLabel from '../../receivingInspectionModals/riLabel/riLabel';
 import DataSegmentFindForm from './../../../common/dataSegmentFindForm/dataSegmentFindForm';
+import tipqaUiLabel from '../../../common/tipqaUiLabel/tipqaUiLabel';
 
 let RINonTraceableResult = angular.module('RINonTraceableResult', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name,
     riLabel.name,
-    DataSegmentFindForm.name
+    DataSegmentFindForm.name,
+    tipqaUiLabel.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

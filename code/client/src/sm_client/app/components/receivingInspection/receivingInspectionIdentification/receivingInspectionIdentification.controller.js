@@ -1,4 +1,4 @@
-// LINT_TAG 591744FDE6A3EEBEB9D90DE2AAA22C0FF6413D48FA8D7B69911B896E062E056
+// LINT_TAG 2D9864C58CB701AC8CC93D01508F6D5CAD00AC5D39A79469758EBB28409EB79E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1862,6 +1862,14 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isValidationIconVisible": false,
             },
         ];
+        if (this.isFromRiUIConfig && this.riParametersDomain) {
+            [ ...this.revisionView, ...this.criticalView ].forEach(element => {
+                if (element) {
+                    element.localizationServiceName = "riParametersDomain.localizationService";
+                    element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
+                }
+            });
+        }
     }
 
     valueChanged() {

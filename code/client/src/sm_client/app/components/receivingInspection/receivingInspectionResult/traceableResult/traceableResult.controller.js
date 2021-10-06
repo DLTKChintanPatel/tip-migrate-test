@@ -581,6 +581,30 @@ class TraceableResultController extends RIResultController {
             "ngClickEventName":    "openLocationCodeFindForm",
         },
         ];
+        if (this.isFromRiUIConfig && this.riParametersDomain) {
+            [...this.quantityView, ...this.criticalView ].forEach(element => {
+                if (element) {
+                    element.localizationServiceName = "riParametersDomain.localizationService";
+                    element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
+                }
+            });
+        }
+        
+        this.inspectionRemarksLabelElement = this.createTipUiElementForNonUiConfigLabel("INSPECTORS_REMARKS");
+        this.inspectionApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("INSPECTION_APPROVED");
+        this.approvedByLabelElement = this.createTipUiElementForNonUiConfigLabel("APPROVED_BY");
+        this.dateApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("DATE_APPROVED");
+    }
+
+    createTipUiElementForNonUiConfigLabel(displayLabelID) {
+        let element =  {
+            displayLabelID
+        }
+        if (this.isFromRiUIConfig && this.riParametersDomain) {
+            element.localizationService = this.riParametersDomain.localizationService;
+            element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
+        }
+        return element;
     }
 
     nonOpenAllowed () {
