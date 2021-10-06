@@ -1,4 +1,4 @@
-// LINT_TAG 6983EAEA02C049FDD83F359DE87AABAA2E7DD590413FB9E5A491293EE1F5F211
+// LINT_TAG 525F20FC64A9AA65F27A2E3216CD513C99C309852931281406006F0AF83C7926
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,10 +24,12 @@ import changeManagementFindForm from '../common/changeManagementFindForm/changeM
 import reassigneeFindForm from  '../common/reassigneeFindForm/reassigneeFindForm';
 import cmNotificationTemplate from './cmAdministration/cmModuleSetup/cmNotificationTemplate/cmNotificationTemplate';
 import cmTaskPlan from './cmTaskPlan/cmTaskPlan';
+import cmSubscription from './cmSubscription/cmSubscription';
 
 let changeManagement = angular.module('app.changemanagement', [
     'ui.router',
     'ui.bootstrap',
+    cmSubscription.name,
     messageDialogBox.name,
     tipAdminUIDrawer.name,
     tipqaUi.name,
@@ -43,7 +45,7 @@ let changeManagement = angular.module('app.changemanagement', [
     cmProcessing.name,
     cmApprovals.name,
     cmNotificationTemplate.name,
-    cmTaskPlan.name,
+    cmTaskPlan.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

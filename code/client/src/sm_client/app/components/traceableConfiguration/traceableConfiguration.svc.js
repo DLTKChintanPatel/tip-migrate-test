@@ -1,4 +1,4 @@
-// LINT_TAG 9965DF2BF208B5BC92334F89BEC965830507C582B85754B403906CDF3B6B9D39
+// LINT_TAG C8E087813FD6DBBA7A78B237BCDB4C0B6A4B4C756CEC098D07C2115908C44874
 'use strict';
 
 class TraceableConfigurationService {
@@ -24,6 +24,10 @@ class TraceableConfigurationService {
 
     getTcmInventoryListByInventories(params) {
         return this.dataService.getTcmInventoryListByInventories(params).then(result => result.data);
+    }
+
+    getValidationResultForUpplorLevel (params ) {
+        return this.dataService.getValidationResultForUpplorLevel(params).then( result => result.data );
     }
 
     static factory ( dataService ) {

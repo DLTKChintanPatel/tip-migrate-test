@@ -10793,6 +10793,26 @@ class DataService {
         return this.doPut('cm/updateCmApprovalCommentsAndAttach', params);
     }
 
+    saveCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/getSavedData', params);
+    }
+
+    getCmSubscriptionList(params) {
+        return this.doPut('subscription/getCmSubscriptionList', params);
+    }
+
+    updateSaveCmSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveCmSubscriptionRelation', params);
+    }
+
+    deleteCmSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteCmSubscriptionRelation', params);
+    }
+    
     getCmVoidList(params) {
         return this.doPut('cm/getCmVoidList', params);
     }
