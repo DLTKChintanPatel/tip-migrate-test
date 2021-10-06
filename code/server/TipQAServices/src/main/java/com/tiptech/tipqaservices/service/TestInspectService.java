@@ -1,4 +1,4 @@
-// LINT_TAG 6334CDC55E511AB439A668DAD3404F46C33017FF0703CFAB098ACD37D02488B6
+// LINT_TAG 68185831E2BA324173BF72AE76D1EFDEA058688884DE986BF45561AE23E72939
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -333,9 +333,11 @@ public class TestInspectService {
             gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(req.getSerialNumber(),
                     req.getPartNumber(), req.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
         }
-        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(gSerialAssign.getWorkOrder(), businessUnits);
-        response.setgWorkOrders(gWorkOrders);
-        response.setgSerialAssign(gSerialAssign);
+        if (!isNull(gSerialAssign)) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(gSerialAssign.getWorkOrder(), businessUnits);
+            response.setgWorkOrders(gWorkOrders);
+            response.setgSerialAssign(gSerialAssign);
+        }
         return response;
     }
 
