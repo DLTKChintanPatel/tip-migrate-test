@@ -1,9 +1,10 @@
-// LINT_TAG BAD5BB2795751FB656A7DB4B14A00BA970E9DC29415A83A4551678B8D3AC710F
+// LINT_TAG FE187570054CEB5058703305E3FA64901971180F64D9664D68C84A2D09847BC5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CharManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CharManagementDrawingDAO;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.CharManagementBubblesDTO;
@@ -53,9 +55,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -223,21 +223,23 @@ public class CharManagementService {
     private CharManagementCompleteResponseDTO createRiCriteriaRecords(Session session, List<GCharMngmntBubbles> bubblesList,
                                                      GCharManagement record, Date curDate) throws Exception {
         CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
-        List<RiCriteria> criteriaList = new ArrayList<>();
-        Map<String, Long> criteriaToBubble = new HashMap<>();
         RiSetup riSetup = riCriteriaDAO.getRiSetup(record.getBusinessUnit());
+        List<Long> critSnList = new ArrayList<>();
         bubblesList = bubblesList.stream()
                 .sorted(Comparator.comparingLong(GCharMngmntBubbles::getBubbleNo)).collect(Collectors.toList());
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
             for (GCharMngmntBubbles bubble : bubblesList) {
-                if ("H".equals(bubble.getBubbleType()) || "C".equals(bubble.getBubbleState())) {
-                    continue;
-                }
                 JsonNode critRows = JsonHelper.stringToJSON(bubble.getCritRecordList());
                 JsonNode propertiesRows = JsonHelper.stringToJSON(bubble.getCharDimProperties());
 
                 for (int i = 0; i < critRows.size(); i++) {
                     JsonNode critRow = critRows.get(i);
+                    if ("H".equals(bubble.getBubbleType()) || "C".equals(bubble.getBubbleState())) {
+                        if (critRow.has("critSn")) {
+                            critSnList.add(critRow.get("critSn").asLong());
+                        }
+                        continue;
+                    }
                     JsonNode property = propertiesRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
                     RiCriteria riCriteria;
@@ -259,40 +261,45 @@ public class CharManagementService {
                     riCriteria.setCritCode(critCode.asText());
                     riCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(property.toString()));
                     riCriteria.setCritRev(1L);
-                    setValuesFromJson("RI", critRow, record.getBusinessUnit());
+                    RiCriteria criteria = setValuesFromJson("RI", critRow, record.getBusinessUnit());
+                    BeanUtils.copyProperties(criteria, riCriteria);
                     setCriteriaDefaultValues(riCriteria, null, null);
                     setRiCriteriaApproval(riCriteria, riSetup, curDate);
                     riCriteriaDAO.saveRiSpecCriteria(session, riCriteria);
-                    criteriaToBubble.put(riCriteria.getCritCode(), bubble.getBubbleNo());
-                    if (i == 0) {
+                    ((ObjectNode) critRow).put("critSn", riCriteria.getCritSn());
+                    critSnList.add(riCriteria.getCritSn());
+                    ((ObjectNode) property).put("moduleType", "RI");
+                    if (i == critRows.size() - 1) {
                         bubble.setBubbleState("C");
+                        bubble.setCritRecordList(critRows.toString());
+                        bubble.setCharDimProperties(propertiesRows.toString());
                         charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate));
                     }
-                    criteriaList.add(riCriteria);
                 }
             }
         }
-        response.setRiCriteriaList(criteriaList);
-        response.setCriteriaToBubbleMap(criteriaToBubble);
+        response.setRiCriteriaList(riCriteriaDAO.getRiSpecificCritByCritSnList(session, critSnList, record.getBusinessUnit()));
         return response;
     }
 
     private CharManagementCompleteResponseDTO createIpCriteriaRecords(Session session, List<GCharMngmntBubbles> bubblesList,
                                                      GCharManagement record, Date curDate) throws Exception {
         CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
-        List<IpCriteria> criteriaList = new ArrayList<>();
-        Map<String, Long> criteriaToBubble = new HashMap<>();
+        List<Long> critSnList = new ArrayList<>();
         IpSetup ipSetup = inspectionDAO.getIpSetup(record.getBusinessUnit());
         if (!isNull(bubblesList) && !bubblesList.isEmpty()) {
             for (GCharMngmntBubbles bubble : bubblesList) {
-                if ("H".equals(bubble.getBubbleType())) {
-                    continue;
-                }
                 JsonNode critRows = JsonHelper.stringToJSON(bubble.getCritRecordList());
                 JsonNode propertiesRows = JsonHelper.stringToJSON(bubble.getCharDimProperties());
 
                 for (int i = 0; i < critRows.size(); i++) {
                     JsonNode critRow = critRows.get(i);
+                    if ("H".equals(bubble.getBubbleType()) || "C".equals(bubble.getBubbleState())) {
+                        if (critRow.has("critSn")) {
+                            critSnList.add(critRow.get("critSn").asLong());
+                        }
+                        continue;
+                    }
                     JsonNode property = propertiesRows.get(i);
                     JsonNode critCode = critRow.get("critCode");
                     String partRevision = "T".equals(ipSetup.getIgnorePartRev()) ? "N/A" : record.getPartRevision();
@@ -307,21 +314,24 @@ public class CharManagementService {
                     ipCriteria.setCritCode(critCode.asText());
                     ipCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(property.toString()));
                     ipCriteria.setCritRev(1L);
-                    setValuesFromJson("IP", critRow, record.getBusinessUnit());
+                    RiCriteria criteria = setValuesFromJson("IP", critRow, record.getBusinessUnit());
+                    PropertyHelper.copyProperties(criteria, ipCriteria, PropertyHelper.getNullPropertyNames(criteria));
                     setCriteriaDefaultValues(null, ipCriteria, ipSetup);
                     setIpCriteriaApproval(ipCriteria, ipSetup, curDate);
                     inspectionDAO.saveOnlyIpCriteriaAndHist(session, ipCriteria, true);
-                    criteriaToBubble.put(ipCriteria.getCritCode(), bubble.getBubbleNo());
-                    if (i == 0) {
+                    ((ObjectNode) critRow).put("critSn", ipCriteria.getCritSn());
+                    critSnList.add(ipCriteria.getCritSn());
+                    ((ObjectNode) property).put("moduleType", "RI");
+                    if (i == critRows.size() - 1) {
                         bubble.setBubbleState("C");
+                        bubble.setCritRecordList(critRows.toString());
+                        bubble.setCharDimProperties(propertiesRows.toString());
                         charManagementDAO.saveOrUpdateBubble(session, prepareBubbleToSave(bubble, curDate));
                     }
-                    criteriaList.add(ipCriteria);
                 }
             }
         }
-        response.setIpCriteriaList(criteriaList);
-        response.setCriteriaToBubbleMap(criteriaToBubble);
+        response.setIpCriteriaList(inspectionDAO.getIpSpecificCritByCritSnList(session, critSnList, record.getBusinessUnit()));
         return response;
     }
 
@@ -401,8 +411,10 @@ public class CharManagementService {
         }
         if ("IP".equals(moduleType) && node.has("attachmentGrpViewable")) {
             AttachmentResponseDTO attachmentResponse = getRiAttachment(node.get("attachmentGrpViewable").asLong(), businessUnit);
-            criteria.setAttachmentGrpViewable(insertIpAttachment(attachmentResponse, businessUnit));
-            attachmentsDAO.deleteHardAttachments("RI", attachmentResponse.getAttachmentGrp(), businessUnit);
+            if (!isNull(attachmentResponse) && attachmentResponse.getAttachmentGrp() > 0L) {
+                criteria.setAttachmentGrpViewable(insertIpAttachment(attachmentResponse, businessUnit));
+                attachmentsDAO.deleteHardAttachments("RI", attachmentResponse.getAttachmentGrp(), businessUnit);
+            }
         }
         return criteria;
     }
@@ -490,6 +502,16 @@ public class CharManagementService {
         bubble.setRevision(bubble.getgCharMngmntBubblesPk() == 0L ? 1L : bubble.getRevision() + 1L);
         bubble.setWhoModified(userInfo.getLoginId());
         bubble.setDateModified(curDate);
+        if ("I".equals(bubble.getrStatus())) {
+            JsonNode critRows = JsonHelper.stringToJSON(bubble.getCritRecordList());
+            for (int i = 0; i < critRows.size(); i++) {
+                JsonNode critRow = critRows.get(i);
+                if (critRow.has("attachmentGrpViewable")) {
+                    attachmentsDAO.deleteHardAttachments("RI", critRow.get("attachmentGrpViewable").asLong(),
+                            bubble.getBusinessUnit());
+                }
+            }
+        }
         return bubble;
     }
 
@@ -512,7 +534,8 @@ public class CharManagementService {
         attachmentRequestDTO.setModuleType("RI");
         attachmentRequestDTO.setrStatus("A");
 
-        return attachmentsDAO.getAttachment(attachmentRequestDTO);
+        List<AttachmentResponseDTO> list = attachmentsDAO.getAttachmentList(attachmentRequestDTO);
+        return !isNull(list) && !list.isEmpty() ? list.get(0) : null;
     }
 
     private long insertIpAttachment(AttachmentResponseDTO response, String businessUnit) throws SQLException {
