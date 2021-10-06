@@ -1,4 +1,4 @@
-// LINT_TAG B97BAE3E30BABD01045039717A1488631C664961F4801F4CC7438BD160EDA455
+// LINT_TAG B876F03EF6D6D8C6F5DCFAD637B7169767F12A635AB8149BC9187CFC0D4E65AB
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -177,7 +177,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             "planRevision":          this.domain.workInstructions.header.planRevision ? this.domain.workInstructions.header.planRevision : null,
             "changeEventNum":        this.domain.workInstructions.selectedWo ? this.domain.workInstructions.selectedWo.changeEventNum : 0,
         };
-        this.domain.workInstructions.specificInstructionsHeaderText = "";
+        this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText ? this.domain.workInstructions.specificInstructionsHeaderText : "";
         if (this.domain.workInstructions.queryType == 'routing') {
             params = {
                 ...params,
@@ -186,7 +186,6 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             };
             this.concatenateAllSpecificInstructions();
         }
-        this.domain.customDataCaptureView = [];
         this.domain.workInstructions.specificInstructionsHeader = params;
         this.domain.workInstructions.recordEdited = true;
         this.domain.workInstructions.textEdited = true;
@@ -196,7 +195,6 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     loadElement () {
-        this.domain.customDataCaptureView = [];
         let params = {
             "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
