@@ -1,4 +1,4 @@
-// LINT_TAG 81F6E98C199231B5F756AF94273C6CEFFF8424544E4013E8760B5725840FF38E
+// LINT_TAG 65431D901D237760E7498E1DBD13DCAADD6778BD900A572F9F3CC5CDF083958A
 /**
  * Base controller class
  */
@@ -2417,6 +2417,16 @@ class ComponentController {
             return false;
         }
         return true;
+    }
+
+    validateUnAuthorizedMBUAccess(menuItem, errorMsg) {
+        let buIsMasterBu = this.userData.businessUnitObj.buIsMasterBu == 'T';
+        if (buIsMasterBu) {
+            let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { "data": message });
+            return false;
+        }
+        return this.validateUnAuthorizedAccess(menuItem, errorMsg);
     }
 
     //https://spin.atomicobject.com/2016/01/04/javascript-math-precision-decimals/
