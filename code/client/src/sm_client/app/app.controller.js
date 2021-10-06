@@ -1,4 +1,4 @@
-// LINT_TAG 3107D8BF0AB5EBE35B464A1DD4F5D35B456A4119BC51A842698D6F6C2FE30176
+// LINT_TAG 97CCB84E0D3337DB8F3E6D4CE9CC7868BEBEF2C26BFD2C7A5E9CE43ABCD934F5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2791,7 +2791,7 @@ class AppController extends ComponentController {
                                 "module":     "RI"
                             },
                             {
-                                "isVisible":  this.userCanViewPage('RIfrmRiRecord70'),
+                                "isVisible":  this.userCanViewPage('RIfrmRiRecord70') && this.userData.businessUnitObj.buIsMasterBu == 'F',
                                 "name":       lang.RECEIVING_INSPECTION_MAINTENANCE,
                                 "url":        "app.rimaintenance.rimaintenancelist",
                                 "parentName": "app.rimaintenance",
