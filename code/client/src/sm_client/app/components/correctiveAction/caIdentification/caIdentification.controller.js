@@ -1,4 +1,4 @@
-// LINT_TAG FF9B92E6E8AC5BE128CDB9FD90438182EECC89B87BCD7E7FDDF07D3D26D8D3FF
+// LINT_TAG 3FF4027B3B7EFD8DD6B9E363480B682F8F94FC58DD94BB91F69DE9DEC97B06D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1589,8 +1589,21 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caData.gpartCriticalityList.forEach(function (code) {
                 self.caRecord.partCriticalityList.push(code.partCriticalityCode);
             });
-            self.caRecord.partCriticalityList.sort();
+        } else {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "rStatus":      "A" 
+            };
+            this.dataService.listPartCriticalities(params).then(result => result.data).then(data => {
+                if (data.partCriticalityList) {
+                    this.caData.gpartCriticalityList = data.partCriticalityList; 
+                    data.partCriticalityList.forEach(code => {
+                        self.caRecord.partCriticalityList.push(code.partCriticalityCode);
+                    });
+                }
+            });
         }
+        self.caRecord.partCriticalityList.sort();
     }
 
     updateReleaseNum() {
