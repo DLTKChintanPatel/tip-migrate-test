@@ -1,6 +1,6 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-sm-10 pull-right">
+        <div class="col-sm-12 pull-right">
             <div class="row margin-btn-rows">
                 <div class="col-sm-4" style="margin-left: 0px;margin-right: 0px">
                     <div class="col-sm-2">
@@ -17,7 +17,7 @@
                     <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited || vm.isScreenReadOnly" type="button" name="button" ng-click="vm.resetBubbles()">
                         {{vm.vari[0].RESET}}</button>
                 </div>
-                <div class="col-sm-5" style="margin-left: 0px;margin-right: 0px">
+                <div class="col-sm-4" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.globalTolerances()">
                         {{vm.vari[0].GLOBAL_TOLERANCES}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.default()">
@@ -25,9 +25,11 @@
                     <button class="btn btn-sm btn-primary" ng-disabled="vm.completeDisabled()" type="button" name="button" ng-click="vm.complete()">
                         {{vm.vari[0].COMPLETE}}</button>
                 </div>
-                <div class="col-sm-2" style="margin-left: 0px;margin-right: 0px">
+                <div class="col-sm-3" style="margin-left: 0px;margin-right: 0px">
                     <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.cropNamePlate()">
                         {{vm.vari[0].TOGGLE_OVERLAY}}</button>
+                    <button class="btn btn-sm btn-primary" ng-disabled="vm.domain.recordEdited" type="button" name="button" ng-click="vm.openDrawingSegments()">
+                        {{vm.vari[0].DRAWING_SEGMENTS}}</button>
                 </div>
             </div>
         </div>   
@@ -317,7 +319,7 @@
             <div class="modal-body">
                 <div class='row margin-btn-rows'>
                     <div class="pull-right">
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK}}" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK}}" ng-click="vm.defaultModalOkClicked()" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
                 <div class='row'>
@@ -674,14 +676,14 @@
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
                         <input type="text" ng-model="vm.charManagementRecord.xAxisSegmentStart" 
-                            maxlength="2" class="form-control"/>
+                            maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
                     </div>
                     <div class="col-sm-1 col-md-1">
                         <label class="text-center">{{vm.vari[0].TO}}</label>
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
                         <input type="text" ng-model="vm.charManagementRecord.xAxisSegmentEnd" 
-                            maxlength="2" class="form-control"/>
+                            maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
                     </div>
                 </div>
                 <div class="row">
@@ -690,19 +692,19 @@
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
                         <input type="text" ng-model="vm.charManagementRecord.yAxisSegmentStart" 
-                            maxlength="2" class="form-control"/>
+                            maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
                     </div>
                     <div class="col-sm-1 col-md-1">
                         <label class="text-center">{{vm.vari[0].TO}}</label>
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
                         <input type="text" ng-model="vm.charManagementRecord.yAxisSegmentEnd" 
-                            maxlength="2" class="form-control"/>
+                            maxlength="2" class="form-control" ng-change="vm.drawingSegmentChanged()"/>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].ACCEPT}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.drawingSegmentAccept()">{{vm.vari[0].ACCEPT}}</button>
             </div>
         </div>
     </div>
@@ -710,7 +712,7 @@
 
 <!-- Open Criteria modal -->
 <div class="modal" id="openCriteriaModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; width: 80%;">
+    <div class="modal-dialog" role="document" style="margin-top: 60px; width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>

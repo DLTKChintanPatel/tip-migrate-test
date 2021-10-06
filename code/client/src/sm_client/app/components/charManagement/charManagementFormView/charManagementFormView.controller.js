@@ -1,4 +1,4 @@
-// LINT_TAG 945F4F1D9F53F07D3A6A72BEF7EF18F34DE3D1AC0FD1FFC0DE96F66E01E10C35
+// LINT_TAG 1A2BC72E5DAB8478B4924EF72A33108B8203574F2BE284D8E7F635078824C9A0
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -566,7 +566,7 @@ class CharManagementFormViewController extends CharManagementController {
             .then(({ "data": { text } }) => {
                 if (text && self.detectingHighestSegments) {
                     self.updateHigestSeg(self, text);
-                } else if (text && text.length > 2) {
+                } else if (text && (!self.autoScanOngoing || text.length > 2)) {
                     self.postDetection(text);
                 } else {
                     // self.postDetection(text);
@@ -680,7 +680,7 @@ class CharManagementFormViewController extends CharManagementController {
                             self.currentBubbleRowIndex = 0;
                             self.critRecordList = JSON.parse(self.currentBubbleRecord.critRecordList);
                         }
-                        self.charDimEnabled = self.currentBubbleRecord.bubbleState == "N";
+                        self.charDimEnabled = self.currentBubbleRecord.bubbleState == "N" && !self.isScreenReadOnly;
                         self.acceptEditLabel = self.charDimEnabled ? self.getVariMessage("ACCEPT") : self.getVariMessage("EDIT");
                         self.updateCharDim(self, self.currentBubbleRecord.bubbleText);
                         self.prepareHint(self, 1, self.charDimensionsList.length);
@@ -734,7 +734,7 @@ class CharManagementFormViewController extends CharManagementController {
         let originalContext = self.originalCanvas.getContext('2d');
         image.onload = function() {
             if (image.height < 750 && image.width < 1150) {
-                self.messageDialogBoxService.show(self.getVariMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.showWarningMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED");
                 self.cancelChanges();
                 $("#myLoadPanel").dxLoadPanel("instance").hide();
                 return;
@@ -1422,7 +1422,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.dataService.getCharManagementDrawingFile(params)
                 .then(response => {
                     if (response.message) {
-                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        self.showWarningMessage(data.message);
                     } else {
                         if (response.data) {
                             let fileName = self.extractReportFileNameFromHeader(response.headers('Content-Disposition'));
@@ -1449,7 +1449,7 @@ class CharManagementFormViewController extends CharManagementController {
             this.charManagementFormViewService.getCharManagementBubbles(params)
                 .then(data => {
                     if (data.message) {
-                        self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        self.showWarningMessage(data.message);
                     } else {
                         if (data.bubblesList && data.bubblesList.length > 0) {
                             self.domain.bubbleList = data.bubblesList;
@@ -1504,7 +1504,7 @@ class CharManagementFormViewController extends CharManagementController {
             };
             this.charManagementFormViewService.getAqlSampleList(params).then(data =>{
                 if (data.message) {
-                    self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    self.showWarningMessage(data.message);
                 } else {
                     let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
@@ -1544,7 +1544,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.levelList = [];
         this.charManagementFormViewService.getDescriptionListsData().then(data =>{
             if (data.message) {
-                self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.showWarningMessage(data.message);
             } else {
                 self.classCodeList = data.classCodeList;
                 self.levelList = data.inspectionLevelList;
@@ -2048,13 +2048,13 @@ class CharManagementFormViewController extends CharManagementController {
             if (self.isNullOrEmptyString(self.currentBubbleRow.critCode)) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
                 message = message.replace("%1%", this.getVariMessage("CRITERIA_CODE"));
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(message);
                 return;
             }
 
             let message = self.preAcceptValidations();
             if (!self.isNullOrEmptyString(message)) {
-                self.messageDialogBoxService.show(self.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                self.showWarningMessage(message)
                     .then(() => {
                         self.openCriteria();
                     });
@@ -2241,7 +2241,7 @@ class CharManagementFormViewController extends CharManagementController {
                     if (data.failedBubbleNo) {
                         message = message.replace("%1%", data.failedBubbleNo);
                     }
-                    self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    self.showWarningMessage(message);
                 } else {
                     self.criteriaList = data.riCriteriaList ? data.riCriteriaList : [];
                     self.criteriaList = data.ipCriteriaList ? data.ipCriteriaList : self.criteriaList;
@@ -2363,13 +2363,13 @@ class CharManagementFormViewController extends CharManagementController {
                 "reuseAttachGrp": false,
                 "isDmTemplate":   false
             };
-            return self.dataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams) // using dataService to enable the loading screen
+            return self.dataService.updateAttachmentWithMultipart(attachParams.attachmentFile, attachParams, true)
                 .then(response => {
                     if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
                         deferred.resolve(response.data.attachmentGrp);
                     } else if (response.data.message) {
                         let message = this.getVariMessage(response.data.message);
-                        self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        self.showWarningMessage(message);
                         deferred.resolve(0);
                     }
                 });
@@ -2416,7 +2416,7 @@ class CharManagementFormViewController extends CharManagementController {
                 if (this.domain.recordEdited) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(warningMessage);
                 }
                 doLogout = false;
 
@@ -2441,7 +2441,7 @@ class CharManagementFormViewController extends CharManagementController {
             let testViewport = page.getViewport({ "scale": 1 });
 
             if (testViewport.height < 750 && testViewport.width < 1150) {
-                self.messageDialogBoxService.show(self.getVariMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.showWarningMessage("THE_IMPORTED_IMAGE_RESOLUTION_NOT_SUPPORTED");
                 self.cancelChanges();
                 $("#myLoadPanel").dxLoadPanel("instance").hide();
                 return;
@@ -2544,7 +2544,7 @@ class CharManagementFormViewController extends CharManagementController {
         for (let i = 0; i < this.mappedHeaderList.length; i++) {
             if (this.charManagementRecord[this.mappedHeaderList[i].headerField] != this.mappedHeaderList[i].headerValue) {
                 let message = this.getVariMessage("BUBBLE_UNLINKED_DUE_TO_MANUAL_EDIT").replace("%1%", this.mappedHeaderList[i].bubbleNo);
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(message);
                 this.removeIfPreviousHeaderExist(this.mappedHeaderList[i].headerField, true);
                 return;
             }
@@ -2676,9 +2676,9 @@ class CharManagementFormViewController extends CharManagementController {
         if (xAxis) {
             this.xAxisSegCnt = counts[0].val;
             this.charManagementRecord.xAxisSegmentStart = negDirCnt > posDirCnt ?
-                counts[0].val : "1";
+                (counts[0].val + "") : "1";
             this.charManagementRecord.xAxisSegmentEnd = negDirCnt > posDirCnt ?
-                "1" : counts[0].val;
+                "1" : (counts[0].val + "");
         } else {
             this.yAxisSegCnt = counts[0].val;
             this.charManagementRecord.yAxisSegmentStart = negDirCnt > posDirCnt ?
@@ -2781,17 +2781,12 @@ class CharManagementFormViewController extends CharManagementController {
         let deferred = this.$q.defer();
         let critRecord = {};
         critRecord.units2 = this.domain.riSetup.defUnits ? this.domain.riSetup.defUnits : "";
-        critRecord.forceCompReplacementCount = 0;
         critRecord.attachmentGrpViewable = 0;
         critRecord.attachmentGrp = 0;
         critRecord.attachmentGrpTemplate = 0;
         critRecord.toolNumbersRequired = "F";
         critRecord.minimumNumberToolsRequired = 0;
         critRecord.allowAttributeSpecs = "F";
-        critRecord.requireRevision = "F";
-        critRecord.isReviewTextRevised = "F";
-        critRecord.prvntIfPriorCritIncmp = "F";
-        critRecord.ipCriteriaPk = 0;
         critRecord.critSn = 0;
         critRecord.measurementReq = "F";
         critRecord.businessUnit = this.userData.businessUnit;
@@ -2872,26 +2867,21 @@ class CharManagementFormViewController extends CharManagementController {
                 critRecord.allowAttributeSpecs = "T";
             }
         }
-        critRecord.instText = charDimProperties.critInstruction;
     }
 
     openCriteria() {
         this.critRecordEdited = false;
         this.currentCritRecord = this.critRecordList[this.currentBubbleRowIndex];
-        this.updateCritRecordWithCharDimProperties(this.currentCritRecord, this.currentBubbleRow);
-        openCriteriaFromExternal(this, this.currentCritRecord);
-        angular.element('#openCriteriaModal').modal('show');
+        if (this.currentCritRecord.critSn) {
+            this.getCriteriaAndShowModal();
+        } else {
+            this.showCriteriaModal();
+        }
     }
 
     criteriaClickOk() {
         this.critRecordList[this.currentBubbleRowIndex] = this.currentCritRecord;
-        this.currentBubbleRecord.critRecordList = JSON.stringify(this.critRecordList);
-        let updatedIndex = this.getBubbleIndex(this.currentBubbleId, this.domain.updatedBubbleList);
-        if (updatedIndex > -1) {
-            this.domain.updatedBubbleList[updatedIndex] = lodash.cloneDeep(this.currentBubbleRecord);
-        } else {
-            this.domain.updatedBubbleList.push(lodash.cloneDeep(this.currentBubbleRecord));
-        }
+        this.updateBubbleCritRecordList(this.currentBubbleRecord, this.critRecordList);
         this.dataModified();
         angular.element('#openCriteriaModal').modal('hide');
     }
@@ -2914,6 +2904,65 @@ class CharManagementFormViewController extends CharManagementController {
                 ?  String.fromCharCode(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0) - yLoc)
                 : String.fromCharCode(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0) + yLoc);
             critRecord.referenceLocation = xLocStr + yLocStr;
+        }
+    }
+
+    openDrawingSegments() {
+        angular.element('#drawingSegmentsModal').modal('show');
+    }
+
+    drawingSegmentAccept() {
+        if (this.drawingSegmentModified) {
+            this.dataModified();
+        }
+    }
+
+    drawingSegmentChanged() {
+        this.drawingSegmentModified = true;
+    }
+
+    showCriteriaModal() {
+        this.updateCritRecordWithCharDimProperties(this.currentCritRecord, this.currentBubbleRow);
+        openCriteriaFromExternal(this, this.currentCritRecord);
+        angular.element('#openCriteriaModal').modal('show');
+    }
+
+    getCriteriaAndShowModal(critSn) {
+        let params = {
+            "critSn":       critSn,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.charManagementFormViewService.getCriteriaByCritSn(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.currentCritRecord = data.criteria ? data.criteria : this.currentCritRecord;
+                this.showCriteriaModal();
+            }
+        });
+    }
+
+    defaultModalOkClicked() {
+        if (this.domain.recordEdited) {
+            this.domain.bubbleList.forEach(bubble => {
+                if (bubble.bubbleType != "H" && bubble.bubbleState == "N") {
+                    let critRecordList = JSON.parse(bubble.critRecordList);
+                    critRecordList.forEach(critRecord => {
+                        this.updateCritRecordWithSessionDefault(critRecord);
+                    });
+                    this.updateBubbleCritRecordList(bubble, critRecordList);
+                }
+            });
+        }
+    }
+
+    updateBubbleCritRecordList(bubble, critRecordList) {
+        bubble.critRecordList = JSON.stringify(critRecordList);
+        let updatedIndex = this.getBubbleIndex(this.currentBubbleId, this.domain.updatedBubbleList);
+        if (updatedIndex > -1) {
+            this.domain.updatedBubbleList[updatedIndex] = lodash.cloneDeep(bubble);
+        } else {
+            this.domain.updatedBubbleList.push(lodash.cloneDeep(bubble));
         }
     }
 }

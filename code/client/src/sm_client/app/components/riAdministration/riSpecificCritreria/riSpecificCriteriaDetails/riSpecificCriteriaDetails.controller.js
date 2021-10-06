@@ -1,4 +1,4 @@
-// LINT_TAG DBC469EA723A9D81557D740F6F2C639A43991556A17E6D5E94CECA50C7404BAC
+// LINT_TAG 56917A17E7B4480FFD25177CB59C4BD8CEE3067E377958B02B113EEC3D7E0BAD
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -263,7 +263,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.handleTolearenceTypeSelection();
             this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
-            if (!this.rispecificcriteriadomain.recordCreationInProcess) {
+            if (!this.rispecificcriteriadomain.recordCreationInProcess && !fromExternal) {
                 if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                     this.loadInstructionMemoText();
                 }
@@ -291,7 +291,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.isScreenReadOnly = false;
         this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.recordCreationInProcess ? false : true;
         if ( !this.critRecord || (!this.externalScope && this.rispecificcriteriadomain.accessType != "E")
-            || (this.externalScope && !this.externalScope.domain.userHasEditAccess)
+            || (this.externalScope && !this.externalScope.charDimEnabled)
             || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             this.isToolNumberDisable = true;

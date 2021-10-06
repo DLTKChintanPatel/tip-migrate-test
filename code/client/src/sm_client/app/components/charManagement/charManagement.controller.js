@@ -1,4 +1,4 @@
-// LINT_TAG 74549FEB046234D718B3B9162BEDD2FC53674BFDF8DEB982D80778685DDDB4EC
+// LINT_TAG 2DF8F95800F0B17831A14EE3E072004E46085E866FA84AB3C0A99605AE10DCB
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -80,7 +80,7 @@ class CharManagementController extends ComponentController {
             this.inputElem.addEventListener('change', function (evt) {
                 self.domain.fileRef = evt.target.files[0];
                 if (!self.domain.fileRef.name.endsWith("pdf") && !self.domain.fileRef.name.endsWith("png")) {
-                    self.messageDialogBoxService.show(self.getVariMessage("SELECTED_FILE_TYPE_NOT_SUPPORTED_SELECT_PDF_PNG"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    self.showWarningMessage("SELECTED_FILE_TYPE_NOT_SUPPORTED_SELECT_PDF_PNG");
                     self.cancelChanges();
                     return;
                 }
@@ -278,11 +278,11 @@ class CharManagementController extends ComponentController {
                                         self.compareDrawings(data.bubbles);
                                     } else {
                                         let messageUpdate = self.getVariMessage("PLEASE_UPDATE_THE_DRAWING_REV_BEFORE_SAVING");
-                                        self.messageDialogBoxService.show(messageUpdate, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                        self.showWarningMessage(messageUpdate);
                                     }
                                 });
                         } else {
-                            self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                            self.showWarningMessage(data.message);
                         }
                     } else {
                         if (data.charManagement) {
@@ -295,7 +295,7 @@ class CharManagementController extends ComponentController {
                                 self.dataService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
                                     .then(response => {
                                         if (response.data.message) {
-                                            self.messageDialogBoxService.show(self.getVariMessage(response.data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                                            self.showWarningMessage(response.data.message);
                                         }
                                         self.saveDataCompleted(data.charManagement, self.domain.newRecord);
                                         self.domain.fileRef = null;
@@ -370,7 +370,7 @@ class CharManagementController extends ComponentController {
             if (this.isNullOrEmptyString(record[fields[i]])) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
                 message = message.replace("%1%", this.getVariMessage(displayKey[i]));
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(message);
                 return false;
             }
         }
@@ -383,12 +383,15 @@ class CharManagementController extends ComponentController {
         };
         this.dataService.getRiSetup(params).then(data => {
             if (data.data.message) {
-                let warningMessage = this.getVariMessage(data.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.data.message);
             } else {
                 this.domain.riSetup = data.data.riSetup;
             }
         });
+    }
+
+    showWarningMessage(messageKey) {
+        return this.messageDialogBoxService.show(this.getVariMessage(messageKey), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
