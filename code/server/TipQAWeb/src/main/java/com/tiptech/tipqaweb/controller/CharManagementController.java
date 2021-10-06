@@ -1,4 +1,4 @@
-// LINT_TAG F385B214F4E82B35360A90609F4A637F6B445886503E32D431CBB1318B74407B
+// LINT_TAG 1EA13749A015C6E405B1E3916D31AE1E339E7FF3D5F4083251B4FA8C396B76BC
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -9,7 +9,6 @@ import com.tiptech.tipqaservices.dto.CharManagementDrawingUploadRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CharManagementQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CriteriaSaveListRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CharManagementCompleteResponseDTO;
 import com.tiptech.tipqaservices.service.CharManagementService;
@@ -129,21 +128,6 @@ public class CharManagementController {
         try {
             if (request != null && request.validate()) {
                 response = charManagementService.completeCharManagement(request);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-
-    @RequestMapping(value = "/updateCriteriaListAttachments", method = RequestMethod.PUT)
-    public BaseDTO updateCriteriaListAttachments(@RequestBody CriteriaSaveListRequestDTO request) {
-        BaseDTO response = new BaseDTO();
-        try {
-            if (request != null && request.validate()) {
-                response = charManagementService.updateCriteriaListAttachments(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
