@@ -1,4 +1,4 @@
-// LINT_TAG A94C70D73C58DB6681BEF94048CE52E584A031EBB406E08B78C994B383278BC0
+// LINT_TAG 35A7CBE7922BA1840BA326FE590DD3C32E49BCAB051B0F1FFFE317DD340F5BC5
 'use strict';
 
 import MDCategoryCodeController from './../mdCategoryCode.controller';
@@ -41,10 +41,11 @@ class MDCategoryCodeQueryController extends MDCategoryCodeController {
             "categoryDesc": this.domain.queryData.categoryDesc,
             "businessUnit": this.userData.businessUnit,
             "RStatus":      this.domain.active ? "A" : "I",
-            "appliesToCa":  this.domain.queryData.appliesToCa != null ? (this.domain.queryData.appliesToCa ? "T" : "F") : null,
-            "appliesToApq": this.domain.queryData.appliesToApq != null ? (this.domain.queryData.appliesToApq ? "T" : "F") : null,
-            "appliesToFme": this.domain.queryData.appliesToFme != null ? (this.domain.queryData.appliesToFme ? "T" : "F") : null,
-            "appliesToRsk": this.domain.queryData.appliesToRsk != null ? (this.domain.queryData.appliesToRsk ? "T" : "F") : null
+            "appliesToCa":  this.convertBooleanQueryDataToString("appliesToCa"),
+            "appliesToApq": this.convertBooleanQueryDataToString("appliesToApq"),
+            "appliesToFme": this.convertBooleanQueryDataToString("appliesToFme"),
+            "appliesToRsk": this.convertBooleanQueryDataToString("appliesToRsk"),
+            "appliesToCm":  this.convertBooleanQueryDataToString("appliesToCm"),
         };
         this.mdCategoryCodeQueryService.getGCategoryList(params).then(data =>{
             if (data.message) {
@@ -56,6 +57,10 @@ class MDCategoryCodeQueryController extends MDCategoryCodeController {
                 this.$state.go("app.codemaintenance.mdcategorycode.mdcategorycodelist");
             }
         });
+    }
+
+    convertBooleanQueryDataToString(dataField) {
+        return this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
     }
 
     clear() {
@@ -71,6 +76,9 @@ class MDCategoryCodeQueryController extends MDCategoryCodeController {
                 break;
             case "APQ":
                 this.domain.queryData.appliesToApq = true;
+                break;
+            case "CM":
+                this.domain.queryData.appliesToCm = true;
                 break;
         }
     }
