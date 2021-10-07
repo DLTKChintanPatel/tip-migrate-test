@@ -1,4 +1,4 @@
-// LINT_TAG C9DF73B177D90089900D3ED87D756CA890E39DCB290292991E7B62932517C0D
+// LINT_TAG 500FCBD5B202A6CD9722597ACE9019E3215F684EA7E3B8FD733BAEE1689A2E8D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
 import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
@@ -26,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -185,6 +187,9 @@ public class ChangeManagementService {
 
     @Autowired
     private DmTaskCodeDAO dmTaskCodeDAO;
+
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
     
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
@@ -444,8 +449,6 @@ public class ChangeManagementService {
         final EnumTypes.CM_RECORD_STATUS status = EnumTypes.CM_RECORD_STATUS.from(cmRecord.getCmStatus());
         return switch (status) {
             case WP -> cmRecord.getDueDate();
-            case WA -> dateUtils.getCurrentUTCDate();
-            // TODO: add cases for other status
             default -> dateUtils.getCurrentUTCDate();
         };
     }
@@ -781,7 +784,7 @@ public class ChangeManagementService {
                 response.setValidationFailed(true);
             } else {
                 validationFailMessage = this.validateCmRecordProcessToNextStatus(session, nextStatus, cmRecord, req,
-                        (approvalsList == null || approvalsList.isEmpty()));
+                        (approvalsList == null || approvalsList.isEmpty()), typeHist);
             }
 
             if (!isNullorEmpty(validationFailMessage)) {
@@ -859,26 +862,52 @@ public class ChangeManagementService {
     }
 
     public String validateCmRecordProcessToNextStatus(Session session, String nextStatus, CmRecord cmRecord,
-                                                       CmProcessStatusRequestDTO req, boolean noApprovalsExists) {
+                                                       CmProcessStatusRequestDTO req, boolean noApprovalsExists, CmTypeHist typeHist) {
         switch (nextStatus) {
             case "WA":
-                if(noApprovalsExists && isNullorEmpty(req.getApprovalOrLoginId())) {
-                    return "REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS"; // special message that will prompt for reassign form
-                }
-                break;
-//            case "WCL":
-//                List<ApqAppr> openApprovals = advProductQualityDAO.getApprovalsForApqRecord(session, cmRecord.getApqsn(), cmRecord.getBusinessUnit(), true);
-//                if(!openApprovals.isEmpty()) {
-//                    return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_CLOSURE_AS_ONE_OR_MORE_OPEN_APPROVALS_EXIST";
-//                }
-//                break;
-//            case "CLS":
-//                if(!"T".equals(cmRecord.getApqDocumentCompleted())) {
-//                    return "THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_APQP_DOCUMENT_COMPLETE_IS_NOT_CHECKED";
-//                }
-//                break;
+                return validateCmRecordBeforeProcessingToWA(req, noApprovalsExists);
+            case "WCL":
+               return validateCmRecordBeforeProcessingToWCL(session, cmRecord);
+            case "CLS":
+                return validateCmRecordBeforeProcessingToCLS(cmRecord, typeHist);
             default:
                 break;
+        }
+        return null;
+    }
+
+    private String validateCmRecordBeforeProcessingToWA(CmProcessStatusRequestDTO req, boolean noApprovalsExists) {
+        if(noApprovalsExists && isNullorEmpty(req.getApprovalOrLoginId())) {
+            return "REQUIRE_APPROVAL_GROUP_ID_TO_PROCESS"; // special message that will prompt for reassign form
+        }
+        return null;
+    }
+
+    private String validateCmRecordBeforeProcessingToWCL(Session session, CmRecord cmRecord) {
+        List<CmAppr> openApprovals = cmRecordDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), true);
+        if(!openApprovals.isEmpty()) {
+            return "THIS_DOCUMENT_CANNOT_BE_PROCESSED_TO_WAITING_CLOSURE_AS_ONE_OR_MORE_OPEN_APPROVALS_EXIST";
+        }
+        return null;
+    }
+
+    private String validateCmRecordBeforeProcessingToCLS(CmRecord cmRecord, CmTypeHist typeHist) {
+        if(!"T".equals(cmRecord.getCmDocumentCompleted())) {
+            return "THIS_DOCUMENT_CANNOT_BE_CLOSED_AS_CMP_DOCUMENT_COMPLETE_IS_NOT_CHECKED";
+        }
+        if("T".equals(typeHist.getReqlinkedCaClsBefCompCm())) {
+            return validateCaCompletiongBeforeMovingToCls(cmRecord);
+        }
+        return null;
+    }
+
+
+    private String validateCaCompletiongBeforeMovingToCls(CmRecord cmRecord) {
+        if(cmRecord.getCaNum() != null) {
+            Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(cmRecord.getBusinessUnit(), cmRecord.getCaNum());
+            if(caRecord != null && !"CLS".equals(caRecord.getCaStatus())) {
+                return "THE_CM_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_CM_RECORD";
+            }
         }
         return null;
     }
@@ -911,9 +940,9 @@ public class ChangeManagementService {
             case "WA":
                 reassignGroupId = populateDataForWaitingApprovals(session, cmRecord, typeHist, req, approvalsList);
                 break;
-//            case "WCL":
-//                reassignGroupId = populateDataForWaitingClosure(cmRecord, typeHist, req);
-//                break;
+            case "WCL":
+                reassignGroupId = populateDataForWaitingClosure(cmRecord, typeHist, req);
+                break;
             default:
                 break;
         }
@@ -947,6 +976,15 @@ public class ChangeManagementService {
 
         req.setCmApprList(cmApprList);
         return reassignGroupId;
+    }
+
+    private String populateDataForWaitingClosure(CmRecord cmRecord, CmTypeHist typeHist, CmProcessStatusRequestDTO req) {
+        String reassignTo = req.getReassignTo();
+        if ("T".equals(typeHist.getAutoAssignAuthorWcl())) {
+            req.setReassignCmRecord(true);
+            reassignTo = cmRecord.getCmInspector();
+        }
+        return reassignTo;
     }
 
 
