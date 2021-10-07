@@ -1,4 +1,4 @@
-// LINT_TAG 1EEC7E2AFF6495F60B1068AA8F33EDDC0C5BB0257ADE996546BD3D96C9894682
+// LINT_TAG 880EA88D72C669E53121666652B77CD627F0B1B6C53FB3B9B1F45535F14965C1
 'use strict';
 
 import $log from 'hlog';
@@ -65,6 +65,7 @@ class MDCategoryCodeController extends ComponentController {
         record.appliesToApq = this.convertBooleanParamsToString(record, "appliesToApq");
         record.appliesToFme = this.convertBooleanParamsToString(record, "appliesToFme");
         record.appliesToRsk = this.convertBooleanParamsToString(record, "appliesToRsk");
+        record.appliesToCm = this.convertBooleanParamsToString(record, "appliesToCm");
         record.RStatus = newStatus;
         let params = {
             "gCategory":    angular.copy(record),
