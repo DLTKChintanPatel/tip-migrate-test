@@ -1,4 +1,4 @@
-// LINT_TAG B7EAF0C27F0585A1CE3C9F05BDEE6B42558DA79406D1AD89C57AD20BEFB6AE41
+// LINT_TAG 430152AFB4D63FD544663D6BA433A312D28A6B1CE6F032E6699689E9CF66C374
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ApqProcessReportDAO;
@@ -20,8 +20,13 @@ import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeCaRelationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeCaTypeRelUpdateSaveResponseDTO;
@@ -33,10 +38,6 @@ import com.tiptech.tipqaservices.dto.CmTypeReportTypeRelUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeSaveOrUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelListResponseDTO;
-import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CmTypeApprGroupRelUpdateSaveResponseDTO;
-
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTypeTaskPlanTempRelUpdateSaveResponseDTO;
@@ -47,7 +48,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -89,6 +93,9 @@ public class CmTypeService {
     
     @Autowired
     private ApqProcessReportDAO apqProcessReportDAO;  // Need to change this to CmProcessReportDAO
+    
+    @Autowired
+    private MemoService memoService;
 
     public CmTypeListResponseDTO getCmTypeList(BaseRequestDTO request) {
         CmTypeListResponseDTO response = new CmTypeListResponseDTO();
@@ -151,6 +158,10 @@ public class CmTypeService {
         cmType.setWhoModified(userInfo.getLoginId());
         cmType.setTypeRev(cmType.getTypeRev() + 1);
 
+
+        if (request.isIsCommentsUpdated()) {
+            cmType.setCommentsMtsn(memoService.saveMemo("CM", cmType.getBusinessUnit(), request.getComments(), cmType.getCommentsMtsn()));
+        }
         cmTypeDAO.saveOrUpdateCmType(cmType, request.isNewRecord());
         response.setCmType(cmType);
 
@@ -178,7 +189,7 @@ public class CmTypeService {
         List<String> cmTypesToCreate = securityDAO.getUserCMTypesCreate(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
         //Update the allow deny map in userInfo
         allowDenyMap.put("CMTypesCreate", cmTypesToCreate);
-        if(cmTypesToCreate.size() > 0) {
+        if (cmTypesToCreate.size() > 0) {
             List<CmType> cmTypes = cmTypeDAO.getCmTypeList(cmTypesToCreate, request.getBusinessUnit());
             response.setCmTypeList(cmTypes);
         }
@@ -391,4 +402,28 @@ public class CmTypeService {
         }
         return response;
     }
+
+    public CmTypeCaRelationResponseDTO getCmTypeCaRelation(CmTypeCaRelationRequestDTO request) throws Exception {
+        CmTypeCaRelationResponseDTO response = new CmTypeCaRelationResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        CmTypeHist cmType = cmTypeDAO.getCmTypeHistByRevision(request.getCmType(), request.getTypeRev(), buList);
+
+        if ("T".equals(cmType.getUseCmTypeToCaTypeRel())) {
+            response.setCaRelation(cmTypeDAO.getCmTypeCaRelation(buList, request.getCmType()));
+        } else {
+            response.setCaRelation(new ArrayList<>());
+        }
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, buList, "");
+        Collections.sort(caTypes, (Comparator) (Object o1, Object o2) -> {
+            CaType caType1 = (CaType) o1;
+            CaType caType2 = (CaType) o2;
+            return (caType1.getType().compareTo(caType2.getType()));
+        });
+        response.setCaTypeList(caTypes);
+        return response;
+    }
+
+
 }
