@@ -1,4 +1,4 @@
-// LINT_TAG B1363E127A542459F01F74CFE828647237F16DDCF348C36793486A45ED63FCCF
+// LINT_TAG 68185831E2BA324173BF72AE76D1EFDEA058688884DE986BF45561AE23E72939
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -333,9 +333,11 @@ public class TestInspectService {
             gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(req.getSerialNumber(),
                     req.getPartNumber(), req.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
         }
-        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(gSerialAssign.getWorkOrder(), businessUnits);
-        response.setgWorkOrders(gWorkOrders);
-        response.setgSerialAssign(gSerialAssign);
+        if (!isNull(gSerialAssign)) {
+            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(gSerialAssign.getWorkOrder(), businessUnits);
+            response.setgWorkOrders(gWorkOrders);
+            response.setgSerialAssign(gSerialAssign);
+        }
         return response;
     }
 
@@ -684,7 +686,7 @@ public class TestInspectService {
             String[] excludedProperties = {"isCommentRevised", "commentsText", "isActive", "snSetupPk", "snsetupSn"};
 
             isUpdated = (PropertyHelper.isModified(snSetupFromDb, reqSnSetup, false, excludedProperties)
-                || ("T".equalsIgnoreCase(reqSnSetup.getIsCommentRevised())));
+                || ("T".equalsIgnoreCase(reqSnSetup.getIsCommentRevised())) || "T".equals(request.getUiConfigChanges()));
             snsetupSn = snSetupFromDb.getSnsetupSn();
         }
         if(isUpdated) {

@@ -1,4 +1,4 @@
-// LINT_TAG DF2D7C625F8F58D0C75DD973C6A83AF44C5E0D0AF6E40E3E7FC6E10269D2140
+// LINT_TAG C9DF73B177D90089900D3ED87D756CA890E39DCB290292991E7B62932517C0D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -808,8 +808,7 @@ public class ChangeManagementService {
                 updateActionHistory(session, cmRecord, cmRecord.getBusinessUnit(), cmRecord.getCmWhoResp(), nextStatus,
                         currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                 session.flush();
-                //TODO: uncomment or remove based on requirement while implementing subscription function
-//                notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, "", nextStatus, emailSentToLogins);
+                notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, "", nextStatus, emailSentToLogins);
                 if (populateResponse) {
                     response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
                     response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));
@@ -1193,7 +1192,7 @@ public class ChangeManagementService {
 
     public CmApprovalsListResponseDTO getCmApprovalsList(CmApprovalsListRequestDTO request) {
         CmApprovalsListResponseDTO response = new CmApprovalsListResponseDTO();
-        List<CmAppr> approvalsList = cmRecordDAO.getCmApprovalsList(request.getCmsn());
+        List<CmAppr> approvalsList = cmRecordDAO.getCmApprovalsList(request.getCmsn(), request.getBusinessUnit());
         response.setCmApprList(approvalsList);
         return response;
     }
@@ -1210,7 +1209,7 @@ public class ChangeManagementService {
                 response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                 return response;
             }
-            List<CmAppr> existingApprovalsRows = cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn());
+            List<CmAppr> existingApprovalsRows = cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
             for(CmAppr approvalRow : existingApprovalsRows) {
                 //As new row will be prepended, all the other rows need to be updated to have incremented order
                 approvalRow.setAsmntOrder(approvalRow.getAsmntOrder() + 1);
@@ -1233,21 +1232,21 @@ public class ChangeManagementService {
             if (!cmAppr.getApprovalStatus().equals("REJ")) {
                 CmTypeHist typeHist = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
                 if (!isNullorEmpty(request.getReassignTo())) {
-                    List<CmAppr> cmApprList = cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn());
+                    List<CmAppr> cmApprList = cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit());
                     populateReassignFieldsAndSendEmail(cmRecord, typeHist, request.getReassignTo(), null, null, true, false, cmApprList);
                     cmRecordDAO.saveOrUpdate(prepareCmRecordForSaving(cmRecord, userInfo.getLoginId(), now));
                 }
                 response.setCmRecord(cmRecord);
             }
         }
-        response.setCmApprList(cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn()));
+        response.setCmApprList(cmRecordDAO.getCmApprovalsList(cmRecord.getCmsn(), cmRecord.getBusinessUnit()));
         return response;
     }
 
     public CmApprovalsListResponseDTO saveCmApprovalList(CmApprovalsListSaveRequestDTO request) {
         CmApprovalsListResponseDTO response = new CmApprovalsListResponseDTO();
         cmRecordDAO.saveOrUpdateObjects(request.getCmApprList());
-        response.setCmApprList(cmRecordDAO.getCmApprovalsList(request.getCmsn()));
+        response.setCmApprList(cmRecordDAO.getCmApprovalsList(request.getCmsn(),request.getBusinessUnit()));
         return response;
     }
 

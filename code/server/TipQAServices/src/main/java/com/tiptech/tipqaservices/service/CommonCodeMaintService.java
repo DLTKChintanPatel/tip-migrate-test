@@ -1,4 +1,4 @@
-// LINT_TAG 2B1B5A3ABD1193301C0C6E15260175BD0EFD19AAB558110DBD1B91C03D8BF815
+// LINT_TAG C0297BB70D94DEB55C2AD55A4A71D03FCB7E9AA21422BCA5D9CD99A788E118BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1856,7 +1856,7 @@ public class CommonCodeMaintService {
 
     public ActionCodeListResponseDTO listActionCodes(ActionCodeListRequestDTO req) {
         ActionCodeListResponseDTO response = new ActionCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GActionCodes> actionCodes = gActionCodeDAO.listActionCodes(businessUnits, req);
         response.setActionCodeList(actionCodes);
         return response;

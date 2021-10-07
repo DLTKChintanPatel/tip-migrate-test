@@ -1,4 +1,4 @@
-// LINT_TAG 88C5F4CBC0D07EEBF7E581D2C0E23E1358CE3C9ACD489D51AE16E3B8C670C790
+// LINT_TAG A8E87BF65CC626072AA11AF7A5E6BCF1915448B8A77431E8F7ECF31FA137EE62
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmAging;
@@ -338,10 +338,11 @@ public class CmRecordDAO extends BaseDAO{
         session.save(object);
     }
 
-    public List<CmAppr> getCmApprovalsList(long cmsn) {
+    public List<CmAppr> getCmApprovalsList(long cmsn, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "cmsn", cmsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "revision"));
         return queryList(CmAppr.class, conditions, orderConditions);

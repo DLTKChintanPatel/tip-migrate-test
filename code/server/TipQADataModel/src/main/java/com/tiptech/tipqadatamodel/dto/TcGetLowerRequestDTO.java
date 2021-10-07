@@ -1,4 +1,4 @@
-// LINT_TAG 2FF65F00249CB0B02A21281D2C3F76EF669F5199A895587DA6353B5CC7AF8290
+// LINT_TAG D97BA160C061CCD18014604934A3EC47CE0BE738E952DABD5D7FE5EC12E697DF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -19,6 +19,14 @@ public class TcGetLowerRequestDTO {
     private String dateCode;
     private String traceCode;
     private String receiverNumber;
+
+    public TcGetLowerRequestDTO() {
+
+    }
+
+    public TcGetLowerRequestDTO(long ulsn) {
+        this.ulsn = ulsn;
+    }
 
     public long getUlsn() {
         return ulsn;

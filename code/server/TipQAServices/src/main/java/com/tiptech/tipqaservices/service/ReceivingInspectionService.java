@@ -1,4 +1,4 @@
-// LINT_TAG A81A03D1214D99C1162AAE8137828631B9216D07F474DA1DD2FF7D0FD84147EA
+// LINT_TAG 75941F31385C809707F2BFE7A52129505D8910D02D00E73DE52519D912599AD8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -152,6 +152,7 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RIMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReceiverAutomationStatus;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
@@ -9452,49 +9453,58 @@ public class ReceivingInspectionService {
             return false;
         }
 
+        ReceiverAutomationStatus automationStatus = null;
         if("T".equals(gBusinessUnit.getAutoProcessRiWarehouse())) {
-            receiverAutomated = automateReceiverWithWareHouse(riRecord, gBusinessUnit, automationLogs, isFromInterface);
+            automationStatus = automateReceiverWithWareHouse(riRecord, gBusinessUnit, automationLogs, isFromInterface);
+            receiverAutomated = automationStatus.isReceiverAutomated();
         }
 
-        if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
-            receiverAutomated = automateReceiverWithCertifiedSupplierOrPart(riRecord, gBusinessUnit, riSetup, automationLogs, isFromInterface);
+        if(automationStatus == null || automationStatus.isContinueAutomation()) {
+            if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
+                receiverAutomated = automateReceiverWithCertifiedSupplierOrPart(riRecord, gBusinessUnit, riSetup, automationLogs, isFromInterface);
+            }
+
+            if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
+                receiverAutomated = automateReceiversByMatchingSourceInspection(riRecord, gBusinessUnit, riSetup, automationLogs, isFromInterface);
+            }
+            if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiSkipClose())) {
+                receiverAutomated = automateReceiverForSkipLot(riRecord.getReceiverNum(), gBusinessUnit, riSetup, automationLogs, isFromInterface);
+            }
         }
 
-        if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
-            receiverAutomated = automateReceiversByMatchingSourceInspection(riRecord, gBusinessUnit, riSetup, automationLogs, isFromInterface);
-        }
-        if(!receiverAutomated && "T".equals(gBusinessUnit.getAutoProcessRiSkipClose())) {
-            receiverAutomated = automateReceiverForSkipLot(riRecord.getReceiverNum(), gBusinessUnit, riSetup, automationLogs, isFromInterface);
-        }
         return receiverAutomated;
     }
 
-    private boolean  automateReceiverWithWareHouse(RiRecord riRecord, GBusinessUnit gBusinessUnit,
+    private ReceiverAutomationStatus  automateReceiverWithWareHouse(RiRecord riRecord, GBusinessUnit gBusinessUnit,
                                                    List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface) throws Throwable {
+        ReceiverAutomationStatus status = new ReceiverAutomationStatus();
+        status.setReceiverAutomated(false);
+        status.setContinueAutomation(false);
+
         List<String> businessUnitList = getBusinessUnitList(gBusinessUnit);
         List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), businessUnitList);
         if(!warehouseList.isEmpty()) {
             GWarehouse gWarehouse = warehouseList.get(0);
-            if(!"T".equals(gWarehouse.getReqBaanAutomation())) {
-                return false;
-            }
             boolean shouldBypassValidationCheck = "T".equals(gWarehouse.getAutoCompleteReceiver());
-            if(!shouldBypassValidationCheck) {
-                boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-                boolean partCertified = isReceiverPartCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
-                        "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()), supplierCertified);
-
-                List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(),
-                        riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty(), "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-                boolean sourceInspected = !matchedSourceInspections.isEmpty();
-                boolean lotSkippable = isLotSkippable(riRecord, gBusinessUnit);
-                if(!(supplierCertified && partCertified && sourceInspected && lotSkippable)) {
-                    return false;
-                }
+            if(!"T".equals(gWarehouse.getReqBaanAutomation()) && !shouldBypassValidationCheck) {
+                //No further automation
+                return status;
             }
-            return completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck);
+
+            if(!shouldBypassValidationCheck) {
+                //automate if receiver is eligible for automation based on BU parameters
+                status.setContinueAutomation(true);
+                return status;
+            }
+            //automate all receiver for this warehouse (regardless of BU parameters)
+            boolean receiverAutomated = completeAndCloseReceiver(riRecord, null, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck);
+            status.setReceiverAutomated(receiverAutomated);
+            return status;
+        } else {
+            //If warehouse not found then automate if receiver is eligible for automation based on BU parameters
+            status.setContinueAutomation(true);
         }
-        return false;
+        return status;
     }
 
     private boolean automateReceiversByMatchingSourceInspection(RiRecord riRecord, GBusinessUnit gBusinessUnit, RiSetup riSetup,
