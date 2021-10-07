@@ -1,4 +1,4 @@
-// LINT_TAG 1AC9E4CF1BED4E9FF3DE971EF51D41D8600352744FB1FC91C9E08DE1EDDD24C0
+// LINT_TAG D9F81B505D5F0ED6541A930E6A3D37A670CD2358CDF15FBF37940FB30C0AE1B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7888,6 +7888,9 @@ public class NonconformanceService {
         List<NcAging> actionList = nonconformanceDAO.getNcActionHistory(req.getNcsn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentDBDate();
+        long delay = 0L;
+        Date prevDate = null;
+        if(actionList != null && actionList.size() > 0) {
         long delay = 0L;
         Date prevDate = null;
         if(actionList != null && actionList.size() > 0) {
