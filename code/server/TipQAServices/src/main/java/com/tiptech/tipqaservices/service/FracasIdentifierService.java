@@ -64,7 +64,7 @@ public class FracasIdentifierService {
             rstatus = "A";
         }
         FracasIdentifierListResponseDTO response = new FracasIdentifierListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GFracasIdentifier> fracasList = fracasIdentifierDAO.getFracasIdentifierList(businessUnits, rstatus, req.getFracasIdentifier(), req.getDescription());
         response.setgFracasIdentifierList(fracasList);
         return response;
