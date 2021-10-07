@@ -1,4 +1,4 @@
-// LINT_TAG 5950709E101A13D5AB0ED64E2090E595164703E032E05CC38C4B986640761992
+// LINT_TAG BE046215C1A5A364015DFA67BD76D3424A63730B9ACF5634F0A2869F1C25F2FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7016,6 +7016,15 @@ public class InterfaceToTipQaDataService {
         if (isNewRecord || !isNullorEmpty(trimmedSystemLotCode)) {
             riTransact.setSystemLot(trimmedSystemLotCode);
         }
+
+        String trimmedTraceCode = nullSafeTrim(stgSerialNum.getTraceCode());
+        if (isNewRecord || !isNullorEmpty(trimmedTraceCode)) {
+            riTransact.setTraceCode(trimmedTraceCode);
+            if (!isNullorEmpty(trimmedTraceCode)) {
+                traceFromHost.append("TRACE,");
+            }
+        }
+
         if (traceFromHost.length() > 0) {
             traceFromHost.setLength(traceFromHost.length() - 1); // removing the last comma
         }

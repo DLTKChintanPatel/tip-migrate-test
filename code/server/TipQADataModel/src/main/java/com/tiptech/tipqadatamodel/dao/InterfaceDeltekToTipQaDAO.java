@@ -1,4 +1,4 @@
-// LINT_TAG 883F31FEF716CD2A31C63FFB0EE24A0DFA2DA6481024B6B88E65BDD6F8E01776
+// LINT_TAG FE6D9FDF8DBF6EDA6E34450B1C6F4C0E027441003DF52D2E2543978F8300BE03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1460,18 +1460,28 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
     public List<Object[]> getHostSerialNumbers(SessionFactory sessionFactory, String hostOrganization,
                                                String viewName, String receiverNum) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT RECEIVER_NUM, " +
-                "DATE_CODE, " +
-                "QUANTITY, " +
-                "QUANTITY_UOM, " +
-                "ACCEPTED, " +
-                "RI_SERIAL_SN, " +
-                "LOT_CODE, " +
-                "ACTION, " +
-                "HOST_ORGANIZATION, " +
-                "HOST_SERIAL_LOT_SUB_KEY, " +
-                "WHSE_ID, " +
-                "R_STATUS from ");
+        sql.append("SELECT RECEIVER_NUM,\n" +
+                "SERIAL_NUMBER,\n" +
+                "R_STATUS,\n" +
+                "DATE_CODE,\n" +
+                "QUANTITY,\n" +
+                "LOT_CODE,\n" +
+                "TRANS_TYPE,\n" +
+                "HEAT_CODE,\n" +
+                "SYSTEM_LOT,\n" +
+                "MANUFACTURER,\n" +
+                "HOST_LAST_MODIFIED_DATE,\n" +
+                "HOST_LAST_IMPORT_DATE,\n" +
+                "HOST_MRP_TYPE,\n" +
+                "HOST_ORGANIZATION,\n" +
+                "SHELF_LIFE_EXPIRE,\n" +
+                "ACTION,\n" +
+                "HOST_ORDER_NUMBER,\n" +
+                "TRACE_CODE,\n" +
+                "HOST_SERIAL_LOT_SUB_KEY,\n" +
+                "CUSTOM1,\n" +
+                "CUSTOM2,\n" +
+                "CUSTOM3 from ");
         sql.append(viewName);
         sql.append(" WHERE RECEIVER_NUM = :receiverNum ");
         sql.append(" AND HOST_ORGANIZATION = :hostOrganization ");
