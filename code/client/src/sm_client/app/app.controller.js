@@ -1,4 +1,4 @@
-// LINT_TAG DE97A1E044085C0351607D06467E55523001991567309DE25A4EECC03E0EC244
+// LINT_TAG 2B3EE90EFD2B6EBDBD9FFA307F676D12B34489B2AEE9C67BDE428D609BBE4682
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6023,14 +6023,14 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  true,
-                                    //     "name":       lang.CATEGORY_CODE,
-                                    //     "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
-                                    //     "parentName": "app.codemaintenance.mdcategorycode",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
-                                    //     "module":     "CM"
-                                    // },
+                                    {
+                                        "isVisible":  true,
+                                        "name":       lang.CATEGORY_CODE,
+                                        "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
+                                        "parentName": "app.codemaintenance.mdcategorycode",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGCategoryCode953 ? this.userData.menuAccessMap.MDfrmGCategoryCode953.accessType : "N",
+                                        "module":     "CM"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmChangeClassification1133'),
                                         "name":       lang.CHANGE_CLASSIFICATION,
