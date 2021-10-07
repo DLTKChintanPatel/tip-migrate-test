@@ -1,4 +1,4 @@
-// LINT_TAG C7AE99000C6A973C80842F67F6F6B75214091FF385A751492F34F810F331FC88
+// LINT_TAG 78313AF80E35A5D878F58B5FF2279EBF71D87EEDE4A1A510DC36B797B8BBD6ED
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -94,7 +94,8 @@ class CmClosureController extends ChangeManagementController {
     }
 
     isClosureViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isCmStatusWCL() || this.isClsAssignedToUser(this.domain.getCmRecord(), this.domain.getCmType());
+        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isCmStatusWCL();
+        //|| this.isClsAssignedToUser(this.domain.getCmRecord(), this.domain.getCmType())
     }
 
     isCmStatusWCL() {
@@ -288,7 +289,7 @@ class CmClosureController extends ChangeManagementController {
         }
 
         let cmRecordParams = {
-            "cmRecord":               this.getReadOnlyCmRecordOnThisScreen(),
+            "cmRecord":                this.getReadOnlyCmRecordOnThisScreen(),
             "isCreating":              this.domain.isCmCreating,
             "isUpdating":              this.domain.isCmUpdating,
             "isDeleting":              false,
