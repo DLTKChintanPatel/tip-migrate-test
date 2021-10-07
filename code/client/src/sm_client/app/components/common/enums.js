@@ -1,4 +1,4 @@
-// LINT_TAG 14FD04FB06DA87B3CB2178DEB1063FC20E25916ECE279E973130ECE6C0DE462E
+// LINT_TAG 6120CDA6AF7C0D2DFD271C82633868F9C596F5E4A009576E42B9AE4669828FF
 'use strict';
 
 class Enums {
@@ -1891,7 +1891,7 @@ class Enums {
         // Event Part Number Relation List grid
         this.EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer";
         this.EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName";
-        
+
         // Event Segment Relation List grid
         this.EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer";
         this.EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName";
@@ -1978,13 +1978,15 @@ class Enums {
         // Cm Type CA Type Relation grid
         this.CM_TYPE_REL_CA_TYPE_GRID_CONTAINER = "cmTypeRelCaTypeGridContainer";
         this.CM_TYPE_REL_CA_TYPE_GRID_GENERIC_NAME = "cmTypeRelCaTypeGridGenericName";
-        
+
         // CM Task Plan Grid
         this.CM_TASK_PLAN_GRID_CONTAINER = "cmTaskPlanGridContainer";
         this.CM_TASK_PLAN_GRID_GENERIC_NAME = "cmTaskPlanGridGenericName";
         this.CM_TASK_CODE_GRID_CONTAINER = "cmTaskCodeGridContainer";
         this.CM_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "cmTaskPlanTemplateUpperGridContainer";
         this.CM_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "cmTaskPlanTemplateLowerGridContainer";
+
+        this.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST = "UI_CONFIG_LANGUAGE_CHANGED";
     }
 }
 

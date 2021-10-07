@@ -1,4 +1,4 @@
-// LINT_TAG A10DDAB14FEA7402496C4322365E9E30961BD55201705010E48077AD1CD7FFB1
+// LINT_TAG 1916D37A739F8A28FF5E691414ADAE04F6E735A401DE08F8244D66B0B7A78A23
 'use strict';
 import RiParametersController from './riParameters.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
@@ -171,6 +171,9 @@ class RiParametersStateController extends RiParametersController {
                 "exceptionOccurred":    (message) => this.showWarningMessage(message),
                 "selectingNewLanguage": () => {
                     return this.isSelectingNewLanguageAllowed();
+                },
+                "onNewLangSelected": () => {
+                    this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
                 }
             });
         }

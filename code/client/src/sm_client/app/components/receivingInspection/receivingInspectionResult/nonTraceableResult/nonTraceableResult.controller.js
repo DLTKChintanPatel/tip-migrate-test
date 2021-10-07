@@ -1,4 +1,4 @@
-// LINT_TAG F56D2FA6515D7869A685C8F1CA00D6DC6284011B8447FD69AD50A927D4DB7A65
+// LINT_TAG 31C7EB266752FD9EC11C8B05BA676C6CC2CA20390DBD3953111D3C4F1D60432C
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -9,7 +9,8 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    updateGridColumns
 } from '../../../grid/grid.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
@@ -41,6 +42,7 @@ class NonTraceableResultController extends RIResultController {
             this.domain.clear();
             this.riParametersDomain = riParametersDomain;
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            this.setLanguageFromUiConfiguration();
         }
 
         this.getRIResultAttachmentSettings();
@@ -68,6 +70,9 @@ class NonTraceableResultController extends RIResultController {
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             self.loadUILayout();
+        });
+        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+            this.setLanguageFromUiConfiguration();
         });
 
         if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
@@ -614,12 +619,21 @@ class NonTraceableResultController extends RIResultController {
     createTipUiElementForNonUiConfigLabel(displayLabelID) {
         let element =  {
             displayLabelID
-        }
+        };
         if (this.isFromRiUIConfig && this.riParametersDomain) {
             element.localizationService = this.riParametersDomain.localizationService;
             element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
         }
         return element;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "riParametersDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+
+        updateGridColumns(this.RINonTraceableResultGridContainer, this.nonTraceableResultService.getListGridColumns(this.vari[0]), this.timeout);
     }
 
     // change events for quantity view

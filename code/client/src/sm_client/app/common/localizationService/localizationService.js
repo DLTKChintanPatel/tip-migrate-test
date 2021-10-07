@@ -1,4 +1,4 @@
-// LINT_TAG DD8E5686319457A6BF270AF88B8699339E356FCF083C7D84D5DC7C20AD5A2D53
+// LINT_TAG 3809BCE636A2DDD41EBE05118809A5806743C4CB4EB3A43413CAF0CB82FBF1E9
 'use strict';
 import lodash from 'lodash';
 
@@ -9,7 +9,8 @@ class LocalizationService {
         labelEditEnabled,
         onLabelChanged,
         exceptionOccurred,
-        selectingNewLanguage
+        selectingNewLanguage,
+        onNewLangSelected
     } = {}) {
         this.dataService = dataService;
         this.$timeout = $timeout;
@@ -18,7 +19,8 @@ class LocalizationService {
             labelEditEnabled,
             onLabelChanged,
             exceptionOccurred,
-            selectingNewLanguage
+            selectingNewLanguage,
+            onNewLangSelected
         };
         this.languageList = [];
         this.enabledLanguageInApplication = DEFAULT_LANGUAGE;
@@ -47,6 +49,7 @@ class LocalizationService {
         this.modifiedLang = lodash.cloneDeep(lang);
         this.modifications = {};
         this.edited = false;
+        this.newLangSelected();
         this.applyChanges();
     }
 
@@ -117,6 +120,12 @@ class LocalizationService {
         this.lastSelectedLanguage = this.selectedLanguage;
         this.getLanguageProperties()
             .then(lang => this.setLang(lang));
+    }
+
+    newLangSelected() {
+        if (this.options.onNewLangSelected) {
+            this.options.onNewLangSelected();
+        }
     }
 
     modifyingLabel(key) {

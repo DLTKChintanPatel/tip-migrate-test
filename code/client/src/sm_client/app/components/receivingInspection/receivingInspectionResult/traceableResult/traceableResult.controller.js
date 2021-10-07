@@ -1,4 +1,4 @@
-// LINT_TAG 27B619595E6AF833BEF1868CD723C09E255EB4507FF2B2CDFF9E0D9EFDC4F579
+// LINT_TAG 4DAE8A970EAAF58C81C63A42020BC2A16D3FC1DBFC8E1936C3A19F5266926007
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -9,7 +9,8 @@ import {
     getToolBarConfig,
     initGridStateStoring,
     activatePivotGrid,
-    updatePivotGridConfig
+    updatePivotGridConfig,
+    updateGridColumns
 } from '../../../grid/grid.controller';
 import { openRITraceabilityModal } from '../../receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
@@ -17,6 +18,7 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 import { openRiLabelModal } from '../../receivingInspectionModals/riLabel/riLabel.controller';
+import lodash from 'lodash';
 
 class TraceableResultController extends RIResultController {
     constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, restService, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, riParametersDomain, notificationService) {
@@ -54,6 +56,7 @@ class TraceableResultController extends RIResultController {
             this.domain.clear();
             this.riParametersDomain = riParametersDomain;
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            this.setLanguageFromUiConfiguration();
         }
 
         let self = this;
@@ -81,6 +84,9 @@ class TraceableResultController extends RIResultController {
         $scope.$on('CREATE_RI_PARAMETER_REVISION', () => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             self.loadUILayout();
+        });
+        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+            this.setLanguageFromUiConfiguration();
         });
 
         if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
@@ -582,14 +588,14 @@ class TraceableResultController extends RIResultController {
         },
         ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
-            [...this.quantityView, ...this.criticalView ].forEach(element => {
+            [ ...this.quantityView, ...this.criticalView ].forEach(element => {
                 if (element) {
                     element.localizationServiceName = "riParametersDomain.localizationService";
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
                 }
             });
         }
-        
+
         this.inspectionRemarksLabelElement = this.createTipUiElementForNonUiConfigLabel("INSPECTORS_REMARKS");
         this.inspectionApprovedLabelElement = this.createTipUiElementForNonUiConfigLabel("INSPECTION_APPROVED");
         this.approvedByLabelElement = this.createTipUiElementForNonUiConfigLabel("APPROVED_BY");
@@ -599,7 +605,7 @@ class TraceableResultController extends RIResultController {
     createTipUiElementForNonUiConfigLabel(displayLabelID) {
         let element =  {
             displayLabelID
-        }
+        };
         if (this.isFromRiUIConfig && this.riParametersDomain) {
             element.localizationService = this.riParametersDomain.localizationService;
             element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
@@ -1649,6 +1655,14 @@ class TraceableResultController extends RIResultController {
         self.riParametersDomain.traceableResultUILayout = uiLayoutString;
         self.riParametersDomain.traceableResultUILayoutChanged = true;
         self.riParametersDomain.recordIsEdited = true;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "riParametersDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+        updateGridColumns(this.RITraceableResultGridContainer, this.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit(), this.domain.riSetup), this.timeout);
     }
 }
 
