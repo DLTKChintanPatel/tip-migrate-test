@@ -1,4 +1,4 @@
-// LINT_TAG 75941F31385C809707F2BFE7A52129505D8910D02D00E73DE52519D912599AD8
+// LINT_TAG 9FE8A6C86EB8C9B250F1126ACC4C3DA2539A956AC1C402D59FB970551352A6C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6625,23 +6625,25 @@ public class ReceivingInspectionService {
             riRecord.setApprovedBy(null);
             riRecord.setDateApproved(null);
             riRecord.setRiApproved("F");
-            if(!isNullorEmpty(riRecord.getTraceFromHost())){
-                if(riRecord.getTraceFromHost().contains("SERIAL") && riRecord.getTraceFromHost().contains("LOT")){
-                    riRecord.setIsSerialized("T");
-                    riRecord.setIsLotSerial("T");
-                } else if(riRecord.getTraceFromHost().contains("LOT")){
-                    riRecord.setIsSerialized("F");
-                    riRecord.setIsLotSerial("T");
-                } else if(riRecord.getTraceFromHost().contains("SERIAL")){
-                    riRecord.setIsSerialized("T");
-                    riRecord.setIsLotSerial("F");
+            if(!"S".equals(riRecord.getInspOrigin())) {
+                if (!isNullorEmpty(riRecord.getTraceFromHost())) {
+                    if (riRecord.getTraceFromHost().contains("SERIAL") && riRecord.getTraceFromHost().contains("LOT")) {
+                        riRecord.setIsSerialized("T");
+                        riRecord.setIsLotSerial("T");
+                    } else if (riRecord.getTraceFromHost().contains("LOT")) {
+                        riRecord.setIsSerialized("F");
+                        riRecord.setIsLotSerial("T");
+                    } else if (riRecord.getTraceFromHost().contains("SERIAL")) {
+                        riRecord.setIsSerialized("T");
+                        riRecord.setIsLotSerial("F");
+                    } else {
+                        riRecord.setIsSerialized("F");
+                        riRecord.setIsLotSerial("F");
+                    }
                 } else {
                     riRecord.setIsSerialized("F");
                     riRecord.setIsLotSerial("F");
                 }
-            } else {
-                riRecord.setIsSerialized("F");
-                riRecord.setIsLotSerial("F");
             }
             riRecord.setQtyAccepted(BigDecimal.ZERO);
             riRecord.setQtyDestroyed(BigDecimal.ZERO);
