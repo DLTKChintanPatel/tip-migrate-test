@@ -1,4 +1,4 @@
-// LINT_TAG 7BB4A6DD17E4DEE363C454A876E749B5D79B34E521F9BEC20DB928D23A15CCBF
+// LINT_TAG F828EDF921EACCCF0E51C5EB8126F421BC28A9FF31304B8C0B4853F34CD0188F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -108,12 +108,19 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
     private String listOfFieldsNeedsToBeMapped(Map<String, String> activeDirToStgTableMap) {
         List<String> columnsMustHaveActiveDirAttr = getListOfPriorityFieldsThatNeedsToHaveADAttr();
         List<String> columnsDoesNotHaveActiveDirAttr = new ArrayList<>();
+        boolean missingNotNullColumn = false;
         for (String column : columnsMustHaveActiveDirAttr) {
             if (!activeDirToStgTableMap.containsKey(column) || activeDirToStgTableMap.get(column) == null) {
                 columnsDoesNotHaveActiveDirAttr.add(column);
             }
         }
-        return columnsDoesNotHaveActiveDirAttr.size() == 2 ? columnsDoesNotHaveActiveDirAttr.stream().collect(Collectors.joining(",")) : "";
+        for(String column : columnsDoesNotHaveActiveDirAttr) {
+            if(!"PERSONNEL_ID".equals(column) && !"LOGINID".equals(column)) {
+                missingNotNullColumn = true;
+            }
+        }
+        return (missingNotNullColumn || (columnsDoesNotHaveActiveDirAttr.contains("PERSONNEL_ID") && columnsDoesNotHaveActiveDirAttr.contains("LOGINID")))
+                ? columnsDoesNotHaveActiveDirAttr.stream().collect(Collectors.joining(", ")) : "";
     }
 
     private List<String> getListOfPriorityFieldsThatNeedsToHaveADAttr() {
