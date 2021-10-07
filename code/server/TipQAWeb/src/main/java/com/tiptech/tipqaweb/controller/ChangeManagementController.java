@@ -1,4 +1,4 @@
-// LINT_TAG 6A8993236F877CC02152566DC7110A005DAD87D45CDDD02B1BF5748609E1696E
+// LINT_TAG F1E9FB89B95BB647ABEAF6607CA8EA9B41E3AB65DA7A9DAD97AE50CB85159C39
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -22,10 +22,11 @@ import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.CmReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -253,4 +254,20 @@ public class ChangeManagementController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/cm/reverseCmRecord", method = RequestMethod.PUT)
+    public CmCreateOrUpdateResponseDTO reverseCmRecord(@RequestBody CmReverseRequestDTO req) {
+        CmCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.reverseCmRecord(req);
+            }
+        } catch (Exception ex) {
+            response = new CmCreateOrUpdateResponseDTO();
+            logger.error(ex.getMessage(), ex);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
+    
  }
