@@ -1,4 +1,4 @@
-// LINT_TAG 29B4475F8A0BCD1040D3DB544E73617057063C7A25B1A1E2BFDF693CF30C00B5
+// LINT_TAG F3B988194E130B99B238895D861473D087C73AA847DB24E6EC7765DFD375F11D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +64,7 @@ public class SupplierMonthlyResultService {
         List<SupplierMonthlyResult> monthlyResultList = supplierRatingDAO.getMonthlyResults(request, businessUnitMBUList, maxplus);
                 
         if ("N".equals(request.getOrderBy())) {
-            monthlyResultList.sort(Comparator.comparing(SupplierMonthlyResult::getSupplierName));
+            monthlyResultList.sort(Comparator.comparing(SupplierMonthlyResult::getSupplierName, Comparator.nullsFirst(Comparator.naturalOrder())));
         }
         else {
             monthlyResultList.sort(Comparator.comparing(SupplierMonthlyResult::getSupplier));

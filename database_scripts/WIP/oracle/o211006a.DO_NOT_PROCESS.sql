@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2021
     mods by: Enosis
-       date: 09/23/2021
+       date: 10/06/2021
    versions: 10.0.0.16
       issue: TWJ-2322
        desc: Added DECIMAL_TOL_XX, DECIMAL_TOL_XXX, ANGLE_TOL fields to G_CHAR_MANAGEMENT and G_CHAR_MANAGEMENT_HIST
@@ -17,7 +17,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o210913x';
+  filename := 'o211006';
   res := update_begin_step(filename, '10.0.0.16');
   if res = 1 then
     Begin
