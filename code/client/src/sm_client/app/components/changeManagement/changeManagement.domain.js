@@ -1,4 +1,4 @@
-// LINT_TAG 95B1331EFF5193DE4383BD8AC61676E11E63C9096BFD73F8FA13E1E7FAD0101
+// LINT_TAG 4A6EA531CF6CB366962D6647A816AEB6856758960F14354FCAF2BD17B6D7BEFF
 'use strict';
 import $log from 'hlog';
 
@@ -32,7 +32,8 @@ class ChangeManagementDomain {
                 "Header":         "changemanagement",
                 "List":           "cmList",
                 "Identification": "cmIdentification",
-                "Approvals":      "cmApproval"
+                "Approvals":      "cmApproval",
+                "Closure":        "cmClosure"
             },
             "ModuleShortName":         "CM",
             "CustomDataSegmentModule": "CM"
