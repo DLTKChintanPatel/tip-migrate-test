@@ -350,7 +350,8 @@ public class BusinessUnitDAO extends BaseDAO {
         String parentBU = null;
         for(Object[] record : queryResult){
             ChildBUDTO childBUDTO = new ChildBUDTO();
-            if (record[1].equals("F") && !isNullorEmpty((String) record[2]) && !record[2].equals(record[0])) {
+            if (record[1].equals("F") && !isNullorEmpty((String) record[2]) //&& !record[2].equals(record[0])
+            ) {
                 childBUDTO.setBuIsMasterBu("F");
                 childBUDTO.setBusinessUnitDesc((String) record[3]);
                 parentBU = (String) record[2];
