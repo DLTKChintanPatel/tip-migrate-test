@@ -259,6 +259,11 @@
                 <comment>The parameter indicates if the document will use CM Type to CA Type Relation.</comment>
             </column>
         </property>
+        <property name="usingCaTrace" type="string">
+            <column length="1" name="USING_CA_TRACE" not-null="true" default="'F'">
+                <comment>Allow generation of CA documents from within CM Task Plan.</comment>
+            </column>
+        </property>
         <property name="reqCategoryCode" type="string">
             <column length="1" name="REQ_CATEGORY_CODE" not-null="true" default="'T'">
                 <comment>The parameter indicates if the document will require Category Code.</comment>
@@ -466,10 +471,18 @@
                 <comment>When checked (true) an email is sent when the task is assigned to a login ID. (Default = 'T')</comment>
             </column>
         </property>
+        <property name="sendTaskEmailApproved" type="string">
+            <column name="SEND_TASK_EMAIL_APPROVED" length="1" not-null="true">
+                <comment>When checked (true) an email is sent when the task is ready to execute. (Default = 'T')</comment>
+            </column>
+        </property>
         <property name="sendTaskEmailPrior" type="string">
             <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true">
-                <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
+                <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'T')</comment>
             </column>
+        </property>
+        <property name="useEmailForCm" type="string">
+            <column name="USE_EMAIL_FOR_CM" length="1" not-null="true"/>
         </property>
         <property name="notifiTempltTaskCompleted" type="string">
             <column name="NOTIFI_TEMPLT_TASK_COMPLETED" length="100">
