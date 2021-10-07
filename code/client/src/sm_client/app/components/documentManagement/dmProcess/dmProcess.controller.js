@@ -1,4 +1,4 @@
-// LINT_TAG 85B66EBEA17675DDEA6E14FA0B9921FAC865A128ACB96586564391821F556CF5
+// LINT_TAG DD7B4D369E4D86AF4D051BF82DAC67850BD358257B371EDD77B48C679737AF3B
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -310,6 +310,9 @@ class dmProcessController extends ComponentController {
         this.createDm.factoryCode = row.factoryCode ? row.factoryCode : null;
         this.createDm.location = row.location ? row.location : null;
         this.createDm.risn = row.risn ? row.risn : null;
+        this.createDm.poNumber = row.poNumber ? row.poNumber : null;
+        this.createDm.poLine = row.lineNumber ? row.lineNumber : null;
+        this.createDm.releaseNum = row.releaseNum ? row.releaseNum : null;
         this.createDocRevision();
     }
 
