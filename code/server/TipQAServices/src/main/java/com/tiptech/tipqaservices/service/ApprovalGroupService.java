@@ -1,4 +1,4 @@
-// LINT_TAG 7D595D1A5180A6B2B727035A2A11C89CF302C695DCE8A8A4ACBB6A2B0801904B
+// LINT_TAG 55DCA10F1CA9A0B933C146197DF6544A78D10B1C96B3C6FCF684C576086B6179
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -398,7 +398,7 @@ public class ApprovalGroupService {
                     }
                     break;
                 case APQ:
-                    if ( "T".equals( acidsRec.getReceiveGtEmail() ) ) {
+                    if ( "T".equals( acidsRec.getReceiveApqEmail() ) ) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
@@ -586,7 +586,7 @@ public class ApprovalGroupService {
                 result = loginIdObj.getReceiveGtEmail();
                 break;
             case "APQ":
-                result = "T";
+                result = loginIdObj.getReceiveApqEmail();
                 break;
             case "RSK":
                 result = loginIdObj.getReceiveRskEmail();
