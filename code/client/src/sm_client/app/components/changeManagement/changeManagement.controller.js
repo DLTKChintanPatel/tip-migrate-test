@@ -1,4 +1,4 @@
-// LINT_TAG FAE85213947A99EBDD5790B758DA83C49A5385B65FDF7BBC7B5D8A1434E17A46
+// LINT_TAG C03ABE6110C59B23B8C3853DA057D00F41765B877CD770FC72499BBA16991E84
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1584,21 +1584,22 @@ class ChangeManagementController extends ComponentController {
         if (row.cmStatus === 'NEW' || row.cmStatus === 'VD') {
             return false;
         }
-        if ((this.domain.cmPwadmin.alwRvrsRvsCls !== 'T' || (this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls !== 'T')) && row.cmStatus === 'CLS') {
+        if ((this.domain.cmPwadmin.alwReverseRevisionClose !== 'T' || (this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls !== 'T')) && row.cmStatus === 'CLS') {
             return false;
         }
         let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
 
-        // if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+        // TODO: Need to confirm the requirement for WCL
+        // if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
         //     return true;
         // }
-        if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
             return true;
         }
-        if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
             return true;
         }
-        if ( this.domain.cmPwadmin.alwRvrsRvsCls === 'T' && row.cmStatus === 'CLS' &&
+        if ( this.domain.cmPwadmin.alwReverseRevisionClose === 'T' && row.cmStatus === 'CLS' &&
                 !this.checkCurrentPage(tabList.splice(0, 2)) &&
                 this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls === 'T' ) {
             return true;
