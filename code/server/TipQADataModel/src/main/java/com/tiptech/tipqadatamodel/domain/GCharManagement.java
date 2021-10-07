@@ -1,4 +1,4 @@
-// LINT_TAG 2DE1B4249F9DD8107841DA43302DCD7ED06CD3C63DCD57320B7C382EEF5F1A4
+// LINT_TAG 1AECE520E02D33A78E0E33C312800FF393EEC3BF5D86C3CEE80AC5B1BFEDD87C
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -60,6 +60,16 @@ public class GCharManagement  extends DomainBase {
     private long revision;
     private String fileName;
     private String isComplete;
+    private BigDecimal decimalTol;
+    private BigDecimal decimalTolX;
+    private BigDecimal decimalTolXX;
+    private BigDecimal decimalTolXXX;
+    private BigDecimal angleTol;
+    private BigDecimal angleTolX;
+    private String xAxisSegmentStart;
+    private String xAxisSegmentEnd;
+    private String yAxisSegmentStart;
+    private String yAxisSegmentEnd;
 
     public long getgCharManagementPk() {
         return gCharManagementPk;
@@ -395,6 +405,86 @@ public class GCharManagement  extends DomainBase {
 
     public void setIsComplete(String isComplete) {
         this.isComplete = isComplete;
+    }
+
+    public BigDecimal getDecimalTolXX() {
+        return decimalTolXX;
+    }
+
+    public void setDecimalTolXX(BigDecimal decimalTolXX) {
+        this.decimalTolXX = decimalTolXX;
+    }
+
+    public BigDecimal getDecimalTolXXX() {
+        return decimalTolXXX;
+    }
+
+    public void setDecimalTolXXX(BigDecimal decimalTolXXX) {
+        this.decimalTolXXX = decimalTolXXX;
+    }
+
+    public BigDecimal getAngleTol() {
+        return angleTol;
+    }
+
+    public void setAngleTol(BigDecimal angleTol) {
+        this.angleTol = angleTol;
+    }
+
+    public String getxAxisSegmentStart() {
+        return xAxisSegmentStart;
+    }
+
+    public void setxAxisSegmentStart(String xAxisSegmentStart) {
+        this.xAxisSegmentStart = xAxisSegmentStart;
+    }
+
+    public String getxAxisSegmentEnd() {
+        return xAxisSegmentEnd;
+    }
+
+    public void setxAxisSegmentEnd(String xAxisSegmentEnd) {
+        this.xAxisSegmentEnd = xAxisSegmentEnd;
+    }
+
+    public String getyAxisSegmentStart() {
+        return yAxisSegmentStart;
+    }
+
+    public void setyAxisSegmentStart(String yAxisSegmentStart) {
+        this.yAxisSegmentStart = yAxisSegmentStart;
+    }
+
+    public String getyAxisSegmentEnd() {
+        return yAxisSegmentEnd;
+    }
+
+    public void setyAxisSegmentEnd(String yAxisSegmentEnd) {
+        this.yAxisSegmentEnd = yAxisSegmentEnd;
+    }
+
+    public BigDecimal getDecimalTol() {
+        return decimalTol;
+    }
+
+    public void setDecimalTol(BigDecimal decimalTol) {
+        this.decimalTol = decimalTol;
+    }
+
+    public BigDecimal getDecimalTolX() {
+        return decimalTolX;
+    }
+
+    public void setDecimalTolX(BigDecimal decimalTolX) {
+        this.decimalTolX = decimalTolX;
+    }
+
+    public BigDecimal getAngleTolX() {
+        return angleTolX;
+    }
+
+    public void setAngleTolX(BigDecimal angleTolX) {
+        this.angleTolX = angleTolX;
     }
 }
 
