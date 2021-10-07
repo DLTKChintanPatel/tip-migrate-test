@@ -1,4 +1,4 @@
-// LINT_TAG 79048A5922704A5AFD8488C0926B466AE8D4EF4EB1E15A36F5CB0767B352C2C6
+// LINT_TAG 1113348B67C0F2A0E8CC662F6671BDC629B889F4A3A17F9FF5D36FD70EC3BB16
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -3333,9 +3333,10 @@ class DmParentDocumentController extends dmEvaluationController {
 
     receiverFindFormGridClickOK(row) {
         angular.element('#receiverQuery').modal('hide');
-        this.domain.dmData.dmRecord.poNumber = "";
+        this.domain.dmData.dmRecord.poNumber = row.poNumber ? row.poNumber : null;
         this.domain.dmData.dmRecord.docLinkSn = row.risn;
-        this.domain.dmData.dmRecord.poLine = "";
+        this.domain.dmData.dmRecord.poLine = row.lineNumber ? row.lineNumber : null;
+        this.domain.dmData.dmRecord.releaseNum = row.releaseNum ? row.releaseNum : null;
         this.dataUpdated();
         this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
     }
