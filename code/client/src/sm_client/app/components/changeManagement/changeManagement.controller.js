@@ -1,4 +1,4 @@
-// LINT_TAG 363D78001E62BD9D5231D81A82D903DE39193B1B258224681EC2B26A0928FE1F
+// LINT_TAG B2983CB1A351579110CE7592CAABF58C0556669F28F05BBE4F7B30E60A95BD60
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -14,6 +14,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { openDmDocumentFindForm } from '../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 import { openMfgPlanFindForm } from '../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
+import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
+import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
 
 class ChangeManagementController extends ComponentController {
     constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
@@ -486,15 +488,15 @@ class ChangeManagementController extends ComponentController {
     }
 
     openSubscriptionPromp() {
-        // this.findFormLoaded.subscriptionPrompt = true;
-        // let params = {
-        //     "cmsn":                  this.domain.getCmRecord().cmsn,
-        //     "allowSubscribeOwnLogin": this.domain.cmPwadmin.allowSubscribeOwnLogin,
-        //     "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin
-        // };
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     openCmSubscriptionPrompt(params);
-        // }, 0);
+        this.findFormLoaded.subscriptionPrompt = true;
+        let params = {
+            "cmsn":                   this.domain.getCmRecord().cmsn,
+            "allowSubscribeOwnLogin": this.domain.cmPwadmin.allowSubscribeOwnLogin,
+            "allowSubscribeAllLogin": this.domain.cmPwadmin.allowSubscribeAllLogin
+        };
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openCmSubscriptionPrompt(params);
+        }, 0);
     }
 
     getCmRecordToRead() {
@@ -508,6 +510,7 @@ class ChangeManagementController extends ComponentController {
         }
     }
 
+    // If new date fields are added, please update in CaIdentification controller as well
     getAllDateFieldsOfCmRecord() {
         return [ 'cmDateCreat', 'dateModified', 'dueDate', 'cmExtension',
             'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
@@ -1496,6 +1499,78 @@ class ChangeManagementController extends ComponentController {
             return false;
         }
         return value;
+    }
+
+    createCa() {
+        let propertyMap = {
+            "modLinkSn":     "cmsn",
+            "caSummary":     "cmSummary",
+            "caSupplier":    "cmSupplier",
+            "siteCode":      "siteCode",
+            "caPn":          "cmPn",
+            "caPnRev":       "cmPnRev",
+            "caSupPn":       "cmSupPn",
+            "mfgPartNumber": "mfgPartNumber",
+            "caContract":    "cmContract",
+            "caProject":     "cmProject",
+            "caProgramCode": "cmProgramcode",
+        };
+
+        let lines = this.prepareCaLines();
+
+        let copiedRecord = this.getCmRecordToRead();
+        let params = {
+            "parentRecord":        copiedRecord,     //Object from where you want to copy data to CA identification
+            "parentLines":         lines,       //Object(s) from where you want to copy data to CA Discrepancy
+            "propertyMap":         propertyMap,      //Map which map properties of two module
+            "currentModule":       'CM',           //Module in which you are currently in
+            "letterFieldName":     'cmsn',    //Filed name of letter eg: ncLetter, chLetter
+            "allowLetterSelect":   false,     //If you want to create CA using multiple letter then true, else false
+            "defaultLine":         lines[0],     //allowLetterSelect is false than set the current line as default line
+            "moduleFk":            this.domain.getCmType().cmTypePk,
+            "moduleRev":           this.domain.getCmType().typeRev,
+            "moduleName":          "CM",
+            "moduleSn":            copiedRecord.cmsn,
+            "screenName":          "cmProcessing",
+            "skipLetterSelection": true,
+        };
+
+        this.lockCm(this.domain.getCmRecord().cmsn).then(data => {
+            if (this.domain.lockedSnInCurrentSession == this.domain.getCmRecord().cmsn
+                && !this.domain.currentRecordLockedByOther) {
+                this.findFormLoaded.linkedCaCreation = true;
+                this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    openLinkedCaCreationPrompt(this, params);
+                }, 0);
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    canCreateCa () {
+        return !(this.isScreenReadOnly() ||
+                lodash.get(this.domain.getCmType(), "cmStyle", "" ) == "engineeringChangeRequest" ||
+                lodash.get(this.domain.getCmRecord(), "caNum", null) != null ||
+                lodash.get(this.domain.getCmType(), "usingCaTrace", "F" ) != "T" ||
+                lodash.get(this.domain, "cmPwadmin.allowCaDocumentCreation", "F") != "T" ||
+                lodash.get(this.domain.getCmRecord(), "cmStatus", "") != "WP");
+    }
+
+    prepareCaLines() {
+        let lineItem = {
+            "discrepSourceMtsn":   lodash.get(this.domain.getCmRecord(), "changeDescMtsn", 0),
+            "discrepSourceBU":     lodash.get(this.domain.getCmRecord(), "businessUnit", this.userData.businessUnit),
+            "discrepSourceModule": "CM",
+            "attachmentGrp":       lodash.get(this.domain.getCmRecord(), "changeDescAttachGrp", 0),
+            "cmsn":                lodash.get(this.domain.getCmRecord(), "cmsn", 0),
+            "businessUnit":        this.domain.getCmRecord().businessUnit
+        };
+        return [ lineItem ];
+    }
+
+    getUserCanViewPage ( thisScope, screen ) {
+        return ( !thisScope.objectIsEmpty( screen ) && screen.accessType != 'N' );
     }
 
     // allowReverse() {

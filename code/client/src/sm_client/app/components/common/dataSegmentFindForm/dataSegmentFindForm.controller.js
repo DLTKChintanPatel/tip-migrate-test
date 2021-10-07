@@ -348,6 +348,15 @@ class DataSegmentFindFormController {
                     let cellvalue = (data.appliesToFleetManagement == 'T' || data.appliesToFleetManagement == true) ? true : false;
                     return cellvalue;
                 }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToSN',
+                "caption":            lang.APPLIES_TO_SN,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSN == 'T' || data.appliesToSN == true) ? true : false;
+                    return cellvalue;
+                }
             }
         ];
         return columns;

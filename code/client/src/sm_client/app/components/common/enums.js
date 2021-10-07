@@ -1989,6 +1989,10 @@ class Enums {
         // CM Approvals
         this.CM_APPROVALS_GRID_CONTAINER = "cmApprovalsGridContainer";
         this.CM_APPROVALS_GRID_GENERIC_NAME = "cmApprovalsGridGenericName";
+        
+	//CM Subscription Grid
+        this.CM_SUBSCRIPTION_GRID_CONTAINER = "cmSubscriptionGridContainer";
+        this.CM_SUBSCRIPTION_GRID_GENERIC_NAME = "cmSubscriptionGridGenericName";
     }
 }
 
