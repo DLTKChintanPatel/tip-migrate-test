@@ -1,4 +1,4 @@
-// LINT_TAG 500FCBD5B202A6CD9722597ACE9019E3215F684EA7E3B8FD733BAEE1689A2E8D
+// LINT_TAG BD9E60D57E5CAE5972CE0FD134B0FFBCCE5FFAC1E9DCAD3C55F04B2E6D1937E1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -587,6 +587,12 @@ public class ChangeManagementService {
                     memosDAO.updateMemo(session, moduleShortName, req.getReasonForChangeCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
             );
         }
+        if ("T".equals(cmRecordToSave.getIsClosureTextRevised())) {
+            cmRecordToSave.setClosureMtsn(
+                    memosDAO.updateMemo(session, moduleShortName, req.getClosureCommentText(), cmRecordToSave.getBusinessUnit(), 0L)
+            );
+        }
+
     }
 
     private ChangeManagementResponseDTO getCmDataForCmRecord(Session session, CmRecord cmRecord, CmTypeHist typeHist, List<String> businessUnitList) {
