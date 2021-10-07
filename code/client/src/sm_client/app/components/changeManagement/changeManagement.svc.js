@@ -1,4 +1,4 @@
-// LINT_TAG 261B870A9C5F7ADF79D7884E4C15F65E3A2CE27DBC1F98721F1845F545A50FAA
+// LINT_TAG 33C2D0B8017A9201069ADE03BD3FDAA067D40AD43D7130338D7227D6C335E6B6
 'use strict';
 
 import { result } from "lodash";
@@ -87,6 +87,10 @@ class ChangeManagementService {
 
     processToNextStatus(params) {
         return this.dataService.processToNextCMStatus(params).then(result => result.data);
+    }
+
+    reverseCmRecord(params) {
+        return this.dataService.reverseCmRecord(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

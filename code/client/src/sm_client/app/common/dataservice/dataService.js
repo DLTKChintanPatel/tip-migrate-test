@@ -1,4 +1,4 @@
-// LINT_TAG CFDD066FE8394B61C720F71246F92D3127AF4B010B33A1AB45F6DECF8A4BCC52
+// LINT_TAG 5D9E7562B78F83F68389F1F9FE7F2A3E04327FCED56DC32A3498220E3AA693B6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10811,6 +10811,10 @@ class DataService {
 
     deleteCmSubscriptionRelation(params) {
         return this.doPut('subscription/deleteCmSubscriptionRelation', params);
+    }
+
+    reverseCmRecord(params) {
+        return this.doPut('cm/reverseCmRecord', params);
     }
 
     static factory($q, $http, restService) {

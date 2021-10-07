@@ -1,4 +1,4 @@
-// LINT_TAG B2983CB1A351579110CE7592CAABF58C0556669F28F05BBE4F7B30E60A95BD60
+// LINT_TAG FAE85213947A99EBDD5790B758DA83C49A5385B65FDF7BBC7B5D8A1434E17A46
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1573,126 +1573,128 @@ class ChangeManagementController extends ComponentController {
         return ( !thisScope.objectIsEmpty( screen ) && screen.accessType != 'N' );
     }
 
-    // allowReverse() {
-    //     let row = this.domain.getCmRecord();
-    //     if (!row) {
-    //         return false;
-    //     }
-    //     if (this.domain.currentRecordLockedByOther) {
-    //         return false;
-    //     }
-    //     if (row.cmStatus === 'NEW' || row.cmStatus === 'VD') {
-    //         return false;
-    //     }
-    //     if ((this.domain.cmPwadmin.alwRvrsRvsCls !== 'T' || (this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls !== 'T')) && row.cmStatus === 'CLS') {
-    //         return false;
-    //     }
-    //     let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
+    allowReverse() {
+        let row = this.domain.getCmRecord();
+        if (!row) {
+            return false;
+        }
+        if (this.domain.currentRecordLockedByOther) {
+            return false;
+        }
+        if (row.cmStatus === 'NEW' || row.cmStatus === 'VD') {
+            return false;
+        }
+        if ((this.domain.cmPwadmin.alwRvrsRvsCls !== 'T' || (this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls !== 'T')) && row.cmStatus === 'CLS') {
+            return false;
+        }
+        let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
 
-    //     if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
-    //         return true;
-    //     }
-    //     if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
-    //         return true;
-    //     }
-    //     if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
-    //         return true;
-    //     }
-    //     if ( this.domain.cmPwadmin.alwRvrsRvsCls === 'T' && row.cmStatus === 'CLS' &&
-    //             !this.checkCurrentPage(tabList.splice(0, 2)) &&
-    //             this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls === 'T' ) {
-    //         return true;
-    //     }
-    //     return false;
-    // }
+        // if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+        //     return true;
+        // }
+        if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
+            return true;
+        }
+        if (this.domain.cmPwadmin.alwRvrsRvsOther === 'T' && row.cmStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
+            return true;
+        }
+        if ( this.domain.cmPwadmin.alwRvrsRvsCls === 'T' && row.cmStatus === 'CLS' &&
+                !this.checkCurrentPage(tabList.splice(0, 2)) &&
+                this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls === 'T' ) {
+            return true;
+        }
+        return false;
+    }
 
-    // checkCurrentPage(list) {
-    //     let response = false;
-    //     list.forEach(pageName => {
-    //         if (this.$state.current.name.includes(pageName)) {
-    //             response = true;
-    //         }
-    //     });
-    //     return response;
-    // }
+    checkCurrentPage(list) {
+        let response = false;
+        list.forEach(pageName => {
+            if (this.$state.current.name.includes(pageName)) {
+                response = true;
+            }
+        });
+        return response;
+    }
 
-    // reverseClicked () {
-    //     if (this.isEditingRecord()) {
-    //         this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         return;
-    //     }
-    //     this.documentReversalCmStatus = this.targetCmStatusForPage();
-    //     if (this.documentReversalCmStatus) {
-    //         this.documentReversalComment = "";
-    //         this.documentReversalAskComments = this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T';
-    //         angular.element('#documentReversalMess').modal('show');
-    //     }
-    // }
+    reverseClicked () {
+        if (this.isEditingRecord()) {
+            this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.documentReversalCmStatus = this.targetCmStatusForPage();
+        if (this.documentReversalCmStatus) {
+            this.documentReversalComment = "";
+            this.documentReversalAskComments = this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T';
+            angular.element('#documentReversalMess').modal('show');
+        }
+    }
 
-    // documentReversalClickRestore () {
-    //     this.documentReversalComment = "";
-    // }
+    documentReversalClickRestore () {
+        this.documentReversalComment = "";
+    }
 
-    // documentReversalClickOk () {
-    //     if (this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T'
-    //             && this.domain.getCmType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
-    //         this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-    //             setTimeout(() => {
-    //                 this.reverseCommentEditorInstance.focus();
-    //             }, 0);
-    //         });
-    //         return;
-    //     }
-    //     angular.element('#documentReversalMess').modal('hide');
-    //     this.reverseCmRecord();
-    // }
+    documentReversalClickOk () {
+        if (this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T'
+                && this.domain.getCmType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
+            this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                setTimeout(() => {
+                    this.reverseCommentEditorInstance.focus();
+                }, 0);
+            });
+            return;
+        }
+        angular.element('#documentReversalMess').modal('hide');
+        this.reverseCmRecord();
+    }
 
-    // getEditorConfigDocRev() {
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 300;
-    //     editorConfig.readOnly = 'false';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.documentReversalComment',
-    //         "readOnly": 'false',
-    //         "disabled": 'false'
-    //     };
-    //     editorConfig.onInitialized = (e) => {
-    //         this.reverseCommentEditorInstance = e.component;
-    //     };
-    //     return editorConfig;
-    // }
+    getEditorConfigDocRev() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReversalComment',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        editorConfig.onInitialized = (e) => {
+            this.reverseCommentEditorInstance = e.component;
+        };
+        return editorConfig;
+    }
 
-    // targetCmStatusForPage () {
-    //     if ( this.checkCurrentPage([ 'identification' ]) ) {
-    //         return 'NEW';
-    //     } else if ( this.checkCurrentPage([ 'processing' ]) ) {
-    //         return 'WP';
-    //     } else if ( this.checkCurrentPage([ 'approvals' ]) ) {
-    //         return 'WA';
-    //     } else if ( this.checkCurrentPage([ 'closure' ]) ) {
-    //         return 'WCL';
-    //     } else {
-    //         return null;
-    //     }
-    // }
+    targetCmStatusForPage () {
+        if ( this.checkCurrentPage([ 'identification' ]) ) {
+            return 'NEW';
+        } else if ( this.checkCurrentPage([ 'processing' ]) ) {
+            return 'WP';
+        } else if ( this.checkCurrentPage([ 'approvals' ]) ) {
+            return 'WA';
+        } else if ( this.checkCurrentPage([ 'closure' ]) ) {
+            return 'WCL';
+        } else {
+            return null;
+        }
+    }
 
-    // reverseCmRecord() {
-    //     let params = {
-    //         "cmsn":           this.domain.selectedCmListRow.cmsn,
-    //         "businessUnit":    this.domain.selectedCmListRow.businessUnit ? this.domain.selectedCmListRow.businessUnit : this.userData.businessUnit,
-    //         "reverseToStatus": this.documentReversalCmStatus,
-    //         "comments":        this.documentReversalComment,
-    //         "conditions":      this.getListQueryConditions()
-    //     };
-    //     this.changeManagementService.reverseCmRecord(params).then( data => {
-    //         if ( data.message ) {
-    //             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.saveDataCompleted(data.cmData, data.cmListRow, false);
-    //             this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
-    //         }
-    //     } );
-    // }
+    reverseCmRecord() {
+        let params = {
+            "cmsn":         this.domain.selectedCmListRow.cmsn,
+            "businessUnit": this.domain.selectedCmListRow.businessUnit
+                ? this.domain.selectedCmListRow.businessUnit
+                : this.userData.businessUnit,
+            "reverseToStatus": this.documentReversalCmStatus,
+            "comments":        this.documentReversalComment,
+            "conditions":      this.getListQueryConditions()
+        };
+        this.changeManagementService.reverseCmRecord(params).then( data => {
+            if ( data.message ) {
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.saveDataCompleted(data.cmData, data.cmListRow, false);
+                this.scope.$broadcast( this.BROADCAST_MESSAGES.CM_RECORD_CHANGED );
+            }
+        } );
+    }
 
     // canReassign() {
     //     return (
