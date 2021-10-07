@@ -1,4 +1,4 @@
-// LINT_TAG 693D3B7BD1524F8A13787A37C2D58C7CAB4F8E943671A8976DA77B25F1C94A90
+// LINT_TAG A4C0403AEC8FF57ED9916C443EF9E5FD109329D1D14F825212F2C700F2D05979
 'use strict';
 import $log from 'hlog';
 import DMTypeController from './dmtype.controller';
@@ -25,6 +25,9 @@ class DMTypeStateController extends DMTypeController {
                 "exceptionOccurred":    (message) => this.showWarningMessage(message),
                 "selectingNewLanguage": () => {
                     return this.isSelectingNewLanguageAllowed();
+                },
+                "onNewLangSelected": () => {
+                    this.scope.$broadcast(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST);
                 }
             });
         }

@@ -1,10 +1,11 @@
-// LINT_TAG AE78D2AE66C8ED54605F9CE4C28E25911FA18BB987445E7C74C5344AF0009500
+// LINT_TAG 573A0FFD7BA43BD155F8F638710E062CDE9507BF3A544157FD76A009C8830A3C
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig,
+    updateGridColumns } from '../../../../grid/grid.controller';
 // import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 // import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 // import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
@@ -71,6 +72,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.domain.dmData.dmType = dmtypedomain.dmType;
                 this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
             }
+            this.setLanguageFromUiConfiguration();
         } else {
             this.isFromUIConfiguration = false;
             if (this.domain.dmData && this.domain.dmData.dmRecord) {
@@ -144,6 +146,10 @@ class DmParentDocumentController extends dmEvaluationController {
             self.cancelChanges();
         });
 
+        $scope.$on(this.enums.UI_CONFIG_LANGUAGE_CHANGED_BROADCAST, () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         if (self.vari) {
             self.keywordDmGridConfig = self.getKeywordDmGridConfig();
         }
@@ -152,6 +158,14 @@ class DmParentDocumentController extends dmEvaluationController {
         this.handleAdminUIPaneOpenClose("parentDocumentId", displayAdminPane);
 
         this.activate();
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "dmtypedomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
+        updateGridColumns(this.keywordDmGridContainer, this.getSerialAssignGridColumns(this.vari[0]), this.timeout);
     }
 
     activate() {
