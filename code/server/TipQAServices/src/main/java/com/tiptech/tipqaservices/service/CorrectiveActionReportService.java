@@ -1,4 +1,4 @@
-// LINT_TAG 280196AE4409DCEAA0804E6A756739BBE826C0C42A5CD3F9E613E52FC96206A6
+// LINT_TAG 5DC07EF3BB783B776CE124D57FE4A5FD0175EC6632FEECEA9001F9FD4DDCC511
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1496,7 +1496,7 @@ public class CorrectiveActionReportService {
 //        Reverting TEJ-1195 changes for 42834
 //        List<String> businessUnitList = new ArrayList<>();
 //        businessUnitList.add(request.getBusinessUnit());
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<CaProcessReportFullDTO> caProcessReportList = correctiveActionDAO.getCaProcessReportList(
                 request.getCaRptType(), businessUnitList);
         response.setCaProcessReportList(caProcessReportList);
@@ -1573,7 +1573,7 @@ public class CorrectiveActionReportService {
 
     public CaLetterListResponseDTO getCaLetterList(CaLetterRequestDTO request) {
         CaLetterListResponseDTO response = new CaLetterListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<CaLetterDTO> caLetterList = correctiveActionDAO.getCaLetterList(request.getConfigName(), businessUnitList);
         response.setCaLetterList(caLetterList);
         return response;
