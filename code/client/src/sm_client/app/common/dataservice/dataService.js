@@ -1,4 +1,4 @@
-// LINT_TAG CFDD066FE8394B61C720F71246F92D3127AF4B010B33A1AB45F6DECF8A4BCC52
+// LINT_TAG ABD9AA2A12D45B40E2548AC10D1DB7A24EB8221106284082AB605BA7A51C43A3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10811,6 +10811,18 @@ class DataService {
 
     deleteCmSubscriptionRelation(params) {
         return this.doPut('subscription/deleteCmSubscriptionRelation', params);
+    }
+
+    saveCmEscalationData(params) {
+        return this.doPut('cm/saveCmEscalationData', params);
+    }
+
+    getCmListForEscCm(params) {
+        return this.doPut('cm/getCmListForEscCm', params);
+    }
+
+    getCmTypeListforCurrentBu(params) {
+        return this.doPut('cm/getCmTypeListForEscCm', params);
     }
 
     static factory($q, $http, restService) {

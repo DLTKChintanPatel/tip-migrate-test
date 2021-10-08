@@ -1,4 +1,4 @@
-// LINT_TAG 97CCB84E0D3337DB8F3E6D4CE9CC7868BEBEF2C26BFD2C7A5E9CE43ABCD934F5
+// LINT_TAG CBCE5452331E9BC8827B2AD2B53135495FA224E6BEA00CE53BBB4DD8BF1A1A74
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6056,13 +6056,13 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.GENERAL,
                                 "li":   [
-                                    // {
-                                    //     "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
-                                    //     "name":       lang.ESCALATION,
-                                    //     "url":        "app.apqescalation.apqescalationquery",
-                                    //     "parentName": "app.apqescalation",
-                                    //     "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
-                                    // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CMfrmCmEscalation1134'),
+                                        "name":       lang.ESCALATION,
+                                        "url":        "app.cmescalation.cmescalationquery",
+                                        "parentName": "app.cmescalation",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmEscalation1134 ? this.userData.menuAccessMap.CMfrmCmEscalation1134.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CMfrmCmTaskPlanTemplate1134'),
                                         "name":       lang.TASK_PLAN_TEMPLATE,
