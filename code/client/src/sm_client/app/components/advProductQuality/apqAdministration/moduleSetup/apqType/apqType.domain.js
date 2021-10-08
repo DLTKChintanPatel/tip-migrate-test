@@ -1,4 +1,4 @@
-// LINT_TAG 8FFDED2214E21B8EF983FE825D53FD8AE9A8D9AA1467A11AB4D1ED7101861D1
+// LINT_TAG 324AFFF3ADA69358B5AAB62511D47EE37799227962A1D5F9DAC9F05E4ED72D72
 'use strict';
 
 const AP = new WeakMap();
@@ -39,6 +39,8 @@ class ApqTypeDomain {
             "lockSiteCode",
             "lockBuyerFld"
         ];
+        this.localizationService = {};
+        this.saveDataWarningModalActive = false;
     }
 
     clear() {

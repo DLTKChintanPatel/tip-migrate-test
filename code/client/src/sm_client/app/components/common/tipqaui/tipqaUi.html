@@ -455,7 +455,7 @@
 <div ng-if="vm.element.elementType == 'textareaForTextSummary'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-label" extra-space="#{{!vm.element.typeCodeSetup ? 35: 0 }}" ng-class="{'tipui-checkbox-label': !vm.element.typeCodeSetup}"></tipqa-ui-label>
 			<span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<div style="float: right;" ng-if="!vm.element.typeCodeSetup">
@@ -553,8 +553,8 @@
 </div>
 <div ng-if="vm.element.elementType == 'lowercasesearchableinput'" ng-show="vm.element.isVisible">
 	<div class="row">
-		<div class="col-sm-12 has-feedback">
-			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+		<div class="col-sm-12 has-feedback tipui-has-feedback">
+			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" tolowercase="true" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}" ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)"/>
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
@@ -632,7 +632,7 @@
  <div ng-if="vm.element.elementType == 'dropdownExtended' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, vm.element.cssClass]" ng-change="vm.element.ngChangeEvent()" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection] || vm.element.dropdownselection" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)"></select>
 		</div>
@@ -641,7 +641,7 @@
 <div ng-if="vm.element.elementType == 'dropdownWithDisabledOptions' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="[{'required-field': vm.element.drawRedBorder || vm.element.isRequired}, vm.element.cssClass]" ng-change="vm.element.ngChangeEvent()" ng-options="temp.id as temp.name disable when temp.disabled for temp in vm.element.dataSource[vm.element.dropdownselection] || vm.element.dropdownselection" ng-disabled="vm.element.isReadOnly" ng-keyup="$event.keyCode == 13 && vm.element.ngEnterEvent()" ng-focus="vm.helpModalListener(vm.element.displayLabelID, vm.element.helpdoc_key, vm.element.helpdoc_key)"></select>
 		</div>
@@ -715,7 +715,7 @@
 <div class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label>
+			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-label" extra-space="#{{!vm.element.typeCodeSetup ? 35: 0 }}" ng-class="{'tipui-checkbox-label': !vm.element.typeCodeSetup}"></tipqa-ui-label>
 			<span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<div style="float: right;" ng-if="!vm.element.typeCodeSetup">
@@ -1354,7 +1354,7 @@
 <div ng-if="vm.element.elementType == 'tipDate' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<tipqa-ui-label element="vm.element" lang="vm.lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<tip-date-field 
 			id="{{vm.element.id}}"
 			type="date"

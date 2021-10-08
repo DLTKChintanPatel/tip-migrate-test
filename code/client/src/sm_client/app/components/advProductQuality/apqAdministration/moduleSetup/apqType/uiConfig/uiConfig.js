@@ -1,4 +1,4 @@
-// LINT_TAG 8126B1DC4390A6748C45AF747105C9DAB09D365D88533FBA84E5171EC6B58DE4
+// LINT_TAG CDCB79450D6A5AC779604050FC42E0BF5850D1CD4849E1DA5C45758F63FF21E8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,6 +10,7 @@ import uiConfigApqClosure from './uiConfigApqClosure/uiConfigApqClosure';
 
 import template from './uiConfig.html!text';
 import controller from '../apqTypeState.controller';
+import languageOptions from "../../../../../common/languageOptions/languageOptions";
 
 let apqTypeUiConfigComponent = function() {
     return {
@@ -27,7 +28,8 @@ let apqtypeuiconfig = angular.module( 'apqtypeuiconfig', [
     'ui.bootstrap',
     uiConfigApqIdentification.name,
     uiConfigApqProcessing.name,
-    uiConfigApqClosure.name
+    uiConfigApqClosure.name,
+    languageOptions.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
