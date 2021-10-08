@@ -1,15 +1,15 @@
+// LINT_TAG 2CB4EA0E03C3F8D5B6C74FC80BFBF6009F5EBB348742DE045389967D64020525
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 
 public class CreateOrUpdateRICommonDTO {
     private String criteriaCode;
@@ -63,12 +63,12 @@ public class CreateOrUpdateRICommonDTO {
     private BigDecimal positiveToleranceCharacteristic;    //max="9999999.999999" min="-9999999.999999" Validate
 
     private String approvedBy;
-    @JsonSerialize(using= JsonDateSerializer.class)
-    @JsonDeserialize(using= JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateApproved;
     private String completedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateCompleted;
     private String reviewApprovalComments;
 

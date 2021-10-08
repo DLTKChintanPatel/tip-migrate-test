@@ -1,4 +1,4 @@
-// LINT_TAG A36971CD2E39A09E48B1DB33661D5CD23553BA22B00EE4C70E7657AE429EAADB
+// LINT_TAG F76C242E4FFC1D848B96B0161F5594B28A194739A9DE350F01B27375B5ADBD53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,11 @@ import com.tiptech.tipqaservices.dto.CaSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CmSubscriptionSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FmeSubscriptionDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeSubscriptionListRequestDTO;
 import com.tiptech.tipqaservices.dto.FmeSubscriptionListResponseDTO;
@@ -302,6 +307,54 @@ public class SubscriptionController {
         try {
             if (request != null && request.validate()) {
                 response = subscriptionService.deleteApqSubscriptionRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/getCmSubscriptionList", method = RequestMethod.PUT)
+    public CmSubscriptionListResponseDTO getCmSubscriptionList(@RequestBody CmSubscriptionListRequestDTO request) {
+        CmSubscriptionListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.getCmSubscriptionList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmSubscriptionListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/updateSaveCmSubscriptionRelation", method = RequestMethod.PUT)
+    public CmSubscriptionSaveUpdateResponseDTO updateSaveCmSubscriptionRelation(@RequestBody CmSubscriptionSaveUpdateRequestDTO request) {
+        CmSubscriptionSaveUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.updateSaveCmSubscriptionRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CmSubscriptionSaveUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/subscription/deleteCmSubscriptionRelation", method = RequestMethod.PUT)
+    public BaseDTO deleteCmSubscriptionRelation(@RequestBody CmSubscriptionDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = subscriptionService.deleteCmSubscriptionRelation(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

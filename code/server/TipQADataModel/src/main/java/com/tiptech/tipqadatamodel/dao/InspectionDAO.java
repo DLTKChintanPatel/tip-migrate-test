@@ -1,4 +1,4 @@
-// LINT_TAG 8B9880D8A15A020B39B4307CD4053C40321EE2F22845FE15143AB7FB3752C087
+// LINT_TAG 85849B8EF4A41E6A5B98BD96778DD6793FF4635FC0AA9AB0A8F395735254EB73
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -4268,5 +4268,22 @@ public class InspectionDAO extends BaseDAO {
         GStandardDeviation response = (GStandardDeviation)cr.uniqueResult();
 
         return response;
+    }
+
+    public List<IpCriteria> getIpSpecificCritByCritSnList(Session session, List<Long> critSnList, String businessUnit){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * \n");
+        sql.append(" FROM IP_CRITERIA ric \n" );
+        sql.append("   WHERE CRIT_SN in :critSnList \n" );
+        sql.append( "   AND BUSINESS_UNIT = :businessUnit \n" );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("critSnList", critSnList);
+        query.addEntity(RiCriteria.class);
+
+        List<IpCriteria> ipCriteriaList =  query.list();
+
+        return ipCriteriaList;
     }
 }
