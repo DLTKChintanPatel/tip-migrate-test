@@ -1,4 +1,4 @@
-// LINT_TAG B2983CB1A351579110CE7592CAABF58C0556669F28F05BBE4F7B30E60A95BD60
+// LINT_TAG 2BC63E5081570A5356813B54513E97BDDE4D5AD1F3972CCB957B749BF5CB504F
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1222,7 +1222,7 @@ class ChangeManagementController extends ComponentController {
         switch ( eventType ) {
             case "stateChange":
                 if (event) {
-                    if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate()) {
+                    if (!this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited) && !this.isGoingToIdentificationToCreate()) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
