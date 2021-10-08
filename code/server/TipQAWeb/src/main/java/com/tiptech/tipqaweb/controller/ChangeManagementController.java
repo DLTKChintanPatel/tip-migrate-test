@@ -1,10 +1,14 @@
-// LINT_TAG 6A8993236F877CC02152566DC7110A005DAD87D45CDDD02B1BF5748609E1696E
+// LINT_TAG 9E4088D755613C409EC9E0E7047B2D17D7751F3E5C1BF451826B277E0D4ACED5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.dto.CmListEscalationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CmListForEscResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CmTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCmEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChangeManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeManagementResponseDTO;
@@ -250,6 +254,54 @@ public class ChangeManagementController {
             response = new CmApprovalCommentsAttachResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmListForEscCm", method = RequestMethod.PUT)
+    public CmListForEscResponseDTO getCmListForEscCm(@RequestBody CmListEscalationRequestDTO req) {
+        CmListForEscResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmListForEscCm(req);
+            }
+        } catch (Exception e) {
+            response = new CmListForEscResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/getCmTypeListForEscCm", method = RequestMethod.PUT)
+    public CmTypeListResponseDTO getCmTypeListForEscCm(@RequestBody BaseRequestDTO req) {
+        CmTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmTypeListForEscCm(req);
+            }
+        } catch (Exception e) {
+            response = new CmTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/saveCmEscalationData", method = RequestMethod.PUT)
+    public CmListForEscResponseDTO saveCmEscalationData(@RequestBody SaveCmEscalationDataRequestDTO req) {
+        CmListForEscResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.saveCmEscalationData(req);
+            }
+        } catch (Exception e) {
+            response = new CmListForEscResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
