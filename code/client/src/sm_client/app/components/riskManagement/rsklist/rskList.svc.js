@@ -1,4 +1,4 @@
-// LINT_TAG F8714F598350F9C77DC22E8B35D1F0A6E4D0732DCBEC3AC83E22D42F5533C1EF
+// LINT_TAG A7478EAFD31CDF2F9F1F2FBBF0F7D1CCCA07D52A8A1B172D455152B255C084AF
 
 'use strict';
 
@@ -468,7 +468,7 @@ class rskListService {
                 "alignment":    'center',
                 "dataField":    'riskRatio',
                 "dataType":     'number',
-                "caption":      lang.RE_EVAL_RISK_RATIO,
+                "caption":      lang.RISK_RATIO,
                 "cellTemplate": (container, options) => {
                     if (options.data.riskRatio) {
                         container.css('background-color', self.getRiskRatioColor(options.data, options.data.riskRatio));
