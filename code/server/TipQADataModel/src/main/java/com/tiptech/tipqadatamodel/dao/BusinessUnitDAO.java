@@ -350,7 +350,8 @@ public class BusinessUnitDAO extends BaseDAO {
         String parentBU = null;
         for(Object[] record : queryResult){
             ChildBUDTO childBUDTO = new ChildBUDTO();
-            if (record[1].equals("F") && !isNullorEmpty((String) record[2]) && !record[2].equals(record[0])) {
+            if (record[1].equals("F") && !isNullorEmpty((String) record[2]) //&& !record[2].equals(record[0])
+            ) {
                 childBUDTO.setBuIsMasterBu("F");
                 childBUDTO.setBusinessUnitDesc((String) record[3]);
                 parentBU = (String) record[2];
@@ -558,7 +559,6 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setRiTrace("T");
         acIdsBum.setSfeTrace("T");
         acIdsBum.setSpcTrace("T");
-        acIdsBum.setSprTrace("T");
         acIdsBum.setSrTrace("T");
         acIdsBum.setChTrace("T");
         acIdsBum.setTmTrace("T");
@@ -566,16 +566,18 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setDmTrace("T");
         acIdsBum.setPsTrace("T");
         acIdsBum.setAllowBuAccess("T");
-        acIdsBum.setShowPartCost("F");
-        acIdsBum.setPrintPartCost("F");
-        acIdsBum.setProjectAccess("D");
         acIdsBum.setMdAccess("T");
         acIdsBum.setTcmAccess("T");
         acIdsBum.setApqAccess("T");
         acIdsBum.setRskAccess("T");
         acIdsBum.setFmeAccess("T");
         acIdsBum.setCmAccess("T");
-        acIdsBum.setDmViewerOnly("T");
+        acIdsBum.setDmViewerOnly("F");
+        acIdsBum.setSprTrace("F");
+        acIdsBum.setShowPartCost(acIdsBum.getShowPartCost() != null ? acIdsBum.getShowPartCost()  : "F");
+        acIdsBum.setPrintPartCost(acIdsBum.getPrintPartCost() != null ? acIdsBum.getPrintPartCost()  : "F");
+        acIdsBum.setProjectAccess(acIdsBum.getProjectAccess() != null ? acIdsBum.getProjectAccess()  : "D");
+
     }
      
     @Transactional
