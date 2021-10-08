@@ -88,7 +88,7 @@ public class DmTaskCodeService {
         DmTaskCodeResponseDTO response = new DmTaskCodeResponseDTO();
         List<GTaskCode> finalTaskCodeList = new ArrayList<GTaskCode>();
         
-        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String rstat = req.getRStatus();
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";

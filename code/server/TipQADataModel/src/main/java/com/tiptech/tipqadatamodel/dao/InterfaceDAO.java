@@ -1,4 +1,4 @@
-// LINT_TAG F26D97D3F147477982ED52763C7CD970CE4C9B9309BED5AC49737A182634B000
+// LINT_TAG 5A3AF527EA3DCFDC1F0F32B73E5345BD708A0C91EA09446947D7A4904805E05C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1286,7 +1286,7 @@ public class InterfaceDAO {
                     ("purchaseHeaderText".equals(filterOption.getFieldName()) && checkClassHasField(domain, "purchaseHeaderTextClob"))) {
                 filterOption.setFieldName(filterOption.getFieldName() + "Clob");
             }
-            if (!checkClassHasField(domain, filterOption.getFieldName())) {
+            if (!checkClassHasField(domain, filterOption.getFieldName()) || filterOption.getSize() == 0) {
                 continue;
             }
             switch (filterOption.getFilterDataType()) {

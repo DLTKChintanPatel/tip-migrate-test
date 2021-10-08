@@ -149,7 +149,7 @@ public class SpcService {
 
     public SpcMachineListResponseDTO listSpcMachines(SpcMachineListRequestDTO req) {
         SpcMachineListResponseDTO response = new SpcMachineListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<SpcMachines> spcMachines = spcMachineDAO.listSpcMachines(businessUnits, req);
         response.setSpcMachineList(spcMachines);
         return response;

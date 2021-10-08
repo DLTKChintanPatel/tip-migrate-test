@@ -1,4 +1,4 @@
-// LINT_TAG 2BDE5790AC6E8B4DC77CF3DD39E1C9E6CE4AC55B7581AA2631483446994D8E80
+// LINT_TAG D9F81B505D5F0ED6541A930E6A3D37A670CD2358CDF15FBF37940FB30C0AE1B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7901,8 +7901,13 @@ public class NonconformanceService {
         List<NcAging> actionList = nonconformanceDAO.getNcActionHistory(req.getNcsn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentUTCDate();
-        NcAging last = actionList.get(0);
-        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        long delay = 0L;
+        Date prevDate = null;
+        if(actionList != null && actionList.size() > 0) {
+            NcAging last = actionList.get(0);
+            prevDate = last.getPrevActionDate();
+            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        }
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -7928,9 +7933,9 @@ public class NonconformanceService {
             long mtsn = memosDAO.updateMemo("NC", req.getVoidComment(), req.getBusinessUnit(), 0L);
 
             // create new aging record.
-            agingDAO.saveAgingInfo("NC", req.getNcsn(), last.getAfterStat(), "VD", last.getAfterResp(),
-                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, req.getAttachmentGrp(), session);
+            agingDAO.saveAgingInfo("NC", req.getNcsn(), nc.getNcStatus(), "VD", nc.getNcWhoResp(),
+                    nc.getNcDeptResp(), nc.getNcRev(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, prevDate, mtsn, delay, req.getAttachmentGrp(), session);
 
             tx.commit();
             response.setSuccess(true);

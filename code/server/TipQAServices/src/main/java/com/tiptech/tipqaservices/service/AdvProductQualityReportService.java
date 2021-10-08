@@ -1,4 +1,4 @@
-// LINT_TAG 8B74A0F6B8E6D94711DC55D1621C8A315D08FF453A8109F929F9CC983F53A085
+// LINT_TAG D119C7C3425907A1E3C0652053833573C7C04EE9E3479AE42F5DA4F8C3079263
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -129,7 +129,7 @@ public class AdvProductQualityReportService extends BaseDAO {
 
     public ApqProcessReportListResponseDTO getApqProcessReportList(BaseRequestDTO request) {
         ApqProcessReportListResponseDTO response = new ApqProcessReportListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<ApqProcessReport> apqProcessReportList = apqProcessReportDAO.getApqProcessReportTypeRecordsList(businessUnitList);
         response.setApqProcessReportList(apqProcessReportList);
         return response;
