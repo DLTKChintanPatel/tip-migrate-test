@@ -1,4 +1,4 @@
-// LINT_TAG CBCE5452331E9BC8827B2AD2B53135495FA224E6BEA00CE53BBB4DD8BF1A1A74
+// LINT_TAG 71AB43FD4F5048090D07A02B764867D5787A392903C6FC5FEDF126CBA2605C08
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5551,11 +5551,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.RIfrmGWarehouse92 ? this.userData.menuAccessMap.RIfrmGWarehouse92.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
-                                        "name":       lang.WORK_CENTER,
-                                        "url":        "app.codemaintenance.workcenter.workcenterquery",
-                                        "parentName": "app.codemaintenance.workcenter",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
+                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
+                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
+                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
+                                        "parentName": "app.mdriskassessmentlevel",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
+                                        "module":     "MD"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmGTaskCodes953'),
@@ -5566,13 +5567,12 @@ class AppController extends ComponentController {
                                         "module":     "MD"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmGRiskAssessmentLevel953'),
-                                        "name":       lang.RISK_ASSESSMENT_LEVEL,
-                                        "url":        "app.mdriskassessmentlevel.mdriskassessmentlevelquery",
-                                        "parentName": "app.mdriskassessmentlevel",
-                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953 ? this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType : "N",
-                                        "module":     "MD"
-                                    }
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkCenter953'),
+                                        "name":       lang.WORK_CENTER,
+                                        "url":        "app.codemaintenance.workcenter.workcenterquery",
+                                        "parentName": "app.codemaintenance.workcenter",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmWorkCenter953 ? this.userData.menuAccessMap.MDfrmWorkCenter953.accessType : "N"
+                                    }                                   
                                 ]
                             }
                         ]

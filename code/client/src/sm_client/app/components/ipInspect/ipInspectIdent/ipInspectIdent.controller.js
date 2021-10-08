@@ -1,4 +1,4 @@
-// LINT_TAG 5F5E5C6086178067067329706AEE9E7B29AEE2CBBE70BF2A6985156DB92A5B3D
+// LINT_TAG 20A92EF64334D97E259B7C1722F9E3AB3265D448106E31403A0AD57C15D5E7D9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -690,7 +690,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "stepOrder",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "STEP_ORDER",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -704,11 +704,13 @@ class IpInspectIdentController extends IpInspectController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER"
+                "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
+                "numMaxValue":             9999999999,
+                "numMinValue":             -9999999999
             },
             {
                 "id":                      "stepOrderSub",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "SUB_STEP_ORDER",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -722,7 +724,9 @@ class IpInspectIdentController extends IpInspectController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER"
+                "helpdoc_key":             "STEP_ORDER_SUB_STEP_ORDER",
+                "numMaxValue":             9999999999,
+                "numMinValue":             -9999999999
             },
             {
                 "id":                      "workCenter",
