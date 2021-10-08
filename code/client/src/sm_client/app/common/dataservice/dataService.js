@@ -1,4 +1,4 @@
-// LINT_TAG AAA9BB0161C3D9EE9E0A04AAE69759B87DCCF9A910335068F03BDE864EFA42CF
+// LINT_TAG CFDD066FE8394B61C720F71246F92D3127AF4B010B33A1AB45F6DECF8A4BCC52
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6045,6 +6045,10 @@ class DataService {
         return this.doPut('rsk/getRskTypeCaRelation', params);
     }
 
+    getCmTypeCaRelation(params) {
+        return this.doPut('cm/getCmTypeCaRelation', params);
+    }
+
     findBinLocList(params) {
         return this.doPut('find/binLocationList', params);
     }
@@ -10689,7 +10693,7 @@ class DataService {
     }
 
     getSavedCustomElementData(params) {
-        return this.doPut('generic/dataCapture/getSavedDataa', params);
+        return this.doPut('generic/dataCapture/getSavedData', params);
     }
 
     saveCustomElementDataForCm(params) {
@@ -10782,6 +10786,42 @@ class DataService {
 
     saveCmTaskPlans(params) {
         return this.doPut('cm/saveCmTaskPlans', params);
+    }
+
+    getCmApprovalsList(params) {
+        return this.doPut("cm/getCmApprovalsList", params);
+    }
+
+    createOrUpdateCmApproval(params) {
+        return this.doPut("cm/createOrUpdateCmApproval", params);
+    }
+
+    saveCmApprovalList(params) {
+        return this.doPut("cm/saveCmApprovalList", params);
+    }
+
+    updateCmApprovalCommentsAndAttach(params) {
+        return this.doPut('cm/updateCmApprovalCommentsAndAttach', params);
+    }
+
+    saveCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForTraceableConfig(params) {
+        return this.doPut('tc/dataCapture/getSavedData', params);
+    }
+
+    getCmSubscriptionList(params) {
+        return this.doPut('subscription/getCmSubscriptionList', params);
+    }
+
+    updateSaveCmSubscriptionRelation(params) {
+        return this.doPut('subscription/updateSaveCmSubscriptionRelation', params);
+    }
+
+    deleteCmSubscriptionRelation(params) {
+        return this.doPut('subscription/deleteCmSubscriptionRelation', params);
     }
 
     getLanguagePropertiesOnly(params) {

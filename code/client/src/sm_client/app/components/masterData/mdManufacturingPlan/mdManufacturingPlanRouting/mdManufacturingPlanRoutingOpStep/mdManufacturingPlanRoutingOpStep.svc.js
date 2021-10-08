@@ -1,4 +1,4 @@
-// LINT_TAG 6136517AE036C7910BA1814642A2513123FF8092820316D33DD36A40D7265C18
+// LINT_TAG B9F9B4F94115495FF5E1ABB5C5782AFFB0A7687B5343D8DD4202B1853A44BC95
 'use strict';
 
 class MdManufacturingPlanRoutingOpStepService {
@@ -8,9 +8,13 @@ class MdManufacturingPlanRoutingOpStepService {
 
     getListGridColumns(lang) {
         let columns = [ {
-            "alignment": 'center',
-            "dataField": 'stepOrder',
-            "caption":   lang.STEP_ORDER
+            "alignment":     'center',
+            "dataField":     'stepOrder',
+            "caption":       lang.STEP_ORDER,
+            "editorOptions": {
+                "max": 9999999999,
+                "min": -9999999999
+            }
         },
         {
             "alignment": 'center',
@@ -18,9 +22,13 @@ class MdManufacturingPlanRoutingOpStepService {
             "caption":   lang.STEP_ORDER_DESCRIPTION
         },
         {
-            "alignment": 'center',
-            "dataField": 'stepOrderSub',
-            "caption":   lang.SUB_STEP_ORDER
+            "alignment":     'center',
+            "dataField":     'stepOrderSub',
+            "caption":       lang.SUB_STEP_ORDER,
+            "editorOptions": {
+                "max": 9999999999,
+                "min": -9999999999
+            }
         },
         {
             "alignment":    'center',

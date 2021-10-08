@@ -1,6 +1,7 @@
-// LINT_TAG 4EFA3B6A8DA286ED1F25D21EA91FF66117214302D4D498F610F53314E4188E23
+// LINT_TAG 8EA21C97C4361A7A4154C1C2F6249C0585A192D524E6945FB9E42AB239E3A7B5
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
@@ -24,6 +25,12 @@ class LinkedCaCreationPromptController {
             '#caTypeModal',
             '#warningMessLinedCaCreate',
             '#letterSelectForCa'
+        ];
+        this.ncLikeModules = [
+            "NC",
+            "FME",
+            "RSK",
+            "CM",
         ];
         for (let id of ids) {
             $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
@@ -134,17 +141,24 @@ class LinkedCaCreationPromptController {
         return rows;
     }
 
+    isNcLikeModule(module) {
+        return this.ncLikeModules.includes(module);
+    }
+
     initCA() {
         let prom;
-        if (this.parentModule == 'NC' || this.parentModule == 'FME' || this.parentModule == 'RSK') {
+        if (this.isNcLikeModule(this.parentModule)) {
             let promise1;
             if (this.parentModule == 'NC') {
                 promise1 = this.initNc();
             } else if (this.parentModule == 'FME') {
                 promise1 = this.initFme();
-            } else {
+            } else if (this.parentModule == 'RSK') {
                 promise1 = this.initRsk();
+            } else if (this.parentModule == 'CM') {
+                promise1 = this.initCm();
             }
+
             prom = promise1.then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX);
@@ -214,6 +228,15 @@ class LinkedCaCreationPromptController {
             "rskTypeRev":   this.moduleRev
         };
         return this.dataService.getRskTypeCaRelation(params).then(result => result.data);
+    }
+
+    initCm() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "cmType":       this.parentRecord.cmType,
+            "typeRev":      this.moduleRev
+        };
+        return this.dataService.getCmTypeCaRelation(params).then(result => result.data);
     }
 
     nonNC() {
@@ -399,6 +422,9 @@ class LinkedCaCreationPromptController {
                         case 'CH':
                             modLinkNum = this.parentRecord.chnumber;
                             break;
+                        case 'CM':
+                            modLinkNum = this.parentRecord.cmnumber;
+                            break;
                         default:
                             modLinkNum = "";
                     }
@@ -469,32 +495,29 @@ class LinkedCaCreationPromptController {
 
                     this.attachmentGrp = 0;
                     this.descriptionText = "";
-                    if (caType.caTypeExt.discrepancyDesc) {
-                        let processPromises = [];
-                        for (let index = 0; index < this.parentLines.length; index++) {
-                            if (this.shouldLoadDefaultDiscrepancyData(this.parentLines[index])) {
-                                let promise = this.handleDefaultDiscrepanyData(caType).then(()=>{
-                                    this.parentLines[index].loadDefaultDiscrepancyDesc = true;
-                                    this.parentLines[index].discrepSourceMtsn = this.discrepSourceMtsn;
-                                    this.parentLines[index].discrepSourceBU = this.userData.businessUnit;
-                                    this.parentLines[index].discrepSourceModule = this.discrepSourceModule;
-                                    this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
-                                });
-                                processPromises.push(promise);
-                            } else if (this.checkNcLine(this.parentLines[index])) {
-                                this.attachmentGrp = 0;
-                                let promise = this.setAttachmentDataFromOtherModule(this.parentLines[index], this.parentModule).then(()=>{
-                                    this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
-                                });
-                                processPromises.push(promise);
-                            }
+                    let processPromises = [];
+                    for (let index = 0; index < this.parentLines.length; index++) {
+                        let loadExistingDiscrepancyData = !this.shouldLoadDefaultDiscrepancyData(this.parentLines[index]);
+                        if (loadExistingDiscrepancyData) {
+                            this.attachmentGrp = 0;
+                            let promise = this.setAttachmentDataFromOtherModule(this.parentLines[index], this.parentModule).then(()=>{
+                                this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
+                            });
+                            processPromises.push(promise);
+                        } else if (caType.caTypeExt.discrepancyDesc) {
+                            let promise = this.handleDefaultDiscrepanyData(caType).then(()=>{
+                                this.parentLines[index].loadDefaultDiscrepancyDesc = true;
+                                this.parentLines[index].discrepSourceMtsn = this.discrepSourceMtsn;
+                                this.parentLines[index].discrepSourceBU = this.userData.businessUnit;
+                                this.parentLines[index].discrepSourceModule = this.discrepSourceModule;
+                                this.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
+                            });
+                            processPromises.push(promise);
                         }
-                        Promise.all(processPromises).then(()=>{
-                            this.processCreateCaWithCaType (caType, params);
-                        });
-                    } else {
-                        this.processCreateCaWithCaType (caType, params);
                     }
+                    Promise.all(processPromises).then(()=>{
+                        this.processCreateCaWithCaType (caType, params);
+                    });
                 });
             });
         });
@@ -532,11 +555,15 @@ class LinkedCaCreationPromptController {
     }
 
     shouldLoadDefaultDiscrepancyData (lineData) {
-        return !((lineData.discrepMtsn && lineData.discrepMtsn > 0) || (lineData.discrepSourceMtsn && lineData.discrepSourceMtsn > 0) || this.checkNcLine(lineData));
+        return !((lineData.discrepMtsn && lineData.discrepMtsn > 0) || (lineData.discrepSourceMtsn && lineData.discrepSourceMtsn > 0) || this.checkNcLine(lineData) || this.checkDescriptionFromOtherModules(lineData));
     }
 
     checkNcLine (lineData) {
         return lineData.nclineMtsn && lineData.nclineMtsn > 0;
+    }
+
+    checkDescriptionFromOtherModules(lineData) {
+        return lodash.get(lineData, "discrepSourceMtsn", 0) > 0;
     }
 
     handleDefaultDiscrepanyData (caType) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2DA4862F0FE2EFCE0AEBEB5F91E9DEC1C825F1560DD6A5DF2889A0EBA554899F
+// LINT_TAG 7735B2C67431CB657AC41EC30947FC48894BDF1AD270460A8A14D1DCA5AEA353
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -19,8 +19,18 @@ class AssetInventoryListController extends AssetInventoryController {
         this.assetInventoryService = assetinventoryservice;
         this.domain = assetinventorydomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.gridListContainer = this.enums.ASSET_INVENTORY_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.ASSET_INVENTORY_LIST_GENERIC_NAME;
+        if (this.domain.queryData.toolOptions === "E") {
+            this.gridListContainer = this.enums.ASSET_INVENTORY_LIST_GRID_CONTAINER + "-E";
+            this.gridListGenericName = this.enums.ASSET_INVENTORY_LIST_GENERIC_NAME + "-E";
+        }
+        if (this.domain.queryData.toolOptions === "S") {
+            this.gridListContainer = this.enums.ASSET_INVENTORY_LIST_GRID_CONTAINER + "-S";
+            this.gridListGenericName = this.enums.ASSET_INVENTORY_LIST_GENERIC_NAME + "-S";
+        }
+        if (this.domain.queryData.toolOptions === "N") {
+            this.gridListContainer = this.enums.ASSET_INVENTORY_LIST_GRID_CONTAINER + "-N";
+            this.gridListGenericName = this.enums.ASSET_INVENTORY_LIST_GENERIC_NAME + "-N";
+        }
         this.gridListConfig = this.getListGridConfigs(this);
         $scope.$emit('AssetStateChange', $state.current.name);
         let self = this;
