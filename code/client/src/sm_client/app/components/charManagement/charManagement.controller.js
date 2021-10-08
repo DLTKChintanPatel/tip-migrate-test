@@ -1,4 +1,4 @@
-// LINT_TAG 2DF8F95800F0B17831A14EE3E072004E46085E866FA84AB3C0A99605AE10DCB
+// LINT_TAG D0B369F90EACD59C71EE0C0E54CD04542EDF0DECAC6F4F02EA2388DE79627129
 'use strict';
 import ComponentController from '../components.controller';
 import lodash from 'lodash';
@@ -303,6 +303,7 @@ class CharManagementController extends ComponentController {
                             } else {
                                 self.saveDataCompleted(data.charManagement, self.domain.newRecord);
                             }
+                            self.setOriginalSelectedRecord(data.charManagement);
                         }
                         this.domain.updatedBubbleList = [];
                         this.domain.bubbleList = data.bubbles ? data.bubbles : [];

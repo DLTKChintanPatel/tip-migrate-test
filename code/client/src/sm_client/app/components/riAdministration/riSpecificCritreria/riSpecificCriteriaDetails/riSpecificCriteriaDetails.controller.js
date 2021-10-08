@@ -1,4 +1,4 @@
-// LINT_TAG 56917A17E7B4480FFD25177CB59C4BD8CEE3067E377958B02B113EEC3D7E0BAD
+// LINT_TAG 7E8E59704F31981255309FBBDC2D4AF05783778B77E1874ECCE2FE1109F85225
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -270,7 +270,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
             this.updateHeaderInfo(this.critRecord);
             // if (this.rispecificcriteriadomain.requiredToolsListNeedsLoading) {
-            this.getRequiredToolsGridList(this.critRecord);
+            if (!fromExternal) {
+                this.getRequiredToolsGridList(this.critRecord);
+            }
             // }
             this.handleRequiredToolChanged (true);
             this.pepareCharDimProperties();
@@ -1337,6 +1339,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     openSearchOnTypeFindForm(showOrHide) {
         if (showOrHide == "hideOkay") {
+            angular.element('#assetTypeModal').modal('hide');
             if (this.searchOnAssetType == "assetNumber") {
                 angular.element("#assetNumberQuery").modal("show");
                 openAssetNumberFindForm(this, false);
@@ -1344,8 +1347,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 angular.element("#assetFamilyQuery").modal("show");
                 openAssetFamilyFindForm(this, false);
             }
-
-            angular.element('#assetTypeModal').modal('hide');
         } else {
             angular.element('#assetTypeModal').modal(showOrHide);
         }
@@ -1468,6 +1469,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.requiredToolsEdit = false;
             this.rispecificcriteriadomain.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
             this.rispecificcriteriadomain.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+        }
+        if (this.externalScope) {
+            this.critRecord.requiredToolsList = this.rispecificcriteriadomain.requiredToolsList;
         }
 
         this.cancelEdit();
@@ -1958,6 +1962,15 @@ export function openCriteriaFromExternal (pageScope, critRecord) {
     thisScope.isDataModified = false;
     thisScope.requiredToolChanged = false;
     thisScope.domain.customDataEdited = false;
+
+    if (!thisScope.rispecificcriteriadomain) {
+        thisScope.rispecificcriteriadomain = {};
+    }
+
+    if (critRecord.requiredToolsList) {
+        thisScope.rispecificcriteriadomain.requiredToolsList = critRecord.requiredToolsList;
+    }
+
     thisScope.initializeCustomDataVariables();
     thisScope.emptyDescriptionFields();
     thisScope.loadDataOnScreen(true);

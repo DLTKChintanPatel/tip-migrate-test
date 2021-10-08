@@ -1,4 +1,4 @@
-// LINT_TAG 1A2BC72E5DAB8478B4924EF72A33108B8203574F2BE284D8E7F635078824C9A0
+// LINT_TAG 9DA017CF2CB53BB0D03B462640DAAEEACEE1D3D07FCED06FAFC518893D73CE0C
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -420,11 +420,11 @@ class CharManagementFormViewController extends CharManagementController {
                 "name": this.getVariMessage("MANUFACTURER")
             },
             {
-                "id":   "decimalTo",
+                "id":   "decimalTol",
                 "name": this.getVariMessage("DECIMAL_TOL")
             },
             {
-                "id":   "decimalTolXX",
+                "id":   "decimalTolX",
                 "name": this.getVariMessage("DECIMAL_TOL_X")
             },
             {
@@ -833,8 +833,8 @@ class CharManagementFormViewController extends CharManagementController {
             }
         }
         this.imageToAutoScan.load(self.originalCanvas.toDataURL('image/png'), function() {
-            let segments = self.imageToAutoScanLoaded(this.whiteSpaceParam, this.maxFontLineWidthParam,
-                this.minTextWidthParam, this.greyScaleParam);
+            let segments = self.imageToAutoScanLoaded(self.whiteSpaceParam, self.maxFontLineWidthParam,
+                self.minTextWidthParam, self.greyScaleParam);
             self.cropAndScanNamePlate(segments);
         });
     }
@@ -1289,10 +1289,7 @@ class CharManagementFormViewController extends CharManagementController {
     }
 
     insertPartNumber() {
-        this.domain.findFormLoaded.partNumber = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openPartNumberFindForm(this, true);
-        }, 0);
+        openPartNumberFindForm(this, true);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -1412,9 +1409,13 @@ class CharManagementFormViewController extends CharManagementController {
     loadDrawingFile() {
         let self = this;
         if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
-            this.xAxisSegCnt = Math.abs(this.charManagementRecord.xAxisSegmentStart - this.charManagementRecord.xAxisSegmentEnd);
-            this.yAxisSegCnt = Math.abs(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0)
-                            - this.charManagementRecord.yAxisSegmentEnd.charCodeAt(0));
+            if (this.charManagementRecord.xAxisSegmentStart && this.charManagementRecord.xAxisSegmentEnd
+                && this.charManagementRecord.yAxisSegmentStart && this.charManagementRecord.yAxisSegmentEnd) {
+                this.xAxisSegCnt = Math.abs(this.charManagementRecord.xAxisSegmentStart - this.charManagementRecord.xAxisSegmentEnd);
+                this.yAxisSegCnt = Math.abs(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0)
+                                    - this.charManagementRecord.yAxisSegmentEnd.charCodeAt(0));
+            }
+
             let params = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit
@@ -2893,8 +2894,8 @@ class CharManagementFormViewController extends CharManagementController {
     updateCritRefLocation(critRecord) {
         if (this.charManagementRecord.xAxisSegmentStart && this.charManagementRecord.xAxisSegmentEnd
             && this.charManagementRecord.yAxisSegmentStart && this.charManagementRecord.yAxisSegmentEnd) {
-            let xSeg = this.originalCanvas.width / (Math.abs(this.charManagementRecord.xAxisSegmentStart.charCodeAt(0) - this.charManagementRecord.xAxisSegmentEnd.charCodeAt(0)) + 1);
-            let ySeg = this.originalCanvas.height / (Math.abs(this.charManagementRecord.yAxisSegmentStart.charCodeAt(0) - this.charManagementRecord.yAxisSegmentEnd.charCodeAt(0)) + 1);
+            let xSeg = this.originalCanvas.width / this.xAxisSegCnt;
+            let ySeg = this.originalCanvas.height / this.yAxisSegCnt;
             let xLoc = Math.floor(this.detectionParams.x / xSeg);
             let yLoc = Math.floor(this.detectionParams.y / ySeg);
             let xLocStr = this.charManagementRecord.xAxisSegmentStart.charCodeAt(0) > this.charManagementRecord.xAxisSegmentEnd.charCodeAt(0)
