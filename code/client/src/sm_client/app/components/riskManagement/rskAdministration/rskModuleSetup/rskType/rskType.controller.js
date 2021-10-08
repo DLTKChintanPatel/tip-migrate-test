@@ -1,4 +1,4 @@
-// LINT_TAG F9019CDD1E09E8EC95512AA6A7C2046A2E9B10EF27E47FC4BAB93E96B5B645DD
+// LINT_TAG B781C9100578F6661068C0C2937E8E487B05E2A483E13CE4596D0EE52A5A21F
 'use strict';
 
 import $log from 'hlog';
@@ -144,6 +144,16 @@ class RskTypeController extends ComponentController {
         }
     }
 
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
+    }
+
     saveChanges() {
         this.convertDataForServer(this.domain.currentSelectedRecord);
         this.domain.currentSelectedRecord.nextRunDate = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.nextRunDate);
@@ -210,6 +220,7 @@ class RskTypeController extends ComponentController {
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
+        this.domain.localizationService.cancelChanges();
         this.scope.$broadcast("CANCEL_RSK_TYPE_CHANGES");
     }
 
@@ -558,6 +569,8 @@ class RskTypeController extends ComponentController {
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             let allowedState = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.rsktype.') || goingToState == "app.rsktype.rsktypelist")) {
+            shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
@@ -572,7 +585,11 @@ class RskTypeController extends ComponentController {
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
                 if (shouldPreventStateChange) {
                     event.preventDefault();
-                    this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (!this.domain.saveDataWarningModalActive) {
+                        this.domain.saveDataWarningModalActive = true;
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.domain.saveDataWarningModalActive = false);
+                    }
                 }
                 doLogout = false; }
                 break;
@@ -609,6 +626,14 @@ class RskTypeController extends ComponentController {
         // record.dateModified = this.dateToFrmtDateDetailed(record.dateModified);
         this.convertDataForUi(record);
         record.nextRunDate = this.frmtDateToDate(record.nextRunDate);
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService.edited;
+    }
+
+    showWarningMessage(msg) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

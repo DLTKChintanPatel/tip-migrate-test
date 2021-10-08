@@ -1,4 +1,4 @@
-// LINT_TAG 5D684E77A0278E226541AA4D9D227E78110733FB3F14D3EB79EA9265F914F96E
+// LINT_TAG 80B31DF7FC26B8D04B4973DFF6A8FAE5565B0118D6689E538CF7CAFAA6337C4F
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -38,6 +38,7 @@ class RskIdentificationController extends RiskManagementController {
             this.rskRecord = {};
             this.rskTypeDomain = rskTypeDomain;
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
+            this.setLanguageFromUiConfiguration();
         }
 
         $scope.$on( 'tip:logout', () => {
@@ -85,11 +86,22 @@ class RskIdentificationController extends RiskManagementController {
             this.initializeRskIdentificationFields();
         });
 
+        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
         this.initializeRskIdentificationFields();
 
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RSKIdentificationParentId", displayAdminPane);
         this.domain.currentTab = this.name;
+    }
+
+    setLanguageFromUiConfiguration() {
+        const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
+        if (lang) {
+            this.vari = [ lang ];
+        }
     }
 
     initializeUILayout() {
@@ -1499,6 +1511,18 @@ class RskIdentificationController extends RiskManagementController {
             this.disableValidationIcons(this.criticalView);
             this.disableValidationIcons(this.partView);
             this.disableValidationIcons(this.standardView);
+        }
+        if (this.isFromUIConfig && this.rskTypeDomain) {
+            [ ...this.criticalView,
+                ...this.partView,
+                ...this.standardView,
+            ]
+                .forEach(element => {
+                    if (element) {
+                        element.localizationServiceName = "rskTypeDomain.localizationService";
+                        element.labelEditEnabled = this.userData.isWebAdmin;
+                    }
+                });
         }
     }
 }

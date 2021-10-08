@@ -1,4 +1,4 @@
-// LINT_TAG F1AEC83BF136AECCBDE8C0D71B8A2F3EDEC8F665E7429EFC136E44C871908666
+// LINT_TAG 9D6B932CCA26AE3C43EFB05744D396E9B1F73E5748567C21E1B964F19E0777C7
 'use strict';
 
 const AP = new WeakMap();
@@ -196,6 +196,8 @@ class RskTypeDomain {
             "reqAllLinkedCaCls",
             "usingCaTrace"
         ];
+        this.localizationService = {};
+        this.saveDataWarningModalActive = false;
     }
 
     clear() {
