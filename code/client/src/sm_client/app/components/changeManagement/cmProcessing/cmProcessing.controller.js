@@ -1,4 +1,4 @@
-// LINT_TAG FFECEB591FA7C36812813E3153FE6EB6B6B1D902B4D8D7813705AAD24F74DE4B
+// LINT_TAG 433D9455C2C6D302FDA30E71F9BF9708D32B8985F8C9144F057ED392B780C8ED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1081,7 +1081,7 @@ class CmProcessingController extends ChangeManagementController {
     changeManagementFindFormGridClickOK(selectedRow) {
         if (selectedRow) {
             if (this.currentProcessingGridRecordIndex >= 0) {
-                this.setProcessingGridRowValuesFromFindForm(selectedRow, [ 'cmnumber', 'cmStatus' ], [ 'cmNum', 'cmNumStatus' ]);
+                this.setProcessingGridRowValuesFromFindForm(selectedRow, [ 'cmnumber', 'cmStatus' ], [ 'cmNum', 'cmStatus' ]);
             } else {
                 this.cmRecord.cmNum = selectedRow.cmnumber;
                 this.cmRecord.cmNumStatus = selectedRow.cmStatus;
