@@ -1,4 +1,4 @@
-// LINT_TAG ABC5DB22F61FCDBD0F7A506EFC0483F0E1F771E5BB6C28A7D004F147A68F2666
+// LINT_TAG D466750AB63AA5284EC6F9B49A1B76012B24917E8F9C1EEC8CF5B1B704DDD9B3
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -23,8 +23,6 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.aaa = 'flag for init';
 
         this.accessType = this.userData.menuAccessMap.MDtsGCustPartRel964.accessType;
-        this.screenViewOnly = (this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus === 'I'));
-
         this.dataEdited = false;
         this.partNumberDataObj = {};
         this.oldRecord = {};
@@ -136,6 +134,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
             this.partNumberDataObj = {};
         }
         this.dataEdited = false;
+        this.screenViewOnly = this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit)));
     }
 
     checkPart() {
