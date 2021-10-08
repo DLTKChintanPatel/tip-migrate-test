@@ -1,4 +1,4 @@
-// LINT_TAG 69FDAD3D25CC0A4E0432F781AB6607A67A78D169A3EE228BE7D413BB8B6AEEAA
+// LINT_TAG A533AC0EA967F477400FD830FC8C41DE6FBE7E6A295F34546DD6AFFDF52389E0
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -56,6 +56,13 @@ class mdRoutingOpStepController extends mdRoutingController {
         } else {
             self.domain.isRouteReadOnly = true;
         }
+
+        if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+            self.domain.screenIsViewOnly = true;
+        } else {
+            self.domain.screenIsViewOnly = false;
+        }
+        
         self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
             self.forceNavigateToRouteTab = true;
@@ -66,6 +73,11 @@ class mdRoutingOpStepController extends mdRoutingController {
             self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
                                             self.domain.routingData.routeCode.planNumber &&
                                             self.domain.routingData.routeCode.planNumber > 0) || false;
+            if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+                self.domain.screenIsViewOnly = true;
+            } else {
+                self.domain.screenIsViewOnly = false;
+            }
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
             let dataGrid = getGridInstance( self.gridListContainer );

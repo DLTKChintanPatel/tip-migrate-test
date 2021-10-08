@@ -1,4 +1,4 @@
-// LINT_TAG 1BA123CF1FC1B925957854D9C8A5743D96753FBFD25E693C8D271E7AD5CE399D
+// LINT_TAG 557E7E30A16AE325186BE080895E6DAFAE6280B4AE341E7FE4409AD62283F5A6
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
@@ -37,11 +37,22 @@ class mdRoutingRouteController extends mdRoutingController {
         } else {
             self.domain.isRouteReadOnly = true;
         }
+
+        if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+            self.domain.screenIsViewOnly = true;
+        } else {
+            self.domain.screenIsViewOnly = false;
+        }
+
         $scope.$on( 'ROUTING_CHANGED', function ( event, arg ) {
             self.domain.isRouteReadOnly = self.domain.routingData.routeCode &&
                                             self.domain.routingData.routeCode.planNumber &&
                                             self.domain.routingData.routeCode.planNumber > 0;
-
+            if (self.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+                self.domain.screenIsViewOnly = true;
+            } else {
+                self.domain.screenIsViewOnly = false;
+            }
             self.routeCode = self.domain.routingData.routeCode;
             self.routeCode.dateModifiedValue = self.dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
         } );
