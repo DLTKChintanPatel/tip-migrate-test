@@ -1,4 +1,4 @@
-// LINT_TAG 324400107B8B2F1B9D50681DA292A847AFB38E47B2D678E8B9CEDF7B0904C7FC
+// LINT_TAG 9C9A04B26486B34D6CB12664418591570429FA6FFDF0BD8013A1A1B521375549
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1919,7 +1919,8 @@ public class InterfaceService {
                     if(!stgPersonnelData.isEmpty()) {
                         List <FilterOptionsDTO> personnelChildTableFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("personnelId", "=", "string");
-                        List<String> filterChildValues = stgPersonnelData.stream().map(StgPersonnel::getPersonnelId).collect(Collectors.toList());
+                        List<String> filterChildValues = stgPersonnelData.stream().filter( stgPersonnel -> stgPersonnel.getPersonnelId() != null).
+                                map(StgPersonnel::getPersonnelId).collect(Collectors.toList());
                         childFilter.setStringValues(filterChildValues);
                         AgentMaintenanceGridDataQueryDTO<StgPersonnelBum> personnelBumGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPersonnelBum.class, request, false);
                         personnelBumGridDataQueryDTO.setHostMrpType(null);

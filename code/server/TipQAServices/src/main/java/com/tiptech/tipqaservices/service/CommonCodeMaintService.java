@@ -1800,7 +1800,7 @@ public class CommonCodeMaintService {
 
     public CommCodeListResponseDTO listCommodityCodes(ListCommCodeRequestDTO req) {
         CommCodeListResponseDTO response = new CommCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GCommCode> commodityCodes = gCommCodeDAO.listCommodityCodes(req, businessUnits);
         response.setCommCodeList(commodityCodes);
         return response;
@@ -1901,7 +1901,7 @@ public class CommonCodeMaintService {
 
     public FindingCodeListResponseDTO listFindingCodes(FindingCodeListRequestDTO req) {
         FindingCodeListResponseDTO response = new FindingCodeListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GFindingCodes> findingCodes = gFindingCodeDAO.listFindingCodes(businessUnits, req);
         response.setFindingCodeList(findingCodes);
         return response;
@@ -1943,7 +1943,7 @@ public class CommonCodeMaintService {
 
     public PartCriticalityListResponseDTO listPartCriticalities(PartCriticalityListRequestDTO req) {
         PartCriticalityListResponseDTO response = new PartCriticalityListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GPartCriticality> findingCodes = partCriticalityDAO.listPartCriticalities(businessUnits, req);
         response.setPartCriticalityList(findingCodes);
         return response;
@@ -1990,7 +1990,7 @@ public class CommonCodeMaintService {
 
     public PartGroupListResponseDTO listPartGroups(PartGroupListRequestDTO req) {
         PartGroupListResponseDTO response = new PartGroupListResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<PartGroupDTO> partGroups = gPartGroupDAO.listPartGroups(req, businessUnits);
         response.setPartGroupList(partGroups);
         return response;
