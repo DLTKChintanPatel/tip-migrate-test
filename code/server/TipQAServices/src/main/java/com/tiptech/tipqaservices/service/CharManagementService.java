@@ -1,7 +1,6 @@
-// LINT_TAG FE187570054CEB5058703305E3FA64901971180F64D9664D68C84A2D09847BC5
+// LINT_TAG DF4F52F3C64C226856C3BFF698468E898D3D77C48F13E7E3ECAB333E06C2DA79
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -18,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -261,11 +261,12 @@ public class CharManagementService {
                     riCriteria.setCritCode(critCode.asText());
                     riCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(property.toString()));
                     riCriteria.setCritRev(1L);
-                    RiCriteria criteria = setValuesFromJson("RI", critRow, record.getBusinessUnit());
+                    List<RiCritRequiredTools> riCritRequiredTools = new ArrayList<>();
+                    RiCriteria criteria = setValuesFromJson("RI", critRow, record.getBusinessUnit(), riCritRequiredTools);
                     BeanUtils.copyProperties(criteria, riCriteria);
                     setCriteriaDefaultValues(riCriteria, null, null);
                     setRiCriteriaApproval(riCriteria, riSetup, curDate);
-                    riCriteriaDAO.saveRiSpecCriteria(session, riCriteria);
+                    riCriteriaDAO.saveRiSpecCriteria(session, riCriteria, riCritRequiredTools);
                     ((ObjectNode) critRow).put("critSn", riCriteria.getCritSn());
                     critSnList.add(riCriteria.getCritSn());
                     ((ObjectNode) property).put("moduleType", "RI");
@@ -314,11 +315,11 @@ public class CharManagementService {
                     ipCriteria.setCritCode(critCode.asText());
                     ipCriteria.setCharDimensionPropertiesClob(StringHelper.stringToClob(property.toString()));
                     ipCriteria.setCritRev(1L);
-                    RiCriteria criteria = setValuesFromJson("IP", critRow, record.getBusinessUnit());
+                    RiCriteria criteria = setValuesFromJson("IP", critRow, record.getBusinessUnit(), null);
                     PropertyHelper.copyProperties(criteria, ipCriteria, PropertyHelper.getNullPropertyNames(criteria));
                     setCriteriaDefaultValues(null, ipCriteria, ipSetup);
                     setIpCriteriaApproval(ipCriteria, ipSetup, curDate);
-                    inspectionDAO.saveOnlyIpCriteriaAndHist(session, ipCriteria, true);
+                    inspectionDAO.saveOnlyIpCriteria(session, ipCriteria);
                     ((ObjectNode) critRow).put("critSn", ipCriteria.getCritSn());
                     critSnList.add(ipCriteria.getCritSn());
                     ((ObjectNode) property).put("moduleType", "RI");
@@ -402,8 +403,20 @@ public class CharManagementService {
         }
     }
 
-    private RiCriteria setValuesFromJson(String moduleType, JsonNode node, String businessUnit) throws JsonProcessingException, SQLException {
+    private RiCriteria setValuesFromJson(String moduleType, JsonNode node, String businessUnit,
+                                         List<RiCritRequiredTools> riCritRequiredTools) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
+        if (node.has("requiredToolsList")) {
+            if ("RI".equals(moduleType)) {
+                JsonNode tools = JsonHelper.stringToJSON(node.get("requiredToolsList").asText());
+                for (int i = 0; i < tools.size(); i++) {
+                    JsonNode tool = tools.get(i);
+                    RiCritRequiredTools reqTool = mapper.treeToValue(tool, RiCritRequiredTools.class);
+                    riCritRequiredTools.add(reqTool);
+                }
+            }
+            ((ObjectNode) node).remove("requiredToolsList");
+        }
         RiCriteria criteria = mapper.treeToValue(node, RiCriteria.class);
         if (node.has("instText")) {
             Long mtsn = memoService.saveMemo(moduleType, businessUnit, node.get("instText").asText(), 0L);
