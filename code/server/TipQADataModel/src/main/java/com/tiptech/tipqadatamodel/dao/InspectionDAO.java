@@ -1,4 +1,4 @@
-// LINT_TAG 85849B8EF4A41E6A5B98BD96778DD6793FF4635FC0AA9AB0A8F395735254EB73
+// LINT_TAG 953E077C24DAD84BFD6C0F1A2086CD849D2A418F13B951FAF155C94C7AC0F82E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2914,15 +2914,7 @@ public class InspectionDAO extends BaseDAO {
 
             session.saveOrUpdate( ipCriteria );
             session.save( ipResultHist );
-            if(!isNull(ipCriteria.getRequiredToolsList())){
-                for(IpCritRequiredTools item: ipCriteria.getRequiredToolsList()){
-                    item.setCritCode(ipCriteria.getCritCode());
-                    item.setCritSn(ipCriteria.getCritSn());
-                    item.setCritRev(ipCriteria.getCritRev());
-                    item.setBusinessUnit(ipCriteria.getBusinessUnit());
-                    session.save(item);
-                }
-            }
+            saveRequiredToolList(session, ipCriteria);
             tx.commit();
             session.close();
         } catch ( Exception e ) {
@@ -4245,17 +4237,16 @@ public class InspectionDAO extends BaseDAO {
         return query.list();
     }
 
-    public void saveOnlyIpCriteriaAndHist (Session session, IpCriteria ipCriteria, boolean updateHistory) {
+    public void saveOnlyIpCriteria (Session session, IpCriteria ipCriteria) {
         if (isNull(ipCriteria.getCritSn()) || ipCriteria.getCritSn() == 0L) {
             ZNextId zNextIdIpCrit = getNext("IP_CRITERIA", ipCriteria.getBusinessUnit(), "CRIT_SN");
             ipCriteria.setCritSn(zNextIdIpCrit.getNextId());
         }
-        session.saveOrUpdate(ipCriteria);
-        if (updateHistory) {
-            IpCriteriaHist ipResultHist = new IpCriteriaHist();
-            PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
-            session.save(ipResultHist);
-        }
+        session.save(ipCriteria);
+        IpCriteriaHist ipResultHist = new IpCriteriaHist();
+        PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
+        session.save(ipResultHist);
+        saveRequiredToolList(session, ipCriteria);
     }
 
     public GStandardDeviation getStandardDeviation(String letter, String inspectLevel, String businessUnit) {
@@ -4285,5 +4276,17 @@ public class InspectionDAO extends BaseDAO {
         List<IpCriteria> ipCriteriaList =  query.list();
 
         return ipCriteriaList;
+    }
+
+    private void saveRequiredToolList(Session session, IpCriteria ipCriteria) {
+        if (!isNull(ipCriteria.getRequiredToolsList()) && !ipCriteria.getRequiredToolsList().isEmpty()) {
+            for (IpCritRequiredTools item: ipCriteria.getRequiredToolsList()) {
+                item.setCritCode(ipCriteria.getCritCode());
+                item.setCritSn(ipCriteria.getCritSn());
+                item.setCritRev(ipCriteria.getCritRev());
+                item.setBusinessUnit(ipCriteria.getBusinessUnit());
+                session.save(item);
+            }
+        }
     }
 }
