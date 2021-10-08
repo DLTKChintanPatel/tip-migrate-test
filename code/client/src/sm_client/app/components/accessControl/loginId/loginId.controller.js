@@ -1,4 +1,4 @@
-// LINT_TAG 33663BB468216073591F5BDF29B4B55AB3EBDF06FC7D409F4E47E9F4184620E9
+// LINT_TAG 85209A05054D8F39AD87C97E0CA703A9C2CFDF888278A96B5924C0B0902D568
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -938,7 +938,6 @@ class LoginIdController extends ComponentController {
         this.domain.currentSelectedLoginIdDetail.inspStampId = this.personnelIdRecord.inspStampId ? this.personnelIdRecord.inspStampId : this.domain.currentSelectedLoginIdDetail.inspStampId;
         this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
         this.domain.currentBusinessUnitDetail.workShift = this.personnelIdRecord.workShift ? this.personnelIdRecord.workShift : this.domain.currentBusinessUnitDetail.workShift;
-        this.domain.currentBusinessUnitDataModified = this.personnelIdRecord.deptNum || this.personnelIdRecord.workShift ? true : false;
         this.isPersonnelIdRecordModified = true;
         this.createPersonnelRecord = false;
         this.domain.personnelIdLocked = true;
