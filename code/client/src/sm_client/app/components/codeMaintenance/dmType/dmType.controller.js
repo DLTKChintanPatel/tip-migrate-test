@@ -1,4 +1,4 @@
-// LINT_TAG 656EB611711B2E7B667B72BA93165D0D593E99497F0BC9E89D3717C58BEC7C21
+// LINT_TAG C2CA9F6C8EABE21CBE0DA07439636D8E48405AF358AE971B9FECBCAABA5FB242
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -55,11 +55,13 @@ class DMTypeController extends ComponentController {
     }
 
     saveAllChanges() {
-        let languageUpdatePromise = Promise.resolve(this.domain.recordIsEdited);
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
         if (this.isLanguageEdited()) {
             languageUpdatePromise = this.domain.localizationService.saveChanges();
         }
-        languageUpdatePromise.then(moveForward => moveForward && this.saveData());
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveData());
+        }
     }
 
     // save data
@@ -432,7 +434,7 @@ class DMTypeController extends ComponentController {
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
                 if (shouldPreventStateChange) {
                     event.preventDefault();
-                    if(!this.leavingState.startsWith('app.dmtype.dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
+                    if (!this.leavingState.startsWith('app.dmtype.dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
                         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.domain.saveDataWarningModalActive = true;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)

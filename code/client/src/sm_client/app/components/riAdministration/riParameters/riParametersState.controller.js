@@ -1,4 +1,4 @@
-// LINT_TAG 1916D37A739F8A28FF5E691414ADAE04F6E735A401DE08F8244D66B0B7A78A23
+// LINT_TAG AAFC37C4D6E3E3B48B0A36E0CD7638902011FF56620942B40179858765A7F062
 'use strict';
 import RiParametersController from './riParameters.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
@@ -16,7 +16,7 @@ class RiParametersStateController extends RiParametersController {
 
     activate() {
         this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
-        this.domain.localizationService.initialize();
+        this.domain.localizationService.initialize(true);
         super.activate();
     }
 
@@ -120,7 +120,9 @@ class RiParametersStateController extends RiParametersController {
         if (this.isLanguageEdited()) {
             languageUpdatePromise = this.domain.localizationService.saveChanges();
         }
-        languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        if (this.domain.recordIsEdited) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveChanges());
+        }
     }
 
     saveChanges(suppressEvent = false) {

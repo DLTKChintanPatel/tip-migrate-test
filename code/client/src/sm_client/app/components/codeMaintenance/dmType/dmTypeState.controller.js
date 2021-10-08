@@ -1,4 +1,4 @@
-// LINT_TAG A4C0403AEC8FF57ED9916C443EF9E5FD109329D1D14F825212F2C700F2D05979
+// LINT_TAG 3BB1244678F990B0308DACC81F01158666CC354B88AF9B28348D47C229C00167
 'use strict';
 import $log from 'hlog';
 import DMTypeController from './dmtype.controller';
@@ -14,7 +14,7 @@ class DMTypeStateController extends DMTypeController {
     }
     activate() {
         this.domain.localizationService = this.createLocalizationService(this.dataService, this.timeout);
-        this.domain.localizationService.initialize();
+        this.domain.localizationService.initialize(true);
         super.activate();
     }
 
@@ -35,7 +35,7 @@ class DMTypeStateController extends DMTypeController {
     }
 
     isSelectingNewLanguageAllowed() {
-        if (this.domain.recordIsEdited || this.isLanguageEdited()) {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
             this.showWarningMessage("SAVE_DATA_WARNING");
             return false;
         }
