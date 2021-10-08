@@ -402,7 +402,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append(selectSql);
         sql.append(whereSql);
         sql.append("  and (BUSINESS_UNIT = :businessUnit) ");
-        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = '') or (PARENT_BU <> BUSINESS_UNIT)) ");
+        sql.append("  and (BU_IS_MASTER_BU = 'F') ");
         sql.append("union ");
         sql.append(selectSql);
         sql.append(whereSql);
