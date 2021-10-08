@@ -1,4 +1,4 @@
-// LINT_TAG A8E956AFA0EAE7DD64B6AC9AC889D2DB464D6C893F716B0DC0724E35EFEEC9F7
+// LINT_TAG 98FA9CAF311C33883734070E265665E6147ECE39C73FD4E66D2D2B3DFAA4025E
 'use strict';
 
 let lastGeneratedValue = 1;
@@ -135,6 +135,11 @@ class AutoGrowableTextBoxController {
     check(fromNgChange) {
         let input = this.input;
         let val = input.val();
+        let newLineExist = typeof val == "string" && val.match(/(?:\r\n|\r|\n)/g);
+        if (this.blurOnEnter && newLineExist && this.hasOwnProperty("ngModel")) {
+            val = val.replace(/(?:\r\n|\r|\n)/g, ' ');
+            this.ngModel = val;
+        }
         // Enter new content into testSubject
         let escaped = val.replace(/&/g, '&amp;')
             .replace(/\s/g, '&nbsp;')

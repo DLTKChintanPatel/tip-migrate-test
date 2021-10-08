@@ -1,4 +1,4 @@
-// LINT_TAG 3809BCE636A2DDD41EBE05118809A5806743C4CB4EB3A43413CAF0CB82FBF1E9
+// LINT_TAG 1FB49FB5C1DC0206C7C03115B46CCE07843EF1B59C0DB82E5D79D93A4899DF0C
 'use strict';
 import lodash from 'lodash';
 
@@ -68,7 +68,7 @@ class LocalizationService {
             let loginIdObj = { "loginId": this.userData.loginId };
             return this.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
                 this.languageList = result.data.langList;
-                for (var i = 0; i < result.data.langList.length; i++) {
+                for (let i = 0; i < result.data.langList.length; i++) {
                     if (result.data.langList[i].isEnabled == true) {
                         this.selectedLanguage = result.data.langList[i].langLocale;
                     }
