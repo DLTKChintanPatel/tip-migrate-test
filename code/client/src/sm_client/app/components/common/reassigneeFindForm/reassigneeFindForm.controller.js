@@ -1,4 +1,4 @@
-// LINT_TAG 350366B1EF52626D764238D16831A56BB95A3E4E004BDC4FCBBE076460F196CA
+// LINT_TAG 6FD734D179932401DCEE7E88C5C5B41D360CD57CD48D7538B90DBDC73E8C454B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -100,7 +100,7 @@ class ReassigneeFindFormController {
             (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "DM_OWNER") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
             (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "APQ_APPROVAL") ||
             (fromModuleScreen == "FME_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "FME_APPROVAL") || (fromModuleScreen == "FME_APPROVALS") ||
-            (fromModuleScreen == "RSK_APPROVALS_NO_DEFAULT")) {
+            (fromModuleScreen == "RSK_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CM_APPROVAL")) {
             angular.element('#reassignModel').modal('hide');
             if (fromModuleScreen == "CA_APPROVALS") {
                 parentScope.createCAApprovalGroup(this.userData.loginId);
@@ -109,6 +109,8 @@ class ReassigneeFindFormController {
             } else if ((fromModuleScreen == "NC_APPROVALS_NO_DEFAULT" || fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") && parentScope.approvalGroupFindFormGridClickCancel) {
                 parentScope.approvalGroupFindFormGridClickCancel();
             } else if (fromModuleScreen == "APQ_APPROVAL") {
+                parentScope.approvalGroupFindFormGridClickCancel();
+            } else if (fromModuleScreen == "CM_APPROVAL") {
                 parentScope.approvalGroupFindFormGridClickCancel();
             }
         } else if (fromModuleScreen.startsWith("QB-")) {
@@ -694,6 +696,8 @@ class ReassigneeFindFormController {
                         parentScope.createApqApprovalGroup(this.newWhoResp);
                     } else if (fromModuleScreen == "FME_APPROVAL") {
                         parentScope.createFmeApprovalGroup(this.newWhoResp);
+                    } else if (fromModuleScreen == "CM_APPROVAL") {
+                        parentScope.createCmApprovalGroup(this.newWhoResp);
                     }
                 } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == 'ESC_LIMIT_EXC_CONTACT' || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR" || fromModuleScreen == "PLANNING_APPROVAL_TYPE" || fromModuleScreen == "DM_RELEASE") {
                     angular.element('#findAssigneeModel').modal('hide');

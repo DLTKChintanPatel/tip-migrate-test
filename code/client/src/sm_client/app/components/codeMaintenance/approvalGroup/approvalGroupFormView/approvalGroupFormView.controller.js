@@ -1,4 +1,4 @@
-// LINT_TAG A815D513B19EBA6CEBB1141048EE9D775A5C069DD672B779D393F0B42B8312B8
+// LINT_TAG 188D8D3EAF307D807BC389A314FB8521C2F5078F39C688E861864D402C86687C
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -49,24 +49,24 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
     }
 
     setUserAccess() {
-        this.screenIsViewOnly = false;
+        this.domain.screenIsViewOnly = false;
         if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
-            this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
+            this.domain.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
             this.domain.createNewDisable = false;
-            this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
+            this.domain.deleteDisable = this.domain.screenIsViewOnly ? true : false;
         } else {
             // empty record
             this.domain.deleteDisable = true;
             if (this.isNew) {
-                this.screenIsViewOnly = false;
+                this.domain.screenIsViewOnly = false;
                 this.domain.createNewDisable = true;
             } else {
-                this.screenIsViewOnly = true;
+                this.domain.screenIsViewOnly = true;
                 this.domain.createNewDisable = false;
             }
         }
         if (this.domain.viewOnly) {
-            this.screenIsViewOnly = true;
+            this.domain.screenIsViewOnly = true;
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BAEFD3F3C61BE60366115D709DEEAFFBF9F90B72AC105E9A09FAFABFE9AF09BA
+// LINT_TAG DE59540E0711262027B6377D464702D2A90D5BC8E6A3D2849ACFD49CE5642C63
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -19,7 +19,6 @@ class CustomerMasterAddressController extends CustomerMasterController {
         this.addressDataEdited = false;
 
         this.accessType = this.userData.menuAccessMap.MDtsGCustAddress964.accessType;
-        this.screenViewOnly = (this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus === 'I'));
 
         this.setScreenData();
 
@@ -64,6 +63,7 @@ class CustomerMasterAddressController extends CustomerMasterController {
             this.addressDataObj = {};
             this.setSelectedAdress({});
         }
+        this.screenViewOnly = this.accessType != 'E' || this.domain.viewOnly || (this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit)));
     }
 
     dataModified() {
