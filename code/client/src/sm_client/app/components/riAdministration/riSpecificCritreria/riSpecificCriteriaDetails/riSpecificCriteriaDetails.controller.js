@@ -1,4 +1,4 @@
-// LINT_TAG 6DEF5AB7E2CC0B25E2F96BBF2B85C4AA0C0E27EBB93CBA2CCE0E68D77DD17A36
+// LINT_TAG A5A4194B7322583FF1D5830712399F64D325B40E8DF83D639B1CAB56DE7304A2
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -35,6 +35,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         var self = this;
         this.timeout = $timeout;
         this.searchOnAssetType = "assetNumber";
+        this.moduleType = "RI";
 
         this.requiredToolsEdit = false;
         this.requiredToolChanged = false;
@@ -263,7 +264,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.handleTolearenceTypeSelection();
             this.isToleranceControlCustom = this.critRecord.toleranceType == "C";
             this.methodChanged();
-            if (!this.rispecificcriteriadomain.recordCreationInProcess && !fromExternal) {
+            if (!this.rispecificcriteriadomain.recordCreationInProcess && this.critRecord.critSn) {
                 if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                     this.loadInstructionMemoText();
                 }

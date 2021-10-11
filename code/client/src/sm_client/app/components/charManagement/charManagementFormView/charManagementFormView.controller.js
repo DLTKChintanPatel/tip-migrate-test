@@ -1,4 +1,4 @@
-// LINT_TAG 99BC83BC11E806F89871693DF4C45149AF5F8325E52365061E977A5249387CB
+// LINT_TAG E65B4A07B0A5FE5061FE0984BF96A43AEA58402CAAFD93E47725C4A054DDDD99
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -2589,10 +2589,9 @@ class CharManagementFormViewController extends CharManagementController {
                 }
             }
             self.autoScans = self.autoScans.filter(seg => seg.x < self.minLeft || seg.y < self.minTop);
-            self.maxXSeg = "0";
-            self.maxYSeg = "A";
             if (self.autoScans.length == 0) {
                 self.detectingHighestSegments = false;
+                angular.element('#drawingSegmentsModal').modal('show');
             } else {
                 self.cropAndDetect();
             }
@@ -2620,7 +2619,6 @@ class CharManagementFormViewController extends CharManagementController {
     updateHigestSeg(self, text) {
         text = text.replace("|", "").replace("\n", "").replace(" ", "");
         if (text.length == 1) {
-            let val = text[0];
             if (self.detectionParams.x < self.minLeft) {
                 if (val >= "A" && val <= "Z") {
                     self.segY.push({
@@ -2768,11 +2766,13 @@ class CharManagementFormViewController extends CharManagementController {
     checkToleranceText(text) {
         if (this.detectionParams.fromNamePlate) {
             if (text.includes("°")) {
-                this.charManagementRecord.angleTolX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
+                this.charManagementRecord.angleTol = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
             } else if (text.includes("XXX")) {
                 this.charManagementRecord.decimalTolXXX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
             } else if (text.includes("XX")) {
                 this.charManagementRecord.decimalTolXX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
+            } else if (text.includes("X")) {
+                this.charManagementRecord.decimalTolX = this.parseTolerance(text) ? this.parseTolerance(text) : this.parseTarget(text);
             }
         }
     }
@@ -2858,7 +2858,7 @@ class CharManagementFormViewController extends CharManagementController {
         critRecord.negativeTolerance = charDimProperties.negativeTolerance;
         critRecord.positiveTolerance = charDimProperties.positiveTolerance;
         critRecord.UoM = charDimProperties.units2;
-        critRecord.UoM = charDimProperties.charOthers;
+        critRecord.gdtDescription = charDimProperties.charOthers;
         critRecord.instText = charDimProperties.critInstruction;
         if (critRecord.target) {
             if (critRecord.measurementType == "V") {
@@ -2873,7 +2873,7 @@ class CharManagementFormViewController extends CharManagementController {
         this.critRecordEdited = false;
         this.currentCritRecord = this.critRecordList[this.currentBubbleRowIndex];
         if (this.currentCritRecord.critSn) {
-            this.getCriteriaAndShowModal();
+            this.getCriteriaAndShowModal(this.currentCritRecord.critSn, this.currentBubbleRow.moduleType);
         } else {
             this.showCriteriaModal();
         }
@@ -2927,12 +2927,13 @@ class CharManagementFormViewController extends CharManagementController {
         angular.element('#openCriteriaModal').modal('show');
     }
 
-    getCriteriaAndShowModal(critSn) {
+    getCriteriaAndShowModal(critSn, moduleType) {
         let params = {
             "critSn":       critSn,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "parentBu":     this.userData.businessUnit
         };
-        this.charManagementFormViewService.getCriteriaByCritSn(params).then(data => {
+        this.charManagementFormViewService.getCriteriaByCritSn(params, moduleType).then(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
