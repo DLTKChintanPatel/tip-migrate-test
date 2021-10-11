@@ -1,4 +1,4 @@
-// LINT_TAG F5F6167294E07D893AA871E22F7CBF947E3E70E42718531FCE548E62F116FABF
+// LINT_TAG E58AFFC8DB8086F403705526CE926B53DF13CF126688DA7F8ECCE5D9B1BB6E53
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -53,7 +53,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
 
     initializeVariables() {
         this.activeDeactive = true;
-        this.domain.queryObject.includeChildBu = false;
+        this.domain.includeChildBu = false;
         this.domain.queryObject.revisionRequired = undefined;
 
         this.domain.queryObject.critCode = "";
@@ -82,7 +82,7 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
             "revisedDateFrom":     this.domain.queryObject.revisedDateFrom ? this.dateToFrmtDate(this.domain.queryObject.revisedDateFrom) : this.domain.queryObject.revisedDateFrom,
             "revisedDateTo":       this.domain.queryObject.revisedDateTo ? this.dateToFrmtDate(this.domain.queryObject.revisedDateTo) : this.domain.queryObject.revisedDateTo,
             // dateCompleted: this.domain.queryObject.dateCompleted? this.dateToFrmtDate(this.domain.queryObject.dateCompleted) : this.domain.queryObject.dateCompleted,
-            "includeChildBu":      this.domain.queryObject.includeChildBu,
+            "includeChildBu":      this.domain.includeChildBu,
             "businessUnit":        this.userData.businessUnit,
             "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId
         };
