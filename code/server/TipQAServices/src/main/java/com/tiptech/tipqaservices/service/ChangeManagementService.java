@@ -1,4 +1,4 @@
-// LINT_TAG 1F92F41176A9E6E41361813F70ECFCD14BEB70F582129E1601F33A793B93786
+// LINT_TAG F119BA6353A647A9ABD015CC7FDE525F9E57AF2BF9984E01639C04FA56E3E9F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -1444,7 +1444,6 @@ public class ChangeManagementService {
                 cmRecord.setCmStatus(newStatus);
                 cmRecord.setCmRev(IncRevLetter(cmRecord.getCmRev()));
                 setEscalationFields(typeHist, cmRecord);
-//                TODO: Need to verify this behavior
                 clearProcessDateUntilStatus(cmRecord, newStatus);
 
                 cmRecordDAO.saveOrUpdateCmRecord(cmRecord);
@@ -1453,10 +1452,9 @@ public class ChangeManagementService {
 
                 session.flush();
 
-//                TODO: Need to confirm the email sending here
-//                if ("T".equals(typeHist.getUseEmailForCm())) {
-//                    notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, req.getComments(), newStatus, null);
-//                }
+                if ("T".equals(typeHist.getUseEmailForCm())) {
+                    notificationTemplateService.sendCmSubscriptionEmailsWhileProcessing(cmRecord, req.getComments(), newStatus, null);
+                }
 
                 response.setCmData(getCmDataForCmRecord(session, cmRecord, typeHist, buList));
                 response.setCmListRow(getCmListResultDTOForCmsn(session, cmRecord, req.getConditions(), cmRecord.getBusinessUnit(), buList));
