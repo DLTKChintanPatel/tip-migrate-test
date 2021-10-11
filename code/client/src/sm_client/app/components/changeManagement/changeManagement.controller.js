@@ -1,4 +1,4 @@
-// LINT_TAG 1EC5D107BD19116E88CE98F70EB10EA42ACD3E6B3599EB1E8CE6C3EB0B72EBB6
+// LINT_TAG 284486E626D964EE1E6A437325110AC8D7D063BD2C1B633D460758C5B45DD26A
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1592,11 +1592,13 @@ class ChangeManagementController extends ComponentController {
         if (row.cmStatus === 'NEW' || row.cmStatus === 'VD') {
             return false;
         }
-        if ((this.domain.cmPwadmin.alwReverseRevisionClose !== 'T' || (this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls !== 'T')) && row.cmStatus === 'CLS') {
+
+        let cmType = this.domain.getCmType();
+        if ((this.domain.cmPwadmin.alwReverseRevisionClose !== 'T' || lodash.get(cmType, "alwRvrsFromCls", 'F') !== 'T') && row.cmStatus === 'CLS') {
             return false;
         }
-        let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
 
+        let tabList = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
         if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
             return true;
         }
@@ -1607,8 +1609,7 @@ class ChangeManagementController extends ComponentController {
             return true;
         }
         if ( this.domain.cmPwadmin.alwReverseRevisionClose === 'T' && row.cmStatus === 'CLS' &&
-                !this.checkCurrentPage(tabList.splice(0, 2)) &&
-                this.domain.getCmType() && this.domain.getCmType().alwRvrsFromCls === 'T' ) {
+                !this.checkCurrentPage(tabList.splice(0, 2)) && lodash.get(cmType, "alwRvrsFromCls", 'F') === 'T' ) {
             return true;
         }
         return false;
