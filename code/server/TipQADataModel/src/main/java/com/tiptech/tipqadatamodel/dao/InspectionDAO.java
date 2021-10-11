@@ -1,4 +1,4 @@
-// LINT_TAG 953E077C24DAD84BFD6C0F1A2086CD849D2A418F13B951FAF155C94C7AC0F82E
+// LINT_TAG EB7B8615113581AC629017D27D5CD9DFC1642B46E17A7728A2F35057756F59D6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -4238,10 +4238,8 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public void saveOnlyIpCriteria (Session session, IpCriteria ipCriteria) {
-        if (isNull(ipCriteria.getCritSn()) || ipCriteria.getCritSn() == 0L) {
-            ZNextId zNextIdIpCrit = getNext("IP_CRITERIA", ipCriteria.getBusinessUnit(), "CRIT_SN");
-            ipCriteria.setCritSn(zNextIdIpCrit.getNextId());
-        }
+        ZNextId zNextIdIpCrit = getNext("IP_CRITERIA", ipCriteria.getBusinessUnit(), "CRIT_SN");
+        ipCriteria.setCritSn(zNextIdIpCrit.getNextId());
         session.save(ipCriteria);
         IpCriteriaHist ipResultHist = new IpCriteriaHist();
         PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
@@ -4264,14 +4262,14 @@ public class InspectionDAO extends BaseDAO {
     public List<IpCriteria> getIpSpecificCritByCritSnList(Session session, List<Long> critSnList, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT * \n");
-        sql.append(" FROM IP_CRITERIA ric \n" );
+        sql.append(" FROM IP_CRITERIA \n" );
         sql.append("   WHERE CRIT_SN in :critSnList \n" );
         sql.append( "   AND BUSINESS_UNIT = :businessUnit \n" );
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("critSnList", critSnList);
-        query.addEntity(RiCriteria.class);
+        query.addEntity(IpCriteria.class);
 
         List<IpCriteria> ipCriteriaList =  query.list();
 
