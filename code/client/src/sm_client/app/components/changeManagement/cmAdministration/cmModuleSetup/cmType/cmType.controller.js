@@ -1,4 +1,4 @@
-// LINT_TAG 64DBC88B800D12874EC77A6130CD0A397320792334B81A1C680D990D678A318D
+// LINT_TAG D22437C128DF0C020B4BCD75AE1999DB672AD3E101D4499A9E6F35E6E1B80DD6
 'use strict';
 
 import ComponentController from '../../../../components.controller';
@@ -89,9 +89,9 @@ class CmTypeController extends ComponentController {
 
     createNewCmType() {
         this.domain.newRecord = true;
-        this.dataModified();
         this.domain.currentSelectedRecord = this.getNewCmType();
         this.navigateToActivationTab();
+        this.dataModified();
     }
 
     navigateToActivationTab() {

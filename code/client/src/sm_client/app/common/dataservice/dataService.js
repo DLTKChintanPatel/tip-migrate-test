@@ -1,4 +1,4 @@
-// LINT_TAG 5D9E7562B78F83F68389F1F9FE7F2A3E04327FCED56DC32A3498220E3AA693B6
+// LINT_TAG 61C2C5BDBD956120A28A1EAE27FCBC384F2699B69712F83E3E9452D413145A5A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10132,6 +10132,10 @@ class DataService {
         return this.doPut('apq/getApqActionHistoryList', params);
     }
 
+    getRskActionHistoryList(params) {
+        return this.doPut('rsk/getRskActionHistoryList', params);
+    }
+
     getApqProcessReportTypeList(params) {
         return this.doPut('apq/getApqProcessReportTypeList', params);
     }
@@ -10150,6 +10154,10 @@ class DataService {
 
     reassignApqRecord(params) {
         return this.doPut('apq/reassignApqRecord', params);
+    }
+
+    reassignRskRecord (params) {
+        return this.doPut('rsk/reassignRskRecord', params);
     }
 
     getFmeApprovalsList(params) {
@@ -10811,6 +10819,18 @@ class DataService {
 
     deleteCmSubscriptionRelation(params) {
         return this.doPut('subscription/deleteCmSubscriptionRelation', params);
+    }
+
+    getCmProcessingGridList(params) {
+        return this.doPut('cm/getCmEngChngReqRelList', params);
+    }
+
+    saveDeleteCmEngChngReqRel(params) {
+        return this.doPut('cm/saveDeleteCmEngChngReqRel', params);
+    }
+
+    getDMCategoryListByDmTypeList(params) {
+        return this.doPut('dm/getDMCategoryListByDmTypeList', params);
     }
 
     reverseCmRecord(params) {

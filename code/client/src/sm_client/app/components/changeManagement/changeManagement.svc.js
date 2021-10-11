@@ -1,4 +1,4 @@
-// LINT_TAG 33C2D0B8017A9201069ADE03BD3FDAA067D40AD43D7130338D7227D6C335E6B6
+// LINT_TAG 6ABADA8DC2F86961DE83494BBE7553424E8A8571EA4F1F0096FA765D3F175D17
 'use strict';
 
 import { result } from "lodash";
@@ -50,7 +50,7 @@ class ChangeManagementService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'cmStyle',
+                "dataField": 'cmStyleLabel',
                 "caption":   lang.CM_STYLE
             },
             {
@@ -71,7 +71,6 @@ class ChangeManagementService {
         return this.dataService.getCmTypesToCreate(params).then(result => result.data);
     }
 
-    //TODO: This is dummy service method which is now being used to fetch all the types while creating cm, once TWJ-5820 being implemneted, the previous end point will be used and this will possibly be removed
     getCmTypeList() {
         let userData = this.dataService.getUser().getUserData();
         let params = {

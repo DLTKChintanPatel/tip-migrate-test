@@ -9,12 +9,12 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}">{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}</legend>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <input type="radio" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="M"
+                                    <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="M"
                                     ng-focus="vm.helpModalListener(vm.vari[0].MANUAL, 'Update_Supplier_Survey_Results', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:0')" />
                                     <label>{{vm.vari[0].MANUAL}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="A"
+                                    <input ng-disabled="vm.domain.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="A"
                                     ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATIC, 'Update_Supplier_Survey_Results', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:1')" />
                                     <label>{{vm.vari[0].AUTOMATIC}}</label>
                                 </div>
@@ -29,7 +29,7 @@
                             <div class="col-sm-3">
                                 <input type="text" validate-number max="999" step="any" class="form-control"
                                     ng-model="vm.domain.currentSelectedRecord.vpercentage"
-                                    ng-disabled="vm.isScreenReadOnly"
+                                    ng-disabled="vm.domain.isScreenReadOnly"
                                     ng-change="vm.dataChanged()"
                                     ng-class="{'required-field': vm.element.drawRedBorder}"
                                  name="none" autocomplete="off"
@@ -45,7 +45,7 @@
                                 </select> -->
                                 <select ng-model="vm.domain.currentSelectedRecord.vhiRating" ng-change="vm.dataChanged()" class="form-control" 
                                 ng-options="temp['supplierStatus'] as (temp['supplierStatus'] + ' - ' + (temp['statusDesc'] ? temp['statusDesc'] : '')) for temp in vm.statusCodeList"
-                                ng-disabled="vm.isScreenReadOnly"></select>
+                                ng-disabled="vm.domain.isScreenReadOnly"></select>
                             </div>
                         </div> 
                     </div>
@@ -64,7 +64,7 @@
                                 </select> -->
                                 <select ng-model="vm.domain.currentSelectedRecord.vlowRating" ng-change="vm.dataChanged()" class="form-control" 
                                 ng-options="temp['supplierStatus'] as (temp['supplierStatus'] + ' - ' + (temp['statusDesc'] ? temp['statusDesc'] : '')) for temp in vm.statusCodeList"
-                                ng-disabled="vm.isScreenReadOnly"
+                                ng-disabled="vm.domain.isScreenReadOnly"
                                 ng-focus="vm.helpModalListener(vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT, 'Supplier_Status', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:3')" ></select>
                             </div>
                         </div>
@@ -81,7 +81,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -97,7 +97,7 @@
                             ng-model="vm.domain.currentSelectedRecord.allowCompleteWithoutCa"
                             ng-change="vm.dataChanged()"
                             ng-options="x.id as x.name for x in vm.nmpOptions"
-                            ng-disabled="vm.isScreenReadOnly"
+                            ng-disabled="vm.domain.isScreenReadOnly"
                             ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED, 'Requirement_Verification', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:6')" 
                         >
                         </select>               
@@ -105,7 +105,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -118,7 +118,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.isScreenReadOnly" 
+                                ng-disabled="vm.domain.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"

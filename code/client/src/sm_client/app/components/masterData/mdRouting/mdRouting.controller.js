@@ -1,4 +1,4 @@
-// LINT_TAG 9FF786C5847FCB2B273695AF56D599E699A6896FAA7BBF9BA1C99088B768D49B
+// LINT_TAG AFC4366D1C55F0E337261DAB34196863704E0BF820E64C22D5BD8703CE72AB6C
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -59,7 +59,7 @@ class mdRoutingController extends masterDataController {
     getRouteCodeData(routeData, onClick) {
         if ( routeData ) {
             let params = {
-                "businessUnit":      this.userData.businessUnit,
+                "businessUnit":      routeData.businessUnit,
                 "routeCode":         routeData.routeCode,
                 "alternate":         routeData.alternate,
                 "routingSequenceId": routeData.routingSequenceId,
