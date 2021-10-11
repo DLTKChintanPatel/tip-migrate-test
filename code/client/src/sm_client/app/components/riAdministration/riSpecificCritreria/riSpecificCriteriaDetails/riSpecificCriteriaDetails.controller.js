@@ -1,4 +1,4 @@
-// LINT_TAG 7E8E59704F31981255309FBBDC2D4AF05783778B77E1874ECCE2FE1109F85225
+// LINT_TAG 6DEF5AB7E2CC0B25E2F96BBF2B85C4AA0C0E27EBB93CBA2CCE0E68D77DD17A36
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1967,9 +1967,7 @@ export function openCriteriaFromExternal (pageScope, critRecord) {
         thisScope.rispecificcriteriadomain = {};
     }
 
-    if (critRecord.requiredToolsList) {
-        thisScope.rispecificcriteriadomain.requiredToolsList = critRecord.requiredToolsList;
-    }
+    thisScope.rispecificcriteriadomain.requiredToolsList = critRecord.requiredToolsList ? critRecord.requiredToolsList : [];
 
     thisScope.initializeCustomDataVariables();
     thisScope.emptyDescriptionFields();

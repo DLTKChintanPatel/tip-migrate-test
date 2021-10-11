@@ -1,4 +1,4 @@
-// LINT_TAG 9DA017CF2CB53BB0D03B462640DAAEEACEE1D3D07FCED06FAFC518893D73CE0C
+// LINT_TAG 99BC83BC11E806F89871693DF4C45149AF5F8325E52365061E977A5249387CB
 'use strict';
 import $log from 'hlog';
 import CharManagementController from '../CharManagement.controller';
@@ -670,6 +670,7 @@ class CharManagementFormViewController extends CharManagementController {
                     }
                     self.stage.update();
                 } else {
+                    self.updateCharDimProperties(self);
                     if (self.currentBubbleId != bubbleElement.id) {
                         self.currentBubbleId = bubbleElement.id;
                         self.currentBubbleRecord = self.getBubble(bubbleElement.id, self.domain.bubbleList);
@@ -687,11 +688,9 @@ class CharManagementFormViewController extends CharManagementController {
                         if (!self.charDimensionPaneVisible) {
                             self.showCharDimensionPanel();
                         } else {
-                            self.updateCharDimProperties(self);
                             self.scope.$apply();
                         }
                     } else {
-                        self.updateCharDimProperties(self);
                         self.hideCharDimensionPanel();
                     }
                 }
@@ -2479,7 +2478,7 @@ class CharManagementFormViewController extends CharManagementController {
                 //preparing easel canvus when pdf render complete
                 self.initPanCanvas();
                 self.prepareEaselCanvas();
-                if (self.domain.newRecord) {
+                if (self.domain.newRecord && self.currentPage == 1) {
                     self.getHighestSegments();
                 }
                 self.scope.$apply();
