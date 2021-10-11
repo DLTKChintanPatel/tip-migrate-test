@@ -1,1 +1,1 @@
-python .\scripts\dev\do_pmd.py .\TipQABase\
+python .\scripts\dev\do_pmd.py
