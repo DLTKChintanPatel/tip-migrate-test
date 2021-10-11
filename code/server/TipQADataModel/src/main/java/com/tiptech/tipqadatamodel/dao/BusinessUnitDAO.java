@@ -1,4 +1,4 @@
-// LINT_TAG C9C32FDD3AA053186B3DEEDD325582F3C1DD9993AD96772A47ED5E952796D883
+// LINT_TAG 2670A0F5A6817ED0432E3A0642D0D84405D5D02CDFA1E857635A6940476BDEB5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -219,6 +219,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append("from G_BUSINESS_UNIT \n");
         sql.append("where (R_STATUS = 'A') \n");
         sql.append("and (PARENT_BU  = :businessUnit) \n");
+        sql.append("and (BU_IS_MASTER_BU = 'F') \n");
         sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = 'T') ) \n ");
         
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -244,6 +245,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append("from G_BUSINESS_UNIT \n");
         sql.append("where (R_STATUS = 'A') \n");
         sql.append("and (PARENT_BU  = :businessUnit) \n");
+        sql.append("and (BU_IS_MASTER_BU = 'F') \n");
         sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = 'T') \n ");
         sql.append("or  BUSINESS_UNIT in (select business_unit from ");
         sql.append(pwadmin);
@@ -402,7 +404,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append(selectSql);
         sql.append(whereSql);
         sql.append("  and (BUSINESS_UNIT = :businessUnit) ");
-        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = '') or (PARENT_BU <> BUSINESS_UNIT)) ");
+        sql.append("  and (BU_IS_MASTER_BU = 'F') ");
         sql.append("union ");
         sql.append(selectSql);
         sql.append(whereSql);
