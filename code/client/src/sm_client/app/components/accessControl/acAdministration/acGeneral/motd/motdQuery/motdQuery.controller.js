@@ -1,4 +1,4 @@
-// LINT_TAG AFA6F60029F5CC62DBE59E640D0749AAAFB54E2FBEB40812DD6C5A012FF79558
+// LINT_TAG 1AB81E5E8F2F40A1BD2F6C157C264F084C30218BADDD0064B0AC6F268B64390E
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -41,6 +41,7 @@ class MotdQueryController extends MotdController {
             "toggledCheck":    true,
             "appliesToApq":    undefined,
             "appliesToRsk":    undefined,
+            "appliesToFme":    undefined
         };
     }
 
@@ -78,6 +79,7 @@ class MotdQueryController extends MotdController {
             "appliesToSfe":    this.domain.queryData.appliesToSfe == null ? null : (this.domain.queryData.appliesToSfe ? 'T' : 'F'),
             "appliesToApq":    this.domain.queryData.appliesToApq == null ? null : (this.domain.queryData.appliesToApq ? 'T' : 'F'),
             "appliesToRsk":    this.domain.queryData.appliesToRsk == null ? null : (this.domain.queryData.appliesToRsk ? 'T' : 'F'),
+            "appliesToFme":    this.domain.queryData.appliesToFme == null ? null : (this.domain.queryData.appliesToFme ? 'T' : 'F'),
             "dmvUnrestricted": this.domain.queryData.dmvUnrestricted == null ? null : (this.domain.queryData.dmvUnrestricted ? 'T' : 'F'),
             "businessUnit":    this.userData.businessUnit
         };
@@ -109,6 +111,7 @@ class MotdQueryController extends MotdController {
                     row.dmvUnrestricted = row.dmvUnrestricted == 'T' ? true : false;
                     row.gMotdExt.appliesToApq = row.gMotdExt.appliesToApq == 'T' ? true : false;
                     row.gMotdExt.appliesToRsk = row.gMotdExt.appliesToRsk == 'T' ? true : false;
+                    row.gMotdExt.appliesToFme = row.gMotdExt.appliesToFme == 'T' ? true : false ;
                     return row;
                 });
                 this.domain.originalGridData = modifiedData;
@@ -136,6 +139,7 @@ class MotdQueryController extends MotdController {
         this.domain.queryData.appliesToSfe = true;
         this.domain.queryData.appliesToApq = true;
         this.domain.queryData.appliesToRsk = true;
+        this.domain.queryData.appliesToFme = true;
         //this.domain.queryData.appliesToSpr = true;
         this.domain.queryData.toggledCheck = false;
     }

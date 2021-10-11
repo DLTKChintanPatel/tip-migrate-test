@@ -1,4 +1,4 @@
-// LINT_TAG 5D684E77A0278E226541AA4D9D227E78110733FB3F14D3EB79EA9265F914F96E
+// LINT_TAG 7D342F6E7CF7C276A92EDAEA7214E97567CE76C74FA2A7BB18C4353D2C5679
 'use strict';
 import $log from 'hlog';
 import RiskManagementController from '../riskManagement.controller';
@@ -194,6 +194,7 @@ class RskIdentificationController extends RiskManagementController {
             self.updateCustomElementsValidations(self);
             self.rskTypeDomain.recordEdited = true;
             self.rskTypeDomain.saveDataDisable = false;
+            self.setValidationTypeBasedOnPoNumber(self);
             let uiElementsToRskTypeValidationFields = self.getUiElementsToRskTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToRskTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
@@ -210,6 +211,10 @@ class RskIdentificationController extends RiskManagementController {
             });
             self.setIsRequiredBasedOnPoNumber(self);
         }
+    }
+
+    setValidationTypeBasedOnPoNumber (self) {
+        self.lookUpUIElementById['rskLn'].validationType = self.lookUpUIElementById['rskPo'].validationType;
     }
 
     setIsRequiredBasedOnPoNumber(self) {
@@ -451,6 +456,10 @@ class RskIdentificationController extends RiskManagementController {
             this.rskRecord.supplierList.sort();
             this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
         }
+    }
+
+    supplierBlurred () {
+        this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
     }
 
     updateSiteCode(siteCodeReadOnly) {
@@ -967,6 +976,7 @@ class RskIdentificationController extends RiskManagementController {
                 "bindValue":               "rskSupplier",
                 "dropdownselection":       "supplierList",
                 "ngChangeEventName":       "dataModified",
+                "ngBlurEventName":         "supplierBlurred",
                 "ngClickEventName":        "openSupplierFindForm",
                 "maxlength":               30,
                 "isLockIconVisible":       true,
