@@ -1,4 +1,4 @@
-// LINT_TAG 972B297F0497BAF024BC19C7B2EB304E24C46994934DFD69C0346D77562FDCA8
+// LINT_TAG EAD78208402CDF161280394F8C4D158288A4FF9B5F37904B374ADD5D5B943000
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -685,6 +685,8 @@ class RiskManagementController extends ComponentController {
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.customElementData[elementToView.bindValue] = null;
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -1000,7 +1002,7 @@ class RiskManagementController extends ComponentController {
             if (rskData.isRskViewOnly) {
                 this.makeScreenViewOnly();
             }
-            this.scope.$broadcast( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
+            // this.scope.$broadcast( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
         } else {
             this.setRskDataInScreen(this.getEmptyRskData());
         }
