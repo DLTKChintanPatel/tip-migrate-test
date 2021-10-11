@@ -1,4 +1,4 @@
-// LINT_TAG FBCF6419C152A7CEDC8AA81734EC0CAC6DB337077AB5046D5C3E168EF1C3E253
+// LINT_TAG CB8D5877EC54AB4D467F37D93D0D0B5FCEAED66A95B398DEC5BE6CCB4B5ADED
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -167,7 +167,7 @@ class WarehouseFormViewController extends WarehouseController {
     }
 
     isReadOnly() {
-        return this.readOnly || this.domain.currentSelectedRecord.rstatus == 'I';
+        return this.readOnly || (this.domain.currentSelectedRecord && (this.domain.currentSelectedRecord.rstatus === 'I' || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit)));
     }
 
     getMrpTypeListoforCurrentBU() {
