@@ -1,4 +1,4 @@
-// LINT_TAG 8740876F14007E6F8A7D1993E29DE91828EEBA9854F60CA6570A160EA05D8B6E
+// LINT_TAG FDD67ED64EF658314C9212860CE71A7D9C183CC87FAD2C01DD3DB0A21E7266F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -634,17 +634,27 @@ public class TrainingManagementController {
         try {
             if(request != null && request.validate()) {
                 ReportResponseDTO attachment = trainingManagementReportService.generateSkillsExpirationReport(request);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                String message = attachment.getMessage();
+                if (!isNullorEmpty(message)) {
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.add("Warning", message);
+                    headers.add("Access-Control-Expose-Headers", "Warning");
+                    headers.setContentDispositionFormData("", "");
+                    byte[] contents = new byte[0];
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                } else {
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
