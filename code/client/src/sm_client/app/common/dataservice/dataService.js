@@ -1,4 +1,4 @@
-// LINT_TAG 87339281D3ECBD5BFB1AEBAE5AD324360A50644C4022FAE41AB81BAB705F8488
+// LINT_TAG 61C2C5BDBD956120A28A1EAE27FCBC384F2699B69712F83E3E9452D413145A5A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10132,6 +10132,10 @@ class DataService {
         return this.doPut('apq/getApqActionHistoryList', params);
     }
 
+    getRskActionHistoryList(params) {
+        return this.doPut('rsk/getRskActionHistoryList', params);
+    }
+
     getApqProcessReportTypeList(params) {
         return this.doPut('apq/getApqProcessReportTypeList', params);
     }
@@ -10150,6 +10154,10 @@ class DataService {
 
     reassignApqRecord(params) {
         return this.doPut('apq/reassignApqRecord', params);
+    }
+
+    reassignRskRecord (params) {
+        return this.doPut('rsk/reassignRskRecord', params);
     }
 
     getFmeApprovalsList(params) {

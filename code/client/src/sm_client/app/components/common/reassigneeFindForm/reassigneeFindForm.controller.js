@@ -1,4 +1,4 @@
-// LINT_TAG 6FD734D179932401DCEE7E88C5C5B41D360CD57CD48D7538B90DBDC73E8C454B
+// LINT_TAG 6148F4FE2A062E8F301D45390447BBC3744B6D76ECACF7EA744FB52B8276C58C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -100,7 +100,7 @@ class ReassigneeFindFormController {
             (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "DM_OWNER") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
             (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "APQ_APPROVAL") ||
             (fromModuleScreen == "FME_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "FME_APPROVAL") || (fromModuleScreen == "FME_APPROVALS") ||
-            (fromModuleScreen == "RSK_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CM_APPROVAL")) {
+            (fromModuleScreen == "RSK_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "RSK_APPROVAL") || (fromModuleScreen == "RSK_APPROVALS") || (fromModuleScreen == "CM_APPROVAL")) {
             angular.element('#reassignModel').modal('hide');
             if (fromModuleScreen == "CA_APPROVALS") {
                 parentScope.createCAApprovalGroup(this.userData.loginId);
@@ -385,6 +385,12 @@ class ReassigneeFindFormController {
                 return;
             }
         } else if (fromModuleScreen == "APQ" && thisScope.parentType.forceReassignComment == 'T') {
+            if (!this.reassignComntText || this.reassignComntText.length == 0) {
+                this.showReassignCommentRequired = true;
+                $("#reassignCmntTextArea").css("border-color", "red");
+                return;
+            }
+        } else if (fromModuleScreen == "RSK" && thisScope.parentType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 this.showReassignCommentRequired = true;
                 $("#reassignCmntTextArea").css("border-color", "red");
@@ -786,6 +792,9 @@ class ReassigneeFindFormController {
             case "APQ":
                 parentScope.reassignApq(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
+            case "RSK":
+                parentScope.reassignRsk(this.newWhoResp, this.reassignComntText, this.ccLoginId);
+                break;
             case "FME":
                 parentScope.reassignFme(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
@@ -935,7 +944,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
     thisScope.parentType = parentType ? angular.copy(parentType) : {};
     thisScope.showCCLoginFld = false;
     thisScope.clearFields();
-    if (fromModuleScreen == "NC" || fromModuleScreen == "CA" || fromModuleScreen == "APQ" || fromModuleScreen == "FME" || fromModuleScreen == "CH") {
+    if (fromModuleScreen == "NC" || fromModuleScreen == "CA" || fromModuleScreen == "APQ" || fromModuleScreen == "RSK" || fromModuleScreen == "FME" || fromModuleScreen == "CH") {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
     }
     thisScope.timeout(() => {
@@ -969,6 +978,13 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
             }
             break;
         case "APQ":
+            if (thisScope.parentType.reasCmntPrmpt == 'T') {
+                $('#commentSection').show();
+            } else {
+                $('#commentSection').hide();
+            }
+            break;
+        case "RSK":
             if (thisScope.parentType.reasCmntPrmpt == 'T') {
                 $('#commentSection').show();
             } else {

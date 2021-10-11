@@ -1,4 +1,5 @@
 <div id="reporting" class="white-bk">
+    <fieldset ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit">
     <div class="row">
         <div class="col-sm-9">
             <div class="row equal-margin">
@@ -64,4 +65,5 @@
             </fieldset>
         </div>
     </div>
+</fieldset>
 </div>
