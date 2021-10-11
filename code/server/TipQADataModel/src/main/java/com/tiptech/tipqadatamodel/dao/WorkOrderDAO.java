@@ -1,4 +1,4 @@
-// LINT_TAG 1B035AAD8B562D3D1E3A5902E86BE529B0AB5DE0355B737A68B4B805BBD91487
+// LINT_TAG 65BDF16E85620CF2EE3204CEDBA06E34CC92CAB24ED6EA419EF7F096779FC68
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -1325,7 +1325,7 @@ public class WorkOrderDAO extends BaseDAO {
         if (allowQueryLbu) {
             sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = :businessUnit) OR \n");
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit))) \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
             sb.append("            AND BUSINESS_UNIT = :businessUnit \n");
         }
@@ -1338,7 +1338,7 @@ public class WorkOrderDAO extends BaseDAO {
         if (allowQueryLbu) {
             sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
             sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
-            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit))) \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit and GBU.BU_IS_MASTER_BU = 'F'))) \n");
         } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n");
         }

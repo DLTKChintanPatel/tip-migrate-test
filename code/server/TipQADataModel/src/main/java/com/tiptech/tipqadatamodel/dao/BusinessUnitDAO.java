@@ -1,4 +1,4 @@
-// LINT_TAG C9C32FDD3AA053186B3DEEDD325582F3C1DD9993AD96772A47ED5E952796D883
+// LINT_TAG 2670A0F5A6817ED0432E3A0642D0D84405D5D02CDFA1E857635A6940476BDEB5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -219,6 +219,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append("from G_BUSINESS_UNIT \n");
         sql.append("where (R_STATUS = 'A') \n");
         sql.append("and (PARENT_BU  = :businessUnit) \n");
+        sql.append("and (BU_IS_MASTER_BU = 'F') \n");
         sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = 'T') ) \n ");
         
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -244,6 +245,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append("from G_BUSINESS_UNIT \n");
         sql.append("where (R_STATUS = 'A') \n");
         sql.append("and (PARENT_BU  = :businessUnit) \n");
+        sql.append("and (BU_IS_MASTER_BU = 'F') \n");
         sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = 'T') \n ");
         sql.append("or  BUSINESS_UNIT in (select business_unit from ");
         sql.append(pwadmin);
@@ -350,7 +352,8 @@ public class BusinessUnitDAO extends BaseDAO {
         String parentBU = null;
         for(Object[] record : queryResult){
             ChildBUDTO childBUDTO = new ChildBUDTO();
-            if (record[1].equals("F") && !isNullorEmpty((String) record[2]) && !record[2].equals(record[0])) {
+            if (record[1].equals("F") && !isNullorEmpty((String) record[2]) //&& !record[2].equals(record[0])
+            ) {
                 childBUDTO.setBuIsMasterBu("F");
                 childBUDTO.setBusinessUnitDesc((String) record[3]);
                 parentBU = (String) record[2];
@@ -401,7 +404,7 @@ public class BusinessUnitDAO extends BaseDAO {
         sql.append(selectSql);
         sql.append(whereSql);
         sql.append("  and (BUSINESS_UNIT = :businessUnit) ");
-        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = '') or (PARENT_BU <> BUSINESS_UNIT)) ");
+        sql.append("  and (BU_IS_MASTER_BU = 'F') ");
         sql.append("union ");
         sql.append(selectSql);
         sql.append(whereSql);
@@ -558,7 +561,6 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setRiTrace("T");
         acIdsBum.setSfeTrace("T");
         acIdsBum.setSpcTrace("T");
-        acIdsBum.setSprTrace("T");
         acIdsBum.setSrTrace("T");
         acIdsBum.setChTrace("T");
         acIdsBum.setTmTrace("T");
@@ -566,16 +568,18 @@ public class BusinessUnitDAO extends BaseDAO {
         acIdsBum.setDmTrace("T");
         acIdsBum.setPsTrace("T");
         acIdsBum.setAllowBuAccess("T");
-        acIdsBum.setShowPartCost("F");
-        acIdsBum.setPrintPartCost("F");
-        acIdsBum.setProjectAccess("D");
         acIdsBum.setMdAccess("T");
         acIdsBum.setTcmAccess("T");
         acIdsBum.setApqAccess("T");
         acIdsBum.setRskAccess("T");
         acIdsBum.setFmeAccess("T");
         acIdsBum.setCmAccess("T");
-        acIdsBum.setDmViewerOnly("T");
+        acIdsBum.setDmViewerOnly("F");
+        acIdsBum.setSprTrace("F");
+        acIdsBum.setShowPartCost(acIdsBum.getShowPartCost() != null ? acIdsBum.getShowPartCost()  : "F");
+        acIdsBum.setPrintPartCost(acIdsBum.getPrintPartCost() != null ? acIdsBum.getPrintPartCost()  : "F");
+        acIdsBum.setProjectAccess(acIdsBum.getProjectAccess() != null ? acIdsBum.getProjectAccess()  : "D");
+
     }
      
     @Transactional

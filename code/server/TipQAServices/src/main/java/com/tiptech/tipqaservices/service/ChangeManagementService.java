@@ -1,4 +1,4 @@
-// LINT_TAG 6EDA943BB11AAB9FAA222279009F826B42C1902205B5B59B3D5B378EF7E1103E
+// LINT_TAG 5725F068B56B666A0BFCBAB707AA296985BD634E47080306C77C791DF599CB37
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.dao.CmChangePriorityDAO;
 import com.tiptech.tipqadatamodel.dao.CmRecordDAO;
 import com.tiptech.tipqadatamodel.dao.CmTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
@@ -22,6 +24,10 @@ import com.tiptech.tipqadatamodel.domain.CmAppr;
 import com.tiptech.tipqadatamodel.domain.CmChangeClassification;
 import com.tiptech.tipqadatamodel.domain.CmChangeDisposition;
 import com.tiptech.tipqadatamodel.domain.CmChangePriority;
+import com.tiptech.tipqadatamodel.domain.CmCustomData;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRel;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelDTO;
+import com.tiptech.tipqadatamodel.domain.CmEngChngReqRelHist;
 import com.tiptech.tipqadatamodel.domain.CmPwadmin;
 import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
@@ -61,6 +67,10 @@ import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CmReverseRequestDTO;
@@ -184,6 +194,12 @@ public class ChangeManagementService {
 
     @Autowired
     MemoService memoService;
+
+    @Autowired
+    private CustomElementDAO customElementDAO;
+
+    @Autowired
+    DMCategoryDAO dmCategoryDAO;
 
     @Autowired
     private DmTaskCodeDAO dmTaskCodeDAO;
@@ -1267,6 +1283,102 @@ public class ChangeManagementService {
         return response;
     }
 
+    public CmEngChngReqRelListResponseDTO getCmEngChngReqRelList(CmEngChngReqRelListRequestDTO req) throws Exception {
+        CmEngChngReqRelListResponseDTO response = new CmEngChngReqRelListResponseDTO();
+        List<Long> elementIdList = req.getElementIdList();
+
+        List<CmEngChngReqRelDTO> cmEngChngReqRelList = cmRecordDAO.getCmEngChngReqRelList(req.getCmsn(), req.getBusinessUnit());
+
+        if (cmEngChngReqRelList != null && !cmEngChngReqRelList.isEmpty()) {
+            // preparing customData for each record
+            Map<String, CmCustomData> customDataMapByElementIdRelPk = new HashMap<>();
+            if (!elementIdList.isEmpty()) {
+                List<Long> cmEngChngReqRelPkList = cmEngChngReqRelList.stream().map(CmEngChngReqRel::getCmEngChngReqRelPk).toList();
+                List<CmCustomData> customDataList = customElementDAO.getCmCustomElementsDataList(
+                        req.getCmsn(),
+                        req.getScreenName(),
+                        elementIdList,
+                        cmEngChngReqRelPkList,
+                        req.getBusinessUnit()
+                );
+
+                if (customDataList != null && !customDataList.isEmpty()) {
+                    for (CmCustomData customData : customDataList) {
+                        String key = customData.getElementId() + "." + customData.getCmEngChngReqRelPk();
+                        customDataMapByElementIdRelPk.put(key, customData);
+                    }
+                }
+            }
+
+            for (CmEngChngReqRelDTO cmEngChngReqRel : cmEngChngReqRelList) {
+                Map<Long, CmCustomData> customDataMapByElementId = new HashMap<>();
+                for (Long elementId : elementIdList) {
+                    String key = elementId + "." + cmEngChngReqRel.getCmEngChngReqRelPk();
+                    CmCustomData cmCustomData = customDataMapByElementIdRelPk.get(key);
+                    if (cmCustomData == null) {
+                        cmCustomData = new CmCustomData();
+                    }
+                    customDataMapByElementId.put(elementId, cmCustomData);
+                }
+                cmEngChngReqRel.setCustomElementDataMap(customDataMapByElementId);
+            }
+        }
+
+        response.setCmEngChngReqRelList(cmEngChngReqRelList);
+
+        return response;
+    }
+
+    @Transactional
+    public CmEngChngReqRelSaveDeleteResponseDTO saveDeleteEngChngReqRelRecord(CmEngChngReqRelSaveDeleteRequestDTO req) {
+        CmEngChngReqRelSaveDeleteResponseDTO response = new CmEngChngReqRelSaveDeleteResponseDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+        CmEngChngReqRelDTO cmEngChngReqRelFromRequest = req.getCmEngChngReqRel();
+
+        Date currentDate = dateUtils.getCurrentUTCDate();
+        CmRecord cmRecord = cmRecordDAO.getCmRecordByCmsn(cmEngChngReqRelFromRequest.getCmsn(), req.getBusinessUnit());
+        CmEngChngReqRel cmEngChngReqRel = new CmEngChngReqRel();
+        BeanUtils.copyProperties(cmEngChngReqRelFromRequest, cmEngChngReqRel);
+
+        if ("T".equals(req.getIsDeleting())) {
+            cmRecordDAO.deleteObject(session, cmEngChngReqRel);
+        } else {
+            cmEngChngReqRel.setWhoModified(userInfo.getLoginId());
+            cmEngChngReqRel.setDateModified(currentDate);
+            cmEngChngReqRel.setRevision(cmEngChngReqRel.getRevision() + 1);
+
+            cmRecordDAO.saveOrUpdate(session, cmEngChngReqRel);
+
+            // saving the hist record
+            CmEngChngReqRelHist cmEngChngReqRelHist = new CmEngChngReqRelHist();
+            BeanUtils.copyProperties(cmEngChngReqRel, cmEngChngReqRelHist);
+            cmRecordDAO.saveObject(session, cmEngChngReqRelHist);
+
+            Map<Long, CmCustomData> customDataMapByElementId = new HashMap<>();
+            for (Map.Entry<Long, CmCustomData> entry : cmEngChngReqRelFromRequest.getCustomElementDataMap().entrySet()) {
+                CmCustomData customData = entry.getValue();
+                customData.setCmCustomDataPk(0);
+                customData.setCmEngChngReqRelPk(cmEngChngReqRel.getCmEngChngReqRelPk());
+                customData.setCmsn(cmEngChngReqRel.getCmsn());
+                customData.setWhoModified(userInfo.getLoginId());
+                customData.setDateModified(currentDate);
+                customData.setRevision(customData.getRevision() + 1);
+
+                customElementDAO.saveOrUpdate(session, customData);
+
+                customDataMapByElementId.put(entry.getKey(), customData);
+            }
+
+            BeanUtils.copyProperties(cmEngChngReqRel, cmEngChngReqRelFromRequest);
+            cmEngChngReqRelFromRequest.setCustomElementDataMap(customDataMapByElementId);
+
+            response.setCmEngChngReqRel(cmEngChngReqRelFromRequest);
+        }
+
+        return response;
+    }
+
     @Transactional
     public CmCreateOrUpdateResponseDTO reverseCmRecord(CmReverseRequestDTO req) throws Exception {
         CmCreateOrUpdateResponseDTO response = new CmCreateOrUpdateResponseDTO();
@@ -1331,8 +1443,8 @@ public class ChangeManagementService {
             case "WCL":
                 cmRecord.setProcessDateCls(null);
                 break;
-            default: break;
+            default:
+                break;
         }
     }
-
 }

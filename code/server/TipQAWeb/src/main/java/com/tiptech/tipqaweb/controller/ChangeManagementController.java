@@ -1,4 +1,4 @@
-// LINT_TAG F1E9FB89B95BB647ABEAF6607CA8EA9B41E3AB65DA7A9DAD97AE50CB85159C39
+// LINT_TAG 1F4722276C7E77D1DEB0454D7FFE74A7C1B6F5B384BC69089572F3BA49088C87
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -21,6 +21,10 @@ import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CmReverseRequestDTO;
@@ -255,6 +259,36 @@ public class ChangeManagementController {
         return response;
     }
 
+    @RequestMapping(value = "/cm/getCmEngChngReqRelList", method = RequestMethod.PUT)
+    public CmEngChngReqRelListResponseDTO getCmEngChngReqRelList(@RequestBody CmEngChngReqRelListRequestDTO req) {
+        CmEngChngReqRelListResponseDTO response = new CmEngChngReqRelListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmEngChngReqRelList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/saveDeleteCmEngChngReqRel", method = RequestMethod.PUT)
+    public CmEngChngReqRelSaveDeleteResponseDTO saveDeleteCmEngChngReqRel(@RequestBody CmEngChngReqRelSaveDeleteRequestDTO req) {
+        CmEngChngReqRelSaveDeleteResponseDTO response = new CmEngChngReqRelSaveDeleteResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.saveDeleteEngChngReqRelRecord(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/cm/reverseCmRecord", method = RequestMethod.PUT)
     public CmCreateOrUpdateResponseDTO reverseCmRecord(@RequestBody CmReverseRequestDTO req) {
         CmCreateOrUpdateResponseDTO response = null;
@@ -269,5 +303,5 @@ public class ChangeManagementController {
         }
         return response;
     }
-    
+
  }
