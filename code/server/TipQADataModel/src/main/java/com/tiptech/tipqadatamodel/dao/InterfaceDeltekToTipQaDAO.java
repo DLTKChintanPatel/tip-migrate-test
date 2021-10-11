@@ -1,4 +1,4 @@
-// LINT_TAG 883F31FEF716CD2A31C63FFB0EE24A0DFA2DA6481024B6B88E65BDD6F8E01776
+// LINT_TAG 1B9FA002B29A644D86A04FECE95744D11477ED946F1E11BE13E85D7758A70599
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -448,6 +448,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         stgPersonnel.setReceiveFmeEmail("F");
         stgPersonnel.setReceiveRskEmail("F");
         stgPersonnel.setReceiveCmEmail("F");
+        stgPersonnel.setReceiveApqEmail("F");
 
         stgPersonnel.setTmAcRecord(Objects.toString(queryResult[3], null));
         stgPersonnel.setValidDl("F");
