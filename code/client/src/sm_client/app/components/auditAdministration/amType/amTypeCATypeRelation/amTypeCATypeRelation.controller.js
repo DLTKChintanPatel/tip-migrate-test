@@ -1,4 +1,4 @@
-// LINT_TAG 3D7AE780B264DC81F70FE0A3EEE8780186FC578212F5F5A3285A64E001B025E6
+// LINT_TAG 9E415CD7624B52B929E74FF34C953CC6521CF88C2B4838EF35ED635FB55185DF
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -97,7 +97,7 @@ class AmTypeCATypeRelationController extends AmTypeController {
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.isScreenReadOnly
+            "allowUpdating": !this.domain.isScreenReadOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
