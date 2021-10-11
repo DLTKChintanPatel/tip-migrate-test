@@ -1,4 +1,4 @@
-// LINT_TAG BCF1423DF762F4BBA96E9FA7DB9D98CAE4F20FD9089AB4CD49EB648AC1FF57A8
+// LINT_TAG 72A0D4367569A1226518CB36EAF5DD905D09CC756644E39FBC49D4D02933134B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -6,8 +6,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, getAllSortOpti
 import ChangeManagementController from '../changeManagement.controller';
 
 class CmListController extends ChangeManagementController {
-    constructor(cmListService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
-        super('cmList', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+    constructor(cmListService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain) {
+        super('cmList', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
 
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;

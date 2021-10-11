@@ -1,4 +1,4 @@
-// LINT_TAG 23AD5ECCF29C99E4F5C5C0BF6896450574D807B5A282CFBF7F8C36FAE2896DD8
+// LINT_TAG 60511CBA008758758F4E6895C33776FCC8894C7E27CEA2CAEC6B7907AB5D45CD
 
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -18,7 +18,7 @@ import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/l
 import { openCmSubscriptionPrompt } from './cmSubscription/cmSubscription.controller';
 
 class ChangeManagementController extends ComponentController {
-    constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
+    constructor ( name, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain) {
         super( name, dataService, $state, $q, $scope, changeManagementDomain);
         this.scope = $scope;
         this.vari = this.dataService.returnLanguage();
@@ -29,11 +29,13 @@ class ChangeManagementController extends ComponentController {
         this.notificationService = notificationService;
         this.userData = this.dataService.getUser().getUserData();
         this.timeout = $timeout;
+        this.cmTypeDomain = cmTypeDomain;
         this.BROADCAST_MESSAGES = {
             "CREATE_CM":             'CM_RECORD_CREATE',
             "SAVE_CM":               'CM_RECORD_SAVE',
             "CM_RECORD_CHANGED":     'CM_RECORD_CHANGED',
-            "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY"
+            "MAKE_SCREEN_VIEW_ONLY": "MAKE_SCREEN_VIEW_ONLY",
+            "CM_TYPE_RECORD_EDITED": "CM_TYPE_RECORD_EDITED"
         };
         this.domain.userHasEditAccess = this.userData.menuAccessMap.CMfrmCmProcess1130.accessType == 'E';
         this.findFormLoaded = {};
@@ -584,6 +586,7 @@ class ChangeManagementController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.scope.$broadcast(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED);
                 }
             }
         }
@@ -1230,7 +1233,10 @@ class ChangeManagementController extends ComponentController {
         switch ( eventType ) {
             case "stateChange":
                 if (event) {
-                    if (!this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited) && !this.isGoingToIdentificationToCreate()) {
+                    let typeRecordEdited = this.isFromUIConfig && this.cmTypeDomain.recordEdited;
+                    let processRecordEdited = !this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited)
+                        && !this.isGoingToIdentificationToCreate();
+                    if (typeRecordEdited || processRecordEdited) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;

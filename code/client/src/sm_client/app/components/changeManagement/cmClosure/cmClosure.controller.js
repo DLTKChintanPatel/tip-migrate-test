@@ -1,4 +1,4 @@
-// LINT_TAG 78313AF80E35A5D878F58B5FF2279EBF71D87EEDE4A1A510DC36B797B8BBD6ED
+// LINT_TAG 7719F5F8D5EDFA1B302478A87634206A19A5F59AE6E686B569C848E11D787391
 'use strict';
 import $log from 'hlog';
 import ChangeManagementController from '../changeManagement.controller';
@@ -6,7 +6,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 
 class CmClosureController extends ChangeManagementController {
     constructor (cmClosureService, dataService, $state, changeManagementDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, cmTypeDomain, changeManagementService, notificationService) {
-        super('cmClosure', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super('cmClosure', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.stateName = $state.current.name;
         this.cmClosureService = cmClosureService;
         this.isFromUIConfig = false;
@@ -37,6 +37,10 @@ class CmClosureController extends ChangeManagementController {
         $scope.$on(this.BROADCAST_MESSAGES.CM_RECORD_CHANGED, () => {
             this.subscribeForRecordLockNotification();
             this.initializeCmClosureFields();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED, () => {
+            this.updateCmType(this);
         });
 
         $scope.$on('CM_TYPE_RECORD_CHANGED', (event, recordSaved) => {

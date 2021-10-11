@@ -1,4 +1,4 @@
-// LINT_TAG 433D9455C2C6D302FDA30E71F9BF9708D32B8985F8C9144F057ED392B780C8ED
+// LINT_TAG 80CDEA373BF64457BD6181132C37C05643851F6CEE5928E31D72253AAC44AACC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -17,7 +17,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 
 class CmProcessingController extends ChangeManagementController {
     constructor(cmProcessingService, dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService, notificationService, cmTypeDomain) {
-        super('cmProcessing', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
+        super('cmProcessing', dataService, changeManagementDomain, changeManagementService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService, cmTypeDomain);
         this.state = $state;
         this.fromState = $stateParams.fromState;
         this.scope = $scope;
@@ -89,6 +89,10 @@ class CmProcessingController extends ChangeManagementController {
 
         $scope.$on(this.BROADCAST_MESSAGES.SAVE_CM, () => {
             this.saveData();
+        });
+
+        $scope.$on(this.BROADCAST_MESSAGES.CM_TYPE_RECORD_EDITED, () => {
+            this.updateCmType(this);
         });
 
         this.initializeCmProcessingFields();
