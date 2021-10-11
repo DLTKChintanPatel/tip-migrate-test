@@ -1,4 +1,4 @@
-// LINT_TAG 13A9DBCD6BDBD0F131BA92617C3BF1D3474A4E1676B3914DAD717AF3CB8286C4
+// LINT_TAG 534EEFE809EF79628FDE04125E351EA42FAC24DAB111248357539E17B8FE82C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -446,6 +446,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" AND (D.BUSINESS_UNIT = :businessUnit) \n");
         } else {
             sql.append(" AND (D.BUSINESS_UNIT IN ( :businessUnitList) ) \n ");
+            sql.append(" AND T.APPLIES_TO_DM_VIEWER = 'T' \n");
         }
         if ( StringUtils.isNotEmpty( req.getIsParentDocument() ) ) {
             sql.append( " AND (d.Parent_Document = :isParentDocument) \n" );
@@ -613,7 +614,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" WHERE ");
             sql.append(equalOrLike("CUSTOMER_NUMBER", req.getCustomerNumber()));
             sql.append(" \n" );
-            sql.append( " AND business_unit = :businessUnit \n" );
+            sql.append( " AND business_unit = d.business_unit \n" );
             sql.append( " AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK \n" );
             sql.append( " AND DR.DMSN = DD.DMSN \n" );
             sql.append( " AND DR.BUSINESS_UNIT = DD.BUSINESS_UNIT)) \n" );
