@@ -1,4 +1,4 @@
-// LINT_TAG CC8B452F5CC44BF69C4F827FF2D9BC08E24832745DE68856B19DF0AF4E899C71
+// LINT_TAG A4DA8EAE2F0FE0814755D58627CAC048FEB197E0714FA41132D8583B4278FFD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,7 +122,7 @@ public class RskTypeService {
         //Update the allow deny map in userInfo
         allowDenyMap.put("RSKTypesCreate", rskTypesCreate);
 
-        List<RskType> rskTypes = rskTypeDAO.getRskTypeList(rskTypesCreate, request.getBusinessUnit());
+        List<RskType> rskTypes = rskTypeDAO.getRskTypeList(rskTypesCreate, businessUnitList);
         response.setRskTypeList(rskTypes);
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 357F4975C852873B30EE0AE0AB136117B906C881CCFFCD5F85C44B5B229FAC8F
+// LINT_TAG F828EDF921EACCCF0E51C5EB8126F421BC28A9FF31304B8C0B4853F34CD0188F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
@@ -105,6 +105,31 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         return;
     }
 
+    private String listOfFieldsNeedsToBeMapped(Map<String, String> activeDirToStgTableMap) {
+        List<String> columnsMustHaveActiveDirAttr = getListOfPriorityFieldsThatNeedsToHaveADAttr();
+        List<String> columnsDoesNotHaveActiveDirAttr = new ArrayList<>();
+        boolean missingNotNullColumn = false;
+        for (String column : columnsMustHaveActiveDirAttr) {
+            if (!activeDirToStgTableMap.containsKey(column) || activeDirToStgTableMap.get(column) == null) {
+                columnsDoesNotHaveActiveDirAttr.add(column);
+            }
+        }
+        for(String column : columnsDoesNotHaveActiveDirAttr) {
+            if(!"PERSONNEL_ID".equals(column) && !"LOGINID".equals(column)) {
+                missingNotNullColumn = true;
+            }
+        }
+        return (missingNotNullColumn || (columnsDoesNotHaveActiveDirAttr.contains("PERSONNEL_ID") && columnsDoesNotHaveActiveDirAttr.contains("LOGINID")))
+                ? columnsDoesNotHaveActiveDirAttr.stream().collect(Collectors.joining(", ")) : "";
+    }
+
+    private List<String> getListOfPriorityFieldsThatNeedsToHaveADAttr() {
+        List<String> listOfColumnsName = new ArrayList<>();
+        listOfColumnsName.add("PERSONNEL_ID");
+        listOfColumnsName.add("LOGINID");
+        return listOfColumnsName;
+    }
+
     private String getActiveDirEmptyConfigFieldList(ActiveDirectoryConfigurationObj adConnectionObject) {
         List<String> emptyActiveDirConnectionFields = new ArrayList<>();
         if (isNullorEmpty(adConnectionObject.activeDirectoryHostUrl)) {
@@ -121,24 +146,6 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         }
 
         return emptyActiveDirConnectionFields.size() > 0 ? emptyActiveDirConnectionFields.stream().collect(Collectors.joining(",")) : "";
-    }
-
-    private String listOfFieldsNeedsToBeMapped(Map<String, String> activeDirToStgTableMap) {
-        List<String> columnsMustHaveActiveDirAttr = getListOfPriorityFieldsThatNeedsToHaveADAttr();
-        List<String> columnsDoesNotHaveActiveDirAttr = new ArrayList<>();
-        for (String column : columnsMustHaveActiveDirAttr) {
-            if (!activeDirToStgTableMap.containsKey(column) || activeDirToStgTableMap.get(column) == null) {
-                columnsDoesNotHaveActiveDirAttr.add(column);
-            }
-        }
-        return columnsDoesNotHaveActiveDirAttr.size() > 0 ? columnsDoesNotHaveActiveDirAttr.stream().collect(Collectors.joining(",")) : "";
-    }
-
-    private List<String> getListOfPriorityFieldsThatNeedsToHaveADAttr() {
-        List<String> listOfColumnsName = new ArrayList<>();
-        listOfColumnsName.add("PERSONNEL_ID");
-        listOfColumnsName.add("LOGINID");
-        return listOfColumnsName;
     }
 
     private LdapTemplate createActiveDirectoryContext(ActiveDirectoryConfigurationObj configuration, InterfaceAgentLogDTO logDTO) throws Exception {
@@ -188,6 +195,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         for (Attributes userInfo : userInfoFromActiveDirectory) {
             StgPersonnel stgPersonnel = populateStgPersonnelFromActiveDir(userInfo, activeDirToStgTableMap, agentInfo, securityGrpNameAndDnMap);
             StgPersonnelBum stgPersonnelBum = populateStgPersonnelBumFromActiveDir(userInfo, activeDirToStgTableMap, agentInfo);
+            stgPersonnelBum.setLoginid(stgPersonnel.getLoginid());
             stgPersonnel.setHostLastImportDate(hostLastImportDate);
             relationalBumRec.put(stgPersonnel.getLoginid(), stgPersonnelBum);
             stgPersonnelList.add(stgPersonnel);
@@ -248,7 +256,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         return personnelBum;
     }
 
-        StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo, Map<String, String> securityGrpNameAndDnMap) throws Exception {
+    StgPersonnel populateStgPersonnelFromActiveDir(Attributes userInfo, Map<String, String> activeDirToStgTableMap, AgentInfoDTO agentInfo, Map<String, String> securityGrpNameAndDnMap) throws Exception {
         StgPersonnel personnel = new StgPersonnel();
         personnel.setPersonnelId(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("PERSONNEL_ID")));
         personnel.setLoginid(stgPersonnelDAO.generateLoginId(agentInfo.getBusinessUnit(), 7));
@@ -271,7 +279,7 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         personnel.setDateAssessed(stringToDateForGmtFormat(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DATE_ASSESSED"))));
         personnel.setNextAssessmentDate(stringToDateForGmtFormat(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("NEXT_ASSESSMENT_DATE"))));
         personnel.setReceiveFmeEmail(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("RECEIVE_FME_EMAIL")));
-        personnel.setTmAcRecord(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("TM_AC_RECORD")));
+        personnel.setTmAcRecord(populateDefaultTmAcRecord(activeDirToStgTableMap.get("PERSONNEL_ID"), activeDirToStgTableMap.get("LOGINID")));
         personnel.setValidDl(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("VALID_DL")));
         personnel.setDevPlanCreated(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("DEV_PLAN_CREATED")));
         personnel.setShowStatus(getValueFromActiveDirectoryAttribute(userInfo, activeDirToStgTableMap.get("SHOW_STATUS")));
@@ -293,6 +301,13 @@ public class InterfaceActiveDirectoryToTipQaService extends InterfaceERPService 
         populateDefaultValuesForPersonnel(personnel, agentInfo);
         populateSecurityGroup(userInfo, personnel, securityGrpNameAndDnMap);
         return personnel;
+    }
+
+    private String populateDefaultTmAcRecord(String mappingForPersonnel, String mappingForLoginId) {
+        if(!isNullorEmpty(mappingForPersonnel) && !isNullorEmpty(mappingForLoginId)) {
+            return "B";
+        }
+        return isNullorEmpty(mappingForLoginId) ? "T" : "A";
     }
 
 

@@ -2236,7 +2236,6 @@ public class CustomElementDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery<T> query = session.createNativeQuery(sql.toString(), className);
-        query.addEntity(className);
         query.setParameter("sn", sn);
         query.setParameter("screenName", screenName);
         query.setParameter("businessUnit", businessUnit);

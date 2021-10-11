@@ -1,4 +1,4 @@
-// LINT_TAG CE7EB592EEC4A33BEF2429D467E9F24DAC9BDC15F4B5E8BBFE86072E5529E228
+// LINT_TAG 21E51D6D1E2EBD3E0D003B6E68BA719BD0141C0B660503898548E7D4DB08D0E8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CmApprovals;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.CmTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.CmTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CmTypeTaskPlanTempRelDTO;
+import com.tiptech.tipqadatamodel.dto.caRelationDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
@@ -321,5 +322,35 @@ public class CmTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.NE, "cmTypeCaTypeRelPk", cmTypeCaTypeRelPk));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return querySingle(CmTypeCaTypeRel.class, conditions);
+    }
+
+    public List<caRelationDTO> getCmTypeCaRelation(List<String> businessUnitList, String cmType) throws Exception{
+        List<caRelationDTO> response = new ArrayList<>();
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(  " SELECT ca.TYPE, ca.TYPE_DESC, ca.BUSINESS_UNIT  \n" +
+                " FROM  CA_TYPE_HIST ca \n" +
+                " INNER JOIN  \n" +
+                "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
+                "     FROM CA_TYPE_HIST \n" +
+                "     WHERE BUSINESS_UNIT in :businessUnitList \n"+
+                "     GROUP BY TYPE ) cc \n" +
+                " ON ca.TYPE = cc.TYPE \n" +
+                " AND ca.TYPE_REV = cc.max_rev \n" +
+                " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
+                " AND ca.TYPE IN ( SELECT CA_TYPE FROM CM_TYPE_CA_TYPE_REL WHERE CM_TYPE = :cmType AND BUSINESS_UNIT in :businessUnitList) \n" );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("cmType", cmType);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResponse = query.list();
+        for (Object item[] : queryResponse) {
+            caRelationDTO temp = new caRelationDTO();
+            temp.setType((String) item[0]);
+            temp.setTypeDesc((String) item[1]);
+            temp.setBusinessUnit((String) item[2]);
+            response.add(temp);
+        }
+        return response;
     }
 }
