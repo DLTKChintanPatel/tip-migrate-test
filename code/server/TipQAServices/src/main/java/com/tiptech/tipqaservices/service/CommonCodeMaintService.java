@@ -1,4 +1,4 @@
-// LINT_TAG C0297BB70D94DEB55C2AD55A4A71D03FCB7E9AA21422BCA5D9CD99A788E118BD
+// LINT_TAG B4409BC38C7357F35DCE81897E536EB37C004852A24C554E334EAB3318B20AC4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2370,7 +2370,7 @@ public class CommonCodeMaintService {
 
     public AssetStatusResponseListDTO getAssetStatusQueryScreen(AssetStatusRequestDTO req) throws SQLException {
         AssetStatusResponseListDTO response = new AssetStatusResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtStatus> assetStatusQueryScreen = gtStatusDAO.getAssetStatusQueryScreen(businessUnits, req);
 
         List<AssetStatusResponseDTO> assetStatusQueryScreenList = new ArrayList<AssetStatusResponseDTO>();
@@ -2473,7 +2473,7 @@ public class CommonCodeMaintService {
     public AssetLimitationResponseListDTO getAssetLimitation(AssetLimitationRequestDTO req) throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException, Exception {
 
         AssetLimitationResponseListDTO response = new AssetLimitationResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtToolLimitations> assetLimitation = gtToolLimitationsDAO.getAssetLimitation(businessUnits, req);
 
         List<AssetLimitationResponseDTO> assetLimitationList = new ArrayList<AssetLimitationResponseDTO>();
@@ -2551,7 +2551,7 @@ public class CommonCodeMaintService {
 
     public GtToolCriticalityResponseListDTO getAssetCriticalityCode(GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = new GtToolCriticalityResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtToolCriticality> toolCriticality = gtToolCriticalityDAO.getAssetCriticalityCode(businessUnits, req);
         List<GtToolCriticalityResponseDTO> toolCriticalityList = new ArrayList<GtToolCriticalityResponseDTO>();
         for(GtToolCriticality tc : toolCriticality) {
@@ -2653,7 +2653,7 @@ public class CommonCodeMaintService {
 
     public GtCategoryResponseListDTO getAssetCategory(GtCategoryRequestDTO req) {
         GtCategoryResponseListDTO response = new GtCategoryResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtCategory> category = gtCategoryDAO.getAssetCategory(businessUnits, req);
         List<GtCategoryResponseDTO> categoryList = new ArrayList<GtCategoryResponseDTO>();
         for(GtCategory tc : category) {
@@ -2724,7 +2724,7 @@ public class CommonCodeMaintService {
 
     public GtStockRoomResponseListDTO getStockRoom(GtStockRoomRequestDTO req) {
         GtStockRoomResponseListDTO response = new GtStockRoomResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtStockRoom> stockroom = gtStockRoomDAO.getStockRoom(businessUnits, req);
         List<GtStockRoomResponseDTO> stockroomList = new ArrayList<GtStockRoomResponseDTO>();
         for(GtStockRoom sr : stockroom) {
@@ -2793,7 +2793,7 @@ public class CommonCodeMaintService {
 
     public GtLocationResponseListDTO getStockRoomLocation(GtLocationRequestDTO req) {
         GtLocationResponseListDTO response = new GtLocationResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtLocation> location = gtLocationDAO.getStockRoomLocation(businessUnits, req);
         List<GtLocationResponseDTO> stockroomList = new ArrayList<GtLocationResponseDTO>();
         for(GtLocation sr : location) {
@@ -2875,7 +2875,7 @@ public class CommonCodeMaintService {
 
     public GtToolClassResponseListDTO getAssetClassification(GtToolClassRequestDTO req) {
         GtToolClassResponseListDTO response = new GtToolClassResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtToolClass> toolClass = gtToolClassDAO.getAssetClassification(businessUnits, req);
         List<GtToolClassResponseDTO> toolClassList = new ArrayList<GtToolClassResponseDTO>();
         for(GtToolClass tc : toolClass) {
@@ -2950,7 +2950,7 @@ public class CommonCodeMaintService {
 
     public GtRepairCdResponseListDTO getRepair(GtRepairCdRequestDTO req) {
         GtRepairCdResponseListDTO response = new GtRepairCdResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtRepairCd> repair = gtRepairCdDAO.getRepair(businessUnits, req);
         List<GtRepairCdResponseDTO> repairList = new ArrayList<GtRepairCdResponseDTO>();
         for(GtRepairCd tc : repair) {
@@ -3018,7 +3018,7 @@ public class CommonCodeMaintService {
 
     public GtCommCodeReponseListDTO getProcedureCode(GtCommCodeRequestDTO req) {
         GtCommCodeReponseListDTO response = new GtCommCodeReponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtCommCode> commcode = gtCommCodeDAO.getProcedureCode(businessUnits, req);
         List<GtCommCodeReponseDTO> commcodeList = new ArrayList<GtCommCodeReponseDTO>();
         for(GtCommCode cc : commcode) {
@@ -3092,7 +3092,7 @@ public class CommonCodeMaintService {
 
     public GtIntervalResponseListDTO getIntervalType(GtIntervalRequestDTO req) {
         GtIntervalResponseListDTO response = new GtIntervalResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtInterval> interval = gtIntervalDAO.getIntervalType(businessUnits, req);
         List<GtIntervalResponseDTO> intervalList = new ArrayList<GtIntervalResponseDTO>();
         for(GtInterval iv : interval) {
@@ -3174,7 +3174,7 @@ public class CommonCodeMaintService {
 
     public GtFedSupplyClassResponseListDTO getFederalSupplyClassification(GtFedSupplyClassRequestDTO req) {
         GtFedSupplyClassResponseListDTO response = new GtFedSupplyClassResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtFedSupplyClass> fedsupplyclass = gtFedSupplyClassDAO.getFederalSupplyClassification(businessUnits, req);
         List<GtFedSupplyClassResponseDTO> fedsupplyclassList = new ArrayList<GtFedSupplyClassResponseDTO>();
         for(GtFedSupplyClass fc : fedsupplyclass) {
@@ -3243,7 +3243,7 @@ public class CommonCodeMaintService {
 
     public GtFedSupplyCodeResponseListDTO getFederalSupplyCode(GtFedSupplyCodeRequestDTO req) {
         GtFedSupplyCodeResponseListDTO response = new GtFedSupplyCodeResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtFedSupplyCode> fedsupplycode = gtFedSupplyCodeDAO.getFederalSupplyCode(businessUnits, req);
         List<GtFedSupplyCodeResponseDTO> fedsupplycodeList = new ArrayList<GtFedSupplyCodeResponseDTO>();
         for(GtFedSupplyCode fcc : fedsupplycode) {
@@ -3317,7 +3317,7 @@ public class CommonCodeMaintService {
 
     public GtIndustrialSecClassResponseListDTO getIndustrialSecurityClassification(GtIndustrialSecClassRequestDTO req) {
         GtIndustrialSecClassResponseListDTO response = new GtIndustrialSecClassResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtIndustrialSecClass> industrialsecclass = gtIndustrialSecClassDAO.getIndustrialSecurityClassification(businessUnits, req);
         List<GtIndustrialSecClassResponseDTO> industrialsecclassList = new ArrayList<GtIndustrialSecClassResponseDTO>();
         for(GtIndustrialSecClass isc : industrialsecclass) {
@@ -3512,7 +3512,7 @@ public class CommonCodeMaintService {
 
     public GtToolFamilyResponseListDTO getGtToolFamily(GtToolFamilyRequestDTO req) {
         GtToolFamilyResponseListDTO response = new GtToolFamilyResponseListDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GtToolFamily> gtToolFamily = gtToolFamilyDAO.getGtToolFamily(businessUnits, req);
         List<GtToolFamilyResponseDTO> gtToolFamilytList = new ArrayList<GtToolFamilyResponseDTO>();
         for(GtToolFamily gtToolFam : gtToolFamily) {
