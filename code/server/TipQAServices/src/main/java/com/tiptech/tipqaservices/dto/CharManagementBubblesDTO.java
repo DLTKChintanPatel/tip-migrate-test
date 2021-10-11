@@ -1,19 +1,19 @@
-// LINT_TAG 5A62667CBCB4DE6E9A92A59D7C20875D0ABF7B4D9840817E7A495ECF90D7F7D5
+// LINT_TAG 12AB0A0AF00877F9BC125ED2FDCA20242AAA0BA18B79BF6CE62A136605A0AB43
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.GCharMngmntBubbleResultDTO;
 
 import java.util.List;
 
 public class CharManagementBubblesDTO extends BaseDTO {
-    List<GCharMngmntBubbleResultDTO> bubblesList;
+    List<GCharMngmntBubbles> bubblesList;
 
-    public List<GCharMngmntBubbleResultDTO> getBubblesList() {
+    public List<GCharMngmntBubbles> getBubblesList() {
         return bubblesList;
     }
 
-    public void setBubblesList(List<GCharMngmntBubbleResultDTO> bubblesList) {
+    public void setBubblesList(List<GCharMngmntBubbles> bubblesList) {
         this.bubblesList = bubblesList;
     }
 }

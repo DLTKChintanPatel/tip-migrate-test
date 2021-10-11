@@ -1,4 +1,4 @@
-// LINT_TAG 3E9658983393C3EC48733E2137CAE0D515889277B14985C097743DDEFB19F327
+// LINT_TAG E19FAB837B0B359FC7C5188B081CA600C97FBFF5C4437ECC721F99EC855A0589
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -42,8 +42,8 @@ public class WoCloseUtilService {
             String businessUnit,
             String masterBusinessUnit,
             String operationCode,
-            int stepOrder,
-            int subStepOrder,
+            long stepOrder,
+            long subStepOrder,
             boolean updateQty,
             BigDecimal inspectionQty, BigDecimal scrapQty, BigDecimal ncrQty, String whoModified, Date modifiedDate) throws Exception {
 
@@ -59,7 +59,7 @@ public class WoCloseUtilService {
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
         if(gWorkOrders != null){
-            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Integer.toString(stepOrder), Integer.toString(subStepOrder),businessUnit, "");
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Long.toString(stepOrder), Long.toString(subStepOrder),businessUnit, "");
             if(gWorkOrderOperationSteps != null){
                 if("REL".equals(gWorkOrders.getWorkOrderStatus())){
                     gWorkOrders.setWorkOrderStatus("WIP");

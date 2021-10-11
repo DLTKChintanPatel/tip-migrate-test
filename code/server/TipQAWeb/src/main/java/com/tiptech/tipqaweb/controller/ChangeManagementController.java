@@ -1,4 +1,4 @@
-// LINT_TAG 6B876A280DED491D72FCAD82C10DC9626E70078D0D41153055D62D47D932EC0A
+// LINT_TAG 1F4722276C7E77D1DEB0454D7FFE74A7C1B6F5B384BC69089572F3BA49088C87
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
@@ -21,7 +21,12 @@ import com.tiptech.tipqaservices.dto.CmAuxiliaryDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CmDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CmEngChngReqRelSaveDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CmListResponseDTO;
+import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveRequestDTO;
@@ -29,7 +34,6 @@ import com.tiptech.tipqaservices.dto.CmProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListRequestDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanListResponseDTO;
 import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CmProcessStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import com.tiptech.tipqaservices.service.CmProductQualityReportService;
 import org.apache.commons.lang.StringUtils;
@@ -256,6 +260,36 @@ public class ChangeManagementController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new CmApprovalCommentsAttachResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getCmEngChngReqRelList", method = RequestMethod.PUT)
+    public CmEngChngReqRelListResponseDTO getCmEngChngReqRelList(@RequestBody CmEngChngReqRelListRequestDTO req) {
+        CmEngChngReqRelListResponseDTO response = new CmEngChngReqRelListResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.getCmEngChngReqRelList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/saveDeleteCmEngChngReqRel", method = RequestMethod.PUT)
+    public CmEngChngReqRelSaveDeleteResponseDTO saveDeleteCmEngChngReqRel(@RequestBody CmEngChngReqRelSaveDeleteRequestDTO req) {
+        CmEngChngReqRelSaveDeleteResponseDTO response = new CmEngChngReqRelSaveDeleteResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = changeManagementService.saveDeleteEngChngReqRelRecord(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG A83FEFD4421C1B99A71E9AF8E689ECAEB1FDACFD742E7152E4AAC5A64FD6B50
+// LINT_TAG D9F81B505D5F0ED6541A930E6A3D37A670CD2358CDF15FBF37940FB30C0AE1B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1031,8 +1031,8 @@ public class NonconformanceService {
             }
             inspectQty = inspectQty.negate();
 
-            int stepOrder = (nonconformance.getStepOrder() != null) ? Math.toIntExact(nonconformance.getStepOrder()) : 0;
-            int stepOrderSub = (nonconformance.getStepOrderSub() != null) ? Math.toIntExact(nonconformance.getStepOrderSub()) : 0;
+            long stepOrder = (nonconformance.getStepOrder() != null) ? nonconformance.getStepOrder().longValue() : 0L;
+            long stepOrderSub = (nonconformance.getStepOrderSub() != null) ? nonconformance.getStepOrderSub().longValue() : 0L;
 
             BigDecimal previousNcQtyNc = BigDecimal.ZERO;
             previousNcQtyNc = nonconformance.getNcQtyNc();
@@ -1056,8 +1056,8 @@ public class NonconformanceService {
                         nonconformance.getWorkOrder(),
                         nonconformance.getBusinessUnit(),
                         nonconformance.getOperationCode(),
-                        Math.toIntExact(nonconformance.getStepOrder()),
-                        Math.toIntExact(nonconformance.getStepOrderSub()),
+                        nonconformance.getStepOrder().longValue(),
+                        nonconformance.getStepOrderSub().longValue(),
                         inspectQty,
                         null,
                         qtyNcr,
@@ -2739,8 +2739,8 @@ public class NonconformanceService {
                 // rjw 5/24/18: WR-II-35481-0176.07 & 08
                 String modLinkFrom = (!isNullorEmpty(ncRecord.getModLinkFrom())) ? ncRecord.getModLinkFrom() : "";
                 String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
-                int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
-                int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
+                long stepOrder = (ncRecord.getStepOrder() != null) ? ncRecord.getStepOrder().longValue() : 0L;
+                long stepOrderSub = (ncRecord.getStepOrderSub() != null) ? ncRecord.getStepOrderSub().longValue() : 0L;
                 
                 BigDecimal qtyNcr = BigDecimal.ZERO;
                 if("T".equals(ncRecord.getNcSerials())) {
@@ -2831,12 +2831,12 @@ public class NonconformanceService {
         }
     }
 
-    private BigDecimal getNcrQtyForNonserialNC(Nonconform ncRecord, String operationCode, int stepOrder, int stepOrderSub, BigDecimal qtyNcr) {
+    private BigDecimal getNcrQtyForNonserialNC(Nonconform ncRecord, String operationCode, long stepOrder, long stepOrderSub, BigDecimal qtyNcr) {
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(ncRecord.getWorkOrder(), ncRecord.getBusinessUnit());
         if(gWorkOrders != null) {
             GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(gWorkOrders.getWorkOrder(),
-                    operationCode, Integer.toString(stepOrder),
-                    Integer.toString(stepOrderSub),
+                    operationCode, Long.toString(stepOrder),
+                    Long.toString(stepOrderSub),
                     ncRecord.getBusinessUnit(), "");
 
             if(gWorkOrderOperationSteps != null) {
@@ -2850,12 +2850,12 @@ public class NonconformanceService {
         return qtyNcr;
     }
 
-    private BigDecimal getScrapQtyToUpdate(Nonconform ncRecord, String operationCode, int stepOrder, int stepOrderSub, BigDecimal scrapQty) {
+    private BigDecimal getScrapQtyToUpdate(Nonconform ncRecord, String operationCode, long stepOrder, long stepOrderSub, BigDecimal scrapQty) {
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(ncRecord.getWorkOrder(), ncRecord.getBusinessUnit());
         if(gWorkOrders != null) {
             GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(gWorkOrders.getWorkOrder(),
-                    operationCode, Integer.toString(stepOrder),
-                    Integer.toString(stepOrderSub),
+                    operationCode, Long.toString(stepOrder),
+                    Long.toString(stepOrderSub),
                     ncRecord.getBusinessUnit(), "");
 
             if(gWorkOrderOperationSteps != null) {
@@ -5463,8 +5463,8 @@ public class NonconformanceService {
             }
         }
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
-        int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
-        int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
+        long stepOrder = (ncRecord.getStepOrder() != null) ? ncRecord.getStepOrder().longValue() : 0L;
+        long stepOrderSub = (ncRecord.getStepOrderSub() != null) ? ncRecord.getStepOrderSub().longValue() : 0L;
         scrapQty = getScrapQtyToUpdate(ncRecord, operationCode, stepOrder, stepOrderSub, scrapQty);
         return scrapQty;
     }
@@ -5544,8 +5544,8 @@ public class NonconformanceService {
 
         String modLinkFrom = (!isNullorEmpty(ncRecord.getModLinkFrom())) ? ncRecord.getModLinkFrom() : "";
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
-        int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
-        int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
+        long stepOrder = (ncRecord.getStepOrder() != null) ? ncRecord.getStepOrder().longValue() : 0L;
+        long stepOrderSub = (ncRecord.getStepOrderSub() != null) ? ncRecord.getStepOrderSub().longValue() : 0L;
         if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) //Splitting code for better visibility
                 && ((!scrapQty.equals(BigDecimal.ZERO)) || (!qtyNcr.equals(BigDecimal.ZERO))) // previously it was just checking scrapQty. But as we also updating qtyNcr, so if any of them not Zero then proceed
                 && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
@@ -7901,8 +7901,13 @@ public class NonconformanceService {
         List<NcAging> actionList = nonconformanceDAO.getNcActionHistory(req.getNcsn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentUTCDate();
-        NcAging last = actionList.get(0);
-        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        long delay = 0L;
+        Date prevDate = null;
+        if(actionList != null && actionList.size() > 0) {
+            NcAging last = actionList.get(0);
+            prevDate = last.getPrevActionDate();
+            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        }
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -7928,9 +7933,9 @@ public class NonconformanceService {
             long mtsn = memosDAO.updateMemo("NC", req.getVoidComment(), req.getBusinessUnit(), 0L);
 
             // create new aging record.
-            agingDAO.saveAgingInfo("NC", req.getNcsn(), last.getAfterStat(), "VD", last.getAfterResp(),
-                    last.getAfterDept(), last.getRevision(), userInfo.getLoginId(), req.getBusinessUnit(),
-                    now, last.getActionDate(), mtsn, delay, req.getAttachmentGrp(), session);
+            agingDAO.saveAgingInfo("NC", req.getNcsn(), nc.getNcStatus(), "VD", nc.getNcWhoResp(),
+                    nc.getNcDeptResp(), nc.getNcRev(), userInfo.getLoginId(), req.getBusinessUnit(),
+                    now, prevDate, mtsn, delay, req.getAttachmentGrp(), session);
 
             tx.commit();
             response.setSuccess(true);
